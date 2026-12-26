@@ -186,5 +186,12 @@ if (!args.has("--no-pack")) {
       encoding: "utf8",
     }),
   );
-  console.log(join(cli, "dist", packed.trim().split("\n").pop()));
+  const name = packed.trim().split("\n").pop();
+  const files = String(
+    launch("tar", ["-tzf", name], { cwd: join(cli, "dist"), encoding: "utf8", maxBuffer: 1e8 }),
+  );
+  // npm 12 leaves it out without a word, and installed versions cannot update to such a package.
+  if (!/^package\/npm-shrinkwrap\.json\r?$/m.test(files))
+    throw new Error("npm left npm-shrinkwrap.json out of the package: pack with npm 11.");
+  console.log(join(cli, "dist", name));
 }

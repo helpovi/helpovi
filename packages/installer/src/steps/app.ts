@@ -1,4 +1,5 @@
 import {
+  copyFileSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -103,8 +104,9 @@ export function activeVersion(layout: Layout): string | null {
 /**
  * Installs the package at `source` as a version of its own under `versions/<folder>/`: `npm pack`
  * makes its tarball and `npm ci` brings exactly the packages its shrinkwrap pins, for this machine
- * (`npm install` of a tarball ignores one). No package's own script runs. The running version is
- * not touched until `activate`.
+ * (`npm install` of a tarball ignores one). npm 12 neither packs nor reads an `npm-shrinkwrap.json`,
+ * so the list is copied from the source, also under the name every npm reads. No package's own
+ * script runs. The running version is not touched until `activate`.
  */
 export async function installVersion(
   layout: Layout,
@@ -129,6 +131,9 @@ export async function installVersion(
     const root = installedRoot(layout, `${folder}.partial`);
     mkdirSync(root, { recursive: true, mode: 0o700 });
     await extract({ file: join(work, tarball), cwd: root, strip: 1, strict: true });
+    const pinned = join(source, "npm-shrinkwrap.json");
+    copyFileSync(pinned, join(root, "npm-shrinkwrap.json"));
+    copyFileSync(pinned, join(root, "package-lock.json"));
     const installed = await npm(node, [
       "ci",
       "--prefix",

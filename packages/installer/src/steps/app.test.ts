@@ -18,13 +18,13 @@ import { test } from "node:test";
 import { layoutOf } from "../layout.ts";
 import { activeVersion, installVersion, pruneVersions } from "./app.ts";
 
-// A stand-in `npm`: `pack` makes the tarball npm would, `ci` notes its arguments and the pinned
-// list it would follow, and fails while the package says so.
+// A stand-in for npm 12: `pack` leaves the shrinkwrap out of the tarball, `ci` notes its arguments
+// and the pinned list it would follow, and fails while the package says so.
 const NPM = `#!/bin/sh
 case "$1" in
-  pack) tar -czf "$4/novogent-1.0.0.tgz" -C "$2/.." package ;;
+  pack) tar -czf "$4/novogent-1.0.0.tgz" --exclude npm-shrinkwrap.json -C "$2/.." package ;;
   ci)
-    cat "$3/npm-shrinkwrap.json" > "$3/followed"
+    cat "$3/package-lock.json" > "$3/followed"
     echo "$*" > "$3/arguments"
     if [ -f "$3/broken" ]; then echo "integrity checksum failed" >&2; exit 1; fi ;;
   *) exit 2 ;;
@@ -53,6 +53,8 @@ test(
     const root = await installVersion(layout, source, { folder: scratch });
     assert.equal(root, join(layout.versions, "1.0.0", "node_modules", "novogent"));
     assert.equal(readFileSync(join(root, "followed"), "utf8"), "pinned");
+    // Kept for an installation that later takes this copy as its source.
+    assert.equal(readFileSync(join(root, "npm-shrinkwrap.json"), "utf8"), "pinned");
     assert.match(readFileSync(join(root, "arguments"), "utf8"), /^ci .*--ignore-scripts/);
     assert.deepEqual(readdirSync(layout.versions), ["1.0.0"]);
   },
