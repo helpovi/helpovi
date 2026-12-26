@@ -198,7 +198,7 @@ With a Cloudflare Tunnel, write `docker compose --profile tunnel up -d` instead.
 
 ### Go back to the version before
 
-An older version cannot open a database a newer one changed, so the database goes back with it. What people and Bots recorded in Novogent since the update is then missing. Hermes's own data stays as it is now; to take that back too, [put back](#put-back-the-whole-volume) the archive from before the update.
+An older version cannot work with a database a newer one changed, so the database goes back with it. 0.0.7 does not notice the difference and opens it all the same, so put the kept copy in place before you start that version. What people and Bots recorded in Novogent since the update is then missing. Hermes's own data stays as it is now; to take that back too, [put back](#put-back-the-whole-volume) the archive from before the update.
 
 1. List the kept databases and pick the one from the time of the update:
 
