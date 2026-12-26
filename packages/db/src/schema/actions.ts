@@ -8,10 +8,10 @@ export const BOT_ACTION_OUTCOMES = ["ok", "error", "blocked"] as const;
 
 /**
  * One tool call a Bot made, recorded by Novogent's Hermes plugin after Hermes ran it, and kept for
- * BOT_ACTION_DAYS (packages/api/src/schemas/actions.ts). The record
- * keeps the tool, how it ended, how long it took, a short summary of its arguments with secrets
- * hidden and, for a call that was refused, why; never the full arguments or the result, which
- * Hermes's session keeps.
+ * BOT_ACTION_DAYS (packages/api/src/schemas/actions.ts). The record keeps the tool, how it ended, how
+ * long it took and a short summary of its arguments with secrets hidden, with why a refused call was
+ * refused and the link or number of what a finished one made; never the full arguments or the
+ * result, which Hermes's session keeps.
  */
 export const botAction = sqliteTable(
   "bot_action",
@@ -25,6 +25,8 @@ export const botAction = sqliteTable(
     /** Why it was refused or failed, in the words the Bot read; null when it ran or gave none. */
     reason: text("reason"),
     durationMs: integer("duration_ms").notNull(),
+    /** The link or the number the service gave for what the call made; null when it gave none. */
+    proof: text("proof"),
     /** The Hermes session it ran in, which says who may read the summary; null when not named. */
     session: text("session"),
     /** Hermes's id of the call, which the chat's stored step carries; null when not named. */
