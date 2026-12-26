@@ -1125,7 +1125,7 @@ function helperMoves(hold, kind) {
 }
 
 /** A note of Novogent's plugin in a person's message (hermes-plugin/notes.py). */
-const NOTE = /\s*<(novogent-[a-z]+) version="[0-9a-f]{12}">\n([\s\S]*?)\n<\/\1>/g;
+const NOTE = /\s*<(novogent-[a-z-]+) version="[0-9a-f]{12}">\n([\s\S]*?)\n<\/\1>/g;
 
 // Hermes folds local cron notes into the next user row. Plain text joins with a blank line,
 // while textOf joins separate content blocks with a space. Keep a delivery sent on its own.
