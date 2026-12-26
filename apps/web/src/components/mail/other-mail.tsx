@@ -37,7 +37,7 @@ export function OtherMail({ botId }: { botId: string }) {
                     className="px-4 py-3 not-first:separator-t"
                   >
                     <p className="text-subhead font-medium break-words">{subject}</p>
-                    <p className="text-footnote break-all text-ink-2">{from}</p>
+                    <p className="text-footnote [overflow-wrap:anywhere] text-ink-2">{from}</p>
                     <p className="text-footnote text-pretty text-ink-2">{why}</p>
                     <div className="mt-1.5 flex flex-wrap gap-2">
                       {mail.reason === "unknown" && mail.from ? (
