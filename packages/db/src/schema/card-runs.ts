@@ -81,3 +81,24 @@ export const cardChange = sqliteTable(
   },
   (table) => [index("card_change_card_idx").on(table.cardId, table.at)],
 );
+
+/**
+ * The ceiling on what one attempt at a card uses, for a card it was lifted for or stopped. An
+ * attempt far above what its Bot's cards usually take is ended once; no card is stopped twice.
+ */
+export const cardCeiling = sqliteTable("card_ceiling", {
+  cardId: text("card_id").primaryKey(),
+  /** A person let this card use as much as it needs. */
+  liftedAt: integer("lifted_at", { mode: "timestamp_ms" }),
+  liftedBy: text("lifted_by"),
+  stoppedAt: integer("stopped_at", { mode: "timestamp_ms" }),
+  /** The Bot whose attempt was stopped. */
+  botId: text("bot_id"),
+  /** The Bot above it that got the card; null when the same one starts afresh. */
+  toBotId: text("to_bot_id"),
+  /** Tokens the attempt had used, without what was read again from the cache. */
+  used: integer("used"),
+  /** What that Bot's finished cards usually took; null while there were too few to tell. */
+  usual: integer("usual"),
+  ceiling: integer("ceiling"),
+});
