@@ -118,11 +118,15 @@ async function decisionTurn(
   };
 }
 
-/** The owner answers the Bot's waiting request with what it recommends; returns the turn that starts. */
+/**
+ * The owner answers the Bot's waiting request with what it recommends; returns the turn that starts
+ * in the chat of whoever asked, which `page` shows and `reader` may read.
+ */
 async function ownerAnswers(
   page: Page,
   stack: StackUrls,
   cookies: readonly StateCookie[],
+  reader: readonly StateCookie[],
   botId: string,
 ): Promise<Turn> {
   const waiting = await rpc(stack, "company/decisions", { status: "pending", bot: botId }, cookies);
@@ -147,7 +151,7 @@ async function ownerAnswers(
   await expect
     .poll(
       async () => {
-        const read = await decisionTurn(stack, cookies, botId).catch(() => undefined);
+        const read = await decisionTurn(stack, reader, botId).catch(() => undefined);
         if (read === undefined) return (quiet = 0);
         turn = read;
         quiet = (await busy.count()) === 0 && turn?.reply ? quiet + 1 : 0;
@@ -1731,8 +1735,9 @@ for (const [index, scenario] of SCENARIOS.entries()) {
             if (setsUp) await settledPlan(stack, cookies);
           }
         }
+        if (scenario.ownerAnswers)
+          turns.push(await ownerAnswers(chat, stack, cookies, reader, botId));
         if (chat !== page) await chat.context().close();
-        if (scenario.ownerAnswers) turns.push(await ownerAnswers(page, stack, cookies, botId));
         if (setsUp) {
           const plan = await settledPlan(stack, cookies);
           const made = (await botIds(stack, cookies)).filter(
