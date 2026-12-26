@@ -17,6 +17,7 @@ const BOT_REFERENCES: readonly (readonly [table: string, column: string, where?:
   ["bot_action", "bot_id"],
   ["bot_card", "bot_id"],
   ["carry_on", "bot_id"],
+  ["chat_learned", "bot_id"],
   ["chat_pin", "bot_id"],
   ["decision", "bot_id"],
   ["file_restore", "bot_id"],
