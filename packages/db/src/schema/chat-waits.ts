@@ -20,8 +20,20 @@ export type WaitCondition =
       topic: string | null;
       delivery: { id: string; message: string; from: { profile: string; handle: string } };
     }
+  /** A person's late answer to a question the Bot asked here. It is over from the start. */
+  | { kind: "question"; asked: { question: string; answer: string | null }[] }
   /** With `after`, the chat's newest message of a person then, a newer one makes it needless. */
   | { kind: "time"; after?: number };
+
+/** One question a Bot asked in a chat, with its choices as the person saw them. */
+export interface KeptQuestion {
+  id: string;
+  text: string;
+  choices: string[];
+  multiple: boolean;
+  /** The choice the Bot suggests, by index. */
+  recommended?: number;
+}
 
 /**
  * Why a wait ended. `gone`: the person may no longer use the chat, or what it waited for is gone.
@@ -73,4 +85,28 @@ export const chatWait = sqliteTable(
     endedBy: text("ended_by").references(() => user.id, { onDelete: "set null" }),
   },
   (table) => [index("chat_wait_chat_idx").on(table.botId, table.endedAt)],
+);
+
+/**
+ * What a Bot asked in a chat and nobody answered while it waited, still open for the person it
+ * asked. The row goes once it is answered, which makes a `chat_wait` of it, or no longer needed.
+ */
+export const openQuestion = sqliteTable(
+  "open_question",
+  {
+    id: text("id").primaryKey(),
+    botId: text("bot_id").notNull(),
+    /** Null for the Bot's own Bot Chat. */
+    topic: text("topic"),
+    /** Whose message the Bot was working on when it asked. */
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    questions: text("questions", { mode: "json" }).$type<KeptQuestion[]>().notNull(),
+    askedAt: integer("asked_at", { mode: "timestamp_ms" }).default(now).notNull(),
+    until: integer("until", { mode: "timestamp_ms" }).notNull(),
+    /** Set while the person can still take back that they let it go. */
+    dismissedAt: integer("dismissed_at", { mode: "timestamp_ms" }),
+  },
+  (table) => [index("open_question_user_idx").on(table.userId)],
 );
