@@ -33,6 +33,7 @@ import { lookoutDesk, NoSuchNote } from "../lookout/desk";
 import { withNote } from "../lookout/mark";
 import { suggestionDesk } from "../suggestions/desk";
 import { memorySilence } from "../memory/silence";
+import { waitDesk } from "../waits/start";
 import { botSchema, busyInputSchema } from "../schemas/bots";
 import { speechLanguageSchema } from "../schemas/appearance";
 import { budgetStopperSchema, type BudgetStopper } from "../schemas/budget";
@@ -178,6 +179,19 @@ const replacesWait = (
   { botId, topic }: { botId: string; topic?: string | null | undefined },
   spoken?: { call: boolean },
 ) => carryOnDesk(context).wrote({ botId, topic: topic ?? null }, spoken);
+
+/** A sent message may be about a question of the Bot's still open there, which it then ends. */
+const maySettle = (
+  context: CompanySource & { session: { user: { id: string } } },
+  { botId, topic }: { botId: string; topic?: string | null | undefined },
+  text: string,
+): void => {
+  if (opensCommand(text)) return;
+  const turn = { botId, topic: topic ?? null, userId: context.session.user.id };
+  void waitDesk(context)
+    .questions.wrote(turn, text)
+    .catch(() => undefined);
+};
 
 /** What the person rewrote, once nothing refuses it: the text, who wrote it and from where. */
 async function rewritten(
@@ -446,6 +460,7 @@ export const botsRouter = {
         computer,
       );
       if (result.op !== "send") throw new BindingError("mismatch");
+      if (!input.hidden) maySettle(context, input, input.text);
       return result.sent;
     }),
 
@@ -492,6 +507,7 @@ export const botsRouter = {
       );
       if (typeof answer === "string") throw errors[answer]();
       await replacesWait(context, input);
+      maySettle(context, input, answer.words);
       void lookoutDesk(context)
         .passed(context.session.user.id, botId, topic)
         .catch(() => undefined);
@@ -581,6 +597,7 @@ export const botsRouter = {
       await replacesWait(context, input);
       const reply = await runMessage(context, botId, work, computer);
       if (reply.op !== "resend") throw new BindingError("mismatch");
+      if (reply.accepted) maySettle(context, input, input.text);
       return { accepted: reply.accepted };
     }),
 

@@ -1,6 +1,6 @@
 import type { Database } from "@novogent/db";
 import { carryOn } from "@novogent/db/schema/carry-on";
-import { chatWait } from "@novogent/db/schema/chat-waits";
+import { chatWait, openQuestion } from "@novogent/db/schema/chat-waits";
 import { colleagueAnswer } from "@novogent/db/schema/colleague-requests";
 import { decision } from "@novogent/db/schema/company";
 import { botConversation } from "@novogent/db/schema/conversations";
@@ -49,9 +49,12 @@ async function recorded(db: Database, botId: string): Promise<Set<string>> {
   return new Set([...own, ...shared].map(({ topic }) => topic));
 }
 
-/** The Bot's topics where something is still to come: a card, a wait, a message or a reminder. */
+/**
+ * The Bot's topics where something is still to come: a card, a wait, an open question, a message or
+ * a reminder.
+ */
 async function expecting(db: Database, botId: string): Promise<Set<string>> {
-  const [cards, carried, waits, plans, asked, later, reminders] = await Promise.all([
+  const [cards, carried, waits, questions, plans, asked, later, reminders] = await Promise.all([
     db
       .select({ topic: decision.topic })
       .from(decision)
@@ -61,6 +64,10 @@ async function expecting(db: Database, botId: string): Promise<Set<string>> {
       .select({ topic: chatWait.topic })
       .from(chatWait)
       .where(and(eq(chatWait.botId, botId), isNull(chatWait.endedAt))),
+    db
+      .select({ topic: openQuestion.topic })
+      .from(openQuestion)
+      .where(and(eq(openQuestion.botId, botId), isNull(openQuestion.dismissedAt))),
     db
       .select({ topic: workPlan.topic })
       .from(workPlan)
@@ -74,7 +81,9 @@ async function expecting(db: Database, botId: string): Promise<Set<string>> {
   ]);
   const prefix = topicView(botId, "");
   return new Set([
-    ...[...cards, ...carried, ...waits, ...plans, ...asked].flatMap(({ topic }) => topic ?? []),
+    ...[...cards, ...carried, ...waits, ...questions, ...plans, ...asked].flatMap(
+      ({ topic }) => topic ?? [],
+    ),
     ...[...later, ...reminders].flatMap(({ chat }) =>
       chat.startsWith(prefix) ? [chat.slice(prefix.length)] : [],
     ),

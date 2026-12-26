@@ -55,6 +55,7 @@ import { boardRouter } from "./board";
 import { colleaguesRouter } from "./colleagues";
 import { remindersRouter } from "./reminders";
 import { waitsRouter } from "./waits";
+import { openQuestionsRouter } from "./open-questions";
 import { followingRouter } from "./following";
 import { cardChoicesRouter } from "./card-choices";
 import { workKindsRouter } from "./work-kinds";
@@ -119,6 +120,7 @@ const day = {
   saved: savedRouter,
   carryOn: carryOnRouter,
   waits: waitsRouter,
+  openQuestions: openQuestionsRouter,
   following: followingRouter,
   looks: looksRouter,
   style: styleRouter,

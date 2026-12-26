@@ -68,7 +68,9 @@ import {
 import type { Person, ServerContext } from "../context";
 import { offerSettings, offerSettingsArgs } from "../settings-offers";
 import { profileNameSchema } from "../schemas/bots";
+import { keepQuestionArgs } from "../schemas/open-questions";
 import type { PageProof } from "../schemas/pages";
+import { keepOpenQuestion } from "../waits/start";
 import {
   decisionDesk,
   escalationArgs,
@@ -164,6 +166,8 @@ const toolCall = z.discriminatedUnion("name", [
     args: z.strictObject({ failed_at: z.number().int().positive().nullish() }),
   }),
   z.object({ name: z.literal("end_card"), args: endCardArgs }),
+  /** The questions of a `clarify` nobody answered in time, from the plugin and never from the Bot. */
+  z.object({ name: z.literal("keep_question"), args: keepQuestionArgs }),
   z.object({ name: z.literal("record_decision"), args: recordArgs }),
   z.object({ name: z.literal("escalate"), args: escalationArgs }),
   z.object({ name: z.literal("find_precedent"), args: precedentArgs }),
@@ -751,6 +755,15 @@ async function runTool(
     }
     case "end_card":
       return endCard(options, profile, input.run, call.args);
+    case "keep_question": {
+      // The turn still runs, so its person is the one the question was put to.
+      const person = input.run ? null : await turnPerson(options.db, proof);
+      await verify?.();
+      if (!person) return { kept: false };
+      const { questions } = call.args;
+      const turn = { botId: profile, session: input.session ?? null, userId: person.id };
+      return { kept: (await keepOpenQuestion(options, turn, questions)) !== null };
+    }
     case "whose_notes": {
       const person = await turnPerson(options.db, () => proof("starting"));
       await verify?.();

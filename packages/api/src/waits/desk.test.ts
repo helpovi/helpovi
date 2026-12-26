@@ -51,6 +51,8 @@ beforeEach(async () => {
     db: store.db,
     look: async () => looked,
     answered: async () => reply,
+    saidMeanwhile: async () => "I took Monday.",
+    ask: async () => reply,
     may: async () => may,
     written: async () => wrote,
     admit: async () => room,

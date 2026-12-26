@@ -901,7 +901,24 @@ test("matching runs on two homes each reach every listener once, and a revoked h
   assert.ok(s.sent.every(({ payload }) => payload.href === `/bots/${ada}`));
 });
 
-test("every push wakes a phone; a question keeps for an hour, a reply for a day", async () => {
+test("a question of a chat reaches a phone within a day, because it stays open", async () => {
+  const s = setup();
+  await s.device(await s.person("Me"));
+  const questions = [{ id: "q0", text: "Which day?", choices: ["Mon", "Tue"], multiple: false }];
+  await s.hear({
+    kind: "ask",
+    key: `${ada}\nq1`,
+    fact: {
+      kind: "ask",
+      botId: ada,
+      botName: "ADA",
+      ask: { kind: "question", id: "q1", sessionId: "s1", questions },
+    },
+  });
+  assert.equal(s.sent[0]?.ttl, 86_400);
+});
+
+test("every push wakes a phone; an approval keeps for an hour, a reply for a day", async () => {
   const s = setup();
   const me = await s.person("Me");
   await s.device(me);

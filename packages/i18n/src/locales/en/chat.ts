@@ -217,6 +217,8 @@ export const chat = {
       back: "Came back as planned: {{label}}",
       deadline: "The time is up, nothing happened: {{label}}",
       gone: "This can no longer happen: {{label}}",
+      /** The Bot’s question and the answer it got after it had gone on without one. */
+      answered: "Answered later: {{label}}",
     },
   },
   /** A reply that a usage limit stopped, on the card that says how it goes on. */

@@ -651,6 +651,15 @@ export const ACTION_LINES: {
       cancel: "End a wait, or take that back.",
     },
   },
+  openQuestions: {
+    about:
+      "Questions Bots asked a person in a chat that nobody answered in time; only the person's own devices reach them.",
+    actions: {
+      list: "List the person's open questions.",
+      answer: "Answer an open question, which starts one turn in its chat.",
+      dismiss: "Let an open question go, or take that back.",
+    },
+  },
   looks: {
     about:
       "A person's own look: you go through your connected accounts for them a few times a day and raise what needs them.",

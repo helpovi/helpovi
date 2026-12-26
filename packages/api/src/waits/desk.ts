@@ -19,6 +19,7 @@ import {
   sql,
 } from "drizzle-orm";
 
+import { QUESTION_OPEN_MS } from "../schemas/open-questions";
 import {
   RETURNS_IN_A_ROW,
   RETURNS_MAX,
@@ -30,6 +31,7 @@ import {
 } from "../schemas/waits";
 import type { WaitEnd } from "../schemas/wait-end";
 import { waitNote } from "./note";
+import { OpenQuestions } from "./questions";
 
 const MINUTE = 60_000;
 /** A page is asked less often than Novogent's own records, because it is somebody else's server. */
@@ -66,13 +68,22 @@ export class WaitTimeRefused extends Error {}
 
 /** Set by the server alone, for a teammate still at work when the turn that asked it went on. */
 export type TeammateWait = Extract<WaitCondition, { kind: "teammate" }>;
+/** Set by the server alone, once a person answered what the Bot no longer waited for. */
+export type QuestionWait = Extract<WaitCondition, { kind: "question" }>;
 
 export interface WaitSources {
   db: Database;
   /** Looks at the condition with the rights the person has now. Uses no model. */
-  look(userId: string, condition: Exclude<WaitCondition, { kind: "time" }>): Promise<Looked>;
+  look(
+    userId: string,
+    condition: Exclude<WaitCondition, { kind: "time" | "question" }>,
+  ): Promise<Looked>;
   /** A teammate's answer, for the turn that brings it; null when the person may not have it now. */
   answered(userId: string, condition: TeammateWait): Promise<string | null>;
+  /** What the Bot said at the end of the turn it asked in; empty when the chat no longer shows it. */
+  saidMeanwhile(place: WaitPlace, condition: QuestionWait): Promise<string>;
+  /** Asks the chat's own agent beside the chat, which costs a model call; null without an answer. */
+  ask(place: WaitPlace, text: string): Promise<string | null>;
   /** When a person last wrote in the chat, by the clock of the Bot's computer (ms); 0 for never. */
   written(place: WaitPlace): Promise<number>;
   /** Whether the Bot may go on for the person now; see `CarryOnSources.may`. */
@@ -101,6 +112,8 @@ const IS_RETURN = sql`json_extract(${chatWait.condition}, '$.kind') = 'time'`;
  * up. A wait then leaves the list.
  */
 export class WaitDesk {
+  /** What the Bots asked and nobody answered in time; an answer goes on through this desk. */
+  readonly questions: OpenQuestions;
   private readonly db: Database;
   private readonly now: () => number;
   private readonly listeners = new Set<() => void>();
@@ -113,6 +126,13 @@ export class WaitDesk {
   constructor(private readonly sources: WaitSources) {
     this.db = sources.db;
     this.now = sources.now ?? Date.now;
+    this.questions = new OpenQuestions({
+      db: this.db,
+      now: this.now,
+      ask: (place, text) => sources.ask(place, text),
+      changed: () => this.changed(),
+      hurry: () => this.hurry(),
+    });
   }
 
   /** Calls `listener` when any wait changed. */
@@ -212,7 +232,11 @@ export class WaitDesk {
     const chain = after === null ? 0 : await this.chainAfter(turn, given.condition, after);
     const condition = await this.kept(turn, given.condition);
     // Whoever asked a teammate has just read that it is still at work.
-    if (condition.kind !== "time" && condition.kind !== "teammate") {
+    if (
+      condition.kind !== "time" &&
+      condition.kind !== "teammate" &&
+      condition.kind !== "question"
+    ) {
       const looked = await this.sources.look(turn.userId, condition).catch((error: unknown) => {
         throw new WaitUnread(condition.kind, { cause: error });
       });
@@ -424,6 +448,7 @@ export class WaitDesk {
   /** Looks at every open wait once and goes on with the chats of those that are over. */
   async look(): Promise<void> {
     await this.db.delete(chatWait).where(lt(chatWait.endedAt, new Date(this.now() - KEPT_MS)));
+    await this.questions.expire();
     const rows = await this.open();
     await Promise.all(
       rows.map((row) =>
@@ -458,7 +483,7 @@ export class WaitDesk {
     const up = now >= row.until.getTime();
     let due: "met" | "deadline" | null = up ? "deadline" : null;
     let read = false;
-    if (condition.kind === "time") due = up ? "met" : null;
+    if (condition.kind === "time" || condition.kind === "question") due = up ? "met" : null;
     else if (
       up ||
       condition.kind !== "page" ||
@@ -500,15 +525,19 @@ export class WaitDesk {
       const may = await this.sources.may(turn);
       if (may === "gone") return await this.end(row, "gone");
       if (may === "held" || !(await this.sources.admit(row.botId, id))) {
-        if (now - until.getTime() > HELD_MAX_MS) return await this.end(row, "failed");
+        // A person's answer is worth keeping through a longer pause.
+        const most = row.condition.kind === "question" ? QUESTION_OPEN_MS : HELD_MAX_MS;
+        if (now - until.getTime() > most) return await this.end(row, "failed");
         await this.db.update(chatWait).set({ attempts }).where(eq(chatWait.id, id));
         return;
       }
       const { condition } = row;
-      const reply =
-        condition.kind === "teammate" && outcome === "met"
-          ? await this.sources.answered(row.userId, condition)
-          : "";
+      let reply: string | null = "";
+      if (condition.kind === "teammate" && outcome === "met")
+        reply = await this.sources.answered(row.userId, condition);
+      // The answer goes to the Bot also when what it said back then cannot be read.
+      else if (condition.kind === "question")
+        reply = await this.sources.saidMeanwhile(turn, condition).catch(() => "");
       const ended = reply === null ? "gone" : outcome;
       // A try that broke off may have reached the chat, and it goes on only once.
       if (attempts === 0 || !(await this.sources.told(turn, id)))
@@ -533,7 +562,9 @@ export class WaitDesk {
         // The question's words stay in the two chats; nothing reads them here any more.
         ...(condition.kind === "teammate"
           ? { condition: { ...condition, delivery: { ...condition.delivery, message: "" } } }
-          : {}),
+          : condition.kind === "question"
+            ? { condition: { kind: condition.kind, asked: [] } }
+            : {}),
       })
       .where(and(eq(chatWait.id, id), eq(chatWait.until, until), isNull(chatWait.endedAt)));
     this.changed();

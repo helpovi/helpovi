@@ -104,7 +104,10 @@ async function readWaits(source: Reader, botId: string, now: number): Promise<Wa
     desk.open(),
     desk.endedSince(botId, now - FOLLOWING_DAYS * DAY_MS),
   ]);
-  const rows = [...open.filter((row) => row.botId === botId), ...ended];
+  // A person's late answer on its way to the Bot is nothing the Bot looks after.
+  const rows = [...open.filter((row) => row.botId === botId), ...ended].filter(
+    ({ condition }) => condition.kind !== "question",
+  );
   const theirs = await Promise.all(
     rows.map(({ topic }) => inChat(source.db, source.access, { botId, topic, userId })),
   );

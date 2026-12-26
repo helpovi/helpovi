@@ -1,5 +1,5 @@
 import type { Database } from "@novogent/db";
-import type { WaitCondition } from "@novogent/db/schema/chat-waits";
+import type { KeptQuestion, WaitCondition } from "@novogent/db/schema/chat-waits";
 import { decision } from "@novogent/db/schema/company";
 import { pages, teammates } from "@novogent/hermes";
 import { eq } from "drizzle-orm";
@@ -15,11 +15,21 @@ import type { CompanySource } from "../company/installations";
 import { inChat } from "../company/shared";
 import { dropQuestion } from "../company/turn";
 import { workLimitDesk } from "../company/work-limits";
+import { askBeside } from "../lookout/ask";
 import type { HistoryItem } from "../schemas/chat";
-import { TooManyWaits, WaitDesk, type Looked, type TeammateWait, type WaitPlace } from "./desk";
+import {
+  TooManyWaits,
+  WaitDesk,
+  type Looked,
+  type QuestionWait,
+  type TeammateWait,
+  type WaitPlace,
+} from "./desk";
 
 /** The newest rows of a chat that tell what its running or last turn began with. */
 const TAIL = 50;
+/** How many pages back a question is looked for; what is further back the Bot has summarized. */
+const PAGES_BACK = 20;
 
 /** What the teammate answered by now; null when the person may no longer write to it. */
 async function teammateAnswer(
@@ -36,7 +46,7 @@ async function teammateAnswer(
 async function look(
   source: CompanySource,
   userId: string,
-  condition: Exclude<WaitCondition, { kind: "time" }>,
+  condition: Exclude<WaitCondition, { kind: "time" | "question" }>,
 ): Promise<Looked> {
   if (condition.kind === "page") {
     const there = await pages.pageHas(await source.hermes(), condition.url, condition.text);
@@ -95,7 +105,39 @@ async function written(source: CompanySource, { botId, topic }: WaitPlace): Prom
 const waitOf = (item: HistoryItem | undefined) =>
   item?.kind === "message" && item.via === "wait" ? item.wait : undefined;
 
-/** The wait that started the chat's newest turn; null when something else did. */
+/** The Bot's last words in the turn it asked the question in, where it says what it assumed. */
+async function saidMeanwhile(
+  source: CompanySource,
+  place: WaitPlace,
+  { asked }: QuestionWait,
+): Promise<string> {
+  const texts = new Set(asked.map(({ question }) => question));
+  const asks = (item: HistoryItem) =>
+    item.kind === "step" && item.asked?.answers.some(({ question }) => texts.has(question));
+  let items: readonly HistoryItem[] = [];
+  let cursor: string | null = null;
+  for (let page = 0; page < PAGES_BACK; page++) {
+    const read = await tail(source, place, cursor);
+    items = [...read.items, ...items];
+    const at = items.findLastIndex(asks);
+    if (at >= 0) {
+      const after = items.slice(at + 1);
+      const next = after.findIndex((item) => item.kind === "message" && item.role === "user");
+      const said = (next < 0 ? after : after.slice(0, next)).findLast(
+        (item) => item.kind === "message" && item.text.trim() !== "",
+      );
+      return said?.kind === "message" ? said.text : "";
+    }
+    cursor = read.cursor;
+    if (cursor === null) break;
+  }
+  return "";
+}
+
+/**
+ * The wait that started the chat's newest turn; null when something else did, a person's late
+ * answer to the Bot included, which is as good as their message.
+ */
 export async function waitThatBegan(
   source: CompanySource,
   place: WaitPlace,
@@ -105,7 +147,10 @@ export async function waitThatBegan(
   do {
     const page = await tail(source, place, cursor);
     const began = page.items.findLast((item) => item.kind === "message" && item.role === "user");
-    if (began) return waitOf(began)?.id ?? null;
+    if (began) {
+      const wait = waitOf(began);
+      return wait && wait.outcome !== "answered" ? wait.id : null;
+    }
     cursor = page.cursor;
   } while (cursor);
   return null;
@@ -156,6 +201,22 @@ export async function waitForTeammate(
   }
 }
 
+/**
+ * Keeps a question whose time ran out for the person whose message the Bot works on, and answers
+ * its id. Null outside their own chat with the Bot, where no answer could go on with the work.
+ */
+export async function keepOpenQuestion(
+  source: CompanySource,
+  { botId, session, userId }: { botId: string; session: string | null; userId: string },
+  questions: KeptQuestion[],
+): Promise<string | null> {
+  const topic = await chatOfSession(source, botId, session);
+  if (topic === undefined) return null;
+  const turn = { botId, topic, userId };
+  if (!(await inChat(source.db, await accessFor(source, userId), turn))) return null;
+  return waitDesk(source).questions.keep(turn, questions);
+}
+
 const desks = new WeakMap<Database, WaitDesk>();
 
 /** The company's one desk; it looks at nothing until the server starts it. */
@@ -171,6 +232,8 @@ export function waitDesk(source: CompanySource & { log?: (line: string) => void 
         const answer = await teammateAnswer(server, userId, condition);
         return answer?.status === "answered" ? answer.reply : null;
       },
+      saidMeanwhile: (place, condition) => saidMeanwhile(server, place, condition),
+      ask: ({ botId, topic }, text) => askBeside(server, botId, topic, text),
       written: (place) => written(server, place),
       may: (turn) => mayGoOn(server, turn),
       admit: async (botId, id) =>

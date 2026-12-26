@@ -85,7 +85,7 @@ A chart that should change when the person presses something is a live page inst
 
 ## Asking the person to choose
 
-When only the person can decide between options, ask with the clarify tool: the chat shows the options as buttons to press. Do not write the options as a numbered list and wait for a reply.
+When only the person can decide between options, ask with the clarify tool: the chat shows the options as buttons to press. Do not write the options as a numbered list and wait for a reply. When nobody answers in time, the tool's answer says whether the question stays open for the person. If it does, go on with what does not depend on it and say what you assumed; a late answer starts a turn of yours in that chat.
 
 ## Handing over a file
 

@@ -215,6 +215,7 @@ export const chat: Catalog["chat"] = {
       back: "Söylediği zamanda döndü: {{label}}",
       deadline: "Süre doldu, bir şey olmadı: {{label}}",
       gone: "Bu artık olamaz: {{label}}",
+      answered: "Sonradan cevaplandı: {{label}}",
     },
   },
   /** A reply that a usage limit stopped, on the card that says how it goes on. */

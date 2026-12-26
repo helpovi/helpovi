@@ -115,8 +115,12 @@ export class NotificationsError extends Error {
 
 /** More devices than a person signs up; past it the one signed up longest ago makes room. */
 export const MAX_DEVICES = 24;
-/** A question is worth an hour to a phone that is away; a finished reply or a decision, a day. */
+/**
+ * What a phone that is away still gets later: a command to approve or a group's question within the
+ * hour, everything else within a day, a question from a chat too, which stays open there.
+ */
 const TTL_S = { ask: 60 * 60, note: 24 * 60 * 60 };
+const staysOpen = (fact: NoteFact) => fact.kind === "ask" && fact.ask.kind === "question";
 /** Notes that wait for a device whose last push has no answer yet; past it the oldest is dropped. */
 const MAX_WAITING = 8;
 const SWEEP_MS = 15_000;
@@ -1217,7 +1221,7 @@ export class Notifier {
       });
       // Every note is about something the person set going: worth waking a phone for.
       const options: PushOptions = {
-        ttl: ask && !decision ? TTL_S.ask : TTL_S.note,
+        ttl: ask && !decision && !staysOpen(fact) ? TTL_S.ask : TTL_S.note,
         urgency: "high",
       };
       return [{ device, payload, options }];

@@ -6,7 +6,7 @@ what Hermes hands the hooks and the tool middleware here, never from what the mo
 
 import os
 
-from . import channel
+from . import channel, questions
 
 # The tools whose effect depends on who stands behind the turn; the server ties the turn to the
 # message that started it before one of them runs.
@@ -74,9 +74,10 @@ def tool_call(tool_name, args, next_call, session_id="", turn_id="", tool_call_i
     """Hermes's `tool_execution` middleware: every request the tool sends names its turn."""
     token = channel.CALL.set((session_id or None, turn_id or None, current_run()))
     try:
-        return channel.decision_call(
+        result = channel.decision_call(
             tool_name, args, next_call,
             session_id=session_id, turn_id=turn_id, tool_call_id=tool_call_id, **kwargs,
         )
+        return questions.answered(args, result) if tool_name == "clarify" else result
     finally:
         channel.CALL.reset(token)

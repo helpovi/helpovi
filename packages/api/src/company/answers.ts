@@ -11,6 +11,7 @@ import type { Access } from "../access/access";
 import { botIdSchema } from "../schemas/bots";
 import { approvalChoiceSchema, type AnswerView } from "../schemas/chat";
 import { personId } from "../schemas/person";
+import { waitDesk } from "../waits/start";
 import { acceptsAnswer } from "./answer-actions";
 import { BindingError } from "./bindings";
 import { runChat, runChatAt } from "./chat-dispatch";
@@ -243,6 +244,10 @@ export async function respondToAsk(
       if (reply.kind !== "answer" || reply.result.op !== "respond")
         throw new BindingError("mismatch");
       answered = reply.result.answered;
+      if (answered && ask.kind === "question" && answer.kind === "question")
+        void waitDesk(source)
+          .questions.answeredInTime({ botId, topic, userId: answerer }, ask.questions)
+          .catch(() => undefined);
       return { answered, answer: answered ? (kept?.id ?? null) : null };
     } finally {
       if (!answered) await kept?.forget();

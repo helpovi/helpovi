@@ -1,7 +1,7 @@
 import type { Database } from "@novogent/db";
 import { backupReply } from "@novogent/db/schema/backup-replies";
 import { carryOn } from "@novogent/db/schema/carry-on";
-import { chatWait } from "@novogent/db/schema/chat-waits";
+import { chatWait, openQuestion } from "@novogent/db/schema/chat-waits";
 import { decision } from "@novogent/db/schema/company";
 import { botConversation } from "@novogent/db/schema/conversations";
 import { chatLearned } from "@novogent/db/schema/learned";
@@ -31,6 +31,7 @@ const besideChats = [
   replyWithout,
   carryOn,
   chatWait,
+  openQuestion,
   memoryTrace,
   chatLearned,
 ];
@@ -47,10 +48,10 @@ export async function forgetChats(db: Database, botId: string): Promise<void> {
 
 /**
  * Forgets what Novogent keeps of a topic Hermes deleted: whose it was, its icon and place, its
- * pinned messages, side notes, unsent messages, waits, read marks, file restores, what the Bot
- * learned there, the copies of files handed over there and the subject and sender's name of a mail
- * worked on there. A reminder of a message in it stays with the words it kept, and so does a
- * decision made there. One of a person's own loses only the link, so an answer still owed reaches
+ * pinned messages, side notes, unsent messages, waits, open questions, read marks, file restores,
+ * what the Bot learned there, the copies of files handed over there and the subject and sender's
+ * name of a mail worked on there. A reminder of a message in it stays with the words it kept, and
+ * so does a decision made there. One of a person's own loses only the link, so an answer still owed reaches
  * their main chat; one its readers shared keeps it, because without the topic it would read as the
  * company's.
  */

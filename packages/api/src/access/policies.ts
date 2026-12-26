@@ -392,6 +392,11 @@ export const ACCESS_POLICIES: Policies<typeof appRouter> = {
     change: chat,
     cancel: chat,
   },
+  openQuestions: {
+    list: filtered("the questions put to the caller, in the chats they take part in"),
+    answer: filtered("a question put to the caller, in a chat they take part in"),
+    dismiss: filtered(OWN_RECORD),
+  },
   looks: {
     list: filtered("the caller's own look, and what the morning brief left out by Bot"),
     start: assign,
