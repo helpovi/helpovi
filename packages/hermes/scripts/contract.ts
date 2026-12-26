@@ -1172,7 +1172,8 @@ console.log(`api host: hermes ${status.version}, profiles ${status.profiles.join
     const eventId = "contract-message";
     await groups.sendToRoom(hub, await groups.roomState(hub, roomId), {
       eventId,
-      text: `@${profile} hello`,
+      // The fake model's plain reply repeats its request, whose names would call the others in.
+      text: `@${profile} hello [[scenario: assign]]`,
       files: [file],
     });
     const logged = groups.roomEventId(eventId);
