@@ -1,4 +1,5 @@
 import type { Database } from "@novogent/db";
+import { wentOn } from "@novogent/db/schema/carry-on";
 import { decision } from "@novogent/db/schema/company";
 import { routineReport, routineSetting } from "@novogent/db/schema/routines";
 import { and, asc, eq, gte, inArray, isNull, lte, max, ne, sql } from "drizzle-orm";
@@ -142,6 +143,8 @@ export async function saveReportsTo(
 export async function forgetResult(db: Database, botId: string, routineId: string): Promise<void> {
   for (const table of [routineSetting, routineReport])
     await db.delete(table).where(and(eq(table.botId, botId), eq(table.routineId, routineId)));
+  // It quotes what a run said.
+  await db.delete(wentOn).where(and(eq(wentOn.botId, botId), eq(wentOn.routine, routineId)));
 }
 
 /** The kinds of decision a Bot brings to a person and waits on. */
