@@ -190,7 +190,7 @@ export class WorkLimitDesk extends CompanyDesk {
 
   /** A person ran the waiting routine or card all the same. */
   private async passed(botId: string, kind: StartKind, workId: string): Promise<boolean> {
-    if (kind === "teammate" || kind === "wait") return false;
+    if (kind !== "routine" && kind !== "card") return false;
     const [hold] = await this.db
       .select({ state: workHold.state })
       .from(workHold)
@@ -271,7 +271,7 @@ export class WorkLimitDesk extends CompanyDesk {
       .orderBy(asc(unattendedStart.at));
     const sums = new Map<string, NonNullable<Standing["top"]>>();
     for (const { botId, kind, workId } of rows) {
-      if (kind === "teammate" || kind === "wait") continue;
+      if (kind !== "routine" && kind !== "card") continue;
       const key = JSON.stringify([botId, kind, workId]);
       const sum = sums.get(key) ?? { kind, botId, workId, used: 0 };
       sums.set(key, { ...sum, used: sum.used + 1 });

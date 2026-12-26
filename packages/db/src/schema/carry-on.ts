@@ -1,10 +1,13 @@
 import { sql } from "drizzle-orm";
-import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 import { user } from "./auth";
 
-/** What stopped a reply halfway: the model's usage limit, or Hermes restarting under it. */
-export const CARRY_REASONS = ["limit", "restart"] as const;
+/**
+ * What stopped a reply halfway: the model's usage limit, Hermes restarting under it, or the Bot
+ * itself, which only `announced` its next step.
+ */
+export const CARRY_REASONS = ["limit", "restart", "announced"] as const;
 
 /**
  * Where a person's turn stands. `working`: the Bot writes it. `waiting`: it stopped and goes on by
@@ -37,8 +40,10 @@ export const carryOn = sqliteTable("carry_on", {
     .references(() => user.id, { onDelete: "cascade" }),
   state: text("state", { enum: CARRY_STATES }).default("working").notNull(),
   reason: text("reason", { enum: CARRY_REASONS }),
-  /** The times it went on by itself. */
+  /** The times it went on by itself after a limit or a restart. */
   attempts: integer("attempts").default(0).notNull(),
+  /** The times it went on by itself after it only announced its next step. */
+  followUps: integer("follow_ups").default(0).notNull(),
   /** When the Bot was last seen at work on it. */
   movedAt: integer("moved_at", { mode: "timestamp_ms" })
     .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
@@ -49,3 +54,35 @@ export const carryOn = sqliteTable("carry_on", {
   /** The cut Hermes last reported of it, so a report heard twice counts once. */
   cut: text("cut"),
 });
+
+/**
+ * Each time the server had a Bot go on because it only announced its next step: a chat's reply, or
+ * a routine's run, which gets one further run. Kept 90 days.
+ */
+export const wentOn = sqliteTable(
+  "went_on",
+  {
+    id: text("id").primaryKey(),
+    place: text("place", { enum: ["reply", "run"] }).notNull(),
+    botId: text("bot_id").notNull(),
+    /** The topic of a reply; null for the Bot Chat and a run. */
+    topic: text("topic"),
+    /** The routine by Hermes's id, its run that stopped, and when that one began. */
+    routine: text("routine"),
+    run: text("run"),
+    startedAt: integer("started_at", { mode: "timestamp_ms" }),
+    /** What that run said last and the open steps of its plan, for the run that goes on. */
+    said: text("said"),
+    open: text("open", { mode: "json" }).$type<string[]>(),
+    /** The Hermes session of the run that was told; it is told once. */
+    toldIn: text("told_in"),
+    at: integer("at", { mode: "timestamp_ms" })
+      .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
+      .notNull(),
+  },
+  (table) => [
+    uniqueIndex("went_on_run_idx").on(table.run),
+    index("went_on_routine_idx").on(table.botId, table.routine, table.at),
+    index("went_on_at_idx").on(table.at),
+  ],
+);

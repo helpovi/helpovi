@@ -9,10 +9,10 @@ const now = sql`(cast(unixepoch('subsecond') * 1000 as integer))`;
 export const STARTS_LIMIT = "starts";
 
 /**
- * What starts a Bot's turn without a person: a routine, a card, another Bot's question, or the end
- * of what it waited for in a chat.
+ * What starts a Bot's turn without a person: a routine, a card, another Bot's question, the end of
+ * what it waited for in a chat, or a reply that only announced its next step.
  */
-export const START_KINDS = ["routine", "card", "teammate", "wait"] as const;
+export const START_KINDS = ["routine", "card", "teammate", "wait", "carry"] as const;
 
 /**
  * A limit on work rather than on money, for Bots whose model runs on a plan (ADR-024). The row
@@ -51,7 +51,7 @@ export const unattendedStart = sqliteTable(
     /** Hermes's id of the turn. */
     turn: text("turn").notNull(),
     kind: text("kind", { enum: START_KINDS }).notNull(),
-    /** The routine's or card's id in the Bot's own Hermes, or the wait's; empty for a teammate's question. */
+    /** The routine's or card's id in the Bot's own Hermes, or the wait's or reply's; empty for a teammate's question. */
     workId: text("work_id").default("").notNull(),
     refused: integer("refused", { mode: "boolean" }).default(false).notNull(),
     at: integer("at", { mode: "timestamp_ms" }).default(now).notNull(),
