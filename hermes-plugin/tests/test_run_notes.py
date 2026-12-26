@@ -19,11 +19,11 @@ def execution(late: timedelta | None):
 
 
 class RunNotesTest(unittest.TestCase):
-    def told(self, run, refs=None, earlier=()) -> str:
+    def told(self, run, refs=None, earlier=(), zone=None) -> str:
         with (
             mock.patch("cron.executions.list_executions", return_value=list(earlier)),
             mock.patch("cron.execution_identity.current_cron_execution", return_value=run),
-            mock.patch("cron.jobs.get_job", return_value={"context_from": refs}),
+            mock.patch("cron.jobs.get_job", return_value={"context_from": refs, "timezone": zone}),
         ):
             answer = run_notes.tell(conversation_history=[], turn_id="turn")
         return answer["context"] if answer else ""
@@ -41,6 +41,13 @@ class RunNotesTest(unittest.TestCase):
         self.assertIn("due at 2026-11-27 09:00 (UTC+0000)", text)
         self.assertIn("started at 2026-11-27 15:00", text)
         self.assertIn(run_notes.tell, registrations().hooks["pre_llm_call"])
+
+    def test_a_routine_with_its_own_zone_hears_which_clock_to_write_on(self):
+        with mock.patch("hermes_time.now", return_value=NOW):
+            text = self.told(execution(timedelta(hours=6)), zone="Europe/Berlin")
+        self.assertIn("TZ=Europe/Berlin date", text)
+        self.assertIn("due at 2026-11-27 10:00 (UTC+0100)", text)
+        self.assertIn("started at 2026-11-27 16:00 (UTC+0100)", text)
 
     def test_a_run_after_a_failed_one_hears_what_that_one_sent(self):
         def row(name, status):

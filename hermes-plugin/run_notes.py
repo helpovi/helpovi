@@ -3,6 +3,9 @@
 Hermes starts a time that passed while nothing ran as one run when it can run again, and tells the
 Bot nothing of it. Without this note a reminder that comes six hours late reads as if it were on time.
 
+Hermes says when a run starts on the routine's own clock, while the commands of the run read the
+computer's. Without a note the Bot reports the start on one clock and the end on the other.
+
 A routine that knows its last report gets the newest one Hermes kept above its instruction. Hermes
 keeps the text of a failed run the same way, as "previous run's output".
 
@@ -17,6 +20,7 @@ from . import company, notes, turns
 
 WORK_TAG = "novogent-this-work"
 WAIT_S = 5
+CLOCK_TAG = "novogent-run-clock"
 LATE_TAG = "novogent-late-run"
 LAST_TAG = "novogent-last-report"
 LAST = (
@@ -29,14 +33,34 @@ LAST = (
 LATE = timedelta(minutes=15)
 
 
-def _on_the_clock(at: datetime) -> str:
-    """The moment on the clock Hermes runs this profile by, with its offset."""
+def _own_zone(job_id: str):
+    """The time zone the routine was set in; None for one on the clock of its Hermes."""
+    from cron.jobs import get_job
+    from cron.jobs_time import zone_for_job
+
+    return zone_for_job(get_job(job_id) or {})
+
+
+def clock(zone) -> str:
+    """Which clock a run writes its times on; empty for a routine without a zone of its own."""
+    if zone is None:
+        return ""
+    return (
+        f"This routine is on the clock of {zone.key}, and whoever reads your result may be on another. "
+        "Give every time in it on that one clock, the start and the end alike, and name the zone beside "
+        "the first. Commands, logs and files here can be on yet another clock: read the time now with "
+        f"`TZ={zone.key} date`, and convert any other time before you write it."
+    )
+
+
+def _on_the_clock(at: datetime, zone) -> str:
+    """The moment on the routine's clock, or the one Hermes runs this profile by, with its offset."""
     from hermes_time import now
 
-    return at.astimezone(now().tzinfo).strftime("%Y-%m-%d %H:%M (UTC%z)")
+    return at.astimezone(zone or now().tzinfo).strftime("%Y-%m-%d %H:%M (UTC%z)")
 
 
-def late(execution) -> str:
+def late(execution, zone=None) -> str:
     """What a run that started after its time is told; empty for one on time or off the schedule."""
     if not execution or not execution.scheduled_instant or not execution.started_at:
         return ""
@@ -45,7 +69,8 @@ def late(execution) -> str:
     if started - due < LATE:
         return ""
     return (
-        f"This run is late. It was due at {_on_the_clock(due)} and started at {_on_the_clock(started)}. "
+        f"This run is late. It was due at {_on_the_clock(due, zone)} and started at "
+        f"{_on_the_clock(started, zone)}. "
         "It stands for every time that passed since then. Do the work as of now. When the result is a "
         "reminder or names a time, say first that it comes late and when it was due."
     )
@@ -90,7 +115,7 @@ def from_server(session_id="", turn_id="", **known) -> str:
 
 
 def tell(conversation_history=None, session_id="", turn_id="", **_kwargs):
-    """`pre_llm_call`: the run's lateness, its last report, who checks its card and what was sent."""
+    """`pre_llm_call`: the run's clock and lateness, its last report, who checks its card and what was sent."""
     from cron.execution_identity import current_cron_execution
 
     execution = current_cron_execution()
@@ -99,8 +124,10 @@ def tell(conversation_history=None, session_id="", turn_id="", **_kwargs):
         text = from_server(session_id, turn_id) if run and run["kind"] == "card" else ""
         return notes.due(WORK_TAG, text, conversation_history, turn_id) if text else None
     failed_at = failed_before(execution)
+    zone = _own_zone(execution.job_id)
     told = [
-        (LATE_TAG, late(execution)),
+        (CLOCK_TAG, clock(zone)),
+        (LATE_TAG, late(execution, zone)),
         (LAST_TAG, LAST if knows_last_report(execution.job_id) else ""),
         (WORK_TAG, from_server(session_id, turn_id, failed_at=failed_at) if failed_at else ""),
     ]
