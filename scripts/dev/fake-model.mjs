@@ -180,6 +180,8 @@ const LOOKOUT_CHECK = "[Novogent lookout check]";
 const LOOKOUT_EXPLAIN = "[Novogent lookout explanation]";
 /** The first line of the question for a next message (`packages/api/src/suggestions/prompt.ts`). */
 const NEXT_MESSAGE = "[Novogent next message]";
+/** The first line of what a message settles of the open questions (`packages/api/src/waits/questions.ts`). */
+const OPEN_QUESTIONS = "[Novogent open questions]";
 const LOOKOUT_NOTE =
   "learn: The Bot saved the new draft over the old file, so the earlier version is gone.\ntag: heads_up\nexplain:\n**The earlier draft was replaced**\nThe Bot wrote the new draft into the same file the old one was in, so opening that file now shows only the new text. If you still need the old wording, **ask the Bot to restore the earlier version** before more changes go in.";
 const LOOKOUT_EXPLANATIONS = {
@@ -1179,6 +1181,7 @@ export function decide(body) {
   const asked = textOf(messages.at(-1)?.content);
   if (asked.includes(LOOKOUT_CHECK)) return { text: LOOKOUT_NOTE };
   if (asked.includes(NEXT_MESSAGE)) return { text: "Now send it to the team" };
+  if (asked.includes(OPEN_QUESTIONS)) return { text: "none" };
   if (asked.includes(LOOKOUT_EXPLAIN)) {
     return {
       text: LOOKOUT_EXPLANATIONS[asked.includes("more plainly") ? "simpler" : "detail"],
@@ -1259,6 +1262,12 @@ export function decide(body) {
   // Bot repeats all it was told, so a test sees the value was not among it.
   const secret = /^\[Novogent secret \S+ (done|refused)\]\n([\s\S]+)$/.exec(lastUser);
   if (secret) return { text: `About the secret (${secret[1]}) I was told: ${secret[2]}` };
+  // A person answered a question after its time ran out (packages/api/src/waits/note.ts words that
+  // turn).
+  const late = /^\[Novogent wait \S+ answered[^\n]*\n[\s\S]*?\nThe answer: ([^\n]+)/.exec(
+    lastUser,
+  )?.[1];
+  if (late) return { text: `The late answer is ${late}.` };
   // The link a person started on a scan card ended (packages/api/src/bot-calls.ts words that turn).
   const scanned = /^\[Novogent scan \S+ (done|expired|failed)\]\n([\s\S]+)$/.exec(lastUser);
   if (scanned) return { text: `About the code (${scanned[1]}) I was told: ${scanned[2]}` };

@@ -280,6 +280,61 @@ test("a Bot's request for a secret is a masked card; what is typed is saved from
   }
 });
 
+test("a question nobody answered in time stays open; a late answer from For you starts one turn", async ({
+  page,
+  capture,
+  owner,
+  stack,
+}) => {
+  // Hermes closes the question by itself after 90 seconds.
+  test.setTimeout(420_000);
+  const stamp = Date.now();
+  const { cookies } = await owner.session();
+  const bot = await createBot(
+    stack,
+    {
+      profileName: `asker-${stamp.toString(36)}`,
+      name: `Asker ${stamp}`,
+      hue: 120,
+      role: "",
+      soul: "",
+    },
+    cookies,
+  );
+  try {
+    await openChat(page, bot);
+    await say(page, "Pick a cover [[scenario: question]]");
+    await expect(card(page).getByRole("radiogroup")).toBeVisible({ timeout: 60_000 });
+    const open = (on: Page) => on.locator("[data-open-question]");
+    await expect(open(page), "the Bot goes on, and the question stays").toBeVisible({
+      timeout: 180_000,
+    });
+    await expect(
+      log(page).locator("article").filter({ hasText: "You picked: nothing." }),
+    ).toBeVisible({ timeout: 60_000 });
+    await capture("chat-question-open", async (each) => {
+      await openChat(each, bot);
+      await expect(open(each)).toBeVisible({ timeout: 60_000 });
+    });
+
+    await page.goto("/waiting");
+    const row = page
+      .locator('[data-waits="question"][data-open]')
+      .filter({ hasText: `Asker ${stamp}` });
+    await row.getByRole("link").click({ timeout: 60_000 });
+    await page.getByRole("radio", { name: "Slate" }).click({ timeout: 60_000 });
+    await expect(row).toHaveCount(0, { timeout: 60_000 });
+
+    await openChat(page, bot);
+    await expect(open(page)).toHaveCount(0);
+    const used = log(page).locator("article").filter({ hasText: "The late answer is" });
+    await expect(used).toContainText("Slate", { timeout: 120_000 });
+    await expect(log(page).locator('[data-wake="wait"]')).toHaveCount(1);
+  } finally {
+    await rpc(stack, "botAdmin/delete", { botId: bot }, cookies, 300_000).catch(() => undefined);
+  }
+});
+
 /** An oRPC answer as the RPC link reads it. */
 const answer = (route: Route, json: unknown) =>
   route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ json }) });
