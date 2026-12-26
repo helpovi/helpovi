@@ -133,3 +133,13 @@ export const botLink = sqliteTable(
     check("bot_link_two_bots", sql`${table.fromBot} <> ${table.toBot}`),
   ],
 );
+
+/**
+ * Since when a Bot that works in a container has a browser whose scripts run on the server while
+ * people who are no owners may write to it or give it work. The row goes once that ends, so the next
+ * time is a new one the owners are told of.
+ */
+export const openBrowser = sqliteTable("open_browser", {
+  botId: text("bot_id").primaryKey(),
+  since: integer("since", { mode: "timestamp_ms" }).default(now).notNull(),
+});
