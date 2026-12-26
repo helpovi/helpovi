@@ -58,6 +58,7 @@ export function RunDetail({
       ? t("chat.run.took", { duration: duration((run.endedAt - run.startedAt) / 1000) })
       : null;
   const late = run ? says.late(run) : null;
+  const wentOn = run ? says.wentOn(run) : null;
   const output = run?.output ?? text;
   return (
     <article
@@ -76,6 +77,7 @@ export function RunDetail({
             : botName}
           {took ? ` · ${took}` : null}
           {late ? ` · ${late}` : null}
+          {wentOn ? ` · ${wentOn}` : null}
           {run ? <RunCost run={run} /> : null}
         </p>
       </header>

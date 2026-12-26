@@ -6,7 +6,7 @@ import { useRoutineWords } from "./routines.ts";
 
 type Run = Pick<
   RoutineRun,
-  "outcome" | "startedAt" | "reason" | "refused" | "dueAt" | "times" | "source"
+  "outcome" | "startedAt" | "reason" | "refused" | "dueAt" | "times" | "source" | "wentOn"
 >;
 
 const MINUTE_MS = 60_000;
@@ -69,6 +69,8 @@ export function useRunWords() {
           return null;
       }
     },
+    /** That the server started it, because the run before only announced its next step. */
+    wentOn: (run: Run): string | null => (run.wentOn ? t("routines.runs.wentOn") : null),
     /** "Ran 6 hours late", for a run that started well after its time. */
     late: (run: Run): string | null => {
       if (run.outcome === "missed" || run.dueAt === undefined || run.startedAt === null)

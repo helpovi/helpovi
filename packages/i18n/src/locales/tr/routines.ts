@@ -690,6 +690,7 @@ export const routines: Catalog["routines"] = {
     missedSince_one: "Çalışmadı, sunucu ya da rutin kapalıydı ({{when}})",
     missedSince_other: "Çalışmadı, sunucu ya da rutin kapalıydı ({{count}} kez, ilki {{when}})",
     stopped: "Bitmeden durduruldu",
+    wentOn: "Önceki çalışmaya devam etti",
     undelivered: "Sonucu var ama gitmesi gereken her yere ulaşmadı.",
     lateMinutes_one: "{{count}} dakika geç çalıştı",
     lateMinutes_other: "{{count}} dakika geç çalıştı",

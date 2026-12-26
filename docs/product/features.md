@@ -5,7 +5,7 @@ What Novogent does today, area by area. The [feature status](feature-status.md) 
 ## Talk to your Bots
 
 - **A roster like a contact list.** A Bot's face shows whether it is working, waiting for you or idle, next to what it is doing now and what it spent this month.
-- **One chat per Bot, with topics beside it.** Attach files, stop a reply, edit and send again. A message sent while the Bot works can change its course now, join at its next step or wait for the reply. A reply that a usage limit stops goes on by itself once the limit ends, and one that a restart cuts off goes on once Hermes is back. A Bot that only says what it does next and stops is sent on by itself, twice at most.
+- **One chat per Bot, with topics beside it.** Attach files, stop a reply, edit and send again. A message sent while the Bot works can change its course now, join at its next step or wait for the reply. A reply that a usage limit stops goes on by itself once the limit ends, and one that a restart cuts off goes on once Hermes is back. A Bot that only says what it does next and stops is sent on by itself, twice at most, and a routine's run that does so gets one further run.
 - **Show your Bot what you see.** The desktop app takes a part of the screen or one window over any program. Mark what matters, blur what is private, and send it with your message.
 - **See the work.** The plan, each step and command, the files a Bot changed with a way to restore them, and a record of every tool it used.
 - **Questions instead of guesses.** A Bot asks for permission, offers choices as buttons, and asks for a password or key that you type on your own device, never into its chat. A question you miss stays open for 14 days: the Bot goes on with the rest and uses your answer when it comes.

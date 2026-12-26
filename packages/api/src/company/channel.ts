@@ -3,6 +3,7 @@ import { nativeCard, workerCardId } from "./company-board";
 import { checkNote, endCard, endCardArgs } from "./card-checks";
 import { returnNote } from "./card-returns";
 import { claimsDesk } from "../claims/desk";
+import { runBefore } from "../carry-on/run-note";
 import { claimsNote } from "../claims/note";
 import { cardSendsNote, routineSendsNote, type SendWork } from "./earlier-sends";
 import { requireApart } from "./apart";
@@ -742,10 +743,18 @@ async function runTool(
       });
       if (run.kind === "routine") {
         const { failed_at: failedAt } = call.args;
+        const work = { botId: profile, routineId: run.id, session: own };
+        const before = runBefore(options.db, work).catch(() => null);
+        const sends = before.then((went) => {
+          const since = failedAt ?? went?.startedAt;
+          const attempt = { failedAt: since ?? 0, session: own };
+          return since ? routineSendsNote(options.db, run.id, attempt) : "";
+        });
         return noted(
           line({ kind: "routine", routineId: run.id }),
           claimsNote(options.db, { kind: "routine", botId: profile, id: run.id, session: own }),
-          ...(failedAt ? [routineSendsNote(options.db, run.id, { failedAt, session: own })] : []),
+          before.then((went) => went?.text ?? ""),
+          sends,
         );
       }
       const id = await workerCardId(options, profile, run.id);

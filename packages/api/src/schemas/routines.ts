@@ -356,6 +356,8 @@ export const routineRunSchema = z.object({
   decisions: z.array(runDecisionSchema).default([]),
   /** What its output says was done; absent when it claims nothing. */
   claims: z.array(claimSchema).optional(),
+  /** The server started it, because the run before only announced its next step. */
+  wentOn: z.literal(true).optional(),
 });
 export type RoutineRun = z.infer<typeof routineRunSchema>;
 

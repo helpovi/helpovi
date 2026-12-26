@@ -144,6 +144,7 @@ function RunRow({
   const look = LOOK[run.outcome];
   const status = bot ? says.status(run) : null;
   const line = [
+    says.wentOn(run),
     // Its status word already says all there is of a run under way or without a result.
     run.output
       ? readableLine(run.output)

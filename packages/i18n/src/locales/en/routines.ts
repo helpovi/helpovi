@@ -689,6 +689,7 @@ export const routines = {
     missedSince_other:
       "Did not run, the server or the routine was off ({{count}} times since {{when}})",
     stopped: "Stopped before it finished",
+    wentOn: "Went on with the run before",
     undelivered: "It has a result, which didn’t reach everywhere it goes.",
     lateMinutes_one: "Ran {{count}} minute late",
     lateMinutes_other: "Ran {{count}} minutes late",

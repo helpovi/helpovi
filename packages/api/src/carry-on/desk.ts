@@ -30,7 +30,7 @@ const RESTART_ATTEMPTS = 2;
 /** The times one message's reply goes on by itself after it only announced its next step. */
 const FOLLOW_UPS = 2;
 /** How long it is kept that a Bot had to go on. */
-const WENT_ON_MS = 90 * DAY_MS;
+export const WENT_ON_MS = 90 * DAY_MS;
 /** A reply cut off longer ago than this goes on only when a person says so. */
 const RECENT_MS = 15 * 60_000;
 /** The pause before a reply that was cut off goes on, in which a person can still stop it. */

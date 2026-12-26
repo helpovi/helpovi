@@ -3,6 +3,7 @@ import { routineReport } from "@novogent/db/schema/routines";
 import { and, eq, inArray } from "drizzle-orm";
 
 import { standingBehind, type Asker } from "../access/authority";
+import { runFollower } from "../carry-on/runs";
 import { claimsDesk } from "../claims/desk";
 import { listRoutines, toRun } from "../routers/routines";
 import type { ReportVerdict, Routine } from "../schemas/routines";
@@ -247,6 +248,7 @@ export function followRoutineReports(source: CompanySource, log: (line: string) 
   let next = 0;
   const lateLooks = new Map<string, number>();
   const claims = claimsDesk(source);
+  const announced = runFollower(source);
   return async (now = Date.now()) => {
     if (now < next) return;
     next = now + LOOK_EVERY_MS;
@@ -261,6 +263,11 @@ export function followRoutineReports(source: CompanySource, log: (line: string) 
         .lookAtRun(routine, now)
         .catch((error: unknown) =>
           log(`company: the claims of the routine ${routine.id} were not read (${String(error)})`),
+        );
+      void announced
+        .look(routine, now)
+        .catch((error: unknown) =>
+          log(`company: the routine ${routine.id} was not sent on (${String(error)})`),
         );
       if (routine.status !== "on" && !row) continue;
       const { nextRunAt } = routine;

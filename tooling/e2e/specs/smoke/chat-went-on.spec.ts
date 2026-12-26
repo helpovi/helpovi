@@ -64,6 +64,51 @@ test("a reply that only announced its next step goes on by itself, a question do
   }
 });
 
+test("a routine's run that only announced its next step gets one further run", async ({
+  page,
+  owner,
+  stack,
+}) => {
+  const { cookies } = await owner.session();
+  const botId = fixtures.ada;
+  const { id: routineId } = (await rpc(
+    stack,
+    "routines/create",
+    {
+      botId,
+      name: `Went on ${randomBytes(3).toString("hex")}`,
+      when: { kind: "time", hour: 3, minute: 15, days: [1] },
+      from: { kind: "own", instruction: "[[scenario: say I am starting the report now.]]" },
+    },
+    cookies,
+    60_000,
+  )) as { id: string };
+  try {
+    await rpc(stack, "routines/runNow", { botId, routineId }, cookies, 60_000);
+    const runs = async () =>
+      (await rpc(stack, "routines/runs", { botId, routineId }, cookies)) as {
+        endedAt: number | null;
+        wentOn?: true;
+      }[];
+    // The server looks at every routine once a minute.
+    await expect
+      .poll(async () => (await runs()).filter((run) => run.endedAt !== null).length, {
+        timeout: 210_000,
+      })
+      .toBe(2);
+    expect((await runs()).map((run) => run.wentOn ?? false)).toEqual([true, false]);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/bots/${botId}/routines/${routineId}`);
+    await expect(
+      page.getByText(/Went on with the run before|Önceki çalışmaya devam etti/).first(),
+    ).toBeVisible({
+      timeout: 60_000,
+    });
+  } finally {
+    await rpc(stack, "routines/remove", { botId, routineId }, cookies).catch(() => undefined);
+  }
+});
+
 test("after the second time the chat says it stopped and offers to go on", async ({
   page,
   capture,
