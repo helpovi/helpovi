@@ -5,10 +5,11 @@ import { botAction } from "@novogent/db/schema/actions";
 import { wentOn } from "@novogent/db/schema/carry-on";
 import { and, eq, gt, lt } from "drizzle-orm";
 
+import { RUN_SETTLED_MS } from "../claims/desk";
 import { runReplyEndAction, runRoutineAction } from "../company/ability-dispatch";
 import { budgetDesk } from "../company/budget";
 import type { CompanySource } from "../company/installations";
-import { toRun } from "../routers/routines";
+import { toRoutine, toRun } from "../routers/routines";
 import { withDecisions } from "../routines/results";
 import type { Routine, RoutineRun } from "../schemas/routines";
 import { SHORT_MAX, type ReplyEndResult } from "./actions";
@@ -22,8 +23,6 @@ import { APART_MS } from "./run-note";
 const MINUTE_MS = 60_000;
 /** A run that ended longer ago is not followed. */
 const FRESH_MS = 15 * MINUTE_MS;
-/** The plugin sends its records of the calls a moment after the run. */
-const RECORDS_MS = 10_000;
 const SAID_MAX = 2000;
 
 type FollowedRoutine = Pick<
@@ -48,6 +47,10 @@ export interface RunSources {
   canStart(botId: string): Promise<boolean>;
   /** Whether the run stopped at an announcement, and the open steps of its plan. */
   ended(botId: string, run: { run: string; text: string; short: boolean }): Promise<ReplyEndResult>;
+  /** The routine as it stands now; null when it cannot be read. */
+  current(
+    routine: Pick<Routine, "botId" | "id">,
+  ): Promise<Pick<Routine, "status" | "running" | "lastRun"> | null>;
   /** Runs the routine once more, with the rights and under the limits of any run. */
   start(routine: Pick<Routine, "botId" | "id">): Promise<void>;
 }
@@ -83,7 +86,7 @@ export class RunFollower {
     const key = `${botId}/${id}`;
     if (this.looked.get(key) === String(lastRun.at)) return;
     const run = await this.sources.newest(routine);
-    if (run && (!run.startedAt || !run.endedAt || now - run.endedAt < RECORDS_MS)) return;
+    if (run && (!run.startedAt || !run.endedAt || now - run.endedAt < RUN_SETTLED_MS)) return;
     this.looked.set(key, String(lastRun.at));
     const { startedAt, endedAt, output } = run ?? {};
     if (!run || !startedAt || !endedAt) return;
@@ -112,6 +115,10 @@ export class RunFollower {
       short: output.length <= SHORT_MAX,
     });
     if (goesOn !== true) return;
+    // Hermes's "run now" turns a paused routine on, and the model may have taken a minute.
+    const still = await this.sources.current(routine);
+    if (still?.status !== "on" || still.running || still.lastRun?.at !== lastRun.at) return;
+    if (!(await this.sources.canStart(botId))) return;
     // Kept before the start: an uncertain start is not made a second time.
     const [kept] = await db
       .insert(wentOn)
@@ -151,8 +158,13 @@ export function runFollower({ db, hermes, installations }: CompanySource): RunFo
     },
     canStart: (botId) => budgetDesk(source).canStart(botId),
     ended: (botId, run) => runReplyEndAction(source, botId, { op: "run", ...run }),
+    async current({ botId, id }) {
+      const reply = await runRoutineAction(source, botId, { op: "get", routineId: id });
+      return reply.op === "get" ? toRoutine(botId, reply.value.job) : null;
+    },
     async start({ botId, id }) {
-      await runRoutineAction(source, botId, { op: "runNow", routineId: id });
+      const reply = await runRoutineAction(source, botId, { op: "runNow", routineId: id });
+      if (reply.op === "error") throw new Error(reply.reason || reply.code);
     },
   });
   followers.set(db, follower);

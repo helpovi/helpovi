@@ -30,7 +30,7 @@ const PRUNE_EVERY_MS = 60 * 60 * 1000;
 /** The plugin sends its records a moment after the calls; waits before each look for the rest. */
 const RECORDS_AFTER_MS = [2000, 8000, 20_000] as const;
 /** The last records of a run may arrive after its end is known; an earlier look waits for the next. */
-const RUN_SETTLED_MS = 30_000;
+export const RUN_SETTLED_MS = 30_000;
 /** A run that ended longer ago is not looked at. */
 const RUN_FRESH_MS = 60 * 60 * 1000;
 const RUN_BROUGHT: ReadonlySet<RoutineRun["outcome"]> = new Set(["ok", "cut", "undelivered"]);

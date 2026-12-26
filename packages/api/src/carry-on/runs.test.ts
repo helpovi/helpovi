@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
 import { botAction } from "@novogent/db/schema/actions";
+import { wentOn } from "@novogent/db/schema/carry-on";
 import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
 
 import type { RoutineRun } from "../schemas/routines";
@@ -15,6 +16,8 @@ let store: TestDatabase;
 let run: RoutineRun;
 let goesOn: boolean | null;
 let started: number;
+/** Whether the routine is still on once the model answered. */
+let status: "on" | "paused";
 let follower: RunFollower;
 
 const runAt = (id: string, endedAt: number, output: string): RoutineRun => ({
@@ -30,7 +33,7 @@ const runAt = (id: string, endedAt: number, output: string): RoutineRun => ({
 const routine = () => ({
   botId: "ada",
   id: "job1",
-  status: "on" as const,
+  status,
   running: false,
   lastRun: { at: run.endedAt ?? 0, outcome: "ok" as const },
   reportsTo: null,
@@ -43,11 +46,13 @@ beforeEach(() => {
   store = createTestDatabase();
   goesOn = true;
   started = 0;
+  status = "on";
   follower = new RunFollower({
     db: store.db,
     newest: async () => run,
     canStart: async () => true,
     ended: async () => ({ goesOn, open: ["Write the summary"] }),
+    current: async () => routine(),
     start: async () => void (started += 1),
   });
 });
@@ -98,4 +103,13 @@ test("a finished run, a question and work handed over start nothing", async () =
   });
   await follower.look(routine(), NOW + 3 * MINUTE);
   assert.equal(started, 0);
+});
+
+test("a routine a person paused while the model was asked is not run again", async () => {
+  run = runAt("run-1", NOW, "Şimdi raporu hazırlıyorum.");
+  const seen = routine();
+  status = "paused";
+  await follower.look(seen, NOW + MINUTE);
+  assert.equal(started, 0);
+  assert.equal((await store.db.select().from(wentOn)).length, 0);
 });
