@@ -950,7 +950,7 @@ export const settings: Catalog["settings"] = {
       },
       botMail: {
         title: "Bot’una e-posta ilet",
-        body: "Bot’un sayfasından ona bir e-posta adresi ver, sonra üzerinde çalışacağı e-postaları oraya ilet. Yazdığın adresleri bir kez onayla.",
+        body: "Bir sahip, Bot’un sayfasından ona bir posta kutusu bağlar. Sonra üzerinde çalışacağı e-postaları oraya ilet. Yazdığın adresleri bir kez onayla.",
       },
       meetingNotes: {
         title: "Görüşmede notları Bot’un tutsun",

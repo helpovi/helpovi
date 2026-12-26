@@ -948,7 +948,7 @@ export const settings = {
       },
       botMail: {
         title: "Forward mail to a Bot",
-        body: "Give a Bot its own mail address on its page, then forward it what it should work on. Confirm once the addresses you write from.",
+        body: "An owner connects a mailbox to a Bot on the Bot’s page. Then forward it what it should work on. Confirm once the addresses you write from.",
       },
       meetingNotes: {
         title: "Let a Bot take notes in a call",
