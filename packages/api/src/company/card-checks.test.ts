@@ -71,7 +71,16 @@ test("a missed line sends the card back once, and it passes on the second round 
   assert.equal((await end(bora, "complete")).allowed, false, "an open line is not accepted");
   assert.deepEqual(await end(bora, "changes"), { allowed: true });
   work.sendBack(id, "The file is empty");
-  assert.match(await checkNote(source, id), /The file opens: It is empty/);
+  const returned = await checkNote(source, id);
+  assert.match(returned, /The file opens: It is empty/);
+  assert.match(returned, /Where it is wrong, change nothing there and answer it with the proof/);
+  work.handToReview(id, "bora", "The file is not empty: 12 rows");
+  work.start(id);
+  assert.match(
+    await checkNote(source, id),
+    /proof that it was wrong, open that proof and judge it/,
+  );
+  work.sendBack(id, "The file is empty");
 
   const second = await round(true);
   assert.deepEqual([second.round, second.passed], [2, true]);

@@ -1,6 +1,7 @@
 import { runTeammateAction } from "./ability-dispatch";
 import { nativeCard, workerCardId } from "./company-board";
 import { checkNote, endCard, endCardArgs } from "./card-checks";
+import { returnNote } from "./card-returns";
 import { cardSendsNote, routineSendsNote, type SendWork } from "./earlier-sends";
 import { requireApart } from "./apart";
 import { splitBody } from "./done-when";
@@ -744,6 +745,7 @@ async function runTool(
         line({ kind: "card", cardId: id, handling, checking }),
         changeNote(options.db, id),
         checkNote(options, id),
+        returnNote(options.db, { id, detail }),
         cardSendsNote(options.db, { id, detail }, own),
       );
     }

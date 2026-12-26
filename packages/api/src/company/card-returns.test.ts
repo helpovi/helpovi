@@ -3,7 +3,7 @@ import { test, type TestContext } from "node:test";
 
 import { testAccess, testPerson } from "../access/access.fixtures";
 import { CardRefused } from "./board";
-import { restartsOf, sendBack, undoSendBack } from "./card-returns";
+import { restartsOf, returnNote, sendBack, undoSendBack } from "./card-returns";
 import { verdictsOf } from "./checks";
 import { companyCard, createCompanyCard } from "./company-board";
 import { reviewBoard } from "./review-board.fixtures";
@@ -47,13 +47,16 @@ test("sending back the first of three linked cards names the other two before an
 });
 
 test("the Bot reads what is wrong, and Undo puts the finished cards back with their results", async (t) => {
-  const { source, db, ada, numbers, proposal, invoice, statusOf } = await chain(t);
+  const { source, db, ada, numbers, proposal, invoice, statusOf, detail } = await chain(t);
+  const note = () => returnNote(db, { id: numbers, detail: detail(numbers) });
+  assert.equal(await note(), "", "work nobody sent back");
   const back = await sendBack(source, { id: numbers, reason: "A total is wrong" }, BY);
   assert.equal(back.status, "ready");
   assert.deepEqual(
     back.comments.map(({ author, text }) => [author, text]),
     [["Mert", "A total is wrong"]],
   );
+  assert.match(await note(), /Where it is wrong, change nothing there .* their wish: do it\./);
   assert.deepEqual([numbers, proposal, invoice].map(statusOf), ["ready", "todo", "todo"]);
   const [kept] = await verdictsOf(db, numbers);
   assert.deepEqual([kept?.makerBotId, kept?.byKind, kept?.round], [ada, "person", 0]);
@@ -61,6 +64,7 @@ test("the Bot reads what is wrong, and Undo puts the finished cards back with th
   const undone = await undoSendBack(source, numbers, "Mert");
   assert.deepEqual([undone.card.status, undone.left], ["done", 0]);
   assert.equal(statusOf(proposal), "done");
+  assert.equal(await note(), "", "a return taken back asks for nothing");
   assert.equal((await companyCard(source, proposal)).result, `Result of ${proposal}`);
   await assert.rejects(undoSendBack(source, numbers, "Mert"), CardRefused, "only once");
 });

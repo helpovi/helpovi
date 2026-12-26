@@ -127,6 +127,10 @@ function nextStep({ passed, round }: Pick<VerdictRow, "passed" | "round">): stri
   return 'This was the third check in a row with an open line, so a person decides now. Do not send the card back again. Call kanban_block now with kind needs_input. Say in the reason, in the language of the card, what stands ready and which points are open, and then ask one question on what to do, in the form "Ask on a card" of the guide\'s references/work.md gives, with your own suggestion as the recommended choice.';
 }
 
+/** How a Bot takes work that came back: an objection is a claim, and right work stays as it is. */
+export const TEST_FIRST =
+  "Compare each point with the work and its sources first. Where it is right, repair it. Where it is wrong, change nothing there and answer it with the proof in your summary.";
+
 /** What a Bot is told at the start of its run on a card another Bot checks; empty for other cards. */
 export async function checkNote(source: CompanySource, cardId: string): Promise<string> {
   const checked = await checkedCard(source, cardId);
@@ -140,6 +144,11 @@ export async function checkNote(source: CompanySource, cardId: string): Promise<
       "You check this card. Another Bot did the work, and its result is in the card's earlier attempts. This is no review of code unless the work is code, whatever a skill you hold says about reviews.",
       "Open what the work made: the files, links and records themselves, not only what is said about them. Judge each line on its own. A line that is partly met, or that nothing shows, is not met.",
       "Change nothing in the work and send nothing.",
+      ...(last && !last.passed
+        ? [
+            "This work came back before. When its Bot answers a point with proof that it was wrong, open that proof and judge it. Where it holds, the point is settled and does not leave a line open.",
+          ]
+        : []),
       howToReport(card),
       standing,
     ].join("\n\n");
@@ -150,7 +159,7 @@ export async function checkNote(source: CompanySource, cardId: string): Promise<
     profile ? handOffTo(profile) : NOBODY_CHECKS,
     ...(open
       ? [
-          `The last check left these points open:\n${open}\nFinish them, keep what was accepted, and hand the card to the check again.`,
+          `The last check left these points open:\n${open}\n${TEST_FIRST} Keep what was accepted, and hand the card to the check again.`,
         ]
       : []),
     standing,

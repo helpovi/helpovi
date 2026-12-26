@@ -1,4 +1,6 @@
+import type { Database } from "@novogent/db";
 import { cardVerdict, type RestartedCard } from "@novogent/db/schema/checks";
+import { kanban } from "@novogent/hermes";
 import { eq } from "drizzle-orm";
 
 import type { Asker } from "../access/authority";
@@ -7,6 +9,7 @@ import type { CallerActor } from "../index";
 import type { CardView, Restarts } from "../schemas/board";
 import { activeBinding } from "./bindings";
 import { CardRefused, stepBefore } from "./board";
+import { TEST_FIRST } from "./card-checks";
 import { addVerdict, lastVerdict, verdictsOf } from "./checks";
 import {
   boardValue,
@@ -124,6 +127,24 @@ export function sendBack(
     });
     return refreshed(source, id, home, true);
   });
+}
+
+/**
+ * How the run after a return reads the comment that sent the work back; empty for any other run. It
+ * is told apart from that comment, which people read as the words of whoever wrote it.
+ */
+export async function returnNote(
+  db: Database,
+  { id, detail }: { id: string; detail: kanban.CardDetail },
+): Promise<string> {
+  const last = lastVerdict(await verdictsOf(db, id));
+  if (!last || last.round !== 0 || kanban.reviewSince(detail) !== null) return "";
+  const finished = detail.runs?.some(
+    ({ outcome, ended_at }) =>
+      outcome === "completed" && (ended_at ?? 0) * 1000 > last.at.getTime(),
+  );
+  if (finished) return "";
+  return `This finished work was sent back at ${last.at.toISOString()}, and a comment on the card says why. ${TEST_FIRST} That is for statements of fact. Where a person asks for something different, that is their wish: do it.`;
 }
 
 /** Puts a card back to done with the result it had. Hermes ends the run of a Bot already on it. */
