@@ -27,6 +27,8 @@ A Bot with a `role`, such as `sales@1.0.0`, takes every field you leave out of i
 
 ## Change it
 
+Read and edit the plan's files with your own file tools (`read_file`, `patch`, `write_file`), part by part: `template.json` is often too long for `files.readText`, whose cut answer cannot be saved back. A long file is no reason to start an empty plan, which loses the template's records and tested skills.
+
 Change only what this workspace needs. What you leave alone is tested and stays word for word. Each Bot, goal, routine, skill and view, and the policy, says in `mark` what to do with it:
 
 - `keep`: leave it as it is, unless the owner said something against it.
