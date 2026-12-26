@@ -3,6 +3,8 @@ import { nativeCard, workerCardId } from "./company-board";
 import { checkNote, endCard, endCardArgs } from "./card-checks";
 import { cardSendsNote, routineSendsNote, type SendWork } from "./earlier-sends";
 import { requireApart } from "./apart";
+import { splitBody } from "./done-when";
+import { runLine, type LineOf } from "./run-line";
 import { currentAuthority, publicationPending } from "./delivery";
 import { isAsked, submissionAt, tieTurn, turnPerson, type TurnMoment } from "./turn";
 import {
@@ -46,8 +48,9 @@ import { lookRaising } from "./looks";
 import { botIdOf, companyBot, discoverBots } from "./identity";
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { readFile, stat, unlink, utimes } from "node:fs/promises";
+import { setTimeout } from "node:timers/promises";
 
-import { company, teammates, type HermesHub } from "@novogent/hermes";
+import { company, kanban, teammates, type HermesHub } from "@novogent/hermes";
 import type { CallSession } from "@novogent/memory";
 import { z } from "zod";
 
@@ -240,6 +243,8 @@ const CHECK_MS = 5_000;
  * a restart of the machine the pid in the file can name another process.
  */
 const STALE_MS = 30_000;
+/** How long the first line of a run's note may take; it reads the routine from its Hermes. */
+const RUN_LINE_MS = 3_000;
 
 /**
  * Opens the plugin's channel to this server: `server.json` with its loopback address, a new token
@@ -714,22 +719,33 @@ async function runTool(
     case "run_note": {
       const { run } = input;
       const own = input.session ?? null;
-      if (run?.kind === "routine") {
+      if (!run) return { text: "" };
+      // The plugin waits five seconds for the whole note, and what was sent before must reach it.
+      const line = (of: LineOf) =>
+        Promise.race([
+          caller().then((asking) => runLine(options, asking, of)),
+          setTimeout(RUN_LINE_MS, "", { ref: false }),
+        ]).catch(() => "");
+      const noted = async (...parts: Promise<string>[]) => ({
+        text: (await Promise.all(parts)).filter(Boolean).join("\n\n"),
+      });
+      if (run.kind === "routine") {
         const { failed_at: failedAt } = call.args;
-        if (!failedAt) return { text: "" };
-        return {
-          text: await routineSendsNote(options.db, run.id, { failedAt, session: own }),
-        };
+        return noted(
+          line({ kind: "routine", routineId: run.id }),
+          ...(failedAt ? [routineSendsNote(options.db, run.id, { failedAt, session: own })] : []),
+        );
       }
-      if (run?.kind !== "card") return { text: "" };
       const id = await workerCardId(options, profile, run.id);
       const { detail } = await nativeCard(options, id);
-      const told = await Promise.all([
+      const { handling } = splitBody(detail.task.body ?? "");
+      const checking = kanban.reviewSince(detail) !== null;
+      return noted(
+        line({ kind: "card", cardId: id, handling, checking }),
         changeNote(options.db, id),
         checkNote(options, id),
         cardSendsNote(options.db, { id, detail }, own),
-      ]);
-      return { text: told.filter(Boolean).join("\n\n") };
+      );
     }
     case "end_card":
       return endCard(options, profile, input.run, call.args);

@@ -122,21 +122,32 @@ export const sentAtOnce = (row: Pick<Row, "data" | "createdAt" | "settledAt">): 
   row.settledAt?.getTime() === row.createdAt.getTime();
 
 /**
- * The permission under which the Bot may send in every one of `ways` without asking, or null. It
- * holds while whoever gave it still manages the Bot and could answer its drafts.
+ * Each way the Bot may send in without asking and the permission for it, of `among` alone when it is
+ * given. One holds while whoever gave it still manages the Bot and could answer its drafts.
  */
+export async function sendPermissions(
+  db: Database,
+  botId: string,
+  among?: readonly string[],
+): Promise<Map<string, string>> {
+  const under = new Map<string, string>();
+  for (const row of await standingRows(db, botId, "draft")) {
+    const ways = waysOf(row);
+    if (among && !ways.some((way) => among.includes(way))) continue;
+    if (!(await giverStands(db, row))) continue;
+    for (const way of ways) if (!under.has(way)) under.set(way, row.id);
+  }
+  return under;
+}
+
+/** The permission under which the Bot may send in every one of `ways` without asking, or null. */
 export async function standingSend(
   db: Database,
   botId: string,
   ways: readonly string[],
 ): Promise<string | null> {
   if (ways.length === 0) return null;
-  const rows = await standingRows(db, botId, "draft");
-  const under = new Map<string, string>();
-  for (const row of rows) {
-    if (!waysOf(row).some((way) => ways.includes(way)) || !(await giverStands(db, row))) continue;
-    for (const way of waysOf(row)) if (!under.has(way)) under.set(way, row.id);
-  }
+  const under = await sendPermissions(db, botId, ways);
   return ways.every((way) => under.has(way)) ? (under.get(ways[0] ?? "") ?? null) : null;
 }
 

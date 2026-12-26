@@ -1,5 +1,6 @@
 """What a routine's run is told about itself, from the identity Hermes gives a run."""
 
+import contextlib
 import unittest
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
@@ -19,8 +20,16 @@ def execution(late: timedelta | None):
 
 
 class RunNotesTest(unittest.TestCase):
-    def told(self, run, refs=None, earlier=(), zone=None) -> str:
+    def told(self, run, refs=None, earlier=(), zone=None, known="") -> str:
+        """The notes of a run. The server answers ``known``, or as a test set it up when that is None."""
+        server = {"ok": True, "result": {"text": known}}
+        answers = (
+            mock.patch.object(run_notes.company, "call_server", return_value=server)
+            if known is not None
+            else contextlib.nullcontext()
+        )
         with (
+            answers,
             mock.patch("cron.executions.list_executions", return_value=list(earlier)),
             mock.patch("cron.execution_identity.current_cron_execution", return_value=run),
             mock.patch("cron.jobs.get_job", return_value={"context_from": refs, "timezone": zone}),
@@ -60,12 +69,12 @@ class RunNotesTest(unittest.TestCase):
         ):
             server.return_value = {"ok": True, "result": {"text": "Already sent."}}
             on_time = execution(timedelta(0))
-            told = self.told(on_time, earlier=[now, row("slot", "missed"), row("last", "failed")])
+            earlier = [now, row("slot", "missed"), row("last", "failed")]
+            told = self.told(on_time, earlier=earlier, known=None)
             self.assertIn("Already sent.", told)
             self.assertEqual(server.call_args.args[3], {"failed_at": int(NOW.timestamp() * 1000)})
-            server.reset_mock()
-            self.assertEqual(self.told(on_time, earlier=[now, row("last", "completed")]), "")
-            server.assert_not_called()
+            self.told(on_time, earlier=[now, row("last", "completed")], known=None)
+            self.assertEqual(server.call_args.args[3], {})
 
     def test_the_run_of_a_card_hears_what_the_server_knows_of_it(self):
         card = {"kind": "card", "id": "t_1"}
@@ -74,12 +83,18 @@ class RunNotesTest(unittest.TestCase):
             mock.patch.object(run_notes.company, "call_server") as server,
         ):
             server.return_value = {"ok": True, "result": {"text": "Bora checks this card."}}
-            self.assertIn("Bora checks this card.", self.told(None))
+            self.assertIn("Bora checks this card.", self.told(None, known=None))
             self.assertEqual((server.call_args.args[1], server.call_args.kwargs["run"]), ("run_note", card))
             for answer in ({"ok": True, "result": {"text": ""}}, {"ok": False, "error": "away"}):
                 server.return_value = answer
-                self.assertEqual(self.told(None), "")
+                self.assertEqual(self.told(None, known=None), "")
 
-    def test_a_run_on_time_by_hand_or_outside_a_routine_hears_nothing(self):
+    def test_every_run_of_a_routine_hears_first_who_it_runs_for(self):
+        with mock.patch("hermes_time.now", return_value=NOW):
+            late = self.told(execution(timedelta(hours=6)), known="This routine runs for Mert.")
+        self.assertLess(late.index("runs for Mert"), late.index("This run is late"))
+        self.assertIn("runs for Mert", self.told(execution(None), known="This routine runs for Mert."))
+
+    def test_a_run_the_server_says_nothing_of_or_outside_a_routine_hears_nothing(self):
         for run in (execution(timedelta(minutes=2)), execution(None), None):
             self.assertEqual(self.told(run), "")

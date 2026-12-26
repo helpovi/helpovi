@@ -120,6 +120,15 @@ export async function authorityOf(db: Database, work: Work): Promise<string | nu
   return found === undefined ? undefined : askerId(found);
 }
 
+/** When whose rights `work` runs with was last recorded; null when it never was. */
+export async function authoritySince(db: Database, work: Work): Promise<Date | null> {
+  const [row] = await db
+    .select({ at: workAuthority.updatedAt })
+    .from(workAuthority)
+    .where(eq(workAuthority.work, keyOf(work)));
+  return row?.at ?? null;
+}
+
 /** `userId` behind a card that goes on with its earlier words, which keep the mark they had. */
 export async function keepingMark(db: Database, work: Work, userId: string | null): Promise<Asker> {
   const before = await standingBehind(db, work);

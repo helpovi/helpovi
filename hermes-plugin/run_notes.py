@@ -9,6 +9,9 @@ computer's. Without a note the Bot reports the start on one clock and the end on
 A routine that knows its last report gets the newest one Hermes kept above its instruction. Hermes
 keeps the text of a failed run the same way, as "previous run's output".
 
+The Novogent server knows who a card or a routine runs for, what their request covers and what still
+goes to a person. It says so first, so that work nobody watches does not stop to ask for what it has.
+
 The Novogent server knows who checks a card and what the last check left open, and says it to the
 Bot that works on the card and to the one that checks it. It also knows what earlier attempts at a
 card already sent, and what a routine's failed run did, so that the next one does not send it twice.
@@ -115,7 +118,7 @@ def from_server(session_id="", turn_id="", **known) -> str:
 
 
 def tell(conversation_history=None, session_id="", turn_id="", **_kwargs):
-    """`pre_llm_call`: the run's clock and lateness, its last report, who checks its card and what was sent."""
+    """`pre_llm_call`: what the server knows of the run, its clock and lateness, and its last report."""
     from cron.execution_identity import current_cron_execution
 
     execution = current_cron_execution()
@@ -125,11 +128,12 @@ def tell(conversation_history=None, session_id="", turn_id="", **_kwargs):
         return notes.due(WORK_TAG, text, conversation_history, turn_id) if text else None
     failed_at = failed_before(execution)
     zone = _own_zone(execution.job_id)
+    known = {"failed_at": failed_at} if failed_at else {}
     told = [
+        (WORK_TAG, from_server(session_id, turn_id, **known)),
         (CLOCK_TAG, clock(zone)),
         (LATE_TAG, late(execution, zone)),
         (LAST_TAG, LAST if knows_last_report(execution.job_id) else ""),
-        (WORK_TAG, from_server(session_id, turn_id, failed_at=failed_at) if failed_at else ""),
     ]
     due = [notes.due(tag, text, conversation_history, turn_id) for tag, text in told if text]
     contexts = [each["context"] for each in due if each]

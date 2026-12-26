@@ -100,11 +100,14 @@ export const restoreAutonomyIn = (
 ): Promise<void> =>
   writeAutonomyIn(tx, actor, scopeOfRule(entry.subjectId), level, { ...options, undoes: entry.id });
 
+/** What a person still decides for a Bot that works independently. */
+export const STILL_A_PERSONS =
+  "money above the limit or that recurs, a signature or a statement that binds, what could lock or close an account, and what cannot be taken back";
+
 /** What a Bot is told of its level. The policy it reads each session already says the usual one. */
 export const AUTONOMY_NOTE: Record<AutonomyLevel, string | null> = {
   guided:
     "How far you decide alone: you work guided, which narrows the operating policy. What can be undone inside your own work you do without asking. What other people or Bots will notice you first put to the Bot you report to, with `ask_teammate`, and it settles it at once; with no Bot above you, use `escalate`. Spend no money without a person. A message to someone outside waits as a draft until a person sends it. Go on with everything else meanwhile.",
   standard: null,
-  independent:
-    "How far you decide alone: an owner has you work independently, which widens the operating policy. Whatever can be undone you decide and do yourself, also on a topic of the closed list, and record it with `record_decision`. Only these still go to a person: money above the limit or that recurs, a signature or a statement that binds, what could lock or close an account, and what cannot be taken back. Ask nobody about anything else, and settle what other Bots bring you the same way.",
+  independent: `How far you decide alone: an owner has you work independently, which widens the operating policy. Whatever can be undone you decide and do yourself, also on a topic of the closed list, and record it with \`record_decision\`. Only these still go to a person: ${STILL_A_PERSONS}. Ask nobody about anything else, and settle what other Bots bring you the same way.`,
 };

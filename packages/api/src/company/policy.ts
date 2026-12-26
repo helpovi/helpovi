@@ -135,6 +135,31 @@ const TOPIC_TEXT: Record<BuiltInTopic, string> = {
     "A conflict between two of the workspace's goals, or between a goal and what a person asked for.",
 };
 
+/** The same topics in a few words, for a list the policy's own text already explains. */
+const TOPIC_SHORT: Record<BuiltInTopic, string> = {
+  spending: "any recurring commitment",
+  legal: "contracts, terms, signatures and statements that bind",
+  "account-health": "anything that could suspend, lock or damage an account",
+  "goal-conflict": "a conflict between goals",
+};
+const TOPIC_SHOWN = 160;
+
+/** What goes to a person by the policy, in one line; a topic the company worded itself is quoted. */
+export function personsPart(policy: OperatingPolicy): string {
+  const topics = policy.closedList
+    .filter(({ on }) => on)
+    .map(({ id, text }) =>
+      text === null
+        ? TOPIC_SHORT[id as BuiltInTopic]
+        : JSON.stringify(text.replace(/\s+/g, " ").trim().slice(0, TOPIC_SHOWN)),
+    );
+  const money =
+    policy.spendLimitCents > 0
+      ? `spending above ${dollars(policy.spendLimitCents)} on one decision`
+      : "spending any money";
+  return [money, ...topics].join("; ");
+}
+
 const ACT_TEXT =
   "Choices inside your own work that can be undone and spend nothing beyond your usual model use. Decide and carry on.";
 const RECORD_TEXT =
