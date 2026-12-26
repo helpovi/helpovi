@@ -1,3 +1,4 @@
+import type { Database } from "@novogent/db";
 import { botBinding } from "@novogent/db/schema/installations";
 import { and, eq, isNull } from "drizzle-orm";
 
@@ -6,6 +7,15 @@ import { askerId, type Asker } from "../access/authority";
 import { companyDirectory, type CompanySource } from "./installations";
 import { leadsOf, parseMember, reportingLines } from "./organization";
 
+/** The company's main Bot, by its company ID. */
+export async function mainBot(db: Pick<Database, "select">): Promise<string | null> {
+  const [main] = await db
+    .select({ botId: botBinding.botId })
+    .from(botBinding)
+    .where(and(eq(botBinding.main, true), isNull(botBinding.retiredAt)));
+  return main?.botId ?? null;
+}
+
 /** The Bots here that answer for `botId`, nearest first: those above it in the chart, then the main Bot. */
 export async function botsAbove(source: CompanySource, botId: string): Promise<string[]> {
   const { bots } = await companyDirectory(source);
@@ -13,11 +23,8 @@ export async function botsAbove(source: CompanySource, botId: string): Promise<s
   const above = leadsOf(await reportingLines(source.db), `bot:${botId}`)
     .map(parseMember)
     .flatMap(({ kind, ref }) => (kind === "bot" && here.has(ref) ? [ref] : []));
-  const [main] = await source.db
-    .select({ botId: botBinding.botId })
-    .from(botBinding)
-    .where(and(eq(botBinding.main, true), isNull(botBinding.retiredAt)));
-  return [...new Set([...above, ...(main ? [main.botId] : [])])].filter((id) => id !== botId);
+  const main = await mainBot(source.db);
+  return [...new Set([...above, ...(main ? [main] : [])])].filter((id) => id !== botId);
 }
 
 /** The first of `candidates` that is here and that the person behind the work may give it to. */

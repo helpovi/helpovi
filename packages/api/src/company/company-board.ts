@@ -1131,15 +1131,25 @@ async function boards(
   };
 }
 
-export async function companyWork(source: CompanySource) {
+/** Where a card stands, and when it was finished. */
+export type WorkNow = Pick<BoardCard, "id" | "status" | "completedAt">;
+
+/** Every card with where it stands; `whole` when every board answered. */
+export async function companyWorkNow(
+  source: CompanySource,
+): Promise<{ work: WorkNow[]; whole: boolean }> {
   const { cards, offline } = await boards(source, true);
   if (!cards.length && offline.length) throw new BindingError("unreachable");
   // Finished work stays finished in what is counted from it, wherever its card lies.
-  return cards.map(({ id, status, completedAt }) => ({
+  const work = cards.map(({ id, status, completedAt }) => ({
     id,
-    status: status === "archived" && completedAt !== null ? "done" : status,
+    status: status === "archived" && completedAt !== null ? ("done" as const) : status,
+    completedAt,
   }));
+  return { work, whole: offline.length === 0 };
 }
+
+export const companyWork = async (source: CompanySource) => (await companyWorkNow(source)).work;
 
 /** The cards put away, on every board that answers. */
 export async function companyArchive(source: CompanySource): Promise<BoardCard[]> {

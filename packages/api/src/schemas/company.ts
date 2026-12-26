@@ -231,6 +231,8 @@ export const goalAimSchema = z.object({
 /** A goal's values as the change log records them; an archived goal is hidden, not deleted. */
 export const goalValuesSchema = goalAimSchema.extend({
   hand: goalHandSchema.nullable().default(null),
+  /** The account that sees to the goal itself, so no Bot is woken for its next step. */
+  left: z.object({ by: z.string(), at: z.number() }).nullable().default(null),
   archived: z.boolean(),
 });
 export type GoalValues = z.infer<typeof goalValuesSchema>;

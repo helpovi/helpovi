@@ -467,6 +467,7 @@ test("assign_work refuses itself, an unknown Bot or goal, a project of another g
     );
 
   await refused({ ...work, assignee: ADA_ID }, /hands work to another Bot/);
+  await refused({ ...work, assignee: ADA_ID, goal: id }, /hands work to another Bot/);
   await assert.rejects(desk.assign("default", { ...work, assignee: ADA_ID }, null), ToolRefusal);
   await refused(
     { ...work, assignee: UNKNOWN_ID },

@@ -77,6 +77,21 @@ export const goalAimSchema = z.object({
   standing: goalStandingSchema.nullable(),
 });
 
+/** How the search for a goal's next step stands: the server wakes a Bot when a goal needs one. */
+export const goalDriveSchema = z.object({
+  /** The person who sees to it themselves, by name, and since when. */
+  left: z.object({ by: z.string(), at: z.number() }).nullable(),
+  /** The look under way: its Bot and card, null for a reader who may not see them. */
+  look: z
+    .object({ botId: botIdSchema.nullable(), cardId: z.string().nullable(), at: z.number() })
+    .nullable(),
+  /** Since when nobody was found to have a next step. */
+  stoppedAt: z.number().nullable(),
+  /** The date a Bot gave to look again, and its reason. */
+  wait: z.object({ until: z.number(), reason: z.string() }).nullable(),
+});
+export type GoalDriveView = z.infer<typeof goalDriveSchema>;
+
 /**
  * A goal as the Goals screen and the Hub read it: its target, the latest value of this week and
  * of last week (null when none was read), its recent values, and its projects with their work.
@@ -102,6 +117,8 @@ export const goalViewSchema = goalAimSchema.extend({
   projects: z.array(projectViewSchema),
   /** Work linked to the goal and no project. */
   work: z.array(workItemSchema),
+  /** Left out while there is nothing to say about its next step. */
+  drive: goalDriveSchema.optional(),
   updatedAt: z.number(),
 });
 export type GoalView = z.infer<typeof goalViewSchema>;
@@ -150,6 +167,29 @@ export const markGoalInputSchema = z
     path: ["note"],
     message: "Say why the goal stands so",
   });
+
+/** A goal nobody found a next step for, and since when. */
+export const stalledGoalSchema = z.object({
+  goalId: goalIdSchema,
+  title: z.string(),
+  since: z.number(),
+});
+export type StalledGoal = z.infer<typeof stalledGoalSchema>;
+
+/** Takes a goal over so that no Bot is woken for its next step, or with `left` false gives it back. */
+export const leaveGoalInputSchema = z.object({ id: goalIdSchema, left: z.boolean() });
+
+/** Says that nothing can be done for a goal before a date. */
+export const waitGoalInputSchema = z.object({
+  id: goalIdSchema,
+  until: z.iso.date().describe("The day to look again, within 90 days"),
+  reason: z
+    .string()
+    .trim()
+    .min(1)
+    .max(300)
+    .describe("What it waits for, as the people should read it"),
+});
 
 /** Creates a project under a goal, or renames the one `id` names. */
 export const saveProjectInputSchema = z.object({

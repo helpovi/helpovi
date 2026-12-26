@@ -7,7 +7,7 @@ import type { BudgetMonth, BudgetState } from "../schemas/budget";
 import type { Ask } from "../schemas/chat";
 import type { DecisionView } from "../schemas/company";
 import { conversationPlace } from "../schemas/conversation";
-import type { GoalsState, Measurement, WorkItem } from "../schemas/goals";
+import type { GoalDriveView, GoalsState, Measurement, WorkItem } from "../schemas/goals";
 import type { SharedConversation } from "@novogent/auth/shared-conversations";
 import type { GroupsEvent } from "../schemas/groups";
 import type { HubBoard } from "../schemas/hub";
@@ -199,6 +199,16 @@ const workFor = (access: Access, work: readonly WorkItem[]): WorkItem[] =>
       item.assignedBy && !access.sees(item.assignedBy) ? { ...item, assignedBy: null } : item,
     );
 
+/** The look for a goal's next step, with its Bot and card for those who may see them. */
+function driveFor(access: Access, drive: GoalDriveView): GoalDriveView {
+  const { look } = drive;
+  if (!look) return drive;
+  const { botId } = look;
+  const seen = botId !== null && access.sees(botId);
+  const cardId = seesCard(access, { botId }) ? look.cardId : null;
+  return { ...drive, look: { ...look, botId: seen ? botId : null, cardId } };
+}
+
 /** Every goal and project, since they are the company's, with the work and Bots the caller may see. */
 export const goalsFor = (access: Access, state: GoalsState): GoalsState => ({
   ...state,
@@ -209,6 +219,7 @@ export const goalsFor = (access: Access, state: GoalsState): GoalsState => ({
     recent: goal.recent.map((read) => measuredFor(access, read)),
     projects: goal.projects.map((project) => ({ ...project, work: workFor(access, project.work) })),
     work: workFor(access, goal.work),
+    ...(goal.drive ? { drive: driveFor(access, goal.drive) } : {}),
   })),
 });
 

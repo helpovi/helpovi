@@ -1156,6 +1156,10 @@ export const ACTION_LINES: {
       state: "List the company's goals with their targets, progress, projects and work.",
       save: "Create a goal, or change its title, target, unit, last day or which way is better (kind).",
       mark: "Give a goal a state by hand (on track, at risk, behind) with a note, or take it off.",
+      leave:
+        "Say that the person sees to a goal themselves, so no Bot is woken for its next step, or give it back to the Bots.",
+      wait: "On the card that asks you for a goal's next step: nothing can be done before a date. Say which and why.",
+      stalled: "List the goals nobody found a next step for.",
       archive: "Archive (remove) a goal.",
       saveProject: "Create a project under a goal, or rename one.",
       archiveProject: "Archive (remove) a project.",

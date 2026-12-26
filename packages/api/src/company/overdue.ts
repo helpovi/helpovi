@@ -6,14 +6,15 @@ import type { Asker } from "../access/authority";
 import { numberIsOld } from "../schemas/goal-state";
 import { createCompanyCard } from "./company-board";
 import { firstOwner } from "./departures";
+import { goalsToDrive } from "./goal-looks";
 import type { CompanySource } from "./installations";
 import { botsAbove, nearestWorker } from "./leads";
 import { QUIET_MS, quietCards } from "./quiet-cards";
 import { openedHere, stuckCards, type StuckSource } from "./stuck-cards";
 
-// Work that went quiet (ADR-024): a goal whose number stopped coming, a card that stays stuck and a
-// run that gets no further raise no event of their own, so the server looks for them and wakes the
-// Bot that answers.
+// Work that went quiet (ADR-024): a goal whose number stopped coming, one that needs its next step, a
+// card that stays stuck and a run that gets no further raise no event of their own, so the server
+// looks for them and wakes the Bot that answers.
 
 const LOOK_EVERY_MS = 15 * 60_000;
 
@@ -101,8 +102,12 @@ export function followOverdue(source: StuckSource, log: (line: string) => void) 
     // What runs did while the server was down never reached it, so they first get that time to show.
     began ??= now;
     const watched = now - began >= QUIET_MS;
+    // It reads every board as the look for stuck cards does, so the two wait side by side.
+    const driving = goalsToDrive(source, now);
+    void driving.catch(() => undefined);
     for (const find of [
       () => quietGoals(source, now),
+      () => driving,
       () => stuckCards(source, since, { now, log }),
       () => (watched ? quietCards(source, now) : Promise.resolve([])),
     ]) {

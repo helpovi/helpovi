@@ -3,7 +3,7 @@ import { createHash, randomBytes } from "node:crypto";
 
 import type { Database } from "@novogent/db";
 import { user } from "@novogent/db/schema/auth";
-import { goal, goalMeasurement, project, workLink } from "@novogent/db/schema/goals";
+import { goal, goalDrive, goalMeasurement, project, workLink } from "@novogent/db/schema/goals";
 import { and, asc, desc, eq, gte, inArray, isNull, lt, lte, or } from "drizzle-orm";
 import { z } from "zod";
 
@@ -28,12 +28,13 @@ import {
 } from "../schemas/goals";
 import { goalStanding, YES_NO_UNIT, type GoalStanding } from "../schemas/goal-state";
 import type { Scorecard, ScorecardLine } from "../schemas/reports";
-import { weekFrom, weekStart } from "../schemas/time-zone";
+import { dayStart, weekFrom, weekStart } from "../schemas/time-zone";
 import { companyZone } from "./clock";
 import { CheckRefused } from "./board";
 import { companyWork, createCompanyCard } from "./company-board";
 import { CompanyDesk, ToolRefusal } from "./desk";
 import { writePromptFile } from "./files";
+import { driveViews, looksForStep, restartLooks } from "./goal-drive";
 import { companyDirectory, type CompanySource } from "./installations";
 import { entryMoment, recordChange, type Actor, type Tx } from "@novogent/db/audit";
 
@@ -64,6 +65,15 @@ const shortId = (prefix: "goal" | "proj") => `${prefix}-${randomBytes(6).toStrin
 export class GoalNotFound extends Error {
   override name = "GoalNotFound";
 }
+
+/** A date a goal cannot wait for: one that has come, or one too far off. */
+export class WaitRefused extends Error {
+  override name = "WaitRefused";
+}
+/** The longest a Bot puts a goal's next step off. */
+const WAIT_MAX_MS = 90 * 24 * 60 * 60_000;
+/** The hour of the company's day a look that waited for a date begins at. */
+const LOOK_HOUR = 9;
 
 /** How many weeks back the Reports screen offers a scorecard for. */
 const SCORECARD_WEEKS = 8;
@@ -157,6 +167,7 @@ const goalValuesOf = (row: GoalRow): GoalValues => ({
   dueDay: row.dueDay,
   rhythm: row.rhythm,
   hand: row.hand,
+  left: row.leftTo,
   archived: row.archivedAt !== null,
 });
 const projectValuesOf = (row: ProjectRow): ProjectValues => ({
@@ -191,11 +202,13 @@ export async function writeGoalIn(
     dueDay: next.dueDay,
     rhythm: next.rhythm,
     hand: next.hand,
+    leftTo: next.left,
     archivedAt: next.archived ? (row?.archivedAt ?? at) : null,
     updatedAt: at,
   };
   if (row) await tx.update(goal).set(values).where(eq(goal.id, id));
   else await tx.insert(goal).values({ id, ...values, createdAt: at });
+  if (actor.kind === "person") await restartLooks(tx, id);
   return recordChange(tx, {
     actor,
     at,
@@ -227,6 +240,7 @@ export async function writeProjectIn(
   };
   if (row) await tx.update(project).set(values).where(eq(project.id, id));
   else await tx.insert(project).values({ id, ...values, createdAt: at });
+  if (actor.kind === "person") await restartLooks(tx, next.goalId);
   return recordChange(tx, {
     actor,
     at,
@@ -248,7 +262,7 @@ const measurementOf = (row: MeasurementRow): Measurement => ({
 });
 
 /** A number as a Bot reads it in English, without a trailing `.0`. */
-const plain = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: 4 });
+export const plain = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: 4 });
 
 /**
  * What a person typed about a goal, as a Bot reads it: one line in quotes nothing in it can close,
@@ -280,7 +294,7 @@ const aim = (row: Aimed & Pick<GoalRow, "sourceFile">) => {
 };
 
 /** A goal's state as a Bot reads it. */
-const STATE_WORDS = { onTrack: "on track", atRisk: "at risk", behind: "behind" } as const;
+export const STATE_WORDS = { onTrack: "on track", atRisk: "at risk", behind: "behind" } as const;
 
 /** The goals and projects as every Bot reads them in its prompt, within Hermes's section budget. */
 export function renderGoals(
@@ -541,8 +555,10 @@ export class GoalDesk extends CompanyDesk {
               .where(inArray(user.id, givers))
           ).map(({ id, name }) => [id, name] as const),
     );
+    const drives = await driveViews(this.db, goals);
     for (const row of goals) {
       const { thisWeek, lastWeek } = await this.weeks(row.id, now, zone);
+      const drive = drives.get(row.id);
       const recent = await this.db
         .select()
         .from(goalMeasurement)
@@ -580,6 +596,7 @@ export class GoalDesk extends CompanyDesk {
             (link) => link.goalId === row.id && !own.some((item) => item.id === link.projectId),
           )
           .map(workOf),
+        ...(drive ? { drive } : {}),
         updatedAt: row.updatedAt.getTime(),
       });
     }
@@ -611,6 +628,7 @@ export class GoalDesk extends CompanyDesk {
           dueDay: input.dueDay === undefined ? (row?.dueDay ?? null) : input.dueDay,
           rhythm: input.rhythm ?? row?.rhythm ?? "week",
           hand: row?.hand ?? null,
+          left: row?.leftTo ?? null,
           archived: false,
         };
         await writeGoalIn(tx, actor, id, values, { now: this.now() });
@@ -643,6 +661,45 @@ export class GoalDesk extends CompanyDesk {
       { behavior: "immediate" },
     );
     this.settled();
+  }
+
+  /** `by` sees to the goal themselves from now on, or with null the Bots look for its next step again. */
+  async leaveGoal(actor: Actor, id: string, by: string | null): Promise<void> {
+    await this.db.transaction(
+      async (tx) => {
+        const [row] = await tx.select().from(goal).where(eq(goal.id, id)).limit(1);
+        if (!row || row.archivedAt) throw new GoalNotFound(id);
+        const left = by === null ? null : { by, at: this.now() };
+        if (by !== null && row.leftTo?.by === by) return;
+        await writeGoalIn(tx, actor, id, { ...goalValuesOf(row), left }, { now: this.now() });
+      },
+      { behavior: "immediate" },
+    );
+    this.changed();
+  }
+
+  /**
+   * The Bot that looks for the goal's next step says that nothing can be done for it before `until`.
+   * Answers with the moment of the next look, or null when that Bot holds no look for the goal.
+   */
+  async waitUntil(
+    botId: string | null,
+    { id, until, reason }: { id: string; until: string; reason: string },
+  ): Promise<number | null> {
+    if (!botId || !(await looksForStep(this.db, botId, id))) return null;
+    const at = dayStart(until, await companyZone(this.db), LOOK_HOUR);
+    if (at <= this.now() || at - this.now() > WAIT_MAX_MS) throw new WaitRefused();
+    await this.db
+      .update(goalDrive)
+      .set({ waitUntil: new Date(at), waitReason: reason })
+      .where(eq(goalDrive.goalId, id));
+    this.changed();
+    return at;
+  }
+
+  /** Tells open screens that something about a goal changed which no person or Bot wrote here. */
+  announce(): void {
+    this.changed();
   }
 
   /** Archives a goal: it leaves the screens and the Bots' prompts and keeps its values and work. */
@@ -874,6 +931,7 @@ export class GoalDesk extends CompanyDesk {
         })),
       )
       .onConflictDoNothing();
+    if (target && assignedBy === null) await restartLooks(this.db, target.id);
     this.changed();
   }
 
@@ -890,11 +948,15 @@ export class GoalDesk extends CompanyDesk {
     turn?: string | null,
   ): Promise<Record<string, unknown>> {
     if (!botIdSchema.safeParse(botId).success) throw new ToolRefusal("Unknown assigning Bot.");
-    if (args.assignee === botId)
+    const serves = await this.workFor(args);
+    // A look for a goal's next step may find that the work is the looking Bot's own.
+    if (
+      args.assignee === botId &&
+      !(serves.goal && (await looksForStep(this.db, botId, serves.goal.id)))
+    )
       throw new ToolRefusal(
         "assign_work hands work to another Bot. Do your own part yourself, or name the Bot that owns the work.",
       );
-    const serves = await this.workFor(args);
 
     const hermes = await this.hermes().catch(() => null);
     const bots = await hermes?.bots().catch(() => null);
