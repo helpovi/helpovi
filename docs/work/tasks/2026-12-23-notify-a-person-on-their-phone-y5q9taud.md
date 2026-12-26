@@ -32,6 +32,12 @@ history:
     from: ready
     to: ready
     reason: null
+  - at: 2026-12-26T18:05:38.033Z
+    actor: claude-bf720cc7-9464-4965-9d5c-eb91096db9e6
+    action: edit
+    from: ready
+    to: ready
+    reason: null
 ---
 
 # Notify a person on their phone
@@ -68,7 +74,9 @@ First a small proof on an Android emulator with Google Play. If it needs a Fireb
 
 Proven: `packages/api/src/push/web-push.test.ts` reads a push back only with the phone's key and matches the example of RFC 8291. One real push from the development server reached the Android emulator with no Firebase project: it was shown, stayed until its chat was read, and opened the reply. `push`: the offer after a first reply and its answer.
 
-Not run yet: An answer button, quiet hours, levels per Bot and the end of notes after a sign-out on a phone.
+2026-12-26: `closed` answered a decision from the note's button on the iPhone simulator with the app closed, and the decision then waited no more. The Bot was set to what needs the person in that run.
+
+Not run yet: An answer button on Android, a second press on an answered note, quiet hours and the end of notes after a sign-out on a phone.
 
 ## Notes
 
