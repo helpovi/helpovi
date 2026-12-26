@@ -1174,7 +1174,13 @@ export class RepairDesk extends CompanyDesk {
     if (seen?.runAt && seen.runAt.getTime() >= lastRun.at) return seen.explained;
     const failed = lastRun.outcome === "failed" && failing?.kind === "run";
     const save = async (set: Partial<typeof routineWatch.$inferInsert>) => {
-      const values = { runAt: new Date(lastRun.at), explained: false, ...set };
+      const values = {
+        runAt: new Date(lastRun.at),
+        explained: false,
+        limitService: null,
+        limitUntil: null,
+        ...set,
+      };
       await this.db
         .insert(routineWatch)
         .values({ botId, routineId, ...values })
@@ -1196,7 +1202,11 @@ export class RepairDesk extends CompanyDesk {
     if ((!run || run.running) && !refused && now - lastRun.at < HISTORY_MS) return null;
     const calls = run
       ? await this.db
-          .select({ tool: botAction.tool, outcome: botAction.outcome })
+          .select({
+            tool: botAction.tool,
+            outcome: botAction.outcome,
+            summary: botAction.summary,
+          })
           .from(botAction)
           .where(and(eq(botAction.botId, botId), eq(botAction.session, run.id)))
           .orderBy(asc(botAction.at))
@@ -1235,9 +1245,15 @@ export class RepairDesk extends CompanyDesk {
     }
     // A limit passes by itself; anything else nobody was asked to repair counts.
     if (explained || cause === "limit") {
-      await save({ explained });
-      await this.failedAgain(routine, reason, null);
-      return explained;
+      const limit = explained ? null : await this.limitOf(routine, run?.failure ?? null);
+      const paused = await this.failedAgain(routine, reason, null);
+      // Once for each time in a row that a limit is met: Hermes itself holds the cut run for done.
+      const again =
+        limit && !paused && !seen?.limitUntil && run && onlyReported(run, calls)
+          ? await this.runsAgain(routine, limit.limitUntil)
+          : false;
+      await save({ explained: explained || again, ...limit });
+      return explained || again;
     }
     const equal = failureCause(run?.failure ?? null, reason);
     const same = seen?.cause === equal;
@@ -1306,6 +1322,30 @@ export class RepairDesk extends CompanyDesk {
     if (await this.sources.park(botId, card, PARKED).catch(() => false)) return this.changed();
     await this.db.delete(workHold).where(holdAt(place));
     if (held) await this.db.insert(workHold).values(held).onConflictDoNothing();
+  }
+
+  /** Whose limit stopped the run and when it ends; null when nobody says, so that nothing waits. */
+  private async limitOf(
+    { botId, model }: Routine,
+    failure: CronRun["failure"],
+  ): Promise<{ limitService: string; limitUntil: Date } | null> {
+    const account = await this.accountOf(botId);
+    const service = failedService(failure?.provider, model?.service ?? null, account);
+    if (service === null) return null;
+    let ends = failure?.resetsAt ?? null;
+    if (ends === null) {
+      const plan = await this.sources.plan(botId).catch(() => null);
+      if (plan?.service === service && plan.left === 0) ends = plan.resetsAt;
+    }
+    if (ends === null || ends <= this.now()) return null;
+    return { limitService: service, limitUntil: new Date(ends) };
+  }
+
+  /** The run the limit cut waits for its end, as a reply in a chat does. */
+  private async runsAgain(routine: Routine, until: Date): Promise<boolean> {
+    if (routine.status !== "on" || routine.waits || !routine.lastRun) return false;
+    const dueAt = new Date(routine.lastRun.at);
+    return this.hold(routine, { cause: "limit", until, dueAt });
   }
 
   /** Counts the runs in a row that found nothing; one its check left out called no model and ends it. */
@@ -1429,19 +1469,28 @@ export class RepairDesk extends CompanyDesk {
     return true;
   }
 
-  /** When the limit of each Bot's account ends, where a reply in a chat ran into it. */
+  /** When the limit of each account ends that a reply in a chat or a routine's newest run met. */
   private async limits(): Promise<Map<string, Date>> {
     const rows = await this.db
       .select()
       .from(carryOn)
       .where(and(eq(carryOn.reason, "limit"), gt(carryOn.dueAt, new Date(this.now()))));
     const limits = new Map<string, Date>();
+    const add = async (botId: string, service: string, ends: Date) => {
+      const key = `${await this.sources.installation(botId)}:${service}`;
+      const known = limits.get(key);
+      if (!known || known < ends) limits.set(key, ends);
+    };
     await this.each(rows, async ({ botId, dueAt }) => {
       const account = await this.accountOf(botId);
-      if (!account || !dueAt) return;
-      const key = `${await this.sources.installation(botId)}:${account.service}`;
-      const known = limits.get(key);
-      if (!known || known < dueAt) limits.set(key, dueAt);
+      if (account && dueAt) await add(botId, account.service, dueAt);
+    });
+    const met = await this.db
+      .select()
+      .from(routineWatch)
+      .where(gt(routineWatch.limitUntil, new Date(this.now())));
+    await this.each(met, async ({ botId, limitService, limitUntil }) => {
+      if (limitService && limitUntil) await add(botId, limitService, limitUntil);
     });
     return limits;
   }
@@ -1754,8 +1803,8 @@ export class RepairDesk extends CompanyDesk {
     const { botId, id, schedule, ifMissed } = routine;
     const late = dueAt !== null && dueAt.getTime() <= this.now();
     const once = schedule.kind === "once";
-    // The limit refused this run as it began, so Hermes holds it for done.
-    const refused = cause === "allowance" && late && dueAt < at;
+    // The limit refused or cut this run, so Hermes holds it for done.
+    const refused = (cause === "allowance" || cause === "limit") && late && dueAt < at;
     // Hermes catches a late run up by itself, but not for a one-off or a routine that leaves runs out.
     const byHand = late && !skip && (once || refused || ifMissed === "skip");
     if (!late || !once) await this.sources.setRoutine(botId, id, true, late && (skip || byHand));

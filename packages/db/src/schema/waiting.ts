@@ -133,6 +133,9 @@ export const routineWatch = sqliteTable(
     cause: text("cause"),
     failures: integer("failures").default(0).notNull(),
     firstAt: integer("first_at", { mode: "timestamp_ms" }),
+    /** The service whose usage limit stopped that run, and when the limit ends. */
+    limitService: text("limit_service"),
+    limitUntil: integer("limit_until", { mode: "timestamp_ms" }),
     /** Runs in a row that found nothing to report, and when the first of them was. */
     quiet: integer("quiet").default(0).notNull(),
     quietSince: integer("quiet_since", { mode: "timestamp_ms" }),

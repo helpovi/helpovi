@@ -829,6 +829,41 @@ test("a routine past the owners' limit waits, and the run it refused happens onc
   assert.deepEqual(w.started, ["r1"]);
 });
 
+test("a run cut by a limit no chat met happens once after it, and the others on the account wait", async (t) => {
+  const w = await setup(t);
+  w.add("r1", "Price check");
+  w.add("r2", "News");
+  w.world.usedTools = false;
+  const cut = (resetsAt: number) =>
+    w.ran("r1", "Usage limit", { layer: "rate_limit", code: "rate_limit", resetsAt });
+  cut(w.now() + 2 * 60 * MINUTE);
+  await w.later(MINUTE);
+  assert.deepEqual(w.switched.toSorted(), ["r1 off", "r2 off"]);
+  const { routine } = w.jobs.get("r1") ?? assert.fail();
+  assert.equal(await w.desk.explains(routine), true);
+
+  await w.later(3 * 60 * MINUTE);
+  assert.deepEqual(w.switched.slice(2).toSorted(), ["r1 on later", "r2 on"]);
+  assert.deepEqual(w.started, ["r1"]);
+
+  // The run after the wait met the limit too: its next time comes, and it is not tried again before.
+  Object.assign((w.jobs.get("r2") ?? assert.fail()).routine, { nextRunAt: w.now() + DAY });
+  cut(w.now() + 60 * MINUTE);
+  await w.later(MINUTE);
+  await w.later(2 * 60 * MINUTE);
+  assert.deepEqual(w.started, ["r1"]);
+});
+
+test("a run that sent something before the limit is not run again", async (t) => {
+  const w = await setup(t);
+  w.add("r1", "Price mail");
+  const resetsAt = w.now() + 2 * 60 * MINUTE;
+  w.ran("r1", "Usage limit", { layer: "rate_limit", code: "rate_limit", resetsAt });
+  await w.later(MINUTE);
+  await w.later(3 * 60 * MINUTE);
+  assert.deepEqual([w.switched, w.started, w.told], [[], [], []]);
+});
+
 test("a run due before the limit ends waits for it, and one a person skipped is left out", async (t) => {
   const w = await setup(t);
   w.add("r1", "Stock check");
