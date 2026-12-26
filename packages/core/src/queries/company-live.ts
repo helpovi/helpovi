@@ -58,7 +58,7 @@ export function useCompanyLive(): void {
     void queryClient.invalidateQueries({ queryKey: orpc.budget.missed.key() });
   }, [orpc, queryClient]);
   const goals = useCallback(() => {
-    void queryClient.invalidateQueries({ queryKey: orpc.goals.state.key() });
+    void queryClient.invalidateQueries({ queryKey: orpc.goals.key() });
   }, [orpc, queryClient]);
   const organization = useCallback(() => {
     void queryClient.invalidateQueries({ queryKey: orpc.organization.chart.key() });

@@ -446,6 +446,7 @@ export function useChangeText({ botName, money, number, setting: known }: Change
                   note: entry.after.hand.note,
                 })
               : null,
+            entry.after.left ? t("company.changes.goalLeft") : null,
           ]
             .filter(Boolean)
             .join(" · ")
@@ -724,7 +725,7 @@ export function useUndoLogged(handedOver: (queryClient: QueryClient, left: numbe
         void queryClient.invalidateQueries({ queryKey: orpc.workKinds.key() });
         tell({ text: t("work.kinds.changes.undoneToast") });
       } else {
-        void queryClient.invalidateQueries({ queryKey: orpc.goals.state.key() });
+        void queryClient.invalidateQueries({ queryKey: orpc.goals.key() });
         tell({ text: t("company.changes.undoneGoalToast") });
       }
     },

@@ -39,7 +39,7 @@ A Bot's reply can carry more than text:
 - **For you.** The short list of what needs a person, each item with the Bot's reasons and options. Say why a card was no use, and write on a Bot's page what it should bring up.
 - **Ask colleagues.** Ask several people for something by a day. Each has their own Bot do it, with their own accounts, and sends you only what they choose. You see who answered and get all answers in one place.
 - **Company overview.** What waits for you, who works now, how the goals are going, and the latest reports and decisions.
-- **Goals and a weekly scorecard.** Bots measure each goal from their own records.
+- **Goals and a weekly scorecard.** Bots measure each goal from their own records. When one falls behind or has no work, a Bot looks for its next step without being asked, and you are told when nobody finds one.
 - **Budgets.** One for the company, each team and each Bot. Everyone is told at the share you choose, a Bot stops at its limit, and one switch pauses all work, another one team's. A limit on use, or on how often work starts by itself, also works on a subscription: routines and tasks wait there, and chats go on.
 - **Tool prices.** Set what one use of a picture or video tool costs, and its calls count in the Bot's budget.
 - **Only plans.** One switch keeps Bots, backups and small jobs off services that bill each call. A plan's monthly price stands beside the spend.

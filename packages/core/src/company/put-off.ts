@@ -1,5 +1,6 @@
 import type { Ask } from "@novogent/api/schemas/chat";
 import type { DecisionView } from "@novogent/api/schemas/company";
+import type { StalledGoal } from "@novogent/api/schemas/goals";
 import type { BlockedCard } from "@novogent/api/schemas/hub";
 import type { AccessRequest } from "@novogent/api/schemas/messaging";
 import type { WorkPlea } from "@novogent/api/schemas/pleas";
@@ -78,6 +79,16 @@ export const openBrowserStanding = ({
   since,
 }: Pick<OpenBrowser, "botId" | "since">): Standing => ({
   key: `browser:${botId}`,
+  mark: String(since),
+  deadline: null,
+});
+
+/** Once the search for its next step began anew and stopped again, it is a new card. */
+export const stalledGoalStanding = ({
+  goalId,
+  since,
+}: Pick<StalledGoal, "goalId" | "since">): Standing => ({
+  key: `goal:${goalId}`,
   mark: String(since),
   deadline: null,
 });

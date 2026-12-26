@@ -1,4 +1,10 @@
-import { limitStanding, openBrowserStanding, pleaStanding, repairStanding } from "@novogent/core";
+import {
+  limitStanding,
+  openBrowserStanding,
+  pleaStanding,
+  repairStanding,
+  stalledGoalStanding,
+} from "@novogent/core";
 import {
   useAskedOfMe,
   useForYouUnread,
@@ -14,6 +20,7 @@ import {
   useRepeats,
   useRoutineOffers,
   useSendTrust,
+  useStalledGoals,
   useWaiting,
   useWaitItems as useItems,
   useWorkPleas,
@@ -35,6 +42,7 @@ function useWithOwn<T extends { count: number }>(waiting: T) {
   const { here: limits, away: limitsAway } = split(useReachedLimits(), limitStanding);
   const { here: pleas, away: pleasAway } = split(useWorkPleas(), pleaStanding);
   const { here: browsers, away: browsersAway } = split(useOpenBrowsers(), openBrowserStanding);
+  const { here: goals, away: goalsAway } = split(useStalledGoals(), stalledGoalStanding);
   const missed = useMissedRoutines();
   const repeats = useRepeats();
   const { suggestions } = useSendTrust();
@@ -49,6 +57,7 @@ function useWithOwn<T extends { count: number }>(waiting: T) {
     limits.length +
     pleas.length +
     browsers.length +
+    goals.length +
     missed.length +
     repeats.length +
     suggestions.length +
@@ -71,6 +80,7 @@ function useWithOwn<T extends { count: number }>(waiting: T) {
     limits,
     pleas,
     browsers,
+    goals,
     missed,
     repeats,
     suggestions,
@@ -85,6 +95,7 @@ function useWithOwn<T extends { count: number }>(waiting: T) {
       limits: limitsAway,
       pleas: pleasAway,
       browsers: browsersAway,
+      goals: goalsAway,
     },
     count: waiting.count + own,
   };

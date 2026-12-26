@@ -5,6 +5,7 @@ import {
   openBrowserStanding,
   pleaStanding,
   repairStanding,
+  stalledGoalStanding,
   type Away,
   type ShownRequest,
   type Standing,
@@ -75,6 +76,7 @@ import { OpenBrowsers, OpenBrowserTitle } from "./open-browsers";
 import { DueReminders, RemindersAhead } from "./reminders";
 import { LimitTitle, ReachedLimits } from "./reached-limits";
 import { Repairs, RepairTitle } from "./repairs";
+import { StalledGoals, StalledGoalTitle } from "./stalled-goals";
 import { Repeats } from "./repeats";
 import { RoutineOffers } from "./routine-offers";
 import { SendSuggestions } from "./send-trust";
@@ -121,6 +123,7 @@ export function ForYouScreen({ open }: { open?: string }) {
     limits,
     pleas,
     browsers,
+    goals,
     missed,
     repeats,
     suggestions,
@@ -220,6 +223,7 @@ export function ForYouScreen({ open }: { open?: string }) {
         <WorkPleas pleas={pleas} />
         <ReachedLimits limits={limits} />
         <OpenBrowsers browsers={browsers} />
+        <StalledGoals goals={goals} />
         <MissedWork missed={missed} />
         <Repeats repeats={repeats} />
         <AskedOfMe requests={asked} />
@@ -326,6 +330,9 @@ function PutOffItems({
         ),
         ...removed.browsers.map(({ item, until }) =>
           card(openBrowserStanding(item), until, <OpenBrowserTitle open={item} />),
+        ),
+        ...removed.goals.map(({ item, until }) =>
+          card(stalledGoalStanding(item), until, <StalledGoalTitle goal={item} />),
         ),
       ]}
     >

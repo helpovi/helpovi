@@ -32,6 +32,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronRight,
+  CircleAlert,
   Ellipsis,
   Folder,
   Pencil,
@@ -44,6 +45,7 @@ import { useId, useState, type FormEvent, type ReactNode } from "react";
 
 import { BotFace } from "@/components/bot-face";
 import { Sheet } from "@/components/bot-page/sheet";
+import { GoalStep } from "@/components/company/goal-drive";
 import { GoalStateMark } from "@/components/company/goal-state";
 import { GoalStateLine, GoalStateSheet } from "@/components/company/goal-state-sheet";
 import { ProjectCost } from "@/components/company/work-cost";
@@ -263,6 +265,18 @@ function GoalRow({ goal, current, wide }: { goal: GoalView; current: boolean; wi
         ) : null}
         {trend ? <span className="sr-only">{t(`company.goals.trend.${trend}`)}</span> : null}
       </span>
+      {goal.drive?.stoppedAt ? (
+        <span
+          data-goal-stalled
+          className={cn(
+            "mt-1.5 flex items-center gap-1.5 text-caption text-ink-2 compact:text-footnote",
+            !wide && "me-7",
+          )}
+        >
+          <CircleAlert aria-hidden className="size-3.5 shrink-0 text-warning" />
+          {t("company.goals.step.stopped")}
+        </span>
+      ) : null}
     </Link>
   );
 }
@@ -434,6 +448,7 @@ function Figures({
         <Readings goal={goal} />
       </div>
       <GoalStateLine goal={goal} onMark={onMark} onEdit={onEdit} />
+      <GoalStep goal={goal} />
     </div>
   );
 }

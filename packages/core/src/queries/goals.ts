@@ -259,13 +259,14 @@ export function useReadings(goal: GoalView) {
   };
 }
 
-/** Takes the goals a change answered with, and reads the change log again. */
-function useTakeGoals() {
+/** Takes the goals a change answered with, and reads the change log and what stalled again. */
+export function useTakeGoals() {
   const { orpc } = useApi();
   const queryClient = useQueryClient();
   return (next: GoalsState) => {
     queryClient.setQueryData(orpc.goals.state.queryKey(), next);
     void queryClient.invalidateQueries({ queryKey: orpc.company.audit.key() });
+    void queryClient.invalidateQueries({ queryKey: orpc.goals.stalled.key() });
   };
 }
 

@@ -260,6 +260,18 @@ test("people set a goal and its project on the Goals screen, by keyboard too, an
     .toBe("atLeast");
   await expect(card.locator('[data-goal-state="none"]')).toBeVisible();
 
+  // A person takes the goal over, which stops the Bots' looks for it, and gives it back.
+  const step = card.locator("[data-goal-step]");
+  await expect(step).toHaveAttribute("data-goal-step", "idle");
+  await step.locator('[data-action="leave-goal"]').click();
+  await expect(step).toHaveAttribute("data-goal-step", "left", { timeout: 30_000 });
+  await capture("goal-left", async (each) => {
+    await openGoals(each, goalId);
+    await expect(each.locator('[data-goal-step="left"]')).toBeVisible();
+  });
+  await step.locator('[data-action="give-goal-back"]').click();
+  await expect(step).toHaveAttribute("data-goal-step", "idle", { timeout: 30_000 });
+
   // Removing the project shows in the change log, and its undo brings the project back.
   await page.locator(`#project-${project.id} [data-action="project-menu"]`).click();
   await page.locator('[role="menu"] [data-action="remove-project"]').click();

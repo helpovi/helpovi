@@ -34,6 +34,7 @@ export function useForYouUnread(): ReturnType<typeof useUnread> {
   return useUnread([
     orpc.repairs.list.key(),
     orpc.repairs.openBrowsers.key(),
+    orpc.goals.stalled.key(),
     orpc.budget.limits.key(),
     orpc.budget.pleas.key(),
     orpc.budget.missed.key(),
