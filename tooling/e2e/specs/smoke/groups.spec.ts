@@ -365,7 +365,8 @@ test("one Bot is stopped while the round goes on, and a quiet one waits until it
   await expect(sheet.locator(`[data-quiet="${fixtures.bora}"]`)).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(log(page).locator('[data-note="quieted"]')).toBeVisible();
-  await send(page, "@bora are you there?");
+  // A plain reply would repeat its request, whose names call the others in without an end.
+  await send(page, "@bora are you there? [[scenario: assign]]");
   await expect(log(page).locator('[data-note="unquieted"]')).toBeVisible({ timeout: 60_000 });
   await expect(log(page).locator("section[data-speaker]").last()).toHaveAttribute(
     "data-speaker",
