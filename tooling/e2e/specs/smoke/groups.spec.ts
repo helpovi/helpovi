@@ -428,7 +428,9 @@ test("a routine posts its result into the group, and only the Bot it mentions an
       ...ref,
       name: `Smoke numbers ${tag}`,
       when: { kind: "every", minutes: 10_000 },
-      from: { kind: "own", instruction: `[[scenario: tools @bora ${words}]]` },
+      // Bora's plain reply would repeat its request, whose names call the others in; the inner
+      // scenario gives it an answer that names nobody.
+      from: { kind: "own", instruction: `[[scenario: tools @bora ${words} [[scenario: assign]]]]` },
     },
     cookies,
     60_000,
