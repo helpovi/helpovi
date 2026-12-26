@@ -1,7 +1,7 @@
 import { quietAsk } from "@novogent/db/schema/card-runs";
 import { decision } from "@novogent/db/schema/company";
 import { goal, goalDrive, goalMeasurement, workLink } from "@novogent/db/schema/goals";
-import { and, desc, eq, inArray, isNotNull, isNull, notInArray } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, isNotNull, isNull, lte, notInArray } from "drizzle-orm";
 
 import { goalStanding } from "../schemas/goal-state";
 import { budgetDesk } from "./budget";
@@ -92,10 +92,15 @@ function lookBody(
 async function resultOf(
   { db }: CompanySource,
   drive: DriveRow,
-  linked: readonly LinkRow[],
 ): Promise<NonNullable<DriveRow["result"]>> {
-  const from = drive.lookAt?.getTime() ?? 0;
-  if (linked.some(({ createdAt }) => createdAt.getTime() >= from)) return "work";
+  const [handed] = await db
+    .select({ cardId: workLink.cardId })
+    .from(workLink)
+    .where(
+      and(eq(workLink.goalId, drive.goalId), gte(workLink.createdAt, drive.lookAt ?? new Date(0))),
+    )
+    .limit(1);
+  if (handed) return "work";
   if (drive.waitUntil) return "waits";
   return (await askedBy(db, drive, false)) ? "asked" : "none";
 }
@@ -136,11 +141,19 @@ function dueAt(drive: DriveRow, linked: readonly Linked[]): number {
 }
 
 /** Whether another number came since the last look ended. */
-function numberChanged(drive: DriveRow, numbers: readonly MeasurementRow[]): boolean {
-  const ended = drive.lookEndedAt?.getTime() ?? 0;
-  const [newest] = numbers;
-  if (!newest || newest.at.getTime() <= ended) return false;
-  return numbers.find(({ at }) => at.getTime() <= ended)?.value !== newest.value;
+async function numberChanged(
+  { db }: CompanySource,
+  { goalId, lookEndedAt }: DriveRow,
+  newest: MeasurementRow | undefined,
+): Promise<boolean> {
+  if (!newest || !lookEndedAt || newest.at <= lookEndedAt) return false;
+  const [before] = await db
+    .select({ value: goalMeasurement.value })
+    .from(goalMeasurement)
+    .where(and(eq(goalMeasurement.goalId, goalId), lte(goalMeasurement.at, lookEndedAt)))
+    .orderBy(desc(goalMeasurement.at), desc(goalMeasurement.id))
+    .limit(1);
+  return before?.value !== newest.value;
 }
 
 /**
@@ -185,7 +198,11 @@ export async function goalsToDrive(source: CompanySource, now: number): Promise<
     if (lookOpen(drive)) {
       const card = cards.get(drive.lookCardId);
       if (card ? !isOver(card) : !whole) continue;
-      const result = await resultOf(source, drive, linked);
+      // Its Bot or a person may have written something while the boards were read.
+      const [fresh] = await db.select().from(goalDrive).where(eq(goalDrive.goalId, row.id));
+      if (!fresh) continue;
+      Object.assign(drive, fresh);
+      const result = await resultOf(source, drive);
       const fruitless = result === "none" ? drive.fruitless + 1 : 0;
       // One more try after a new number that finds nothing leaves the goal stopped as it was.
       const stopped = fruitless >= FRUITLESS_MAX ? (drive.stoppedAt ?? new Date(now)) : null;
@@ -224,7 +241,7 @@ export async function goalsToDrive(source: CompanySource, now: number): Promise<
       continue;
     }
 
-    if (drive.stoppedAt && !numberChanged(drive, numbers)) continue;
+    if (drive.stoppedAt && !(await numberChanged(source, drive, newest))) continue;
     if (now < dueAt(drive, linked) || held || (await askedBy(db, drive, true))) continue;
     const bringer = numbers.find(({ actorKind, actorId }) => actorKind === "bot" && actorId);
     const candidates = bringer?.actorId

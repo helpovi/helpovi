@@ -132,6 +132,7 @@ export const goalsRouter = {
       const id = await desk
         .saveProject(context.actor, input)
         .catch((error: unknown) => missing(error, () => errors.NOT_FOUND()));
+      if (context.person) await restartLooks(context.db, input.goalId);
       return { id, state: goalsFor(context.access, await desk.state()) };
     }),
 

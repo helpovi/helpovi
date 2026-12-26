@@ -104,8 +104,22 @@ export async function stalledGoals(db: Reader): Promise<StalledGoal[]> {
 }
 
 /** A person changed something about the goal, so the search for its next step begins anew. */
-export async function restartLooks(db: Pick<Database, "delete">, goalId: string): Promise<void> {
-  // A look under way ends by itself, or a second card would join it.
+export async function restartLooks(
+  db: Pick<Database, "delete" | "update">,
+  goalId: string,
+): Promise<void> {
+  // A look under way ends by itself, or a second card would join it. It is the first of the new
+  // search, and a new `since` keeps the keys of later cards apart from the earlier ones.
+  await db
+    .update(goalDrive)
+    .set({ since: new Date(), looks: 1, fruitless: 0, stoppedAt: null })
+    .where(
+      and(
+        eq(goalDrive.goalId, goalId),
+        isNotNull(goalDrive.lookCardId),
+        isNull(goalDrive.lookEndedAt),
+      ),
+    );
   await db
     .delete(goalDrive)
     .where(

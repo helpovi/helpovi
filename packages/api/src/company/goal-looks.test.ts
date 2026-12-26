@@ -160,6 +160,38 @@ test("three looks that lead to nothing stop, are shown, and begin again once a p
   assert.equal((await s.asked()).length, 5);
 });
 
+test("a person's change during a look gives the search three looks again", async (t) => {
+  const s = await setup(t, 40);
+  await s.look(0);
+  for (const hours of [25, 75]) {
+    await s.look(hours);
+    await s.endLook();
+    await s.look(hours + 1);
+  }
+  await s.look(173);
+  assert.equal((await s.asked()).length, 3);
+  await s.desk.markGoal(OWNER, { id: "goal-1", state: "behind", note: "No orders" }, "ece");
+  await s.endLook();
+  await s.look(174);
+  assert.equal((await s.drive())?.fruitless, 1);
+  assert.deepEqual(await stalledGoals(s.db), []);
+  await s.look(175 + 2 * DAY);
+  assert.equal((await s.asked()).length, 4, "the next look is a card of its own");
+});
+
+test("a stopped search stays stopped while the same number keeps coming", async (t) => {
+  const s = await setup(t, 40);
+  await s.look(0);
+  for (const hours of [25, 75, 173]) {
+    await s.look(hours);
+    await s.endLook();
+    await s.look(hours + 1);
+  }
+  for (let day = 1; day <= 12; day++) await s.measure(`same-${day}`, 40, 174 + day * DAY);
+  await s.look(175 + 12 * DAY);
+  assert.equal((await s.asked()).length, 3);
+});
+
 test("a Bot's date is kept, only the looking Bot gives one, and a person's own goal is left alone", async (t) => {
   const s = await setup(t, 40);
   await s.look(0);
