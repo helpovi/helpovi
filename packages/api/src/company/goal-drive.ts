@@ -74,8 +74,9 @@ export async function driveViews(
             : null,
         stoppedAt: leftTo ? null : (row?.stoppedAt?.getTime() ?? null),
         wait:
-          !leftTo && row?.waitUntil && row.waitReason
-            ? { until: row.waitUntil.getTime(), reason: row.waitReason }
+          // A date that has come may still wait for a pause or a budget to end.
+          !leftTo && row?.waitUntil && row.waitReason && row.waitUntil.getTime() > Date.now()
+            ? { until: row.waitUntil.getTime(), reason: row.waitReason, botId: row.lookBotId }
             : null,
       };
       return Object.values(view).some((part) => part !== null) ? [[id, view] as const] : [];

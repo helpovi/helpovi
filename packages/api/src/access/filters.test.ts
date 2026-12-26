@@ -4,10 +4,11 @@ import { test } from "node:test";
 import { NO_RIGHTS } from "@novogent/auth/bot-access";
 
 import type { Ask } from "../schemas/chat";
+import type { GoalsState } from "../schemas/goals";
 import { RESTING, type SharedRoster } from "../schemas/roster";
 import { Access } from "./access";
 import { testAccess } from "./access.fixtures";
-import { askFor, rosterFor } from "./filters";
+import { askFor, goalsFor, rosterFor } from "./filters";
 
 const step: Ask = {
   kind: "approval",
@@ -34,6 +35,25 @@ test("whoever manages the Bot is offered a lasting yes and a key to give, and an
   assert.deepEqual(askFor(member, "ada", key, false), { ...key, forManager: true });
   const question: Ask = { kind: "question", id: "q1", questions: [] };
   assert.deepEqual(askFor(member, "ada", question, true), question);
+});
+
+test("a goal's look names its Bot, card and words only to whoever may see that Bot", () => {
+  const drive = {
+    left: null,
+    look: { botId: "ada", cardId: "t-1", at: 1 },
+    stoppedAt: null,
+    wait: { until: 2, reason: "The fair opens", botId: "ada" },
+  };
+  const state = {
+    goals: [{ thisWeek: null, lastWeek: null, recent: [], projects: [], work: [], drive }],
+  } as unknown as GoalsState;
+  const shown = (access: Access) => goalsFor(access, state).goals[0]?.drive;
+  assert.deepEqual(shown(testAccess(["ada"])), drive);
+  assert.deepEqual(shown(testAccess(["bora"])), {
+    ...drive,
+    look: { botId: null, cardId: null, at: 1 },
+    wait: { until: 2, reason: null, botId: null },
+  });
 });
 
 test("the roster's asks offer a member no lasting yes", () => {

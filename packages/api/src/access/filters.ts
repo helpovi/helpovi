@@ -199,14 +199,19 @@ const workFor = (access: Access, work: readonly WorkItem[]): WorkItem[] =>
       item.assignedBy && !access.sees(item.assignedBy) ? { ...item, assignedBy: null } : item,
     );
 
-/** The look for a goal's next step, with its Bot and card for those who may see them. */
+/** The look for a goal's next step, with its Bot's name, card and words for those who may see them. */
 function driveFor(access: Access, drive: GoalDriveView): GoalDriveView {
-  const { look } = drive;
-  if (!look) return drive;
-  const { botId } = look;
-  const seen = botId !== null && access.sees(botId);
-  const cardId = seesCard(access, { botId }) ? look.cardId : null;
-  return { ...drive, look: { ...look, botId: seen ? botId : null, cardId } };
+  const seen = (botId: string | null) => (botId !== null && access.sees(botId) ? botId : null);
+  const { look, wait } = drive;
+  return {
+    ...drive,
+    look: look && {
+      ...look,
+      botId: seen(look.botId),
+      cardId: seesCard(access, { botId: look.botId }) ? look.cardId : null,
+    },
+    wait: wait && (seen(wait.botId) ? wait : { ...wait, botId: null, reason: null }),
+  };
 }
 
 /** Every goal and project, since they are the company's, with the work and Bots the caller may see. */

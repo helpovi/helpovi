@@ -51,8 +51,8 @@ function lookBody(
   linked: readonly Linked[],
   botId: string,
 ): string {
-  // The words of another Bot's card are for those who may see that Bot's work, which this card's
-  // readers need not be.
+  // The words of another Bot are for those who may see its work, which this card's readers need not
+  // be.
   const line = ({ cardId, title, assignee, now }: Linked) =>
     `- ${cardId} (${assignee})${assignee === botId ? ` ${typed(title)}` : ""}: ${now?.status}`;
   const list = (title: string, items: readonly Linked[]) =>
@@ -61,7 +61,7 @@ function lookBody(
   const last =
     drive.lookCardId && drive.result
       ? [
-          `The last look for a next step was the card ${drive.lookCardId}. ${LED_TO[drive.result]}${drive.waitReason ? ` Its reason: ${typed(drive.waitReason)}.` : ""}`,
+          `The last look for a next step was the card ${drive.lookCardId}. ${LED_TO[drive.result]}${drive.waitReason && drive.lookBotId === botId ? ` Its reason: ${typed(drive.waitReason)}.` : ""}`,
         ]
       : [];
   return [

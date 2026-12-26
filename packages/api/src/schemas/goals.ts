@@ -87,8 +87,10 @@ export const goalDriveSchema = z.object({
     .nullable(),
   /** Since when nobody was found to have a next step. */
   stoppedAt: z.number().nullable(),
-  /** The date a Bot gave to look again, and its reason. */
-  wait: z.object({ until: z.number(), reason: z.string() }).nullable(),
+  /** The date a Bot gave to look again; the Bot and its reason are null for who may not see it. */
+  wait: z
+    .object({ until: z.number(), reason: z.string().nullable(), botId: botIdSchema.nullable() })
+    .nullable(),
 });
 export type GoalDriveView = z.infer<typeof goalDriveSchema>;
 
