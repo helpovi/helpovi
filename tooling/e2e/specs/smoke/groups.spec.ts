@@ -97,7 +97,12 @@ test("a new group: pick Bots by keyboard, name it, and its conversation opens", 
   await expect(ada).toBeAttached({ timeout: 60_000 });
   const create = page.locator('button[type="submit"]').last();
   await expect(create).toBeDisabled();
-  await ada.focus();
+  // "+" may take the focus a moment after its menu is gone, and Space would open the menu again.
+  await expect(async () => {
+    await ada.focus();
+    await page.waitForTimeout(300);
+    await expect(ada).toBeFocused({ timeout: 100 });
+  }).toPass({ timeout: 10_000 });
   await page.keyboard.press("Space");
   await expect(ada).toBeChecked();
   await pick(page, fixtures.bora).click();
