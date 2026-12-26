@@ -56,6 +56,8 @@ class PretendComputer {
   readonly got: Asked[] = [];
   readonly over: string[] = [];
   home: string | undefined;
+  /** The server ended the stream, on which the app stops every command by itself. */
+  ended = false;
   /** Keeps a command that holds these words unanswered until `let` is called. */
   hold: string | null = null;
   let: () => void = () => undefined;
@@ -68,7 +70,9 @@ class PretendComputer {
       { computer: this.id, os: "linux", arch: "x64" },
       { context: contextOf(this.person) },
     );
-    void this.read(stream).catch(() => undefined);
+    void this.read(stream)
+      .catch(() => undefined)
+      .finally(() => (this.ended = true));
   }
 
   private async read(stream: AsyncIterable<DeviceMessage>) {
@@ -271,8 +275,10 @@ try {
     const command = computer.got.find(
       ({ method, params }) => method === "device.exec" && String(params.command).includes(name),
     );
+    // A sign-out may end the whole stream before the route behind the command reads it.
     await until(
       () =>
+        computer.ended ||
         computer.got.some(
           ({ method, params }) =>
             method === "device.cancel" && params.exec_id === command?.params.exec_id,
