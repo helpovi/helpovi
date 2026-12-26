@@ -20,8 +20,15 @@ export type WaitCondition =
       topic: string | null;
       delivery: { id: string; message: string; from: { profile: string; handle: string } };
     }
-  /** A person's late answer to a question the Bot asked here. It is over from the start. */
-  | { kind: "question"; asked: { question: string; answer: string | null }[] }
+  /**
+   * A person's late answer to a question the Bot asked here. It is over from the start. `from` is the
+   * question as it stood open, for an answer taken back before the Bot heard it.
+   */
+  | {
+      kind: "question";
+      asked: { question: string; answer: string | null }[];
+      from?: { questions: KeptQuestion[]; askedAt: number; until: number };
+    }
   /** With `after`, the chat's newest message of a person then, a newer one makes it needless. */
   | { kind: "time"; after?: number };
 

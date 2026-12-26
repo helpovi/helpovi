@@ -381,7 +381,12 @@ export async function undoAnswer(
   const { botId, topic } = record.data;
   if (undo === "tell" && !(await isInConversation(db, botId, person.id, topic)))
     throw new AnswerNotUndoable(id);
-  await permit({ botId, topic, undo });
+  // An answer to an open question may still wait for its turn: the question then opens again, and the
+  // Bot, which never heard the answer, is told nothing.
+  const unheard =
+    record.data.kind === "question" &&
+    (await waitDesk(source).questions.takeBack(person.id, row.subjectId));
+  if (!unheard) await permit({ botId, topic, undo });
   // Claimed before Hermes hears of it, so two presses of Undo tell the Bot once.
   const back = randomUUID();
   const claimed = await db
@@ -392,12 +397,15 @@ export async function undoAnswer(
   if (claimed.length === 0) throw new AnswerNotUndoable(id);
   const release = () =>
     db.update(auditEntry).set({ undoneBy: null }).where(eq(auditEntry.id, row.id));
-  await takeBack(source, person, row.id, record.data, undo, signal).catch(
-    async (error: unknown) => {
-      await release();
-      throw error;
-    },
-  );
+  if (!unheard)
+    await takeBack(source, person, row.id, record.data, undo, signal).catch(
+      async (error: unknown) => {
+        await release();
+        throw error;
+      },
+    );
+  if (!unheard && record.data.kind === "question")
+    await waitDesk(source).questions.withdraw(person.id, row.subjectId);
   await db.insert(auditEntry).values({
     id: back,
     actorKind: "person",

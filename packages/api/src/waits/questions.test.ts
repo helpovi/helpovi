@@ -74,6 +74,21 @@ test("a late answer starts one turn with the question, the answer and what was a
     assert.match(sent[0] ?? "", said);
 });
 
+test("an answer taken back before its turn opens the question again and starts none", async () => {
+  const id = await desk.questions.keep(turn, [which("Which day?", "Monday", "Friday")]);
+  const before = await kept(id);
+  await desk.questions.answer(before, { q0: "Friday" });
+  assert.equal(await desk.questions.takeBack("user-2", id), false, "not theirs");
+  assert.equal(await desk.questions.takeBack("user-1", id), true);
+  assert.deepEqual(await kept(id), before);
+  await desk.look();
+  assert.equal(sent.length, 0);
+  await desk.questions.answer(before, { q0: "Monday" });
+  await desk.look();
+  assert.equal(await desk.questions.takeBack("user-1", id), false, "the Bot heard it");
+  assert.equal(sent.length, 1);
+});
+
 test("a dismissed question comes back within the day, and one is over after 14 days", async () => {
   const id = await desk.questions.keep(turn, [which("Which day?")]);
   assert.equal(await desk.questions.dismiss("user-2", id, true), false, "not theirs");
@@ -99,6 +114,14 @@ test("a message ends the question it is about, and leaves the others open", asyn
   judged = "1";
   await desk.questions.wrote(turn, "Take the big one upstairs");
   assert.deepEqual(await open(), []);
+});
+
+test("a word that fits the choices of two questions closes neither by itself", async () => {
+  await desk.questions.keep(turn, [which("Send it?", "Yes", "No")]);
+  await desk.questions.keep(turn, [which("Book the room?", "Yes", "No")]);
+  judged = "none";
+  await desk.questions.wrote(turn, "yes");
+  assert.equal((await open()).length, 2);
 });
 
 test("the same question asked again replaces the one kept before", async () => {

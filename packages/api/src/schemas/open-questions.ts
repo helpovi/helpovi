@@ -38,8 +38,9 @@ export const keepQuestionArgs = z.strictObject({
       z.strictObject({
         /** The question's place in the call, as Hermes names it (`q0`). */
         id: z.string().regex(/^q\d{1,2}$/),
-        text: z.string().trim().min(1).max(4000),
-        choices: z.array(z.string().trim().min(1).max(4000)).max(10),
+        /** Hermes sets no limit for a question's words and 8000 characters for a choice. */
+        text: z.string().trim().min(1).max(20_000),
+        choices: z.array(z.string().trim().min(1).max(8000)).max(10),
         multiple: z.boolean(),
         recommended: z.number().int().nonnegative().optional(),
       }),

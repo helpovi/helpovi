@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 
 import type { Database } from "@novogent/db";
 import { chatWait, openQuestion, type KeptQuestion } from "@novogent/db/schema/chat-waits";
-import { and, desc, eq, gt, inArray, isNull, lt, or } from "drizzle-orm";
+import { and, desc, eq, gt, inArray, isNull, lt, or, sql } from "drizzle-orm";
 
 import { quoted } from "../company/turn";
 import { foldText } from "../schemas/fold-text";
@@ -152,11 +152,12 @@ export class OpenQuestions {
     const said = folded(text);
     if (!said) return;
     const open = await this.in(turn, turn.userId);
-    // One of the choices in the person's own hand needs no model to be told apart.
-    const picked = open.filter(({ questions }) =>
-      questions.some(({ choices }) => choices.some((choice) => folded(choice) === said)),
-    );
-    if (picked.length > 0) return this.drop(picked.map(({ id }) => id));
+    // One of the choices in the person's own hand needs no model, while only one question has choices
+    // it could be of: a "yes" that fits two, or one part of a form, does not settle the rest.
+    const [lone, other] = open;
+    const [question, more] = lone?.questions ?? [];
+    if (lone && !other && !more && question?.choices.some((choice) => folded(choice) === said))
+      return this.drop([lone.id]);
     await this.settle(turn, open, `The person has now written this in the chat: ${quoted(text)}`);
   }
 
@@ -196,6 +197,7 @@ export class OpenQuestions {
   async answer(row: OpenQuestionRow, answers: Record<string, string>): Promise<boolean> {
     const { db, now, changed, hurry } = this.sources;
     const { id, botId, topic, userId, questions } = row;
+    const from = { questions, askedAt: row.askedAt.getTime(), until: row.until.getTime() };
     const asked = questions.map((question) => ({
       question: question.text,
       answer: answers[question.id]?.trim() || null,
@@ -213,7 +215,7 @@ export class OpenQuestions {
           botId,
           topic,
           userId,
-          condition: { kind: "question", asked },
+          condition: { kind: "question", asked, from },
           label: oneLine(asked.map((each) => `${each.question} ${each.answer ?? ""}`).join(" · ")),
           next: "",
           until: at,
@@ -228,6 +230,60 @@ export class OpenQuestions {
     changed();
     hurry();
     return true;
+  }
+
+  /**
+   * Takes back an answer the Bot has not heard yet, so the question stands open again; false once
+   * its turn is on its way.
+   */
+  async takeBack(userId: string, id: string): Promise<boolean> {
+    const taken = await this.sources.db.transaction(
+      async (tx) => {
+        const [wait] = await tx
+          .delete(chatWait)
+          .where(
+            and(
+              eq(chatWait.id, id),
+              eq(chatWait.userId, userId),
+              eq(chatWait.attempts, 0),
+              isNull(chatWait.endedAt),
+              sql`json_extract(${chatWait.condition}, '$.kind') = 'question'`,
+            ),
+          )
+          .returning();
+        const from = wait?.condition.kind === "question" ? wait.condition.from : undefined;
+        if (!wait || !from) return false;
+        const { questions, askedAt, until } = from;
+        await tx.insert(openQuestion).values({
+          id,
+          botId: wait.botId,
+          topic: wait.topic,
+          userId,
+          questions,
+          askedAt: new Date(askedAt),
+          until: new Date(until),
+        });
+        return true;
+      },
+      { behavior: "immediate" },
+    );
+    if (taken) this.sources.changed();
+    return taken;
+  }
+
+  /** Ends an answer that was tried and may not have arrived, once the Bot was told to drop it. */
+  async withdraw(userId: string, id: string): Promise<void> {
+    const ended = await this.sources.db
+      .update(chatWait)
+      .set({
+        end: "canceled",
+        endedAt: new Date(this.sources.now()),
+        endedBy: userId,
+        condition: { kind: "question", asked: [] },
+      })
+      .where(and(eq(chatWait.id, id), eq(chatWait.userId, userId), isNull(chatWait.endedAt)))
+      .returning({ id: chatWait.id });
+    if (ended.length > 0) this.sources.changed();
   }
 
   /** Lets the question go, or takes that back; false when it is over. */

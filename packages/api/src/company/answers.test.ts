@@ -23,6 +23,7 @@ import { readAnswerMark } from "./decision-mark";
 import { botIdOf } from "./identity";
 import { bindTestProfiles } from "./identity.fixtures";
 import { openShared } from "./shared";
+import { waitDesk } from "../waits/start";
 
 // A person's answers to a Bot's asks, kept and taken back against a Hermes that takes messages
 // and keeps one Bot's command allowlist.
@@ -247,6 +248,26 @@ test("a question's answer is listed and taken back by telling the Bot in the cha
   // Once back, it is listed as such and cannot be taken back twice.
   assert.equal((await listAnswers(store.db, "u1", 0))[0]?.undone, true);
   await assert.rejects(undoAnswer(source, deniz, kept.id, undefined, permit), AnswerNotUndoable);
+});
+
+test("a late answer the Bot has not heard is taken back without telling it, also while it is paused", async (t) => {
+  const { source, sent, ada } = await fakeHub(t);
+  const { questions } = waitDesk(source);
+  const asked = [{ id: "q0", text: "Which day?", choices: ["Mon", "Fri"], multiple: false }];
+  const id = await questions.keep({ botId: ada, topic: "t1", userId: "u1" }, asked);
+  const row = (await questions.one("u1", id)) ?? assert.fail("still open");
+  const answer = { kind: "question", answers: { q0: "Fri" } } as const;
+  const kept = await recordAnswer(store.db, "u1", {
+    botId: ada,
+    topic: "t1",
+    ask: { kind: "question", id, sessionId: "t1", questions: asked },
+    answer,
+  });
+  assert.equal(await questions.answer(row, answer.answers), true);
+  const paused = async () => assert.fail("Nothing is told, so nothing is asked of the Bot");
+  assert.equal((await undoAnswer(source, deniz, kept.id, undefined, paused)).undone, true);
+  assert.equal(sent.length, 0);
+  assert.ok(await questions.one("u1", id));
 });
 
 test("an always approval leaves the Bot's allowlist once Hermes named its patterns; a once approval cannot come back", async (t) => {
