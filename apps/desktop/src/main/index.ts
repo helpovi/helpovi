@@ -152,6 +152,7 @@ import { followDevices, type Devices } from "./device/index.ts";
 import { appName, localHome, quickChatShortcut, showScreenShortcut } from "./identity.ts";
 import { InstallSession, runFlow } from "./installer.ts";
 import { NewWindows } from "./new-windows.ts";
+import { handOver } from "./newest-copy.ts";
 import { copiesRoot, openFile, removeOldCopies } from "./open-file.ts";
 import { PICTURE_PRIVILEGES, servePictures } from "./pictures.ts";
 import { probeServer } from "./probe.ts";
@@ -2686,7 +2687,12 @@ async function start(): Promise<void> {
   if (lock.locked) void lock.unlock();
 }
 
-if (!app.requestSingleInstanceLock()) {
+// Before the lock is taken, which the newer copy needs.
+const handedOver =
+  isMac &&
+  app.isPackaged &&
+  handOver({ execPath: process.execPath, version: app.getVersion(), appId: APP_ID });
+if (handedOver || !app.requestSingleInstanceLock()) {
   app.quit();
 } else {
   if (isWindows) app.setAppUserModelId(APP_ID);
