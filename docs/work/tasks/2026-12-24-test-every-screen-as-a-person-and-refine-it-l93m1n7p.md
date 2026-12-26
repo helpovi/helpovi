@@ -349,6 +349,30 @@ history:
     from: in_progress
     to: done
     reason: null
+  - at: 2026-12-26T19:27:06.835Z
+    actor: claude-d0adb935
+    action: transition
+    from: done
+    to: ready
+    reason: Correct what was checked for the added layers
+  - at: 2026-12-26T19:27:09.025Z
+    actor: claude-d0adb935
+    action: transition
+    from: ready
+    to: in_progress
+    reason: null
+  - at: 2026-12-26T19:27:11.031Z
+    actor: claude-d0adb935
+    action: edit
+    from: in_progress
+    to: in_progress
+    reason: null
+  - at: 2026-12-26T19:27:13.915Z
+    actor: claude-d0adb935
+    action: transition
+    from: in_progress
+    to: done
+    reason: null
 ---
 
 # Test every screen as a person and refine it
@@ -507,17 +531,17 @@ Every layer the web app can open, by the component that draws it. "Live" means i
 | LocalModels, LocalModelRow, LocalModelRemove                | models on this computer                                       | owner                                                                             | live; local-models                                |
 | HermesMachines, Restore                                     | pair a computer, restore a backup                             | owner                                                                             | live; backups                                     |
 | **Added since**                                             |                                                               |                                                                                   |                                                   |
-| first-time, job-sheet, week card                            | the first time with a Bot, ready jobs                         | read from the policy, not pressed as each person                                  | bot-page, ready-jobs                              |
-| backup-line, later-strip, take-sheet, goal-terms            | a chat's backup, later messages, handing over, a goal's terms | read from the policy, not pressed as each person                                  | chat-backup, chat-later, chat-take, chat-composer |
-| saved-sheet                                                 | saved messages                                                | read from the policy, not pressed as each person                                  | notices-over-sheets, chat-finding                 |
-| documents-setup, handed-file                                | document tools, a file handed over                            | read from the policy, not pressed as each person                                  | files                                             |
-| archive and send-back sheets                                | a card's end and return                                       | read from the policy, not pressed as each person                                  | board-fields                                      |
-| memory-sheet, team-work                                     | what is remembered, a team's work                             | read from the policy, not pressed as each person                                  | memory, team-work                                 |
-| ask-sheet, asked-of-me, sent-requests                       | asking colleagues                                             | read from the policy, not pressed as each person                                  | colleagues                                        |
-| goal-state-sheet, kinds-sheet                               | a goal's state, kinds of work                                 | read from the policy, not pressed as each person                                  | goals, work-plans, reports                        |
-| never-rules, later-menu                                     | what Bots never do, putting off                               | read from the policy, not pressed as each person                                  | held-sends, failed-reads, cards, hub              |
-| following-screen, lesson-card, teach-sheet                  | what a Bot follows, lessons                                   | read from the policy, not pressed as each person                                  | following, lessons                                |
-| other-mail                                                  | mail from others                                              | read from the policy, not pressed as each person                                  | mail-address                                      |
+| first-time, job-sheet, week card                            | the first time with a Bot, ready jobs                         | not checked for each person                                                       | bot-page, ready-jobs                              |
+| backup-line, later-strip, take-sheet, goal-terms            | a chat's backup, later messages, handing over, a goal's terms | not checked for each person                                                       | chat-backup, chat-later, chat-take, chat-composer |
+| saved-sheet                                                 | saved messages                                                | not checked for each person                                                       | notices-over-sheets, chat-finding                 |
+| documents-setup, handed-file                                | document tools, a file handed over                            | not checked for each person                                                       | files                                             |
+| archive and send-back sheets                                | a card's end and return                                       | not checked for each person                                                       | board-fields                                      |
+| memory-sheet, team-work                                     | what is remembered, a team's work                             | not checked for each person                                                       | memory, team-work                                 |
+| ask-sheet, asked-of-me, sent-requests                       | asking colleagues                                             | not checked for each person                                                       | colleagues                                        |
+| goal-state-sheet, kinds-sheet                               | a goal's state, kinds of work                                 | not checked for each person                                                       | goals, work-plans, reports                        |
+| never-rules, later-menu                                     | what Bots never do, putting off                               | not checked for each person                                                       | held-sends, failed-reads, cards, hub              |
+| following-screen, lesson-card, teach-sheet                  | what a Bot follows, lessons                                   | not checked for each person                                                       | following, lessons                                |
+| other-mail                                                  | mail from others                                              | not checked for each person                                                       | mail-address                                      |
 
 A page a person may not open says so in words and what to do next. Of the 72 addresses, the member met 10 such pages on the Bot and the person without a Bot met "This Bot is no longer here" on each of them, so an address does not reveal that a Bot exists.
 
@@ -635,4 +659,4 @@ A page a person may not open says so in words and what to do next. Of the 72 add
 
 ### Resume here
 
-No P0, P1 or P2 finding is open in the web and desktop apps. `pnpm run ci` is owed on the commit that is pushed. Not covered: a real microphone, macOS full screen as a system state, the window buttons on Windows and Linux, and the tray in the real menu bar.
+No P0, P1 or P2 finding is open in the web and desktop apps. `pnpm run ci` is owed on the commit that is pushed. Not covered: who may open each layer listed under Added since, a real microphone, macOS full screen as a system state, the window buttons on Windows and Linux, and the tray in the real menu bar.
