@@ -33,6 +33,7 @@ export const settings: Translated = {
     backups: "Backups",
     memory: "Memória",
     server: "Servidor",
+    deleted: "Excluídos",
     about: "Sobre",
   },
   frame: {
@@ -100,6 +101,9 @@ export const settings: Translated = {
     lookout: "Notas à parte enquanto um Bot trabalha",
     lookoutNote:
       "Quando um Bot termina um trabalho mais longo para você, uma leitura rápida da conversa pode destacar algo que você não ia querer perder. Ela usa o modelo do próprio Bot.",
+    suggest: "Sugerir minha próxima mensagem",
+    suggestNote:
+      "Depois de uma resposta, a caixa de mensagem vazia mostra o que você pode pedir em seguida. Só é enviado quando você envia. Cada sugestão é mais um pedido curto ao modelo do próprio Bot, que custa um pouco.",
   },
   appearance: {
     title: "Aparência",
@@ -115,6 +119,7 @@ export const settings: Translated = {
     larger: "Texto maior",
     largest: "Tamanho máximo do texto",
     note: "Fica salvo na sua conta e vale em todos os dispositivos em que você entrar.",
+    columnsNote: "Só a página fica na tela. Traga-as de volta com {{keys}}",
     companyColour: "Cor do espaço de trabalho",
     companyColourNote:
       "O ícone no topo do menu usa esta cor para todo mundo. Escolha uma que ajude a diferenciar seus espaços de trabalho.",
@@ -162,9 +167,9 @@ export const settings: Translated = {
     intro:
       "Nos horários que você definir, o Novogent faz backup dos registros, das contas, da pasta de trabalho e da memória do espaço de trabalho. Também entram os Bots, as conversas e as rotinas de cada computador conectado.",
     unavailable:
-      "Este servidor funciona sem uma pasta de instalação e por isso não faz backups. Faça backup da pasta de dados no lugar em que ele roda.",
+      "Este servidor roda sem uma pasta de instalação, então não faz backups. Pare o Novogent e copie você a pasta de dados dele.",
     unavailableRestore:
-      "Para voltar a um estado anterior, pare o contêiner, recupere o volume de dados a partir do backup mantido pela plataforma em que ele roda (Docker, Coolify) e inicie de novo.",
+      "Para voltar a um estado anterior, pare o Novogent, coloque de volta a pasta de dados da sua própria cópia e inicie de novo.",
     off: {
       title: "Faça backup do espaço de trabalho automaticamente",
       body: "Cada backup é criptografado com uma chave de recuperação que só você tem. Sem a chave, ninguém abre um backup, nem o Novogent.",
@@ -208,6 +213,8 @@ export const settings: Translated = {
       off: "Os backups ainda não têm uma chave de recuperação.",
       notInstalled: "Este servidor não faz backups.",
       busy: "Outro backup ou restauração está em andamento. Tente de novo quando terminar.",
+      changed:
+        "Havia Bots trabalhando enquanto o backup era feito, então nenhum backup foi mantido. Tente de novo quando terminarem.",
       hermes:
         "O Hermes não conseguiu fazer o próprio backup. Confira se ele está em execução e tente de novo.",
       database: "Não foi possível ler os registros do Novogent.",
@@ -218,6 +225,18 @@ export const settings: Translated = {
     missingMemory:
       "O banco de dados da memória ficou fora do último backup porque o serviço de memória estava parado. Veja em Configurações > Memória.",
     missingHermesFiles: "O Hermes deixou alguns arquivos fora do último backup. O resto está nele.",
+    missingMemoryElsewhere:
+      "A memória roda como um serviço próprio que o Novogent não consegue copiar daqui, então o banco de dados dela não está no backup. Faça backup onde ele roda. Uma restauração o deixa como está.",
+    sameVolume:
+      "O Novogent roda em um contêiner, e estes backups estão no mesmo volume que o espaço de trabalho. Se esse volume se perder, eles também se perdem. Configure abaixo Copiar para armazenamento S3 ou baixe um backup e guarde em outro lugar.",
+    leftOut: {
+      title: "Fora do backup",
+      signIns:
+        "Os sites em que os Bots estão com login no navegador. Depois de uma restauração, entre neles de novo.",
+      downloads:
+        "O que as ferramentas dos Bots podem baixar de novo, como modelos locais, programas e caches. O primeiro uso depois de uma restauração demora mais.",
+      memory: "O banco de dados de um serviço de memória que o próprio Novogent não executa.",
+    },
     folderFailed: "Não foi possível copiar o último backup para a pasta.",
     s3Failed: "Não foi possível enviar o último backup para o armazenamento.",
     kept: {
@@ -307,6 +326,8 @@ export const settings: Translated = {
         "Em cada computador pareado, abra o app do Novogent para computador. Use o arquivo desse computador, que está no backup restaurado, e um novo código de pareamento do espaço de trabalho.",
       start: "Restaurar um backup",
       startHint: "Do servidor, da pasta, do armazenamento ou de um arquivo neste dispositivo",
+      container:
+        "Aqui o Novogent roda em um contêiner. Uma restauração para o contêiner e coloca o backup no lugar quando ele inicia de novo. Docker e Coolify iniciam sozinhos, a menos que a política de reinício esteja desativada. Nesse caso, inicie você.",
       noService: {
         title: "Este servidor não consegue se reiniciar",
         body: "O Novogent para enquanto restaura um backup, e aqui nenhum serviço o inicia de novo. No computador do servidor, execute novogent restore com o arquivo do backup.",
@@ -338,7 +359,7 @@ export const settings: Translated = {
         "O Novogent voltou com as contas do backup. Entre com uma delas, com a senha daquela época, para ver como a restauração terminou.",
       signInAction: "Entrar",
       notBack:
-        "O Novogent ainda não voltou. Recarregue esta página em alguns minutos. Se ele continuar fora do ar, inicie o Novogent no computador do servidor.",
+        "O Novogent ainda não voltou. Recarregue esta página em alguns minutos. Se continuar fora, inicie o Novogent, ou o contêiner em que ele roda, no computador do servidor.",
       problems: {
         notInstalled: "Este servidor não tem uma instalação para restaurar.",
         noService:
@@ -351,6 +372,10 @@ export const settings: Translated = {
         wrongKey: "Esta chave de recuperação não abre o backup.",
         notABackup:
           "O Novogent não conseguiu verificar este backup. Escolha outro que esteja completo.",
+        otherVersion:
+          "Outra versão do Novogent ou do Hermes fez este backup, então nada foi alterado. Restaure com a versão que o fez e atualize depois.",
+        otherAccess:
+          "As contas ou permissões daqui mudaram desde este backup, ou ele é de outro espaço de trabalho, então nada foi alterado. Restaure em um Novogent novo e vazio antes que alguém crie uma conta nele.",
         undoPoint:
           "Não foi possível fazer antes um backup dos dados atuais, então nada foi restaurado.",
         hermesRefused:
@@ -398,7 +423,7 @@ export const settings: Translated = {
     moving: {
       title: "Mudar para outro computador",
       steps:
-        "Faça um backup completo e desligue o servidor antigo, para os Bots não rodarem em dois lugares. Instale o Novogent no computador novo. Em Configurações > Backups, envie o arquivo ou escolha a pasta ou o armazenamento onde ele está. Restaure com sua chave de recuperação.",
+        "Faça um backup completo e desligue o servidor antigo para os Bots rodarem em um só lugar. Instale a mesma versão do Novogent no computador novo. Antes que alguém crie uma conta lá, execute novogent restore com o arquivo do backup e sua chave de recuperação.",
     },
   },
   remoteAccess: {
@@ -569,6 +594,44 @@ export const settings: Translated = {
       low: "Baixa",
       unknown: "Sem classificação",
     },
+  },
+  problems: {
+    what: {
+      value: "A configuração “{{setting}}” tem um valor que o Hermes não consegue usar: {{now}}.",
+      hidden: "A configuração “{{setting}}” tem um valor que o Hermes não consegue usar.",
+      timezone:
+        "O fuso horário deste Bot, “{{now}}”, não existe, então o relógio e as rotinas dele usam o horário do servidor.",
+      list: "A configuração “{{setting}}” guarda uma lista como texto simples, então o Hermes a ignora: {{now}}",
+      misplaced: "A configuração “{{setting}}” está onde o Hermes não a lê.",
+      twice: "A configuração “{{setting}}” aparece duas vezes, e o Hermes lê só uma.",
+      differs:
+        "A configuração “{{setting}}” tem dois valores diferentes: {{next}}, que o modelo deste Bot usa, e {{now}}, que o Hermes não lê.",
+      servers: "A lista de servidores de modelos que este Bot pode usar tem um erro.",
+      backup:
+        "O modelo reserva deste Bot não está configurado direito, então talvez não entre em ação quando o modelo principal falhar.",
+      unreadable: "Não é possível ler as configurações deste Bot, então talvez ele não responda.",
+      other: "Algo nas configurações deste Bot não está certo.",
+    },
+    repair: {
+      usual: "Reparar traz de volta o valor do próprio Hermes: {{next}}.",
+      cleared: "Reparar retira este valor, e o Hermes segue sem ele.",
+      timezone: "Reparar o retira, e o Bot mantém o fuso horário do servidor.",
+      list: "Reparar transforma o texto na lista que ele contém, que passa a valer: {{next}}",
+      twice: "Reparar remove a que o Hermes não lê. Nada mais muda.",
+    },
+    fix: "Reparar",
+    fixFor: "Reparar esta configuração de {{name}}",
+    fixed: "Configuração reparada: {{name}}",
+    stays: "O Hermes ainda encontra este problema nas configurações de {{name}}",
+    fixFailed: "Não foi possível reparar. Tente de novo.",
+    undoFailed: "Não foi possível trazer de volta o valor antigo. Tente de novo.",
+    ask: "Deixar um Bot reparar",
+    askFor: "Deixar um Bot reparar esta configuração de {{name}}",
+    mainOut:
+      "Não é possível pedir nada ao seu Bot principal {{bot}} agora. Repare a conexão do servidor com o Hermes e tente de novo.",
+    details: "Detalhes",
+    message:
+      "O Hermes encontrou um problema nas configurações de {{name}}. Resolva: primeiro olhe a configuração, altere com a ação de configurações para eu poder desfazer e depois confira se o problema sumiu. Se você não puder alterá-la, ou se houver dois valores diferentes e não der para saber qual é o certo, não altere nada e me diga em palavras simples o que fazer. Isto é o que o Hermes diz:",
   },
   logs: {
     title: "Logs",
@@ -778,7 +841,7 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Este Novogent roda a partir de uma imagem Docker. Para receber novas versões, atualize a imagem no lugar em que ela está hospedada.",
+        "Este Novogent roda a partir de uma imagem Docker. Antes de atualizar, faça um backup e baixe-o ou copie para armazenamento S3. Depois atualize a imagem onde você a hospeda.",
       noService:
         "Este servidor não tem um serviço em segundo plano, então não consegue se reiniciar. Para receber novas versões, execute novogent update no servidor.",
       development:
@@ -786,6 +849,7 @@ export const settings: Translated = {
       workspace:
         "O primeiro espaço de trabalho deste servidor cuida das atualizações de todos. Para ver, abra as configurações dele.",
     },
+    backUpFirst: "Ir para Backups",
     notes: "O que muda",
     install: "Instalar agora",
     postpone: "Adiar um dia",
@@ -827,7 +891,7 @@ export const settings: Translated = {
           "Outro Novogent neste computador usa o mesmo Hermes, por isso a instalação não é automática. Escolha um bom momento e instale em Configurações > Servidor.",
         off: "A instalação automática está desativada. Instale em Configurações > Servidor.",
         container:
-          "Este Novogent roda a partir de uma imagem Docker. Atualize a imagem no lugar em que ela está hospedada.",
+          "Este Novogent roda a partir de uma imagem Docker. Primeiro faça um backup em Configurações > Backups e baixe-o. Depois atualize a imagem onde você a hospeda.",
         noService: "Para instalar, execute novogent update no servidor.",
       },
       doneTitle: "O Novogent {{version}} foi instalado",
@@ -916,6 +980,62 @@ export const settings: Translated = {
     done: "Entendi",
     open: "Abrir",
     notes: {
+      quietTopics: {
+        title: "Tópicos parados se arquivam sozinhos",
+        body: "Um tópico em que ninguém escreve há 30 dias vai para o arquivo. Os fixados e os que têm trabalho em aberto ficam. Escreva em um arquivado e ele volta.",
+      },
+      botMail: {
+        title: "Encaminhe e-mails para um Bot",
+        body: "Um proprietário conecta uma caixa de correio a um Bot na página do Bot. Depois encaminhe para ele o que deve trabalhar. Confirme uma vez os endereços de que você escreve.",
+      },
+      meetingNotes: {
+        title: "Deixe um Bot fazer anotações em uma chamada",
+        body: "Envie um Bot a uma chamada do Google Meet pela página dele. Depois você lê o resumo e as decisões e coloca tarefas no quadro.",
+      },
+      fileVersions: {
+        title: "Volte a um arquivo anterior",
+        body: "Quando um Bot entrega um arquivo de novo, as versões anteriores ficam. Abra o arquivo para compará-las ou restaurar uma.",
+      },
+      mailStyle: {
+        title: "Os Bots podem escrever e-mails como você",
+        body: "Escolha e-mails que você enviou, e seus Bots aprendem como você cumprimenta, responde e se despede. Você decide o que eles mantêm.",
+      },
+      nameThings: {
+        title: "Aponte um tópico, tarefa ou arquivo com @",
+        body: "Digite @ na conversa de um Bot e escolha o que você quer dizer. O Bot então lê exatamente isso.",
+      },
+      decideAlone: {
+        title: "Escolha até onde os Bots decidem sozinhos",
+        body: "Defina Com orientação, Padrão ou Independente para a empresa toda, uma equipe ou um Bot. As mensagens de um Bot com orientação para pessoas de fora esperam você como rascunhos.",
+      },
+      sendsOutside: {
+        title: "Os Bots agora enviam para pessoas de fora",
+        body: "Quando alguém da empresa está por trás do trabalho, a mensagem de um Bot sai e fica registrada em Decisões. Um trabalho iniciado por uma mensagem de fora ainda espera como rascunho. Um proprietário pode segurar todas as mensagens em Política operacional.",
+      },
+      peopleRights: {
+        title: "Dê às pessoas exatamente o que precisam",
+        body: "Os proprietários acessam todos os Bots, mas não as conversas privadas de outras pessoas. Um membro pode receber permissão para criar Bots, usar a pasta de trabalho, definir orçamentos ou convidar pessoas, cada uma separadamente.",
+      },
+      freshData: {
+        title: "Dados antigos não passam mais despercebidos",
+        body: "Liste os dados de que sua empresa depende, o Bot que os mantém e quão velhos podem ficar. Quando ficam velhos demais, esse Bot recebe a tarefa de renová-los.",
+      },
+      routineChecked: {
+        title: "Um Bot pode revisar os resultados de uma rotina",
+        body: "Escolha um Bot que lê cada resultado de uma rotina e pede correções. Depois de duas correções, uma pessoa decide. Uma rotina que falha vai para o Bot acima.",
+      },
+      signInCode: {
+        title: "Um código depois da senha",
+        body: "Adicione um app autenticador em Login e segurança. Ao entrar com a senha, o código dele também é pedido.",
+      },
+      ownLayout: {
+        title: "Organize a conversa do seu jeito",
+        body: "Oculte as duas barras laterais, fixe conversas no topo da lista e escolha a largura das mensagens. Seus outros dispositivos acompanham.",
+      },
+      menuBarPanel: {
+        title: "Seus Bots na barra de menus do Mac",
+        body: "O ícone do app para computador na barra de menus abre um painel com seus espaços de trabalho, os Bots deles e uma conversa rápida.",
+      },
       makingBot: {
         title: "Acompanhe a preparação de um novo Bot",
         body: "Enquanto o Hermes configura um novo Bot, a página dele mostra cada etapa concluída. Você pode sair, e a criação do Bot continua.",

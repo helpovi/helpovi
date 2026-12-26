@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "速度",
     channels: "在聊天软件中",
   },
+  looks: "交付前先查看文档",
+  looksNote:
+    "它会逐页查看做好的幻灯片、Word 和 PDF 文件，并修正发现的问题。会多花一点时间，也更费模型用量。",
+  looksError: "保存失败。请确认 Hermes 正在运行，然后重试。",
   summaryNote: "这里的更改从下一条消息起生效。",
   helpersNote: "帮手是 Bot 的副本，可以同时处理一项大任务的不同部分。",
   known: {

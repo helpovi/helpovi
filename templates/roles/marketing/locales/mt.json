@@ -2,6 +2,20 @@
   "title": "Marketing",
   "promise": "Iġib in-nies u juri x’ħadem",
   "purpose": "Kampanji, kontenut u social media",
+  "starters": {
+    "campaign": {
+      "label": "Ippjana kampanja",
+      "message": "Ippjana kampanja minn dak li ngħidlek, bil-kanali, bid-dati u b’kif inkunu nafu li ħadmet. X’inbigħu, lil min, u l-baġit:"
+    },
+    "posts": {
+      "label": "Ikteb ġimgħa ta’ posts",
+      "message": "Iktbilna ġimgħa ta’ posts għan-networks soċjali, kull wieħed b’linja dwar x’turi l-istampa. X’hemm ġdid hawn:"
+    },
+    "worked": {
+      "label": "X’ħadem ix-xahar li għadda?",
+      "message": "Ara l-kampanji u l-posts tax-xahar li għadda: x’ġab in-nies, x’ma ġabhomx, u x’kont tagħmel iktar minnu x-xahar li ġej."
+    }
+  },
   "keeps": {
     "campaigns": "Il-kampanji tar-riklami, il-baġits u r-riżultati tagħhom, f’records/campaigns u records/ads",
     "content": "Il-kalendarju tal-kontenut, mill-idea sal-pubblikazzjoni, f’records/content",

@@ -166,7 +166,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "En Docker-container",
-        hint: "Kommandon körs i en egen container med en arbetsyta som finns kvar. Servern går inte att nå därifrån.",
+        hint: "Kommandon körs i en egen container med en arbetsyta som finns kvar. Steg i dess webbläsare körs fortfarande på servern.",
       },
       modal: {
         label: "En sandbox i molnet hos Modal",

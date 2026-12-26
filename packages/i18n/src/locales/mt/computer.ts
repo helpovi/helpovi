@@ -168,7 +168,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Container ta’ Docker",
-        hint: "Il-kmandi jitħaddmu f’container tagħhom, bi spazju tax-xogħol li jibqa’. Għas-server ma jaslux.",
+        hint: "Il-kmandi jitħaddmu f’container tagħhom, bi spazju tax-xogħol li jibqa’. Il-passi fil-browser tiegħu xorta jsiru fuq is-server.",
       },
       modal: {
         label: "Sandbox fuq il-cloud ta’ Modal",

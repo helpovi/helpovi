@@ -75,6 +75,8 @@ export const messaging: Translated = {
     home: "Biseda kryesore",
     homeNote: "Këtu i dërgon Hermes rezultatet e rutinave.",
     guide: "Udhëzuesi i konfigurimit për {{platform}}",
+    dropsAllMail:
+      "Ende nuk arrin asnjë email te {{name}}. Nuk e dallon dot nga kush vjen vërtet një email derisa të ketë parë disa. Dërgoji të paktën tre emaile nga dy ofrues të ndryshëm emaili, pastaj shtyp Kontrollo. Nëse ky mesazh mbetet, plotëso “{{setting}}” te Cilësimet, siç e përshkruan udhëzuesi i konfigurimit.",
     settings: "Cilësimet",
     settingsNote: "Hermes i ruan vetëm për këtë Bot. Një çelës i ruajtur nuk shfaqet më kurrë.",
     advanced_one: "Edhe {{count}} cilësim",
@@ -166,6 +168,8 @@ export const messaging: Translated = {
     listed: "I lidhur. Botit {{name}} mund t’i shkruajnë vetëm njerëzit për të cilët u konfigurua.",
     paired: "I lidhur. Botit {{name}} mund t’i shkruajnë njerëzit që lejon ti.",
     nobody: "I lidhur, por ende nuk mund të shkruajë askush. Lejo dikë më poshtë.",
+    senders_unknown:
+      "I lidhur, por ende nuk arrin asnjë email te {{name}}, sepse nuk e dallon dot nga kush vjen vërtet një email. Dërgoji disa nga dy ofrues të ndryshëm emaili, pastaj kontrollo përsëri.",
     connected: "I lidhur.",
     off: "Është joaktiv.",
     incomplete: "Konfigurimi nuk ka mbaruar.",
@@ -323,6 +327,35 @@ export const messaging: Translated = {
       "Nëse e lejon, me {{name}} do të bisedojë edhe {{person}}. Atëherë shënimet e Botit dhe kërkimi te bisedat e kaluara çaktivizohen për të gjithë.",
     notKeptApart:
       "Nuk u lejua askush. Kompjuteri ku punon {{name}} nuk i konfirmoi cilësimet që mbrojnë bisedat e tua. Provo përsëri pas një minute.",
+  },
+  chats: {
+    title: "Bisedat gjetkë",
+    intro:
+      "Çfarë i shkruajnë njerëzit Botit {{name}} në aplikacionet e mesazheve. Lexoje këtu, përgjigju në aplikacion.",
+    empty: "Botit {{name}} nuk i ka shkruar ende askush në një aplikacion mesazhesh.",
+    failed:
+      "Bisedat nuk u ngarkuan. Kontrollo nëse kompjuteri i Botit {{name}} është i ndezur, pastaj provo përsëri.",
+    search: "Kërko në këto biseda",
+    searchFailed:
+      "Kërkimi në biseda dështoi. Kontrollo nëse kompjuteri i Botit {{name}} është i ndezur, pastaj provo përsëri.",
+    noMatch: "Asnjë bisedë nuk i ka këto fjalë.",
+    older: "Shfaq biseda më të vjetra",
+    group: "Një grup në {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} bisedë private në {{platform}}",
+    closed_other: "{{count}} biseda private në {{platform}}",
+    closedWhy: "Kush shkruan ka llogari këtu, prandaj e lexon vetëm ai person.",
+    with: "{{platform}}, me {{name}}",
+    messages: "Mesazhet",
+    readFailed:
+      "Kjo bisedë nuk u ngarkua. Kontrollo nëse kompjuteri i Botit {{name}} është i ndezur, pastaj provo përsëri.",
+    gone: "Nuk ruhet më",
+    goneBody: "Kjo bisedë u fshi në kompjuterin e Botit.",
+    refused: "Nuk ke leje ta lexosh këtë bisedë.",
+    answerThere: "Kjo bisedë zhvillohet në {{platform}}. Përgjigju atje.",
+    onlyRead: "Kjo bisedë zhvillohet në {{platform}}. Këtu mund vetëm ta lexosh.",
+    mine: "Këtu e lexon vetëm ti.",
+    open: "Hap {{platform}}",
   },
   person: {
     telegram: "Llogaria e Telegram {{id}}",

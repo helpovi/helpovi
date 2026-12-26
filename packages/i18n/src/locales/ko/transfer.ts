@@ -1,8 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "이전과 인계",
-  intro: "이 워크스페이스를 다른 Novogent로 옮기거나 다른 사람에게 넘기세요.",
+  title: "워크스페이스 옮기기",
+  intro: "설정과 봇을 다른 Novogent로 가져가거나 다른 곳에서 가져오세요.",
   settings: {
     title: "워크스페이스 설정",
     explain:
@@ -12,7 +12,7 @@ export const transfer: Translated = {
     exportFailed: "설정을 내보내지 못했어요. 다시 시도해 주세요.",
     import: "설정 가져오기",
     importing: "가져오는 중…",
-    ownerOnly: "소유자만 설정을 가져올 수 있어요.",
+    ownerOnly: "소유자만 이 워크스페이스에서 설정과 봇을 내보내거나 가져올 수 있어요.",
     notSettings: "Novogent 설정 파일이 아니에요.",
     tooLong: "이 파일의 운영 정책이 봇 지침에 넣기에는 너무 길어요.",
     unreachable:
@@ -42,18 +42,6 @@ export const transfer: Translated = {
     export: "내보내기",
     exportFailed: "{{name}} 봇을 내보내지 못했어요. 다시 시도해 주세요.",
     import: "봇 파일 가져오기",
-  },
-  owner: {
-    title: "소유자",
-    you: "내 역할은 이 Novogent의 소유자예요. 사람을 초대하고, 정책과 예산을 변경하고, 봇이 소유자에게 묻는 질문에 답할 수 있어요.",
-    member: "소유자는 사람을 초대하고, 정책과 예산을 변경하고, 봇이 소유자에게 묻는 질문에 답해요.",
-    unknown: "지금은 소유자 정보를 읽을 수 없어요.",
-    nobody: "먼저 다른 사람을 초대하세요. 계정이 있는 사람만 소유자가 될 수 있어요.",
-    switch: "{{name}}님을 소유자로 지정",
-    last: "소유자가 한 명은 있어야 해요.",
-    made: "이제 {{name}}님은 소유자예요.",
-    removed: "이제 {{name}}님은 멤버예요.",
-    failed: "변경하지 못했어요. 다시 시도해 주세요.",
   },
   webhooks: {
     title: "시크릿을 바꿀 웹훅",

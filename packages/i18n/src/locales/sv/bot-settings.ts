@@ -16,6 +16,10 @@ export const botSettings: Translated = {
     speed: "Hastighet",
     channels: "I meddelandeappar",
   },
+  looks: "Titta på dokument innan de lämnas över",
+  looksNote:
+    "Boten tittar på varje sida i färdiga presentationer, Word- och PDF-filer och rättar det den hittar. Det tar lite längre tid och använder modellen mer.",
+  looksError: "Det gick inte att spara. Kontrollera att Hermes är igång och försök igen.",
   summaryNote: "Ändringar här börjar gälla från och med nästa meddelande.",
   helpersNote:
     "Hjälpare är kopior av Boten som jobbar med olika delar av en stor uppgift samtidigt.",

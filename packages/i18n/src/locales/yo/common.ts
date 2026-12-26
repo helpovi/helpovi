@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Tún gbìyànjú",
+  copyFailed: "Kò ṣeé ṣàdàkọ. Yàn án kí o sì ṣàdàkọ rẹ̀ fúnra rẹ.",
   loadFailed: "Apá kan ojú ìwé yìí kò ṣí.",
+  refreshFailed: "Kò dójú ìwọ̀n. Ohun tí ò ń wò lè ti pẹ́.",
+  ownerOnly: "Olùdarí nìkan ló lè ṣí èyí. Sọ fún ọ̀kan tí o bá nílò rẹ̀.",
   loading: "Ń ṣí…",
   refreshing: "Ń tún ojú ìwé náà ṣí…",
   back: "Padà",

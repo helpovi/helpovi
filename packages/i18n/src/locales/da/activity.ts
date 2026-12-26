@@ -1,0 +1,53 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "Aktivitet",
+  intro: "Hvad dine Bots har lavet, og hvornår.",
+  views: "Hvad der vises",
+  worked: {
+    title: "Hvem arbejdede hvornår",
+    period: "Periode",
+    day: "24 timer",
+    week: "7 dage",
+    waits: "Venter på dig",
+    waiting: "Venter på dig",
+    busy: "Optaget",
+    busyNote: "“Optaget” er arbejde, du ikke kan åbne, for eksempel en andens chat.",
+    runs: "{{name}}, {{count}} gange",
+    several_one: "Én opgave",
+    several_other: "{{count}} opgaver",
+    kinds: {
+      cards: "Opgaver",
+      routines: "Rutiner",
+      chats: "Chats",
+      busy: "Optaget",
+    },
+    empty: "Ingen Bot arbejdede i denne periode.",
+    loadFailed: "Oversigten over, hvem der arbejdede hvornår, kan ikke hentes lige nu.",
+  },
+  between: {
+    title: "Mellem Bots",
+    intro_one: "Det, dine Bots har spurgt hinanden om det seneste døgn.",
+    intro_other: "Det, dine Bots har spurgt hinanden om de seneste {{count}} dage.",
+    empty: "Ingen Bot har spurgt en anden om noget for nylig.",
+    loadFailed: "Det, dine Bots har spurgt hinanden om, kan ikke hentes lige nu.",
+    unread: "{{names}} kan ikke læses lige nu, så der kan mangle noget.",
+    earlier: "Vis tidligere",
+    forCard: "Til “{{title}}”",
+    answer: "Svar fra {{name}}",
+    why: "Hvorfor der ikke er noget svar",
+    line: {
+      answered: "{{from}} spurgte {{to}}",
+      waiting: "{{from}} venter på {{to}}",
+      elsewhere: "{{from}} spurgte {{to}}",
+      failed: "{{from}} fik ikke svar fra {{to}}",
+      told: "{{from}} skrev til {{to}}",
+    },
+    note: {
+      waiting: "Intet svar endnu.",
+      elsewhere: "Svaret kom senere, i chatten hos {{to}}.",
+      failed: "Spørgsmålet sluttede uden svar.",
+      told: "Der blev ikke bedt om svar.",
+    },
+  },
+};

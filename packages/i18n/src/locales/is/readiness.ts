@@ -14,7 +14,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} atriði ógerð",
   onboarding: {
     title: "Uppsetning með Bottanum {{main}}",
-    footer: "{{main}} tekur fyrir eitt skref í einu meðfram vinnunni.",
+    footer: "{{main}} tekur hvert þeirra fyrir þegar það skiptir máli, á meðan þið vinnið saman.",
     steps: {
       preferences: "Hvernig Bottar vinna fyrir þig",
       firstWork: "Fyrsta alvöru verkefnið",
@@ -29,8 +29,7 @@ export const readiness: Translated = {
     continue: "Halda áfram í spjalli",
     start: "Hefja uppsetningu í spjalli",
     again: "Hefja uppsetningu aftur",
-    startLine:
-      "{{main}} stingur upp á stillingum sem henta þér og heldur svo áfram skref fyrir skref.",
+    startLine: "{{main}} byrjar á verki fyrir þig og tekur hitt fyrir þegar það skiptir máli.",
     draft: "Höldum áfram að setja upp Novogent.",
     failed: "Staða uppsetningarinnar breyttist ekki. Reyndu aftur.",
   },
@@ -78,6 +77,7 @@ export const readiness: Translated = {
     toolsWaiting_one: "Kveikt er á {{count}} verkfæri sem á eftir að setja upp.",
     toolsWaiting_other: "Kveikt er á {{count}} verkfærum sem á eftir að setja upp.",
     memoryOn: "Kveikt fyrir alla Botta.",
+    memorySilent: "Kveikt en svarar ekki. Bottar halda áfram án þess.",
     memoryHere: "Slökkt. Þessi netþjónn getur keyrt það í Docker.",
     memoryDocker:
       "Slökkt. Docker er ekki í gangi hér og því þarf að tengjast minnisþjónustu annars staðar.",
@@ -94,6 +94,7 @@ export const readiness: Translated = {
     backupsNotYet: "Kveikt. Ekkert öryggisafrit hefur verið tekið enn.",
     backupsFailed: "Síðasta öryggisafrit mistókst.",
     backupsOnlyHere: "Öll afrit eru aðeins á þessari tölvu.",
+    backupsSameVolume: "Öll afrit eru á eigin gagnasvæði gámsins og glatast með því.",
     backupsCopyFailed: "Ekki tókst að vista síðasta afrit utan þessarar tölvu.",
     backupsUnavailable: "Þessi netþjónn tekur engin öryggisafrit.",
     phoneReady_one: "Eigandi fær tilkynningar í {{count}} tæki.",
@@ -104,6 +105,8 @@ export const readiness: Translated = {
     hermesCurrent: "Nýjasta útgáfan er uppsett.",
     hermesUpdate: "Ný útgáfa er komin út.",
     hermesUpdating: "Uppfærsla í gangi.",
+    hermesOutlived:
+      "Uppfært en eldri útgáfan keyrir enn. Hún endurræsist þegar enginn Botti er að vinna.",
     hermesUpdateElsewhere: "Ný útgáfa er komin út. Hún er sett upp þar sem Hermes keyrir.",
     hermesUntested:
       "Rétt útgáfa fyrir þetta Novogent. Nýrri útgáfa er komin út, en hefur ekki verið prófuð enn.",

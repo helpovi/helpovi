@@ -123,6 +123,8 @@ export const installer: Translated = {
     root: "Po punon si root. Për Botët është më e sigurt një llogari e zakonshme.",
     tools: "U gjetën: {{tools}}",
     hermesNone: "Në këtë kompjuter nuk ka Hermes",
+    hermesWsl:
+      "Një Hermes është instaluar brenda Linux në këtë kompjuter (WSL): {{path}}. Novogent kërkon një në vetë Windows. Për t’i sjellë agjentët e tij, ekzekuto hermes backup në Linux, dhe pasi Hermes të instalohet në Windows, ekzekuto atje hermes import me skedarin që krijoi.",
     hermesBroken: "nuk punon: {{error}}",
     hermesMethod: "i instaluar me {{method}} në {{dir}}",
     hermesOld: "më i vjetër se {{min}}, versioni më i vjetër i Hermes me të cilin punon Novogent",
@@ -152,6 +154,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} është më i vjetër se {{min}}. Çfarë të bëhet?",
     update: "Përditëso këtë Hermes",
     install: "Instalo një Hermes të ri me instaluesin zyrtar",
+    folder: "Është në një dosje tjetër",
+    folderQuestion: "Në cilën dosje është Hermes yt?",
+    folderEmpty: "Në këtë dosje nuk ka Hermes. Zgjidh atë ku ndodhet config.yaml i Hermes.",
+    folderTaken:
+      "Kjo dosje i përket një Novogent të instaluar në këtë kompjuter. Zgjidh një dosje tjetër.",
+    folderNoProgram:
+      "Në këtë dosje janë agjentët e një Hermes, por jo programi që i vë në punë. Zgjidh një dosje tjetër. Për t’i mbajtur këta agjentë, anulo, nis përsëri, instalo një Hermes të ri dhe jep këtë dosje kur të pyetesh ku jetojnë Botët.",
     stop: "Ndal këtu",
     stopHint: "Instaloje vetë Hermes, pastaj nise këtë përsëri",
     missingQuestion:
@@ -167,6 +176,11 @@ export const installer: Translated = {
     updateFailed: "Përditësimi i Hermes mbaroi me kodin {{code}}.",
     installing: "Po ekzekutohet instaluesi i Hermes ({{url}})",
     installFailed: "Instaluesi i Hermes mbaroi me kodin {{code}}.",
+    installerChanged:
+      "Shkarkimi i instaluesit të Hermes nuk është ai që pret Novogent ({{url}}). Nuk u ekzekutua asgjë.",
+    installerUnreachable:
+      "Instaluesi i Hermes nuk u shkarkua ({{url}}). Nuk u ekzekutua asgjë. Kontrollo lidhjen e këtij kompjuteri me internetin.",
+    retry: "Provo përsëri",
     installed: "Hermes u instalua",
     notSettled:
       "Edhe pas instalimit dhe përditësimit nuk ka një Hermes që Novogent mund ta përdorë. Shiko novogent doctor.",
@@ -184,6 +198,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}; agjenti që është aty bëhet Bot",
     existingHint_other: "{{path}}; {{count}} agjentët që janë aty bëhen Botë",
     existingNew: "{{path}}, krijohet tani",
+    folder: "Në një Hermes në një dosje tjetër",
     sharedGateway: "Gateway-i i Hermes tënd po punon; e përdor edhe Novogent.",
   },
   workspace: {
@@ -542,6 +557,7 @@ export const installer: Translated = {
       off: "Kopjet rezervë nuk kanë ende çelës rikuperimi.",
       notInstalled: "Novogent nuk është i instaluar këtu.",
       busy: "Po bëhet një kopje rezervë ose një restaurim tjetër.",
+      changed: "Botët po punonin ndërsa po bëhej kopja rezervë. Provo përsëri kur të kenë mbaruar.",
       hermes: "Hermes nuk e bëri dot kopjen e vet rezervë.",
       database: "Baza e të dhënave e Novogent nuk u lexua.",
       archive: "Skedari i kopjes rezervë nuk u shkrua. Kontrollo hapësirën e lirë në disk.",
@@ -553,6 +569,10 @@ export const installer: Translated = {
       "Baza e të dhënave e kujtesës nuk është në këtë kopje rezervë: Honcho nuk po punonte.",
     missingHermesFiles:
       "Hermes la jashtë disa skedarë nga pjesa e vet; të tjerët janë në kopjen rezervë.",
+    missingMemoryElsewhere:
+      "Baza e të dhënave e kujtesës nuk është në këtë kopje rezervë: shërbimi i saj punon veçmas nga Novogent. Bëji kopje rezervë aty ku punon.",
+    otherUser:
+      "Kjo komandë duhet ekzekutuar me përdoruesin me të cilin punon Novogent, përndryshe lë skedarë që Novogent nuk i lexon dot. Në një kontejner, shto --user hermes menjëherë pas docker exec ose docker compose exec.",
     folderFailed: "Vendosja në dosjen e kopjeve rezervë dështoi.",
     s3Failed: "Ngarkimi në hapësirën e ruajtjes dështoi.",
   },
@@ -566,6 +586,13 @@ export const installer: Translated = {
     opened: "U hap kopja rezervë, data: {{date}}",
     wrongKey: "Ky çelës rikuperimi nuk e hap kopjen rezervë.",
     notABackup: "Ky skedar nuk është kopje rezervë e Novogent ose është i dëmtuar.",
+    otherVersion:
+      "Këtë kopje rezervë e bëri një version tjetër i Novogent ose i Hermes, prandaj nuk u ndryshua asgjë. Restauroje me versionin që e bëri dhe përditëso më pas.",
+    otherAccess:
+      "Ky Novogent ka tashmë llogari, dhe ato ndryshojnë nga ato të kopjes rezervë, prandaj nuk u ndryshua asgjë. Restauroje kopjen në një Novogent të ri e bosh, para se dikush të krijojë llogari aty.",
+    nextStart:
+      "Kopja rezervë u kontrollua dhe është gati. Novogent ndalet tani dhe e vendos në vend kur kontejneri i tij të niset përsëri. Nëse kontejneri nuk niset vetë brenda një minute, nise ti. Regjistri i tij tregon kur ka mbaruar restaurimi.",
+    nextStartUndo: "Për ta zhbërë më pas, restauro {{file}} me të njëjtin çelës rikuperimi.",
     summaryTitle: "Në kopjen rezervë",
     summary: "Data: {{date}}. U bë nga Novogent {{novogent}}, me Hermes {{hermes}}.",
     summaryMemory: "Baza e të dhënave e kujtesës është brenda.",
@@ -595,6 +622,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Ky version nuk i lexon dot ID-të e Botëve të hapësirës së punës. Restauro versionin e mëparshëm bashkë me bazën e vet të të dhënave dhe dosjet e punës.",
+    newerData:
+      "Nuk u ndryshua asgjë. Versioni që ke tani e ka ndryshuar bazën e të dhënave, prandaj versioni i mëparshëm nuk e hap dot.",
+    savedData:
+      "Baza e të dhënave siç ishte para atij përditësimi është te {{saved}}. Për t’u kthyer tek ajo, ekzekuto novogent stop, zhvendos {{file}} dhe skedarët pranë tij që mbarojnë me -wal, -shm dhe -journal në një dosje tjetër, kopjo bazën e ruajtur te {{file}} dhe ekzekuto përsëri novogent rollback. Atëherë mungon ajo që u regjistrua në Novogent pas përditësimit.",
     none: "Nuk ka version të mëparshëm ku të kthehesh.",
     done: "U kthye versioni {{folder}}.",
   },

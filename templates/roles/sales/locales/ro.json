@@ -2,6 +2,20 @@
   "title": "Vânzări",
   "promise": "Nu uită de niciun client potențial",
   "purpose": "Clienți potențiali, oferte și follow-up",
+  "starters": {
+    "followup": {
+      "label": "Cui să îi revenim?",
+      "message": "Enumeră clienții potențiali cărora nu le-a scris nimeni de o săptămână sau mai mult și pregătește un mesaj scurt pentru fiecare. Nu trimite nimic."
+    },
+    "offer": {
+      "label": "Scrie o ofertă",
+      "message": "Scrie o ofertă din ce îți spun. Clientul, ce îi trebuie și prețul nostru:"
+    },
+    "meeting": {
+      "label": "Pregătește o întâlnire de vânzări",
+      "message": "Pregătește-mă pentru o întâlnire de vânzări: cine sunt, ce le trebuie probabil, cinci întrebări de pus și obiecțiile de așteptat. Mă întâlnesc cu:"
+    }
+  },
   "keeps": {
     "leads": "Clienții potențiali și pasul următor pentru fiecare, în records/leads",
     "offers": "Oferte și follow-up, până când clientul acceptă sau renunță"

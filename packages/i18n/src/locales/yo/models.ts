@@ -6,6 +6,22 @@ export const models: Translated = {
   routineDescription:
     "Ohun tí iṣẹ́ déédéé yìí fi ń ronú. Títí o fi máa yàn, módẹ́lì {{name}} ló máa lò.",
   botsOwn: "Bákan náà pẹ̀lú {{name}}",
+  follow: {
+    same: "Bíi ti {{name}} ({{model}})",
+    workspace: "ibi iṣẹ́ yìí",
+    itsTeam: "ikọ̀ rẹ̀",
+    line: "Ó ń lo módẹ́lì kan náà bíi {{name}}",
+    own: "Ó ní módẹ́lì tirẹ̀",
+  },
+  team: {
+    title: "Módẹ́lì ikọ̀ náà",
+    hint: "Àwọn Bot inú rẹ̀ tí kò ní módẹ́lì tiwọn ló ń lò ó.",
+    unread: "Módẹ́lì náà kò ṣeé kà",
+    saved: "Ikọ̀ {{name}} máa lo {{model}}.",
+    savedInherit: "Ikọ̀ {{name}} ti padà sí módẹ́lì ikọ̀ tó wà lókè rẹ̀.",
+    kept_other: "{{names}} kò lè lo módẹ́lì yẹn, nítorí náà èyí tó ti ń lò tẹ́lẹ̀ ló wà.",
+    nobody: "Kò sí Bot kankan nínú ikọ̀ yìí tó lè lo módẹ́lì yẹn.",
+  },
   search: "Wá módẹ́lì",
   pinned: "Èyí tí o kàn mọ́ òkè",
   pin: "Kan {{model}} mọ́ òkè",
@@ -53,5 +69,11 @@ export const models: Translated = {
     note: "Tí àwọn olùrànlọ́wọ́ bá ní módẹ́lì tiwọn, wọn kì í bọ́ sórí módẹ́lì àfirọ́pò nígbà tí kò bá lè dáhùn.",
     saved: "Àwọn olùrànlọ́wọ́ tuntun máa lo {{model}}",
     savedOwn: "Àwọn olùrànlọ́wọ́ tuntun máa lo módẹ́lì Bot náà fúnra rẹ̀",
+    carryOn: "Kí wọ́n tẹ̀síwájú fúnra wọn",
+    carryOnHint:
+      "Olùrànlọ́wọ́ tí ààlà ìlò tàbí àtúnbẹ̀rẹ̀ dá dúró máa tẹ̀síwájú láti ibi tó dé, ìgbà 2 ló pọ̀ jù, láàárín wákàtí 6. Èyí ń lo púpọ̀ sí i nínú ìṣúná Bot náà nígbà tí ẹnikẹ́ni kò wò ó. Èyí tí ìwọ bá dá dúró kò ní tẹ̀síwájú.",
+    needsBudget:
+      "Àwọn olùrànlọ́wọ́ {{name}} lè tẹ̀síwájú fúnra wọn tí ìṣúná bá ti fi ààlà sí ìnáwó rẹ̀.",
+    setBudget: "Kọ́kọ́ ṣètò ìṣúná",
   },
 };

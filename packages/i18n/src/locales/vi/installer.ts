@@ -119,6 +119,8 @@ export const installer: Translated = {
     root: "Đang chạy bằng tài khoản root. Dùng tài khoản thường sẽ an toàn hơn cho Bot.",
     tools: "Đã tìm thấy: {{tools}}",
     hermesNone: "Máy tính này chưa có Hermes",
+    hermesWsl:
+      "Có một Hermes cài trong Linux trên máy tính này (WSL): {{path}}. Novogent cần Hermes trên chính Windows. Để chuyển các tác nhân sang, chạy hermes backup trong Linux, và khi Hermes đã cài trên Windows, chạy hermes import ở đó với tệp vừa tạo.",
     hermesBroken: "không chạy được: {{error}}",
     hermesMethod: "được cài đặt bằng {{method}} trong {{dir}}",
     hermesOld: "cũ hơn {{min}}, phiên bản Hermes cũ nhất mà Novogent hỗ trợ",
@@ -148,6 +150,12 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} cũ hơn {{min}}. Bạn muốn làm gì?",
     update: "Cập nhật bản Hermes này",
     install: "Cài đặt Hermes mới bằng trình cài đặt chính thức",
+    folder: "Hermes nằm trong thư mục khác",
+    folderQuestion: "Hermes của bạn ở thư mục nào?",
+    folderEmpty: "Thư mục này không có Hermes. Chọn thư mục có tệp config.yaml của Hermes.",
+    folderTaken: "Thư mục này thuộc một Novogent đã cài trên máy tính này. Hãy chọn thư mục khác.",
+    folderNoProgram:
+      "Thư mục này chứa tác nhân của một Hermes, nhưng không có chương trình chạy chúng. Hãy chọn thư mục khác. Để giữ các tác nhân này, hủy, bắt đầu lại, cài Hermes mới và nêu thư mục này khi được hỏi Bot nằm ở đâu.",
     stop: "Dừng tại đây",
     stopHint: "Tự cài đặt Hermes rồi chạy lại lệnh này",
     missingQuestion: "Máy tính này chưa có Hermes mà Novogent dùng được. Cài đặt ngay?",
@@ -161,6 +169,11 @@ export const installer: Translated = {
     updateFailed: "Cập nhật Hermes kết thúc với mã {{code}}.",
     installing: "Đang chạy trình cài đặt Hermes ({{url}})",
     installFailed: "Trình cài đặt Hermes kết thúc với mã {{code}}.",
+    installerChanged:
+      "Bản tải trình cài đặt Hermes không đúng như Novogent mong đợi ({{url}}). Chưa chạy gì cả.",
+    installerUnreachable:
+      "Không tải được trình cài đặt Hermes ({{url}}). Chưa chạy gì cả. Kiểm tra kết nối internet của máy tính này.",
+    retry: "Thử lại",
     installed: "Đã cài đặt Hermes",
     notSettled:
       "Đã cài đặt và cập nhật nhưng vẫn chưa có Hermes mà Novogent dùng được. Chạy novogent doctor để xem chi tiết.",
@@ -178,6 +191,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}; {{count}} tác nhân trong đó sẽ thành Bot",
     existingHint_other: "{{path}}; {{count}} tác nhân trong đó sẽ thành Bot",
     existingNew: "{{path}}, sẽ được tạo ngay",
+    folder: "Trong một Hermes ở thư mục khác",
     sharedGateway: "Gateway của Hermes trên máy đang chạy; Novogent cũng dùng gateway này.",
   },
   workspace: {
@@ -533,6 +547,7 @@ export const installer: Translated = {
       off: "Sao lưu chưa có khóa khôi phục.",
       notInstalled: "Novogent chưa được cài đặt ở đây.",
       busy: "Đang có một lần sao lưu hoặc khôi phục khác.",
+      changed: "Bot đang làm việc khi sao lưu. Hãy thử lại khi các Bot xong.",
       hermes: "Hermes không tự sao lưu được.",
       database: "Không đọc được cơ sở dữ liệu của Novogent.",
       archive: "Không ghi được tệp sao lưu. Kiểm tra dung lượng ổ đĩa còn trống.",
@@ -543,6 +558,10 @@ export const installer: Translated = {
     missingMemory: "Bản sao lưu này không có cơ sở dữ liệu của bộ nhớ vì Honcho không chạy.",
     missingHermesFiles:
       "Hermes đã bỏ qua một số tệp trong phần của mình; phần còn lại có trong bản sao lưu.",
+    missingMemoryElsewhere:
+      "Cơ sở dữ liệu của bộ nhớ không nằm trong bản sao lưu này: dịch vụ của bộ nhớ chạy tách khỏi Novogent. Hãy sao lưu ở nơi dịch vụ đó chạy.",
+    otherUser:
+      "Lệnh này phải chạy bằng tài khoản hệ thống mà Novogent đang chạy, nếu không sẽ để lại các tệp Novogent không đọc được. Trong container, thêm --user hermes ngay sau docker exec hoặc docker compose exec.",
     folderFailed: "Không sao chép được vào thư mục sao lưu.",
     s3Failed: "Không tải được lên kho lưu trữ.",
   },
@@ -556,6 +575,13 @@ export const installer: Translated = {
     opened: "Đã mở bản sao lưu tạo {{date}}",
     wrongKey: "Khóa khôi phục này không mở được bản sao lưu.",
     notABackup: "Tệp này không phải là bản sao lưu của Novogent, hoặc đã bị hỏng.",
+    otherVersion:
+      "Bản sao lưu này do một phiên bản Novogent hoặc Hermes khác tạo nên không thay đổi gì. Khôi phục bằng phiên bản đã tạo bản sao lưu, rồi cập nhật sau.",
+    otherAccess:
+      "Novogent này đã có tài khoản và khác với tài khoản trong bản sao lưu nên không thay đổi gì. Khôi phục bản sao lưu vào một Novogent mới, trống trước khi có người tạo tài khoản ở đó.",
+    nextStart:
+      "Bản sao lưu đã được kiểm tra và sẵn sàng. Novogent dừng ngay và sẽ đưa bản sao lưu vào khi container khởi động lại. Nếu sau một phút container không tự khởi động, hãy tự khởi động. Nhật ký của container cho biết khi khôi phục xong.",
+    nextStartUndo: "Để hoàn tác sau này, khôi phục {{file}} bằng cùng khóa khôi phục.",
     summaryTitle: "Trong bản sao lưu",
     summary: "Tạo {{date}} bằng Novogent {{novogent}} với Hermes {{hermes}}.",
     summaryMemory: "Có cơ sở dữ liệu của bộ nhớ.",
@@ -585,6 +611,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Phiên bản này không đọc được ID Bot của không gian làm việc. Hãy khôi phục phiên bản trước cùng cơ sở dữ liệu và thư mục làm việc của phiên bản đó.",
+    newerData:
+      "Không thay đổi gì. Phiên bản bạn đang chạy đã đổi cơ sở dữ liệu nên phiên bản cũ không mở được.",
+    savedData:
+      "Cơ sở dữ liệu trước lần cập nhật đó nằm ở {{saved}}. Để quay về, chạy novogent stop, chuyển {{file}} và các tệp bên cạnh kết thúc bằng -wal, -shm và -journal sang thư mục khác, sao chép cơ sở dữ liệu đã lưu thành {{file}}, rồi chạy lại novogent rollback. Những gì ghi trong Novogent kể từ lần cập nhật sẽ bị mất.",
     none: "Không có phiên bản nào trước đó để quay lại.",
     done: "Đã quay lại {{folder}}.",
   },

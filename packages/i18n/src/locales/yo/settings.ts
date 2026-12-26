@@ -32,6 +32,7 @@ export const settings: Translated = {
     backups: "Ẹ̀dà ìpamọ́",
     memory: "Ìrántí",
     server: "Sáfà",
+    deleted: "Ohun tó parẹ́",
     about: "Nípa Novogent",
   },
   frame: {
@@ -95,6 +96,9 @@ export const settings: Translated = {
     lookout: "Àkíyèsí ẹ̀gbẹ́ nígbà tí Bot ń ṣiṣẹ́",
     lookoutNote:
       "Tí Bot kan bá parí iṣẹ́ gígùn kan fún ọ, Novogent máa yẹ ìtàkùrọ̀sọ náà wò díẹ̀, ó sì lè tọ́ka sí ohun kan tí kò yẹ kó bọ́ mọ́ ọ lọ́wọ́. Módẹ́lì Bot náà ló ń lò.",
+    suggest: "Dábàá àtẹ̀jíṣẹ́ mi tó kàn",
+    suggestNote:
+      "Lẹ́yìn èsì kan, àpótí àtẹ̀jíṣẹ́ tó ṣófo máa fi ohun tí o lè béèrè tẹ̀lé e hàn. Ó máa lọ kìkì nígbà tí o bá fi í ránṣẹ́. Àbá kọ̀ọ̀kan jẹ́ ìbéèrè kúkúrú kan sí i fún módẹ́lì Bot náà, ó sì ń náni ní owó díẹ̀.",
   },
   appearance: {
     title: "Ìrísí",
@@ -110,6 +114,7 @@ export const settings: Translated = {
     larger: "Lẹ́tà tó tóbi sí i",
     largest: "Lẹ́tà tó tóbi jù",
     note: "Inú àkáǹtì rẹ ló wà, nítorí náà bákan náà ló máa rí lórí gbogbo ẹ̀rọ tí o bá ti wọlé.",
+    columnsNote: "Ojú ìwé náà nìkan ló kù lójú ẹ̀rọ. Mú wọn padà pẹ̀lú {{keys}}",
     companyColour: "Àwọ̀ ibi iṣẹ́",
     companyColourNote:
       "Àwọ̀ yìí ni gbogbo èèyàn máa rí lára àmì tó wà lókè mẹ́nù. Yan àwọ̀ tí wàá fi máa dá àwọn ibi iṣẹ́ rẹ mọ̀ yàtọ̀.",
@@ -156,9 +161,9 @@ export const settings: Translated = {
     intro:
       "Ní àkókò tí o bá yàn, Novogent máa ṣe ẹ̀dà ìpamọ́ àwọn àkọsílẹ̀, àkáǹtì, fódà iṣẹ́ àti ìrántí ibi iṣẹ́ yìí. Ó tún máa ṣe ti àwọn Bot, ìtàkùrọ̀sọ àti iṣẹ́ déédéé tó wà lórí kọ̀ǹpútà kọ̀ọ̀kan tí a so pọ̀.",
     unavailable:
-      "Sáfà yìí kò ní fódà ìfisórí-ẹ̀rọ, nítorí náà kò lè ṣe ẹ̀dà ìpamọ́. Ṣe ẹ̀dà ìpamọ́ fódà dátà níbi tó ti ń ṣiṣẹ́.",
+      "Sáfà yìí ń ṣiṣẹ́ láìsí fódà ìfisórí-ẹ̀rọ, nítorí náà kì í ṣe ẹ̀dà ìpamọ́. Dá Novogent dúró kí o sì ṣàdàkọ fódà dátà rẹ̀ fúnra rẹ.",
     unavailableRestore:
-      "Láti padà sí bó ṣe wà tẹ́lẹ̀, dá container náà dúró, mú volume dátà rẹ̀ padà láti inú ẹ̀dà ìpamọ́ tó wà lọ́dọ̀ ohun tó ń gbé e ṣiṣẹ́ (Docker, Coolify), kí o sì tún un bẹ̀rẹ̀.",
+      "Láti padà sí bó ṣe wà tẹ́lẹ̀, dá Novogent dúró, dá fódà dátà náà padà láti inú ẹ̀dà tìrẹ, kí o sì tún un bẹ̀rẹ̀.",
     off: {
       title: "Máa ṣe ẹ̀dà ìpamọ́ ibi iṣẹ́ ní àkókò tí a yàn",
       body: "A máa ń fi kóòdù di ẹ̀dà ìpamọ́ kọ̀ọ̀kan, ìwọ nìkan ló sì máa ní kọ́kọ́rọ́ ìmúpadà tó ń ṣí i. Láìsí kọ́kọ́rọ́ náà, kò sí ẹni tó lè ṣí i, títí kan Novogent.",
@@ -202,6 +207,8 @@ export const settings: Translated = {
       off: "Ẹ̀dà ìpamọ́ kò tíì ní kọ́kọ́rọ́ ìmúpadà.",
       notInstalled: "Sáfà yìí kò lè ṣe ẹ̀dà ìpamọ́.",
       busy: "Ẹ̀dà ìpamọ́ tàbí ìmúpadà mìíràn ń lọ lọ́wọ́. Tún gbìyànjú tó bá parí.",
+      changed:
+        "Àwọn Bot ń ṣiṣẹ́ nígbà tí ẹ̀dà ìpamọ́ náà ń lọ lọ́wọ́, nítorí náà kò sí ẹ̀dà ìpamọ́ tó wà. Tún gbìyànjú tí wọ́n bá ti parí.",
       hermes: "Hermes kò lè ṣe ẹ̀dà ìpamọ́ ara rẹ̀. Rí i dájú pé ó ń ṣiṣẹ́, kí o sì tún gbìyànjú.",
       database: "Àkọsílẹ̀ Novogent kò ṣeé kà.",
       archive: "Ẹ̀dà ìpamọ́ náà kò wọ dísìkì. Wo àyè tó ṣẹ́ kù lórí dísìkì sáfà.",
@@ -211,6 +218,18 @@ export const settings: Translated = {
     missingMemory:
       "Ibùdó dátà ìrántí kò sí nínú ẹ̀dà ìpamọ́ tó kẹ́yìn nítorí olùpèsè ìrántí kò ṣiṣẹ́ nígbà yẹn. Wò ó ní Ààtò > Ìrántí.",
     missingHermesFiles: "Hermes fo fáìlì díẹ̀ nínú ẹ̀dà ìpamọ́ tó kẹ́yìn. Ìyókù wà níbẹ̀.",
+    missingMemoryElsewhere:
+      "Ìrántí ń ṣiṣẹ́ bí ètò tó dá dúró tí Novogent kò lè ṣe ẹ̀dà ìpamọ́ rẹ̀ láti ibí, nítorí náà ibùdó dátà rẹ̀ kò sí nínú ẹ̀dà ìpamọ́. Ṣe ẹ̀dà ìpamọ́ rẹ̀ níbi tó ti ń ṣiṣẹ́. Ìmúpadà kì í fọwọ́ kàn án.",
+    sameVolume:
+      "Novogent ń ṣiṣẹ́ nínú container, àwọn ẹ̀dà ìpamọ́ yìí sì wà nínú volume kan náà pẹ̀lú ibi iṣẹ́ yìí. Tí volume náà bá sọnù, wọ́n sọnù pẹ̀lú. Ṣètò “Ṣàdàkọ sí ibi ìpamọ́ S3” nísàlẹ̀, tàbí gba ẹ̀dà ìpamọ́ kan sílẹ̀ kí o sì tọ́jú rẹ̀ sí ibòmíràn.",
+    leftOut: {
+      title: "Kò sí nínú ẹ̀dà ìpamọ́",
+      signIns:
+        "Wẹ́ẹ̀bùsáìtì tí àwọn Bot ti wọlé sí nínú aṣàwákiri wọn. Lẹ́yìn ìmúpadà, tún mú wọn wọlé.",
+      downloads:
+        "Ohun tí irinṣẹ́ àwọn Bot lè tún gbà sílẹ̀, bíi módẹ́lì orí ẹ̀rọ, ètò àti cache. Ìgbà àkọ́kọ́ tí wọ́n bá lò ó lẹ́yìn ìmúpadà máa pẹ́ díẹ̀.",
+      memory: "Ibùdó dátà ètò ìrántí tí Novogent fúnra rẹ̀ kò darí.",
+    },
     folderFailed: "Ẹ̀dà ìpamọ́ tó kẹ́yìn kò dé inú fódà náà.",
     s3Failed: "Ẹ̀dà ìpamọ́ tó kẹ́yìn kò dé ibi ìpamọ́ náà.",
     kept: {
@@ -296,6 +315,8 @@ export const settings: Translated = {
         "Ṣí áàpù Novogent lórí kọ̀ǹpútà kọ̀ọ̀kan tí a so pọ̀. Lo fáìlì ti kọ̀ǹpútà náà gan-an láti inú ẹ̀dà ìpamọ́ tí o mú padà, àti kóòdù ìsopọ̀ tuntun láti ibi iṣẹ́.",
       start: "Mú ẹ̀dà ìpamọ́ padà",
       startHint: "Láti orí sáfà, inú fódà, ibi ìpamọ́ tàbí fáìlì lórí ẹ̀rọ yìí",
+      container:
+        "Novogent ń ṣiṣẹ́ nínú container níbí. Ìmúpadà máa dá container náà dúró, á sì fi ẹ̀dà ìpamọ́ sípò nígbà tó bá tún bẹ̀rẹ̀. Docker àti Coolify ń bẹ̀rẹ̀ rẹ̀ fúnra wọn, àyàfi tí ààtò àtúnbẹ̀rẹ̀ rẹ̀ bá wà ní pípa. Nígbà náà, ìwọ fúnra rẹ ni kí o bẹ̀rẹ̀ rẹ̀.",
       noService: {
         title: "Sáfà yìí kò lè tún ara rẹ̀ bẹ̀rẹ̀",
         body: "Novogent gbọ́dọ̀ dúró kó tó lè mú ẹ̀dà ìpamọ́ padà, kò sì sí ohun tó máa tún un bẹ̀rẹ̀ níbí. Lo àṣẹ novogent restore pẹ̀lú fáìlì ẹ̀dà ìpamọ́ náà lórí kọ̀ǹpútà sáfà.",
@@ -326,7 +347,7 @@ export const settings: Translated = {
         "Novogent ti padà pẹ̀lú àwọn àkáǹtì inú ẹ̀dà ìpamọ́. Fi ọ̀kan nínú wọn wọlé, bó ṣe wà nígbà yẹn, láti rí bí ìmúpadà náà ṣe parí.",
       signInAction: "Wọlé",
       notBack:
-        "Novogent kò tíì padà. Tún ojú ìwé yìí ṣí ní ìṣẹ́jú díẹ̀ sí i. Tí kò bá padà síbẹ̀, bẹ̀rẹ̀ Novogent lórí kọ̀ǹpútà sáfà.",
+        "Novogent kò tíì padà. Tún ojú ìwé yìí ṣí ní ìṣẹ́jú díẹ̀ sí i. Tí kò bá padà síbẹ̀, bẹ̀rẹ̀ Novogent, tàbí container tó ti ń ṣiṣẹ́, lórí kọ̀ǹpútà sáfà.",
       problems: {
         notInstalled: "Kò sí Novogent tí a fi sórí ẹ̀rọ yìí tó ṣeé mú padà.",
         noService:
@@ -338,6 +359,10 @@ export const settings: Translated = {
           "Ẹ̀dà ìpamọ́ náà kò ṣeé gbà sílẹ̀ láti ibi ìpamọ́. Wo “Ṣàdàkọ sí ibi ìpamọ́ S3”, kí o sì tún gbìyànjú.",
         wrongKey: "Kọ́kọ́rọ́ ìmúpadà yìí kò ṣí ẹ̀dà ìpamọ́ náà.",
         notABackup: "Novogent kò lè fìdí ẹ̀dà ìpamọ́ yìí múlẹ̀. Yan ẹ̀dà ìpamọ́ mìíràn tó pé.",
+        otherVersion:
+          "Ẹ̀yà Novogent tàbí Hermes mìíràn ló ṣe ẹ̀dà ìpamọ́ yìí, nítorí náà kò sí ohun tó yí padà. Fi ẹ̀yà tó ṣe é mú un padà, kí o tó mú un dójú ìwọ̀n.",
+        otherAccess:
+          "Àkáǹtì tàbí ìyọ̀ǹda tó wà níbí ti yí padà lẹ́yìn ẹ̀dà ìpamọ́ yìí, tàbí ibi iṣẹ́ mìíràn ló ti wá, nítorí náà kò sí ohun tó yí padà. Mú un padà sínú Novogent tuntun tó ṣófo kí ẹnikẹ́ni tó ṣẹ̀dá àkáǹtì níbẹ̀.",
         undoPoint:
           "Novogent kò lè kọ́kọ́ ṣe ẹ̀dà ìpamọ́ ohun tó wà níbí, nítorí náà kò mú ohunkóhun padà.",
         hermesRefused:
@@ -383,7 +408,7 @@ export const settings: Translated = {
     moving: {
       title: "Kíkó lọ sórí kọ̀ǹpútà mìíràn",
       steps:
-        "Ṣe ẹ̀dà ìpamọ́ tó pé, kí o sì pa sáfà àtijọ́ kí àwọn Bot má bàa ṣiṣẹ́ níbi méjì. Fi Novogent sórí kọ̀ǹpútà tuntun. Lọ sí Ààtò > Ẹ̀dà ìpamọ́, kí o gbé fáìlì náà sókè, tàbí kí o yan fódà tàbí ibi ìpamọ́ tó wà nínú rẹ̀. Fi kọ́kọ́rọ́ ìmúpadà rẹ mú un padà.",
+        "Ṣe ẹ̀dà ìpamọ́ tó pé, kí o sì pa sáfà àtijọ́ kí àwọn Bot lè máa ṣiṣẹ́ níbì kan ṣoṣo. Fi ẹ̀yà Novogent kan náà sórí kọ̀ǹpútà tuntun. Kí ẹnikẹ́ni tó ṣẹ̀dá àkáǹtì níbẹ̀, lo àṣẹ novogent restore pẹ̀lú fáìlì ẹ̀dà ìpamọ́ náà àti kọ́kọ́rọ́ ìmúpadà rẹ.",
     },
   },
   remoteAccess: {
@@ -544,6 +569,44 @@ export const settings: Translated = {
       low: "Kéré",
       unknown: "A kò mọ bó ṣe le tó",
     },
+  },
+  problems: {
+    what: {
+      value: "Ààtò “{{setting}}” ní iye tí Hermes kò lè lò: {{now}}.",
+      hidden: "Ààtò “{{setting}}” ní iye tí Hermes kò lè lò.",
+      timezone:
+        "Àgbègbè aago Bot yìí, “{{now}}”, kò sí, nítorí náà aago àti iṣẹ́ déédéé rẹ̀ ń lo àkókò sáfà.",
+      list: "Ààtò “{{setting}}” ní àtòjọ tí a kọ bí ọ̀rọ̀ lásán, nítorí náà Hermes kò kà á sí: {{now}}",
+      misplaced: "Ààtò “{{setting}}” wà níbi tí Hermes kì í kà á.",
+      twice: "Ààtò “{{setting}}” wà níbẹ̀ lẹ́ẹ̀mejì, ọ̀kan nínú wọn nìkan ni Hermes sì ń kà.",
+      differs:
+        "Ààtò “{{setting}}” ní iye 2 tó yàtọ̀: {{next}}, tí módẹ́lì Bot yìí ń lò, àti {{now}}, tí Hermes kì í kà.",
+      servers: "Àṣìṣe kan wà nínú àtòjọ sáfà módẹ́lì tí Bot yìí lè lò.",
+      backup:
+        "Ìṣètò módẹ́lì àfirọ́pò Bot yìí kò tọ́, nítorí náà ó lè má gba iṣẹ́ nígbà tí módẹ́lì àkọ́kọ́ bá kùnà.",
+      unreadable: "Ààtò Bot yìí kò ṣeé kà, nítorí náà ó lè má dáhùn.",
+      other: "Nǹkan kan nínú ààtò Bot yìí kò tọ́.",
+    },
+    repair: {
+      usual: "“Tún un ṣe” máa dá iye Hermes fúnra rẹ̀ padà: {{next}}.",
+      cleared: "“Tún un ṣe” máa yọ iye yìí kúrò, Hermes á sì tẹ̀síwájú láìsí i.",
+      timezone: "“Tún un ṣe” máa yọ ọ́ kúrò, Bot náà á sì máa lo àgbègbè aago sáfà.",
+      list: "“Tún un ṣe” máa sọ ọ̀rọ̀ náà di àtòjọ tó wà nínú rẹ̀, á sì bẹ̀rẹ̀ sí í ṣiṣẹ́ láti ìgbà náà: {{next}}",
+      twice: "“Tún un ṣe” máa yọ èyí tí Hermes kì í kà kúrò. Kò sí ohun mìíràn tó máa yí padà.",
+    },
+    fix: "Tún un ṣe",
+    fixFor: "Tún ààtò {{name}} yìí ṣe",
+    fixed: "Ààtò {{name}} ti dára",
+    stays: "Hermes ṣì ń rí ìṣòro yìí nínú ààtò {{name}}",
+    fixFailed: "Kò ṣeé tún ṣe. Tún gbìyànjú.",
+    undoFailed: "Iye àtijọ́ kò ṣeé mú padà. Tún gbìyànjú.",
+    ask: "Jẹ́ kí Bot kan tún èyí ṣe",
+    askFor: "Jẹ́ kí Bot kan tún ààtò {{name}} yìí ṣe",
+    mainOut:
+      "Bot gbòógì rẹ, {{bot}}, kò lè dáhùn báyìí. Tún ìsopọ̀ sáfà mọ́ Hermes ṣe, kí o sì tún gbìyànjú.",
+    details: "Ẹ̀kúnrẹ́rẹ́",
+    message:
+      "Hermes rí ìṣòro kan nínú ààtò {{name}}. Tún un ṣe: kọ́kọ́ wo ààtò náà, fi ìgbésẹ̀ ààtò yí i padà kí n lè dá a padà, lẹ́yìn náà yẹ̀ ẹ́ wò pé ìṣòro náà ti lọ. Tí o kò bá ní ìyọ̀ǹda láti yí i padà, tàbí tí iye 2 bá yàtọ̀ tí o kò sì mọ èyí tó tọ́, má yí nǹkan kan padà, kí o sì fi ọ̀rọ̀ tó rọrùn sọ ohun tí mo máa ṣe fún mi. Ohun tí Hermes sọ nìyí:",
   },
   logs: {
     title: "Àkọsílẹ̀",
@@ -739,13 +802,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Inú Docker image ni Novogent yìí ti ń ṣiṣẹ́. Láti gba ẹ̀yà tuntun, mú image náà dójú ìwọ̀n níbi tí o gbé e sí.",
+        "Inú Docker image ni Novogent yìí ti ń ṣiṣẹ́. Kí o tó mú un dójú ìwọ̀n, ṣe ẹ̀dà ìpamọ́, kí o sì gbà á sílẹ̀ tàbí ṣàdàkọ rẹ̀ sí ibi ìpamọ́ S3. Lẹ́yìn náà, mú image náà dójú ìwọ̀n níbi tí o gbé e sí.",
       noService:
         "Sáfà yìí kò ní ètò abẹ́lẹ̀, nítorí náà kò lè tún ara rẹ̀ bẹ̀rẹ̀. Láti gba ẹ̀yà tuntun, lo àṣẹ novogent update lórí sáfà.",
       development: "Ẹ̀dà tí àwọn olùgbéejáde ń lò ni èyí. Kóòdù rẹ̀ ló ń mú ẹ̀yà tuntun wá.",
       workspace:
         "Ibi iṣẹ́ àkọ́kọ́ lórí sáfà yìí ló ń bójú tó ìmúdójúìwọ̀n fún gbogbo wọn. Ṣí ààtò ibẹ̀ láti rí i.",
     },
+    backUpFirst: "Lọ sí Ẹ̀dà ìpamọ́",
     notes: "Ohun tó máa yí padà",
     install: "Fi sórí ẹ̀rọ báyìí",
     postpone: "Sún un síwájú ọjọ́ kan",
@@ -786,7 +850,7 @@ export const settings: Translated = {
           "Novogent mìíràn lórí kọ̀ǹpútà yìí ń lo Hermes kan náà, nítorí náà kò ní wọ ẹ̀rọ fúnra rẹ̀. Yan àkókò tó dára, kí o sì fi í sórí ẹ̀rọ ní Ààtò > Sáfà.",
         off: "Ìmúdójúìwọ̀n tó ń wọ ẹ̀rọ fúnra rẹ̀ wà ní pípa. Fi èyí sórí ẹ̀rọ ní Ààtò > Sáfà.",
         container:
-          "Inú Docker image ni Novogent yìí ti ń ṣiṣẹ́. Mú image náà dójú ìwọ̀n níbi tí o gbé e sí.",
+          "Inú Docker image ni Novogent yìí ti ń ṣiṣẹ́. Kọ́kọ́ ṣe ẹ̀dà ìpamọ́ ní Ààtò > Ẹ̀dà ìpamọ́, kí o sì gbà á sílẹ̀. Lẹ́yìn náà, mú image náà dójú ìwọ̀n níbi tí o gbé e sí.",
         noService: "Lo àṣẹ novogent update lórí sáfà láti fi í sórí ẹ̀rọ.",
       },
       doneTitle: "Novogent {{version}} ti wọ ẹ̀rọ",
@@ -873,6 +937,62 @@ export const settings: Translated = {
     done: "Ó yé mi",
     open: "Ṣí i",
     notes: {
+      quietTopics: {
+        title: "Àkòrí tó dákẹ́ ń kó ara rẹ̀ sí àká",
+        body: "Àkòrí tí ẹnikẹ́ni kò kọ̀wé sí fún ọjọ́ 30 máa lọ sí àká. Èyí tí o kàn mọ́ òkè àti èyí tó ní iṣẹ́ tó ṣì wà nílẹ̀ máa wà níbẹ̀. Kọ̀wé sínú èyí tó wà ní àká, á sì padà.",
+      },
+      botMail: {
+        title: "Fi ímeèlì ránṣẹ́ sí Bot kan",
+        body: "Olùdarí kan máa so àpótí ímeèlì mọ́ Bot ní ojú ìwé Bot náà. Lẹ́yìn náà, fi ohun tó yẹ kó ṣiṣẹ́ lé lórí ránṣẹ́ sí i. Jẹ́rìí sí àdírẹ́sì tí o fi ń kọ̀wé lẹ́ẹ̀kan.",
+      },
+      meetingNotes: {
+        title: "Jẹ́ kí Bot kan kọ àkíyèsí nínú ìpè",
+        body: "Rán Bot kan lọ sínú ìpè Google Meet láti ojú ìwé rẹ̀. Lẹ́yìn náà, o lè ka àkópọ̀ àti àwọn ìpinnu, kí o sì fi iṣẹ́ sórí pátákó.",
+      },
+      fileVersions: {
+        title: "Padà sí fáìlì tó wà tẹ́lẹ̀",
+        body: "Tí Bot bá tún fi fáìlì kan lé ọ lọ́wọ́, àwọn ẹ̀yà tó wà tẹ́lẹ̀ máa wà níbẹ̀. Ṣí fáìlì náà láti fi wọ́n wéra tàbí láti dá ọ̀kan padà.",
+      },
+      mailStyle: {
+        title: "Bot lè kọ ímeèlì bí ìwọ ṣe ń kọ ọ́",
+        body: "Yan ímeèlì tí o ti fi ránṣẹ́, àwọn Bot rẹ á sì kọ́ bí o ṣe ń kíni, bí o ṣe ń dáhùn àti bí o ṣe ń parí ọ̀rọ̀. Ìwọ lo máa pinnu èyí tí wọ́n máa tọ́jú.",
+      },
+      nameThings: {
+        title: "Fi @ tọ́ka sí àkòrí, iṣẹ́ tàbí fáìlì",
+        body: "Kọ @ nínú ìtàkùrọ̀sọ Bot kan, kí o sì yan ohun tí o ní lọ́kàn. Bot náà máa ka èyí gan-an.",
+      },
+      decideAlone: {
+        title: "Yan ibi tí àwọn Bot lè dá pinnu dé",
+        body: "Yan Pẹ̀lú ìtọ́sọ́nà, Déédéé tàbí Òmìnira fún gbogbo ilé-iṣẹ́, ikọ̀ kan tàbí Bot kan. Àtẹ̀jíṣẹ́ tí Bot tó wà ní Pẹ̀lú ìtọ́sọ́nà kọ sí àwọn ará ìta máa dúró dè ọ́ bí àkọpamọ́.",
+      },
+      sendsOutside: {
+        title: "Àwọn Bot ti ń kọ̀wé sí àwọn ará ìta báyìí",
+        body: "Tí ẹnì kan nínú ilé-iṣẹ́ bá wà lẹ́yìn iṣẹ́ náà, àtẹ̀jíṣẹ́ Bot máa lọ, á sì wọ àkọsílẹ̀ ní Ìpinnu. Iṣẹ́ tí àtẹ̀jíṣẹ́ láti ìta bẹ̀rẹ̀ ṣì ń dúró bí àkọpamọ́. Olùdarí lè dá gbogbo àtẹ̀jíṣẹ́ dúró ná ní Ìlànà ìṣàkóso.",
+      },
+      peopleRights: {
+        title: "Fún àwọn èèyàn ní ohun tí wọ́n nílò gan-an",
+        body: "Olùdarí lè dé ọ̀dọ̀ gbogbo Bot, àmọ́ kò lè ka ìtàkùrọ̀sọ ìkọ̀kọ̀ àwọn ẹlòmíràn. O lè gba ọmọ ẹgbẹ́ láàyè láti ṣẹ̀dá Bot, lo fódà iṣẹ́, ṣètò ìṣúná tàbí pe èèyàn wá, ọ̀kọ̀ọ̀kan lọ́tọ̀.",
+      },
+      freshData: {
+        title: "Dátà àtijọ́ kì í kọjá láìsí ẹni tó rí i mọ́",
+        body: "Kọ dátà tí ilé-iṣẹ́ rẹ gbára lé, Bot tó ń tọ́jú rẹ̀ àti bó ṣe lè pẹ́ tó sílẹ̀. Tó bá ti pẹ́ jù, Bot náà máa gba iṣẹ́ láti mú un dójú ìwọ̀n.",
+      },
+      routineChecked: {
+        title: "Bot kan lè yẹ àbájáde iṣẹ́ déédéé wò",
+        body: "Yan Bot tó máa ka gbogbo àbájáde iṣẹ́ déédéé kan, tó sì máa béèrè àtúnṣe. Lẹ́yìn àtúnṣe 2, èèyàn ló máa pinnu. Iṣẹ́ déédéé tó bá kùnà máa lọ sọ́dọ̀ Bot tó wà lókè.",
+      },
+      signInCode: {
+        title: "Kóòdù lẹ́yìn ọ̀rọ̀ aṣínà rẹ",
+        body: "Fi áàpù ìjẹ́rìísí kún un ní Ìwọlé àti ààbò. Nígbà náà, tí o bá fi ọ̀rọ̀ aṣínà wọlé, á tún béèrè kóòdù rẹ̀.",
+      },
+      ownLayout: {
+        title: "Ṣètò ìtàkùrọ̀sọ bí o ṣe fẹ́",
+        body: "Bo mẹ́nù ẹ̀gbẹ́ méjèèjì mọ́lẹ̀, kan ìtàkùrọ̀sọ mọ́ òkè àtòjọ, kí o sì yan bí àtẹ̀jíṣẹ́ ṣe máa fẹ̀ tó. Àwọn ẹ̀rọ rẹ yòókù máa tẹ̀lé e.",
+      },
+      menuBarPanel: {
+        title: "Àwọn Bot rẹ nínú mẹ́nù òkè Mac",
+        body: "Àmì áàpù kọ̀ǹpútà nínú mẹ́nù òkè máa ń ṣí pánẹ́ẹ̀lì kan tó ní àwọn ibi iṣẹ́ rẹ, àwọn Bot wọn àti ìtàkùrọ̀sọ kíákíá.",
+      },
       makingBot: {
         title: "Wo bí Bot tuntun ṣe ń múra sílẹ̀",
         body: "Bí Hermes ṣe ń ṣètò Bot tuntun, ojú ìwé rẹ̀ máa fi ìgbésẹ̀ kọ̀ọ̀kan hàn bó ṣe ń parí. O lè kúrò níbẹ̀, ìṣètò náà kò ní dúró.",

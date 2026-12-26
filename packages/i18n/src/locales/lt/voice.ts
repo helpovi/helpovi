@@ -31,6 +31,7 @@ export const voice: Translated = {
   dictate: "Diktuoti",
   dictation: {
     listening: "Klausoma…",
+    allowMic: "Norėdami pradėti, naršyklėje leiskite naudoti mikrofoną.",
     working: "Verčiama tekstu…",
     done: "Baigti ir paversti tekstu",
     cancel: "Atšaukti",
@@ -46,6 +47,11 @@ export const voice: Translated = {
   },
   readAloud: "Skaityti balsu",
   stopReading: "Nebeskaityti",
+  replies: {
+    read: "Skaityti atsakymus balsu",
+    costs: "Šis balsas kainuoja už kiekvieną perskaitytą atsakymą.",
+    mayCost: "Šis balsas gali kainuoti už kiekvieną atsakymą.",
+  },
   listen: "Klausytis",
   listenTo: "Klausytis: {{name}}",
   problems: {

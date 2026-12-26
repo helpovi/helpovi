@@ -2,14 +2,13 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "Invită persoane",
-  title: "Invitații",
   intro:
     "Cu un link de invitație, o singură persoană își poate crea un cont. Fiecare link funcționează o singură dată.",
   label: "Pentru cine este?",
   labelHint: "Opțional. Doar tu vezi asta.",
   bots: "Boți pentru această persoană",
   botsHint:
-    "Persoana vede doar Boții la care îi dai acces aici. Poți modifica asta mai târziu în Organigramă.",
+    "Vede doar Boții pe care îi deschizi aici. Fiecare persoană are conversații proprii: ale altora nu îi sunt arătate. Cu Conversații comune citește și subiectele unui Bot deschise tuturor, de la primul mesaj. Poți modifica asta mai târziu în Organigramă.",
   newPerson: "Persoana nouă",
   first: "Se deschide primul",
   theyChoose: "Alege persoana",
@@ -33,5 +32,4 @@ export const invitations: Translated = {
   expired: "Expirată",
   revoked: "Revocată",
   revoke: "Revocă",
-  forbidden: "Doar persoana care a instalat Novogent poate invita oameni.",
 };

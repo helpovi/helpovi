@@ -2,6 +2,20 @@
   "title": "Oprogramowanie",
   "promise": "Tworzy, testuje i naprawia twoje oprogramowanie",
   "purpose": "Kod, testy i wydania",
+  "starters": {
+    "bug": {
+      "label": "Napraw błąd",
+      "message": "Ustal, dlaczego tak się dzieje, napraw to i pokaż test, który to udowadnia. Co robię i co widzę:"
+    },
+    "feature": {
+      "label": "Zbuduj coś małego",
+      "message": "Zbuduj to. Najpierw napisz w kilku wierszach, jak to zrobisz i czego to dotknie. Czego chcę:"
+    },
+    "review": {
+      "label": "Oceń zmianę",
+      "message": "Oceń tę zmianę. Wskaż, co może się zepsuć, czego nie pokrywa żaden test i co zrobić inaczej:"
+    }
+  },
   "keeps": {
     "projects": "Projekty programistyczne i ich kamienie milowe, w records/projects i records/milestones",
     "code": "Kod w projects/ i jego testy"

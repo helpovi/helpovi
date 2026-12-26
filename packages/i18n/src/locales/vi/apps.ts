@@ -60,6 +60,11 @@ export const apps: Translated = {
     title: "Phiên bản",
     pick: "Các phiên bản của {{app}}",
     newest: "Mới nhất, {{when}}",
+    newer:
+      "Đã có phiên bản mới. Trang này không lưu gì nữa, và nội dung bạn đã nhập sẽ mất khi mở phiên bản mới. Nếu cần, hãy sao chép trước.",
+    openNewer: "Mở phiên bản mới",
+    changed: "{{app}} có phiên bản mới.",
+    undo: "Hoàn tác",
     earlier: "Đây là phiên bản cũ. Phiên bản này hiện bản ghi của hôm nay và không thay đổi gì.",
     restore: "Quay về phiên bản này",
     showNewest: "Xem phiên bản mới nhất",
@@ -136,6 +141,7 @@ export const apps: Translated = {
     noBackend: "Không có",
   },
   problems: {
+    loadError: "Không tải được thông tin về lỗi trong ứng dụng.",
     title: "Lỗi đã gặp",
     none: "Phiên bản này chưa gặp lỗi nào.",
     error_one: "Trang gặp lỗi {{count}} lần, lần cuối {{when}}",

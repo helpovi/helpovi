@@ -2,6 +2,20 @@
   "title": "Perencanaan",
   "promise": "Mengubah minggu yang padat menjadi rencana",
   "purpose": "Rencana, jadwal, dan daftar tugas",
+  "starters": {
+    "week": {
+      "label": "Susun rencana minggu saya",
+      "message": "Susun rencana minggu saya dari yang saya sampaikan, dengan waktu untuk tiap hal dan ruang untuk yang mendadak. Yang harus saya kerjakan, dan tenggatnya:"
+    },
+    "steps": {
+      "label": "Pecah pekerjaan besar menjadi langkah",
+      "message": "Pecah pekerjaan ini menjadi langkah yang bisa saya selesaikan dalam sehari atau kurang, berurutan, dengan tanggal untuk masing-masing. Pekerjaannya dan kapan harus selesai:"
+    },
+    "calendar": {
+      "label": "Lihat kalender saya",
+      "message": "Baca kalender saya untuk tujuh hari ke depan. Beri tahu saya apa yang bentrok, apa yang perlu disiapkan, dan kapan saya punya waktu bekerja. Jangan ubah dan jangan kirim apa pun."
+    }
+  },
   "keeps": {
     "week": "Rencana minggu ini, di plans/"
   },

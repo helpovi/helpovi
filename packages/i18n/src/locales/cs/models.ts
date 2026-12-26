@@ -6,6 +6,25 @@ export const models: Translated = {
   routineDescription:
     "Model pro tuto rutinu. Dokud žádný nevyberete, používá rutina stejný jako {{name}}.",
   botsOwn: "Stejný jako {{name}}",
+  follow: {
+    same: "Stejný jako {{name}} ({{model}})",
+    workspace: "pracovní prostor",
+    itsTeam: "jeho tým",
+    line: "Používá stejný model jako {{name}}",
+    own: "Má vlastní model",
+  },
+  team: {
+    title: "Model týmu",
+    hint: "Používají ho Boti z týmu, kteří nemají vlastní model.",
+    unread: "Model se nepodařilo přečíst",
+    saved: "{{name}}: tým bude používat {{model}}.",
+    savedInherit: "{{name}}: tým se zase řídí nadřízeným týmem.",
+    kept_one: "Tento model nemůže použít {{names}}, a proto zůstává u svého.",
+    kept_few: "Tento model nemohou použít {{names}}, a proto zůstávají u svého.",
+    kept_many: "Tento model nemohou použít {{names}}, a proto zůstávají u svého.",
+    kept_other: "Tento model nemohou použít {{names}}, a proto zůstávají u svého.",
+    nobody: "Žádný Bot z tohoto týmu tento model nemůže použít.",
+  },
   search: "Hledat modely",
   pinned: "Připnuté",
   pin: "Připnout {{model}}",
@@ -56,5 +75,11 @@ export const models: Translated = {
     note: "Když mají pomocníci vlastní model a ten nemůže odpovědět, na záložní nepřejdou.",
     saved: "Noví pomocníci budou používat {{model}}",
     savedOwn: "Noví pomocníci budou používat stejný model jako Bot",
+    carryOn: "Pokračovat samostatně",
+    carryOnHint:
+      "Pomocník, kterého přerušil limit využití nebo restart, pokračuje, kde skončil, nejvýš dvakrát a do šesti hodin. Spotřebuje to víc z rozpočtu Bota, zatímco nikdo nesleduje. Pomocník, kterého zastavíte, zůstane zastavený.",
+    needsBudget:
+      "Pomocníci Bota {{name}} mohou pokračovat samostatně, až jeho útratu omezí rozpočet.",
+    setBudget: "Nejdřív nastavit rozpočet",
   },
 };

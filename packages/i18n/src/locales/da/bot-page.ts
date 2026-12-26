@@ -18,6 +18,15 @@ export const botPage: Translated = {
     chart_other: "Dine beskeder til {{name}} dag for dag i denne uge. Flest: {{day}}, {{count}}.",
     mostUsed: "Mest brugt",
   },
+  firstTime: {
+    line_one: "{{accepted}} af {{count}} opgave blev godkendt første gang i denne måned",
+    line_other: "{{accepted}} af {{count}} opgaver blev godkendt første gang i denne måned",
+    unchecked_one: "Ingen har tjekket {{count}} opgave mere, så den tælles ikke med.",
+    unchecked_other: "Ingen har tjekket {{count}} opgaver mere, så de tælles ikke med.",
+    returned: "Opgaver, der kom retur",
+    unseen_one: "{{count}} til kom retur, som du ikke kan åbne.",
+    unseen_other: "{{count}} til kom retur, som du ikke kan åbne.",
+  },
   kinds: {
     web: "Nettet",
     browser: "Browser",
@@ -39,6 +48,37 @@ export const botPage: Translated = {
     title: "Udseende og adfærd",
     save: "Gem ændringer",
     discard: "Forkast",
+  },
+  initiative: {
+    title: "Det, den selv tager op",
+    advice: "Hvornår den selv siger noget",
+    inherit: "Som arbejdsområdet ({{level}})",
+    askedHint: "Den giver ingen råd og tager ingen opfølgninger op, medmindre nogen spørger.",
+    mattersHint: "Den tager noget op én gang, når det ændrer resultatet.",
+    alwaysHint: "Den tager noget op, hver gang den ser en bedre vej.",
+    wishes: "Hvad den skal tage op, og hvad den skal udelade",
+    wishesHint: "{{name}} følger dine ord før valget ovenfor.",
+    examplesLabel: "Linjer at begynde med",
+    examples: {
+      raise: "Tag op: regninger, der forfalder i denne uge, og kunder, der venter på svar",
+      leaveOut: "Udelad: fakturaer under 100",
+      often: "Hvor tit: højst to gange om ugen",
+      tone: "Tone: én kort sætning, ingen ros",
+    },
+    learned: "Det, den har lært",
+    learnedHint:
+      "{{name}} skrev dette ud fra, hvordan du bedømte kortene. Du kan rette eller rydde det.",
+    learnedNone:
+      "Ikke noget endnu. {{name}} skriver et kort resumé her, når nogle af kortene er bedømt.",
+    always:
+      "Intet af dette holder fejl, farer, frister eller spørgsmål, der standser arbejdet, tilbage. {{name}} siger dem altid.",
+    onlyMe: "Er noget kun til dig?",
+    ownRules: "Skriv din egen arbejdsregel",
+    save: "Gem",
+    clear: "Ryd",
+    cleared: "Ryddet.",
+    failed: "Det kunne ikke gemmes. Prøv igen.",
+    loadError: "Det, den selv tager op, kunne ikke hentes. Prøv igen.",
   },
   manage: {
     title: "Administrer",

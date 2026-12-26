@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} nori keisti failus aplanke",
     site: "{{name}} nori pasiekti {{host}}",
     screen: "{{name}} nori naudotis savo kompiuteriu",
+    schedule: "{{name}} nori sukurti rutiną",
+    scheduleEdit: "{{name}} nori pakeisti rutiną",
     reason: "Kodėl klausia: {{reason}}",
     once: "Leisti",
     session: "Leisti šiame pokalbyje",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Prideda Botui jungtį pagal adresą",
+      },
+      mail: {
+        setUp: "Suteikia Botui jo paties el. pašto adresą",
       },
       memory: {
         addLinkedSpace: "Susieja atminties erdvę iš kito kompiuterio",
@@ -129,6 +134,34 @@ export const asks: Translated = {
       "Nuo šių nustatymų priklauso, kaip čia dirba Botai. Paprašykite savininko atidaryti šį pokalbį.",
     failed: "Pavyko išsaugoti ne visus nustatymus. Bandykite dar kartą.",
   },
+  share: {
+    title: "Ar tai turėtų žinoti visi čia?",
+    titleTeam: "Ar tai turėtų žinoti ir komanda, kuriai vadovauja {{name}}?",
+    readers:
+      "Jei sutiksite, kiekvienas Botas galės naudoti būtent šį sakinį, o visi čia matys jį bendroje atmintyje su jūsų vardu.",
+    readersTeam:
+      "Jei sutiksite, komandos, kuriai vadovauja {{name}}, Botai galės naudoti būtent šį sakinį, o kas gali atidaryti tos komandos atmintį, matys jį su jūsų vardu.",
+    rest: "Niekas daugiau iš šio pokalbio kartu neperduodama. Neatsakius faktas lieka tik jums.",
+    replaces: "Pakeičia: „{{text}}“",
+    contradicts: "Prieštarauja: „{{text}}“. Tas galioja, kol savininkas pasirinks.",
+    yes: "Taip, bendrinti",
+    no: "Tik man",
+    outcome: {
+      shared: "Bendrinama",
+      waiting: "Laukiama savininko",
+      private: "Liko tik jums",
+      refused: "Galioja ankstesnis faktas",
+      removed: "Nebebendrinama",
+    },
+    outcomeLine: {
+      shared: "Kiti Botai šį sakinį galės naudoti nuo kito atsakymo.",
+      waiting: "Prieštarauja anksčiau bendrintam faktui. Tas galioja, kol savininkas pasirinks.",
+      private: "Niekam kitam nepasakyta.",
+      refused: "Savininkas peržiūrėjo abu ir paliko tai, kas buvo anksčiau.",
+      removed: "Atsiimta, todėl kiti Botai to nenaudoja.",
+    },
+    failed: "Atsakymo išsaugoti nepavyko. Bandykite dar kartą.",
+  },
   sudo: {
     title: "Botui {{name}} reikia kompiuterio slaptažodžio",
     field: "Slaptažodis",
@@ -180,6 +213,24 @@ export const asks: Translated = {
     forgot: "Kitą kartą {{name}} vėl paklaus.",
     failed: "Nepavyko atsiimti. Bandykite dar kartą.",
     gone: "Šio atsakymo atsiimti nebegalima.",
+  },
+  files: {
+    attach: "Pridėti paveikslėlį ar failą",
+    failed: "Vieno failo įkelti nepavyko. Bandykite dar kartą arba siųskite žodžius be jo.",
+    retry: "Bandyti dar kartą: {{name}}",
+  },
+  settled: {
+    region: "Neišsiųsti atsakymai",
+    title: "Klausimas išspręstas, kol rašėte",
+    copy: "Kopijuoti",
+    copied: "Nukopijuota",
+    send: "Siųsti į Boto {{name}} pokalbį",
+    message: "Dėl „{{title}}“: klausimas išspręstas, kol rašiau atsakymą:\n\n{{text}}",
+    sent: "Išsiųsta Botui {{name}}.",
+    sendFailed: "Botui {{name}} nepasiekė. Jūsų žodžiai tebėra čia.",
+    letGo: "Atmesti šį atsakymą",
+    gone: "Atsakymas atmestas.",
+    undo: "Anuliuoti",
   },
   stopAsking: {
     action: "Šiame pokalbyje nebeklausti",

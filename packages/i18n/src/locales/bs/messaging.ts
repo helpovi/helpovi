@@ -72,6 +72,8 @@ export const messaging: Translated = {
     home: "Glavni razgovor",
     homeNote: "Hermes ovdje šalje rezultate rutina.",
     guide: "Uputstvo za postavljanje: {{platform}}",
+    dropsAllMail:
+      "Do Bota {{name}} još ne stiže nijedan e-mail. Dok ne vidi nekoliko njih, ne može znati ko je stvarno poslao e-mail. Pošaljite mu barem tri e-maila s dvije različite usluge e-maila, pa pritisnite „Provjeri”. Ako ova poruka ostane, ispunite „{{setting}}” u odjeljku „Postavke” kako opisuje vodič za postavljanje.",
     settings: "Postavke",
     settingsNote: "Hermes ih čuva samo za ovog Bota. Sačuvani ključ se više nikad ne prikazuje.",
     advanced_one: "Još {{count}} postavka",
@@ -164,6 +166,8 @@ export const messaging: Translated = {
     listed: "Povezano. Botu {{name}} mogu pisati samo ljudi za koje je postavljen.",
     paired: "Povezano. Botu {{name}} mogu pisati ljudi kojima dozvolite.",
     nobody: "Povezano, ali još niko ne može pisati. Dozvolite nekome ispod.",
+    senders_unknown:
+      "Povezano, ali do Bota {{name}} još ne stiže nijedan e-mail jer ne može znati ko je stvarno poslao e-mail. Pošaljite mu nekoliko s dvije različite usluge e-maila, pa provjerite ponovo.",
     connected: "Povezano.",
     off: "Isključeno.",
     incomplete: "Postavljanje nije završeno.",
@@ -321,6 +325,36 @@ export const messaging: Translated = {
       "Ako dozvolite, s Botom {{name}} razgovarat će i {{person}}. Bilješke Bota i pretraživanje ranijih razgovora tada se isključuju za sve.",
     notKeptApart:
       "Niko nije dobio pristup. Računar na kojem radi {{name}} nije potvrdio postavke koje štite vaše razgovore. Pokušajte ponovo za minutu.",
+  },
+  chats: {
+    title: "Razgovori na drugim mjestima",
+    intro:
+      "Šta ljudi pišu Botu {{name}} u aplikacijama za poruke. Ovdje čitate, a u aplikaciji odgovarate.",
+    empty: "Još niko nije pisao Botu {{name}} u aplikaciji za poruke.",
+    failed:
+      "Razgovori nisu učitani. Provjerite je li računar Bota {{name}} uključen, pa pokušajte ponovo.",
+    search: "Pretraži ove razgovore",
+    searchFailed:
+      "Pretraživanje razgovora nije uspjelo. Provjerite je li računar Bota {{name}} uključen, pa pokušajte ponovo.",
+    noMatch: "Nijedan razgovor nema te riječi.",
+    older: "Prikaži starije razgovore",
+    group: "Grupa na platformi {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} privatan razgovor na platformi {{platform}}",
+    closed_few: "{{count}} privatna razgovora na platformi {{platform}}",
+    closed_other: "{{count}} privatnih razgovora na platformi {{platform}}",
+    closedWhy: "Onaj ko piše ovdje ima račun, pa to može čitati samo ta osoba.",
+    with: "{{platform}}, sagovornik: {{name}}",
+    messages: "Poruke",
+    readFailed:
+      "Ovaj razgovor nije učitan. Provjerite je li računar Bota {{name}} uključen, pa pokušajte ponovo.",
+    gone: "Više se ne čuva",
+    goneBody: "Ovaj razgovor je izbrisan na računaru Bota.",
+    refused: "Ovaj razgovor ne smijete čitati.",
+    answerThere: "Ovaj razgovor se vodi u aplikaciji {{platform}}. Odgovorite tamo.",
+    onlyRead: "Ovaj razgovor se vodi u aplikaciji {{platform}}. Ovdje ga možete samo čitati.",
+    mine: "Ovdje ga možete čitati samo vi.",
+    open: "Otvori {{platform}}",
   },
   person: {
     telegram: "Telegram korisnik {{id}}",

@@ -13,7 +13,7 @@ export const readiness: Translated = {
   todo_other: "残り{{count}}件",
   onboarding: {
     title: "{{main}}と進めるセットアップ",
-    footer: "{{main}}が一緒に仕事をしながら、1つずつ案内します。",
+    footer: "{{main}}が一緒に仕事をしながら、必要になったときに1つずつ持ち出します。",
     steps: {
       preferences: "ボットの働き方",
       firstWork: "最初の仕事を依頼",
@@ -28,7 +28,7 @@ export const readiness: Translated = {
     continue: "チャットで続ける",
     start: "チャットでセットアップを開始",
     again: "セットアップをもう一度開始",
-    startLine: "{{main}}がおすすめの設定を提案し、そのあと1つずつ順に進めます。",
+    startLine: "{{main}}はまず仕事を1つ始め、ほかは必要になったときに持ち出します。",
     draft: "Novogentのセットアップの続きを進めて。",
     failed: "セットアップの状態を変更できませんでした。もう一度お試しください。",
   },
@@ -74,6 +74,7 @@ export const readiness: Translated = {
     toolsReady: "オンにしたツールはすべて使えます。",
     toolsWaiting_other: "オンにしたツールのうち{{count}}個は、まだセットアップが必要です。",
     memoryOn: "すべてのボットでオンです。",
+    memorySilent: "オンですが応答していません。ボットはなしで作業を続けます。",
     memoryHere: "オフです。このサーバーのDockerで動かせます。",
     memoryDocker:
       "オフです。ここではDockerが起動していないため、ほかの場所にあるメモリのサービスに接続します。",
@@ -90,6 +91,7 @@ export const readiness: Translated = {
     backupsNotYet: "オンです。まだ一度も実行されていません。",
     backupsFailed: "前回のバックアップに失敗しました。",
     backupsOnlyHere: "コピーはすべてこのコンピューターの中にあります。",
+    backupsSameVolume: "コピーはすべてコンテナ自体のボリュームにあり、コンテナと一緒に失われます。",
     backupsCopyFailed: "前回、このコンピューターの外へのコピーに失敗しました。",
     backupsUnavailable: "このサーバーではバックアップを使えません。",
     phoneReady_other: "オーナーが{{count}}台のデバイスで受け取っています。",
@@ -99,6 +101,8 @@ export const readiness: Translated = {
     hermesCurrent: "最新です。",
     hermesUpdate: "新しいバージョンがあります。",
     hermesUpdating: "アップデート中です。",
+    hermesOutlived:
+      "アップデートしましたが、古いバージョンがまだ動いています。ボットが作業していないときに再起動します。",
     hermesUpdateElsewhere:
       "新しいバージョンがあります。アップデートは、Hermesを動かしている環境で行います。",
     hermesUntested:

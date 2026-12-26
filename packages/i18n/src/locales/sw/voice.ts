@@ -29,6 +29,7 @@ export const voice: Translated = {
   dictate: "Zungumza badala ya kuandika",
   dictation: {
     listening: "Inasikiliza…",
+    allowMic: "Ruhusu maikrofoni kwenye kivinjari chako ili kuanza.",
     working: "Inageuza kuwa maandishi…",
     done: "Nimemaliza, geuza kuwa maandishi",
     cancel: "Ghairi",
@@ -44,6 +45,11 @@ export const voice: Translated = {
   },
   readAloud: "Soma kwa sauti",
   stopReading: "Acha kusoma",
+  replies: {
+    read: "Soma majibu kwa sauti",
+    costs: "Sauti hii hugharimu pesa kwa kila jibu inalosoma.",
+    mayCost: "Sauti hii inaweza kugharimu pesa kwa kila jibu.",
+  },
   listen: "Sikiliza",
   listenTo: "Msikilize {{name}}",
   problems: {

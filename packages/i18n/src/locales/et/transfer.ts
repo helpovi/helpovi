@@ -1,8 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Kolimine ja üleandmine",
-  intro: "Vii see tööruum teise Novogenti või anna see kellelegi teisele üle.",
+  title: "Tööruumi kolimine",
+  intro: "Vii seaded ja Botid teise Novogenti või too need sealt siia.",
   settings: {
     title: "Tööruumi seaded",
     explain:
@@ -12,7 +12,7 @@ export const transfer: Translated = {
     exportFailed: "Seadeid ei õnnestunud eksportida. Proovi uuesti.",
     import: "Impordi seaded",
     importing: "Importimine…",
-    ownerOnly: "Seadeid saab importida ainult omanik.",
+    ownerOnly: "Ainult omanik viib seaded ja Botid sellest tööruumist välja või toob need sisse.",
     notSettings: "See pole Novogenti seadete fail.",
     tooLong: "Selle faili tegevuspõhimõtted on Bottide juhiste jaoks liiga pikad.",
     unreachable:
@@ -46,19 +46,6 @@ export const transfer: Translated = {
     export: "Ekspordi",
     exportFailed: "Botti {{name}} ei õnnestunud eksportida. Proovi uuesti.",
     import: "Impordi Boti fail",
-  },
-  owner: {
-    title: "Omanikud",
-    you: "Oled üks selle Novogenti omanikest: kutsud inimesi, muudad tegevuspõhimõtteid ja eelarveid ning vastad, kui Botid omanikelt midagi küsivad.",
-    member:
-      "Omanikud kutsuvad inimesi, muudavad tegevuspõhimõtteid ja eelarveid ning vastavad, kui Botid neilt midagi küsivad.",
-    unknown: "Omanikke ei saa praegu lugeda.",
-    nobody: "Kutsu enne keegi: omanikuks saab ainult inimene, kellel on konto.",
-    switch: "{{name}} on omanik",
-    last: "Vähemalt üks omanik peab jääma.",
-    made: "{{name}} on nüüd omanik.",
-    removed: "{{name}} on nüüd liige.",
-    failed: "Seda ei õnnestunud muuta. Proovi uuesti.",
   },
   webhooks: {
     title: "Uuendamist vajavad webhookid",

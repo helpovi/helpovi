@@ -1,0 +1,48 @@
+import type { Translated } from "../../translation";
+
+export const data: Translated = {
+  title: "Të dhënat",
+  intro:
+    "Listat dhe regjistrimet me të cilat punojnë Botët e tu. Secila ka një Bot që e mban të saktë, dhe kur vjetrohet shumë, atij Boti i jepet vetë puna.",
+  rowDetail: "Me çfarë punojnë Botët dhe kush e mban të saktë",
+  count_one: "{{count}} set të dhënash",
+  count_other: "{{count}} sete të dhënash",
+  countStale_one: "{{count}} është i vjetruar",
+  countStale_other: "{{count}} janë të vjetruara",
+  loadError:
+    "Të dhënat nuk ngarkohen dot tani. Kontrollo nëse serveri po punon, pastaj provo përsëri.",
+  empty: "Ende pa të dhëna këtu",
+  emptyDetail:
+    "Thuaji një Boti cilën listë do ta mbash të saktë, si çmimet e furnitorëve a stoku. Ai e konfiguron, e plotëson dhe e shton këtu.",
+  stale: "Të vjetruara",
+  fresh: "Të përditësuara",
+  staleFooter: "Puna iu dha Botit të secilës, ose Botit mbi të.",
+  line: "{{bot}} · {{when}}",
+  asked: "Po punohet për to",
+  missing: "Ende asgjë aty",
+  sheet: {
+    place: "Ku janë",
+    file: "{{file}} te Skedarët",
+    app: "Regjistrimet e aplikacionit {{app}}",
+    outside: "Jashtë Novogent",
+    source: "Nga vijnë",
+    freshAt: "Të sakta së fundi",
+    keeper: "I mban",
+    valid: "Vjetrohen pas",
+    validHint: "Atëherë Boti i lexon përsëri nga burimi.",
+    never: "Kurrë",
+    hours_one: "{{count}} orë",
+    hours_other: "{{count}} orë",
+    days_one: "{{count}} ditë",
+    days_other: "{{count}} ditë",
+    wakes: "Njoftoje Botin për regjistrime të reja",
+    wakesHint: "Kur dikush shton a ndryshon diçka, Boti e shikon brenda pak minutash.",
+    save: "Ruaj",
+    remove: "Hiqi nga lista",
+    readOnly: "Këtë mund ta ndryshojë kush ka leje t’i japë punë Botit {{bot}}.",
+  },
+  saved: "U ruajt",
+  removed: "U hoqën nga lista. Vetë të dhënat janë ende aty.",
+  gone: "Kjo ndryshoi ndërkohë. Mbylle dhe hape përsëri.",
+  failed: "Kjo nuk u ruajt. Provo përsëri.",
+};

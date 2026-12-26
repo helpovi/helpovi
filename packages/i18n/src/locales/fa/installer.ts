@@ -115,6 +115,8 @@ export const installer: Translated = {
     root: "در حال اجرا با root. حساب کاربری معمولی برای ربات‌ها امن‌تر است.",
     tools: "پیدا شد: {{tools}}",
     hermesNone: "Hermes روی این کامپیوتر نیست",
+    hermesWsl:
+      "یک Hermes داخل لینوکس این کامپیوتر (WSL) نصب است: {{path}}. Novogent به Hermes روی خود Windows نیاز دارد. برای آوردن ایجنت‌هایش، در لینوکس hermes backup را اجرا کنید و پس از نصب Hermes روی Windows، آنجا روی فایل ساخته‌شده اجرا کنید: hermes import",
     hermesBroken: "اجرا نمی‌شود: {{error}}",
     hermesMethod: "نصب‌شده با {{method}} در {{dir}}",
     hermesOld: "قدیمی است؛ Novogent به {{min}} یا جدیدتر نیاز دارد",
@@ -144,6 +146,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} از {{min}} قدیمی‌تر است. چه کاری انجام شود؟",
     update: "به‌روزرسانی همین Hermes",
     install: "نصب یک Hermes جدید با نصب‌کنندهٔ رسمی",
+    folder: "در پوشهٔ دیگری است",
+    folderQuestion: "Hermes شما در کدام پوشه است؟",
+    folderEmpty:
+      "در این پوشه Hermes نیست. پوشه‌ای را انتخاب کنید که config.yaml متعلق به Hermes در آن است.",
+    folderTaken: "این پوشه متعلق به Novogent نصب‌شده روی این کامپیوتر است. پوشهٔ دیگری انتخاب کنید.",
+    folderNoProgram:
+      "در این پوشه ایجنت‌های یک Hermes هست، اما نرم‌افزاری که اجرایشان می‌کند نه. پوشهٔ دیگری انتخاب کنید. برای نگه داشتن این ایجنت‌ها لغو کنید، دوباره شروع کنید، Hermes تازه نصب کنید و وقتی پرسیده شد ربات‌ها کجا هستند، همین پوشه را بگویید.",
     stop: "توقف در همین‌جا",
     stopHint: "Hermes را خودتان نصب کنید و بعد این را دوباره اجرا کنید",
     missingQuestion: "این کامپیوتر Hermes مناسبی برای Novogent ندارد. همین حالا نصب شود؟",
@@ -158,6 +167,11 @@ export const installer: Translated = {
     updateFailed: "به‌روزرسانی Hermes با کد {{code}} تمام شد.",
     installing: "در حال اجرای نصب‌کنندهٔ Hermes ({{url}})",
     installFailed: "نصب‌کنندهٔ Hermes با کد {{code}} تمام شد.",
+    installerChanged:
+      "دانلود نصب‌کنندهٔ Hermes آن چیزی نیست که Novogent انتظار دارد ({{url}}). چیزی اجرا نشد.",
+    installerUnreachable:
+      "نصب‌کنندهٔ Hermes دانلود نشد ({{url}}). چیزی اجرا نشد. اتصال اینترنت این کامپیوتر را بررسی کنید.",
+    retry: "تلاش دوباره",
     installed: "Hermes نصب شد",
     notSettled:
       "بعد از نصب و به‌روزرسانی هم Hermes مناسبی برای Novogent پیدا نشد. جزئیات: novogent doctor",
@@ -175,6 +189,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}؛ {{count}} ایجنت داخلش به ربات تبدیل می‌شود",
     existingHint_other: "{{path}}؛ {{count}} ایجنت داخلش به ربات تبدیل می‌شوند",
     existingNew: "{{path}}، همین حالا ساخته می‌شود",
+    folder: "در Hermes پوشهٔ دیگر",
     sharedGateway: "گیت‌وی Hermes شما در حال اجراست؛ Novogent هم از همان استفاده می‌کند.",
   },
   workspace: {
@@ -524,6 +539,7 @@ export const installer: Translated = {
       off: "پشتیبان‌گیری هنوز کلید بازیابی ندارد.",
       notInstalled: "Novogent اینجا نصب نیست.",
       busy: "یک پشتیبان‌گیری یا بازیابی دیگر در جریان است.",
+      changed: "هنگام پشتیبان‌گیری ربات‌ها مشغول کار بودند. وقتی تمام کردند دوباره امتحان کنید.",
       hermes: "پشتیبان‌گیری از Hermes انجام نشد.",
       database: "پایگاه دادهٔ Novogent خوانده نشد.",
       archive: "فایل پشتیبان نوشته نشد. فضای خالی دیسک را بررسی کنید.",
@@ -533,6 +549,10 @@ export const installer: Translated = {
       "داده‌های یک یا چند Hermes در این نسخهٔ پشتیبان نیست. اتصالشان را در تنظیمات > سرور بررسی کنید و دوباره پشتیبان بگیرید.",
     missingMemory: "پایگاه دادهٔ حافظه در این نسخهٔ پشتیبان نیست، چون Honcho روشن نبود.",
     missingHermesFiles: "Hermes بعضی از فایل‌های خودش را کنار گذاشت؛ بقیه در نسخهٔ پشتیبان است.",
+    missingMemoryElsewhere:
+      "پایگاه دادهٔ حافظه در این نسخهٔ پشتیبان نیست: سرویسش جدا از Novogent اجرا می‌شود. همان‌جا که اجرا می‌شود پشتیبان بگیرید.",
+    otherUser:
+      "این دستور باید با کاربری اجرا شود که Novogent با آن اجرا می‌شود، وگرنه فایل‌هایی می‌ماند که Novogent نمی‌تواند بخواند. در کانتینر، درست پس از docker exec یا docker compose exec اضافه کنید: --user hermes",
     folderFailed: "در پوشهٔ پشتیبان کپی نشد.",
     s3Failed: "در فضای ذخیره‌سازی آپلود نشد.",
   },
@@ -546,6 +566,13 @@ export const installer: Translated = {
     opened: "نسخهٔ پشتیبان {{date}} باز شد",
     wrongKey: "این کلید بازیابی، نسخهٔ پشتیبان را باز نمی‌کند.",
     notABackup: "این فایل نسخهٔ پشتیبان Novogent نیست یا خراب شده است.",
+    otherVersion:
+      "این نسخهٔ پشتیبان را نسخهٔ دیگری از Novogent یا Hermes ساخته است، پس چیزی تغییر نکرد. با همان نسخه بازیابی کنید و بعد به‌روزرسانی کنید.",
+    otherAccess:
+      "این Novogent از قبل حساب‌هایی دارد که با حساب‌های نسخهٔ پشتیبان فرق دارند، پس چیزی تغییر نکرد. پشتیبان را در یک Novogent تازه و خالی بازیابی کنید، پیش از اینکه کسی در آن حساب بسازد.",
+    nextStart:
+      "نسخهٔ پشتیبان بررسی شد و آماده است. Novogent الان متوقف می‌شود و با شروع دوبارهٔ کانتینر آن را سر جایش می‌گذارد. اگر کانتینر تا یک دقیقه خودش شروع نشد، شروعش کنید. لاگ آن می‌گوید بازیابی کی تمام شده است.",
+    nextStartUndo: "برای واگرد بعدی، با همان کلید بازیابی این فایل را بازیابی کنید: {{file}}",
     summaryTitle: "محتوای نسخهٔ پشتیبان",
     summary: "ساخته‌شده در {{date}} با Novogent {{novogent}} و Hermes {{hermes}}.",
     summaryMemory: "پایگاه دادهٔ حافظه هم در آن هست.",
@@ -573,6 +600,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "این نسخه شناسهٔ ربات‌های فضای کاری را نمی‌خواند. نسخهٔ قبلی را همراه با پایگاه داده و پوشه‌های کاری خودش برگردانید.",
+    newerData:
+      "چیزی تغییر نکرد. نسخه‌ای که الان اجرا می‌کنید پایگاه داده را تغییر داده، پس نسخهٔ قبلی نمی‌تواند بازش کند.",
+    savedData:
+      "پایگاه داده به شکل پیش از آن به‌روزرسانی در {{saved}} است. برای برگشتن به آن، novogent stop را اجرا کنید، {{file}} و فایل‌های کنارش را که به -wal، -shm و -journal ختم می‌شوند به پوشهٔ دیگری ببرید، پایگاه دادهٔ ذخیره‌شده را در {{file}} کپی کنید و دوباره اجرا کنید: novogent rollback. در این صورت آنچه پس از به‌روزرسانی در Novogent ثبت شده دیگر نیست.",
     none: "نسخهٔ قدیمی‌تری برای بازگشت نیست.",
     done: "Novogent به نسخهٔ {{folder}} برگشت.",
   },

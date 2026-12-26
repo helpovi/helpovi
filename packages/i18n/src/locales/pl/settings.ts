@@ -33,6 +33,7 @@ export const settings: Translated = {
     backups: "Kopie zapasowe",
     memory: "Pamięć",
     server: "Serwer",
+    deleted: "Usunięte",
     about: "Informacje",
   },
   frame: {
@@ -103,6 +104,9 @@ export const settings: Translated = {
     lookout: "Pokazuj uwagi na marginesie, gdy Bot pracuje",
     lookoutNote:
       "Gdy Bot skończy dłuższą pracę dla ciebie, szybki przegląd czatu może wskazać jedną rzecz, którą szkoda byłoby przeoczyć. Korzysta z modelu tego Bota.",
+    suggest: "Sugeruj moją następną wiadomość",
+    suggestNote:
+      "Po odpowiedzi puste pole wiadomości pokazuje, o co można zapytać dalej. Pójdzie dopiero, gdy wyślesz. Każda sugestia to jedna krótka prośba więcej do modelu Bota, co trochę kosztuje.",
   },
   appearance: {
     title: "Wygląd",
@@ -118,6 +122,7 @@ export const settings: Translated = {
     larger: "Większy tekst",
     largest: "Największy tekst",
     note: "To ustawienie należy do konta, więc Novogent wygląda tak samo na każdym urządzeniu, na którym się zalogujesz.",
+    columnsNote: "Na ekranie zostaje tylko strona. Przywróć panele skrótem {{keys}}",
     companyColour: "Kolor obszaru roboczego",
     companyColourNote:
       "W tym kolorze wszyscy widzą ikonę u góry menu. Wybierz taki, który ułatwi ci odróżnianie obszarów roboczych.",
@@ -165,9 +170,9 @@ export const settings: Translated = {
     intro:
       "Novogent według twojego harmonogramu tworzy kopię zapasową rekordów, kont, folderu roboczego i pamięci obszaru roboczego. Obejmuje ona też Boty, rozmowy i rutyny z każdego połączonego komputera.",
     unavailable:
-      "Ten serwer działa bez folderu instalacji, więc nie tworzy kopii zapasowych. Kopię folderu z danymi zrób tam, gdzie go uruchomiono.",
+      "Ten serwer działa bez folderu instalacji, więc nie tworzy kopii zapasowych. Zatrzymaj Novogent i skopiuj jego folder danych samodzielnie.",
     unavailableRestore:
-      "Żeby wrócić do wcześniejszego stanu, zatrzymaj kontener, przywróć jego wolumen danych z kopii, którą przechowuje platforma (Docker, Coolify), i uruchom go ponownie.",
+      "Żeby wrócić do wcześniejszego stanu, zatrzymaj Novogent, przywróć folder danych z własnej kopii i uruchom go ponownie.",
     off: {
       title: "Twórz kopie zapasowe według harmonogramu",
       body: "Każda kopia jest zaszyfrowana kluczem odzyskiwania, który masz tylko ty. Bez niego nikt jej nie otworzy, nawet Novogent.",
@@ -211,6 +216,8 @@ export const settings: Translated = {
       off: "Kopie zapasowe nie mają jeszcze klucza odzyskiwania.",
       notInstalled: "Ten serwer nie tworzy kopii zapasowych.",
       busy: "Trwa tworzenie lub przywracanie innej kopii. Spróbuj ponownie, gdy się skończy.",
+      changed:
+        "Boty pracowały podczas tworzenia kopii, więc kopii nie zachowano. Spróbuj ponownie, gdy skończą.",
       hermes:
         "Hermes nie mógł utworzyć swojej kopii zapasowej. Sprawdź, czy działa, i spróbuj ponownie.",
       database: "Nie udało się odczytać rekordów Novogent.",
@@ -221,6 +228,18 @@ export const settings: Translated = {
     missingMemory:
       "W ostatniej kopii nie ma bazy danych pamięci, bo usługa pamięci nie działała. Jej stan sprawdzisz tutaj: Ustawienia > Pamięć.",
     missingHermesFiles: "Hermes pominął kilka plików w ostatniej kopii. Pozostałe są zapisane.",
+    missingMemoryElsewhere:
+      "Pamięć działa jako osobna usługa, której Novogent nie może stąd skopiować, więc jej bazy nie ma w kopii. Zrób jej kopię tam, gdzie działa. Przywracanie zostawia ją bez zmian.",
+    sameVolume:
+      "Novogent działa w kontenerze, a te kopie są w tym samym woluminie co obszar roboczy. Jeśli ten wolumin przepadnie, przepadną i one. Skonfiguruj poniżej kopiowanie do magazynu S3 albo pobierz kopię i trzymaj ją gdzie indziej.",
+    leftOut: {
+      title: "Nie ma w kopii zapasowej",
+      signIns:
+        "Strony, na których Boty są zalogowane w przeglądarce. Po przywróceniu zaloguj je ponownie.",
+      downloads:
+        "To, co narzędzia Botów mogą pobrać ponownie, na przykład modele lokalne, programy i pamięci podręczne. Pierwsze użycie po przywróceniu trwa dłużej.",
+      memory: "Baza usługi pamięci, której Novogent nie prowadzi sam.",
+    },
     folderFailed: "Nie udało się skopiować ostatniej kopii zapasowej do folderu.",
     s3Failed: "Nie udało się przesłać ostatniej kopii zapasowej do magazynu S3.",
     kept: {
@@ -313,6 +332,8 @@ export const settings: Translated = {
         "Na każdym sparowanym komputerze otwórz aplikację Novogent. Użyj archiwum tego komputera z przywróconej kopii i nowego kodu parowania z obszaru roboczego.",
       start: "Przywróć kopię zapasową",
       startHint: "Z serwera, folderu, magazynu S3 lub pliku na tym urządzeniu",
+      container:
+        "Novogent działa tu w kontenerze. Przywracanie zatrzymuje kontener i wgrywa kopię, gdy znów wystartuje. Docker i Coolify uruchamiają go same, chyba że jego zasada ponownego uruchamiania jest wyłączona. Wtedy uruchom go samodzielnie.",
       noService: {
         title: "Ten serwer nie może sam uruchomić się ponownie",
         body: "Novogent zatrzymuje się na czas przywracania kopii, a tutaj żadna usługa nie uruchomi go ponownie. Na komputerze serwera uruchom novogent restore z plikiem kopii.",
@@ -344,7 +365,7 @@ export const settings: Translated = {
         "Novogent wrócił z kontami z kopii zapasowej. Zaloguj się na jedno z nich danymi z tamtego czasu, żeby zobaczyć wynik przywracania.",
       signInAction: "Zaloguj się",
       notBack:
-        "Novogent jeszcze nie wrócił. Odśwież tę stronę za kilka minut. Jeśli to nie pomoże, uruchom Novogent na komputerze serwera.",
+        "Novogent jeszcze nie wrócił. Odśwież tę stronę za kilka minut. Jeśli nadal go nie ma, uruchom na komputerze serwera Novogent albo kontener, w którym działa.",
       problems: {
         notInstalled: "Na tym serwerze nie ma instalacji, którą można przywrócić.",
         noService:
@@ -356,6 +377,10 @@ export const settings: Translated = {
           "Nie udało się pobrać kopii z magazynu. Sprawdź sekcję „Kopiuj do magazynu S3” i spróbuj ponownie.",
         wrongKey: "Ten klucz odzyskiwania nie otwiera tej kopii.",
         notABackup: "Novogent nie mógł zweryfikować tej kopii. Wybierz inną, pełną kopię.",
+        otherVersion:
+          "Tę kopię utworzyła inna wersja Novogent lub Hermesa, więc nic nie zmieniono. Przywróć ją wersją, która ją utworzyła, a potem zaktualizuj.",
+        otherAccess:
+          "Konta lub uprawnienia zmieniły się od czasu tej kopii albo pochodzi ona z innego obszaru roboczego, więc nic nie zmieniono. Przywróć ją w nowym, pustym Novogent, zanim ktoś założy tam konto.",
         undoPoint:
           "Nie udało się najpierw utworzyć kopii obecnego stanu, więc niczego nie przywrócono.",
         hermesRefused:
@@ -402,7 +427,7 @@ export const settings: Translated = {
     moving: {
       title: "Przenoszenie na inny komputer",
       steps:
-        "Utwórz pełną kopię i wyłącz stary serwer, żeby Boty działały tylko w jednym miejscu. Zainstaluj Novogent na nowym komputerze. W ustawieniach otwórz „Kopie zapasowe” i prześlij plik albo wskaż jego folder lub magazyn S3. Przywróć kopię swoim kluczem odzyskiwania.",
+        "Utwórz pełną kopię i wyłącz stary serwer, żeby Boty działały tylko w jednym miejscu. Zainstaluj na nowym komputerze tę samą wersję Novogent. Zanim ktoś założy tam konto, uruchom novogent restore z plikiem kopii i kluczem odzyskiwania.",
     },
   },
   remoteAccess: {
@@ -575,6 +600,44 @@ export const settings: Translated = {
       low: "Niska",
       unknown: "Bez oceny",
     },
+  },
+  problems: {
+    what: {
+      value: "Ustawienie „{{setting}}” ma wartość, której Hermes nie może użyć: {{now}}.",
+      hidden: "Ustawienie „{{setting}}” ma wartość, której Hermes nie może użyć.",
+      timezone:
+        "Strefa czasowa tego Bota, „{{now}}”, nie istnieje, więc jego zegar i rutyny używają czasu serwera.",
+      list: "Ustawienie „{{setting}}” zawiera listę zapisaną jako zwykły tekst, więc Hermes ją pomija: {{now}}",
+      misplaced: "Ustawienie „{{setting}}” jest w miejscu, którego Hermes nie czyta.",
+      twice: "Ustawienie „{{setting}}” występuje dwa razy, a Hermes czyta tylko jedno.",
+      differs:
+        "Ustawienie „{{setting}}” ma dwie różne wartości: {{next}}, której używa model tego Bota, i {{now}}, której Hermes nie czyta.",
+      servers: "Lista serwerów modeli dostępnych dla tego Bota ma błąd.",
+      backup:
+        "Model zapasowy tego Bota jest źle skonfigurowany, więc może nie zastąpić głównego, gdy ten zawiedzie.",
+      unreadable: "Nie można odczytać ustawień tego Bota, więc może nie odpowiadać.",
+      other: "Coś w ustawieniach tego Bota jest nie tak.",
+    },
+    repair: {
+      usual: "Naprawa przywraca wartość samego Hermesa: {{next}}.",
+      cleared: "Naprawa usuwa tę wartość, a Hermes działa dalej bez niej.",
+      timezone: "Naprawa ją usuwa, a Bot zachowuje strefę czasową serwera.",
+      list: "Naprawa zamienia tekst w listę, którą zawiera, i od tej pory się liczy: {{next}}",
+      twice: "Naprawa usuwa to, którego Hermes nie czyta. Nic innego się nie zmienia.",
+    },
+    fix: "Napraw",
+    fixFor: "Napraw to ustawienie Bota {{name}}",
+    fixed: "Naprawiono ustawienie Bota {{name}}",
+    stays: "Hermes nadal widzi ten problem w ustawieniach Bota {{name}}",
+    fixFailed: "Nie udało się naprawić. Spróbuj ponownie.",
+    undoFailed: "Nie udało się przywrócić starej wartości. Spróbuj ponownie.",
+    ask: "Niech Bot to naprawi",
+    askFor: "Niech Bot naprawi to ustawienie Bota {{name}}",
+    mainOut:
+      "Teraz nie można poprosić twojego głównego Bota {{bot}}. Napraw połączenie serwera z Hermesem i spróbuj ponownie.",
+    details: "Szczegóły",
+    message:
+      "Hermes znalazł problem w ustawieniach Bota {{name}}. Napraw go: najpierw obejrzyj ustawienie, zmień je działaniem dla ustawień, żeby dało się to cofnąć, a potem sprawdź, czy problem zniknął. Jeśli nie możesz go zmienić albo dwie wartości się różnią i nie wiesz, która jest właściwa, niczego nie zmieniaj i powiedz mi prostymi słowami, co zrobić. Oto co mówi Hermes:",
   },
   logs: {
     title: "Logi",
@@ -780,13 +843,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Ten Novogent działa z obrazu Dockera. Żeby dostawać nowe wersje, aktualizuj obraz tam, gdzie go hostujesz.",
+        "Ten Novogent działa z obrazu Dockera. Zanim go zaktualizujesz, utwórz kopię zapasową i pobierz ją albo skopiuj do magazynu S3. Potem zaktualizuj obraz tam, gdzie go hostujesz.",
       noService:
         "Ten serwer nie ma usługi w tle, więc sam nie uruchomi się ponownie. Żeby dostać nową wersję, uruchom na serwerze novogent update.",
       development: "To kopia deweloperska. Nowe wersje dostaje razem z kodem.",
       workspace:
         "Aktualizacjami wszystkich obszarów roboczych na tym serwerze zajmuje się pierwszy z nich. Zobaczysz je w jego ustawieniach.",
     },
+    backUpFirst: "Przejdź do kopii zapasowych",
     notes: "Co się zmienia",
     install: "Zainstaluj teraz",
     postpone: "Odłóż o dzień",
@@ -829,7 +893,7 @@ export const settings: Translated = {
           "Inna instalacja Novogent na tym komputerze korzysta z tego samego Hermesa, więc ta wersja nie zainstaluje się sama. Wybierz dogodną chwilę i zainstaluj ją na stronie Ustawienia > Serwer.",
         off: "Automatyczna instalacja jest wyłączona. Zainstaluj tę wersję na stronie Ustawienia > Serwer.",
         container:
-          "Ten Novogent działa z obrazu Dockera. Zaktualizuj obraz tam, gdzie go hostujesz.",
+          "Ten Novogent działa z obrazu Dockera. Najpierw utwórz kopię zapasową w Ustawieniach, Kopie zapasowe, i ją pobierz. Potem zaktualizuj obraz tam, gdzie go hostujesz.",
         noService: "Żeby zainstalować tę wersję, uruchom na serwerze novogent update.",
       },
       doneTitle: "Zainstalowano Novogent {{version}}",
@@ -926,6 +990,62 @@ export const settings: Translated = {
     done: "Rozumiem",
     open: "Otwórz",
     notes: {
+      quietTopics: {
+        title: "Ciche tematy same się chowają",
+        body: "Temat, w którym od 30 dni nikt nie pisze, trafia do archiwum. Przypięte i te z otwartą pracą zostają. Napisz w zarchiwizowanym, a wróci.",
+      },
+      botMail: {
+        title: "Przekazuj pocztę Botowi",
+        body: "Właściciel łączy skrzynkę z Botem na stronie Bota. Potem przekazuj mu to, nad czym ma pracować. Raz potwierdź adresy, z których piszesz.",
+      },
+      meetingNotes: {
+        title: "Niech Bot notuje rozmowę",
+        body: "Wyślij Bota na rozmowę w Google Meet z jego strony. Potem przeczytasz streszczenie i decyzje i dodasz zadania do tablicy.",
+      },
+      fileVersions: {
+        title: "Wróć do wcześniejszego pliku",
+        body: "Gdy Bot przekazuje plik ponownie, wcześniejsze wersje zostają. Otwórz plik, żeby je porównać lub przywrócić.",
+      },
+      mailStyle: {
+        title: "Boty mogą pisać e-maile tak jak ty",
+        body: "Wybierz wysłane e-maile, a Boty nauczą się, jak się witasz, odpowiadasz i kończysz. To ty decydujesz, co z tego zachowają.",
+      },
+      nameThings: {
+        title: "Wskaż temat, zadanie lub plik przez @",
+        body: "Wpisz @ w czacie Bota i wybierz, o co chodzi. Bot przeczyta dokładnie to.",
+      },
+      decideAlone: {
+        title: "Wybierz, jak dużo Boty decydują samodzielnie",
+        body: "Ustaw „Z prowadzeniem”, „Standardowy” lub „Niezależny” dla całej firmy, zespołu lub jednego Bota. Wiadomości Bota z prowadzeniem do osób z zewnątrz czekają na ciebie jako wersje robocze.",
+      },
+      sendsOutside: {
+        title: "Boty wysyłają teraz do osób z zewnątrz",
+        body: "Gdy za pracą stoi ktoś z firmy, wiadomość Bota wychodzi i zapisuje się w Decyzjach. Praca rozpoczęta wiadomością z zewnątrz nadal czeka jako wersja robocza. Właściciel może wstrzymać każdą wiadomość w polityce działania.",
+      },
+      peopleRights: {
+        title: "Dawaj osobom dokładnie to, czego potrzebują",
+        body: "Właściciele mają dostęp do każdego Bota, ale nie do prywatnych rozmów innych osób. Członkowi można pozwolić na tworzenie Botów, korzystanie z folderu roboczego, ustawianie budżetów lub zapraszanie, każde z osobna.",
+      },
+      freshData: {
+        title: "Stare dane nie umkną już uwadze",
+        body: "Wypisz dane, na których polega twoja firma, Bota, który o nie dba, i jak stare mogą być. Gdy się zestarzeją, ten Bot dostaje zadanie, żeby je odświeżyć.",
+      },
+      routineChecked: {
+        title: "Bot może sprawdzać wyniki rutyny",
+        body: "Wybierz Bota, który czyta każdy wynik rutyny i prosi o poprawki. Po dwóch poprawkach decyduje człowiek. Rutyna, która zawodzi, trafia do Bota wyżej.",
+      },
+      signInCode: {
+        title: "Kod po haśle",
+        body: "Dodaj aplikację uwierzytelniającą w sekcji „Logowanie i bezpieczeństwo”. Logowanie hasłem będzie wtedy prosić też o jej kod.",
+      },
+      ownLayout: {
+        title: "Ułóż czat po swojemu",
+        body: "Ukryj oba panele boczne, przypnij czaty na górze listy i wybierz szerokość wiadomości. Pozostałe twoje urządzenia zrobią to samo.",
+      },
+      menuBarPanel: {
+        title: "Twoje Boty na pasku menu Maca",
+        body: "Ikona aplikacji na komputer na pasku menu otwiera panel z twoimi obszarami roboczymi, ich Botami i szybkim czatem.",
+      },
       makingBot: {
         title: "Zobacz, jak powstaje nowy Bot",
         body: "Gdy Hermes przygotowuje nowego Bota, na jego stronie widać każdy ukończony krok. Możesz z niej wyjść, a Bot i tak powstanie.",

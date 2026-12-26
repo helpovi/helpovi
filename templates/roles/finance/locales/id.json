@@ -2,6 +2,20 @@
   "title": "Keuangan",
   "promise": "Tahu apa yang harus dibayar dan kapan",
   "purpose": "Invoice, tagihan, dan kas",
+  "starters": {
+    "owed": {
+      "label": "Siapa yang berutang ke kami?",
+      "message": "Daftar setiap invoice yang masih kami tunggu: klien, jumlah, tanggal jatuh tempo, dan berapa hari terlambat. Lalu sebutkan tiga yang perlu ditagih lebih dulu."
+    },
+    "invoice": {
+      "label": "Susun draf invoice",
+      "message": "Susun draf invoice dari yang saya sampaikan. Klien, pekerjaan, dan jumlahnya:"
+    },
+    "cash": {
+      "label": "Periksa kas 30 hari ke depan",
+      "message": "Tunjukkan uang masuk dan keluar selama 30 hari ke depan, sebutkan minggu yang tampak ketat, dan katakan apa yang akan kamu lakukan."
+    }
+  },
   "keeps": {
     "invoices": "Invoice dan sisa yang belum dibayar pelanggan, di records/invoices",
     "bills": "Tagihan dan tanggal jatuh temponya, di records/bills",

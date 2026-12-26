@@ -75,6 +75,8 @@ export const messaging: Translated = {
     home: "Pagrindinis pokalbis",
     homeNote: "Čia „Hermes“ siunčia rutinų rezultatus.",
     guide: "„{{platform}}“ sąrankos vadovas",
+    dropsAllMail:
+      "Botui {{name}} dar nepasiekia joks laiškas. Kol nematė kelių, jis negali atpažinti, nuo ko laiškas iš tikrųjų. Nusiųskite jam bent tris laiškus iš dviejų skirtingų el. pašto teikėjų ir paspauskite „Patikrinti“. Jei ši žinutė lieka, užpildykite „{{setting}}“ nustatymuose, kaip aprašyta diegimo vadove.",
     settings: "Nustatymai",
     settingsNote: "„Hermes“ juos saugo tik šiam Botui. Išsaugotas raktas daugiau nerodomas.",
     advanced_one: "Dar {{count}} nustatymas",
@@ -169,6 +171,8 @@ export const messaging: Translated = {
     listed: "Prijungta. Rašyti Botui {{name}} gali tik tie, kuriems tai nustatyta.",
     paired: "Prijungta. Rašyti Botui {{name}} gali žmonės, kuriems leidžiate.",
     nobody: "Prijungta, bet rašyti dar niekas negali. Leiskite kam nors žemiau.",
+    senders_unknown:
+      "Prijungta, bet Botui {{name}} dar nepasiekia joks laiškas, nes jis negali atpažinti, nuo ko laiškas iš tikrųjų. Nusiųskite jam kelis iš dviejų skirtingų el. pašto teikėjų ir patikrinkite dar kartą.",
     connected: "Prijungta.",
     off: "Išjungta.",
     incomplete: "Sąranka nebaigta.",
@@ -334,6 +338,37 @@ export const messaging: Translated = {
       "Jei leisite, su Botu {{name}} kalbėsis ir {{person}}. Tada Boto užrašai ir paieška ankstesniuose pokalbiuose bus išjungti visiems.",
     notKeptApart:
       "Leidimas nesuteiktas. Kompiuteris, kuriame veikia {{name}}, nepatvirtino nustatymų, saugančių jūsų pokalbius. Bandykite dar kartą po minutės.",
+  },
+  chats: {
+    title: "Pokalbiai kitur",
+    intro:
+      "Ką žmonės rašo Botui {{name}} žinučių programėlėse. Skaitykite čia, atsakykite programėlėje.",
+    empty: "Žinučių programėlėje Botui {{name}} dar niekas nerašė.",
+    failed:
+      "Nepavyko įkelti pokalbių. Patikrinkite, ar įjungtas Boto {{name}} kompiuteris, ir bandykite dar kartą.",
+    search: "Ieškoti šiuose pokalbiuose",
+    searchFailed:
+      "Nepavyko ieškoti pokalbiuose. Patikrinkite, ar įjungtas Boto {{name}} kompiuteris, ir bandykite dar kartą.",
+    noMatch: "Nė viename pokalbyje šių žodžių nėra.",
+    older: "Rodyti senesnius pokalbius",
+    group: "Grupė platformoje {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} asmeninis pokalbis platformoje {{platform}}",
+    closed_few: "{{count}} asmeniniai pokalbiai platformoje {{platform}}",
+    closed_many: "{{count}} asmeninio pokalbio platformoje {{platform}}",
+    closed_other: "{{count}} asmeninių pokalbių platformoje {{platform}}",
+    closedWhy: "Rašytojas čia turi paskyrą, todėl skaityti gali tik jis.",
+    with: "{{platform}}, pašnekovas: {{name}}",
+    messages: "Žinutės",
+    readFailed:
+      "Nepavyko įkelti šio pokalbio. Patikrinkite, ar įjungtas Boto {{name}} kompiuteris, ir bandykite dar kartą.",
+    gone: "Nebesaugoma",
+    goneBody: "Šis pokalbis ištrintas Boto kompiuteryje.",
+    refused: "Šio pokalbio skaityti negalite.",
+    answerThere: "Šis pokalbis vyksta platformoje {{platform}}. Atsakykite ten.",
+    onlyRead: "Šis pokalbis vyksta platformoje {{platform}}. Čia jį galite tik skaityti.",
+    mine: "Čia jį skaityti galite tik jūs.",
+    open: "Atidaryti {{platform}}",
   },
   person: {
     telegram: "„Telegram“ paskyra {{id}}",

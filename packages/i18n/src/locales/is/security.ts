@@ -40,7 +40,56 @@ export const security: Translated = {
     changed: "Lykilorði breytt. Hin tækin þín hafa verið skráð út.",
     cancel: "Hætta við",
   },
+  authenticator: {
+    title: "Auðkenningarforrit",
+    footer:
+      "Á eftir lykilorðinu biður Novogent um kóðann sem forrit í símanum sýnir. Aðgangslykill þarf engan kóða.",
+    on: "Kveikt",
+    off: "Slökkt",
+    needsPassword: "Veldu fyrst lykilorð. Aðgangslykill þarf engan kóða.",
+    turnOn: "Kveikja",
+    turnOff: "Slökkva",
+    newCodes: "Búa til nýja varakóða",
+    password: "Lykilorðið þitt",
+    continue: "Halda áfram",
+    cancel: "Hætta við",
+    codesTitle: "Geymdu varakóðana",
+    codesBody:
+      "Ef þú týnir símanum veitir hver þeirra eina innskráningu. Geymdu þá annars staðar en í símanum. Þeir eru ekki sýndir aftur.",
+    codesReplace: "Eldri varakóðarnir virka ekki lengur.",
+    copy: "Afrita",
+    copied: "Afritað",
+    download: "Sækja",
+    share: "Vista eða deila",
+    saved: "Ég hef geymt þá",
+    fileName: "novogent-varakodar",
+    appTitle: "Bættu Novogent við forritið þitt",
+    appBody:
+      "Skannaðu þetta með auðkenningarforritinu og sláðu svo inn sex tölustafina sem það sýnir.",
+    appHere:
+      "Bættu Novogent við auðkenningarforritið í þessum síma og sláðu svo inn sex tölustafina sem það sýnir.",
+    openApp: "Opna í forritinu",
+    noApp:
+      "Ekkert forrit í þessum síma tekur við lyklinum. Afritaðu hann og bættu honum við handvirkt.",
+    key: "Eða sláðu inn þennan lykil",
+    copyKey: "Afrita lykilinn",
+    qr: "Uppsetningarkóði fyrir auðkenningarforrit",
+    doneOn: "Kveikt er á auðkenningarforritinu.",
+    doneOff: "Slökkt er á auðkenningarforritinu. Lykilorðið eitt skráir þig inn.",
+    doneCodes: "Nýju varakóðarnir þínir eru tilbúnir.",
+  },
+  pairing: {
+    title: "Símaforrit",
+    body: "Skráðu þig inn í símanum án þess að slá inn veffang eða lykilorð.",
+    show: "Sýna kóða",
+    scan: "Skannaðu þennan kóða með símanum. Hann virkar einu sinni í fimm mínútur og skráir símann inn í þínu nafni. Sýndu hann engum öðrum.",
+    done: "Síminn þinn er innskráður.",
+    unreachable:
+      "Sími nær ekki enn sambandi við þetta Novogent því það svarar aðeins á eigin tölvu. Eigandinn getur breytt því undir Stillingar > Fjaraðgangur.",
+    failed: "Ekki tókst að búa til kóðann. Athugaðu tenginguna og reyndu aftur.",
+  },
   devices: {
+    phoneApp: "Símaforrit Novogent",
     title: "Tæki",
     footer:
       "Þegar þú skráir tæki út lýkur innskráningunni þar. Hægt er að skrá sig aftur inn á því.",

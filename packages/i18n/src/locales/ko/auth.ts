@@ -8,6 +8,12 @@ export const auth: Translated = {
   ownerTitle: "Novogent 설정하기",
   ownerIntro:
     "이 워크스페이스의 첫 번째 멤버예요. 워크스페이스를 관리하고 다른 사람을 초대할 수 있어요.",
+  dataMissing:
+    "이 Novogent에 이미 회사가 있었다면 여기서 멈추세요. 그 데이터가 이 서버에 연결되어 있지 않아요.",
+  dataMissingCheck:
+    "그렇다면 여기서 계정을 만들지 마세요. 회사 데이터가 있던 볼륨이나 폴더를 /opt/data에 다시 연결하고 Novogent를 다시 시작하세요. 회사가 그대로 돌아와요. 새 Novogent라면 아래에서 계속하세요.",
+  dataLost:
+    "이 서버는 데이터를 보관하지 않아요. 서버를 업데이트하거나 교체하면 모든 데이터가 사라져요. 계정을 만들기 전에 이름이 있는 볼륨이나 폴더를 /opt/data에 연결하세요.",
   ownerCode: "설정 코드",
   ownerCodeHint: "설치가 끝날 때 나온 코드예요. 컨테이너에서는 NOVOGENT_OWNER_CODE 값을 쓰세요.",
   ownerCodeMissing: "설정 코드를 입력하세요",
@@ -31,5 +37,18 @@ export const auth: Translated = {
   createAccountWithPassword: "비밀번호로 계정 만들기",
   usePasswordInstead: "비밀번호 사용",
   usePasskeyInstead: "패스키 사용",
+  code: {
+    title: "코드 입력",
+    body: "인증 앱을 열고 이 워크스페이스에 표시된 6자리 숫자를 입력하세요.",
+    label: "6자리 코드",
+    backupTitle: "백업 코드 입력",
+    backupBody: "앱을 켤 때 저장한 코드 중 하나를 사용하세요. 각 코드는 한 번만 쓸 수 있어요.",
+    backupLabel: "백업 코드",
+    useBackup: "백업 코드 사용",
+    useApp: "인증 앱 사용",
+    trust: "이 기기에서는 30일 동안 코드 묻지 않기",
+    submit: "계속",
+    checking: "확인 중…",
+  },
   passkeyNotHere: "이 주소에서는 패스키를 쓸 수 없어서 비밀번호로 계정을 만들어요.",
 };

@@ -2,6 +2,20 @@
   "title": "Ippjanar",
   "promise": "Ibiddel ġimgħa mimlija fi pjan",
   "purpose": "Pjanijiet, skedi u affarijiet x’isiru",
+  "starters": {
+    "week": {
+      "label": "Ippjanali l-ġimgħa",
+      "message": "Ippjanali l-ġimgħa minn dak li ngħidlek, b’ħin għal kull ħaġa u bi spazju għal dak li jinqala’. X’għandi nagħmel, u sa meta:"
+    },
+    "steps": {
+      "label": "Aqsam xogħol kbir f’passi",
+      "message": "Aqsam dan ix-xogħol f’passi li nista’ nlesti f’ġurnata jew inqas, bl-ordni, b’data għal kull wieħed. Ix-xogħol u meta jrid ikun lest:"
+    },
+    "calendar": {
+      "label": "Ara l-kalendarju tiegħi",
+      "message": "Aqra l-kalendarju tiegħi għas-sebat ijiem li ġejjin. Għidli x’jaħbat ma’ xulxin, għalxiex għandi nħejji u fejn għandi ħin naħdem. Tibdel xejn u tibgħat xejn."
+    }
+  },
   "keeps": {
     "week": "Il-pjan tal-ġimgħa, f’plans/"
   },

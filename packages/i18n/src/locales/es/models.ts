@@ -5,6 +5,24 @@ export const models: Translated = {
   description: "Con qué piensa {{name}}.",
   routineDescription: "Con qué piensa esta rutina. Si no eliges nada, usa lo mismo que {{name}}.",
   botsOwn: "Igual que {{name}}",
+  follow: {
+    same: "Igual que {{name}} ({{model}})",
+    workspace: "el espacio de trabajo",
+    itsTeam: "su equipo",
+    line: "Usa el mismo modelo que {{name}}",
+    own: "Tiene un modelo propio",
+  },
+  team: {
+    title: "El modelo del equipo",
+    hint: "Lo usan sus Bots que no tienen modelo propio.",
+    unread: "No se pudo leer el modelo",
+    saved: "El equipo de {{name}} usará {{model}}.",
+    savedInherit: "El equipo de {{name}} vuelve a seguir al de arriba.",
+    kept_one: "{{names}} no puede usar ese modelo y se queda con el suyo.",
+    kept_many: "{{names}} no pueden usar ese modelo y se quedan con el suyo.",
+    kept_other: "{{names}} no pueden usar ese modelo y se quedan con el suyo.",
+    nobody: "Ningún Bot de este equipo puede usar ese modelo.",
+  },
   search: "Buscar modelos",
   pinned: "Fijados",
   pin: "Fijar {{model}}",
@@ -55,5 +73,11 @@ export const models: Translated = {
     note: "Si tienen su propio modelo, los ayudantes no pasan a uno de respaldo cuando ese no puede responder.",
     saved: "Los nuevos ayudantes usarán {{model}}",
     savedOwn: "Los nuevos ayudantes usarán el modelo del propio Bot",
+    carryOn: "Que continúen solos",
+    carryOnHint:
+      "Un ayudante al que cortó un límite de uso o un reinicio sigue donde se quedó, como máximo dos veces y dentro de seis horas. Esto usa más del presupuesto del Bot mientras nadie mira. Uno que tú detuviste se queda detenido.",
+    needsBudget:
+      "Los ayudantes de {{name}} pueden continuar solos cuando un presupuesto limite lo que gasta.",
+    setBudget: "Primero fijar un presupuesto",
   },
 };

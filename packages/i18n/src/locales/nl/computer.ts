@@ -168,7 +168,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Een Docker-container",
-        hint: "Commando’s worden uitgevoerd in een eigen container met een blijvende werkruimte. Ze kunnen niet bij de server.",
+        hint: "Commando’s draaien in een eigen container met een blijvende werkmap. Stappen in de browser draaien nog steeds op de server.",
       },
       modal: {
         label: "Een cloud-sandbox van Modal",

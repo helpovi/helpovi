@@ -2,6 +2,20 @@
   "title": "Bot chính",
   "promise": "Hỗ trợ việc hằng ngày và điều phối các Bot khác",
   "purpose": "Lo việc của bạn và gọi thêm Bot khác khi cần",
+  "starters": {
+    "plan": {
+      "label": "Lên kế hoạch tuần",
+      "message": "Lên kế hoạch tuần cho tôi theo những gì tôi cho biết. Những việc tôi phải làm, và thời hạn:"
+    },
+    "compare": {
+      "label": "So sánh các lựa chọn",
+      "message": "So sánh các lựa chọn này cho tôi trong một bảng ngắn và cho biết bạn sẽ chọn cái nào, vì sao:"
+    },
+    "file": {
+      "label": "Tóm tắt một tệp",
+      "message": "Chuyển tệp tôi đính kèm thành bản tóm tắt một trang: nói gì, điều gì quan trọng với tôi và tôi phải làm gì."
+    }
+  },
   "keeps": {
     "open": "Những việc bạn giao trực tiếp",
     "plan": "Kế hoạch của không gian làm việc trong company/plan, nếu có"

@@ -6,6 +6,23 @@ export const models: Translated = {
   routineDescription:
     "Modellen som rutinen tänker med. Tills du väljer en används samma som för {{name}}.",
   botsOwn: "Samma som {{name}}",
+  follow: {
+    same: "Samma som {{name}} ({{model}})",
+    workspace: "arbetsytan",
+    itsTeam: "sitt team",
+    line: "Använder samma modell som {{name}}",
+    own: "Har en egen modell",
+  },
+  team: {
+    title: "Teamets modell",
+    hint: "Botar utan egen modell i teamet använder den.",
+    unread: "Det gick inte att läsa modellen",
+    saved: "Team {{name}} kommer att använda {{model}}.",
+    savedInherit: "Team {{name}} följer den ovanför igen.",
+    kept_one: "{{names}} kan inte använda den modellen och behåller sin egen.",
+    kept_other: "{{names}} kan inte använda den modellen och behåller sina egna.",
+    nobody: "Ingen Bot i teamet kan använda den modellen.",
+  },
   search: "Sök modeller",
   pinned: "Fästa",
   pin: "Fäst {{model}}",
@@ -55,5 +72,11 @@ export const models: Translated = {
     note: "Hjälpare med en egen modell byter inte till en reservmodell när den inte kan svara.",
     saved: "Nya hjälpare använder {{model}}",
     savedOwn: "Nya hjälpare använder Botens egen modell",
+    carryOn: "Fortsätt av sig själva",
+    carryOnHint:
+      "En hjälpare som en användningsgräns eller omstart avbröt fortsätter där den slutade, högst två gånger och inom sex timmar. Det använder mer av Botens budget medan ingen tittar. En som du har stoppat förblir stoppad.",
+    needsBudget:
+      "Hjälparna för {{name}} kan fortsätta av sig själva när en budget begränsar utgifterna.",
+    setBudget: "Sätt en budget först",
   },
 };

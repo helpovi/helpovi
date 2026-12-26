@@ -2,6 +2,20 @@
   "title": "Asiakaspalvelu",
   "promise": "Vastaa asiakkaille ystävällisesti ja nopeasti",
   "purpose": "Asiakkaiden kysymykset ja ongelmat",
+  "starters": {
+    "answer": {
+      "label": "Vastaa asiakkaalle",
+      "message": "Luonnostele ystävällinen ja lyhyt vastaus tähän asiakkaan viestiin ja kerro, mistä et ollut varma:"
+    },
+    "waiting": {
+      "label": "Kuka odottaa meiltä vastausta?",
+      "message": "Luettele vastausta odottavat asiakkaat, pisimpään odottanut ensin, sekä mitä kukin tarvitsee ja kuka voi antaa sen."
+    },
+    "topics": {
+      "label": "Mitä kysytään eniten?",
+      "message": "Käy läpi viimeaikaiset asiakaskysymykset ja luettele viisi yleisintä, jokaiselle vastaus, jota voi käyttää uudelleen."
+    }
+  },
   "keeps": {
     "questions": "Asiakkaiden kysymykset saapumisesta ratkaisuun (records/tickets)",
     "answers": "Asiakkaille annettavat vastaukset (company/answers.md)"

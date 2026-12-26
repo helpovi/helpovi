@@ -1,0 +1,53 @@
+import type { Translated } from "../../translation";
+
+export const data: Translated = {
+  title: "Données",
+  intro:
+    "Les listes et les enregistrements avec lesquels travaillent vos Bots. Chacun a un Bot qui le tient à jour, et quand il devient trop ancien, le travail est confié d’office à ce Bot.",
+  rowDetail: "Ce avec quoi travaillent les Bots, et qui le tient à jour",
+  count_one: "{{count}} jeu de données",
+  count_many: "{{count}} de jeux de données",
+  count_other: "{{count}} jeux de données",
+  countStale_one: "{{count}} n’est pas à jour",
+  countStale_many: "{{count}} ne sont pas à jour",
+  countStale_other: "{{count}} ne sont pas à jour",
+  loadError:
+    "Impossible de charger les données pour le moment. Vérifiez que le serveur fonctionne, puis réessayez.",
+  empty: "Aucune donnée ici pour le moment",
+  emptyDetail:
+    "Dites à un Bot quelle liste doit rester juste, par exemple les prix des fournisseurs ou le stock. Il crée la liste, la remplit et l’ajoute ici.",
+  stale: "Pas à jour",
+  fresh: "À jour",
+  staleFooter: "Le Bot de chacune, ou le Bot au-dessus, a reçu le travail.",
+  line: "{{bot}} · {{when}}",
+  asked: "En cours de traitement",
+  missing: "Rien pour le moment",
+  sheet: {
+    place: "Emplacement",
+    file: "{{file}} dans Fichiers",
+    app: "Enregistrements de l’appli {{app}}",
+    outside: "En dehors de Novogent",
+    source: "Provenance",
+    freshAt: "Juste en dernier",
+    keeper: "Tenu à jour par",
+    valid: "Périmé après",
+    validHint: "Ensuite, son Bot le relit depuis sa source.",
+    never: "Jamais",
+    hours_one: "{{count}} heure",
+    hours_many: "{{count}} d’heures",
+    hours_other: "{{count}} heures",
+    days_one: "{{count}} jour",
+    days_many: "{{count}} de jours",
+    days_other: "{{count}} jours",
+    wakes: "Signaler les nouvelles entrées à son Bot",
+    wakesHint:
+      "Quand quelqu’un ajoute ou modifie quelque chose, le Bot le regarde en quelques minutes.",
+    save: "Enregistrer",
+    remove: "Retirer de la liste",
+    readOnly: "Toute personne qui peut confier du travail à {{bot}} peut le modifier.",
+  },
+  saved: "Enregistré",
+  removed: "Retiré de la liste. Les données elles-mêmes sont toujours là.",
+  gone: "Cela a changé entre-temps. Fermez puis rouvrez.",
+  failed: "Impossible d’enregistrer. Réessayez.",
+};

@@ -122,6 +122,8 @@ export const installer: Translated = {
     root: "Kører som root. En almindelig brugerkonto er mere sikker for dine Bots.",
     tools: "Fundet: {{tools}}",
     hermesNone: "Ingen Hermes på denne computer",
+    hermesWsl:
+      "Der er installeret en Hermes i Linux på denne computer (WSL): {{path}}. Novogent kræver en på selve Windows. Vil du flytte dens agenter med, så kør hermes backup i Linux, og når Hermes er installeret på Windows, kør hermes import dér med den fil, den lavede.",
     hermesBroken: "kører ikke: {{error}}",
     hermesMethod: "installeret med {{method}} i {{dir}}",
     hermesOld: "ældre end {{min}}, den ældste Hermes, som Novogent virker med",
@@ -151,6 +153,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} er ældre end {{min}}. Hvad skal der ske?",
     update: "Opdater denne Hermes",
     install: "Installer en ny Hermes med det officielle installationsprogram",
+    folder: "Den ligger i en anden mappe",
+    folderQuestion: "Hvilken mappe ligger din Hermes i?",
+    folderEmpty: "Mappen indeholder ingen Hermes. Vælg den, der har Hermes' config.yaml.",
+    folderTaken:
+      "Mappen tilhører en Novogent, der er installeret på denne computer. Vælg en anden mappe.",
+    folderNoProgram:
+      "Mappen har Hermes-agenter, men ikke det program, der kører dem. Vælg en anden mappe. Vil du beholde agenterne, så annuller, begynd forfra, installer en ny Hermes, og angiv denne mappe, når der spørges, hvor Botterne bor.",
     stop: "Stop her",
     stopHint: "Installer selv Hermes, og kør dette igen",
     missingQuestion:
@@ -166,6 +175,11 @@ export const installer: Translated = {
     updateFailed: "Opdateringen af Hermes sluttede med kode {{code}}.",
     installing: "Kører Hermes’ installationsprogram ({{url}})",
     installFailed: "Hermes’ installationsprogram sluttede med kode {{code}}.",
+    installerChanged:
+      "Downloaden af Hermes' installationsprogram er ikke det, Novogent forventer ({{url}}). Intet blev kørt.",
+    installerUnreachable:
+      "Hermes' installationsprogram kunne ikke downloades ({{url}}). Intet blev kørt. Tjek computerens internetforbindelse.",
+    retry: "Prøv igen",
     installed: "Hermes installeret",
     notSettled:
       "Der er stadig ingen Hermes, som Novogent kan bruge, efter installation og opdatering. Se novogent doctor.",
@@ -183,6 +197,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}; dens {{count}} agent bliver til en Bot",
     existingHint_other: "{{path}}; dens {{count}} agenter bliver til Bots",
     existingNew: "{{path}}, oprettes nu",
+    folder: "I en Hermes i en anden mappe",
     sharedGateway: "Gatewayen i din Hermes kører; Novogent bruger den også.",
   },
   workspace: {
@@ -539,6 +554,7 @@ export const installer: Translated = {
       off: "Backup har ingen gendannelsesnøgle endnu.",
       notInstalled: "Novogent er ikke installeret her.",
       busy: "En anden backup eller gendannelse er i gang.",
+      changed: "Botterne arbejdede, mens backuppen blev taget. Prøv igen, når de er færdige.",
       hermes: "Hermes kunne ikke tage backup af sig selv.",
       database: "Novogents database kunne ikke læses.",
       archive: "Backupfilen kunne ikke skrives. Tjek, om der er plads på disken.",
@@ -548,6 +564,10 @@ export const installer: Translated = {
       "Backuppen mangler data fra en eller flere Hermes-installationer. Tjek deres forbindelser i Indstillinger > Server, og tag backup igen.",
     missingMemory: "Hukommelsens database er ikke med i backuppen: Dens Honcho kørte ikke.",
     missingHermesFiles: "Hermes udelod nogle filer fra sin del; resten er med i backuppen.",
+    missingMemoryElsewhere:
+      "Hukommelsens database er ikke med i denne backup: dens tjeneste kører uden for Novogent. Tag backup af den, hvor den kører.",
+    otherUser:
+      "Kommandoen skal køre som den bruger, Novogent kører som, ellers efterlader den filer, Novogent ikke kan læse. I en container: tilføj --user hermes lige efter docker exec eller docker compose exec.",
     folderFailed: "Backuppen kunne ikke kopieres til backupmappen.",
     s3Failed: "Backuppen kunne ikke uploades til lageret.",
   },
@@ -561,6 +581,13 @@ export const installer: Translated = {
     opened: "Åbnede backuppen fra {{date}}",
     wrongKey: "Gendannelsesnøglen passer ikke til backuppen.",
     notABackup: "Filen er ikke en backup fra Novogent, eller den er beskadiget.",
+    otherVersion:
+      "Backuppen er taget af en anden version af Novogent eller Hermes, så intet blev ændret. Gendan den med den version, der tog den, og opdater bagefter.",
+    otherAccess:
+      "Denne Novogent har allerede konti, og de afviger fra dem i backuppen, så intet blev ændret. Gendan backuppen i en ny, tom Novogent, før nogen opretter en konto dér.",
+    nextStart:
+      "Backuppen er tjekket og klar. Novogent stopper nu og lægger den på plads, når containeren starter igen. Starter containeren ikke selv inden for et minut, så start den. Loggen fortæller, når gendannelsen er færdig.",
+    nextStartUndo: "Vil du fortryde bagefter, så gendan {{file}} med samme gendannelsesnøgle.",
     summaryTitle: "I backuppen",
     summary: "Lavet {{date}} af Novogent {{novogent}} med Hermes {{hermes}}.",
     summaryMemory: "Hukommelsens database er med.",
@@ -588,6 +615,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Denne version kan ikke læse ID’erne på arbejdsområdets Bots. Gendan den tidligere version med dens egen database og dens egne arbejdsmapper.",
+    newerData:
+      "Intet blev ændret. Den version, du kører nu, har ændret databasen, så den tidligere version kan ikke åbne den.",
+    savedData:
+      "Databasen, som den var før opdateringen, ligger i {{saved}}. Vil du tilbage til den, så kør novogent stop, flyt {{file}} og filerne ved siden af, der ender på -wal, -shm og -journal, til en anden mappe, kopiér den gemte database til {{file}}, og kør novogent rollback igen. Det, der er registreret i Novogent siden opdateringen, mangler så.",
     none: "Der er ingen tidligere version at gå tilbage til.",
     done: "Tilbage på {{folder}}.",
   },

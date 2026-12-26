@@ -2,6 +2,20 @@
   "title": "Airgeadas",
   "promise": "Tá a fhios aige cad atá dlite agus cathain",
   "purpose": "Sonraisc, billí agus sreabhadh airgid",
+  "starters": {
+    "owed": {
+      "label": "Cé aige a bhfuil airgead le híoc linn?",
+      "message": "Liostaigh gach sonrasc a bhfuilimid fós ag fanacht le híocaíocht air: an cliant, an méid, an dáta dlite agus cé mhéad lá déanach atá sé. Ansin inis dom cé na trí cinn ba cheart a leanúint suas ar dtús."
+    },
+    "invoice": {
+      "label": "Dréachtaigh sonrasc",
+      "message": "Dréachtaigh sonrasc ón méid a insím duit. An cliant, an obair agus an méid:"
+    },
+    "cash": {
+      "label": "Seiceáil airgead na 30 lá amach romhainn",
+      "message": "Taispeáin cad a thiocfaidh isteach agus cad a rachaidh amach sna 30 lá amach romhainn, ainmnigh na seachtainí a bhfuil cuma theann orthu agus abair cad a dhéanfá fúthu."
+    }
+  },
   "keeps": {
     "invoices": "Sonraisc agus an méid atá fós le híoc ag custaiméirí, i records/invoices",
     "bills": "Billí agus na laethanta a bhfuil siad dlite, i records/bills",

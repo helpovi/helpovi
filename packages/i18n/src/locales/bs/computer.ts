@@ -168,7 +168,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Docker kontejner",
-        hint: "Komande se izvršavaju u zasebnom kontejneru s trajnim radnim prostorom. Server im nije dostupan.",
+        hint: "Komande se izvršavaju u zasebnom kontejneru s trajnim radnim prostorom. Koraci u njegovom pregledniku i dalje se izvršavaju na serveru.",
       },
       modal: {
         label: "Modal sandbox u oblaku",

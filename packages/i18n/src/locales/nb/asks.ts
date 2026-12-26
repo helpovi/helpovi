@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} vil endre filer i en mappe",
     site: "{{name}} vil koble til {{host}}",
     screen: "{{name}} vil bruke datamaskinen sin",
+    schedule: "{{name}} vil sette opp en rutine",
+    scheduleEdit: "{{name}} vil endre en rutine",
     reason: "Hvorfor du blir spurt: {{reason}}",
     once: "Tillat",
     session: "Tillat i denne chatten",
@@ -63,6 +65,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Legger til en tilkobling for en Bot ut fra adressen",
+      },
+      mail: {
+        setUp: "Gir en Bot sin egen e-postadresse",
       },
       memory: {
         addLinkedSpace: "Knytter til et minneområde fra en annen datamaskin",
@@ -128,6 +133,34 @@ export const asks: Translated = {
     forbiddenLine: "De endrer hvordan Botene jobber her. Be en eier åpne denne chatten.",
     failed: "Ikke alle innstillingene ble lagret. Prøv igjen.",
   },
+  share: {
+    title: "Bør alle her vite dette?",
+    titleTeam: "Bør teamet til {{name}} vite dette?",
+    readers:
+      "Sier du ja, kan alle Boter bruke nøyaktig denne setningen, og alle her kan lese den i det felles minnet med navnet ditt.",
+    readersTeam:
+      "Sier du ja, kan Botene i teamet til {{name}} bruke nøyaktig denne setningen, og den som kan åpne teamets minne, leser den med navnet ditt.",
+    rest: "Ingenting annet fra denne chatten blir med. Uten svar forblir den bare din.",
+    replaces: "Den erstatter «{{text}}».",
+    contradicts: "Den strider mot «{{text}}». Den gjelder til en eier velger.",
+    yes: "Ja, del den",
+    no: "Bare meg",
+    outcome: {
+      shared: "Delt",
+      waiting: "Venter på en eier",
+      private: "Beholdt bare hos deg",
+      refused: "Den tidligere opplysningen står",
+      removed: "Ikke delt lenger",
+    },
+    outcomeLine: {
+      shared: "Andre Boter kan bruke denne setningen fra sitt neste svar.",
+      waiting: "Den strider mot noe som er delt tidligere. Det gjelder til en eier velger.",
+      private: "Ingen andre fikk vite det.",
+      refused: "En eier så på begge og beholdt det som sto der fra før.",
+      removed: "Den ble trukket tilbake, så andre Boter bruker den ikke.",
+    },
+    failed: "Svaret ditt ble ikke lagret. Prøv igjen.",
+  },
   sudo: {
     title: "{{name}} trenger passordet til datamaskinen",
     field: "Passord",
@@ -179,6 +212,24 @@ export const asks: Translated = {
     forgot: "{{name}} spør igjen neste gang.",
     failed: "Kunne ikke trekke det tilbake. Prøv igjen.",
     gone: "Dette svaret kan ikke lenger trekkes tilbake.",
+  },
+  files: {
+    attach: "Legg til et bilde eller en fil",
+    failed: "En fil ble ikke lastet opp. Prøv den igjen, eller send teksten uten den.",
+    retry: "Prøv {{name}} igjen",
+  },
+  settled: {
+    region: "Svar som ikke ble sendt",
+    title: "Dette ble avgjort mens du skrev",
+    copy: "Kopier",
+    copied: "Kopiert",
+    send: "Send til chatten til {{name}}",
+    message: "Om «{{title}}», som ble avgjort mens jeg skrev svaret mitt:\n\n{{text}}",
+    sent: "Sendt til {{name}}.",
+    sendFailed: "Den nådde ikke {{name}}. Teksten din er her fortsatt.",
+    letGo: "Forkast dette svaret",
+    gone: "Svaret er forkastet.",
+    undo: "Angre",
   },
   stopAsking: {
     action: "Ikke spør mer i denne chatten",

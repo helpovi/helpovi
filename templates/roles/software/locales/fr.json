@@ -2,6 +2,20 @@
   "title": "Développement",
   "promise": "Développe, teste et corrige vos logiciels",
   "purpose": "Code, tests et mises en production",
+  "starters": {
+    "bug": {
+      "label": "Corriger un bug",
+      "message": "Trouve pourquoi cela arrive, corrige-le et montre-moi le test qui le prouve. Ce que j’ai fait et ce que j’ai vu :"
+    },
+    "feature": {
+      "label": "Construire quelque chose de petit",
+      "message": "Construis ceci. Dis-moi d’abord en quelques lignes comment tu vas faire et ce que cela touche. Ce que je veux :"
+    },
+    "review": {
+      "label": "Relire un changement",
+      "message": "Relis ce changement. Nomme ce qui peut casser, ce qu’aucun test ne couvre et ce que tu écrirais autrement :"
+    }
+  },
   "keeps": {
     "projects": "Les projets logiciels et leurs jalons, dans records/projects et records/milestones",
     "code": "Le code dans projects/ et ses tests"

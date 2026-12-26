@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} veut modifier des fichiers dans un dossier",
     site: "{{name}} veut accéder à {{host}}",
     screen: "{{name}} veut utiliser son ordinateur",
+    schedule: "{{name}} veut créer une routine",
+    scheduleEdit: "{{name}} veut modifier une routine",
     reason: "Raison : {{reason}}",
     once: "Autoriser",
     session: "Autoriser dans cette discussion",
@@ -63,6 +65,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Ajoute un connecteur à un Bot à partir de son adresse",
+      },
+      mail: {
+        setUp: "Donne à un Bot sa propre adresse e-mail",
       },
       memory: {
         addLinkedSpace: "Associe la mémoire d’un autre ordinateur",
@@ -130,6 +135,36 @@ export const asks: Translated = {
       "Ils changent la façon dont les Bots travaillent ici. Demandez à un propriétaire d’ouvrir cette discussion.",
     failed: "Certains paramètres n’ont pas été enregistrés. Réessayez.",
   },
+  share: {
+    title: "Tout le monde ici doit-il le savoir ?",
+    titleTeam: "L’équipe que dirige {{name}} doit-elle le savoir ?",
+    readers:
+      "Si vous dites oui, tous les Bots pourront utiliser exactement cette phrase, et tout le monde ici pourra la lire dans la mémoire partagée avec votre nom.",
+    readersTeam:
+      "Si vous dites oui, les Bots de l’équipe que dirige {{name}} pourront utiliser exactement cette phrase, et toute personne autorisée à ouvrir la mémoire de cette équipe la lira avec votre nom.",
+    rest: "Rien d’autre de cette discussion ne part avec elle. Sans réponse, elle reste à vous seulement.",
+    replaces: "Elle remplace « {{text}} ».",
+    contradicts:
+      "Elle contredit « {{text}} ». Cette phrase reste valable jusqu’à ce qu’un propriétaire choisisse.",
+    yes: "Oui, partager",
+    no: "Uniquement moi",
+    outcome: {
+      shared: "Partagée",
+      waiting: "Attend un propriétaire",
+      private: "Gardée pour vous seulement",
+      refused: "L’information précédente reste",
+      removed: "N’est plus partagée",
+    },
+    outcomeLine: {
+      shared: "Les autres Bots peuvent utiliser cette phrase dès leur prochaine réponse.",
+      waiting:
+        "Elle contredit une information partagée plus tôt. Celle-ci reste valable jusqu’à ce qu’un propriétaire choisisse.",
+      private: "Personne d’autre n’a été informé.",
+      refused: "Un propriétaire a examiné les deux et gardé ce qui existait déjà.",
+      removed: "Elle a été retirée, les autres Bots ne l’utilisent donc pas.",
+    },
+    failed: "Votre réponse n’a pas été enregistrée. Réessayez.",
+  },
   sudo: {
     title: "{{name}} a besoin du mot de passe de l’ordinateur",
     field: "Mot de passe",
@@ -181,6 +216,24 @@ export const asks: Translated = {
     forgot: "{{name}} vous redemandera la prochaine fois.",
     failed: "Impossible de retirer la réponse. Réessayez.",
     gone: "Cette réponse ne peut plus être retirée.",
+  },
+  files: {
+    attach: "Ajouter une image ou un fichier",
+    failed: "Un fichier n’a pas été importé. Réessayez, ou envoyez votre texte sans lui.",
+    retry: "Réessayer l’import : {{name}}",
+  },
+  settled: {
+    region: "Réponses non envoyées",
+    title: "La question a été réglée pendant que vous écriviez",
+    copy: "Copier",
+    copied: "Copié",
+    send: "Envoyer dans la discussion avec {{name}}",
+    message: "À propos de « {{title}} », réglé pendant que j’écrivais ma réponse :\n\n{{text}}",
+    sent: "Envoyé à {{name}}.",
+    sendFailed: "Le message n’est pas arrivé à {{name}}. Votre texte est toujours là.",
+    letGo: "Abandonner cette réponse",
+    gone: "Réponse abandonnée.",
+    undo: "Annuler",
   },
   stopAsking: {
     action: "Ne plus demander dans cette discussion",

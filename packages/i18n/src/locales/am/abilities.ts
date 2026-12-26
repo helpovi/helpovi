@@ -255,6 +255,7 @@ export const abilities: Translated = {
     loadFailed: "አሁን መገልገያዎቹን መጫን አልተቻለም።",
     empty: "የሚታይ መገልገያ የለም።",
     needsSetup: "መጀመሪያ አገልግሎት መዋቀር አለበት",
+    blocked: "በዚህ ቦት ኮምፒውተር ላይ ገና አይሠራም",
     setUp: "አዋቅር",
     setUpInModels: "በሞዴሎች ውስጥ አዋቅር",
     ownerOnly: "ይህ በሰርቨሩ ላይ ፕሮግራም ስለሚጭን ማብራት የሚችሉት Novogentን ያዋቀሩት ሰው ብቻ ናቸው።",

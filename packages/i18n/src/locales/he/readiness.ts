@@ -13,7 +13,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} פריטים לביצוע",
   onboarding: {
     title: "ההתקנה עם {{main}}",
-    footer: "הבוט {{main}} מציע שלב אחד בכל פעם, תוך כדי העבודה איתכם.",
+    footer: "הבוט {{main}} מעלה כל אחד כשזה רלוונטי, תוך כדי העבודה יחד.",
     steps: {
       preferences: "איך הבוטים יעבדו איתכם",
       firstWork: "עבודה אמיתית ראשונה",
@@ -28,7 +28,7 @@ export const readiness: Translated = {
     continue: "המשך בצ׳אט",
     start: "התחלת ההתקנה בצ׳אט",
     again: "התחלת ההתקנה מחדש",
-    startLine: "הבוט {{main}} יציע הגדרות שמתאימות לכם, ואז ימשיך איתכם שלב אחר שלב.",
+    startLine: "הבוט {{main}} מתחיל בעבודה אחת בשבילכם ומעלה את השאר כשזה רלוונטי.",
     draft: "בוא נמשיך בהתקנה של Novogent.",
     failed: "מצב ההתקנה לא השתנה. נסו שוב.",
   },
@@ -78,6 +78,7 @@ export const readiness: Translated = {
     toolsWaiting_two: "שני כלים פעילים עוד צריכים הגדרה.",
     toolsWaiting_other: "{{count}} כלים פעילים עוד צריכים הגדרה.",
     memoryOn: "פעיל לכל הבוטים.",
+    memorySilent: "פועל, אבל לא עונה. הבוטים ממשיכים בלעדיו.",
     memoryHere: "כבוי. השרת הזה יכול להריץ אותו ב-Docker.",
     memoryDocker: "כבוי. אין כאן Docker פעיל, ולכן צריך לחבר שירות זיכרון ממקום אחר.",
     memoryOutside: "כבוי. השרת הזה מתחבר לשירות זיכרון שפועל במקום אחר.",
@@ -93,6 +94,7 @@ export const readiness: Translated = {
     backupsNotYet: "פעיל. עוד לא נוצר גיבוי.",
     backupsFailed: "הגיבוי האחרון נכשל.",
     backupsOnlyHere: "כל העותקים נשארים במחשב הזה.",
+    backupsSameVolume: "כל העותקים נמצאים ב-volume של הקונטיינר עצמו ואובדים יחד איתו.",
     backupsCopyFailed: "ההעתקה האחרונה אל מחוץ למחשב הזה נכשלה.",
     backupsUnavailable: "השרת הזה לא שומר גיבויים.",
     phoneReady_one: "הבעלים מקבלים אותן במכשיר אחד.",
@@ -104,6 +106,7 @@ export const readiness: Translated = {
     hermesCurrent: "מעודכן.",
     hermesUpdate: "יש גרסה חדשה יותר.",
     hermesUpdating: "מתעדכן עכשיו.",
+    hermesOutlived: "עודכן, אבל הגרסה הישנה עדיין רצה. היא תופעל מחדש כשאף בוט לא יעבוד.",
     hermesUpdateElsewhere: "יש גרסה חדשה יותר. מעדכנים אותה במקום שבו Hermes פועל.",
     hermesUntested:
       "מעודכן לגרסה של Novogent שמותקנת כאן. יש גרסה חדשה יותר, אבל היא עוד לא נבדקה.",

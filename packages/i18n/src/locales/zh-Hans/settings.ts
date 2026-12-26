@@ -31,6 +31,7 @@ export const settings: Translated = {
     backups: "备份",
     memory: "记忆",
     server: "服务器",
+    deleted: "已删除",
     about: "关于",
   },
   frame: {
@@ -93,6 +94,9 @@ export const settings: Translated = {
     lookout: "Bot 工作时的旁注",
     lookoutNote:
       "Bot 为你完成较长的工作后，会快速回顾聊天，如果有你不想错过的事，就用一条旁注提醒你。使用 Bot 自己的模型。",
+    suggest: "建议下一条消息",
+    suggestNote:
+      "回复之后，空白输入框会显示你接下来可能想问的内容。只有你发送时才会发出。每条建议都是向 Bot 自己的模型发一次简短请求，会花一点钱。",
   },
   appearance: {
     title: "外观",
@@ -108,6 +112,7 @@ export const settings: Translated = {
     larger: "超大号文字",
     largest: "最大号文字",
     note: "随账号保存，你登录的每台设备都会保持一致。",
+    columnsNote: "屏幕上只留页面。用 {{keys}} 恢复",
     companyColour: "工作区颜色",
     companyColourNote: "所有人菜单顶部的图标都会使用这个颜色。选一个颜色，方便区分不同的工作区。",
     companyColourFailed: "颜色更改失败，请重试。",
@@ -152,9 +157,9 @@ export const settings: Translated = {
     intro:
       "Novogent 会按你设定的时间备份工作区的记录、账号、工作文件夹和记忆，以及每台已连接电脑上的 Bot、对话和定时任务。",
     unavailable:
-      "这台服务器上没有 Novogent 的安装文件夹，因此不会创建备份。请在它的运行环境中备份数据文件夹。",
+      "这台服务器没有安装文件夹，因此不会备份。请停止 Novogent 后自行复制它的数据文件夹。",
     unavailableRestore:
-      "要回到之前的状态，请先停止容器，再用运行平台（Docker、Coolify）保留的备份恢复数据卷，然后重新启动容器。",
+      "要回到之前的状态，请停止 Novogent，用你自己的副本放回数据文件夹，再重新启动。",
     off: {
       title: "定时备份工作区",
       body: "每个备份都用恢复密钥加密，密钥只由你保管。没有密钥，包括 Novogent 在内，谁也打不开备份。",
@@ -197,6 +202,7 @@ export const settings: Translated = {
       off: "还没有设置备份的恢复密钥。",
       notInstalled: "这台服务器不会创建备份。",
       busy: "另一项备份或恢复正在进行，请在完成后重试。",
+      changed: "备份时 Bot 正在工作，因此没有保留备份。请等它们做完后重试。",
       hermes: "Hermes 备份失败，请确认它正在运行，然后重试。",
       database: "无法读取 Novogent 的记录。",
       archive: "备份写入失败，请检查服务器的可用磁盘空间。",
@@ -205,6 +211,16 @@ export const settings: Translated = {
       "上次备份缺少至少一台已配对电脑的数据。恢复工作区之前，请重新连接这些电脑并再次备份。",
     missingMemory: "上次备份时记忆服务没有运行，因此不包含记忆数据库。详情请看“设置 > 记忆”。",
     missingHermesFiles: "Hermes 在上次备份中略过了几个文件，其余内容都已备份。",
+    missingMemoryElsewhere:
+      "记忆作为独立服务运行，Novogent 无法从这里备份，所以它的数据库不在备份中。请在它运行的地方备份。恢复时它保持原样。",
+    sameVolume:
+      "Novogent 运行在容器中，这些备份和工作区在同一个存储卷里。存储卷丢失时备份也会丢失。请在下方设置“复制到 S3 存储”，或下载备份存到别处。",
+    leftOut: {
+      title: "备份中不包含",
+      signIns: "Bot 在浏览器中登录过的网站。恢复后需要重新登录。",
+      downloads: "Bot 的工具可以重新下载的内容，例如本地模型、程序和缓存。恢复后首次使用会慢一些。",
+      memory: "不由 Novogent 自己运行的记忆服务的数据库。",
+    },
     folderFailed: "上次备份未能复制到文件夹。",
     s3Failed: "上次备份未能上传到存储空间。",
     kept: {
@@ -286,6 +302,8 @@ export const settings: Translated = {
         "在每台已配对的电脑上打开 Novogent 桌面应用，使用所恢复备份中属于那台电脑的存档，以及工作区的新配对码。",
       start: "恢复备份",
       startHint: "来自服务器、文件夹、存储空间或这台设备上的文件",
+      container:
+        "Novogent 在这里运行于容器中。恢复会停止容器，并在它重新启动时放入备份。除非关闭了重启策略，Docker 和 Coolify 会自行启动它；否则请手动启动。",
       noService: {
         title: "这台服务器无法自动重启",
         body: "恢复备份时 Novogent 需要停止运行，而这里没有服务能重新启动它。请在服务器所在的电脑上，用备份文件运行 novogent restore。",
@@ -315,7 +333,7 @@ export const settings: Translated = {
         "Novogent 已重新启动，并恢复了备份中的账号。请用备份时的账号和密码登录，查看恢复结果。",
       signInAction: "登录",
       notBack:
-        "Novogent 还没有重新启动。请过几分钟重新加载页面。如果仍然无法打开，请在服务器所在的电脑上启动 Novogent。",
+        "Novogent 还没有回来。请过几分钟重新加载页面。如果仍然无法打开，请在服务器所在的电脑上启动 Novogent 或运行它的容器。",
       problems: {
         notInstalled: "这台服务器上没有可以恢复的 Novogent 安装。",
         noService:
@@ -326,6 +344,10 @@ export const settings: Translated = {
         fetch: "无法从存储空间下载备份。请检查“复制到 S3 存储”中的设置，然后重试。",
         wrongKey: "这个恢复密钥打不开该备份。",
         notABackup: "Novogent 无法验证这个备份，请选择另一个完整的备份。",
+        otherVersion:
+          "这个备份由另一个版本的 Novogent 或 Hermes 生成，因此没有做任何改动。请用生成它的版本恢复，之后再更新。",
+        otherAccess:
+          "这里的账号或权限在备份之后有变化，或备份来自其他工作区，因此没有做任何改动。请在任何人注册账号之前，恢复到全新的空 Novogent 中。",
         undoPoint: "当前内容备份失败，因此没有恢复任何内容。",
         hermesRefused: "Hermes 拒绝了这个备份，没有恢复任何内容。Novogent 保持原样。",
         failed: "恢复中途停止，没有完成。",
@@ -366,7 +388,7 @@ export const settings: Translated = {
     moving: {
       title: "迁移到另一台电脑",
       steps:
-        "先创建一个完整的备份，再关闭旧服务器，避免 Bot 同时在两处运行。在新电脑上安装 Novogent，打开“设置 > 备份”，上传备份文件，或选择它所在的文件夹或存储空间。最后用恢复密钥恢复备份。",
+        "先做一次完整备份并关闭旧服务器，让 Bot 只在一处运行。在新电脑上安装相同版本的 Novogent。在任何人注册账号之前，用备份文件和恢复密钥运行 novogent restore。",
     },
   },
   remoteAccess: {
@@ -516,6 +538,41 @@ export const settings: Translated = {
       low: "低危",
       unknown: "未评级",
     },
+  },
+  problems: {
+    what: {
+      value: "设置“{{setting}}”的值 Hermes 无法使用：{{now}}。",
+      hidden: "设置“{{setting}}”的值 Hermes 无法使用。",
+      timezone: "这个 Bot 的时区“{{now}}”不存在，因此它的时钟和定时任务使用服务器时间。",
+      list: "设置“{{setting}}”把列表写成了纯文本，Hermes 会忽略它：{{now}}",
+      misplaced: "设置“{{setting}}”放在 Hermes 不会读取的位置。",
+      twice: "设置“{{setting}}”出现了两次，Hermes 只读取其中一个。",
+      differs:
+        "设置“{{setting}}”有两个不同的值：这个 Bot 的模型使用的 {{next}}，以及 Hermes 不会读取的 {{now}}。",
+      servers: "这个 Bot 可用的模型服务器列表有错误。",
+      backup: "这个 Bot 的备用模型设置不对，主模型失败时它可能无法接手。",
+      unreadable: "无法读取这个 Bot 的设置，它可能无法回答。",
+      other: "这个 Bot 的设置有问题。",
+    },
+    repair: {
+      usual: "“修复”会恢复 Hermes 自己的值：{{next}}。",
+      cleared: "“修复”会去掉这个值，Hermes 在没有它的情况下继续。",
+      timezone: "“修复”会去掉它，Bot 保持使用服务器时区。",
+      list: "“修复”会把文本转成它包含的列表，之后生效：{{next}}",
+      twice: "“修复”会删掉 Hermes 不读取的那个，其他不变。",
+    },
+    fix: "修复",
+    fixFor: "修复 {{name}} 的这项设置",
+    fixed: "{{name}} 的设置已修复",
+    stays: "Hermes 仍在 {{name}} 的设置中发现此问题",
+    fixFailed: "修复失败，请重试。",
+    undoFailed: "无法恢复旧值，请重试。",
+    ask: "让 Bot 修复",
+    askFor: "让 Bot 修复 {{name}} 的这项设置",
+    mainOut: "现在无法向主 Bot {{bot}} 提问。请修好服务器与 Hermes 的连接后重试。",
+    details: "详情",
+    message:
+      "Hermes 在 {{name}} 的设置中发现一个问题，请修复：先查看这项设置，用设置操作修改以便我撤销，然后确认问题已消失。如果你无权修改，或两个值不同而你无法判断哪个正确，什么都不要改，用简单的话告诉我该怎么做。Hermes 的原话：",
   },
   logs: {
     title: "日志",
@@ -701,13 +758,15 @@ export const settings: Translated = {
       failed: "多次安装失败，因此不会再自动重试。",
     },
     way: {
-      container: "这个 Novogent 通过 Docker 镜像运行。要获取新版本，请在运行它的平台上更新镜像。",
+      container:
+        "这个 Novogent 从 Docker 镜像运行。更新前请先备份，并下载备份或复制到 S3 存储。然后在托管它的地方更新镜像。",
       noService:
         "这台服务器没有后台服务，无法自动重启。要获取新版本，请在服务器上运行 novogent update。",
       development: "这是开发版本，新版本随代码一起更新。",
       workspace:
         "这台服务器上所有工作区的更新都由第一个工作区负责。要查看更新，请打开那个工作区的设置。",
     },
+    backUpFirst: "前往备份",
     notes: "更新内容",
     install: "立即安装",
     postpone: "推迟一天",
@@ -745,7 +804,8 @@ export const settings: Translated = {
         shared:
           "这台电脑上的另一个 Novogent 也在使用同一个 Hermes，因此不会自动安装。请选个合适的时间，在“设置 > 服务器”中安装。",
         off: "自动安装已关闭，请在“设置 > 服务器”中安装。",
-        container: "这个 Novogent 通过 Docker 镜像运行，请在运行它的平台上更新镜像。",
+        container:
+          "这个 Novogent 从 Docker 镜像运行。请先在“设置 > 备份”中备份并下载，然后在托管它的地方更新镜像。",
         noService: "请在服务器上运行 novogent update 来安装。",
       },
       doneTitle: "Novogent {{version}} 已安装",
@@ -824,6 +884,62 @@ export const settings: Translated = {
     done: "知道了",
     open: "打开",
     notes: {
+      quietTopics: {
+        title: "沉寂的话题会自动归档",
+        body: "30 天没有人发言的话题会移到归档。置顶的和还有未完成工作的话题保留。在已归档的话题里发言，它就回来了。",
+      },
+      botMail: {
+        title: "把邮件转发给 Bot",
+        body: "所有者在 Bot 的页面上为它连接邮箱。之后把需要它处理的邮件转发过去。先确认一次你用来发信的地址。",
+      },
+      meetingNotes: {
+        title: "让 Bot 为通话做记录",
+        body: "在 Bot 的页面让它加入 Google Meet 通话。结束后阅读摘要和决定，把任务放到看板上。",
+      },
+      fileVersions: {
+        title: "回到文件的早先版本",
+        body: "Bot 再次交付文件时，早先版本会保留。打开文件可以对比或恢复。",
+      },
+      mailStyle: {
+        title: "Bot 能按你的风格写邮件",
+        body: "选一些你发过的邮件，Bot 会学习你的问候、回答和结尾方式。保留哪些由你决定。",
+      },
+      nameThings: {
+        title: "用 @ 指向话题、任务或文件",
+        body: "在 Bot 的聊天里输入 @，选出你指的内容。Bot 会准确读取那一项。",
+      },
+      decideAlone: {
+        title: "选择 Bot 自主决定到什么程度",
+        body: "为整个公司、某个团队或单个 Bot 设为引导、标准或自主。引导模式下，Bot 发给外部人员的消息会存为草稿等你处理。",
+      },
+      sendsOutside: {
+        title: "Bot 现在会给外部人员发消息",
+        body: "公司里有人为这项工作负责时，Bot 的消息会发出并记录在“决策”中。由外部来信发起的工作仍存为草稿。所有者可以在“授权范围”中拦下所有消息。",
+      },
+      peopleRights: {
+        title: "给每个人刚好需要的权限",
+        body: "所有者可以使用所有 Bot，但看不到别人的私密对话。可以分别允许成员新建 Bot、使用工作文件夹、设置预算或邀请成员。",
+      },
+      freshData: {
+        title: "过期数据不再无人察觉",
+        body: "列出公司依赖的数据、负责它的 Bot 和允许多旧。数据太旧时，这个 Bot 会收到更新任务。",
+      },
+      routineChecked: {
+        title: "让 Bot 检查定时任务的结果",
+        body: "选一个 Bot 阅读定时任务的每个结果并要求改正。改正两次后由人决定。失败的定时任务交给上级 Bot。",
+      },
+      signInCode: {
+        title: "密码之后再输验证码",
+        body: "在“登录和安全”中添加身份验证器。之后用密码登录时还会要求验证码。",
+      },
+      ownLayout: {
+        title: "按你的习惯布置聊天",
+        body: "隐藏两侧边栏，把聊天置顶，选择消息宽度。其他设备同步。",
+      },
+      menuBarPanel: {
+        title: "Bot 就在 Mac 的菜单栏",
+        body: "点击桌面应用的菜单栏图标，打开一个小窗口查看工作区、Bot 和快速聊天。",
+      },
       makingBot: {
         title: "看着新 Bot 一步步就绪",
         body: "Hermes 设置新 Bot 时，Bot 的页面会逐一显示已完成的步骤。中途离开页面也没关系，Bot 会照常建好。",

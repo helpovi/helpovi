@@ -12,7 +12,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} काम बाकी",
   onboarding: {
     title: "{{main}} के साथ सेटअप",
-    footer: "जैसे-जैसे आप {{main}} के साथ काम करेंगे, स्टेप एक-एक करके सामने आते जाएँगे।",
+    footer: "{{main}} हर एक को तब सामने लाता है जब साथ काम करते हुए उसकी ज़रूरत हो।",
     steps: {
       preferences: "बॉट आपके लिए कैसे काम करें",
       firstWork: "पहला असली काम",
@@ -27,7 +27,7 @@ export const readiness: Translated = {
     continue: "चैट में जारी रखें",
     start: "चैट में सेटअप शुरू करें",
     again: "सेटअप दोबारा शुरू करें",
-    startLine: "पहले {{main}} से आपके हिसाब की सेटिंग के सुझाव मिलेंगे, फिर सेटअप एक-एक स्टेप आगे बढ़ेगा।",
+    startLine: "{{main}} आपके लिए एक काम से शुरू करता है और बाकी चीज़ें ज़रूरत पड़ने पर सामने लाता है।",
     draft: "चलो, Novogent का सेटअप आगे बढ़ाते हैं।",
     failed: "सेटअप में बदलाव नहीं हो पाया। फिर से कोशिश करें।",
   },
@@ -75,6 +75,7 @@ export const readiness: Translated = {
     toolsWaiting_one: "चालू किए गए {{count}} टूल का सेटअप बाकी है।",
     toolsWaiting_other: "चालू किए गए {{count}} टूल का सेटअप बाकी है।",
     memoryOn: "हर बॉट के लिए चालू।",
+    memorySilent: "चालू है, लेकिन जवाब नहीं दे रही। बॉट उसके बिना काम कर रहे हैं।",
     memoryHere: "बंद है। यह सर्वर इसे Docker में चला सकता है।",
     memoryDocker: "बंद है। यहाँ Docker नहीं चल रहा, इसलिए मेमोरी कहीं और चल रही सेवा से कनेक्ट होगी।",
     memoryOutside: "बंद है। यह सर्वर कहीं और चल रही मेमोरी सेवा से कनेक्ट होता है।",
@@ -90,6 +91,7 @@ export const readiness: Translated = {
     backupsNotYet: "चालू है। अभी कोई बैकअप नहीं लिया गया है।",
     backupsFailed: "पिछला बैकअप पूरा नहीं हुआ।",
     backupsOnlyHere: "सभी कॉपी इसी कंप्यूटर पर हैं।",
+    backupsSameVolume: "हर कॉपी कंटेनर के अपने वॉल्यूम में है और उसके साथ ही खो जाती है।",
     backupsCopyFailed: "इस कंप्यूटर से बाहर पिछली कॉपी नहीं बन पाई।",
     backupsUnavailable: "यह सर्वर बैकअप नहीं रखता।",
     phoneReady_one: "मालिक को {{count}} डिवाइस पर मिलते हैं।",
@@ -100,6 +102,8 @@ export const readiness: Translated = {
     hermesCurrent: "सबसे नया वर्शन है।",
     hermesUpdate: "नया वर्शन आ गया है।",
     hermesUpdating: "अभी अपडेट हो रहा है।",
+    hermesOutlived:
+      "अपडेट हो गया, लेकिन पुराना वर्शन अब भी चल रहा है। जब कोई बॉट काम नहीं कर रहा होगा, तब यह रीस्टार्ट होगा।",
     hermesUpdateElsewhere: "नया वर्शन आ गया है। इसे वहीं से अपडेट करना होगा जहाँ से Hermes चलाया जाता है।",
     hermesUntested: "इस Novogent के लिए सही वर्शन है। इससे नया वर्शन आ गया है, लेकिन उसकी जाँच अभी बाकी है।",
     hermesAffects: "इंस्टॉल किए गए वर्शन के साथ Novogent के कुछ हिस्से काम नहीं करते।",

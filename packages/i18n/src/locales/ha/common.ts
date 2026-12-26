@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Sake gwadawa",
+  copyFailed: "An kasa kwafawa. Ku zaɓe shi ku kwafa da kanku.",
   loadFailed: "Wani ɓangare na shafin bai lodu ba.",
+  refreshFailed: "An kasa sabuntawa. Abin da kuke gani na iya zama tsoho.",
+  ownerOnly: "Mai mallaka ne kaɗai zai iya buɗe wannan. Ku tambayi ɗaya idan kuna buƙata.",
   loading: "Ana lodi…",
   refreshing: "Ana sake loda shafin…",
   back: "Baya",

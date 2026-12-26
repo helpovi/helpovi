@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} möchte Dateien in einem Ordner ändern",
     site: "{{name}} möchte auf {{host}} zugreifen",
     screen: "{{name}} möchte den eigenen Computer benutzen",
+    schedule: "{{name}} möchte eine Routine einrichten",
+    scheduleEdit: "{{name}} möchte eine Routine ändern",
     reason: "Grund: {{reason}}",
     once: "Erlauben",
     session: "Für diesen Chat erlauben",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Fügt einem Bot eine Verbindung über ihre Adresse hinzu",
+      },
+      mail: {
+        setUp: "Gibt einem Bot eine eigene E-Mail-Adresse",
       },
       memory: {
         addLinkedSpace: "Verknüpft ein Gedächtnis von einem anderen Computer",
@@ -129,6 +134,34 @@ export const asks: Translated = {
       "Damit ändert sich, wie Bots hier arbeiten. Bitte einen Admin, diesen Chat zu öffnen.",
     failed: "Nicht alle Einstellungen wurden gespeichert. Versuch es noch einmal.",
   },
+  share: {
+    title: "Sollen das alle hier wissen?",
+    titleTeam: "Soll das Team von {{name}} das wissen?",
+    readers:
+      "Mit deinem Ja kann jeder Bot genau diesen Satz nutzen, und alle hier können ihn mit deinem Namen im gemeinsamen Gedächtnis lesen.",
+    readersTeam:
+      "Mit deinem Ja können die Bots im Team von {{name}} genau diesen Satz nutzen, und wer das Gedächtnis dieses Teams öffnen darf, liest ihn mit deinem Namen.",
+    rest: "Sonst geht nichts aus diesem Chat mit. Ohne Antwort bleibt es nur bei dir.",
+    replaces: "Es ersetzt „{{text}}“.",
+    contradicts: "Es widerspricht „{{text}}“. Das gilt, bis ein Admin entscheidet.",
+    yes: "Ja, teilen",
+    no: "Nur ich",
+    outcome: {
+      shared: "Geteilt",
+      waiting: "Wartet auf einen Admin",
+      private: "Bleibt nur bei dir",
+      refused: "Die frühere Angabe bleibt",
+      removed: "Nicht mehr geteilt",
+    },
+    outcomeLine: {
+      shared: "Andere Bots können diesen Satz ab ihrer nächsten Antwort nutzen.",
+      waiting: "Es widerspricht etwas früher Geteiltem. Das gilt, bis ein Admin entscheidet.",
+      private: "Sonst wurde es niemandem gesagt.",
+      refused: "Ein Admin hat beides angesehen und das Bisherige behalten.",
+      removed: "Es wurde zurückgenommen, deshalb nutzen andere Bots es nicht.",
+    },
+    failed: "Deine Antwort wurde nicht gespeichert. Versuch es noch einmal.",
+  },
   sudo: {
     title: "{{name}} braucht das Passwort des Computers",
     field: "Passwort",
@@ -180,6 +213,26 @@ export const asks: Translated = {
     forgot: "{{name}} fragt beim nächsten Mal wieder.",
     failed: "Das konnte nicht zurückgenommen werden. Versuch es noch einmal.",
     gone: "Diese Antwort lässt sich nicht mehr zurücknehmen.",
+  },
+  files: {
+    attach: "Bild oder Datei anhängen",
+    failed:
+      "Eine Datei wurde nicht hochgeladen. Versuch es noch einmal oder sende deinen Text ohne sie.",
+    retry: "{{name}} erneut versuchen",
+  },
+  settled: {
+    region: "Nicht gesendete Antworten",
+    title: "Das wurde geklärt, während du geschrieben hast",
+    copy: "Kopieren",
+    copied: "Kopiert",
+    send: "In den Chat von {{name}} senden",
+    message:
+      "Zu „{{title}}“, das geklärt wurde, während ich meine Antwort geschrieben habe:\n\n{{text}}",
+    sent: "An {{name}} gesendet.",
+    sendFailed: "Die Nachricht ist nicht bei {{name}} angekommen. Dein Text ist noch hier.",
+    letGo: "Antwort verwerfen",
+    gone: "Antwort verworfen.",
+    undo: "Rückgängig",
   },
   stopAsking: {
     action: "In diesem Chat nicht mehr fragen",

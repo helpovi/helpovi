@@ -1,0 +1,177 @@
+import type { Translated } from "../../translation";
+
+export const mail: Translated = {
+  title: "Mailadresse",
+  open: "Mailadressen for {{name}}",
+  none: "Ingen endnu",
+  intro:
+    "Videresend en mail til {{name}}, skriv ovenover, hvad du vil have, og svaret kommer tilbage i samme mailtråd, kun til dig. Du kan også se arbejdet her i appen.",
+  loadError: "Mailadressen kunne ikke hentes.",
+  notSetUp: {
+    title: "{{name}} har ingen mailadresse endnu",
+    body: "En ejer kan sætte en op med en eksisterende postkasse.",
+  },
+  address: {
+    copy: "Kopiér adressen",
+    copied: "Kopieret",
+    contact: "Gem som kontakt",
+    looked: "Tjekket {{when}}",
+    soon: "Postkassen tjekkes inden for et minut.",
+    behind: "Postkasse: {{mailbox}}",
+  },
+  mine: {
+    counts: "Mails, du sender fra {{addresses}}, sætter arbejde i gang.",
+    none: "Ingen af dine mails sætter arbejde i gang endnu. Bekræft først den adresse, du skriver fra.",
+    open: "Dine mailadresser",
+  },
+  trouble: {
+    signIn:
+      "Postkassen tager ikke længere imod sin adgangskode. Mails venter dér, indtil du angiver en ny.",
+    unreachable: "Der er ingen forbindelse til postkassen lige nu. Mails venter dér.",
+    channel:
+      "Botten besvarer nu mails som en beskedapp. Slå E-mail fra dér, eller fjern denne adresse.",
+    missing: "Postkassens login er væk. Sæt adressen op igen.",
+  },
+  setUp: {
+    title: "Brug en postkasse, du har",
+    change: "Skift postkasse",
+    note: "Tag en, der hører til denne Bot, for eksempel en ny postkasse, du har oprettet til den. {{name}} læser kun nye mails sendt til adressen og lader resten være.",
+    mailbox: "Postkasse",
+    mailboxHint: "Adressen, du logger ind med",
+    invalid: "Skriv hele adressen, for eksempel ada@company.com.",
+    password: "Adgangskoden",
+    passwordHint:
+      "Gmail, iCloud, Yahoo og de fleste tjenester med totrinsgodkendelse vil have en app-adgangskode her. Du laver den i postkassens sikkerhedsindstillinger.",
+    imap: "Server til indgående mail (IMAP)",
+    smtp: "Server til udgående mail (SMTP)",
+    serverHint: "Din mailtjeneste nævner begge på sine hjælpesider.",
+    other: "Folk skriver til en anden adresse",
+    otherHint:
+      "Kun når mails til den adresse lander i denne postkasse, for eksempel en videresendelsesadresse på dit eget domæne. Lad ellers feltet stå tomt.",
+    submit: "Sæt op",
+    working: "Logger ind på postkassen. Det kan tage et minut.",
+    done: "{{name}} har nu en mailadresse.",
+    failed: "Kunne ikke sætte den op. Prøv igen.",
+  },
+  refused: {
+    signIn: "Postkassen tog ikke imod adressen og adgangskoden.",
+    unreachable: "Mailserveren svarede ikke. Tjek navnene på de to servere.",
+    channel: "En Bot besvarer allerede denne postkasse som en beskedapp. Slå E-mail fra dér først.",
+    missing: "Login kunne ikke gemmes. Prøv igen.",
+    receiver:
+      "Postkassen viser endnu ikke, hvem der virkelig sendte en mail, så en svindler kunne give Botten arbejde. Send den mindst tre mails fra to forskellige mailtjenester, og prøv igen. Bliver det ved, så tag en postkasse hos en anden tjeneste.",
+    taken: "En anden Bot får allerede disse mails. Vælg en anden adresse.",
+  },
+  turnOff: {
+    action: "Fjern adressen",
+    title: "Vil du fjerne adressen?",
+    body: "{{name}} læser og besvarer ikke længere mails, og postkassens adgangskode fjernes her. Postkassen beholder sine mails.",
+    confirm: "Fjern den",
+    done: "Adressen er fjernet.",
+    failed: "Kunne ikke fjerne den. Prøv igen.",
+  },
+  others: {
+    title: "Mails fra andre",
+    note: "Disse mails satte intet i gang, og ingen fik svar. De står her i 30 dage.",
+    empty: "Der er ikke kommet andre mails.",
+    loadError: "De andre mails kunne ikke hentes.",
+    noSubject: "Intet emne",
+    reason: {
+      unknown: "Ingen her har bekræftet adressen",
+      automated: "Sendt af en maskine, for eksempel et fraværssvar",
+      unproven: "Afsenderen kunne ikke bekræftes",
+      rights: "Personen må ikke give Botten arbejde",
+      large: "Større end {{size}} MB",
+      many: "Mere end {{count}} mails fra personen på en time",
+    },
+    add: "Tilføj afsenderen",
+    addTitle: "Hvis adresse er det?",
+    addNote:
+      "{{address}} får en mail med et link. Når personen åbner det her, logget ind, sætter mails derfra arbejde i gang. Der arbejdes ikke på denne mail, så bed om, at den sendes igen.",
+    person: "Person",
+    choose: "Vælg en person",
+    send: "Send linket",
+    sent: "Linket er på vej til {{address}}.",
+    delete: "Slet",
+    deleteLabel: "Slet mailen “{{subject}}”",
+    deleted: "Flyttet til postkassens papirkurv.",
+    onlyHere: "Taget af denne liste. Selve mailen ligger stadig i postkassen.",
+    deleteFailed: "Kunne ikke slette den. Prøv igen.",
+  },
+  my: {
+    title: "Dine mailadresser",
+    row: "Mails, du sender til en Bot fra en af disse, sætter arbejde i gang",
+    intro:
+      "En Bot med en mailadresse arbejder på det, du videresender til den. Den regner kun en mail som din, når den kommer fra en adresse, du har bekræftet her. Ordene bliver så i din chat, og afsender og emne gemmes i 90 dage, så din næste mail i samme tråd fortsætter dér.",
+    loadError: "Dine adresser kunne ikke hentes.",
+    empty: "Du har ikke bekræftet en adresse endnu.",
+    confirmed: "Bekræftet",
+    waiting: "Venter på, at du åbner linket",
+    remove: "Fjern",
+    removeLabel: "Fjern {{address}}",
+    removed: "{{address}} sætter ikke længere arbejde i gang.",
+    removeFailed: "Kunne ikke fjerne den. Prøv igen.",
+    label: "Tilføj en adresse",
+    hint: "Du får en mail med et link, der virker i en dag.",
+    add: "Send linket",
+    sent: "Linket er på vej til {{address}}.",
+    again: "Send igen",
+    confirmTitle: "Bekræft din adresse",
+    confirmBody:
+      "Mails fra den adresse, linket blev sendt til, sætter arbejde i gang i dit navn. Bekræft kun, hvis du har bedt om linket, eller en ejer har sendt det til dig.",
+    confirm: "Bekræft",
+    done: "Mails fra {{address}} sætter nu arbejde i gang.",
+    expired:
+      "Linket er for gammelt, allerede brugt eller sendt til en andens konto. Bed om et nyt nedenfor.",
+    confirmFailed: "Kunne ikke bekræfte den. Prøv igen.",
+  },
+  link: {
+    noMailbox: "Ingen Bot, du kan skrive til, har en mailadresse endnu, så intet kan sende linket.",
+    tooMany: "Det er for mange adresser eller links for nu. Prøv igen om en time, eller fjern en.",
+    taken: "Adressen er allerede bekræftet for en konto.",
+    unsent: "Mailen kunne ikke sendes. Tjek adressen, og prøv igen.",
+    failed: "Kunne ikke sende linket. Prøv igen.",
+  },
+  notice: {
+    list: "Mails i dit navn",
+    title: {
+      unproven: "Der kom en mail i dit navn, som ikke kunne bekræftes",
+      unknown: "En mail i dit navn satte intet i gang",
+      automated: "En automatisk mail i dit navn satte intet i gang",
+      rights: "Du kan ikke give {{name}} arbejde via mail",
+      large: "Din mail var for stor til {{name}}",
+      many: "Du sendte mange mails til {{name}} på en time",
+      read: "{{name}} kunne ikke læse din mail",
+      work: "{{name}} gjorde ikke arbejdet fra din mail færdigt",
+      unsent: "Svaret fra {{name}} på din mail er måske ikke nået frem",
+    },
+    body: {
+      unproven:
+        "Intet gik i gang, og ingen fik svar. Har du sendt den, så skriv adressen for {{name}} i Til, og send den igen. Stod den der allerede, gav din mailtjeneste intet bevis på, at det var dig, så skriv fra en anden adresse. Har du ikke sendt den, har nogen brugt din adresse.",
+      unknown: "Send den igen fra en adresse, du har bekræftet.",
+      automated:
+        "Intet at gøre, medmindre du selv skrev den. I så fald send den igen som en ny mail.",
+      rights: "Bed en ejer om lov til at give denne Bot arbejde, og send den så igen.",
+      large:
+        "Der tages imod mails på op til {{size}} MB. Send den med mindre filer, eller tilføj dem i chatten.",
+      many: "Denne var ud over grænsen på {{count}} i timen, og der blev ikke arbejdet på den. Send den igen senere.",
+      read: "Den ligger ikke længere i postkassen, eller afsenderen kunne ikke bekræftes igen. Send den en gang til.",
+      work: "Åbn chatten for at se, hvor langt den kom, eller send mailen igen.",
+      unsent: "Den blev ikke sendt igen. Du kan læse svaret i chatten.",
+    },
+    line: "“{{subject}}” til {{address}}, {{when}}",
+    seen: "Færdig",
+    seenFailed: "Kunne ikke lægge den væk. Prøv igen.",
+  },
+  chat: {
+    line: "Mail fra {{name}}: {{subject}}",
+    noSubject: "Mail fra {{name}}",
+    files: "Vedlagt: {{files}}",
+  },
+  letter: {
+    answer: "{{name}} har besvaret det i Novogent. Hele samtalen: {{url}}",
+    confirmSubject: "Bekræft din mailadresse til Novogent",
+    confirm:
+      "Hej,\n\nbekræfter du {{address}}, kan du videresende mails til {{name}} derfra og få svaret her.\n\nÅbn dette link, mens du er logget ind på din egen Novogent-konto. Det virker i en dag:\n{{url}}\n\nVed du ikke, hvad det drejer sig om, så gør ingenting.",
+  },
+};

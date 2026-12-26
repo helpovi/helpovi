@@ -1,0 +1,56 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "Activité",
+  intro: "Ce qu’ont fait vos Bots, et quand.",
+  views: "Contenu affiché",
+  worked: {
+    title: "Qui a travaillé quand",
+    period: "Période",
+    day: "24 heures",
+    week: "7 jours",
+    waits: "Vous attend",
+    waiting: "Vous attendent",
+    busy: "Occupé",
+    busyNote:
+      "« Occupé » désigne un travail que vous ne pouvez pas ouvrir, comme la discussion d’une autre personne.",
+    runs: "{{name}}, {{count}} fois",
+    several_one: "{{count}} travail",
+    several_many: "{{count}} de travaux",
+    several_other: "{{count}} travaux",
+    kinds: {
+      cards: "Tâches",
+      routines: "Routines",
+      chats: "Discussions",
+      busy: "Occupé",
+    },
+    empty: "Aucun Bot n’a travaillé pendant cette période.",
+    loadFailed: "Impossible de charger qui a travaillé quand pour le moment.",
+  },
+  between: {
+    title: "Entre Bots",
+    intro_one: "Ce que vos Bots se sont demandé ces dernières 24 heures.",
+    intro_many: "Ce que vos Bots se sont demandé ces {{count}} derniers jours.",
+    intro_other: "Ce que vos Bots se sont demandé ces {{count}} derniers jours.",
+    empty: "Aucun Bot n’a rien demandé à un autre dernièrement.",
+    loadFailed: "Impossible de charger les demandes entre vos Bots pour le moment.",
+    unread: "Lecture impossible pour le moment : {{names}}. Il peut donc manquer quelque chose.",
+    earlier: "Afficher les précédents",
+    forCard: "Pour « {{title}} »",
+    answer: "Réponse de la part du Bot {{name}}",
+    why: "Pourquoi il n’y a pas de réponse",
+    line: {
+      answered: "{{from}} a posé une question à {{to}}",
+      waiting: "{{from}} attend une réponse : {{to}}",
+      elsewhere: "{{from}} a posé une question à {{to}}",
+      failed: "{{from}} n’a pas eu de réponse, question posée à {{to}}",
+      told: "{{from}} a écrit à {{to}}",
+    },
+    note: {
+      waiting: "Pas encore de réponse.",
+      elsewhere: "La réponse est arrivée plus tard, dans la discussion avec {{to}}.",
+      failed: "La question s’est terminée sans réponse.",
+      told: "Aucune réponse n’était demandée.",
+    },
+  },
+};

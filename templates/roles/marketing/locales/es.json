@@ -2,6 +2,20 @@
   "title": "Marketing",
   "promise": "Atrae clientes y muestra qué funcionó",
   "purpose": "Campañas, contenido y redes sociales",
+  "starters": {
+    "campaign": {
+      "label": "Planear una campaña",
+      "message": "Planea una campaña con lo que te diga, con los canales, las fechas y cómo sabremos que funcionó. Qué vendemos, a quién y el presupuesto:"
+    },
+    "posts": {
+      "label": "Escribir publicaciones",
+      "message": "Escríbenos una semana de publicaciones para redes sociales, cada una con una línea sobre lo que muestra la imagen. Las novedades:"
+    },
+    "worked": {
+      "label": "¿Qué funcionó el mes pasado?",
+      "message": "Mira las campañas y publicaciones del mes pasado: qué atrajo gente, qué no y de qué harías más el mes que viene."
+    }
+  },
   "keeps": {
     "campaigns": "Campañas publicitarias, sus presupuestos y resultados, en records/campaigns y records/ads",
     "content": "El calendario de contenido, de la idea a la publicación, en records/content",

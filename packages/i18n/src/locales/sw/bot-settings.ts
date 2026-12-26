@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "Kasi",
     channels: "Kwenye programu za ujumbe",
   },
+  looks: "Aangalie hati kabla ya kuzikabidhi",
+  looksNote:
+    "Huangalia kila ukurasa wa mawasilisho, faili za Word na PDF zilizokamilika na kurekebisha anachokuta. Hii huchukua muda mrefu kidogo na kutumia modeli zaidi.",
+  looksError: "Imeshindwa kuhifadhi hili. Hakikisha Hermes inafanya kazi, kisha ujaribu tena.",
   summaryNote: "Mabadiliko ya hapa huanza kwenye ujumbe unaofuata.",
   helpersNote: "Wasaidizi ni nakala za Bot zinazofanya sehemu za kazi kubwa kwa wakati mmoja.",
   known: {

@@ -32,6 +32,7 @@ export const settings: Translated = {
     backups: "Rezervne kopije",
     memory: "Memorija",
     server: "Server",
+    deleted: "Izbrisano",
     about: "O aplikaciji",
   },
   frame: {
@@ -99,6 +100,9 @@ export const settings: Translated = {
     lookout: "Usputne napomene dok Bot radi",
     lookoutNote:
       "Kad Bot završi duži posao za vas, ćaskanje se nakratko pregleda i napomena može da vam ukaže na jednu stvar koju ne bi trebalo da propustite. Za to se koristi model tog Bota.",
+    suggest: "Predloži moju sledeću poruku",
+    suggestNote:
+      "Posle odgovora prazno polje za poruku pokazuje šta biste mogli da pitate dalje. Šalje se samo kad vi pošaljete. Svaki predlog je još jedan kratak zahtev sopstvenom modelu Bota, što malo košta.",
   },
   appearance: {
     title: "Izgled",
@@ -114,6 +118,7 @@ export const settings: Translated = {
     larger: "Veći tekst",
     largest: "Najveći tekst",
     note: "Čuva se uz vaš nalog, pa sve izgleda isto na svakom uređaju na kom se prijavite.",
+    columnsNote: "Na ekranu ostaje samo stranica. Vratite ih sa {{keys}}",
     companyColour: "Boja radnog prostora",
     companyColourNote:
       "Ikona na vrhu menija je svima u ovoj boji. Izaberite boju po kojoj ćete lako razlikovati svoje radne prostore.",
@@ -161,9 +166,9 @@ export const settings: Translated = {
     intro:
       "Po vašem rasporedu Novogent pravi rezervnu kopiju zapisa, naloga, radnog foldera i memorije ovog radnog prostora. Kopija obuhvata i Botove, ćaskanja i rutine sa svakog povezanog računara.",
     unavailable:
-      "Ovaj server radi bez instalacionog foldera, pa ne pravi rezervne kopije. Napravite kopiju foldera sa podacima tamo gde server radi.",
+      "Ovaj server radi bez instalacionog foldera, pa ne pravi rezervne kopije. Zaustavite Novogent i sami kopirajte njegov folder sa podacima.",
     unavailableRestore:
-      "Da biste se vratili na ranije stanje, zaustavite kontejner, vratite njegov volumen sa podacima iz kopije koju čuva platforma na kojoj radi (Docker, Coolify) i ponovo ga pokrenite.",
+      "Da biste se vratili na ranije stanje, zaustavite Novogent, vratite folder sa podacima iz svoje kopije i ponovo ga pokrenite.",
     off: {
       title: "Redovne rezervne kopije radnog prostora",
       body: "Svaka kopija je šifrovana ključem za oporavak koji imate samo vi. Bez tog ključa niko ne može da je otvori, pa ni Novogent.",
@@ -207,6 +212,8 @@ export const settings: Translated = {
       off: "Rezervne kopije još nemaju ključ za oporavak.",
       notInstalled: "Ovaj server ne pravi rezervne kopije.",
       busy: "Već je u toku pravljenje kopije ili vraćanje. Pokušajte ponovo kad se završi.",
+      changed:
+        "Botovi su radili dok se pravila rezervna kopija, pa nijedna nije sačuvana. Pokušajte ponovo kad završe.",
       hermes: "Hermes nije uspeo da napravi svoju kopiju. Proverite da li radi i pokušajte ponovo.",
       database: "Novogentovi zapisi ne mogu da se pročitaju.",
       archive: "Kopija nije sačuvana. Proverite koliko na disku servera ima slobodnog prostora.",
@@ -217,6 +224,18 @@ export const settings: Translated = {
       "Baza memorije nije u poslednjoj kopiji jer usluga za memoriju nije radila. Pogledajte Podešavanja > Memorija.",
     missingHermesFiles:
       "Hermes je izostavio nekoliko fajlova iz poslednje kopije. Sve ostalo je u njoj.",
+    missingMemoryElsewhere:
+      "Memorija radi kao posebna usluga koju Novogent ne može odavde da kopira, pa njena baza nije u rezervnoj kopiji. Napravite joj kopiju tamo gde radi. Vraćanje je ne dira.",
+    sameVolume:
+      "Novogent radi u kontejneru, a ove kopije su u istom volumenu kao radni prostor. Ako se taj volumen izgubi, gube se i one. Ispod podesite kopiranje u S3 skladište ili preuzmite kopiju i čuvajte je negde drugde.",
+    leftOut: {
+      title: "Šta nije u rezervnoj kopiji",
+      signIns:
+        "Sajtovi na koje su Botovi prijavljeni u svom pregledaču. Posle vraćanja prijavite ih ponovo.",
+      downloads:
+        "Ono što alatke Botova mogu ponovo da preuzmu, na primer lokalni modeli, programi i keš. Prva upotreba posle vraćanja traje duže.",
+      memory: "Baza usluge memorije koju Novogent ne pokreće sam.",
+    },
     folderFailed: "Poslednja kopija nije kopirana u folder.",
     s3Failed: "Poslednja kopija nije otpremljena u skladište.",
     kept: {
@@ -307,6 +326,8 @@ export const settings: Translated = {
         "Na svakom uparenom računaru otvorite aplikaciju Novogent za računar. Upotrebite arhivu tog računara iz vraćene kopije i novi kôd za uparivanje iz radnog prostora.",
       start: "Vrati iz rezervne kopije",
       startHint: "Sa servera, iz foldera, iz skladišta ili iz fajla na ovom uređaju",
+      container:
+        "Ovde Novogent radi u kontejneru. Vraćanje zaustavlja kontejner i vraća kopiju na mesto kad se on ponovo pokrene. Docker i Coolify ga sami pokreću, osim ako je pravilo ponovnog pokretanja isključeno. Tada ga pokrenite sami.",
       noService: {
         title: "Ovaj server ne može sam da se restartuje",
         body: "Novogent se zaustavlja da bi vratio kopiju, a ovde nema usluge koja bi ga ponovo pokrenula. Na računaru na kom je server pokrenite novogent restore sa fajlom rezervne kopije.",
@@ -337,7 +358,7 @@ export const settings: Translated = {
         "Novogent ponovo radi, sa nalozima iz rezervne kopije. Prijavite se jednim od njih, sa tadašnjim podacima, da vidite kako se vraćanje završilo.",
       signInAction: "Prijavi se",
       notBack:
-        "Novogent još nije proradio. Ponovo učitajte ovu stranicu za nekoliko minuta. Ako i dalje ne radi, pokrenite Novogent na računaru na kom je server.",
+        "Novogent se još nije vratio. Ponovo učitajte ovu stranicu za nekoliko minuta. Ako se ne vrati, na računaru servera pokrenite Novogent ili kontejner u kom radi.",
       problems: {
         notInstalled: "Na ovom serveru nema instalacije u koju bi kopija mogla da se vrati.",
         noService:
@@ -350,6 +371,10 @@ export const settings: Translated = {
         wrongKey: "Ovaj ključ za oporavak ne otvara tu kopiju.",
         notABackup:
           "Novogent nije uspeo da potvrdi da je ova kopija ispravna. Izaberite drugu, potpunu kopiju.",
+        otherVersion:
+          "Ovu rezervnu kopiju napravila je druga verzija Novogenta ili Hermesa, pa ništa nije promenjeno. Vratite je verzijom koja ju je napravila, a ažurirajte posle toga.",
+        otherAccess:
+          "Nalozi ili dozvole ovde su se promenili posle ove kopije, ili je iz drugog radnog prostora, pa ništa nije promenjeno. Vratite je u nov, prazan Novogent pre nego što iko tamo napravi nalog.",
         undoPoint: "Kopija sadašnjeg stanja nije napravljena, pa ništa nije vraćeno.",
         hermesRefused:
           "Hermes je odbio kopiju i ništa nije vratio. Ovaj Novogent je ostao nepromenjen.",
@@ -396,7 +421,7 @@ export const settings: Translated = {
     moving: {
       title: "Prelazak na drugi računar",
       steps:
-        "Napravite potpunu rezervnu kopiju i isključite stari server, da Botovi ne bi radili na dva mesta. Instalirajte Novogent na novom računaru. U podešavanjima otvorite „Rezervne kopije“, pa otpremite fajl ili izaberite folder ili skladište u kom je kopija. Vratite podatke svojim ključem za oporavak.",
+        "Napravite potpunu rezervnu kopiju i isključite stari server, da Botovi rade samo na jednom mestu. Instalirajte istu verziju Novogenta na novom računaru. Pre nego što iko tamo napravi nalog, pokrenite novogent restore sa fajlom kopije i svojim ključem za oporavak.",
     },
   },
   remoteAccess: {
@@ -565,6 +590,44 @@ export const settings: Translated = {
       low: "Niska",
       unknown: "Bez ocene",
     },
+  },
+  problems: {
+    what: {
+      value: "Podešavanje „{{setting}}“ ima vrednost koju Hermes ne može da koristi: {{now}}.",
+      hidden: "Podešavanje „{{setting}}“ ima vrednost koju Hermes ne može da koristi.",
+      timezone:
+        "Vremenska zona ovog Bota, „{{now}}“, ne postoji, pa njegov sat i rutine koriste vreme servera.",
+      list: "Podešavanje „{{setting}}“ drži listu kao običan tekst, pa ga Hermes zanemaruje: {{now}}",
+      misplaced: "Podešavanje „{{setting}}“ stoji tamo gde ga Hermes ne čita.",
+      twice: "Podešavanje „{{setting}}“ postoji dvaput, a Hermes čita samo jedno.",
+      differs:
+        "Podešavanje „{{setting}}“ ima dve različite vrednosti: {{next}}, koju koristi model ovog Bota, i {{now}}, koju Hermes ne čita.",
+      servers: "Lista servera sa modelima koje ovaj Bot može da koristi ima grešku.",
+      backup:
+        "Rezervni model ovog Bota nije dobro podešen, pa možda neće uskočiti kad glavni model ne radi.",
+      unreadable: "Podešavanja ovog Bota ne mogu da se pročitaju, pa možda neće odgovarati.",
+      other: "Nešto u podešavanjima ovog Bota nije u redu.",
+    },
+    repair: {
+      usual: "„Popravi“ vraća Hermesovu vrednost: {{next}}.",
+      cleared: "„Popravi“ uklanja ovu vrednost, a Hermes nastavlja bez nje.",
+      timezone: "„Popravi“ je uklanja, a Bot zadržava vremensku zonu servera.",
+      list: "„Popravi“ pretvara tekst u listu koju sadrži i od tada ona važi: {{next}}",
+      twice: "„Popravi“ briše onu koju Hermes ne čita. Ništa drugo se ne menja.",
+    },
+    fix: "Popravi",
+    fixFor: "Popravi ovo podešavanje Bota {{name}}",
+    fixed: "Popravljeno podešavanje Bota {{name}}",
+    stays: "Hermes i dalje nalazi ovaj problem u podešavanjima Bota {{name}}",
+    fixFailed: "Popravka nije uspela. Pokušajte ponovo.",
+    undoFailed: "Stara vrednost nije vraćena. Pokušajte ponovo.",
+    ask: "Neka Bot ovo popravi",
+    askFor: "Neka Bot popravi ovo podešavanje Bota {{name}}",
+    mainOut:
+      "Vaš glavni Bot {{bot}} trenutno ne može da odgovori. Popravite vezu servera sa Hermesom, pa pokušajte ponovo.",
+    details: "Detalji",
+    message:
+      "Hermes nalazi problem u podešavanjima Bota {{name}}. Popravi ga: prvo pogledaj podešavanje, promeni ga radnjom za podešavanja da bih mogao da je opozovem, pa proveri da li je problem nestao. Ako ne smeš da ga menjaš ili se dve vrednosti razlikuju i ne možeš da utvrdiš koja je tačna, ne menjaj ništa i reci mi jednostavnim rečima šta da uradim. Ovo kaže Hermes:",
   },
   logs: {
     title: "Evidencija",
@@ -766,13 +829,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Ovaj Novogent radi iz Docker slike. Da biste dobijali nove verzije, ažurirajte sliku tamo gde je pokrećete.",
+        "Ovaj Novogent radi iz Docker slike. Pre nego što ga ažurirate, napravite rezervnu kopiju i preuzmite je ili kopirajte u S3 skladište. Zatim ažurirajte sliku tamo gde je pokrećete.",
       noService:
         "Ovaj server nema pozadinsku uslugu, pa ne može sam da se restartuje. Da biste dobili nove verzije, pokrenite novogent update na serveru.",
       development: "Ovo je razvojna kopija. Nove verzije stižu zajedno sa kodom.",
       workspace:
         "O ažuriranjima za sve radne prostore na ovom serveru brine prvi radni prostor. Otvorite njegova podešavanja da biste ih videli.",
     },
+    backUpFirst: "Idi na rezervne kopije",
     notes: "Šta se menja",
     install: "Instaliraj odmah",
     postpone: "Odloži za jedan dan",
@@ -811,7 +875,8 @@ export const settings: Translated = {
         shared:
           "Još jedan Novogent na ovom računaru koristi isti Hermes, pa se ova verzija ne instalira automatski. Izaberite zgodno vreme i instalirajte je u Podešavanja > Server.",
         off: "Automatska instalacija je isključena. Instalirajte ga u Podešavanja > Server.",
-        container: "Ovaj Novogent radi iz Docker slike. Ažurirajte sliku tamo gde je pokrećete.",
+        container:
+          "Ovaj Novogent radi iz Docker slike. Prvo napravite rezervnu kopiju u „Podešavanja“, „Rezervne kopije“ i preuzmite je. Zatim ažurirajte sliku tamo gde je pokrećete.",
         noService: "Da biste ga instalirali, pokrenite novogent update na serveru.",
       },
       doneTitle: "Novogent {{version}} je instaliran",
@@ -902,6 +967,62 @@ export const settings: Translated = {
     done: "Važi",
     open: "Otvori",
     notes: {
+      quietTopics: {
+        title: "Tihe teme se same sklanjaju",
+        body: "Tema u koju niko nije pisao 30 dana prelazi u arhivu. Zakačene teme i one sa otvorenim poslom ostaju. Pišite u arhiviranoj i vraća se.",
+      },
+      botMail: {
+        title: "Prosledite poštu Botu",
+        body: "Vlasnik na stranici Bota poveže poštansko sanduče sa njim. Zatim mu prosledite ono na čemu treba da radi. Jednom potvrdite adrese sa kojih pišete.",
+      },
+      meetingNotes: {
+        title: "Neka Bot vodi beleške u pozivu",
+        body: "Pošaljite Bota na Google Meet poziv sa njegove stranice. Posle pročitajte sažetak i odluke i stavite zadatke na tablu.",
+      },
+      fileVersions: {
+        title: "Vratite se na raniji fajl",
+        body: "Kad Bot ponovo preda fajl, ranije verzije ostaju. Otvorite fajl da ih uporedite ili vratite neku.",
+      },
+      mailStyle: {
+        title: "Botovi mogu da pišu poštu kao vi",
+        body: "Izaberite imejlove koje ste poslali i vaši Botovi uče kako pozdravljate, odgovarate i završavate. Vi odlučujete šta od toga zadržavaju.",
+      },
+      nameThings: {
+        title: "Pokažite na temu, zadatak ili fajl sa @",
+        body: "Unesite @ u ćaskanju sa Botom i izaberite ono na šta mislite. Bot tada čita baš to.",
+      },
+      decideAlone: {
+        title: "Izaberite koliko Botovi odlučuju sami",
+        body: "Postavite „Uz savetovanje“, „Standardno“ ili „Samostalno“ za celu firmu, tim ili jednog Bota. Poruke ljudima van radnog prostora od Bota uz savetovanje čekaju vas kao nacrti.",
+      },
+      sendsOutside: {
+        title: "Botovi sada pišu ljudima van radnog prostora",
+        body: "Kad neko iz firme stoji iza posla, poruka Bota se šalje i beleži na stranici „Odluke“. Posao koji je pokrenula poruka spolja i dalje čeka kao nacrt. Vlasnik može sve poruke da zadrži pod „Ovlašćenja Botova“.",
+      },
+      peopleRights: {
+        title: "Dajte ljudima tačno ono što im treba",
+        body: "Vlasnici dopiru do svakog Bota, ali ne do tuđih privatnih razgovora. Članu se može dozvoliti da pravi Botove, koristi radni folder, postavlja budžete ili poziva ljude, svako posebno.",
+      },
+      freshData: {
+        title: "Zastareli podaci više ne prolaze neprimećeno",
+        body: "Navedite podatke na koje se firma oslanja, Bota koji ih održava i koliko smeju da zastare. Kad zastare, taj Bot dobija zadatak da ih osveži.",
+      },
+      routineChecked: {
+        title: "Bot može da proverava rezultate rutine",
+        body: "Izaberite Bota koji čita svaki rezultat rutine i traži ispravke. Posle dve ispravke odlučuje čovek. Rutina koja ne uspe ide Botu iznad.",
+      },
+      signInCode: {
+        title: "Kôd posle lozinke",
+        body: "Dodajte aplikaciju za potvrdu identiteta pod „Prijava i bezbednost“. Prijava lozinkom tada traži i njen kôd.",
+      },
+      ownLayout: {
+        title: "Uredite ćaskanje po svom",
+        body: "Sakrijte obe bočne trake, zakačite ćaskanja na vrh liste i izaberite koliko široko idu poruke. Ostali uređaji vas prate.",
+      },
+      menuBarPanel: {
+        title: "Vaši Botovi u traci menija na Mac-u",
+        body: "Ikona aplikacije za računar u traci menija otvara panel sa vašim radnim prostorima, njihovim Botovima i brzim ćaskanjem.",
+      },
       makingBot: {
         title: "Pratite kako se novi Bot priprema",
         body: "Dok Hermes podešava novog Bota, na njegovoj stranici se vidi svaki završen korak. Možete i da odete, Bot će svejedno biti napravljen.",

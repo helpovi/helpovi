@@ -2,6 +2,20 @@
   "title": "Prevádzka",
   "promise": "Stará sa o plynulý chod zásob a objednávok",
   "purpose": "Zásoby, objednávky a dodávatelia",
+  "starters": {
+    "low": {
+      "label": "Čo dochádza?",
+      "message": "Vypíš, čo dochádza, na koľko dní to pri tempe predaja vystačí a čo objednať ako prvé."
+    },
+    "orders": {
+      "label": "Ktoré objednávky meškajú?",
+      "message": "Vypíš otvorené objednávky, ktoré meškajú alebo čoskoro budú, prečo a čo povedať každému zákazníkovi."
+    },
+    "supplier": {
+      "label": "Porovnať dodávateľov",
+      "message": "Porovnaj týchto dodávateľov podľa ceny, termínu dodania a podmienok a povedz, od ktorého by si objednal:"
+    }
+  },
   "keeps": {
     "stock": "Stav zásob a limity na doobjednanie, v records/products",
     "orders": "Objednávky od prijatia po doručenie, v records/orders",

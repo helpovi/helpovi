@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Ielādē Botus…",
   unread: "jaunas ziņas",
+  markUnread: "Atzīmēt kā nelasītu",
+  unreadFailed: "Neizdevās atzīmēt kā nelasītu. Mēģiniet vēlreiz.",
+  markedUnread: "atzīmēts kā nelasīts",
   more: "Citas darbības: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -30,6 +33,8 @@ export const roster: Translated = {
     helpers_other: "Strādā {{count}} palīgi…",
     empty: "Ziņu vēl nav",
     unreachable: "Bots nav sasniedzams",
+    failed: "Pēdējā atbilde netika pabeigta",
+    carriesOn: "Limits sasniegts, turpinās plkst. {{time}}",
   },
   doing: {
     web: "Meklē internetā…",
@@ -57,6 +62,10 @@ export const roster: Translated = {
     groupNamed: "Raksta grupā „{{title}}”…",
     chat: "Sarakstās citā lietotnē…",
     chatOn: "Sarakstās lietotnē {{app}}…",
+    topic: "Strādā pie tēmas…",
+    topicNamed: "Strādā pie tēmas „{{title}}”…",
+    topicWaits: "Gaida jūs kādā tēmā",
+    topicWaitsNamed: "Gaida jūs tēmā „{{title}}”",
     waitingThere: "Tur gaida atbildi",
   },
   app: {
@@ -110,6 +119,8 @@ export const roster: Translated = {
     failed: "Neizdevās saglabāt izvēli. Mēģiniet vēlreiz.",
   },
   menu: {
+    pin: "Piespraust",
+    unpin: "Atspraust",
     home: "Atvērt sākumā",
     leaveHome: "Neatvērt sākumā",
     edit: "Rediģēt",
@@ -134,6 +145,8 @@ export const roster: Translated = {
       "Izvēlieties Botu kreisajā pusē vai aprakstiet darbu šeit, un {{name}} to nodos piemērotākajam Botam.",
     yours: "Ko uzticēt Botam {{name}}?",
     writeHere: "Izvēlieties citu Botu kreisajā pusē vai rakstiet šeit Botam {{name}}.",
+    giveWorkAlone: "Uzrakstiet darbu šeit, un {{name}} to sadalīs.",
+    writeAlone: "Rakstiet Botam {{name}} šeit.",
     placeholder: "Uzticiet uzdevumu vai jautājiet Botam {{name}}…",
     waiting: "Gaida jūs",
     openForYou: "Atvērt lapu „Jums”",

@@ -2,6 +2,20 @@
   "title": "Asistență clienți",
   "promise": "Le răspunde clienților repede și cu amabilitate",
   "purpose": "Întrebările și problemele clienților",
+  "starters": {
+    "answer": {
+      "label": "Răspunde unui client",
+      "message": "Pregătește un răspuns la acest mesaj de la client, amabil și scurt, și spune-mi de ce nu erai sigur:"
+    },
+    "waiting": {
+      "label": "Cine ne așteaptă?",
+      "message": "Enumeră clienții care așteaptă un răspuns, cel mai vechi primul, cu ce îi trebuie fiecăruia și cine îl poate da."
+    },
+    "topics": {
+      "label": "Ce întreabă oamenii cel mai des?",
+      "message": "Ia întrebările recente ale clienților și enumeră cele cinci care apar cel mai des, cu un răspuns refolosibil pentru fiecare."
+    }
+  },
   "keeps": {
     "questions": "Întrebările clienților, de la primire la rezolvare, în records/tickets",
     "answers": "Răspunsurile pentru clienți, în company/answers.md"

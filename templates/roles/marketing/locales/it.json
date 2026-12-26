@@ -2,6 +2,20 @@
   "title": "Marketing",
   "promise": "Attira nuovi clienti e mostra cosa ha funzionato",
   "purpose": "Campagne, contenuti e post sui social",
+  "starters": {
+    "campaign": {
+      "label": "Pianifica una campagna",
+      "message": "Pianifica una campagna da ciò che ti dico, con i canali, le date e come sapremo se ha funzionato. Cosa vendiamo, a chi e il budget:"
+    },
+    "posts": {
+      "label": "Scrivi una settimana di post",
+      "message": "Scrivi una settimana di post social per noi, ognuno con una riga su cosa mostra l’immagine. Cosa c’è di nuovo:"
+    },
+    "worked": {
+      "label": "Cosa ha funzionato il mese scorso?",
+      "message": "Guarda le campagne e i post del mese scorso: cosa ha portato persone, cosa no e cosa faresti di più il mese prossimo."
+    }
+  },
   "keeps": {
     "campaigns": "Le campagne pubblicitarie con budget e risultati, in records/campaigns e records/ads",
     "content": "Il calendario dei contenuti, dall’idea alla pubblicazione, in records/content",

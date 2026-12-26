@@ -34,6 +34,7 @@ export const settings: Translated = {
     backups: "Cadangan",
     memory: "Memori",
     server: "Server",
+    deleted: "Dihapus",
     about: "Tentang",
   },
   frame: {
@@ -97,6 +98,9 @@ export const settings: Translated = {
     lookout: "Catatan samping saat Bot bekerja",
     lookoutNote:
       "Setelah Bot menyelesaikan pekerjaan yang agak panjang untuk Anda, chat diperiksa sekilas. Jika ada satu hal yang sayang dilewatkan, hal itu ditunjukkan sebagai catatan. Pemeriksaan ini memakai model Bot itu sendiri.",
+    suggest: "Sarankan pesan berikutnya",
+    suggestNote:
+      "Setelah balasan, kotak pesan kosong menampilkan yang mungkin Anda tanyakan berikutnya. Pesan dikirim hanya saat Anda mengirimnya. Setiap saran adalah satu permintaan pendek tambahan ke model milik Bot, dengan sedikit biaya.",
   },
   appearance: {
     title: "Penampilan",
@@ -112,6 +116,7 @@ export const settings: Translated = {
     larger: "Teks lebih besar",
     largest: "Teks terbesar",
     note: "Tersimpan di akun Anda, jadi tampil sama di setiap perangkat tempat Anda masuk.",
+    columnsNote: "Hanya halaman yang tetap di layar. Kembalikan dengan {{keys}}",
     companyColour: "Warna ruang kerja",
     companyColourNote:
       "Ikon di bagian atas menu memakai warna ini untuk semua orang. Pilih warna yang memudahkan Anda membedakan ruang kerja.",
@@ -159,9 +164,9 @@ export const settings: Translated = {
     intro:
       "Sesuai jadwal Anda, Novogent mencadangkan data, akun, folder kerja, dan memori ruang kerja. Bot, percakapan, dan rutinitas di setiap komputer yang terhubung juga ikut dicadangkan.",
     unavailable:
-      "Server ini berjalan tanpa folder instalasi, jadi tidak membuat cadangan. Cadangkan folder data di tempat server ini berjalan.",
+      "Server ini berjalan tanpa folder instalasi, jadi tidak membuat cadangan. Hentikan Novogent lalu salin folder datanya sendiri.",
     unavailableRestore:
-      "Untuk kembali ke keadaan sebelumnya, hentikan container, pulihkan volume datanya dari cadangan milik platform yang menjalankannya (Docker, Coolify), lalu jalankan lagi.",
+      "Untuk kembali ke keadaan sebelumnya, hentikan Novogent, kembalikan folder data dari salinan Anda sendiri, lalu jalankan lagi.",
     off: {
       title: "Cadangkan ruang kerja secara terjadwal",
       body: "Setiap cadangan dienkripsi dengan kunci pemulihan yang hanya Anda simpan. Tanpa kunci itu, tidak ada yang bisa membukanya, termasuk Novogent.",
@@ -205,6 +210,8 @@ export const settings: Translated = {
       off: "Cadangan belum punya kunci pemulihan.",
       notInstalled: "Server ini tidak membuat cadangan.",
       busy: "Pencadangan atau pemulihan lain sedang berjalan. Coba lagi setelah selesai.",
+      changed:
+        "Bot sedang bekerja saat cadangan dibuat, jadi tidak ada cadangan yang disimpan. Coba lagi setelah selesai.",
       hermes: "Hermes gagal mencadangkan datanya. Pastikan Hermes berjalan, lalu coba lagi.",
       database: "Data Novogent tidak bisa dibaca.",
       archive: "Gagal menulis cadangan. Periksa sisa ruang disk di server.",
@@ -215,6 +222,17 @@ export const settings: Translated = {
       "Database memori tidak ada di cadangan terakhir karena layanan memori tidak berjalan. Lihat statusnya di Pengaturan > Memori.",
     missingHermesFiles:
       "Hermes melewatkan beberapa file dari cadangan terakhir. Selebihnya sudah masuk.",
+    missingMemoryElsewhere:
+      "Memori berjalan sebagai layanan tersendiri yang tidak bisa dicadangkan Novogent dari sini, jadi basis datanya tidak ada di cadangan. Cadangkan di tempat layanan itu berjalan. Pemulihan membiarkannya seperti adanya.",
+    sameVolume:
+      "Novogent berjalan di container, dan cadangan ini ada di volume yang sama dengan ruang kerja. Jika volume itu hilang, cadangan ikut hilang. Siapkan Salin ke penyimpanan S3 di bawah, atau unduh cadangan dan simpan di tempat lain.",
+    leftOut: {
+      title: "Tidak ada di cadangan",
+      signIns: "Situs tempat Bot masuk di browsernya. Setelah pemulihan, masukkan lagi.",
+      downloads:
+        "Yang bisa diunduh lagi oleh alat Bot, seperti model lokal, program, dan cache. Pemakaian pertama setelah pemulihan lebih lama.",
+      memory: "Basis data layanan memori yang tidak dijalankan Novogent sendiri.",
+    },
     folderFailed: "Cadangan terakhir gagal disalin ke folder.",
     s3Failed: "Cadangan terakhir gagal diunggah ke penyimpanan.",
     kept: {
@@ -300,6 +318,8 @@ export const settings: Translated = {
         "Di setiap komputer yang ditautkan, buka aplikasi desktop Novogent. Pakai arsip komputer itu dari cadangan yang dipulihkan dan kode penautan baru dari ruang kerja.",
       start: "Pulihkan cadangan",
       startHint: "Dari server, folder, penyimpanan, atau file di perangkat ini",
+      container:
+        "Novogent berjalan di container di sini. Pemulihan menghentikan container dan memasang cadangan saat dijalankan lagi. Docker dan Coolify menjalankannya sendiri, kecuali kebijakan restart-nya nonaktif. Kalau begitu, jalankan sendiri.",
       noService: {
         title: "Server ini tidak bisa memulai ulang sendiri",
         body: "Novogent berhenti dulu untuk memasukkan cadangan, sedangkan di sini tidak ada layanan yang menjalankannya lagi. Jalankan novogent restore dengan file cadangannya di komputer server.",
@@ -330,7 +350,7 @@ export const settings: Translated = {
         "Novogent sudah kembali dengan akun-akun dari cadangan. Masuk dengan salah satunya, dengan info login saat itu, untuk melihat hasil pemulihan.",
       signInAction: "Masuk",
       notBack:
-        "Novogent belum kembali. Muat ulang halaman ini beberapa menit lagi. Jika tetap tidak kembali, jalankan Novogent di komputer server.",
+        "Novogent belum kembali. Muat ulang halaman ini beberapa menit lagi. Jika tetap tidak kembali, jalankan Novogent, atau container tempatnya berjalan, di komputer server.",
       problems: {
         notInstalled: "Tidak ada instalasi yang bisa dipulihkan di server ini.",
         noService:
@@ -343,6 +363,10 @@ export const settings: Translated = {
         wrongKey: "Kunci pemulihan ini tidak cocok dengan cadangannya.",
         notABackup:
           "Novogent tidak bisa memverifikasi cadangan ini. Pilih cadangan lengkap yang lain.",
+        otherVersion:
+          "Cadangan ini dibuat oleh versi Novogent atau Hermes yang lain, jadi tidak ada yang diubah. Pulihkan dengan versi yang membuatnya, lalu perbarui setelah itu.",
+        otherAccess:
+          "Akun atau izin di sini sudah berubah sejak cadangan ini, atau cadangan ini dari ruang kerja lain, jadi tidak ada yang diubah. Pulihkan ke Novogent baru yang kosong sebelum ada yang membuat akun di sana.",
         undoPoint: "Data saat ini gagal dicadangkan lebih dulu, jadi tidak ada yang dipulihkan.",
         hermesRefused:
           "Hermes menolak cadangan ini dan tidak memulihkan apa pun. Novogent ini tidak berubah.",
@@ -389,7 +413,7 @@ export const settings: Translated = {
     moving: {
       title: "Pindah ke komputer lain",
       steps:
-        "Buat cadangan lengkap, lalu matikan server lama agar Bot hanya berjalan di satu tempat. Instal Novogent di komputer baru. Buka Pengaturan > Cadangan, lalu unggah filenya atau pilih folder atau penyimpanannya. Pulihkan dengan kunci pemulihan Anda.",
+        "Buat cadangan lengkap dan matikan server lama agar Bot hanya berjalan di satu tempat. Instal versi Novogent yang sama di komputer baru. Sebelum ada yang membuat akun di sana, jalankan novogent restore dengan file cadangan dan kunci pemulihan Anda.",
     },
   },
   remoteAccess: {
@@ -549,6 +573,44 @@ export const settings: Translated = {
       low: "Rendah",
       unknown: "Belum dinilai",
     },
+  },
+  problems: {
+    what: {
+      value: "Pengaturan “{{setting}}” berisi nilai yang tidak bisa dipakai Hermes: {{now}}.",
+      hidden: "Pengaturan “{{setting}}” berisi nilai yang tidak bisa dipakai Hermes.",
+      timezone:
+        "Zona waktu Bot ini, “{{now}}”, tidak ada, jadi jam dan rutinitasnya memakai waktu server.",
+      list: "Pengaturan “{{setting}}” menyimpan daftar sebagai teks biasa, jadi Hermes mengabaikannya: {{now}}",
+      misplaced: "Pengaturan “{{setting}}” berada di tempat yang tidak dibaca Hermes.",
+      twice: "Pengaturan “{{setting}}” ada dua kali, dan Hermes hanya membaca salah satunya.",
+      differs:
+        "Pengaturan “{{setting}}” punya dua nilai berbeda: {{next}}, yang dipakai model Bot ini, dan {{now}}, yang tidak dibaca Hermes.",
+      servers: "Daftar server model yang bisa dipakai Bot ini mengandung kesalahan.",
+      backup:
+        "Model cadangan Bot ini belum disetel dengan benar, jadi mungkin tidak turun tangan saat model utama gagal.",
+      unreadable: "Pengaturan Bot ini tidak bisa dibaca, jadi mungkin tidak menjawab.",
+      other: "Ada yang tidak beres di pengaturan Bot ini.",
+    },
+    repair: {
+      usual: "Perbaiki mengembalikan nilai asli Hermes: {{next}}.",
+      cleared: "Perbaiki menghapus nilai ini, dan Hermes berjalan tanpanya.",
+      timezone: "Perbaiki menghapusnya, dan Bot memakai zona waktu server.",
+      list: "Perbaiki mengubah teks menjadi daftar yang dikandungnya, dan berlaku mulai saat itu: {{next}}",
+      twice: "Perbaiki menghapus yang tidak dibaca Hermes. Yang lain tidak berubah.",
+    },
+    fix: "Perbaiki",
+    fixFor: "Perbaiki pengaturan {{name}} ini",
+    fixed: "Pengaturan {{name}} sudah diperbaiki",
+    stays: "Hermes masih menemukan masalah ini di pengaturan {{name}}",
+    fixFailed: "Gagal memperbaiki. Coba lagi.",
+    undoFailed: "Gagal mengembalikan nilai lama. Coba lagi.",
+    ask: "Biar Bot memperbaikinya",
+    askFor: "Biar Bot memperbaiki pengaturan {{name}} ini",
+    mainOut:
+      "Bot utama Anda {{bot}} saat ini tidak bisa diminta. Perbaiki koneksi server ke Hermes, lalu coba lagi.",
+    details: "Detail",
+    message:
+      "Hermes menemukan masalah di pengaturan {{name}}. Perbaiki masalahnya: lihat dulu pengaturannya, ubah dengan aksi pengaturan agar saya bisa mengurungkannya, lalu pastikan masalahnya hilang. Jika kamu tidak boleh mengubahnya, atau ada dua nilai berbeda dan kamu tidak tahu mana yang benar, jangan ubah apa pun dan beri tahu saya dengan bahasa sederhana apa yang harus dilakukan. Inilah yang dikatakan Hermes:",
   },
   logs: {
     title: "Log",
@@ -751,13 +813,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Novogent ini berjalan dari image Docker. Untuk mendapatkan versi baru, perbarui image-nya di tempat Anda menjalankannya.",
+        "Novogent ini berjalan dari image Docker. Sebelum memperbaruinya, buat cadangan lalu unduh atau salin ke penyimpanan S3. Setelah itu perbarui image-nya di tempat Anda menjalankannya.",
       noService:
         "Server ini tidak punya layanan latar belakang, jadi tidak bisa memulai ulang sendiri. Jalankan novogent update di server untuk mendapatkan versi baru.",
       development: "Ini salinan pengembangan. Versi barunya datang bersama kodenya.",
       workspace:
         "Ruang kerja pertama di server ini mengurus pembaruan untuk semua ruang kerja. Buka pengaturan ruang kerja itu untuk melihatnya.",
     },
+    backUpFirst: "Buka Cadangan",
     notes: "Yang berubah",
     install: "Instal sekarang",
     postpone: "Tunda sehari",
@@ -799,7 +862,7 @@ export const settings: Translated = {
           "Novogent lain di komputer ini memakai Hermes yang sama, jadi versi ini tidak diinstal otomatis. Pilih waktu yang tepat, lalu instal di Pengaturan > Server.",
         off: "Instalasi otomatis nonaktif. Instal versi ini di Pengaturan > Server.",
         container:
-          "Novogent ini berjalan dari image Docker. Perbarui image-nya di tempat Anda menjalankannya.",
+          "Novogent ini berjalan dari image Docker. Buat dulu cadangan di Pengaturan, Cadangan lalu unduh. Setelah itu perbarui image-nya di tempat Anda menjalankannya.",
         noService: "Jalankan novogent update di server untuk menginstalnya.",
       },
       doneTitle: "Novogent {{version}} sudah terinstal",
@@ -889,6 +952,62 @@ export const settings: Translated = {
     done: "Mengerti",
     open: "Buka",
     notes: {
+      quietTopics: {
+        title: "Topik yang sepi tersimpan sendiri",
+        body: "Topik yang tidak ditulisi siapa pun selama 30 hari pindah ke arsip. Topik yang disematkan dan yang masih punya pekerjaan terbuka tetap. Tulis di topik yang diarsipkan dan ia kembali.",
+      },
+      botMail: {
+        title: "Teruskan email ke Bot",
+        body: "Pemilik menghubungkan kotak surat ke Bot di halaman Bot. Lalu teruskan yang perlu dikerjakannya. Konfirmasi sekali alamat yang Anda pakai untuk menulis.",
+      },
+      meetingNotes: {
+        title: "Biar Bot mencatat panggilan",
+        body: "Kirim Bot ke panggilan Google Meet dari halamannya. Setelahnya Anda membaca ringkasan dan keputusan, dan menaruh tugas di papan.",
+      },
+      fileVersions: {
+        title: "Kembali ke file sebelumnya",
+        body: "Saat Bot menyerahkan file lagi, versi sebelumnya tetap ada. Buka file untuk membandingkan atau mengembalikan satu.",
+      },
+      mailStyle: {
+        title: "Bot bisa menulis email seperti Anda",
+        body: "Pilih email yang Anda kirim, dan Bot Anda belajar cara Anda menyapa, menjawab, dan menutup. Anda menentukan mana yang disimpan.",
+      },
+      nameThings: {
+        title: "Tunjuk topik, tugas, atau file dengan @",
+        body: "Ketik @ di chat Bot dan pilih yang Anda maksud. Bot lalu membaca persis yang itu.",
+      },
+      decideAlone: {
+        title: "Pilih sejauh mana Bot memutuskan sendiri",
+        body: "Atur Terbimbing, Standar, atau Mandiri untuk seluruh perusahaan, sebuah tim, atau satu Bot. Pesan Bot Terbimbing ke pihak luar menunggu Anda sebagai draf.",
+      },
+      sendsOutside: {
+        title: "Bot sekarang mengirim ke pihak luar",
+        body: "Jika seseorang di perusahaan berdiri di belakang pekerjaannya, pesan Bot terkirim dan dicatat di Keputusan. Pekerjaan yang dimulai oleh pesan dari luar tetap menunggu sebagai draf. Pemilik bisa menahan semua pesan di Kebijakan operasional.",
+      },
+      peopleRights: {
+        title: "Beri orang persis yang mereka perlukan",
+        body: "Pemilik menjangkau setiap Bot, tetapi tidak percakapan pribadi orang lain. Anggota bisa diizinkan membuat Bot, memakai folder kerja, mengatur anggaran, atau mengundang orang, masing-masing tersendiri.",
+      },
+      freshData: {
+        title: "Data lama tidak lagi luput",
+        body: "Catat data yang diandalkan perusahaan Anda, Bot yang mengurusnya, dan seberapa lama boleh berumur. Jika sudah terlalu lama, Bot itu diberi tugas memperbaruinya.",
+      },
+      routineChecked: {
+        title: "Bot bisa memeriksa hasil rutinitas",
+        body: "Pilih Bot yang membaca setiap hasil rutinitas dan meminta perbaikan. Setelah dua perbaikan, orang yang memutuskan. Rutinitas yang gagal diberikan ke Bot di atasnya.",
+      },
+      signInCode: {
+        title: "Kode setelah kata sandi",
+        body: "Tambahkan aplikasi autentikator di Login dan keamanan. Masuk dengan kata sandi lalu juga meminta kodenya.",
+      },
+      ownLayout: {
+        title: "Atur chat sesuka Anda",
+        body: "Sembunyikan kedua bilah samping, sematkan chat di atas daftar, dan pilih selebar apa pesan. Perangkat Anda yang lain mengikuti.",
+      },
+      menuBarPanel: {
+        title: "Bot Anda di bilah menu Mac",
+        body: "Ikon bilah menu aplikasi desktop membuka panel berisi ruang kerja Anda, Bot-botnya, dan chat cepat.",
+      },
       makingBot: {
         title: "Lihat Bot baru disiapkan",
         body: "Saat Hermes menyiapkan Bot baru, halamannya menampilkan setiap langkah yang selesai. Anda bisa meninggalkan halaman itu, Bot tetap dibuat.",

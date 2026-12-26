@@ -1,0 +1,56 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "Ultime novità",
+  intro: "Cosa hanno fatto i tuoi Bot, e quando.",
+  views: "Cosa mostrare",
+  worked: {
+    title: "Chi ha lavorato e quando",
+    period: "Periodo",
+    day: "24 ore",
+    week: "7 giorni",
+    waits: "Ti aspetta",
+    waiting: "Ti aspetta",
+    busy: "Occupato",
+    busyNote:
+      "“Occupato” è un lavoro che non puoi aprire, per esempio la chat di un’altra persona.",
+    runs: "{{name}}, {{count}} volte",
+    several_one: "Un lavoro",
+    several_many: "{{count}} di lavori",
+    several_other: "{{count}} lavori",
+    kinds: {
+      cards: "Attività",
+      routines: "Routine",
+      chats: "Chat",
+      busy: "Occupato",
+    },
+    empty: "Nessun Bot ha lavorato in questo periodo.",
+    loadFailed: "Impossibile caricare chi ha lavorato e quando al momento.",
+  },
+  between: {
+    title: "Tra Bot",
+    intro_one: "Cosa si sono chiesti i tuoi Bot nell’ultimo giorno.",
+    intro_many: "Cosa si sono chiesti i tuoi Bot negli ultimi {{count}} di giorni.",
+    intro_other: "Cosa si sono chiesti i tuoi Bot negli ultimi {{count}} giorni.",
+    empty: "Di recente nessun Bot ha chiesto qualcosa a un altro.",
+    loadFailed: "Impossibile caricare al momento cosa si sono chiesti i tuoi Bot.",
+    unread: "Impossibile leggere al momento: {{names}}. Qualcosa potrebbe mancare.",
+    earlier: "Mostra precedenti",
+    forCard: "Per “{{title}}”",
+    answer: "Risposta di {{name}}",
+    why: "Perché non c’è risposta",
+    line: {
+      answered: "{{from}} ha chiesto a {{to}}",
+      waiting: "{{from}} aspetta {{to}}",
+      elsewhere: "{{from}} ha chiesto a {{to}}",
+      failed: "{{from}} non ha avuto risposta da {{to}}",
+      told: "{{from}} ha scritto a {{to}}",
+    },
+    note: {
+      waiting: "Ancora nessuna risposta.",
+      elsewhere: "La risposta è arrivata più tardi, nella chat di {{to}}.",
+      failed: "La domanda si è chiusa senza risposta.",
+      told: "Non è stata chiesta una risposta.",
+    },
+  },
+};

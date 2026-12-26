@@ -8,6 +8,12 @@ export const auth: Translated = {
   ownerTitle: "Siapkan Novogent",
   ownerIntro:
     "Anda orang pertama di sini. Anda bisa mengelola ruang kerja ini dan mengundang orang lain.",
+  dataMissing:
+    "Jika Novogent ini sudah punya perusahaan, berhenti di sini: datanya tidak tersambung ke server ini.",
+  dataMissingCheck:
+    "Kalau begitu, jangan buat akun di sini. Sambungkan lagi volume atau folder yang menyimpan data perusahaan di /opt/data, lalu mulai ulang Novogent. Perusahaan Anda akan kembali seperti semula. Jika ini Novogent baru, lanjutkan di bawah.",
+  dataLost:
+    "Server ini tidak menyimpan datanya. Semua isinya hilang saat server diperbarui atau diganti. Sambungkan volume bernama atau folder di /opt/data sebelum membuat akun.",
   ownerCode: "Kode penyiapan",
   ownerCodeHint: "Kode yang muncul di akhir instalasi, atau NOVOGENT_OWNER_CODE di container.",
   ownerCodeMissing: "Masukkan kode penyiapan",
@@ -31,5 +37,19 @@ export const auth: Translated = {
   createAccountWithPassword: "Buat akun dengan kata sandi",
   usePasswordInstead: "Pakai kata sandi saja",
   usePasskeyInstead: "Pakai kunci sandi saja",
+  code: {
+    title: "Masukkan kode Anda",
+    body: "Buka aplikasi autentikator, lalu masukkan enam angka yang ditampilkan untuk ruang kerja ini.",
+    label: "Kode enam angka",
+    backupTitle: "Masukkan kode cadangan",
+    backupBody:
+      "Pakai salah satu kode yang Anda simpan saat mengaktifkan aplikasi. Setiap kode hanya berlaku sekali.",
+    backupLabel: "Kode cadangan",
+    useBackup: "Pakai kode cadangan",
+    useApp: "Pakai aplikasi autentikator",
+    trust: "Jangan minta kode di perangkat ini selama 30 hari",
+    submit: "Lanjutkan",
+    checking: "Memeriksa…",
+  },
   passkeyNotHere: "Kunci sandi tidak berfungsi di alamat ini, jadi akun ini memakai kata sandi.",
 };

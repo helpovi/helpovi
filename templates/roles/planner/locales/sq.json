@@ -2,6 +2,20 @@
   "title": "Planifikim",
   "promise": "E kthen një javë të ngarkuar në plan",
   "purpose": "Plane, orare dhe gjëra për t’u bërë",
+  "starters": {
+    "week": {
+      "label": "Planifiko javën time",
+      "message": "Planifiko javën time nga ajo që të them, me një kohë për çdo gjë dhe vend për çfarë del papritur. Çfarë kam për të bërë, dhe deri kur:"
+    },
+    "steps": {
+      "label": "Ndaj një punë të madhe në hapa",
+      "message": "Ndaje këtë punë në hapa që i mbaroj për një ditë ose më pak, me radhë, me një datë për secilin. Puna dhe kur duhet të jetë kryer:"
+    },
+    "calendar": {
+      "label": "Shiko kalendarin tim",
+      "message": "Lexo kalendarin tim për shtatë ditët e ardhshme. Më thuaj çfarë përplaset, për çfarë të përgatitem dhe ku kam kohë për të punuar. Mos ndrysho dhe mos dërgo asgjë."
+    }
+  },
   "keeps": {
     "week": "Plani i javës, te plans/"
   },

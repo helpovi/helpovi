@@ -74,6 +74,8 @@ export const messaging: Translated = {
     home: "Chat utama",
     homeNote: "Hermes mengirim hasil rutinitas ke sini.",
     guide: "Panduan penyiapan {{platform}}",
+    dropsAllMail:
+      "Belum ada email yang sampai ke {{name}}. Bot ini tidak bisa tahu siapa pengirim sebenarnya sebelum melihat beberapa. Kirim setidaknya tiga email dari dua penyedia email berbeda, lalu tekan “Periksa”. Jika pesan ini tetap ada, isi “{{setting}}” di Pengaturan seperti dijelaskan panduan penyiapan.",
     settings: "Pengaturan",
     settingsNote:
       "Hermes menyimpan ini hanya untuk Bot ini. Kunci yang sudah disimpan tidak pernah ditampilkan lagi.",
@@ -166,6 +168,8 @@ export const messaging: Translated = {
       "Terhubung. Hanya orang yang sudah ditentukan saat penyiapan yang bisa mengirim pesan ke {{name}}.",
     paired: "Terhubung. Orang yang Anda izinkan bisa mengirim pesan ke {{name}}.",
     nobody: "Terhubung, tetapi belum ada yang bisa mengirim pesan. Izinkan seseorang di bawah.",
+    senders_unknown:
+      "Terhubung, tetapi belum ada email yang sampai ke {{name}}, karena Bot ini tidak bisa tahu siapa pengirim sebenarnya. Kirim beberapa dari dua penyedia email berbeda, lalu periksa lagi.",
     connected: "Terhubung.",
     off: "Nonaktif.",
     incomplete: "Penyiapan belum selesai.",
@@ -325,6 +329,31 @@ export const messaging: Translated = {
       "Jika diizinkan, {{person}} juga bisa chat dengan {{name}}. Setelah itu, catatan Bot dan pencarian di chat sebelumnya nonaktif untuk semua orang.",
     notKeptApart:
       "Belum ada yang diizinkan. Komputer tempat {{name}} berjalan belum mengonfirmasi pengaturan yang melindungi chat Anda. Tunggu sebentar, lalu coba lagi.",
+  },
+  chats: {
+    title: "Percakapan di tempat lain",
+    intro:
+      "Yang ditulis orang kepada {{name}} di aplikasi pesan. Baca di sini, jawab di aplikasinya.",
+    empty: "Belum ada yang menulis kepada {{name}} di aplikasi pesan.",
+    failed: "Gagal memuat percakapan. Pastikan komputer {{name}} menyala, lalu coba lagi.",
+    search: "Cari di percakapan ini",
+    searchFailed: "Gagal mencari percakapan. Pastikan komputer {{name}} menyala, lalu coba lagi.",
+    noMatch: "Tidak ada percakapan yang memuat kata-kata ini.",
+    older: "Tampilkan percakapan sebelumnya",
+    group: "Grup di {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_other: "{{count}} percakapan pribadi di {{platform}}",
+    closedWhy: "Penulisnya punya akun di sini, jadi hanya dia yang bisa membacanya.",
+    with: "{{platform}}, dengan {{name}}",
+    messages: "Pesan",
+    readFailed: "Gagal memuat percakapan ini. Pastikan komputer {{name}} menyala, lalu coba lagi.",
+    gone: "Sudah tidak disimpan",
+    goneBody: "Percakapan ini dihapus di komputer Bot.",
+    refused: "Percakapan ini bukan untuk Anda baca.",
+    answerThere: "Percakapan ini berlangsung di {{platform}}. Jawab di sana.",
+    onlyRead: "Percakapan ini berlangsung di {{platform}}. Di sini hanya bisa dibaca.",
+    mine: "Hanya Anda yang bisa membacanya di sini.",
+    open: "Buka {{platform}}",
   },
   person: {
     telegram: "Pengguna Telegram {{id}}",

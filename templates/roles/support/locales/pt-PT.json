@@ -2,6 +2,20 @@
   "title": "Apoio ao cliente",
   "promise": "Responde aos clientes com simpatia e rapidez",
   "purpose": "Perguntas e problemas dos clientes",
+  "starters": {
+    "answer": {
+      "label": "Responder a um cliente",
+      "message": "Faz o rascunho de uma resposta a esta mensagem de um cliente, amável e curta, e diz-me do que não tinhas certeza:"
+    },
+    "waiting": {
+      "label": "Quem espera por nós?",
+      "message": "Lista os clientes que esperam uma resposta, começando pelo que espera há mais tempo, com o que cada um precisa e quem pode responder."
+    },
+    "topics": {
+      "label": "O que perguntam mais?",
+      "message": "Analisa as perguntas recentes dos clientes e lista as cinco mais frequentes, com uma resposta que possamos reutilizar para cada uma."
+    }
+  },
   "keeps": {
     "questions": "As perguntas dos clientes, da chegada à resolução, em records/tickets",
     "answers": "As respostas que os clientes recebem, em company/answers.md"

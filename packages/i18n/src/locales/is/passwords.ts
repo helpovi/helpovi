@@ -82,6 +82,27 @@ export const passwords: Translated = {
     not_found: "Það var búið að fjarlægja þetta.",
     failed: "Ekki tókst að vista þetta. Reyndu aftur.",
   },
+  signIns: {
+    title: "Innskráð á",
+    note: "Vefsvæðin þar sem {{name}} er innskráður í vafranum sínum. Útskráning hér lýkur ekki innskráningum annars staðar og reikningurinn stendur áfram. Notaðu stillingar vefsvæðisins til að ljúka þeim líka.",
+    empty:
+      "Engin vefsvæði enn. Vefsvæði birtist hér þegar {{name}} skráir sig inn með vistaðri innskráningu eða þegar þú skráir inn fyrir Bottann á tölvu hans.",
+    loadError: "Ekki tókst að lesa hvar Bottinn er innskráður.",
+    by: {
+      login: "Síðan {{day}}, með vistaðri innskráningu",
+      person: "Síðan {{day}}, manneskja skráði inn á tölvu hans",
+    },
+    waiting: "Ekki enn skráð út. Það gerist áður en Bottinn opnar næst síðu.",
+    signOut: "Skrá út",
+    signOutOf: "Skrá út: {{site}}",
+    ask: "Ekki er hægt að afturkalla útskráningu. Bottinn þarf að skrá sig inn aftur til að nota þetta vefsvæði.",
+    along: "Þessi fylgja með: {{sites}}.",
+    alongMore_one: "Þessi fylgja með: {{sites}} og {{count}} til viðbótar.",
+    alongMore_other: "Þessi fylgja með: {{sites}} og {{count}} til viðbótar.",
+    ended: "Skráð út: {{site}}.",
+    willEnd: "Ekki enn skráð út: {{site}}. Það gerist áður en Bottinn opnar næst síðu.",
+    failed: "Ekki tókst að skrá út. Reyndu aftur.",
+  },
   keys: {
     title: "Lyklar",
     note: "Hér eru lyklarnir sem {{name}} notar fyrir tengingar og þjónustur, ásamt lyklum sem þú bætir við fyrir skipanir. Novogent sýnir aldrei sjálfan lykilinn.",

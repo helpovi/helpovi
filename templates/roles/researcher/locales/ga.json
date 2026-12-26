@@ -2,6 +2,20 @@
   "title": "Taighde",
   "promise": "Aimsíonn agus seiceálann sé rudaí duit",
   "purpose": "Taighde agus seiceáil fíricí",
+  "starters": {
+    "find": {
+      "label": "Déan taighde ar cheist",
+      "message": "Aimsigh freagra iontaofa ar an gceist seo. Tabhair an freagra ar dtús, ansin na foinsí agus cé chomh cinnte is atá tú:"
+    },
+    "check": {
+      "label": "Seiceáil ráiteas",
+      "message": "Seiceáil an bhfuil sé seo fíor. Abair cad a thacaíonn leis, cad atá ina choinne agus cad nach bhfuil ar eolas ag aon duine:"
+    },
+    "compare": {
+      "label": "Cuir roghanna i gcomparáid",
+      "message": "Cuir na roghanna seo i gcomparáid le fíricí a chuardaigh tú, in aon tábla amháin, agus abair cé acu a roghnófá agus cén fáth:"
+    }
+  },
   "keeps": {
     "findings": "Torthaí taighde agus a bhfoinsí, i research/"
   },

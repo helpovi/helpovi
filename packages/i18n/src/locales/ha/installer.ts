@@ -124,6 +124,8 @@ export const installer: Translated = {
     root: "Ana aiki a matsayin root. Asusun kwamfuta na yau da kullum ya fi aminci ga Bots.",
     tools: "An samu: {{tools}}",
     hermesNone: "Babu Hermes a wannan kwamfutar",
+    hermesWsl:
+      "An girka Hermes a cikin Linux na wannan kwamfutar (WSL): {{path}}. Novogent na buƙatar ɗaya a kan Windows kansa. Don kawo agents nasa, ku gudanar da hermes backup a Linux, kuma idan an girka Hermes a Windows, ku gudanar da hermes import a can da fayil ɗin da ya ƙirƙira.",
     hermesBroken: "ba ya aiki: {{error}}",
     hermesMethod: "an girka shi da {{method}} a {{dir}}",
     hermesOld: "ya fi {{min}} tsufa, Hermes mafi tsufa da Novogent ke aiki da shi",
@@ -153,6 +155,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} ya fi {{min}} tsufa. Me za a yi?",
     update: "Sabunta wannan Hermes",
     install: "Girka sabon Hermes da shirin girkawarsa na hukuma",
+    folder: "Yana cikin wata folda",
+    folderQuestion: "A wace folda Hermes ɗinku yake?",
+    folderEmpty: "Babu Hermes a wannan foldar. Ku zaɓi wadda ke ɗauke da config.yaml na Hermes.",
+    folderTaken:
+      "Wannan foldar ta wani Novogent ce da aka girka a wannan kwamfutar. Ku zaɓi wata folda.",
+    folderNoProgram:
+      "Wannan foldar na ɗauke da agents na Hermes, amma babu manhajar da ke gudanar da su. Ku zaɓi wata folda. Don riƙe waɗannan agents ɗin, ku soke, ku sake farawa, ku girka sabon Hermes, sannan ku ba da sunan wannan foldar idan an tambaye ku inda Bots ke zama.",
     stop: "Tsaya a nan",
     stopHint: "Ku girka Hermes da kanku, sannan ku sake gudanar da wannan",
     missingQuestion:
@@ -168,6 +177,11 @@ export const installer: Translated = {
     updateFailed: "Sabunta Hermes ya ƙare da lambar {{code}}.",
     installing: "Ana gudanar da shirin girka Hermes ({{url}})",
     installFailed: "Shirin girka Hermes ya ƙare da lambar {{code}}.",
+    installerChanged:
+      "Mai girka Hermes da aka sauke ba shi ne Novogent ke tsammani ba ({{url}}). Ba a gudanar da komai ba.",
+    installerUnreachable:
+      "An kasa sauke mai girka Hermes ({{url}}). Ba a gudanar da komai ba. Ku duba intanet ta wannan kwamfutar.",
+    retry: "Sake gwadawa",
     installed: "An girka Hermes",
     notSettled:
       "An girka kuma an sabunta, amma har yanzu babu Hermes da Novogent zai iya amfani da shi. Ku duba novogent doctor.",
@@ -185,6 +199,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}; agent {{count}} da ke ciki zai zama Bot",
     existingHint_other: "{{path}}; agents {{count}} da ke ciki za su zama Bots",
     existingNew: "{{path}}, za a ƙirƙira ta yanzu",
+    folder: "A cikin Hermes da ke wata folda",
     sharedGateway: "Gateway ɗin Hermes ɗinku na aiki; Novogent ma zai yi amfani da shi.",
   },
   workspace: {
@@ -544,6 +559,7 @@ export const installer: Translated = {
       off: "Kwafin ajiya ba shi da mabuɗin dawo da bayanai tukuna.",
       notInstalled: "Ba a girka Novogent a nan ba.",
       busy: "Ana cikin yin wani kwafin ajiya ko dawo da bayanai.",
+      changed: "Bots na aiki yayin da ake yin kwafin ajiya. Ku sake gwadawa idan sun gama.",
       hermes: "Hermes ya kasa yin kwafin ajiyar kansa.",
       database: "An kasa karanta rumbun bayanan Novogent.",
       archive: "An kasa rubuta fayil ɗin kwafin ajiyar. Ku duba sararin faifan da ya rage.",
@@ -554,6 +570,10 @@ export const installer: Translated = {
     missingMemory:
       "Rumbun bayanan ƙwaƙwalwa bai shiga wannan kwafin ajiyar ba: Honcho ɗinta ba ya aiki a lokacin.",
     missingHermesFiles: "Hermes ya bar wasu fayiloli a ɓangarensa; sauran na cikin kwafin ajiyar.",
+    missingMemoryElsewhere:
+      "Rumbun bayanai na ƙwaƙwalwa ba ya cikin wannan kwafin ajiya: sabis ɗinta na aiki dabam da Novogent. Ku yi kwafin ajiyarsa a inda yake aiki.",
+    otherUser:
+      "Dole wannan umarnin ya gudana a matsayin user da Novogent ke aiki da shi, in ba haka ba zai bar fayilolin da Novogent ba zai iya karantawa ba. A container, ku ƙara --user hermes nan da nan bayan docker exec ko docker compose exec.",
     folderFailed: "An kasa kwafawa zuwa foldar kwafin ajiya.",
     s3Failed: "An kasa ɗorawa a ma’ajiya.",
   },
@@ -567,6 +587,14 @@ export const installer: Translated = {
     opened: "An buɗe kwafin ajiyar {{date}}",
     wrongKey: "Wannan mabuɗin bai buɗe kwafin ajiyar ba.",
     notABackup: "Wannan fayil ɗin ba kwafin ajiyar Novogent ba ne, ko kuma ya lalace.",
+    otherVersion:
+      "Wata sigar Novogent ko Hermes ce ta yi wannan kwafin ajiya, don haka ba a canza komai ba. Ku dawo da shi da sigar da ta yi shi, ku sabunta bayan haka.",
+    otherAccess:
+      "Wannan Novogent na da asusai tuni, kuma sun bambanta da na cikin kwafin ajiya, don haka ba a canza komai ba. Ku dawo da kwafin ajiya a sabon Novogent da babu komai a ciki kafin kowa ya ƙirƙiri asusu a can.",
+    nextStart:
+      "An duba kwafin ajiya kuma ya shirya. Novogent zai tsaya yanzu, ya saka shi a wurinsa idan container ɗinsa ya sake farawa. Idan container bai fara da kansa cikin minti ɗaya ba, ku fara shi. Log ɗinsa zai faɗi lokacin da aka gama dawowa.",
+    nextStartUndo:
+      "Don warware shi daga baya, ku dawo da {{file}} da mabuɗin dawo da bayanai iri ɗaya.",
     summaryTitle: "Abin da ke cikin kwafin ajiyar",
     summary: "An yi shi a {{date}} da Novogent {{novogent}} da Hermes {{hermes}}.",
     summaryMemory: "Akwai rumbun bayanan ƙwaƙwalwa a ciki.",
@@ -595,6 +623,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Wannan sigar ba za ta iya karanta ID na Bots na wurin aikin ba. Ku dawo da sigar baya tare da rumbun bayananta da foldojin aikinta.",
+    newerData:
+      "Ba a canza komai ba. Sigar da kuke amfani da ita yanzu ta canza rumbun bayanai, don haka sigar baya ba za ta iya buɗe shi ba.",
+    savedData:
+      "Rumbun bayanai kamar yadda yake kafin wannan sabuntawar yana {{saved}}. Don komawa gare shi, ku gudanar da novogent stop, ku matsar da {{file}} da fayilolin da ke gefensa masu ƙarewa da -wal, -shm da -journal zuwa wata folda, ku kwafa rumbun da aka ajiye zuwa {{file}}, sannan ku sake gudanar da novogent rollback. Abin da aka rubuta a Novogent tun sabuntawar zai ɓace.",
     none: "Babu wata sigar baya da za a koma.",
     done: "An koma {{folder}}.",
   },

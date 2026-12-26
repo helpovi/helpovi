@@ -74,6 +74,8 @@ export const messaging: Translated = {
     home: "Aðalspjall",
     homeNote: "Hermes sendir niðurstöður rútína hingað.",
     guide: "Leiðbeiningar um uppsetningu: {{platform}}",
+    dropsAllMail:
+      "Enginn póstur berst {{name}} enn. Ekki er hægt að vita hver sendi póst í raun fyrr en nokkrir hafa sést. Sendu minnst þrjá pósta frá tveimur ólíkum póstþjónustum og ýttu svo á „Athuga“. Ef þessi skilaboð hverfa ekki skaltu fylla út „{{setting}}“ í Stillingum eins og uppsetningarleiðbeiningarnar lýsa.",
     settings: "Stillingar",
     settingsNote:
       "Hermes geymir þetta aðeins fyrir þennan Botta. Vistaður lykill er aldrei sýndur aftur.",
@@ -166,6 +168,8 @@ export const messaging: Translated = {
     listed: "Tengt. Aðeins þau sem þetta var sett upp fyrir geta skrifað Bottanum {{name}}.",
     paired: "Tengt. Fólk sem þú leyfir getur skrifað Bottanum {{name}}.",
     nobody: "Tengt, en enginn kemst í gegn enn. Leyfðu einhverjum hér að neðan.",
+    senders_unknown:
+      "Tengt, en enginn póstur berst {{name}} enn því ekki er hægt að vita hver sendi póst í raun. Sendu nokkra pósta frá tveimur ólíkum póstþjónustum og athugaðu svo aftur.",
     connected: "Tengt.",
     off: "Slökkt er á þessu.",
     incomplete: "Uppsetningunni er ekki lokið.",
@@ -325,6 +329,35 @@ export const messaging: Translated = {
       "Ef þú leyfir það talar {{person}} líka við Bottann {{name}}. Þá slokknar hjá öllum á minnispunktum Bottans og leit hans í eldri samtölum.",
     notKeptApart:
       "Engum var hleypt inn. Tölvan sem {{name}} keyrir á staðfesti ekki stillingarnar sem vernda samtölin þín. Reyndu aftur eftir mínútu.",
+  },
+  chats: {
+    title: "Samtöl annars staðar",
+    intro:
+      "Það sem fólk skrifar Bottanum {{name}} í skilaboðaforritum. Lestu það hér og svaraðu í forritinu.",
+    empty: "Enginn hefur enn skrifað Bottanum {{name}} í skilaboðaforriti.",
+    failed:
+      "Ekki tókst að sækja samtölin. Athugaðu hvort kveikt sé á tölvu Bottans {{name}} og reyndu aftur.",
+    search: "Leita í þessum samtölum",
+    searchFailed:
+      "Ekki tókst að leita í samtölunum. Athugaðu hvort kveikt sé á tölvu Bottans {{name}} og reyndu aftur.",
+    noMatch: "Ekkert samtal inniheldur þessi orð.",
+    older: "Sýna eldri samtöl",
+    group: "Hópur á {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} einkasamtal á {{platform}}",
+    closed_other: "{{count}} einkasamtöl á {{platform}}",
+    closedWhy: "Sá sem skrifar á reikning hér, svo aðeins viðkomandi getur lesið það.",
+    with: "{{platform}}, með {{name}}",
+    messages: "Skilaboð",
+    readFailed:
+      "Ekki tókst að sækja samtalið. Athugaðu hvort kveikt sé á tölvu Bottans {{name}} og reyndu aftur.",
+    gone: "Ekki geymt lengur",
+    goneBody: "Þessu samtali var eytt af tölvu Bottans.",
+    refused: "Þú mátt ekki lesa þetta samtal.",
+    answerThere: "Þetta samtal fer fram í {{platform}}. Svaraðu þar.",
+    onlyRead: "Þetta samtal fer fram í {{platform}}. Hér getur þú aðeins lesið það.",
+    mine: "Aðeins þú getur lesið það hér.",
+    open: "Opna {{platform}}",
   },
   person: {
     telegram: "Telegram-notandi {{id}}",

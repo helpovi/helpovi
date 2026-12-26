@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "ניסיון נוסף",
+  copyFailed: "ההעתקה נכשלה. סמנו והעתיקו בעצמכם.",
   loadFailed: "חלק מהדף לא נטען.",
+  refreshFailed: "הרענון נכשל. ייתכן שמה שמוצג לא מעודכן.",
+  ownerOnly: "רק הבעלים יכולים לפתוח את זה. פנו לאחד מהם אם צריך.",
   loading: "טוען…",
   refreshing: "טוען את הדף מחדש…",
   back: "חזרה",

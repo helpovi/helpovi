@@ -286,6 +286,7 @@ export const abilities: Translated = {
     loadFailed: "يتعذّر تحميل الأدوات حاليًا.",
     empty: "لا توجد أدوات لعرضها.",
     needsSetup: "تحتاج إلى إعداد خدمة أولًا",
+    blocked: "لا يعمل على كمبيوتر هذا البوت بعد",
     setUp: "إعداد",
     setUpInModels: "الإعداد من صفحة النماذج",
     ownerOnly: "لا يفعّل هذه الأداة إلا من أعدّ Novogent، لأنها تثبّت برنامجًا على الخادم.",

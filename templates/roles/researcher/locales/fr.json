@@ -2,6 +2,20 @@
   "title": "Recherche",
   "promise": "Trouve et vérifie pour vous",
   "purpose": "Recherche et vérification des faits",
+  "starters": {
+    "find": {
+      "label": "Chercher la réponse à une question",
+      "message": "Trouve une réponse solide à cette question. Donne d’abord la réponse, puis les sources et ton degré de certitude :"
+    },
+    "check": {
+      "label": "Vérifier une affirmation",
+      "message": "Vérifie si c’est vrai. Dis ce qui l’appuie, ce qui la contredit et ce que personne ne sait :"
+    },
+    "compare": {
+      "label": "Comparer des options",
+      "message": "Compare ces options avec des faits que tu as vérifiés, dans un seul tableau, et dis laquelle tu choisirais et pourquoi :"
+    }
+  },
   "keeps": {
     "findings": "Les résultats des recherches et leurs sources, dans research/"
   },

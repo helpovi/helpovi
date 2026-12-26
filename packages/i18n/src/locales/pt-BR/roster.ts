@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Carregando Bots…",
   unread: "novas mensagens",
+  markUnread: "Marcar como não lida",
+  unreadFailed: "Não foi possível marcar como não lida. Tente de novo.",
+  markedUnread: "marcada como não lida",
   more: "Mais opções para {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -30,6 +33,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} ajudantes trabalhando…",
     empty: "Nenhuma mensagem ainda",
     unreachable: "Este Bot não responde",
+    failed: "A última resposta não terminou",
+    carriesOn: "Limite atingido, continua às {{time}}",
   },
   doing: {
     web: "Pesquisando na web…",
@@ -57,6 +62,10 @@ export const roster: Translated = {
     groupNamed: "Escrevendo no grupo “{{title}}”…",
     chat: "Conversando em outro app…",
     chatOn: "Conversando no {{app}}…",
+    topic: "Trabalhando em um tópico…",
+    topicNamed: "Trabalhando no tópico “{{title}}”…",
+    topicWaits: "Esperando você em um tópico",
+    topicWaitsNamed: "Esperando você no tópico “{{title}}”",
     waitingThere: "Esperando uma resposta por lá",
   },
   app: {
@@ -110,6 +119,8 @@ export const roster: Translated = {
     failed: "Não foi possível salvar sua escolha. Tente de novo.",
   },
   menu: {
+    pin: "Fixar",
+    unpin: "Desafixar",
     home: "Abrir na minha tela inicial",
     leaveHome: "Não abrir na minha tela inicial",
     edit: "Editar",
@@ -132,6 +143,8 @@ export const roster: Translated = {
     giveWork: "Escolha um Bot à esquerda ou escreva o trabalho aqui, e {{name}} distribui.",
     yours: "O que {{name}} deve fazer?",
     writeHere: "Escolha outro Bot à esquerda ou escreva para {{name}} aqui.",
+    giveWorkAlone: "Escreva o trabalho aqui e {{name}} distribui.",
+    writeAlone: "Escreva para {{name}} aqui.",
     placeholder: "Passe uma tarefa para {{name}} ou pergunte algo…",
     waiting: "Esperando você",
     openForYou: "Abrir Para você",

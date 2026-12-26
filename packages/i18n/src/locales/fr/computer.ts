@@ -168,7 +168,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Un conteneur Docker",
-        hint: "Les commandes s’exécutent dans leur propre conteneur, où les fichiers sont conservés. Le serveur reste hors d’atteinte.",
+        hint: "Les commandes s’exécutent dans leur propre conteneur, avec un espace de travail qui dure. Les étapes dans son navigateur s’exécutent toujours sur le serveur.",
       },
       modal: {
         label: "Une sandbox cloud Modal",

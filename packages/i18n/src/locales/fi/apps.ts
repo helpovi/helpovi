@@ -59,6 +59,11 @@ export const apps: Translated = {
     title: "Versiot",
     pick: "Versiot: {{app}}",
     newest: "Uusin, {{when}}",
+    newer:
+      "Uusi versio on valmis. Tämä sivu ei enää tallenna mitään, ja kirjoittamasi teksti katoaa, kun uusi avautuu. Kopioi se ensin, jos tarvitset sitä.",
+    openNewer: "Avaa uusi versio",
+    changed: "Sovelluksesta {{app}} on uusi versio.",
+    undo: "Kumoa",
     earlier: "Aiempi versio. Se näyttää tämänhetkiset tietueet eikä muuta mitään.",
     restore: "Palaa tähän versioon",
     showNewest: "Näytä uusin",
@@ -134,6 +139,7 @@ export const apps: Translated = {
     noBackend: "Ei ole",
   },
   problems: {
+    loadError: "Sovelluksen virheitä ei voitu ladata.",
     title: "Mikä meni vikaan",
     none: "Tässä versiossa mikään ei ole mennyt vikaan.",
     error_one: "Sivu epäonnistui kerran: {{when}}",

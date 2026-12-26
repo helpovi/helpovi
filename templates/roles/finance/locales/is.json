@@ -2,6 +2,20 @@
   "title": "Fjármál",
   "promise": "Veit hvað er ógreitt og hvenær",
   "purpose": "Sölureikningar, gjöld og lausafé",
+  "starters": {
+    "owed": {
+      "label": "Hver skuldar okkur?",
+      "message": "Teldu upp alla reikninga sem við bíðum enn eftir greiðslu á: viðskiptavin, upphæð, gjalddaga og hve marga daga hann er fram yfir. Segðu mér svo hverja þrjá á að ganga eftir fyrst."
+    },
+    "invoice": {
+      "label": "Semja reikning",
+      "message": "Semdu drög að reikningi út frá því sem ég segi. Viðskiptavinurinn, verkið og upphæðin:"
+    },
+    "cash": {
+      "label": "Skoða sjóðstöðu næstu 30 daga",
+      "message": "Sýndu hvað kemur inn og hvað fer út næstu 30 daga, nefndu vikurnar sem líta þröngt út og segðu hvað þú myndir gera í þeim."
+    }
+  },
   "keeps": {
     "invoices": "Sölureikningar og það sem viðskiptavinir eiga eftir að greiða, í records/invoices",
     "bills": "Ógreiddir reikningar og gjalddagar þeirra, í records/bills",

@@ -2,6 +2,20 @@
   "title": "Finanse",
   "promise": "Wie, kto, ile i na kiedy ma zapłacić",
   "purpose": "Faktury, rachunki i gotówka",
+  "starters": {
+    "owed": {
+      "label": "Kto jest nam winien pieniądze?",
+      "message": "Wypisz każdą fakturę, na którą nadal czekamy: klient, kwota, termin i o ile dni jest opóźniona. Potem powiedz, o które trzy upomnieć się najpierw."
+    },
+    "invoice": {
+      "label": "Przygotuj fakturę",
+      "message": "Przygotuj fakturę z tego, co ci podam. Klient, praca i kwota:"
+    },
+    "cash": {
+      "label": "Sprawdź gotówkę na 30 dni",
+      "message": "Pokaż, co wpływa i co wychodzi w ciągu najbliższych 30 dni, wskaż tygodnie, które wyglądają ciasno, i powiedz, co z nimi zrobić."
+    }
+  },
   "keeps": {
     "invoices": "Faktury i należności od klientów, w records/invoices",
     "bills": "Rachunki i terminy ich płatności, w records/bills",

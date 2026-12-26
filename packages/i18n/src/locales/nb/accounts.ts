@@ -11,7 +11,7 @@ export const accounts: Translated = {
   defaultTitle: "Standardmodell",
   defaultNone: "Ingen ennå",
   defaultFooter:
-    "{{name}} bruker denne modellen, og nye Boter på denne datamaskinen starter med den. Du kan bytte modell for hver Bot på siden dens.",
+    "{{name}} bruker denne modellen. Nye Boter på denne datamaskinen starter også med den, og en Bot uten egen eller teamets modell følger den. Hver Bot kan bytte på sin egen side.",
   pickTitle: "Standardmodell",
   cancel: "Avbryt",
   saved: "{{model}} er nå standardmodellen",
@@ -36,6 +36,8 @@ export const accounts: Translated = {
     action: "Logg inn på nytt",
     row: "Innloggingen for {{account}} er utløpt",
     rowAnonymous: "Innloggingen er utløpt",
+    until: "Logget inn til {{date}}",
+    soon: "Denne innloggingen utløper {{date}}. Logg inn på nytt før den tid, så ingen Bot må stoppe.",
     card: "Innloggingen på {{service}} er utløpt. {{name}} kan ikke bruke tjenesten før noen logger inn på nytt.",
     sheet:
       "Innloggingen for {{account}} er utløpt. Botene kan ikke bruke {{name}} før noen logger inn på nytt.",

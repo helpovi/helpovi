@@ -84,6 +84,27 @@ export const passwords: Translated = {
     not_found: "Dit was al verwijderd.",
     failed: "Opslaan is niet gelukt. Probeer het opnieuw.",
   },
+  signIns: {
+    title: "Ingelogd bij",
+    note: "De websites waarop {{name}} in de eigen browser is ingelogd. Hier uitloggen beëindigt geen inlog elders en het account blijft. Wil je die ook beëindigen, gebruik dan de instellingen van de website zelf.",
+    empty:
+      "Nog geen websites. Er verschijnt er een als {{name}} inlogt met bewaarde inloggegevens, of als jij voor de Bot inlogt op de computer ervan.",
+    loadError: "Lezen waar de Bot is ingelogd is niet gelukt.",
+    by: {
+      login: "Sinds {{day}}, met bewaarde inloggegevens",
+      person: "Sinds {{day}}, door een persoon op de computer ervan",
+    },
+    waiting: "Nog niet uitgelogd. Dat gebeurt voordat de Bot weer een pagina opent.",
+    signOut: "Uitloggen",
+    signOutOf: "Uitloggen bij {{site}}",
+    ask: "Uitloggen kan niet ongedaan worden gemaakt. De Bot moet opnieuw inloggen om deze site te gebruiken.",
+    along: "Deze gaan mee: {{sites}}.",
+    alongMore_one: "Deze gaan mee: {{sites}} en nog {{count}}.",
+    alongMore_other: "Deze gaan mee: {{sites}} en nog {{count}}.",
+    ended: "Uitgelogd bij {{site}}.",
+    willEnd: "Nog niet uitgelogd bij {{site}}. Dat gebeurt voordat de Bot weer een pagina opent.",
+    failed: "Uitloggen is niet gelukt. Probeer het opnieuw.",
+  },
   keys: {
     title: "Sleutels",
     note: "Hier staan de sleutels die {{name}} van koppelingen en diensten heeft gekregen, naast de sleutels die je zelf voor commando’s toevoegt. Novogent toont nooit de waarde van een sleutel.",

@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "ቦቶችን በመጫን ላይ…",
   unread: "አዲስ መልዕክቶች",
+  markUnread: "ያልተነበበ አድርግ",
+  unreadFailed: "ያልተነበበ ማድረግ አልተቻለም። እንደገና ይሞክሩ።",
+  markedUnread: "ያልተነበበ ተብሏል",
   more: "ለ{{name}} ተጨማሪ አማራጮች",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -29,6 +32,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} ረዳቶች በሥራ ላይ ናቸው…",
     empty: "እስካሁን ምንም መልዕክት የለም",
     unreachable: "ከዚህ ቦት ጋር መገናኘት አልተቻለም",
+    failed: "የመጨረሻው ምላሽ አልተጠናቀቀም",
+    carriesOn: "ገደቡ ላይ ተደርሷል፣ በ{{time}} ይቀጥላል",
   },
   doing: {
     web: "ድር ላይ በመፈለግ ላይ…",
@@ -56,6 +61,10 @@ export const roster: Translated = {
     groupNamed: "በ«{{title}}» ግሩፕ ውስጥ በመጻፍ ላይ…",
     chat: "በሌላ መተግበሪያ በመወያየት ላይ…",
     chatOn: "በ{{app}} በመወያየት ላይ…",
+    topic: "በአንድ ርዕስ ውስጥ በሥራ ላይ…",
+    topicNamed: "«{{title}}» በተባለው ርዕስ ውስጥ በሥራ ላይ…",
+    topicWaits: "በአንድ ርዕስ ውስጥ እርስዎን በመጠበቅ ላይ",
+    topicWaitsNamed: "«{{title}}» በተባለው ርዕስ ውስጥ እርስዎን በመጠበቅ ላይ",
     waitingThere: "እዚያ መልስ በመጠበቅ ላይ",
   },
   app: {
@@ -108,6 +117,8 @@ export const roster: Translated = {
     failed: "ምርጫዎን ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።",
   },
   menu: {
+    pin: "ሰካ",
+    unpin: "ንቀል",
     home: "በመነሻዬ ላይ ክፈት",
     leaveHome: "በመነሻዬ ላይ አትክፈት",
     edit: "አርትዕ",
@@ -130,6 +141,8 @@ export const roster: Translated = {
     giveWork: "በግራ በኩል ቦት ይምረጡ ወይም ሥራውን እዚህ ይጻፉና {{name}} ያከፋፍለዋል።",
     yours: "{{name}} ምን ይሥራ?",
     writeHere: "በግራ በኩል ሌላ ቦት ይምረጡ ወይም ለ{{name}} እዚህ ይጻፉ።",
+    giveWorkAlone: "ሥራውን እዚህ ይጻፉ፤ {{name}} ያከፋፍለዋል።",
+    writeAlone: "እዚህ ለ{{name}} ይጻፉ።",
     placeholder: "ለ{{name}} ሥራ ይስጡ ወይም ይጠይቁ…",
     waiting: "እርስዎን የሚጠብቁ",
     openForYou: "«ለእርስዎ» ገጽን ክፈት",

@@ -2,6 +2,20 @@
   "title": "Utafiti",
   "promise": "Hukutafutia mambo na kuyathibitisha",
   "purpose": "Utafiti na uthibitishaji wa taarifa",
+  "starters": {
+    "find": {
+      "label": "Tafiti swali",
+      "message": "Tafuta jibu la uhakika kwa swali hili. Toa jibu kwanza, kisha vyanzo na una uhakika kiasi gani:"
+    },
+    "check": {
+      "label": "Hakiki dai",
+      "message": "Angalia kama hili ni kweli. Sema nini kinaliunga mkono, nini kinalipinga na nini hakuna anayekijua:"
+    },
+    "compare": {
+      "label": "Linganisha machaguo",
+      "message": "Linganisha machaguo haya kwa taarifa ulizozitafuta, kwenye jedwali moja, useme ungechagua lipi na kwa nini:"
+    }
+  },
   "keeps": {
     "findings": "Matokeo ya utafiti na vyanzo vyake, kwenye research/"
   },

@@ -1,6 +1,9 @@
 {
   "retry": "514c6342",
+  "copyFailed": "c6d5e150",
   "loadFailed": "c451425a",
+  "refreshFailed": "a0ea7fab",
+  "ownerOnly": "194e2a3a",
   "loading": "9e84d6d7",
   "refreshing": "42625432",
   "back": "7ceade8f",

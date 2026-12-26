@@ -2,6 +2,20 @@
   "title": "Investigación",
   "promise": "Busca y comprueba información por ti",
   "purpose": "Investigación y verificación de datos",
+  "starters": {
+    "find": {
+      "label": "Investigar una pregunta",
+      "message": "Busca una respuesta sólida a esta pregunta. Da primero la respuesta y después las fuentes y qué tan seguro estás:"
+    },
+    "check": {
+      "label": "Comprobar una afirmación",
+      "message": "Comprueba si esto es cierto. Di qué lo apoya, qué va en contra y qué no sabe nadie:"
+    },
+    "compare": {
+      "label": "Comparar opciones",
+      "message": "Compara estas opciones con datos que hayas buscado, en una tabla, y di cuál elegirías y por qué:"
+    }
+  },
   "keeps": {
     "findings": "Los hallazgos y sus fuentes, en research/"
   },

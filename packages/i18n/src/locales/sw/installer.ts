@@ -126,6 +126,8 @@ export const installer: Translated = {
     root: "Inafanya kazi kama root. Akaunti ya kawaida ni salama zaidi kwa Bot.",
     tools: "Zilizopatikana: {{tools}}",
     hermesNone: "Hakuna Hermes kwenye kompyuta hii",
+    hermesWsl:
+      "Kuna Hermes iliyosakinishwa ndani ya Linux kwenye kompyuta hii (WSL): {{path}}. Novogent inahitaji iliyo kwenye Windows yenyewe. Ili kuleta mawakala wake, endesha hermes backup kwenye Linux, na Hermes ikishasakinishwa kwenye Windows, endesha hermes import huko kwa faili iliyotengenezwa.",
     hermesBroken: "haifanyi kazi: {{error}}",
     hermesMethod: "imesakinishwa kwa {{method}} kwenye {{dir}}",
     hermesOld: "ni ya zamani kuliko {{min}}, toleo la chini zaidi linalofanya kazi na Novogent",
@@ -155,6 +157,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} ni ya zamani kuliko {{min}}. Ungependa kufanya nini?",
     update: "Sasisha Hermes hii",
     install: "Sakinisha Hermes mpya kwa kisakinishi chake rasmi",
+    folder: "Iko kwenye folda nyingine",
+    folderQuestion: "Hermes yako iko kwenye folda ipi?",
+    folderEmpty: "Folda hii haina Hermes. Chagua iliyo na config.yaml ya Hermes.",
+    folderTaken:
+      "Folda hii ni ya Novogent iliyosakinishwa kwenye kompyuta hii. Chagua folda nyingine.",
+    folderNoProgram:
+      "Folda hii ina mawakala wa Hermes, lakini haina programu inayowaendesha. Chagua folda nyingine. Ili kubaki na mawakala hawa, ghairi, anza tena, sakinisha Hermes mpya, na utaje folda hii ukiulizwa Bot wanaishi wapi.",
     stop: "Simama hapa",
     stopHint: "Sakinisha Hermes mwenyewe, kisha ujaribu tena",
     missingQuestion:
@@ -170,6 +179,11 @@ export const installer: Translated = {
     updateFailed: "Kusasisha Hermes kumeisha kwa msimbo {{code}}.",
     installing: "Inaendesha kisakinishi cha Hermes ({{url}})",
     installFailed: "Kisakinishi cha Hermes kimeisha kwa msimbo {{code}}.",
+    installerChanged:
+      "Kisakinishi cha Hermes kilichopakuliwa si kile ambacho Novogent inatarajia ({{url}}). Hakuna kilichoendeshwa.",
+    installerUnreachable:
+      "Imeshindwa kupakua kisakinishi cha Hermes ({{url}}). Hakuna kilichoendeshwa. Angalia intaneti ya kompyuta hii.",
+    retry: "Jaribu tena",
     installed: "Hermes imesakinishwa",
     notSettled:
       "Hata baada ya kusakinisha na kusasisha, bado hakuna Hermes ambayo Novogent inaweza kutumia. Endesha novogent doctor ili uone sababu.",
@@ -187,6 +201,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}; wakala wake {{count}} atakuwa Bot",
     existingHint_other: "{{path}}; mawakala wake {{count}} watakuwa Bot",
     existingNew: "{{path}}, inaundwa sasa",
+    folder: "Kwenye Hermes iliyo kwenye folda nyingine",
     sharedGateway: "Gateway ya Hermes yako inafanya kazi. Novogent itaitumia pia.",
   },
   workspace: {
@@ -547,6 +562,7 @@ export const installer: Translated = {
       off: "Nakala rudufu bado hazina ufunguo wa kurejesha data.",
       notInstalled: "Novogent haijasakinishwa hapa.",
       busy: "Nakala rudufu nyingine inahifadhiwa au kurejeshwa sasa.",
+      changed: "Bot walikuwa kazini nakala rudufu ilipokuwa inatengenezwa. Jaribu tena wakimaliza.",
       hermes: "Hermes imeshindwa kuhifadhi nakala yake.",
       database: "Imeshindwa kusoma hifadhidata ya Novogent.",
       archive: "Imeshindwa kuandika faili ya nakala rudufu. Angalia nafasi iliyobaki kwenye diski.",
@@ -558,6 +574,10 @@ export const installer: Translated = {
       "Hifadhidata ya kumbukumbu haimo kwenye nakala rudufu hii: Honcho yake haikuwa ikifanya kazi.",
     missingHermesFiles:
       "Hermes iliacha baadhi ya faili kwenye sehemu yake; nyingine zote zimo kwenye nakala rudufu.",
+    missingMemoryElsewhere:
+      "Hifadhidata ya kumbukumbu haimo kwenye nakala rudufu hii: huduma yake inafanya kazi kando na Novogent. Hifadhi nakala yake pale inapofanya kazi.",
+    otherUser:
+      "Amri hii lazima iendeshwe na mtumiaji yuleyule anayeendesha Novogent, la sivyo itaacha faili ambazo Novogent haiwezi kuzisoma. Kwenye container, ongeza --user hermes mara tu baada ya docker exec au docker compose exec.",
     folderFailed: "Imeshindwa kunakili kwenye folda ya nakala rudufu.",
     s3Failed: "Imeshindwa kupakia kwenye hifadhi ya S3.",
   },
@@ -571,6 +591,13 @@ export const installer: Translated = {
     opened: "Imefungua nakala rudufu ya {{date}}",
     wrongKey: "Ufunguo huu wa kurejesha data haufungui nakala rudufu hii.",
     notABackup: "Faili hii si nakala rudufu ya Novogent, au imeharibika.",
+    otherVersion:
+      "Nakala rudufu hii ilitengenezwa na toleo lingine la Novogent au Hermes, kwa hiyo hakuna kilichobadilishwa. Irejeshe kwa toleo lililoitengeneza, kisha usasishe baada ya hapo.",
+    otherAccess:
+      "Novogent hii tayari ina akaunti, na zinatofautiana na zilizo kwenye nakala rudufu, kwa hiyo hakuna kilichobadilishwa. Rejesha nakala rudufu kwenye Novogent mpya na tupu kabla mtu yeyote hajafungua akaunti humo.",
+    nextStart:
+      "Nakala rudufu imekaguliwa na iko tayari. Novogent inasimama sasa na itaiweka mahali pake container yake ikianza tena. Container isipoanza yenyewe ndani ya dakika moja, ianzishe. Rekodi zake zitasema urejeshaji ukikamilika.",
+    nextStartUndo: "Ili kutendua baadaye, rejesha {{file}} kwa ufunguo uleule wa kurejesha data.",
     summaryTitle: "Vilivyomo kwenye nakala rudufu",
     summary: "Ilihifadhiwa {{date}} na Novogent {{novogent}}, pamoja na Hermes {{hermes}}.",
     summaryMemory: "Hifadhidata ya kumbukumbu imo.",
@@ -599,6 +626,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Toleo hili haliwezi kusoma ID za Bot za eneo la kazi. Rejesha toleo la awali pamoja na hifadhidata na folda zake za kazi.",
+    newerData:
+      "Hakuna kilichobadilishwa. Toleo unalotumia sasa limebadilisha hifadhidata, kwa hiyo toleo la awali haliwezi kuifungua.",
+    savedData:
+      "Hifadhidata kama ilivyokuwa kabla ya sasisho hilo iko {{saved}}. Ili kuirudia, endesha novogent stop, hamishia folda nyingine {{file}} na faili zilizo kando yake zinazoishia na -wal, -shm na -journal, nakili hifadhidata iliyohifadhiwa kwenye {{file}}, kisha uendeshe novogent rollback tena. Yaliyorekodiwa kwenye Novogent tangu sasisho hayatakuwepo.",
     none: "Hakuna toleo la awali la kurejesha.",
     done: "Imerudi kwenye {{folder}}.",
   },

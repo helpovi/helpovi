@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} želi mijenjati fajlove u jednom folderu",
     site: "{{name}} želi pristupiti adresi {{host}}",
     screen: "{{name}} želi koristiti svoj računar",
+    schedule: "{{name}} želi napraviti rutinu",
+    scheduleEdit: "{{name}} želi promijeniti rutinu",
     reason: "Zašto pita: {{reason}}",
     once: "Dozvoli",
     session: "Dozvoli za ovaj razgovor",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Dodaje Botu integraciju preko njene adrese",
+      },
+      mail: {
+        setUp: "Daje Botu njegovu e-mail adresu",
       },
       memory: {
         addLinkedSpace: "Povezuje prostor memorije s drugog računara",
@@ -129,6 +134,35 @@ export const asks: Translated = {
       "Ove postavke mijenjaju način na koji Botovi ovdje rade. Zamolite vlasnika da otvori ovaj razgovor.",
     failed: "Nisu sve postavke sačuvane. Pokušajte ponovo.",
   },
+  share: {
+    title: "Trebaju li svi ovdje ovo znati?",
+    titleTeam: "Treba li ovo znati i tim koji vodi {{name}}?",
+    readers:
+      "Ako pristanete, svaki Bot može koristiti tačno ovu rečenicu, a svi ovdje mogu je čitati u zajedničkoj memoriji uz vaše ime.",
+    readersTeam:
+      "Ako pristanete, Botovi iz tima koji vodi {{name}} mogu koristiti tačno ovu rečenicu, a ko smije otvoriti memoriju tog tima, čita je uz vaše ime.",
+    rest: "Ništa drugo iz ovog razgovora ne ide uz nju. Bez odgovora ostaje samo vaša.",
+    replaces: "Zamjenjuje „{{text}}”.",
+    contradicts: "U suprotnosti je s ovim: „{{text}}”. To važi dok neki vlasnik ne odluči.",
+    yes: "Da, podijeli",
+    no: "Samo ja",
+    outcome: {
+      shared: "Podijeljeno",
+      waiting: "Čeka vlasnika",
+      private: "Ostaje samo vaše",
+      refused: "Ostaje raniji podatak",
+      removed: "Više nije podijeljeno",
+    },
+    outcomeLine: {
+      shared: "Drugi Botovi mogu koristiti ovu rečenicu od svog sljedećeg odgovora.",
+      waiting:
+        "U suprotnosti je s nečim što je ranije podijeljeno. To važi dok neki vlasnik ne odluči.",
+      private: "Nikome drugom nije rečeno.",
+      refused: "Vlasnik je pogledao oba i zadržao ono od ranije.",
+      removed: "Povučeno je, pa ga drugi Botovi ne koriste.",
+    },
+    failed: "Vaš odgovor nije sačuvan. Pokušajte ponovo.",
+  },
   sudo: {
     title: "Botu {{name}} treba lozinka računara",
     field: "Lozinka",
@@ -180,6 +214,24 @@ export const asks: Translated = {
     forgot: "{{name}} će sljedeći put opet pitati.",
     failed: "Povlačenje nije uspjelo. Pokušajte ponovo.",
     gone: "Ovaj odgovor se više ne može povući.",
+  },
+  files: {
+    attach: "Dodaj sliku ili fajl",
+    failed: "Jedan fajl nije otpremljen. Pokušajte ponovo ili pošaljite poruku bez njega.",
+    retry: "Pokušaj ponovo: {{name}}",
+  },
+  settled: {
+    region: "Odgovori koji nisu poslani",
+    title: "Ovo je riješeno dok ste pisali",
+    copy: "Kopiraj",
+    copied: "Kopirano",
+    send: "Pošalji Botu {{name}}",
+    message: "O zadatku „{{title}}”, koji je riješen dok sam pisao odgovor:\n\n{{text}}",
+    sent: "Poslano Botu {{name}}.",
+    sendFailed: "Nije stiglo do Bota {{name}}. Vaše riječi su i dalje ovdje.",
+    letGo: "Odustani od odgovora",
+    gone: "Odgovor je odbačen.",
+    undo: "Opozovi",
   },
   stopAsking: {
     action: "Ne pitaj više u ovom razgovoru",

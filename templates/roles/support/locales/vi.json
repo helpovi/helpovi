@@ -2,6 +2,20 @@
   "title": "Hỗ trợ khách hàng",
   "promise": "Trả lời khách hàng tận tình và nhanh chóng",
   "purpose": "Câu hỏi và vấn đề của khách hàng",
+  "starters": {
+    "answer": {
+      "label": "Trả lời khách hàng",
+      "message": "Soạn câu trả lời thân thiện và ngắn cho tin nhắn khách này, và cho tôi biết bạn chưa chắc điều gì:"
+    },
+    "waiting": {
+      "label": "Ai đang chờ chúng tôi?",
+      "message": "Liệt kê khách hàng đang chờ trả lời, chờ lâu nhất trước, kèm từng người cần gì và ai giải đáp được."
+    },
+    "topics": {
+      "label": "Mọi người hay hỏi gì nhất?",
+      "message": "Xem các câu hỏi gần đây của khách và liệt kê năm câu hay gặp nhất, kèm câu trả lời dùng lại được cho từng câu."
+    }
+  },
   "keeps": {
     "questions": "Câu hỏi của khách hàng, từ lúc nhận đến khi giải quyết xong, trong records/tickets",
     "answers": "Câu trả lời dành cho khách hàng, trong company/answers.md"

@@ -8,6 +8,12 @@ export const auth: Translated = {
     "Prvi put ste ovdje? Zatražite poveznicu s pozivnicom od osobe koja je postavila Novogent.",
   ownerTitle: "Postavite Novogent",
   ownerIntro: "Prvi ste ovdje. Možete upravljati ovim radnim prostorom i pozivati druge.",
+  dataMissing:
+    "Ako je ovaj Novogent već imao tvrtku, stanite ovdje: njezini podaci nisu povezani s ovim poslužiteljem.",
+  dataMissingCheck:
+    "Tada ovdje nemojte izraditi račun. Ponovno povežite volumen ili mapu u kojoj je bila tvrtka na /opt/data i ponovno pokrenite Novogent. Vaša se tvrtka vraća kakva je bila. Ako je ovo novi Novogent, nastavite niže.",
+  dataLost:
+    "Ovaj poslužitelj ne čuva svoje podatke. Sve na njemu gubi se kad se poslužitelj ažurira ili zamijeni. Prije izrade računa povežite imenovani volumen ili mapu na /opt/data.",
   ownerCode: "Kod za postavljanje",
   ownerCodeHint: "Kod s kraja instalacije, a u spremniku NOVOGENT_OWNER_CODE.",
   ownerCodeMissing: "Upišite kod za postavljanje",
@@ -31,5 +37,19 @@ export const auth: Translated = {
   createAccountWithPassword: "Izradi račun s lozinkom",
   usePasswordInstead: "Radije koristi lozinku",
   usePasskeyInstead: "Radije koristi pristupni ključ",
+  code: {
+    title: "Upišite svoj kod",
+    body: "Otvorite svoju aplikaciju za autentifikaciju i upišite šest znamenki koje prikazuje za ovaj radni prostor.",
+    label: "Kod od šest znamenki",
+    backupTitle: "Upišite pričuvni kod",
+    backupBody:
+      "Upotrijebite jedan od kodova koje ste spremili kad ste uključili aplikaciju. Svaki vrijedi jednom.",
+    backupLabel: "Pričuvni kod",
+    useBackup: "Koristi pričuvni kod",
+    useApp: "Koristi aplikaciju za autentifikaciju",
+    trust: "Ne traži kod na ovom uređaju 30 dana",
+    submit: "Nastavi",
+    checking: "Provjeravanje…",
+  },
   passkeyNotHere: "Pristupni ključevi ne rade na ovoj adresi pa ovaj račun koristi lozinku.",
 };

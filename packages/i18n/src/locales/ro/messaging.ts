@@ -74,6 +74,8 @@ export const messaging: Translated = {
     home: "Conversația principală",
     homeNote: "Aici trimite Hermes rezultatele rutinelor.",
     guide: "Ghid de configurare {{platform}}",
+    dropsAllMail:
+      "Niciun e-mail nu ajunge încă la {{name}}. Nu poate spune de la cine este cu adevărat un e-mail până nu vede câteva. Trimite-i cel puțin trei e-mailuri de la doi furnizori de e-mail diferiți, apoi apasă Verifică. Dacă mesajul rămâne, completează „{{setting}}” în Setări, cum descrie ghidul de configurare.",
     settings: "Setări",
     settingsNote:
       "Hermes le păstrează doar pentru acest Bot. O cheie salvată nu se mai afișează niciodată.",
@@ -169,6 +171,8 @@ export const messaging: Translated = {
     listed: "Conectat. Doar persoanele alese la configurare îi pot scrie Botului {{name}}.",
     paired: "Conectat. Persoanele cărora le permiți îi pot scrie Botului {{name}}.",
     nobody: "Conectat, dar nu are încă nimeni acces. Permite cuiva mai jos.",
+    senders_unknown:
+      "Conectat, dar niciun e-mail nu ajunge încă la {{name}}, pentru că nu poate spune de la cine este cu adevărat un e-mail. Trimite-i câteva de la doi furnizori de e-mail diferiți, apoi verifică din nou.",
     connected: "Conectat.",
     off: "Dezactivat.",
     incomplete: "Configurarea nu este terminată.",
@@ -331,6 +335,36 @@ export const messaging: Translated = {
       "Dacă permiți, {{person}} vorbește și cu {{name}}. Notele Botului și căutarea în conversațiile anterioare se dezactivează atunci pentru toți.",
     notKeptApart:
       "Nu s-a dat acces nimănui. Computerul pe care rulează {{name}} nu a confirmat setările care îți protejează conversațiile. Încearcă din nou peste un minut.",
+  },
+  chats: {
+    title: "Conversații din altă parte",
+    intro:
+      "Ce îi scriu oamenii Botului {{name}} în aplicațiile de mesagerie. Citește aici, răspunde în aplicație.",
+    empty: "Nimeni nu i-a scris încă Botului {{name}} într-o aplicație de mesagerie.",
+    failed:
+      "Nu s-au putut încărca conversațiile. Verifică dacă computerul Botului {{name}} este pornit, apoi încearcă din nou.",
+    search: "Caută în aceste conversații",
+    searchFailed:
+      "Nu s-a putut căuta în conversații. Verifică dacă computerul Botului {{name}} este pornit, apoi încearcă din nou.",
+    noMatch: "Nicio conversație nu conține aceste cuvinte.",
+    older: "Afișează conversații mai vechi",
+    group: "Un grup pe {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} conversație privată pe {{platform}}",
+    closed_few: "{{count}} conversații private pe {{platform}}",
+    closed_other: "{{count}} de conversații private pe {{platform}}",
+    closedWhy: "Autorul are un cont aici, așa că doar el o poate citi.",
+    with: "{{platform}}, cu {{name}}",
+    messages: "Mesaje",
+    readFailed:
+      "Nu s-a putut încărca această conversație. Verifică dacă computerul Botului {{name}} este pornit, apoi încearcă din nou.",
+    gone: "Nu mai este păstrată",
+    goneBody: "Conversația a fost ștearsă pe computerul Botului.",
+    refused: "Nu ai dreptul să citești această conversație.",
+    answerThere: "Conversația are loc în {{platform}}. Răspunde acolo.",
+    onlyRead: "Conversația are loc în {{platform}}. Aici doar o poți citi.",
+    mine: "Doar tu o poți citi aici.",
+    open: "Deschide {{platform}}",
   },
   person: {
     telegram: "Cont Telegram {{id}}",

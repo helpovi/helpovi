@@ -17,6 +17,15 @@ export const botPage: Translated = {
     chart: "Số tin nhắn bạn gửi {{name}} mỗi ngày trong tuần này. Nhiều nhất: {{day}}, {{count}}.",
     mostUsed: "Dùng nhiều nhất",
   },
+  firstTime: {
+    line_one: "{{accepted}}/{{count}} việc được chấp nhận ngay lần đầu trong tháng này",
+    line_other: "{{accepted}}/{{count}} việc được chấp nhận ngay lần đầu trong tháng này",
+    unchecked_one: "Còn {{count}} việc không ai kiểm tra nên không được tính.",
+    unchecked_other: "Còn {{count}} việc không ai kiểm tra nên không được tính.",
+    returned: "Việc bị trả lại",
+    unseen_one: "Còn {{count}} việc bị trả lại mà bạn không mở được.",
+    unseen_other: "Còn {{count}} việc bị trả lại mà bạn không mở được.",
+  },
   kinds: {
     web: "Web",
     browser: "Trình duyệt",
@@ -38,6 +47,37 @@ export const botPage: Translated = {
     title: "Diện mạo và hành vi",
     save: "Lưu thay đổi",
     discard: "Bỏ thay đổi",
+  },
+  initiative: {
+    title: "Bot tự nêu gì",
+    advice: "Khi nào Bot tự góp ý",
+    inherit: "Theo không gian làm việc ({{level}})",
+    askedHint: "Không thêm mẹo hay nhắc việc tiếp theo trừ khi có người hỏi.",
+    mattersHint: "Nêu một lần khi điều đó làm thay đổi kết quả.",
+    alwaysHint: "Nêu mỗi khi thấy có cách tốt hơn.",
+    wishes: "Nên nêu gì và bỏ qua gì",
+    wishesHint: "{{name}} làm theo lời bạn trước lựa chọn ở trên.",
+    examplesLabel: "Các dòng để bắt đầu",
+    examples: {
+      raise: "Nêu: hóa đơn đến hạn tuần này và khách hàng đang chờ trả lời",
+      leaveOut: "Bỏ qua: hóa đơn dưới 100",
+      often: "Tần suất: tối đa hai lần một tuần",
+      tone: "Giọng điệu: một câu ngắn, không khen",
+    },
+    learned: "Bot đã học được gì",
+    learnedHint:
+      "{{name}} viết phần này dựa trên cách bạn đánh giá các thẻ của Bot. Bạn có thể sửa hoặc xóa.",
+    learnedNone:
+      "Chưa có gì. {{name}} sẽ viết tóm tắt ngắn ở đây khi mọi người đã đánh giá vài thẻ.",
+    always:
+      "Mọi điều trên không giữ lại lỗi, nguy hiểm, ngày đến hạn hay câu hỏi khiến {{name}} phải dừng việc.",
+    onlyMe: "Điều gì chỉ dành cho bạn?",
+    ownRules: "Tự viết quy tắc làm việc của bạn",
+    save: "Lưu",
+    clear: "Xóa",
+    cleared: "Đã xóa.",
+    failed: "Không lưu được. Hãy thử lại.",
+    loadError: "Không tải được những gì Bot tự nêu. Hãy thử lại.",
   },
   manage: {
     title: "Quản lý",

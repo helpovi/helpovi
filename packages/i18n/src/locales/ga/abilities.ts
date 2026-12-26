@@ -293,6 +293,7 @@ export const abilities: Translated = {
     loadFailed: "Ní féidir na huirlisí a lódáil faoi láthair.",
     empty: "Níl aon uirlis le taispeáint.",
     needsSetup: "Ní mór seirbhís a shocrú ar dtús",
+    blocked: "Ní oibríonn sé ar ríomhaire an Bhot seo fós",
     setUp: "Socraigh í",
     setUpInModels: "Socraigh í sna Samhlacha",
     ownerOnly:

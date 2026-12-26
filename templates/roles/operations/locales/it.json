@@ -2,6 +2,20 @@
   "title": "Operazioni",
   "promise": "Tiene sotto controllo scorte e ordini",
   "purpose": "Scorte, ordini e fornitori",
+  "starters": {
+    "low": {
+      "label": "Cosa sta per finire?",
+      "message": "Elenca cosa sta per finire, quanti giorni dura ogni cosa al ritmo di vendita e cosa ordinare per primo."
+    },
+    "orders": {
+      "label": "Quali ordini sono in ritardo?",
+      "message": "Elenca gli ordini aperti in ritardo o quasi, il perché e cosa dire a ogni cliente."
+    },
+    "supplier": {
+      "label": "Confronta i fornitori",
+      "message": "Confronta questi fornitori per prezzo, tempi di consegna e condizioni, e di’ da quale ordineresti:"
+    }
+  },
   "keeps": {
     "stock": "Quantità in magazzino e soglie di riordino, in records/products",
     "orders": "Gli ordini dall’acquisto alla consegna, in records/orders",

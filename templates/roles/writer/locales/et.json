@@ -2,8 +2,22 @@
   "title": "Kirjutaja",
   "promise": "Teeb toorestest mõtetest selge teksti",
   "purpose": "Kirjutamine ja toimetamine",
+  "starters": {
+    "draft": {
+      "label": "Kirjuta esimene mustand",
+      "message": "Kirjuta nendest märkmetest esimene mustand. Kes seda loeb, kui pikk see peaks olema ja märkmed:"
+    },
+    "edit": {
+      "label": "Tee tekst selgemaks",
+      "message": "Tee see tekst selgemaks ja lühemaks, muutmata selle sisu, ja loetle siis, mida muutsid:"
+    },
+    "titles": {
+      "label": "Paku mulle kümme pealkirja",
+      "message": "Paku sellele kümme pealkirja, lihtsatest julgeteni, ja ütle, millist sa kasutaksid:"
+    }
+  },
   "keeps": {
-    "voice": "Ettevõtte hääletoon ja tekstid, kaustas writing/"
+    "voice": "Ettevõtte hääletoon failis company/brand.md ja selle tekstid kaustas writing/"
   },
   "firstTask": "Kirjelda meie hääletooni seniste tekstide põhjal"
 }

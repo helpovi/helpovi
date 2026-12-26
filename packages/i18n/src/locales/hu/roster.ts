@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Botok betöltése…",
   unread: "új üzenetek",
+  markUnread: "Megjelölés olvasatlanként",
+  unreadFailed: "Nem sikerült olvasatlannak jelölni. Próbáld újra.",
+  markedUnread: "olvasatlannak jelölve",
   more: "{{name}}: további lehetőségek",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -29,6 +32,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} segítő dolgozik…",
     empty: "Még nincs üzenet",
     unreachable: "Ez a Bot nem érhető el",
+    failed: "Az utolsó válasz nem készült el",
+    carriesOn: "Elérte a limitet, folytatja: {{time}}",
   },
   doing: {
     web: "Keres a weben…",
@@ -56,6 +61,10 @@ export const roster: Translated = {
     groupNamed: "Ebben a csoportban ír: „{{title}}”…",
     chat: "Egy másik alkalmazásban cseveg…",
     chatOn: "Itt cseveg: {{app}}…",
+    topic: "Egy témában dolgozik…",
+    topicNamed: "Dolgozik ebben a témában: „{{title}}”…",
+    topicWaits: "Egy témában rád vár",
+    topicWaitsNamed: "Rád vár ebben a témában: „{{title}}”",
     waitingThere: "Ott vár válaszra",
   },
   app: {
@@ -108,6 +117,8 @@ export const roster: Translated = {
     failed: "Nem sikerült menteni a választásodat. Próbáld újra.",
   },
   menu: {
+    pin: "Kitűzés",
+    unpin: "Kitűzés megszüntetése",
     home: "Megnyitás a kezdőlapomon",
     leaveHome: "Ne nyíljon meg a kezdőlapomon",
     edit: "Szerkesztés",
@@ -131,6 +142,8 @@ export const roster: Translated = {
     giveWork: "Válassz egy Botot a bal oldalon, vagy írd ide a feladatot, és {{name}} kiosztja.",
     yours: "Mi legyen {{name}} feladata?",
     writeHere: "Válassz másik Botot a bal oldalon, vagy írj itt {{name}} Botnak.",
+    giveWorkAlone: "Írd ide a munkát, {{name}} kiosztja.",
+    writeAlone: "Írj ide {{name}} Botnak.",
     placeholder: "Adj feladatot {{name}} Botnak, vagy kérdezz…",
     waiting: "Rád vár",
     openForYou: "„Neked” megnyitása",

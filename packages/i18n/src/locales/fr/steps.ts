@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "A cherché comment s’y prendre",
     failed: "N’a pas trouvé comment s’y prendre",
   },
+  skill: {
+    running: "Note la marche à suivre",
+    done: "A noté la marche à suivre",
+    failed: "N’a pas pu la noter",
+  },
   code: {
     running: "Exécute du code",
     done: "A exécuté du code",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "A proposé des paramètres",
     failed: "N’a pas pu proposer les paramètres",
   },
+  share: {
+    running: "Demande si les autres peuvent savoir",
+    done: "A demandé si les autres peuvent savoir",
+    failed: "N’a pas pu demander si les autres peuvent savoir",
+  },
   checkReply: {
     running: "Vérifie l’aspect de la réponse",
     done: "A vérifié l’aspect de la réponse",
     failed: "N’a pas pu vérifier l’aspect de la réponse",
+  },
+  workspace: {
+    running: "Travaille dans l’espace de travail",
+    done: "A travaillé dans l’espace de travail",
+    failed: "N’a pas pu le faire dans l’espace de travail",
+  },
+  newBot: {
+    running: "Configure un Bot",
+    done: "A configuré un Bot",
+    failed: "N’a pas pu configurer le Bot",
+  },
+  decision: {
+    running: "Consigne une décision",
+    done: "A consigné une décision",
+    failed: "N’a pas pu consigner la décision",
+  },
+  bring: {
+    running: "Vous l’apporte",
+    done: "Vous l’a apporté",
+    failed: "N’a pas pu vous l’apporter",
+  },
+  precedent: {
+    running: "Consulte des décisions antérieures",
+    done: "A consulté des décisions antérieures",
+    failed: "N’a pas pu consulter les décisions antérieures",
+  },
+  goal: {
+    running: "Met à jour un objectif",
+    done: "A mis à jour un objectif",
+    failed: "N’a pas pu mettre à jour l’objectif",
+  },
+  report: {
+    running: "Publie un rapport",
+    done: "A publié un rapport",
+    failed: "N’a pas pu publier le rapport",
+  },
+  react: {
+    running: "Réagit à un message",
+    done: "A réagi à un message",
+    failed: "N’a pas pu réagir au message",
+  },
+  video: {
+    running: "Crée une vidéo",
+    done: "A créé une vidéo",
+    failed: "N’a pas pu créer la vidéo",
   },
   other: {
     running: "Travaille",

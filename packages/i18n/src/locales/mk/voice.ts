@@ -29,6 +29,7 @@ export const voice: Translated = {
   dictate: "Диктирај наместо пишување",
   dictation: {
     listening: "Слуша…",
+    allowMic: "Дозволете го микрофонот во прелистувачот за да почнете.",
     working: "Се претвора во текст…",
     done: "Готово, претвори во текст",
     cancel: "Откажи",
@@ -44,6 +45,11 @@ export const voice: Translated = {
   },
   readAloud: "Прочитај на глас",
   stopReading: "Запри го читањето",
+  replies: {
+    read: "Читај ги одговорите на глас",
+    costs: "Овој глас чини пари за секој одговор што го чита.",
+    mayCost: "Овој глас може да чини пари за секој одговор.",
+  },
   listen: "Слушај",
   listenTo: "Слушни како зборува {{name}}",
   problems: {

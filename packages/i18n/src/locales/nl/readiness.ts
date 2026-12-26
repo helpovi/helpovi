@@ -13,7 +13,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} te doen",
   onboarding: {
     title: "Instellen met {{main}}",
-    footer: "Terwijl je met {{main}} werkt, komt er steeds één stap aan bod.",
+    footer: "{{main}} brengt elk ervan naar voren als het ertoe doet, terwijl je samenwerkt.",
     steps: {
       preferences: "Hoe Bots voor je werken",
       firstWork: "Een eerste echte klus",
@@ -29,7 +29,7 @@ export const readiness: Translated = {
     start: "Beginnen met instellen in de chat",
     again: "Opnieuw beginnen met instellen",
     startLine:
-      "Je krijgt van {{main}} een voorstel voor instellingen die bij je passen. Daarna ga je stap voor stap verder.",
+      "{{main}} begint met een stuk werk voor je en brengt de rest naar voren als het ertoe doet.",
     draft: "Laten we verdergaan met het instellen van Novogent.",
     failed: "Dat is niet gelukt en er is niets gewijzigd. Probeer het opnieuw.",
   },
@@ -77,6 +77,7 @@ export const readiness: Translated = {
     toolsWaiting_one: "{{count}} tool die aanstaat, moet je nog instellen.",
     toolsWaiting_other: "{{count}} tools die aanstaan, moet je nog instellen.",
     memoryOn: "Staat aan voor elke Bot.",
+    memorySilent: "Staat aan, maar antwoordt niet. Bots gaan zonder verder.",
     memoryHere: "Uit. Deze server kan het geheugen in Docker draaien.",
     memoryDocker:
       "Uit. Docker draait hier niet, dus je koppelt een geheugendienst die ergens anders draait.",
@@ -93,6 +94,8 @@ export const readiness: Translated = {
     backupsNotYet: "Aan. Er is nog geen back-up gemaakt.",
     backupsFailed: "De laatste back-up is mislukt.",
     backupsOnlyHere: "Alle kopieën staan alleen op deze computer.",
+    backupsSameVolume:
+      "Elke kopie staat in het eigen volume van de container en gaat daarmee verloren.",
     backupsCopyFailed: "De laatste kopie buiten deze computer is mislukt.",
     backupsUnavailable: "Deze server maakt geen back-ups.",
     phoneReady_one: "Een eigenaar krijgt ze op {{count}} apparaat.",
@@ -103,6 +106,8 @@ export const readiness: Translated = {
     hermesCurrent: "Up-to-date.",
     hermesUpdate: "Er is een nieuwere versie.",
     hermesUpdating: "Wordt nu bijgewerkt.",
+    hermesOutlived:
+      "Bijgewerkt, maar de oudere versie draait nog. Die start opnieuw zodra geen Bot werkt.",
     hermesUpdateElsewhere:
       "Er is een nieuwere versie. Bijwerken gebeurt op de plek waar Hermes draait.",
     hermesUntested:

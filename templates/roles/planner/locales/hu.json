@@ -2,6 +2,20 @@
   "title": "Tervezés",
   "promise": "Tervet készít a zsúfolt hétből",
   "purpose": "Tervek, időbeosztás és teendők",
+  "starters": {
+    "week": {
+      "label": "Tervezd meg a hetemet",
+      "message": "Tervezd meg a hetemet abból, amit mondok: minden dolognak adj időt, és hagyj helyet a váratlanoknak. Amit el kell végeznem, és meddig:"
+    },
+    "steps": {
+      "label": "Nagy feladat lépésekre bontása",
+      "message": "Bontsd ezt a munkát legfeljebb egy nap alatt elvégezhető lépésekre, sorrendben, mindegyiket dátummal. A munka és a határideje:"
+    },
+    "calendar": {
+      "label": "Nézd meg a naptáramat",
+      "message": "Olvasd el a naptáramat a következő hét napra. Mondd meg, mi ütközik, mire készüljek, és mikor van időm dolgozni. Semmit ne módosíts, és semmit ne küldj el."
+    }
+  },
   "keeps": {
     "week": "A heti terv, itt: plans/"
   },

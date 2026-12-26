@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "Il-Bot {{name}} irid ibiddel fajls f’folder",
     site: "Il-Bot {{name}} irid jaċċessa {{host}}",
     screen: "Il-Bot {{name}} irid juża l-kompjuter tiegħu",
+    schedule: "Il-Bot {{name}} irid jissettja rutina",
+    scheduleEdit: "Il-Bot {{name}} irid ibiddel rutina",
     reason: "Għala qed jistaqsi: {{reason}}",
     once: "Ħalli",
     session: "Ħalli għal din iċ-chat",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Iżid konnessjoni ma’ Bot permezz tal-indirizz tagħha",
+      },
+      mail: {
+        setUp: "Tagħti lil Bot indirizz tal-email tiegħu",
       },
       memory: {
         addLinkedSpace: "Iqabbad spazju tal-memorja minn kompjuter ieħor",
@@ -128,6 +133,35 @@ export const asks: Translated = {
     forbiddenLine: "Ibiddlu kif jaħdmu l-Bots hawn. Għid lil wieħed mis-sidien jiftaħ din iċ-chat.",
     failed: "Xi settings ma ġewx issejvjati. Erġa’ pprova.",
   },
+  share: {
+    title: "Trid li kulħadd hawn ikun jaf b’dan?",
+    titleTeam: "Trid li t-tim ta’ {{name}} ikun jaf b’dan?",
+    readers:
+      "Jekk tgħid iva, kull Bot ikun jista’ juża din is-sentenza eżatt, u kulħadd hawn ikun jista’ jaqraha b’ismek fil-memorja komuni.",
+    readersTeam:
+      "Jekk tgħid iva, il-Bots tat-tim ta’ {{name}} ikunu jistgħu jużaw din is-sentenza eżatt, u min jista’ jiftaħ il-memorja ta’ dak it-tim jaqraha b’ismek.",
+    rest: "Xejn iktar minn din iċ-chat ma jmur magħha. Mingħajr risposta tibqa’ tiegħek biss.",
+    replaces: "Tieħu post “{{text}}”.",
+    contradicts: "Ma taqbilx ma’ “{{text}}”. Dik tibqa’ tgħodd sakemm jagħżel wieħed mis-sidien.",
+    yes: "Iva, ixxerjaha",
+    no: "Jien biss",
+    outcome: {
+      shared: "Ixxerjata",
+      waiting: "Qed tistenna lil wieħed mis-sidien",
+      private: "Miżmuma għalik biss",
+      refused: "L-informazzjoni ta’ qabel tibqa’",
+      removed: "M’għadhiex ixxerjata",
+    },
+    outcomeLine: {
+      shared: "Bots oħra jistgħu jużaw din is-sentenza mir-risposta li jmiss.",
+      waiting:
+        "Ma taqbilx ma’ xi ħaġa li xxerjat qabel. Dik tibqa’ tgħodd sakemm jagħżel wieħed mis-sidien.",
+      private: "Ħadd iktar ma ġie mgħarraf.",
+      refused: "Wieħed mis-sidien ra t-tnejn u żamm dak li kien hemm qabel.",
+      removed: "Ġiet irtirata, u għalhekk Bots oħra ma jużawhiex.",
+    },
+    failed: "Ir-risposta ma ġietx issejvjata. Erġa’ pprova.",
+  },
   sudo: {
     title: "Il-Bot {{name}} għandu bżonn il-password tal-kompjuter",
     field: "Password",
@@ -179,6 +213,24 @@ export const asks: Translated = {
     forgot: "Id-darba li jmiss il-Bot {{name}} jerġa’ jistaqsi.",
     failed: "Ir-risposta ma ġietx irtirata. Erġa’ pprova.",
     gone: "M’għadekx tista’ tirtira din ir-risposta.",
+  },
+  files: {
+    attach: "Żid stampa jew fajl",
+    failed: "Xi fajl ma telax. Erġa’ pprova, jew ibgħat kliemek mingħajru.",
+    retry: "Erġa’ pprova {{name}}",
+  },
+  settled: {
+    region: "Risposti li ma ntbagħtux",
+    title: "Din issolviet waqt li kont qed tikteb",
+    copy: "Ikkopja",
+    copied: "Ikkupjat",
+    send: "Ibgħat fiċ-chat ta’ {{name}}",
+    message: "Dwar “{{title}}”, li ssolviet waqt li kont qed nikteb ir-risposta:\n\n{{text}}",
+    sent: "Intbagħtet lil {{name}}.",
+    sendFailed: "Ma waslitx għand {{name}}. Kliemek għadu hawn.",
+    letGo: "Armi din ir-risposta",
+    gone: "Ir-risposta ntremiet.",
+    undo: "Reġġa’ lura",
   },
   stopAsking: {
     action: "Tistaqsix iktar f’din iċ-chat",

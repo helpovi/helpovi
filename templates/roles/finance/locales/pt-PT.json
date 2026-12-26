@@ -2,6 +2,20 @@
   "title": "Finanças",
   "promise": "Sabe o que há a pagar e a receber, e quando",
   "purpose": "Faturas, contas a pagar e tesouraria",
+  "starters": {
+    "owed": {
+      "label": "Quem nos deve dinheiro?",
+      "message": "Lista todas as faturas que ainda esperamos receber: o cliente, o valor, o prazo e há quantos dias está atrasada. Depois diz-me as três a cobrar primeiro."
+    },
+    "invoice": {
+      "label": "Fazer o rascunho de uma fatura",
+      "message": "Faz o rascunho de uma fatura com o que te digo. O cliente, o trabalho e o valor:"
+    },
+    "cash": {
+      "label": "Ver a tesouraria dos próximos 30 dias",
+      "message": "Mostra o que entra e o que sai nos próximos 30 dias, indica as semanas apertadas e diz o que farias."
+    }
+  },
   "keeps": {
     "invoices": "As faturas e o que os clientes ainda devem, em records/invoices",
     "bills": "As contas a pagar e as datas de vencimento, em records/bills",

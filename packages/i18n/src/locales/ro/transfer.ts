@@ -1,8 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Mutare și predare",
-  intro: "Mută acest spațiu de lucru în altă instalare Novogent sau predă-l altcuiva.",
+  title: "Mută spațiul de lucru",
+  intro: "Ia setările și Boții către alt Novogent sau adu-i de la unul.",
   settings: {
     title: "Setările spațiului de lucru",
     explain:
@@ -12,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Nu s-au putut exporta setările. Încearcă din nou.",
     import: "Importă setări",
     importing: "Se importă…",
-    ownerOnly: "Doar proprietarul poate importa setări.",
+    ownerOnly:
+      "Doar un proprietar scoate setările și Boții din acest spațiu de lucru sau îi aduce înăuntru.",
     notSettings: "Acesta nu este un fișier de setări Novogent.",
     tooLong: "Politica operațională din fișier este prea lungă pentru instrucțiunile Boților.",
     unreachable:
@@ -50,19 +51,6 @@ export const transfer: Translated = {
     export: "Exportă",
     exportFailed: "Nu s-a putut exporta Botul {{name}}. Încearcă din nou.",
     import: "Importă un Bot din fișier",
-  },
-  owner: {
-    title: "Proprietari",
-    you: "Ai rolul de proprietar în această instalare: inviți persoane, modifici politica și bugetele și răspunzi la întrebările Boților pentru proprietari.",
-    member:
-      "Proprietarii invită persoane, modifică politica și bugetele și răspund la întrebările pe care Boții le au pentru ei.",
-    unknown: "Lista proprietarilor nu poate fi citită momentan.",
-    nobody: "Întâi invită pe cineva: doar o persoană cu cont poate deveni proprietar.",
-    switch: "{{name}} are rolul de proprietar",
-    last: "Instalarea are nevoie de cel puțin un proprietar.",
-    made: "{{name}} are acum rolul de proprietar.",
-    removed: "{{name}} are acum rolul de membru.",
-    failed: "Nu s-a putut schimba rolul. Încearcă din nou.",
   },
   webhooks: {
     title: "Webhookuri de reînnoit",

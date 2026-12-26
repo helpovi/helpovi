@@ -82,6 +82,27 @@ export const passwords: Translated = {
     not_found: "Det var allerede fjernet.",
     failed: "Det kunne ikke gemmes. Prøv igen.",
   },
+  signIns: {
+    title: "Logget ind på",
+    note: "De hjemmesider, {{name}} er logget ind på i sin browser. Log ud her afslutter ikke login andre steder, og kontoen bliver. Vil du også afslutte dem, så brug hjemmesidens egne indstillinger.",
+    empty:
+      "Ingen hjemmesider endnu. En vises her, når {{name}} logger ind med et gemt login, eller når du logger ind for den på dens computer.",
+    loadError: "Kunne ikke læse, hvor Botten er logget ind.",
+    by: {
+      login: "Siden {{day}}, med et gemt login",
+      person: "Siden {{day}}, af en person på dens computer",
+    },
+    waiting: "Ikke logget ud endnu. Det sker, før Botten næste gang åbner en side.",
+    signOut: "Log ud",
+    signOutOf: "Log ud af {{site}}",
+    ask: "Udlogning kan ikke fortrydes. Botten skal logge ind igen for at bruge siden.",
+    along: "Disse følger med: {{sites}}.",
+    alongMore_one: "Disse følger med: {{sites}} og {{count}} mere.",
+    alongMore_other: "Disse følger med: {{sites}} og {{count}} mere.",
+    ended: "Logget ud af {{site}}.",
+    willEnd: "Ikke logget ud af {{site}} endnu. Det sker, før Botten næste gang åbner en side.",
+    failed: "Kunne ikke logge ud. Prøv igen.",
+  },
   keys: {
     title: "Nøgler",
     note: "Her ligger de nøgler, {{name}} har fået til forbindelser og tjenester, sammen med dem, du selv tilføjer til kommandoer. Novogent viser aldrig selve nøglen.",

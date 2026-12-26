@@ -2,6 +2,20 @@
   "title": "Bán hàng",
   "promise": "Theo sát từng khách hàng tiềm năng",
   "purpose": "Khách hàng tiềm năng, báo giá và theo sát khách",
+  "starters": {
+    "followup": {
+      "label": "Ai cần liên hệ lại?",
+      "message": "Liệt kê khách hàng tiềm năng không ai viết cho từ một tuần trở lên, và soạn một tin ngắn cho từng người. Đừng gửi gì."
+    },
+    "offer": {
+      "label": "Viết báo giá",
+      "message": "Viết một báo giá theo những gì tôi cho biết. Khách hàng, nhu cầu và giá của chúng tôi:"
+    },
+    "meeting": {
+      "label": "Chuẩn bị buổi gặp bán hàng",
+      "message": "Chuẩn bị cho tôi một buổi gặp bán hàng: họ là ai, có lẽ cần gì, năm câu nên hỏi và phản đối có thể gặp. Tôi sẽ gặp:"
+    }
+  },
   "keeps": {
     "leads": "Khách hàng tiềm năng và bước tiếp theo với từng người, trong records/leads",
     "offers": "Báo giá và việc theo sát khách, đến khi chốt được hoặc mất khách"

@@ -280,6 +280,7 @@ export const abilities: Translated = {
     loadFailed: "Orodij trenutno ni mogoče naložiti.",
     empty: "Ni orodij za prikaz.",
     needsSetup: "Najprej je treba nastaviti storitev",
+    blocked: "Na računalniku tega Bota še ne deluje",
     setUp: "Nastavi",
     setUpInModels: "Nastavi v Modelih",
     ownerOnly:

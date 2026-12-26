@@ -2,6 +2,20 @@
   "title": "Bogearraí",
   "promise": "Tógann, tástálann agus deisíonn sé do chuid bogearraí",
   "purpose": "Cód, tástálacha agus eisiúintí",
+  "starters": {
+    "bug": {
+      "label": "Deisigh fabht",
+      "message": "Faigh amach cén fáth a dtarlaíonn sé seo, deisigh é agus taispeáin dom an tástáil a chruthaíonn é. Cad a rinne mé agus cad a chonaic mé:"
+    },
+    "feature": {
+      "label": "Tóg rud beag",
+      "message": "Tóg é seo. Inis dom ar dtús i gcúpla líne conas a dhéanfaidh tú é agus cad a mbaineann sé leis. Cad atá uaim:"
+    },
+    "review": {
+      "label": "Athbhreithnigh athrú",
+      "message": "Athbhreithnigh an t-athrú seo. Ainmnigh cad a d’fhéadfadh briseadh, cad nach gclúdaíonn aon tástáil agus cad a scríobhfá ar bhealach eile:"
+    }
+  },
   "keeps": {
     "projects": "Tionscadail bhogearraí agus a gclocha míle, i records/projects agus records/milestones",
     "code": "An cód faoi projects/ agus a chuid tástálacha"

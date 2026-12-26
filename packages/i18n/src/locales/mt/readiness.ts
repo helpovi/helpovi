@@ -17,7 +17,7 @@ export const readiness: Translated = {
   todo_other: "Fadal {{count}} ħaġa",
   onboarding: {
     title: "Issettjar ma’ {{main}}",
-    footer: "Il-Bot {{main}} jipproponi pass wieħed kull darba waqt li taħdmu flimkien.",
+    footer: "Il-Bot {{main}} isemmi kull wieħed meta jkun importanti, waqt li taħdmu flimkien.",
     steps: {
       preferences: "Kif jaħdmu għalik il-Bots",
       firstWork: "L-ewwel xogħol ta’ veru",
@@ -32,8 +32,7 @@ export const readiness: Translated = {
     continue: "Kompli fiċ-chat",
     start: "Ibda l-issettjar fiċ-chat",
     again: "Erġa’ ibda l-issettjar",
-    startLine:
-      "Il-Bot {{main}} jissuġġerixxi settings li jaqblulek, imbagħad tkomplu pass wara pass.",
+    startLine: "Il-Bot {{main}} jibda b’biċċa xogħol għalik u jsemmi l-bqija meta jkun importanti.",
     draft: "Ejja nkomplu bl-issettjar ta’ Novogent.",
     failed: "L-issettjar ma nbidilx. Erġa’ pprova.",
   },
@@ -88,6 +87,7 @@ export const readiness: Translated = {
     toolsWaiting_many: "Hemm {{count}}-il għodda mixgħula li għadhom iridu jiġu ssettjati.",
     toolsWaiting_other: "Hemm {{count}} għodda mixgħula li għadhom iridu jiġu ssettjati.",
     memoryOn: "Mixgħula għal kull Bot.",
+    memorySilent: "Mixgħula, imma mhix qed tirrispondi. Il-Bots ikomplu mingħajrha.",
     memoryHere: "Mitfija. Dan is-server jista’ jħaddimha f’Docker.",
     memoryDocker:
       "Mitfija. Docker mhux qed jaħdem hawn, u għalhekk taqbad ma’ servizz tal-memorja x’imkien ieħor.",
@@ -105,6 +105,7 @@ export const readiness: Translated = {
     backupsNotYet: "Mixgħulin. Għad ma sar l-ebda wieħed.",
     backupsFailed: "L-aħħar backup falla.",
     backupsOnlyHere: "Il-kopji kollha jibqgħu fuq dan il-kompjuter.",
+    backupsSameVolume: "Kull kopja qiegħda fil-volum tal-container innifsu u tintilef miegħu.",
     backupsCopyFailed: "L-aħħar kopja barra minn dan il-kompjuter falliet.",
     backupsUnavailable: "Dan is-server ma jżommx backups.",
     phoneReady_one: "Wieħed mis-sidien jirċevihom fuq apparat wieħed.",
@@ -118,6 +119,8 @@ export const readiness: Translated = {
     hermesCurrent: "Aġġornat.",
     hermesUpdate: "Ħarġet verżjoni ġdida.",
     hermesUpdating: "Qed jiġi aġġornat.",
+    hermesOutlived:
+      "Aġġornat, imma għadha taħdem il-verżjoni l-antika. Jirristartja meta l-ebda Bot ma jkun qed jaħdem.",
     hermesUpdateElsewhere: "Ħarġet verżjoni ġdida; taġġornah is-sistema li tħaddem Hermes.",
     hermesUntested:
       "Aġġornat għal dan Novogent. Ħarġet verżjoni ġdida imma għadha mhix ittestjata.",

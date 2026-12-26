@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Pozicije u pretrazi",
+      "starters": {
+        "audit": {
+          "label": "Proveri stranicu za pretragu",
+          "message": "Pogledaj ovu stranicu kako je vide pretraživač i čitalac i navedi pet izmena koje bi najviše pomogle, najbolju prvo. Adresa:"
+        },
+        "words": {
+          "label": "Nađi šta ljudi traže",
+          "message": "Nađi šta ljudi traže oko ove teme, grupiši to po onome što žele i reci koje stranice da napišemo prve:"
+        },
+        "changes": {
+          "label": "Šta se pomerilo ovog meseca?",
+          "message": "Pokaži koje su stranice ovog meseca dobile, a koje izgubile posete iz pretrage, zašto tako misliš i šta da uradimo sa svakom."
+        }
+      },
       "when": "Kad tri klijenta plaćaju optimizaciju za pretraživače",
       "keeps": {
         "rankings": "Pozicije u pretrazi, tehnička optimizacija i preusmerenja za sve klijente"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Članci, stranice i imejlovi",
+      "starters": {
+        "article": {
+          "label": "Napiši nacrt teksta",
+          "message": "Napiši nacrt teksta za ovog klijenta. Tema, ko ga čita i šta treba da uradi posle čitanja:"
+        },
+        "email": {
+          "label": "Napiši bilten",
+          "message": "Napiši bilten od ovih vesti, sa tri naslova imejla za izbor:"
+        },
+        "calendar": {
+          "label": "Isplaniraj mesec sadržaja",
+          "message": "Isplaniraj mesec sadržaja za ovog klijenta: šta ide, kada, gde i zašto. Klijent i šta želi da postigne:"
+        }
+      },
       "when": "Kad je klijentima obećano više od deset tekstova mesečno",
       "keeps": {
         "calendar": "Brifovi, nacrti i kalendar sadržaja"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Reklamne kampanje",
+      "starters": {
+        "campaign": {
+          "label": "Isplaniraj kampanju oglasa",
+          "message": "Isplaniraj kampanju oglasa sa publikama, raspodelom budžeta i brojem koji pokazuje da radi. Klijent, ponuda i budžet:"
+        },
+        "texts": {
+          "label": "Napiši tekstove oglasa",
+          "message": "Napiši pet tekstova oglasa za ovu ponudu, svaki sa drugim razlogom za klik, i drži se ograničenja platforme. Ponuda i platforma:"
+        },
+        "spend": {
+          "label": "Gde se novac baca?",
+          "message": "Prođi kroz aktivne kampanje, pokaži gde novac ne donosi ništa i reci šta bi zaustavio ili premestio. Još ništa ne menjaj."
+        }
+      },
       "when": "Kad ima više od tri aktivna oglasna naloga ili kad oglašavanje pređe 10.000 USD mesečno",
       "keeps": {
         "campaigns": "Reklamne kampanje: budžeti, potrošnja i povraćaj"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Društvene mreže",
+      "starters": {
+        "week": {
+          "label": "Isplaniraj nedelju objava",
+          "message": "Isplaniraj nedelju objava za ovog klijenta, sa tekstom, onim što slika prikazuje i najboljim vremenom za svaku. Klijent i šta je novo:"
+        },
+        "reply": {
+          "label": "Odgovori na komentar",
+          "message": "Napiši dva odgovora na ovaj komentar, jedan kratak i jedan topliji, u tonu klijenta. Klijent i komentar:"
+        },
+        "best": {
+          "label": "Koje su objave prošle najbolje?",
+          "message": "Pogledaj objave iz poslednjih mesec dana: koje su prošle najbolje, šta im je zajedničko i šta da probamo sledeće."
+        }
+      },
       "when": "Kad se za dva ili više klijenata objavljuje svakog dana",
       "keeps": {
         "posts": "Objave na društvenim mrežama, njihovo odobravanje i odgovori zajednici"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Ekrani i dizajn sistemi",
+      "starters": {
+        "screen": {
+          "label": "Dizajniraj ekran",
+          "message": "Dizajniraj ovaj ekran. Prvo pitaj ono što treba da znaš, pa pokaži prvu verziju. Ko ga koristi i šta treba da obavi:"
+        },
+        "review": {
+          "label": "Pregledaj dizajn",
+          "message": "Pregledaj dizajn koji prilažem: šta nova osoba ne bi razumela, šta je teško za korišćenje i šta prvo da se promeni."
+        },
+        "system": {
+          "label": "Započni sistem dizajna",
+          "message": "Postavi početak sistema dizajna za ovog klijenta: boje, tipografiju, razmake i prve kontrole. Brend i čemu služi:"
+        }
+      },
       "when": "Kad svaki novi projekat pre početka čeka dizajn",
       "keeps": {
         "screens": "Ekrani, dizajn sistemi i saglasnosti za dizajn"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Testiranje",
+      "starters": {
+        "test": {
+          "label": "Testiraj stranicu ili aplikaciju",
+          "message": "Testiraj ovo kao što bi to uradio korisnik, na telefonu i na računaru. Navedi šta ne radi, sa koracima da se to vidi, najgore prvo. Adresa:"
+        },
+        "plan": {
+          "label": "Napiši plan testiranja",
+          "message": "Napiši kratak plan testiranja za ovu izmenu: šta može da se pokvari, kako proveriti svaki deo i šta možemo da izostavimo. Izmena:"
+        },
+        "ready": {
+          "label": "Da li je spremno za objavu?",
+          "message": "Prođi kroz otvorene greške i poslednja testiranja ovog projekta i reci da li može da se objavi, a ako ne, šta ga zaustavlja. Projekat:"
+        }
+      },
       "when": "Kad se nešto objavljuje jednom nedeljno ili kad klijent dvaput u mesecu pronađe grešku koja nam je promakla",
       "keeps": {
         "tests": "Testovi, provere pre objave i prijave grešaka"

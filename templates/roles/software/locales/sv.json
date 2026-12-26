@@ -2,6 +2,20 @@
   "title": "Utveckling",
   "promise": "Bygger, testar och fixar din mjukvara",
   "purpose": "Kod, tester och släpp",
+  "starters": {
+    "bug": {
+      "label": "Rätta en bugg",
+      "message": "Ta reda på varför det här händer, rätta det och visa testet som bevisar det. Vad jag gjorde och vad jag såg:"
+    },
+    "feature": {
+      "label": "Bygg något litet",
+      "message": "Bygg det här. Säg först med några rader hur du tänker göra och vad det berör. Det jag vill ha:"
+    },
+    "review": {
+      "label": "Granska en ändring",
+      "message": "Granska den här ändringen. Nämn vad som kan gå sönder, vad inget test täcker och vad du skulle ha skrivit annorlunda:"
+    }
+  },
   "keeps": {
     "projects": "Mjukvaruprojekt och deras milstolpar, i records/projects och records/milestones",
     "code": "Koden i projects/ med tillhörande tester"

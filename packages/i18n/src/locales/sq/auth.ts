@@ -8,6 +8,12 @@ export const auth: Translated = {
   ownerTitle: "Konfiguro Novogent",
   ownerIntro:
     "Je personi i parë këtu. Mund ta administrosh këtë hapësirë pune dhe të ftosh të tjerë.",
+  dataMissing:
+    "Nëse ky Novogent kishte tashmë një kompani, ndalu këtu: të dhënat e saj nuk janë të lidhura me këtë server.",
+  dataMissingCheck:
+    "Atëherë mos krijo llogari këtu. Lidhe përsëri te /opt/data vëllimin ose dosjen ku ishte kompania dhe rinise Novogent. Kompania jote kthehet siç ishte. Nëse ky është një Novogent i ri, vazhdo më poshtë.",
+  dataLost:
+    "Ky server nuk i ruan të dhënat e veta. Gjithçka në të humbet kur serveri përditësohet ose zëvendësohet. Lidh një vëllim me emër ose një dosje te /opt/data para se të krijosh llogarinë.",
   ownerCode: "Kodi i konfigurimit",
   ownerCodeHint: "Kodi që u shfaq në fund të instalimit, ose NOVOGENT_OWNER_CODE në një kontejner.",
   ownerCodeMissing: "Shkruaj kodin e konfigurimit",
@@ -31,6 +37,20 @@ export const auth: Translated = {
   createAccountWithPassword: "Krijo llogari me fjalëkalim",
   usePasswordInstead: "Përdor më mirë një fjalëkalim",
   usePasskeyInstead: "Përdor më mirë një çelës kalimi",
+  code: {
+    title: "Shkruaj kodin",
+    body: "Hap aplikacionin autentifikues dhe shkruaj gjashtë shifrat që shfaq për këtë hapësirë pune.",
+    label: "Kodi me gjashtë shifra",
+    backupTitle: "Shkruaj një kod rezervë",
+    backupBody:
+      "Përdor një nga kodet që ruajte kur e aktivizove aplikacionin. Secili vlen një herë.",
+    backupLabel: "Kodi rezervë",
+    useBackup: "Përdor një kod rezervë",
+    useApp: "Përdor aplikacionin autentifikues",
+    trust: "Mos kërko kod në këtë pajisje për 30 ditë",
+    submit: "Vazhdo",
+    checking: "Po kontrollohet…",
+  },
   passkeyNotHere:
     "Çelësat e kalimit nuk funksionojnë në këtë adresë, ndaj kjo llogari përdor fjalëkalim.",
 };

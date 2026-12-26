@@ -7,6 +7,12 @@ export const auth: Translated = {
   signInHint: "Ny her? Bed den, der har installeret Novogent, om et invitationslink.",
   ownerTitle: "Sæt Novogent op",
   ownerIntro: "Du er den første her. Du kan administrere arbejdsområdet og invitere andre.",
+  dataMissing:
+    "Hvis denne Novogent allerede havde en virksomhed, så stop her: dens data er ikke forbundet til serveren.",
+  dataMissingCheck:
+    "Opret så ikke en konto her. Forbind den enhed eller mappe, virksomheden lå i, til /opt/data igen, og genstart Novogent. Din virksomhed kommer tilbage, som den var. Er det en ny Novogent, så fortsæt nedenfor.",
+  dataLost:
+    "Serveren beholder ikke sine data. Alt på den går tabt, når serveren opdateres eller udskiftes. Forbind en navngivet enhed eller en mappe til /opt/data, før du opretter kontoen.",
   ownerCode: "Opsætningskode",
   ownerCodeHint:
     "Koden fra slutningen af installationen, eller NOVOGENT_OWNER_CODE i en container.",
@@ -31,5 +37,18 @@ export const auth: Translated = {
   createAccountWithPassword: "Opret konto med adgangskode",
   usePasswordInstead: "Brug adgangskode i stedet",
   usePasskeyInstead: "Brug adgangsnøgle i stedet",
+  code: {
+    title: "Indtast din kode",
+    body: "Åbn din godkendelsesapp, og indtast de seks cifre, den viser for dette arbejdsområde.",
+    label: "Sekscifret kode",
+    backupTitle: "Indtast en backupkode",
+    backupBody: "Brug en af de koder, du gemte, da du slog appen til. Hver kode virker én gang.",
+    backupLabel: "Backupkode",
+    useBackup: "Brug en backupkode",
+    useApp: "Brug godkendelsesappen",
+    trust: "Spørg ikke om en kode på denne enhed i 30 dage",
+    submit: "Fortsæt",
+    checking: "Tjekker…",
+  },
   passkeyNotHere: "Adgangsnøgler virker ikke på denne adresse, så kontoen bruger en adgangskode.",
 };

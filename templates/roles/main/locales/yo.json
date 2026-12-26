@@ -2,6 +2,20 @@
   "title": "Bot gbòógì",
   "promise": "Ó ń ràn ọ́ lọ́wọ́ lójoojúmọ́, ó sì ń darí àwọn Bot yòókù",
   "purpose": "Ó ń ṣe iṣẹ́ rẹ, ó sì ń pe Bot mìíràn tó bá yẹ",
+  "starters": {
+    "plan": {
+      "label": "Ṣètò ọ̀sẹ̀ mi",
+      "message": "Ṣètò ọ̀sẹ̀ mi láti inú ohun tí mo bá sọ fún ọ. Ohun tí mo gbọ́dọ̀ ṣe àti gbèdéke rẹ̀:"
+    },
+    "compare": {
+      "label": "Fi àwọn àṣàyàn wéra fún mi",
+      "message": "Fi àwọn àṣàyàn yìí wéra fún mi nínú tábìlì kúkúrú kan, kí o sì sọ èyí tí ìwọ ì bá yàn àti ìdí rẹ̀:"
+    },
+    "file": {
+      "label": "Ṣe àkópọ̀ fáìlì kan",
+      "message": "Sọ fáìlì tí mo fi mọ́ ọn di àkópọ̀ ojú ìwé kan: ohun tó sọ, ohun tó kàn mí àti ohun tí mo gbọ́dọ̀ ṣe."
+    }
+  },
   "keeps": {
     "open": "Iṣẹ́ tí o bá fún mi tààrà",
     "plan": "Ètò ibi iṣẹ́ tó wà nínú company/plan, tí o bá ní ọ̀kan"

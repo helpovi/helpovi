@@ -115,6 +115,8 @@ export const installer: Translated = {
     root: "root로 실행하고 있어요. 봇에게는 일반 계정이 더 안전해요.",
     tools: "찾은 도구: {{tools}}",
     hermesNone: "이 컴퓨터에 Hermes가 없음",
+    hermesWsl:
+      "이 컴퓨터의 Linux(WSL) 안에 Hermes가 설치돼 있어요: {{path}}. Novogent에는 Windows 자체에 설치된 것이 필요해요. 봇을 옮기려면 Linux에서 hermes backup을 실행하고, Windows에 Hermes를 설치한 다음 만든 파일로 hermes import를 실행하세요.",
     hermesBroken: "실행되지 않음: {{error}}",
     hermesMethod: "설치 방식: {{method}}, 위치: {{dir}}",
     hermesOld: "Novogent에 필요한 최소 버전 {{min}}보다 오래됨",
@@ -142,6 +144,12 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} 버전은 필요한 {{min}} 버전보다 오래됐어요. 어떻게 할까요?",
     update: "이 Hermes 업데이트",
     install: "공식 설치 프로그램으로 새 Hermes 설치",
+    folder: "다른 폴더에 있어요",
+    folderQuestion: "Hermes는 어느 폴더에 있나요?",
+    folderEmpty: "이 폴더에는 Hermes가 없어요. Hermes의 config.yaml이 있는 폴더를 고르세요.",
+    folderTaken: "이 폴더는 이 컴퓨터에 설치된 Novogent의 것이에요. 다른 폴더를 고르세요.",
+    folderNoProgram:
+      "이 폴더에는 Hermes의 봇은 있지만 실행 프로그램이 없어요. 다른 폴더를 고르세요. 이 봇을 계속 쓰려면 취소하고 다시 시작해 새 Hermes를 설치한 뒤, 봇 위치를 물을 때 이 폴더를 지정하세요.",
     stop: "여기서 중지",
     stopHint: "Hermes를 직접 설치한 다음 다시 실행하세요",
     missingQuestion: "이 컴퓨터에는 Novogent가 쓸 수 있는 Hermes가 없어요. 지금 설치할까요?",
@@ -156,6 +164,11 @@ export const installer: Translated = {
     updateFailed: "Hermes 업데이트가 끝나지 못했어요 (종료 코드 {{code}}).",
     installing: "Hermes 설치 프로그램 실행 중 ({{url}})",
     installFailed: "Hermes 설치 프로그램이 끝나지 못했어요 (종료 코드 {{code}}).",
+    installerChanged:
+      "다운로드한 Hermes 설치 프로그램이 Novogent가 예상한 것과 달라요 ({{url}}). 아무것도 실행하지 않았어요.",
+    installerUnreachable:
+      "Hermes 설치 프로그램을 다운로드하지 못했어요 ({{url}}). 아무것도 실행하지 않았어요. 이 컴퓨터의 인터넷 연결을 확인하세요.",
+    retry: "다시 시도",
     installed: "Hermes 설치 완료",
     notSettled:
       "설치하고 업데이트했지만 여전히 Novogent가 쓸 수 있는 Hermes가 없어요. novogent doctor 명령어로 확인하세요.",
@@ -172,6 +185,7 @@ export const installer: Translated = {
     existing: "내 Hermes",
     existingHint_other: "{{path}}, 에이전트 {{count}}개가 봇이 돼요",
     existingNew: "{{path}}, 지금 만들어요",
+    folder: "다른 폴더의 Hermes에",
     sharedGateway: "내 Hermes의 게이트웨이가 실행 중이에요. Novogent도 함께 써요.",
   },
   workspace: {
@@ -517,6 +531,7 @@ export const installer: Translated = {
       off: "아직 백업용 복구 키가 없어요.",
       notInstalled: "여기에는 Novogent가 설치되어 있지 않아요.",
       busy: "다른 백업이나 복원이 진행 중이에요.",
+      changed: "백업하는 동안 봇이 작업 중이었어요. 끝난 뒤에 다시 시도해 주세요.",
       hermes: "Hermes를 백업하지 못했어요.",
       database: "Novogent의 데이터베이스를 읽지 못했어요.",
       archive: "백업 파일을 저장하지 못했어요. 디스크 여유 공간을 확인하세요.",
@@ -526,6 +541,10 @@ export const installer: Translated = {
       "이 백업에는 일부 Hermes의 데이터가 빠져 있어요. 설정 > 서버에서 연결을 확인하고 다시 백업하세요.",
     missingMemory: "Honcho가 실행 중이 아니어서 이 백업에는 메모리 데이터베이스가 없어요.",
     missingHermesFiles: "Hermes가 일부 파일을 백업에서 뺐어요. 나머지는 모두 들어 있어요.",
+    missingMemoryElsewhere:
+      "메모리 데이터베이스는 이 백업에 없어요. 메모리 서비스가 Novogent와 따로 실행돼요. 실행되는 곳에서 백업하세요.",
+    otherUser:
+      "이 명령어는 Novogent를 실행하는 계정의 권한으로 실행해야 해요. 그렇지 않으면 Novogent가 읽지 못하는 파일이 남아요. 컨테이너에서는 docker exec 또는 docker compose exec 바로 뒤에 --user hermes를 추가하세요.",
     folderFailed: "백업 폴더로 복사하지 못했어요.",
     s3Failed: "저장소에 업로드하지 못했어요.",
   },
@@ -539,6 +558,13 @@ export const installer: Translated = {
     opened: "{{date}} 백업을 열었어요",
     wrongKey: "이 복구 키로는 백업을 열 수 없어요.",
     notABackup: "Novogent 백업이 아니거나 손상된 파일이에요.",
+    otherVersion:
+      "다른 버전의 Novogent 또는 Hermes로 만든 백업이라 아무것도 바꾸지 않았어요. 백업을 만든 버전으로 복원한 다음 업데이트하세요.",
+    otherAccess:
+      "이 Novogent에는 이미 계정이 있고 백업의 계정과 달라 아무것도 바꾸지 않았어요. 계정을 만들기 전의 새 빈 Novogent에 백업을 복원하세요.",
+    nextStart:
+      "백업을 확인했고 준비됐어요. Novogent가 지금 종료되고, 컨테이너가 다시 시작하면 백업을 적용해요. 컨테이너가 1분 안에 자동으로 시작하지 않으면 시작하세요. 복원이 끝나면 로그에 표시돼요.",
+    nextStartUndo: "나중에 되돌리려면 같은 복구 키로 {{file}} 파일을 복원하세요.",
     summaryTitle: "백업에 들어 있는 내용",
     summary: "만든 날짜: {{date}}, Novogent {{novogent}}, Hermes {{hermes}}.",
     summaryMemory: "메모리 데이터베이스가 들어 있어요.",
@@ -566,6 +592,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "이 버전은 워크스페이스의 봇 ID를 읽을 수 없어요. 이전 버전을 그때의 데이터베이스와 워크스페이스 폴더로 함께 복원하세요.",
+    newerData:
+      "아무것도 바꾸지 않았어요. 지금 실행 중인 버전이 데이터베이스를 바꿔서 이전 버전이 열 수 없어요.",
+    savedData:
+      "업데이트 전 데이터베이스는 {{saved}}에 있어요. 되돌리려면 novogent stop을 실행하고 {{file}} 파일과 그 옆의 -wal, -shm, -journal로 끝나는 파일을 다른 폴더로 옮긴 다음, 저장해 둔 데이터베이스를 {{file}} 위치에 복사하고 novogent rollback을 다시 실행하세요. 업데이트 이후 Novogent에 기록한 내용은 사라져요.",
     none: "되돌릴 이전 버전이 없어요.",
     done: "{{folder}} 버전으로 되돌렸어요.",
   },

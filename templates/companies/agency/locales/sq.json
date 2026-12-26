@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Pozicionim në kërkim (SEO)",
+      "starters": {
+        "audit": {
+          "label": "Kontrollo një faqe për kërkimin",
+          "message": "Kontrolloje këtë faqe siç e shohin një motor kërkimi dhe një lexues, dhe rendit pesë ndryshimet që do të ndihmonin më shumë, më i miri i pari. Adresa:"
+        },
+        "words": {
+          "label": "Gjej çfarë kërkojnë njerëzit",
+          "message": "Gjej çfarë kërkojnë njerëzit rreth kësaj teme, grupoje sipas asaj që duan dhe thuaj cilat faqe duhet t’i shkruajmë më parë:"
+        },
+        "changes": {
+          "label": "Çfarë lëvizi këtë muaj?",
+          "message": "Trego cilat faqe fituan dhe cilat humbën shikueshmëri në kërkim këtë muaj, pse mendon kështu dhe çfarë të bëjmë për secilën."
+        }
+      },
       "when": "Kur tre klientë paguajnë për punë SEO",
       "keeps": {
         "rankings": "Pozicionet në kërkim, punët teknike të SEO-s dhe ridrejtimet e çdo klienti"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Artikuj, faqe dhe emaile",
+      "starters": {
+        "article": {
+          "label": "Shkruaj draftin e një artikulli",
+          "message": "Shkruaj draftin e një artikulli për këtë klient. Tema, kush e lexon dhe çfarë duhet të bëjë pas leximit:"
+        },
+        "email": {
+          "label": "Shkruaj një buletin",
+          "message": "Shkruaj një buletin nga këto lajme, me tre tituj emaili për të zgjedhur:"
+        },
+        "calendar": {
+          "label": "Planifiko një muaj përmbajtje",
+          "message": "Planifiko një muaj përmbajtje për këtë klient: çfarë publikohet, kur, ku dhe pse. Klienti dhe çfarë do të arrijë:"
+        }
+      },
       "when": "Kur klientëve u janë premtuar më shumë se dhjetë tekste në muaj",
       "keeps": {
         "calendar": "Kërkesat, draftet dhe kalendari i përmbajtjes"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Fushata reklamuese",
+      "starters": {
+        "campaign": {
+          "label": "Planifiko një fushatë reklamash",
+          "message": "Planifiko një fushatë reklamash me publikun, ndarjen e buxhetit dhe numrin që tregon se funksionon. Klienti, oferta dhe buxheti:"
+        },
+        "texts": {
+          "label": "Shkruaj tekste reklamash",
+          "message": "Shkruaj pesë tekste reklamash për këtë ofertë, secilin me një arsye tjetër për të klikuar, dhe respekto kufijtë e platformës. Oferta dhe platforma:"
+        },
+        "spend": {
+          "label": "Ku shkojnë kot paratë?",
+          "message": "Kalo fushatat aktive, trego ku paratë nuk sjellin asgjë dhe thuaj çfarë do të ndalje a do të zhvendosje. Mos ndrysho ende asgjë."
+        }
+      },
       "when": "Kur ka më shumë se tri llogari reklamash aktive ose shpenzimet për reklama kalojnë 10 000 USD në muaj",
       "keeps": {
         "campaigns": "Fushatat reklamuese: buxhetet, shpenzimet dhe kthimi"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Rrjetet sociale",
+      "starters": {
+        "week": {
+          "label": "Planifiko një javë postimesh",
+          "message": "Planifiko një javë postimesh për këtë klient, me tekstin, çfarë tregon fotoja dhe kohën më të mirë për secilin. Klienti dhe çfarë ka të re:"
+        },
+        "reply": {
+          "label": "Përgjigju një komenti",
+          "message": "Shkruaj dy përgjigje për këtë koment, një të shkurtër dhe një më të ngrohtë, me stilin e klientit. Klienti dhe komenti:"
+        },
+        "best": {
+          "label": "Cilat postime shkuan më mirë?",
+          "message": "Shiko postimet e muajit të fundit: cilat shkuan më mirë, çfarë kanë të përbashkët dhe çfarë të provojmë më pas."
+        }
+      },
       "when": "Kur dalin postime çdo ditë për dy ose më shumë klientë",
       "keeps": {
         "posts": "Postimet në rrjetet sociale, miratimi i tyre dhe përgjigjet për komunitetin"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Ekrane dhe sisteme dizajni",
+      "starters": {
+        "screen": {
+          "label": "Dizajno një ekran",
+          "message": "Dizajnoje këtë ekran. Më parë pyet çfarë të duhet të dish, pastaj trego një version të parë. Kush e përdor dhe çfarë duhet të kryejë:"
+        },
+        "review": {
+          "label": "Shqyrto një dizajn",
+          "message": "Shqyrto dizajnin që bashkëngjis: çfarë nuk do ta kuptonte një person i ri, çfarë përdoret me vështirësi dhe çfarë të ndryshohet më parë."
+        },
+        "system": {
+          "label": "Nis një sistem dizajni",
+          "message": "Përgatit fillimin e një sistemi dizajni për këtë klient: ngjyrat, shkronjat, hapësirat dhe elementet e para të ndërfaqes. Marka dhe për çfarë shërben:"
+        }
+      },
       "when": "Kur çdo projekt i ri pret një dizajn para se të nisë",
       "keeps": {
         "screens": "Ekranet, sistemet e dizajnit dhe miratimet e dizajnit"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Testim",
+      "starters": {
+        "test": {
+          "label": "Testo një faqe ose një aplikacion",
+          "message": "Testoje këtë siç do ta përdorte një person, në telefon dhe në kompjuter. Rendit çfarë prishet me hapat për ta parë, më e rënda e para. Adresa:"
+        },
+        "plan": {
+          "label": "Shkruaj një plan testimi",
+          "message": "Shkruaj një plan të shkurtër testimi për këtë ndryshim: çfarë mund të prishet, si të kontrollohet çdo pjesë dhe çfarë mund të lëmë jashtë. Ndryshimi:"
+        },
+        "ready": {
+          "label": "A është gati për publikim?",
+          "message": "Kalo gabimet e hapura dhe testimet e fundit të këtij projekti dhe thuaj nëse mund të publikohet, dhe nëse jo, çfarë e pengon. Projekti:"
+        }
+      },
       "when": "Kur publikohet diçka çdo javë ose kur një klient gjen dy herë në muaj një gabim që na ka shpëtuar",
       "keeps": {
         "tests": "Testet, kontrollet para publikimit dhe raportet e gabimeve"

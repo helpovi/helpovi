@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "फिर से कोशिश करें",
+  copyFailed: "कॉपी नहीं हो पाया। इसे चुनकर खुद कॉपी करें।",
   loadFailed: "इस पेज का एक हिस्सा लोड नहीं हो पाया।",
+  refreshFailed: "रीफ़्रेश नहीं हो पाया। जो दिख रहा है वह पुराना हो सकता है।",
+  ownerOnly: "इसे सिर्फ़ मालिक खोल सकते हैं। ज़रूरत हो तो किसी मालिक से कहें।",
   loading: "लोड हो रहा है…",
   refreshing: "पेज फिर से लोड हो रहा है…",
   back: "वापस",

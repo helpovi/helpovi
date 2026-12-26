@@ -166,7 +166,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "„Docker“ konteineris",
-        hint: "Komandos vykdomos atskirame konteineryje su nuolatiniu darbo aplanku. Serverio jos nepasiekia.",
+        hint: "Komandos vykdomos atskirame konteineryje su nuolatine darbo erdve. Žingsniai naršyklėje vis tiek vyksta serveryje.",
       },
       modal: {
         label: "Izoliuota aplinka „Modal“ debesyje",

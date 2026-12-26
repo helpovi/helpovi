@@ -2,6 +2,20 @@
   "title": "Operacione",
   "promise": "Kujdeset që stoku dhe porositë të ecin",
   "purpose": "Stoku, porositë dhe furnitorët",
+  "starters": {
+    "low": {
+      "label": "Çfarë po mbaron?",
+      "message": "Rendit çfarë po mbaron, sa ditë mjafton secila me ritmin e shitjes, dhe çfarë të porositet më parë."
+    },
+    "orders": {
+      "label": "Cilat porosi janë me vonesë?",
+      "message": "Rendit porositë e hapura që janë ose do të jenë së shpejti me vonesë, pse, dhe çfarë t’i thuhet çdo klienti."
+    },
+    "supplier": {
+      "label": "Krahaso furnitorët",
+      "message": "Krahasoji këta furnitorë për çmimin, kohën e dorëzimit dhe kushtet, dhe thuaj te cili do të porosisje:"
+    }
+  },
   "keeps": {
     "stock": "Sasitë në stok dhe kufijtë e riporositjes, te records/products",
     "orders": "Porositë nga momenti që bëhen deri te dorëzimi, te records/orders",

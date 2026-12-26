@@ -126,6 +126,8 @@ export const installer: Translated = {
     root: "Ag rith mar root. Tá gnáthchuntas níos sábháilte do Bhotanna.",
     tools: "Aimsithe: {{tools}}",
     hermesNone: "Níl Hermes ar an ríomhaire seo",
+    hermesWsl:
+      "Tá Hermes suiteáilte laistigh de Linux ar an ríomhaire seo (WSL): {{path}}. Teastaíonn ceann ar Windows féin ó Novogent. Chun a ghníomhairí a thabhairt anall, rith hermes backup in Linux, agus nuair a bheidh Hermes suiteáilte ar Windows, rith hermes import ansin leis an gcomhad a rinne sé.",
     hermesBroken: "ní ritheann sé: {{error}}",
     hermesMethod: "suiteáilte le {{method}} san fhillteán {{dir}}",
     hermesOld: "níos sine ná {{min}}, an leagan is sine de Hermes a oibríonn le Novogent",
@@ -161,6 +163,14 @@ export const installer: Translated = {
     oldQuestion: "Tá Hermes {{version}} níos sine ná {{min}}. Cad ba cheart a dhéanamh?",
     update: "Nuashonraigh an Hermes seo",
     install: "Suiteáil Hermes nua lena shuiteálaí oifigiúil",
+    folder: "Tá sé i bhfillteán eile",
+    folderQuestion: "Cén fillteán ina bhfuil do Hermes?",
+    folderEmpty:
+      "Níl aon Hermes san fhillteán seo. Roghnaigh an ceann ina bhfuil config.yaml Hermes.",
+    folderTaken:
+      "Baineann an fillteán seo le Novogent atá suiteáilte ar an ríomhaire seo. Roghnaigh fillteán eile.",
+    folderNoProgram:
+      "Tá gníomhairí Hermes san fhillteán seo, ach níl an ríomhchlár a ritheann iad ann. Roghnaigh fillteán eile. Chun na gníomhairí seo a choinneáil, cealaigh, tosaigh arís, suiteáil Hermes nua, agus tabhair ainm an fhillteáin seo nuair a fhiafraítear cá bhfuil na Botanna.",
     stop: "Stop anseo",
     stopHint: "Suiteáil Hermes tú féin, ansin rith é seo arís",
     missingQuestion:
@@ -176,6 +186,11 @@ export const installer: Translated = {
     updateFailed: "Chríochnaigh nuashonrú Hermes le cód {{code}}.",
     installing: "Suiteálaí Hermes á rith ({{url}})",
     installFailed: "Chríochnaigh suiteálaí Hermes le cód {{code}}.",
+    installerChanged:
+      "Ní hionann suiteálaí Hermes a íoslódáladh agus an ceann a raibh Novogent ag súil leis ({{url}}). Níor ritheadh aon rud.",
+    installerUnreachable:
+      "Níorbh fhéidir suiteálaí Hermes a íoslódáil ({{url}}). Níor ritheadh aon rud. Seiceáil ceangal idirlín an ríomhaire seo.",
+    retry: "Bain triail eile as",
     installed: "Suiteáladh Hermes",
     notSettled:
       "Níl aon Hermes ann fós a d’oibreodh le Novogent, tar éis é a shuiteáil agus a nuashonrú. Rith novogent doctor chun an chúis a fheiceáil.",
@@ -196,6 +211,7 @@ export const installer: Translated = {
     existingHint_many: "{{path}}; tá {{count}} ngníomhaire ann, agus déanfar Botanna díobh",
     existingHint_other: "{{path}}; tá {{count}} gníomhaire ann, agus déanfar Botanna díobh",
     existingNew: "{{path}}, le cruthú anois",
+    folder: "I Hermes i bhfillteán eile",
     sharedGateway: "Tá geata do Hermes féin ag rith; úsáidfidh Novogent é freisin.",
   },
   workspace: {
@@ -569,6 +585,8 @@ export const installer: Translated = {
       off: "Níl aon eochair athshlánaithe ag na cúltacaí fós.",
       notInstalled: "Níl Novogent suiteáilte anseo.",
       busy: "Tá cúltaca nó athchóiriú eile idir lámha.",
+      changed:
+        "Bhí Botanna ag obair fad a bhí an cúltaca á dhéanamh. Bain triail eile as nuair a bheidh siad críochnaithe.",
       hermes: "Níorbh fhéidir le Hermes cúltaca a dhéanamh de féin.",
       database: "Níorbh fhéidir bunachar sonraí Novogent a léamh.",
       archive:
@@ -580,6 +598,10 @@ export const installer: Translated = {
     missingMemory: "Níl bunachar sonraí na cuimhne sa chúltaca seo: ní raibh a Honcho ag rith.",
     missingHermesFiles:
       "D’fhág Hermes roinnt comhad as a chuid féin; tá an chuid eile sa chúltaca.",
+    missingMemoryElsewhere:
+      "Níl bunachar sonraí na cuimhne sa chúltaca seo: ritheann a seirbhís ar leith ó Novogent. Déan cúltaca de san áit a ritheann sé.",
+    otherUser:
+      "Caithfidh an t-ordú seo rith mar an t-úsáideoir céanna le Novogent, nó fágann sé comhaid nach féidir le Novogent a léamh. I gcoimeádán, cuir --user hermes díreach i ndiaidh docker exec nó docker compose exec.",
     folderFailed: "Theip ar an gcóipeáil isteach i bhfillteán na gcúltacaí.",
     s3Failed: "Theip ar an uaslódáil chuig an stóras.",
   },
@@ -593,6 +615,14 @@ export const installer: Translated = {
     opened: "Osclaíodh an cúltaca a rinneadh: {{date}}",
     wrongKey: "Ní osclaíonn an eochair athshlánaithe seo an cúltaca.",
     notABackup: "Ní cúltaca Novogent é an comhad seo, nó tá sé millte.",
+    otherVersion:
+      "Rinne leagan eile de Novogent nó de Hermes an cúltaca seo, mar sin níor athraíodh aon rud. Athchóirigh é leis an leagan a rinne é, agus nuashonraigh ina dhiaidh sin.",
+    otherAccess:
+      "Tá cuntais sa Novogent seo cheana, agus níl siad mar an gcéanna leis na cinn sa chúltaca, mar sin níor athraíodh aon rud. Athchóirigh an cúltaca i Novogent nua folamh sula gcruthaíonn aon duine cuntas ann.",
+    nextStart:
+      "Seiceáladh an cúltaca agus tá sé réidh. Stopfaidh Novogent anois agus cuirfidh sé i bhfeidhm é nuair a thosóidh a choimeádán arís. Mura dtosaíonn an coimeádán uaidh féin laistigh de nóiméad, tosaigh é. Deir a loga cathain atá an t-athchóiriú déanta.",
+    nextStartUndo:
+      "Chun é a chur ar ceal ina dhiaidh sin, athchóirigh {{file}} leis an eochair athshlánaithe chéanna.",
     summaryTitle: "Sa chúltaca",
     summary: "Déanta: {{date}}, ag Novogent {{novogent}}, le Hermes {{hermes}}.",
     summaryMemory: "Tá bunachar sonraí na cuimhne ann.",
@@ -622,6 +652,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Ní féidir leis an leagan seo ID na mBotanna sa spás oibre a léamh. Athchóirigh an leagan roimhe seo lena bhunachar sonraí agus a fhillteáin oibre féin.",
+    newerData:
+      "Níor athraíodh aon rud. D’athraigh an leagan atá ag rith agat anois an bunachar sonraí, mar sin ní féidir leis an leagan roimhe é a oscailt.",
+    savedData:
+      "Tá an bunachar sonraí mar a bhí roimh an nuashonrú sin ag {{saved}}. Chun dul ar ais chuige, rith novogent stop, bog {{file}} agus na comhaid in aice leis a chríochnaíonn le -wal, -shm agus -journal go fillteán eile, cóipeáil an bunachar sonraí a sábháladh go {{file}}, agus rith novogent rollback arís. Beidh an méid a taifeadadh in Novogent ón nuashonrú ar iarraidh ansin.",
     none: "Níl leagan níos luaithe ann le filleadh air.",
     done: "Ar ais ar {{folder}}.",
   },

@@ -77,6 +77,8 @@ export const messaging: Translated = {
     home: "Príomhchomhrá",
     homeNote: "Seolann Hermes torthaí na ngnáthamh anseo.",
     guide: "Treoir socraithe: {{platform}}",
+    dropsAllMail:
+      "Ní shroicheann aon ríomhphost {{name}} fós. Níl sé in ann a dhéanamh amach cé a sheol ríomhphost i ndáiríre go dtí go bhfeiceann sé cúpla ceann. Seol trí ríomhphost ar a laghad chuige ó dhá sheirbhís ríomhphoist éagsúla, ansin brúigh “Seiceáil”. Má fhanann an teachtaireacht seo, líon “{{setting}}” faoi Socruithe mar a mhíníonn an treoir socraithe.",
     settings: "Socruithe",
     settingsNote:
       "Coinníonn Hermes iad seo don Bhot seo amháin. Ní thaispeántar eochair shábháilte arís choíche.",
@@ -175,6 +177,8 @@ export const messaging: Translated = {
     paired:
       "Ceangailte. Is féidir le daoine a bhfuil cead acu uait teachtaireacht a chur chuig {{name}}.",
     nobody: "Ceangailte, ach níl cead ag aon duine scríobh fós. Tabhair cead do dhuine thíos.",
+    senders_unknown:
+      "Ceangailte, ach ní shroicheann aon ríomhphost {{name}} fós, mar níl sé in ann a dhéanamh amach cé a sheol ríomhphost i ndáiríre. Seol cúpla ceann chuige ó dhá sheirbhís ríomhphoist éagsúla, ansin seiceáil arís.",
     connected: "Ceangailte.",
     off: "Tá sé múchta.",
     incomplete: "Níl an socrú críochnaithe.",
@@ -346,6 +350,39 @@ export const messaging: Translated = {
       "Má cheadaíonn tú é, beidh {{person}} ag caint leis an mBot {{name}} freisin. Múchfar nótaí an Bhot agus a chuardach i seanchomhráite do gach duine ansin.",
     notKeptApart:
       "Níor tugadh cead isteach d’aon duine. Níor dheimhnigh an ríomhaire a bhfuil {{name}} ag rith air na socruithe a chosnaíonn do chuid comhráite. Bain triail eile as i gceann nóiméid.",
+  },
+  chats: {
+    title: "Comhráite in áiteanna eile",
+    intro:
+      "An méid a scríobhann daoine chuig {{name}} in aipeanna teachtaireachtaí. Léigh anseo é, freagair san aip.",
+    empty: "Níor scríobh aon duine chuig {{name}} in aip teachtaireachtaí fós.",
+    failed:
+      "Níorbh fhéidir na comhráite a lódáil. Féach an bhfuil ríomhaire an Bhot {{name}} ar siúl, ansin bain triail eile as.",
+    search: "Cuardaigh sna comhráite seo",
+    searchFailed:
+      "Níorbh fhéidir cuardach sna comhráite. Féach an bhfuil ríomhaire an Bhot {{name}} ar siúl, ansin bain triail eile as.",
+    noMatch: "Níl na focail seo in aon chomhrá.",
+    older: "Taispeáin comhráite níos sine",
+    group: "Grúpa ar {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "Comhrá príobháideach amháin ar {{platform}}",
+    closed_two: "{{count}} chomhrá príobháideacha ar {{platform}}",
+    closed_few: "{{count}} chomhrá príobháideacha ar {{platform}}",
+    closed_many: "{{count}} gcomhrá príobháideacha ar {{platform}}",
+    closed_other: "{{count}} comhrá príobháideach ar {{platform}}",
+    closedWhy:
+      "Tá cuntas anseo ag an duine a scríobh, mar sin ní féidir ach leis an duine sin é a léamh.",
+    with: "{{platform}}, leis an mBot {{name}}",
+    messages: "Teachtaireachtaí",
+    readFailed:
+      "Níorbh fhéidir an comhrá seo a lódáil. Féach an bhfuil ríomhaire an Bhot {{name}} ar siúl, ansin bain triail eile as.",
+    gone: "Níl sé stóráilte a thuilleadh",
+    goneBody: "Scriosadh an comhrá seo ar ríomhaire an Bhot.",
+    refused: "Níl cead agat an comhrá seo a léamh.",
+    answerThere: "Tá an comhrá seo ar {{platform}}. Freagair ansin.",
+    onlyRead: "Tá an comhrá seo ar {{platform}}. Ní féidir leat ach é a léamh anseo.",
+    mine: "Is tusa amháin atá in ann é a léamh anseo.",
+    open: "Oscail {{platform}}",
   },
   person: {
     telegram: "Úsáideoir Telegram {{id}}",

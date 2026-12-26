@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Pokušaj ponovo",
+  copyFailed: "Kopiranje nije uspelo. Izaberite tekst i kopirajte ga sami.",
   loadFailed: "Deo ove stranice nije učitan.",
+  refreshFailed: "Osvežavanje nije uspelo. Ono što vidite možda nije najnovije.",
+  ownerOnly: "Ovo može da otvori samo vlasnik. Ako vam treba, zamolite vlasnika.",
   loading: "Učitava se…",
   refreshing: "Stranica se ponovo učitava…",
   back: "Nazad",

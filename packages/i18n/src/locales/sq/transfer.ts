@@ -1,9 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Zhvendosja dhe dorëzimi",
-  intro:
-    "Zhvendose këtë hapësirë pune te një instalim tjetër i Novogent ose dorëzoja dikujt tjetër.",
+  title: "Zhvendos hapësirën e punës",
+  intro: "Merri cilësimet dhe Botët te një Novogent tjetër, ose silli këtu nga një tjetër.",
   settings: {
     title: "Cilësimet e hapësirës së punës",
     explain:
@@ -13,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Cilësimet nuk u eksportuan. Provo përsëri.",
     import: "Importo cilësimet",
     importing: "Po importohen…",
-    ownerOnly: "Cilësimet i importon vetëm një pronar.",
+    ownerOnly:
+      "Vetëm një pronar i merr cilësimet dhe Botët nga kjo hapësirë pune ose i sjell këtu.",
     notSettings: "Ky nuk është skedar cilësimesh i Novogent.",
     tooLong: "Politika operative në atë skedar është shumë e gjatë për udhëzimet e Botëve.",
     unreachable: "Botët nuk lexohen dot tani, prandaj nuk u importua asgjë. Provo përsëri pas pak.",
@@ -47,19 +47,6 @@ export const transfer: Translated = {
     export: "Eksporto",
     exportFailed: "{{name}} nuk u eksportua. Provo përsëri.",
     import: "Importo një skedar Boti",
-  },
-  owner: {
-    title: "Pronarët",
-    you: "Ke rolin e pronarit në këtë instalim: fton njerëz, ndryshon politikën dhe buxhetet, dhe u përgjigjesh pyetjeve që Botët u bëjnë pronarëve.",
-    member:
-      "Pronarët ftojnë njerëz, ndryshojnë politikën dhe buxhetet, dhe u përgjigjen pyetjeve që u bëjnë Botët.",
-    unknown: "Pronarët nuk lexohen dot tani.",
-    nobody: "Më parë fto dikë: pronar bëhet vetëm kush ka llogari.",
-    switch: "{{name}} ka rolin e pronarit",
-    last: "Instalimit i duhet të paktën një pronar.",
-    made: "{{name}} tani ka rolin e pronarit.",
-    removed: "{{name}} tani ka rolin e anëtarit.",
-    failed: "Ndryshimi nuk u bë. Provo përsëri.",
   },
   webhooks: {
     title: "Webhooke për t’u rinovuar",

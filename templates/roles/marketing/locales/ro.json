@@ -2,6 +2,20 @@
   "title": "Marketing",
   "promise": "Aduce clienți și arată ce a funcționat",
   "purpose": "Campanii, conținut și postări",
+  "starters": {
+    "campaign": {
+      "label": "Planifică o campanie",
+      "message": "Planifică o campanie din ce îți spun, cu canalele, datele și cum vom ști că a mers. Ce vindem, cui și bugetul:"
+    },
+    "posts": {
+      "label": "Scrie postările unei săptămâni",
+      "message": "Scrie pentru noi postările de rețele sociale ale unei săptămâni, fiecare cu un rând despre ce arată imaginea. Ce este nou aici:"
+    },
+    "worked": {
+      "label": "Ce a mers luna trecută?",
+      "message": "Uită-te la campaniile și postările de luna trecută: ce a adus oameni, ce nu și ce ai face mai mult luna viitoare."
+    }
+  },
   "keeps": {
     "campaigns": "Campaniile publicitare, bugetele și rezultatele lor, în records/campaigns și records/ads",
     "content": "Calendarul de conținut, de la idee la publicare, în records/content",

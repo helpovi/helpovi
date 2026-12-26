@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Pesquisa (SEO)",
+      "starters": {
+        "audit": {
+          "label": "Analisar uma página para pesquisa",
+          "message": "Analisa esta página como a veem um motor de pesquisa e um leitor e indica as cinco alterações que mais ajudariam, a melhor primeiro. O endereço:"
+        },
+        "words": {
+          "label": "Descobrir o que se pesquisa",
+          "message": "Descobre o que as pessoas pesquisam sobre este assunto, agrupa pelo que querem e diz que páginas devemos escrever primeiro:"
+        },
+        "changes": {
+          "label": "O que mudou este mês?",
+          "message": "Mostra que páginas ganharam e perderam visitas de pesquisa este mês, porque achas que foi e o que fazer com cada uma."
+        }
+      },
       "when": "Quando três clientes pagarem por trabalho de SEO",
       "keeps": {
         "rankings": "As posições na pesquisa, o SEO técnico e os redirecionamentos de cada cliente"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Artigos, páginas e emails",
+      "starters": {
+        "article": {
+          "label": "Fazer o rascunho de um artigo",
+          "message": "Faz o rascunho de um artigo para este cliente. O assunto, quem o lê e o que deve fazer depois de ler:"
+        },
+        "email": {
+          "label": "Escrever uma newsletter",
+          "message": "Escreve uma newsletter a partir destas notícias, com três linhas de assunto à escolha:"
+        },
+        "calendar": {
+          "label": "Planear um mês de conteúdos",
+          "message": "Planeia um mês de conteúdos para este cliente: o que sai, quando, onde e porquê. O cliente e o que pretende alcançar:"
+        }
+      },
       "when": "Quando houver mais de dez conteúdos por mês prometidos a clientes",
       "keeps": {
         "calendar": "Briefings, rascunhos e o calendário de conteúdos"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Campanhas de anúncios",
+      "starters": {
+        "campaign": {
+          "label": "Planear uma campanha de anúncios",
+          "message": "Planeia uma campanha de anúncios com os públicos, a divisão do orçamento e o número que mostra que resulta. O cliente, a oferta e o orçamento:"
+        },
+        "texts": {
+          "label": "Escrever textos de anúncios",
+          "message": "Escreve cinco textos de anúncio para esta oferta, cada um com outra razão para clicar, e respeita os limites da plataforma. A oferta e a plataforma:"
+        },
+        "spend": {
+          "label": "Onde se desperdiça dinheiro?",
+          "message": "Analisa as campanhas em curso, mostra onde o dinheiro não traz nada e diz o que paravas ou movias. Não alteres nada por agora."
+        }
+      },
       "when": "Quando houver mais de três contas de anúncios ativas ou o investimento em anúncios passar de 10 000 USD por mês",
       "keeps": {
         "campaigns": "Campanhas de anúncios: orçamentos, gastos e retorno"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Redes sociais",
+      "starters": {
+        "week": {
+          "label": "Planear uma semana de publicações",
+          "message": "Planeia uma semana de publicações para este cliente, com o texto, o que a imagem mostra e a melhor hora para cada uma. O cliente e o que há de novo:"
+        },
+        "reply": {
+          "label": "Responder a um comentário",
+          "message": "Escreve duas respostas a este comentário, uma curta e outra mais calorosa, na voz do cliente. O cliente e o comentário:"
+        },
+        "best": {
+          "label": "Que publicações resultaram?",
+          "message": "Vê o último mês de publicações: quais resultaram melhor, o que têm em comum e o que devemos experimentar a seguir."
+        }
+      },
       "when": "Quando houver publicações diárias para dois ou mais clientes",
       "keeps": {
         "posts": "As publicações nas redes sociais, a sua aprovação e as respostas à comunidade"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Ecrãs e sistemas de design",
+      "starters": {
+        "screen": {
+          "label": "Desenhar um ecrã",
+          "message": "Desenha este ecrã. Primeiro pergunta o que precisas de saber e depois mostra uma primeira versão. Quem o usa e o que precisa de fazer:"
+        },
+        "review": {
+          "label": "Rever um design",
+          "message": "Revê o design que anexo: o que uma pessoa nova não perceberia, o que é difícil de usar e o que mudar primeiro."
+        },
+        "system": {
+          "label": "Iniciar um sistema de design",
+          "message": "Cria o início de um sistema de design para este cliente: cores, tipografia, espaçamento e os primeiros controlos. A marca e para que serve:"
+        }
+      },
       "when": "Quando todos os novos projetos ficarem à espera do design para começar",
       "keeps": {
         "screens": "Ecrãs, sistemas de design e aprovações do design"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Testes",
+      "starters": {
+        "test": {
+          "label": "Testar uma página ou app",
+          "message": "Testa isto como o faria uma pessoa, num telemóvel e num computador. Lista o que falha, com os passos para o ver, do pior para o menos grave. O endereço:"
+        },
+        "plan": {
+          "label": "Escrever um plano de testes",
+          "message": "Escreve um plano de testes curto para esta alteração: o que pode falhar, como verificar cada parte e o que podemos deixar de fora. A alteração:"
+        },
+        "ready": {
+          "label": "Está pronto para sair?",
+          "message": "Vê os erros em aberto e os últimos testes deste projeto e diz se pode sair e, se não, o que o impede. O projeto:"
+        }
+      },
       "when": "Quando houver lançamentos todas as semanas ou um cliente encontrar, duas vezes num mês, uma falha que nos escapou",
       "keeps": {
         "tests": "Execução de testes, verificações antes do lançamento e registo de falhas"

@@ -2,12 +2,12 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "邀请成员",
-  title: "邀请",
   intro: "每个邀请链接只能供一人注册账号，用过一次就失效。",
   label: "邀请谁？",
   labelHint: "选填，只有你能看到。",
   bots: "对方可用的 Bot",
-  botsHint: "对方只能看到你在这里开放的 Bot。以后可以在“组织架构”中更改。",
+  botsHint:
+    "对方只能看到你在这里开放的 Bot。每个人有自己的聊天，看不到别人的。开启“共享聊天”后，还能从第一条消息起查看 Bot 对所有人开放的话题。以后可以在“组织架构”中更改。",
   newPerson: "新成员",
   first: "最先打开的 Bot",
   theyChoose: "由对方选择",
@@ -31,5 +31,4 @@ export const invitations: Translated = {
   expired: "已过期",
   revoked: "已取消",
   revoke: "取消",
-  forbidden: "只有安装 Novogent 的人可以邀请成员。",
 };

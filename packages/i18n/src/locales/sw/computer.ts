@@ -168,7 +168,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Container ya Docker",
-        hint: "Amri huendeshwa kwenye container yake yenyewe, yenye folda ya kazi inayodumu. Seva haifikiki.",
+        hint: "Amri huendeshwa kwenye container yake yenyewe, yenye folda ya kazi inayodumu. Hatua za kwenye kivinjari chake bado hufanyika kwenye seva.",
       },
       modal: {
         label: "Sandbox ya Modal mtandaoni",

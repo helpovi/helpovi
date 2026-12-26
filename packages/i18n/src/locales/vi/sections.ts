@@ -2,6 +2,7 @@ import type { Translated } from "../../translation";
 
 export const sections: Translated = {
   name: "Tên mục",
+  pinned: "Đã ghim",
   loose: "Đoạn chat khác",
   placeholder: "Khách hàng, Gia đình…",
   save: "Lưu",

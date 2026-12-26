@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "再試行",
+  copyFailed: "コピーできませんでした。選択して自分でコピーしてください。",
   loadFailed: "このページの一部を読み込めませんでした。",
+  refreshFailed: "更新できませんでした。表示内容が古い可能性があります。",
+  ownerOnly: "これはオーナーだけが開けます。必要な場合はオーナーに依頼してください。",
   loading: "読み込み中…",
   refreshing: "ページを再読み込み中…",
   back: "戻る",

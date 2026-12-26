@@ -2,6 +2,20 @@
   "title": "Ügyfélszolgálat",
   "promise": "Kedvesen és gyorsan válaszol az ügyfeleknek",
   "purpose": "Az ügyfelek kérdései és problémái",
+  "starters": {
+    "answer": {
+      "label": "Válasz egy ügyfélnek",
+      "message": "Készíts kedves, rövid válaszpiszkozatot erre az ügyfélüzenetre, és mondd meg, miben nem voltál biztos:"
+    },
+    "waiting": {
+      "label": "Ki vár ránk?",
+      "message": "Sorold fel a válaszra váró ügyfeleket, a legrégebben várakozóval kezdve, azzal, hogy kinek mire van szüksége, és ki tudja megadni."
+    },
+    "topics": {
+      "label": "Mit kérdeznek legtöbbször?",
+      "message": "Nézd végig a legutóbbi ügyfélkérdéseket, és sorold fel az öt leggyakoribbat, mindegyikhez egy újra felhasználható válasszal."
+    }
+  },
   "keeps": {
     "questions": "Az ügyfelek kérdései a beérkezéstől a megoldásig, itt: records/tickets",
     "answers": "Az ügyfeleknek adott válaszok, itt: company/answers.md"

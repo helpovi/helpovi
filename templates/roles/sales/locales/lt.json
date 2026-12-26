@@ -2,6 +2,20 @@
   "title": "Pardavimai",
   "promise": "Nepamiršta nė vieno potencialaus kliento",
   "purpose": "Potencialūs klientai, pasiūlymai ir priminimai",
+  "starters": {
+    "followup": {
+      "label": "Kam reikia priminti?",
+      "message": "Surašyk potencialius klientus, kuriems niekas nerašė savaitę ar ilgiau, ir kiekvienam parašyk trumpos žinutės juodraštį. Nieko nesiųsk."
+    },
+    "offer": {
+      "label": "Parašyti pasiūlymą",
+      "message": "Parašyk pasiūlymą iš to, ką papasakosiu. Klientas, ko jam reikia ir mūsų kaina:"
+    },
+    "meeting": {
+      "label": "Pasiruošti pardavimų susitikimui",
+      "message": "Paruošk mane pardavimų susitikimui: kas jie, ko jiems greičiausiai reikia, penki klausimai, kuriuos užduoti, ir galimi prieštaravimai. Susitinku su:"
+    }
+  },
   "keeps": {
     "leads": "Potencialūs klientai ir kitas žingsnis su kiekvienu (records/leads)",
     "offers": "Pasiūlymai ir tolesnis bendravimas, kol klientas sutiks arba atsisakys"

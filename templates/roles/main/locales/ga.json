@@ -2,6 +2,20 @@
   "title": "Príomh-Bhot",
   "promise": "Cabhraíonn sé le tascanna laethúla agus stiúrann sé na Botanna eile",
   "purpose": "Déanann sé do chuid tascanna agus tugann sé Botanna eile isteach nuair is gá",
+  "starters": {
+    "plan": {
+      "label": "Pleanáil mo sheachtain",
+      "message": "Pleanáil mo sheachtain ón méid a insím duit. Cad atá le déanamh agam, agus faoi cathain:"
+    },
+    "compare": {
+      "label": "Cuir roghanna i gcomparáid dom",
+      "message": "Cuir na roghanna seo i gcomparáid dom i dtábla gearr agus abair cé acu a roghnófá agus cén fáth:"
+    },
+    "file": {
+      "label": "Déan achoimre ar chomhad",
+      "message": "Déan achoimre aon leathanaigh den chomhad a cheanglaím leis seo: cad a deir sé, cad atá tábhachtach domsa agus cad atá le déanamh agam."
+    }
+  },
   "keeps": {
     "open": "Tascanna a thugann tú domsa go díreach",
     "plan": "Plean an spáis oibre i company/plan, má tá ceann agat"

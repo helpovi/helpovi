@@ -1,0 +1,51 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "Ìgbòkègbodò",
+  intro: "Ohun tí àwọn Bot rẹ ṣe, àti ìgbà tí wọ́n ṣe é.",
+  views: "Ohun tó máa hàn",
+  worked: {
+    title: "Ta ló ṣiṣẹ́ nígbà wo",
+    period: "Àkókò",
+    day: "Wákàtí 24",
+    week: "Ọjọ́ 7",
+    waits: "Ń dúró dè ọ́",
+    waiting: "Ń dúró dè ọ́",
+    busy: "Ọwọ́ dí",
+    busyNote: "“Ọwọ́ dí” jẹ́ iṣẹ́ tí o kò lè ṣí, bíi ìtàkùrọ̀sọ ẹlòmíràn.",
+    runs: "{{name}}, ìgbà {{count}}",
+    several_other: "Iṣẹ́ {{count}}",
+    kinds: {
+      cards: "Iṣẹ́",
+      routines: "Iṣẹ́ déédéé",
+      chats: "Ìtàkùrọ̀sọ",
+      busy: "Ọwọ́ dí",
+    },
+    empty: "Kò sí Bot tó ṣiṣẹ́ ní àkókò yìí.",
+    loadFailed: "Ẹni tó ṣiṣẹ́ àti ìgbà tó ṣe é kò ṣeé ṣí báyìí.",
+  },
+  between: {
+    title: "Láàárín àwọn Bot",
+    intro_other: "Ohun tí àwọn Bot rẹ béèrè lọ́wọ́ ara wọn ní ọjọ́ {{count}} sẹ́yìn.",
+    empty: "Kò sí Bot tó béèrè nǹkan lọ́wọ́ òmíràn láìpẹ́ yìí.",
+    loadFailed: "Ohun tí àwọn Bot rẹ béèrè lọ́wọ́ ara wọn kò ṣeé ṣí báyìí.",
+    unread: "{{names}} kò ṣeé kà báyìí, nítorí náà nǹkan lè má pé níbí.",
+    earlier: "Fi èyí tó ṣáájú hàn",
+    forCard: "Fún “{{title}}”",
+    answer: "Ìdáhùn láti ọ̀dọ̀ {{name}}",
+    why: "Ìdí tí kò fi sí ìdáhùn",
+    line: {
+      answered: "{{from}} béèrè lọ́wọ́ {{to}}",
+      waiting: "{{from}} ń dúró de {{to}}",
+      elsewhere: "{{from}} béèrè lọ́wọ́ {{to}}",
+      failed: "{{from}} kò rí ìdáhùn gbà lọ́wọ́ {{to}}",
+      told: "{{from}} kọ̀wé sí {{to}}",
+    },
+    note: {
+      waiting: "Kò tíì sí ìdáhùn.",
+      elsewhere: "Ìdáhùn náà dé lẹ́yìn náà, nínú ìtàkùrọ̀sọ {{to}}.",
+      failed: "Ìbéèrè náà parí láìsí ìdáhùn.",
+      told: "Kò béèrè ìdáhùn.",
+    },
+  },
+};

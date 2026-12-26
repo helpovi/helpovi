@@ -269,6 +269,7 @@ export const abilities: Translated = {
     loadFailed: "अभी टूल लोड नहीं हो पा रहे हैं।",
     empty: "दिखाने के लिए कोई टूल नहीं है।",
     needsSetup: "पहले कोई सेवा सेट अप करनी होगी",
+    blocked: "इस बॉट के कंप्यूटर पर अभी काम नहीं करता",
     setUp: "सेट अप करें",
     setUpInModels: "“मॉडल” में सेट अप करें",
     ownerOnly:

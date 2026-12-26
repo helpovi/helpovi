@@ -2,6 +2,20 @@
   "title": "Försäljning",
   "promise": "Följer upp varje lead",
   "purpose": "Leads, offerter och uppföljning",
+  "starters": {
+    "followup": {
+      "label": "Vem behöver följas upp?",
+      "message": "Lista de leads som ingen har skrivit till på en vecka eller mer och skriv ett kort utkast till var och en. Skicka inget."
+    },
+    "offer": {
+      "label": "Skriv en offert",
+      "message": "Skriv en offert utifrån det jag berättar. Kunden, vad de behöver och vårt pris:"
+    },
+    "meeting": {
+      "label": "Förbered ett säljmöte",
+      "message": "Förbered mig för ett säljmöte: vilka de är, vad de troligen behöver, fem frågor att ställa och invändningarna att vänta sig. Jag ska träffa:"
+    }
+  },
   "keeps": {
     "leads": "Leads och nästa steg för vart och ett, i records/leads",
     "offers": "Offerter och uppföljning, tills affären är vunnen eller förlorad"

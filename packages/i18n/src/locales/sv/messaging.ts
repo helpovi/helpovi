@@ -73,6 +73,8 @@ export const messaging: Translated = {
     home: "Hemchatt",
     homeNote: "Hermes skickar resultat från rutiner hit.",
     guide: "Guide för {{platform}}",
+    dropsAllMail:
+      "Inga mejl når {{name}} än. Utan att ha sett några går det inte att veta vem ett mejl egentligen kommer från. Skicka minst tre mejl från två olika e-postleverantörer och tryck sedan på Kontrollera. Om meddelandet står kvar, fyll i ”{{setting}}” under Inställningar så som installationsguiden beskriver.",
     settings: "Inställningar",
     settingsNote:
       "Hermes sparar de här bara för den här Boten. En sparad nyckel visas aldrig igen.",
@@ -165,6 +167,8 @@ export const messaging: Translated = {
     listed: "Ansluten. Bara de som har lagts till kan skriva till {{name}}.",
     paired: "Ansluten. De du tillåter kan skriva till {{name}}.",
     nobody: "Ansluten, men ingen kommer fram än. Tillåt någon nedan.",
+    senders_unknown:
+      "Ansluten, men inga mejl når {{name}} än eftersom det inte går att veta vem ett mejl egentligen kommer från. Skicka några från två olika e-postleverantörer och kontrollera igen.",
     connected: "Ansluten.",
     off: "Avstängd.",
     incomplete: "Inställningen är inte klar.",
@@ -322,6 +326,34 @@ export const messaging: Translated = {
       "Om du tillåter det chattar också {{person}} med {{name}}. Då stängs Botens anteckningar och sökning i tidigare chattar av för alla.",
     notKeptApart:
       "Ingen släpptes in. Datorn där {{name}} körs bekräftade inte inställningarna som skyddar dina chattar. Försök igen om en minut.",
+  },
+  chats: {
+    title: "Konversationer på andra ställen",
+    intro: "Det folk skriver till {{name}} i meddelandeappar. Läs det här, svara i appen.",
+    empty: "Ingen har skrivit till {{name}} i någon meddelandeapp än.",
+    failed:
+      "Det gick inte att ladda konversationerna. Kontrollera att datorn för {{name}} är på och försök igen.",
+    search: "Sök i konversationerna",
+    searchFailed:
+      "Det gick inte att söka i konversationerna. Kontrollera att datorn för {{name}} är på och försök igen.",
+    noMatch: "Ingen konversation innehåller de orden.",
+    older: "Visa äldre konversationer",
+    group: "En grupp på {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} privat konversation på {{platform}}",
+    closed_other: "{{count}} privata konversationer på {{platform}}",
+    closedWhy: "Den som skriver har ett konto här, så bara den personen kan läsa den.",
+    with: "{{platform}}, med {{name}}",
+    messages: "Meddelanden",
+    readFailed:
+      "Det gick inte att ladda konversationen. Kontrollera att datorn för {{name}} är på och försök igen.",
+    gone: "Sparas inte längre",
+    goneBody: "Konversationen har raderats på Botens dator.",
+    refused: "Du får inte läsa den här konversationen.",
+    answerThere: "Konversationen pågår i {{platform}}. Svara där.",
+    onlyRead: "Konversationen pågår i {{platform}}. Här kan du bara läsa den.",
+    mine: "Bara du kan läsa den här.",
+    open: "Öppna {{platform}}",
   },
   person: {
     telegram: "Telegram-användare {{id}}",

@@ -11,7 +11,7 @@ export const accounts: Translated = {
   defaultTitle: "기본 모델",
   defaultNone: "아직 없음",
   defaultFooter:
-    "{{name}}의 모델이에요. 이 컴퓨터에서 새로 만드는 봇도 이 모델로 시작해요. 모델은 각 봇의 페이지에서 바꿀 수 있어요.",
+    "{{name}}의 모델이에요. 이 컴퓨터의 새 봇도 이 모델로 시작하고, 자체 모델이나 팀 모델이 없는 봇도 이 모델을 따라요. 봇마다 자기 페이지에서 바꿀 수 있어요.",
   pickTitle: "기본 모델",
   cancel: "취소",
   saved: "이제 {{model}} 모델이 기본 모델이에요",
@@ -35,6 +35,8 @@ export const accounts: Translated = {
     action: "다시 로그인",
     row: "{{account}} 로그인 만료",
     rowAnonymous: "로그인 만료",
+    until: "로그인 만료: {{date}}",
+    soon: "이 로그인의 만료일: {{date}}. 봇이 멈추지 않도록 그 전에 다시 로그인하세요.",
     card: "{{service}} 로그인이 만료돼서 {{name}}의 모델을 쓸 수 없어요. 누군가 다시 로그인해야 해요.",
     sheet:
       "{{account}} 로그인이 만료됐어요. 누군가 다시 로그인할 때까지 봇이 {{name}} 서비스를 쓸 수 없어요.",

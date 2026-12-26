@@ -2,8 +2,22 @@
   "title": "Tekstovi",
   "promise": "Pretvara sirove ideje u jasan tekst",
   "purpose": "Pisanje i lektura",
+  "starters": {
+    "draft": {
+      "label": "Napiši prvu verziju",
+      "message": "Napiši prvu verziju od ovih bilješki. Ko čita, koliko treba biti duga i bilješke:"
+    },
+    "edit": {
+      "label": "Učini tekst jasnijim",
+      "message": "Učini ovaj tekst jasnijim i kraćim, a da ne promijeniš ono što kaže, pa navedi šta si promijenio:"
+    },
+    "titles": {
+      "label": "Predloži deset naslova",
+      "message": "Predloži mi deset naslova za ovo, od jednostavnih do smjelih, i reci koji bi ti uzeo:"
+    }
+  },
   "keeps": {
-    "voice": "Stil firme i njeni tekstovi, u writing/"
+    "voice": "Stil firme u company/brand.md i njeni tekstovi u writing/"
   },
   "firstTask": "Opiši naš stil na osnovu onoga što smo već napisali"
 }

@@ -2,6 +2,20 @@
   "title": "Predaj",
   "promise": "Nezabudne na žiadny lead",
   "purpose": "Leady, ponuky a ďalšie kroky",
+  "starters": {
+    "followup": {
+      "label": "Komu sa treba ozvať?",
+      "message": "Vypíš leady, ktorým nikto nepísal týždeň alebo dlhšie, a pre každý priprav krátky koncept správy. Nič neposielaj."
+    },
+    "offer": {
+      "label": "Napísať cenovú ponuku",
+      "message": "Napíš cenovú ponuku z toho, čo ti poviem. Klient, čo potrebuje a naša cena:"
+    },
+    "meeting": {
+      "label": "Pripraviť obchodné stretnutie",
+      "message": "Priprav ma na obchodné stretnutie: kto sú, čo asi potrebujú, päť otázok, ktoré sa opýtať, a námietky, ktoré čakať. Stretávam sa s:"
+    }
+  },
   "keeps": {
     "leads": "Leady a ďalší krok pri každom z nich, v records/leads",
     "offers": "Ponuky a ich pripomínanie, kým sa z leadu nestane zákazník alebo kým neodpadne"

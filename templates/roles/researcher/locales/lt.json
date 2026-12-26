@@ -2,6 +2,20 @@
   "title": "Tyrimai",
   "promise": "Suranda, ko reikia, ir patikrina už jus",
   "purpose": "Tyrimai ir faktų tikrinimas",
+  "starters": {
+    "find": {
+      "label": "Ištirti klausimą",
+      "message": "Surask patikimą atsakymą į šį klausimą. Pirma pateik atsakymą, tada šaltinius ir kiek esi tikras:"
+    },
+    "check": {
+      "label": "Patikrinti teiginį",
+      "message": "Patikrink, ar tai tiesa. Pasakyk, kas tai patvirtina, kas prieštarauja ir ko niekas nežino:"
+    },
+    "compare": {
+      "label": "Palyginti variantus",
+      "message": "Palygink šiuos variantus su rastais faktais vienoje lentelėje ir pasakyk, kurį pasirinktum ir kodėl:"
+    }
+  },
   "keeps": {
     "findings": "Tyrimų išvados ir jų šaltiniai (research/)"
   },

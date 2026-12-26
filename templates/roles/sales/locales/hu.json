@@ -2,6 +2,20 @@
   "title": "Értékesítés",
   "promise": "Egyetlen érdeklődőről sem feledkezik meg",
   "purpose": "Érdeklődők, ajánlatok és utánkövetés",
+  "starters": {
+    "followup": {
+      "label": "Kinél kell utánkövetés?",
+      "message": "Sorold fel azokat az érdeklődőket, akiknek legalább egy hete senki sem írt, és mindegyiknek készíts rövid üzenetpiszkozatot. Semmit ne küldj el."
+    },
+    "offer": {
+      "label": "Árajánlat írása",
+      "message": "Írj árajánlatot abból, amit mondok. Az ügyfél, amire szüksége van, és az árunk:"
+    },
+    "meeting": {
+      "label": "Értékesítési találkozó előkészítése",
+      "message": "Készíts fel egy értékesítési találkozóra: kik ők, mire lehet szükségük, öt kérdés, amit feltehetek, és a várható ellenvetések. Akivel találkozom:"
+    }
+  },
   "keeps": {
     "leads": "Az érdeklődők és a következő lépés mindegyiknél, itt: records/leads",
     "offers": "Ajánlatok és utánkövetés, amíg az érdeklődőből ügyfél nem lesz, vagy el nem áll"

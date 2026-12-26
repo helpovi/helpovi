@@ -75,6 +75,8 @@ export const messaging: Translated = {
     home: "Gumzo kuu",
     homeNote: "Hermes hutuma matokeo ya taratibu hapa.",
     guide: "Mwongozo wa kuandaa {{platform}}",
+    dropsAllMail:
+      "Bado hakuna barua pepe inayomfikia {{name}}. Hawezi kujua barua pepe imetoka kwa nani hasa hadi aone chache. Mtumie angalau barua pepe tatu kutoka huduma mbili tofauti za barua pepe, kisha ubonyeze “Angalia”. Ujumbe huu ukibaki, jaza “{{setting}}” kwenye Mipangilio kama mwongozo wa maandalizi unavyoeleza.",
     settings: "Mipangilio",
     settingsNote:
       "Hermes huhifadhi hii kwa ajili ya Bot huyu tu. Ufunguo uliohifadhiwa hauonyeshwi tena.",
@@ -168,6 +170,8 @@ export const messaging: Translated = {
       "Imeunganishwa. Watu waliowekwa wakati wa maandalizi tu ndio wanaoweza kumwandikia {{name}}.",
     paired: "Imeunganishwa. Watu unaowaruhusu wanaweza kumwandikia {{name}}.",
     nobody: "Imeunganishwa, lakini bado hakuna anayeweza kuandika. Mruhusu mtu hapa chini.",
+    senders_unknown:
+      "Imeunganishwa, lakini bado hakuna barua pepe inayomfikia {{name}}, kwa sababu hawezi kujua barua pepe imetoka kwa nani hasa. Mtumie chache kutoka huduma mbili tofauti za barua pepe, kisha uangalie tena.",
     connected: "Imeunganishwa.",
     off: "Imezimwa.",
     incomplete: "Maandalizi hayajakamilika.",
@@ -326,6 +330,35 @@ export const messaging: Translated = {
       "Ukiruhusu, {{person}} atazungumza na {{name}} pia. Hapo madokezo ya Bot na utafutaji wake kwenye magumzo ya awali yatazimwa kwa kila mtu.",
     notKeptApart:
       "Hakuna aliyeruhusiwa. Kompyuta anayotumia {{name}} haikuthibitisha mipangilio inayolinda magumzo yako. Jaribu tena baada ya dakika moja.",
+  },
+  chats: {
+    title: "Mazungumzo ya kwingine",
+    intro:
+      "Wanachomwandikia watu {{name}} kwenye programu za ujumbe. Soma hapa, jibu kwenye programu hiyo.",
+    empty: "Bado hakuna aliyemwandikia {{name}} kwenye programu ya ujumbe.",
+    failed:
+      "Imeshindwa kupakia mazungumzo. Hakikisha kompyuta ya {{name}} imewashwa, kisha ujaribu tena.",
+    search: "Tafuta kwenye mazungumzo haya",
+    searchFailed:
+      "Imeshindwa kutafuta kwenye mazungumzo. Hakikisha kompyuta ya {{name}} imewashwa, kisha ujaribu tena.",
+    noMatch: "Hakuna mazungumzo yenye maneno haya.",
+    older: "Onyesha mazungumzo ya awali",
+    group: "Kikundi kwenye {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "Mazungumzo {{count}} ya faragha kwenye {{platform}}",
+    closed_other: "Mazungumzo {{count}} ya faragha kwenye {{platform}}",
+    closedWhy: "Aliyeandika ana akaunti hapa, kwa hiyo ni yeye tu anayeweza kuyasoma.",
+    with: "{{platform}}, na {{name}}",
+    messages: "Jumbe",
+    readFailed:
+      "Imeshindwa kupakia mazungumzo haya. Hakikisha kompyuta ya {{name}} imewashwa, kisha ujaribu tena.",
+    gone: "Hayahifadhiwi tena",
+    goneBody: "Mazungumzo haya yalifutwa kwenye kompyuta ya Bot.",
+    refused: "Huna ruhusa ya kusoma mazungumzo haya.",
+    answerThere: "Mazungumzo haya yanafanyika kwenye {{platform}}. Jibu huko.",
+    onlyRead: "Mazungumzo haya yanafanyika kwenye {{platform}}. Hapa unaweza kuyasoma tu.",
+    mine: "Ni wewe tu unayeweza kuyasoma hapa.",
+    open: "Fungua {{platform}}",
   },
   person: {
     telegram: "Mtu wa Telegram {{id}}",

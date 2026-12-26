@@ -2,6 +2,20 @@
   "title": "Finance",
   "promise": "Ví, kdo komu kolik dluží a do kdy",
   "purpose": "Faktury, platby a hotovost",
+  "starters": {
+    "owed": {
+      "label": "Kdo nám dluží peníze?",
+      "message": "Vypiš všechny faktury, na které ještě čekáme: klient, částka, datum splatnosti a kolik dní jsou po splatnosti. Potom mi řekni tři, které urgovat jako první."
+    },
+    "invoice": {
+      "label": "Připravit fakturu",
+      "message": "Připrav fakturu z toho, co ti řeknu. Klient, práce a částka:"
+    },
+    "cash": {
+      "label": "Zkontrolovat peníze na 30 dní",
+      "message": "Ukaž, co přijde a co odejde během příštích 30 dní, pojmenuj týdny, kdy to bude těsné, a řekni, co s nimi udělat."
+    }
+  },
   "keeps": {
     "invoices": "Vydané faktury a co zákazníci ještě dluží, v records/invoices",
     "bills": "Faktury k zaplacení a jejich splatnost, v records/bills",

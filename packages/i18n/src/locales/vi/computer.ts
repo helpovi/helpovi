@@ -163,7 +163,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Container Docker",
-        hint: "Lệnh chạy trong container riêng, có không gian làm việc được giữ lại. Lệnh không truy cập được máy chủ.",
+        hint: "Lệnh chạy trong một container riêng với thư mục làm việc bền vững. Các bước trong trình duyệt của Bot vẫn chạy trên máy chủ.",
       },
       modal: {
         label: "Sandbox đám mây Modal",

@@ -1,9 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Umziehen und übergeben",
-  intro:
-    "Zieh mit diesem Workspace in eine andere Novogent-Installation um oder übergib ihn an jemand anderen.",
+  title: "Workspace umziehen",
+  intro: "Nimm die Einstellungen und Bots in ein anderes Novogent mit oder hol sie aus einem.",
   settings: {
     title: "Workspace-Einstellungen",
     explain:
@@ -13,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Die Einstellungen konnten nicht exportiert werden. Versuch es noch einmal.",
     import: "Einstellungen importieren",
     importing: "Wird importiert…",
-    ownerOnly: "Nur Admins können Einstellungen importieren.",
+    ownerOnly:
+      "Nur ein Admin nimmt Einstellungen und Bots aus diesem Workspace mit oder holt sie herein.",
     notSettings: "Das ist keine Einstellungsdatei von Novogent.",
     tooLong: "Die Richtlinien in dieser Datei sind zu lang für die Anweisungen der Bots.",
     unreachable:
@@ -47,19 +47,6 @@ export const transfer: Translated = {
     export: "Exportieren",
     exportFailed: "{{name}} konnte nicht exportiert werden. Versuch es noch einmal.",
     import: "Bot-Datei importieren",
-  },
-  owner: {
-    title: "Admins",
-    you: "Du bist Admin dieser Installation: Du lädst Personen ein, änderst Richtlinien und Budgets und beantwortest, was Bots die Admins fragen.",
-    member:
-      "Admins laden Personen ein, ändern Richtlinien und Budgets und beantworten, was Bots sie fragen.",
-    unknown: "Die Admins können gerade nicht geladen werden.",
-    nobody: "Lade zuerst jemanden ein: Nur wer ein Konto hat, kann Admin werden.",
-    switch: "{{name}} ist Admin",
-    last: "Die Installation braucht mindestens einen Admin.",
-    made: "{{name}} ist jetzt Admin.",
-    removed: "{{name}} ist jetzt Mitglied.",
-    failed: "Das konnte nicht geändert werden. Versuch es noch einmal.",
   },
   webhooks: {
     title: "Webhooks mit altem Secret",

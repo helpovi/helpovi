@@ -82,6 +82,29 @@ export const passwords: Translated = {
     not_found: "Era già stata rimossa.",
     failed: "Salvataggio non riuscito. Riprova.",
   },
+  signIns: {
+    title: "Accessi effettuati",
+    note: "I siti web a cui {{name}} ha l’accesso nel suo browser. Uscire qui non termina gli accessi altrove, e l’account resta. Per terminare anche quelli, usa le impostazioni del sito.",
+    empty:
+      "Ancora nessun sito. Ne compare uno quando {{name}} accede con credenziali salvate, o quando accedi tu per suo conto sul suo computer.",
+    loadError: "Impossibile leggere dove il Bot ha effettuato l’accesso.",
+    by: {
+      login: "Dal {{day}}, con credenziali salvate",
+      person: "Dal {{day}}, da una persona sul suo computer",
+    },
+    waiting: "Uscita non ancora avvenuta. Avviene prima che il Bot apra di nuovo una pagina.",
+    signOut: "Esci",
+    signOutOf: "Esci da {{site}}",
+    ask: "L’uscita non si può annullare. Il Bot dovrà accedere di nuovo per usare questo sito.",
+    along: "Escono insieme: {{sites}}.",
+    alongMore_one: "Escono insieme: {{sites}} e un altro.",
+    alongMore_many: "Escono insieme: {{sites}} e altri {{count}}.",
+    alongMore_other: "Escono insieme: {{sites}} e altri {{count}}.",
+    ended: "Uscita da {{site}} completata.",
+    willEnd:
+      "Uscita da {{site}} non ancora avvenuta. Avviene prima che il Bot apra di nuovo una pagina.",
+    failed: "Impossibile uscire. Riprova.",
+  },
   keys: {
     title: "Chiavi",
     note: "Qui trovi le chiavi che connessioni e servizi hanno dato a {{name}}, insieme a quelle che aggiungi tu per i suoi comandi. Novogent non mostra mai il valore di una chiave.",

@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Спробувати ще раз",
+  copyFailed: "Не вдалося скопіювати. Виберіть і скопіюйте самі.",
   loadFailed: "Частина сторінки не завантажилася.",
+  refreshFailed: "Не вдалося оновити. Те, що ви бачите, може бути застарілим.",
+  ownerOnly: "Це може відкрити лише власник. Попросіть його, якщо треба.",
   loading: "Завантаження…",
   refreshing: "Сторінка завантажується знову…",
   back: "Назад",

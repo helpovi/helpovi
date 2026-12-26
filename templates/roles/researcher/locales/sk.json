@@ -2,6 +2,20 @@
   "title": "Prieskum",
   "promise": "Vyhľadá a overí, čo potrebujete",
   "purpose": "Prieskum a overovanie faktov",
+  "starters": {
+    "find": {
+      "label": "Preskúmať otázku",
+      "message": "Nájdi na túto otázku spoľahlivú odpoveď. Najprv odpoveď, potom zdroje a ako veľmi si si istý:"
+    },
+    "check": {
+      "label": "Overiť tvrdenie",
+      "message": "Over, či je to pravda. Povedz, čo to podporuje, čo hovorí proti a čo nikto nevie:"
+    },
+    "compare": {
+      "label": "Porovnať možnosti",
+      "message": "Porovnaj tieto možnosti podľa faktov, ktoré si vyhľadáš, v jednej tabuľke a povedz, ktorú by si vybral a prečo:"
+    }
+  },
   "keeps": {
     "findings": "Výsledky prieskumu a ich zdroje, v research/"
   },

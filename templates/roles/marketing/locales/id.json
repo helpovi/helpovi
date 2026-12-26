@@ -2,6 +2,20 @@
   "title": "Pemasaran",
   "promise": "Mendatangkan orang dan menunjukkan mana yang berhasil",
   "purpose": "Kampanye, konten, dan media sosial",
+  "starters": {
+    "campaign": {
+      "label": "Rencanakan kampanye",
+      "message": "Rencanakan kampanye dari yang saya sampaikan, beserta salurannya, tanggalnya, dan cara kita tahu apakah berhasil. Yang kami jual, kepada siapa, dan anggarannya:"
+    },
+    "posts": {
+      "label": "Tulis unggahan seminggu",
+      "message": "Tulis unggahan media sosial seminggu untuk kami, masing-masing dengan satu baris tentang isi gambarnya. Yang baru di sini:"
+    },
+    "worked": {
+      "label": "Apa yang berhasil bulan lalu?",
+      "message": "Lihat kampanye dan unggahan bulan lalu: apa yang mendatangkan orang, apa yang tidak, dan apa yang akan kamu perbanyak bulan depan."
+    }
+  },
   "keeps": {
     "campaigns": "Kampanye iklan beserta anggaran dan hasilnya, di records/campaigns dan records/ads",
     "content": "Kalender konten, dari ide sampai terbit, di records/content",

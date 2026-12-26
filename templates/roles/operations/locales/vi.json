@@ -2,6 +2,20 @@
   "title": "Vận hành",
   "promise": "Giữ cho kho và đơn hàng luôn thông suốt",
   "purpose": "Tồn kho, đơn hàng và nhà cung cấp",
+  "starters": {
+    "low": {
+      "label": "Hàng nào sắp hết?",
+      "message": "Liệt kê hàng sắp hết, mỗi mặt hàng còn đủ bán mấy ngày theo tốc độ hiện tại, và nên đặt gì trước."
+    },
+    "orders": {
+      "label": "Đơn nào bị trễ?",
+      "message": "Liệt kê các đơn đang mở bị trễ hoặc sắp trễ, lý do và nên báo gì cho từng khách hàng."
+    },
+    "supplier": {
+      "label": "So sánh nhà cung cấp",
+      "message": "So sánh các nhà cung cấp này về giá, thời gian giao và điều khoản, và cho biết bạn sẽ đặt ở đâu:"
+    }
+  },
   "keeps": {
     "stock": "Số lượng tồn kho và mức tồn tối thiểu, trong records/products",
     "orders": "Đơn hàng từ lúc đặt đến lúc giao, trong records/orders",

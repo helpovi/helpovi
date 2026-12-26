@@ -28,6 +28,7 @@ export const voice: Translated = {
   dictate: "音声で入力",
   dictation: {
     listening: "聞いています…",
+    allowMic: "始めるには、ブラウザでマイクを許可してください。",
     working: "文字に変換中…",
     done: "完了して文字に変換",
     cancel: "キャンセル",
@@ -43,6 +44,11 @@ export const voice: Translated = {
   },
   readAloud: "読み上げる",
   stopReading: "読み上げを停止",
+  replies: {
+    read: "返信を読み上げる",
+    costs: "この声は、読み上げる返信ごとに費用がかかります。",
+    mayCost: "この声は、返信ごとに費用がかかる場合があります。",
+  },
   listen: "聞く",
   listenTo: "{{name}}の声で聞く",
   problems: {

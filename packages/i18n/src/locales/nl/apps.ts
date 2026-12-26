@@ -60,6 +60,11 @@ export const apps: Translated = {
     title: "Versies",
     pick: "Versies van {{app}}",
     newest: "Nieuwste, {{when}}",
+    newer:
+      "Er staat een nieuwe versie klaar. Deze pagina slaat niets meer op, en wat je typte is weg zodra de nieuwe opent. Kopieer het eerst als je het nodig hebt.",
+    openNewer: "Nieuwe versie openen",
+    changed: "De app {{app}} heeft een nieuwe versie.",
+    undo: "Ongedaan maken",
     earlier: "Een eerdere versie. Je ziet de gegevens van nu en er wordt niets gewijzigd.",
     restore: "Deze versie terugzetten",
     showNewest: "Nieuwste tonen",
@@ -137,6 +142,7 @@ export const apps: Translated = {
     noBackend: "Geen",
   },
   problems: {
+    loadError: "Laden wat er misging in de app is niet gelukt.",
     title: "Wat er misging",
     none: "In deze versie is niets misgegaan.",
     error_one: "De pagina is één keer vastgelopen, {{when}}",

@@ -75,6 +75,8 @@ export const messaging: Translated = {
     home: "Standardchat",
     homeNote: "Hierhin sendet Hermes die Ergebnisse der Routinen.",
     guide: "Anleitung für {{platform}}",
+    dropsAllMail:
+      "Bei {{name}} kommt noch keine E-Mail an. {{name}} kann erst nach ein paar E-Mails erkennen, von wem eine wirklich stammt. Sende mindestens drei E-Mails von zwei verschiedenen E-Mail-Anbietern und drücke dann auf „Prüfen“. Bleibt diese Meldung, fülle unter „Einstellungen“ das Feld „{{setting}}“ aus, wie die Einrichtungsanleitung beschreibt.",
     settings: "Einstellungen",
     settingsNote:
       "Hermes speichert sie nur für diesen Bot. Ein gespeicherter Schlüssel wird nie wieder angezeigt.",
@@ -169,6 +171,8 @@ export const messaging: Translated = {
     listed: "Verbunden. Nur wer bei der Einrichtung eingetragen wurde, darf {{name}} schreiben.",
     paired: "Verbunden. Wem du es erlaubst, darf {{name}} schreiben.",
     nobody: "Verbunden, aber noch kommt niemand durch. Erlaube es unten jemandem.",
+    senders_unknown:
+      "Verbunden, aber bei {{name}} kommt noch keine E-Mail an, weil nicht erkennbar ist, von wem eine wirklich stammt. Sende ein paar von zwei verschiedenen E-Mail-Anbietern und prüfe dann noch einmal.",
     connected: "Verbunden.",
     off: "Ausgeschaltet.",
     incomplete: "Die Einrichtung ist nicht abgeschlossen.",
@@ -335,6 +339,34 @@ export const messaging: Translated = {
       "Wenn du es erlaubst, chattet auch {{person}} mit {{name}}. Die Notizen des Bots und die Suche in früheren Chats sind dann für alle ausgeschaltet.",
     notKeptApart:
       "Niemand wurde zugelassen. Der Computer, auf dem {{name}} läuft, hat die Einstellungen zum Schutz deiner Chats nicht bestätigt. Versuch es in einer Minute noch einmal.",
+  },
+  chats: {
+    title: "Unterhaltungen anderswo",
+    intro: "Was Leute {{name}} in Messengern schreiben. Hier lesen, in der App antworten.",
+    empty: "Noch hat niemand {{name}} in einem Messenger geschrieben.",
+    failed:
+      "Die Unterhaltungen konnten nicht geladen werden. Prüfe, ob der Computer von {{name}} an ist, und versuch es noch einmal.",
+    search: "Diese Unterhaltungen durchsuchen",
+    searchFailed:
+      "Die Unterhaltungen konnten nicht durchsucht werden. Prüfe, ob der Computer von {{name}} an ist, und versuch es noch einmal.",
+    noMatch: "Keine Unterhaltung enthält diese Wörter.",
+    older: "Ältere Unterhaltungen anzeigen",
+    group: "Eine Gruppe auf {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} private Unterhaltung auf {{platform}}",
+    closed_other: "{{count}} private Unterhaltungen auf {{platform}}",
+    closedWhy: "Die schreibende Person hat hier ein Konto, deshalb kann nur sie es lesen.",
+    with: "{{platform}}, mit {{name}}",
+    messages: "Nachrichten",
+    readFailed:
+      "Diese Unterhaltung konnte nicht geladen werden. Prüfe, ob der Computer von {{name}} an ist, und versuch es noch einmal.",
+    gone: "Nicht mehr gespeichert",
+    goneBody: "Diese Unterhaltung wurde auf dem Computer des Bots gelöscht.",
+    refused: "Diese Unterhaltung darfst du nicht lesen.",
+    answerThere: "Diese Unterhaltung läuft in {{platform}}. Antworte dort.",
+    onlyRead: "Diese Unterhaltung läuft in {{platform}}. Hier kannst du sie nur lesen.",
+    mine: "Nur du kannst sie hier lesen.",
+    open: "{{platform}} öffnen",
   },
   person: {
     telegram: "Telegram-Konto {{id}}",

@@ -266,6 +266,7 @@ export const abilities: Translated = {
     loadFailed: "Saat ini tidak bisa memuat alat.",
     empty: "Tidak ada alat untuk ditampilkan.",
     needsSetup: "Layanannya perlu disiapkan dulu",
+    blocked: "Belum berfungsi di komputer Bot ini",
     setUp: "Siapkan",
     setUpInModels: "Siapkan di Model",
     ownerOnly:

@@ -2,6 +2,20 @@
   "title": "Markedsføring",
   "promise": "Skaffer kunder og viser hva som virket",
   "purpose": "Kampanjer, innhold og innlegg i sosiale medier",
+  "starters": {
+    "campaign": {
+      "label": "Planlegg en kampanje",
+      "message": "Planlegg en kampanje ut fra det jeg sier, med kanalene, datoene og hvordan vi vet at den virket. Hva vi selger, til hvem, og budsjettet:"
+    },
+    "posts": {
+      "label": "Skriv en uke med innlegg",
+      "message": "Skriv en uke med innlegg i sosiale medier for oss, hvert med en linje om hva bildet viser. Dette er nytt hos oss:"
+    },
+    "worked": {
+      "label": "Hva virket forrige måned?",
+      "message": "Se på kampanjene og innleggene fra forrige måned: hva som hentet folk inn, hva som ikke gjorde det, og hva du ville gjort mer av neste måned."
+    }
+  },
   "keeps": {
     "campaigns": "Annonsekampanjer med budsjetter og resultater, i records/campaigns og records/ads",
     "content": "Innholdskalenderen, fra idé til publisert, i records/content",

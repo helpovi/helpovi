@@ -6,6 +6,24 @@ export const models: Translated = {
   routineDescription:
     "O modelo que esta rotina usa para pensar. Até você escolher, vale o mesmo de {{name}}.",
   botsOwn: "O mesmo de {{name}}",
+  follow: {
+    same: "Igual a {{name}} ({{model}})",
+    workspace: "o espaço de trabalho",
+    itsTeam: "a equipe dele",
+    line: "Usa o mesmo modelo que {{name}}",
+    own: "Tem modelo próprio",
+  },
+  team: {
+    title: "Modelo da equipe",
+    hint: "Os Bots sem modelo próprio usam este.",
+    unread: "Não foi possível ler o modelo",
+    saved: "A equipe de {{name}} vai usar {{model}}.",
+    savedInherit: "A equipe de {{name}} volta a seguir a de cima.",
+    kept_one: "{{names}} não pode usar esse modelo e fica com o próprio.",
+    kept_many: "{{names}} não podem usar esse modelo e ficam com os próprios.",
+    kept_other: "{{names}} não podem usar esse modelo e ficam com os próprios.",
+    nobody: "Nenhum Bot desta equipe pode usar esse modelo.",
+  },
   search: "Buscar modelos",
   pinned: "Fixados",
   pin: "Fixar {{model}}",
@@ -56,5 +74,11 @@ export const models: Translated = {
     note: "Quando os ajudantes têm um modelo próprio e ele não consegue responder, não há troca para um modelo reserva.",
     saved: "Os novos ajudantes vão usar {{model}}",
     savedOwn: "Os novos ajudantes vão usar o modelo do próprio Bot",
+    carryOn: "Continuar sozinhos",
+    carryOnHint:
+      "Um ajudante interrompido por um limite de uso ou um reinício continua de onde parou, no máximo duas vezes e em até seis horas. Isso usa mais do orçamento do Bot sem ninguém olhando. Um que você parou continua parado.",
+    needsBudget:
+      "Os ajudantes de {{name}} podem continuar sozinhos quando um orçamento limitar os gastos.",
+    setBudget: "Definir um orçamento primeiro",
   },
 };

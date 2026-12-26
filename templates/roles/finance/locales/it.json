@@ -2,6 +2,20 @@
   "title": "Finanza",
   "promise": "Sa chi deve pagare, quanto ed entro quando",
   "purpose": "Fatture, pagamenti e liquidità",
+  "starters": {
+    "owed": {
+      "label": "Chi ci deve dei soldi?",
+      "message": "Elenca tutte le fatture che stiamo ancora aspettando: il cliente, l’importo, la scadenza e di quanti giorni è in ritardo. Poi dimmi le tre da sollecitare per prime."
+    },
+    "invoice": {
+      "label": "Prepara una fattura",
+      "message": "Prepara la bozza di una fattura da ciò che ti dico. Il cliente, il lavoro e l’importo:"
+    },
+    "cash": {
+      "label": "Controlla la cassa dei prossimi 30 giorni",
+      "message": "Mostra cosa entra e cosa esce nei prossimi 30 giorni, indica le settimane che sembrano strette e di’ cosa faresti."
+    }
+  },
   "keeps": {
     "invoices": "Le fatture emesse e quanto devono ancora i clienti, in records/invoices",
     "bills": "Le fatture da pagare e le loro scadenze, in records/bills",

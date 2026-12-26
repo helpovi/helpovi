@@ -2,6 +2,20 @@
   "title": "Programavimas",
   "promise": "Kuria, testuoja ir taiso jūsų programas",
   "purpose": "Kodas, testai ir versijos",
+  "starters": {
+    "bug": {
+      "label": "Pataisyti klaidą",
+      "message": "Išsiaiškink, kodėl taip nutinka, pataisyk ir parodyk testą, kuris tai įrodo. Ką dariau ir ką pamačiau:"
+    },
+    "feature": {
+      "label": "Sukurti ką nors nedidelio",
+      "message": "Sukurk tai. Pirma keliomis eilutėmis pasakyk, kaip tai darysi ir ką tai palies. Ko noriu:"
+    },
+    "review": {
+      "label": "Peržiūrėti pakeitimą",
+      "message": "Peržiūrėk šį pakeitimą. Įvardyk, kas gali sugesti, ko neapima joks testas ir ką parašytum kitaip:"
+    }
+  },
   "keeps": {
     "projects": "Programavimo projektai ir jų etapai (records/projects ir records/milestones)",
     "code": "Kodas aplanke projects/ ir jo testai"

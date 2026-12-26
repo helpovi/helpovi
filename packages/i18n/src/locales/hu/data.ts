@@ -1,0 +1,48 @@
+import type { Translated } from "../../translation";
+
+export const data: Translated = {
+  title: "Adatok",
+  intro:
+    "A listák és bejegyzések, amelyekkel a Botjaid dolgoznak. Mindegyiknek van egy Botja, aki helyesen tartja, és ha túlságosan elavul, ez a Bot magától megkapja a feladatot.",
+  rowDetail: "Amivel a Botjaid dolgoznak, és aki helyesen tartja",
+  count_one: "{{count}} adatkészlet",
+  count_other: "{{count}} adatkészlet",
+  countStale_one: "{{count}} elavult",
+  countStale_other: "{{count}} elavult",
+  loadError:
+    "Az adatok most nem tölthetők be. Ellenőrizd, hogy fut-e a szerver, majd próbáld újra.",
+  empty: "Itt még nincs adat",
+  emptyDetail:
+    "Mondd meg egy Botnak, melyik listát kell naprakészen tartani, például a beszállítói árakat vagy a készletet. Létrehozza a listát, kitölti, és ide felveszi.",
+  stale: "Elavult",
+  fresh: "Naprakész",
+  staleFooter: "A feladatot az adott adat Botja vagy a fölötte álló Bot kapta meg.",
+  line: "{{bot}} · {{when}}",
+  asked: "Dolgoznak rajta",
+  missing: "Ott még nincs semmi",
+  sheet: {
+    place: "Hol van",
+    file: "{{file}} a „Fájlok” között",
+    app: "{{app}} alkalmazás bejegyzései",
+    outside: "A Novogenten kívül",
+    source: "Honnan származik",
+    freshAt: "Utoljára helyes",
+    keeper: "Gondozó Bot",
+    valid: "Ennyi idő után elavul",
+    validHint: "Ekkor a Botja újra beolvassa a forrásából.",
+    never: "Soha",
+    hours_one: "{{count}} óra",
+    hours_other: "{{count}} óra",
+    days_one: "{{count}} nap",
+    days_other: "{{count}} nap",
+    wakes: "Új bejegyzésekről szóljon a Botnak",
+    wakesHint: "Ha valaki hozzáad vagy módosít valamit, a Bot perceken belül megnézi.",
+    save: "Mentés",
+    remove: "Eltávolítás a listáról",
+    readOnly: "Ezt az módosíthatja, aki {{bot}} Botnak feladatot adhat.",
+  },
+  saved: "Mentve",
+  removed: "Eltávolítva a listáról. Maga az adat megmaradt.",
+  gone: "Ez közben megváltozott. Zárd be, és nyisd meg újra.",
+  failed: "Nem sikerült menteni. Próbáld újra.",
+};

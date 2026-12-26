@@ -64,6 +64,11 @@ export const apps: Translated = {
     title: "Verzije",
     pick: "Verzije aplikacije {{app}}",
     newest: "Najnovija, {{when}}",
+    newer:
+      "Spremna je nova verzija. Ova stranica više ništa ne čuva, a ono što ste otkucali nestaje kad se nova otvori. Ako vam treba, prvo to kopirajte.",
+    openNewer: "Otvori novu verziju",
+    changed: "Stigla je nova verzija aplikacije {{app}}.",
+    undo: "Opozovi",
     earlier: "Ranija verzija. Prikazuje današnje zapise i ništa ne mijenja.",
     restore: "Vrati ovu verziju",
     showNewest: "Prikaži najnoviju",
@@ -142,6 +147,7 @@ export const apps: Translated = {
     noBackend: "Nema",
   },
   problems: {
+    loadError: "Problemi u aplikaciji nisu učitani.",
     title: "Šta je pošlo po zlu",
     none: "U ovoj verziji nije bilo grešaka.",
     error_one: "Greška na stranici {{count}} put, posljednja: {{when}}",

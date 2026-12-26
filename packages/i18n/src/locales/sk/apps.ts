@@ -67,6 +67,11 @@ export const apps: Translated = {
     title: "Verzie",
     pick: "Verzie aplikácie {{app}}",
     newest: "Najnovšia, {{when}}",
+    newer:
+      "Je pripravená nová verzia. Táto stránka už nič neuloží a po otvorení novej sa stratí, čo ste napísali. Ak to potrebujete, najprv to skopírujte.",
+    openNewer: "Otvoriť novú verziu",
+    changed: "Aplikácia {{app}} má novú verziu.",
+    undo: "Vrátiť",
     earlier: "Staršia verzia. Zobrazuje aktuálne záznamy a nič nemení.",
     restore: "Vrátiť sa k tejto verzii",
     showNewest: "Zobraziť najnovšiu",
@@ -148,6 +153,7 @@ export const apps: Translated = {
     noBackend: "Žiadna",
   },
   problems: {
+    loadError: "Nepodarilo sa načítať, čo sa v aplikácii pokazilo.",
     title: "Čo sa pokazilo",
     none: "V tejto verzii sa nič nepokazilo.",
     error_one: "Stránka raz zlyhala, {{when}}",

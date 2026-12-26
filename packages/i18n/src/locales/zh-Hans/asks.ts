@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} 想更改一个文件夹中的文件",
     site: "{{name}} 想访问 {{host}}",
     screen: "{{name}} 想使用自己的电脑",
+    schedule: "{{name}} 想新建一个定时任务",
+    scheduleEdit: "{{name}} 想修改一个定时任务",
     reason: "询问原因：{{reason}}",
     once: "允许",
     session: "在这个聊天中允许",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "按地址为 Bot 添加连接器",
+      },
+      mail: {
+        setUp: "给 Bot 一个它自己的邮箱",
       },
       memory: {
         addLinkedSpace: "关联另一台电脑上的记忆工作区",
@@ -126,6 +131,33 @@ export const asks: Translated = {
     forbiddenLine: "这会改变 Bot 在这里的工作方式，请让所有者打开这个聊天。",
     failed: "部分设置没有保存，请重试。",
   },
+  share: {
+    title: "要让这里的所有人知道这件事吗？",
+    titleTeam: "要让 {{name}} 的团队知道这件事吗？",
+    readers: "同意后，所有 Bot 都能原样使用这句话，这里的每个人都能在共享记忆中看到它和你的名字。",
+    readersTeam:
+      "同意后，{{name}} 团队的 Bot 能原样使用这句话，能打开该团队记忆的人会看到它和你的名字。",
+    rest: "这个聊天里的其他内容不会一起分享。不回答的话，它只归你自己。",
+    replaces: "它会替换“{{text}}”。",
+    contradicts: "它与“{{text}}”相矛盾。在所有者做出选择之前，以原有内容为准。",
+    yes: "同意分享",
+    no: "仅自己",
+    outcome: {
+      shared: "已共享",
+      waiting: "等待所有者",
+      private: "仅你自己保留",
+      refused: "保留原有信息",
+      removed: "已停止共享",
+    },
+    outcomeLine: {
+      shared: "其他 Bot 从下一次回复起就能使用这句话。",
+      waiting: "它与之前共享的内容相矛盾。在所有者做出选择之前，以原有内容为准。",
+      private: "没有告诉任何人。",
+      refused: "所有者比较了两者，保留了原来的内容。",
+      removed: "已撤回，其他 Bot 不会再用。",
+    },
+    failed: "回答保存失败，请重试。",
+  },
   sudo: {
     title: "{{name}} 需要电脑的密码",
     field: "密码",
@@ -177,6 +209,24 @@ export const asks: Translated = {
     forgot: "{{name}} 下次会重新询问。",
     failed: "撤回失败，请重试。",
     gone: "这个回答已无法撤回。",
+  },
+  files: {
+    attach: "添加图片或文件",
+    failed: "有文件上传失败。请重试，或者只发送文字。",
+    retry: "重试 {{name}}",
+  },
+  settled: {
+    region: "未发送的回答",
+    title: "你还在写的时候，这件事已经定了",
+    copy: "复制",
+    copied: "已复制",
+    send: "发到 {{name}} 的聊天",
+    message: "关于“{{title}}”，我写回答的时候这件事已经定了：\n\n{{text}}",
+    sent: "已发给 {{name}}。",
+    sendFailed: "没有发到 {{name}}。内容还保留在这里。",
+    letGo: "放弃这条回答",
+    gone: "已放弃回答。",
+    undo: "撤销",
   },
   stopAsking: {
     action: "在这个聊天中不再询问",

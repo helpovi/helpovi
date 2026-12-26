@@ -2,6 +2,20 @@
   "title": "Finanses",
   "promise": "Zina, kas, cik un kad jāmaksā",
   "purpose": "Rēķini, maksājumi un nauda",
+  "starters": {
+    "owed": {
+      "label": "Kurš mums ir parādā?",
+      "message": "Uzskaiti visus rēķinus, par kuriem vēl gaidām: klients, summa, apmaksas datums un cik dienas kavēts. Tad pasaki, par kuriem trim atgādināt vispirms."
+    },
+    "invoice": {
+      "label": "Sagatavot rēķinu",
+      "message": "Sagatavo rēķinu no tā, ko pastāstīšu. Klients, darbs un summa:"
+    },
+    "cash": {
+      "label": "Pārbaudīt naudu nākamajām 30 dienām",
+      "message": "Parādi, kas ienāk un kas iziet nākamajās 30 dienās, nosauc saspringtās nedēļas un pasaki, ko tu ar tām darītu."
+    }
+  },
   "keeps": {
     "invoices": "Izrakstītie rēķini un klientu parādi, mapē records/invoices",
     "bills": "Saņemtie rēķini un to apmaksas termiņi, mapē records/bills",

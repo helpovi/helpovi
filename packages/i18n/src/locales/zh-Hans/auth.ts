@@ -7,6 +7,11 @@ export const auth: Translated = {
   signInHint: "第一次来？找安装 Novogent 的人要一个邀请链接。",
   ownerTitle: "设置 Novogent",
   ownerIntro: "你是这里的第一位成员，可以管理这个工作区，也可以邀请其他人。",
+  dataMissing: "如果这个 Novogent 原本已经有一家公司，请停在这里：它的数据没有连接到这台服务器。",
+  dataMissingCheck:
+    "那就不要在这里注册账号。把原来存放公司数据的存储卷或文件夹重新连接到 /opt/data，然后重启 Novogent。公司会原样恢复。如果这是全新的 Novogent，请继续往下。",
+  dataLost:
+    "这台服务器不会保留数据。服务器更新或更换时，里面的一切都会丢失。请先把一个命名存储卷或文件夹连接到 /opt/data，再注册账号。",
   ownerCode: "设置码",
   ownerCodeHint: "安装结束时显示的设置码；在容器中则是 NOVOGENT_OWNER_CODE 的值。",
   ownerCodeMissing: "请输入设置码",
@@ -30,5 +35,18 @@ export const auth: Translated = {
   createAccountWithPassword: "使用密码注册",
   usePasswordInstead: "改用密码",
   usePasskeyInstead: "改用通行密钥",
+  code: {
+    title: "输入验证码",
+    body: "打开身份验证器应用，输入它为这个工作区显示的六位数字。",
+    label: "六位验证码",
+    backupTitle: "输入备用验证码",
+    backupBody: "使用开启验证器时保存的某个验证码。每个只能用一次。",
+    backupLabel: "备用验证码",
+    useBackup: "使用备用验证码",
+    useApp: "使用身份验证器",
+    trust: "30 天内在这台设备上不再要求验证码",
+    submit: "继续",
+    checking: "正在检查…",
+  },
   passkeyNotHere: "通行密钥在这个网址无法使用，因此这个账号使用密码。",
 };

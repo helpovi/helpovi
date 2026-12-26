@@ -74,6 +74,8 @@ export const messaging: Translated = {
     home: "Standardchat",
     homeNote: "Hermes sender resultatene fra rutiner hit.",
     guide: "Veiledning for oppsett av {{platform}}",
+    dropsAllMail:
+      "Ingen e-post når {{name}} ennå. Boten kan ikke se hvem en e-post egentlig er fra før den har sett noen. Send minst tre e-poster til den fra to ulike e-postleverandører, og trykk på «Sjekk». Hvis denne meldingen blir stående, fyll ut «{{setting}}» under Innstillinger slik oppsettveiledningen beskriver.",
     settings: "Innstillinger",
     settingsNote: "Hermes lagrer disse bare for denne Boten. En lagret nøkkel vises aldri igjen.",
     advanced_one: "{{count}} innstilling til",
@@ -165,6 +167,8 @@ export const messaging: Translated = {
     listed: "Tilkoblet. Bare de som er lagt inn i oppsettet, kan skrive til {{name}}.",
     paired: "Tilkoblet. De du tillater, kan skrive til {{name}}.",
     nobody: "Tilkoblet, men ingen slipper gjennom ennå. Tillat noen nedenfor.",
+    senders_unknown:
+      "Tilkoblet, men ingen e-post når {{name}} ennå, fordi Boten ikke kan se hvem en e-post egentlig er fra. Send den noen fra to ulike e-postleverandører, og sjekk på nytt.",
     connected: "Tilkoblet.",
     off: "Den er av.",
     incomplete: "Oppsettet er ikke ferdig.",
@@ -323,6 +327,34 @@ export const messaging: Translated = {
       "Hvis du tillater det, snakker {{person}} også med {{name}}. Da slås Botens notater og søk i tidligere chatter av for alle.",
     notKeptApart:
       "Ingen ble sluppet inn. Datamaskinen {{name}} kjører på, bekreftet ikke innstillingene som beskytter chattene dine. Prøv igjen om et minutt.",
+  },
+  chats: {
+    title: "Samtaler andre steder",
+    intro: "Det folk skriver til {{name}} i meldingsapper. Les det her, svar i appen.",
+    empty: "Ingen har skrevet til {{name}} i en meldingsapp ennå.",
+    failed:
+      "Kunne ikke laste inn samtalene. Sjekk at datamaskinen til {{name}} er på, og prøv igjen.",
+    search: "Søk i disse samtalene",
+    searchFailed:
+      "Kunne ikke søke i samtalene. Sjekk at datamaskinen til {{name}} er på, og prøv igjen.",
+    noMatch: "Ingen samtaler har disse ordene.",
+    older: "Vis eldre samtaler",
+    group: "En gruppe på {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} privat samtale på {{platform}}",
+    closed_other: "{{count}} private samtaler på {{platform}}",
+    closedWhy: "Den som skrev, har konto her, så bare vedkommende kan lese den.",
+    with: "{{platform}}, med {{name}}",
+    messages: "Meldinger",
+    readFailed:
+      "Kunne ikke laste inn denne samtalen. Sjekk at datamaskinen til {{name}} er på, og prøv igjen.",
+    gone: "Lagres ikke lenger",
+    goneBody: "Denne samtalen ble slettet på datamaskinen til Boten.",
+    refused: "Du har ikke rett til å lese denne samtalen.",
+    answerThere: "Denne samtalen foregår i {{platform}}. Svar der.",
+    onlyRead: "Denne samtalen foregår i {{platform}}. Du kan bare lese den her.",
+    mine: "Bare du kan lese den her.",
+    open: "Åpne {{platform}}",
   },
   person: {
     telegram: "Telegram-bruker {{id}}",

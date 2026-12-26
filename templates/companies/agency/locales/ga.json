@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Cuardach",
+      "starters": {
+        "audit": {
+          "label": "Seiceáil leathanach don chuardach",
+          "message": "Seiceáil an leathanach seo mar a fheiceann inneall cuardaigh agus léitheoir é, agus liostaigh na cúig athrú is mó a chabhródh, an ceann is fearr ar dtús. An seoladh:"
+        },
+        "words": {
+          "label": "Aimsigh cad a chuardaíonn daoine",
+          "message": "Aimsigh cad a chuardaíonn daoine maidir leis an ábhar seo, grúpáil é de réir an ruda atá uathu agus abair cé na leathanaigh ba cheart dúinn a scríobh ar dtús:"
+        },
+        "changes": {
+          "label": "Cad a d’athraigh an mhí seo?",
+          "message": "Taispeáin cé na leathanaigh a fuair níos mó nó níos lú cuairteanna ón gcuardach an mhí seo, cén fáth, dar leat, agus cad ba cheart a dhéanamh faoi gach ceann."
+        }
+      },
       "when": "Nuair a íocann trí chliant as obair chuardaigh",
       "keeps": {
         "rankings": "Ionaid chuardaigh, obair theicniúil chuardaigh agus atreoruithe gach cliaint"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Ailt, leathanaigh agus ríomhphoist",
+      "starters": {
+        "article": {
+          "label": "Dréachtaigh alt",
+          "message": "Dréachtaigh alt don chliant seo. An t-ábhar, cé a léifidh é agus cad ba cheart dóibh a dhéanamh tar éis é a léamh:"
+        },
+        "email": {
+          "label": "Scríobh nuachtlitir",
+          "message": "Scríobh nuachtlitir ó na míreanna nuachta seo, le trí líne ábhair le roghnú eatarthu:"
+        },
+        "calendar": {
+          "label": "Pleanáil mí d’ábhar",
+          "message": "Pleanáil mí d’ábhar don chliant seo: cad a fhoilseofar, cathain, cá háit agus cén fáth. An cliant agus cad is mian leis a bhaint amach:"
+        }
+      },
       "when": "Nuair a gheallann muid níos mó ná deich bpíosa sa mhí do chliaint",
       "keeps": {
         "calendar": "Treoracha, dréachtaí agus an féilire ábhair"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Feachtais fógraíochta",
+      "starters": {
+        "campaign": {
+          "label": "Pleanáil feachtas fógraíochta",
+          "message": "Pleanáil feachtas fógraíochta leis na spriocghrúpaí, roinnt an bhuiséid agus an uimhir a thaispeánann go bhfuil sé ag obair. An cliant, an tairiscint agus an buiséad:"
+        },
+        "texts": {
+          "label": "Scríobh téacsanna fógraíochta",
+          "message": "Scríobh cúig théacs fógraíochta don tairiscint seo, cúis eile le cliceáil i ngach ceann, agus cloígh le teorainneacha an ardáin. An tairiscint agus an t-ardán:"
+        },
+        "spend": {
+          "label": "Cá bhfuil airgead á chur amú?",
+          "message": "Téigh trí na feachtais atá ar siúl, taispeáin cá bhfuil airgead á chaitheamh gan toradh agus abair cad a stopfá nó a bhogfá. Ná hathraigh aon rud fós."
+        }
+      },
       "when": "Nuair a bhíonn níos mó ná trí chuntas fógraíochta ann, nó nuair a théann an caiteachas ar fhógraíocht thar $10,000 sa mhí",
       "keeps": {
         "campaigns": "Feachtais fógraíochta: buiséid, caiteachas agus toradh"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Na meáin shóisialta",
+      "starters": {
+        "week": {
+          "label": "Pleanáil seachtain de phostálacha",
+          "message": "Pleanáil seachtain de phostálacha don chliant seo, leis an téacs, cad a thaispeánann an pictiúr agus an t-am is fearr do gach ceann. An cliant agus cad atá nua:"
+        },
+        "reply": {
+          "label": "Freagair nóta tráchta",
+          "message": "Scríobh dhá fhreagra ar an nóta tráchta seo, ceann gearr agus ceann níos cairdiúla, i nguth an chliaint. An cliant agus an nóta tráchta:"
+        },
+        "best": {
+          "label": "Cé na postálacha ab fhearr?",
+          "message": "Féach ar phostálacha na míosa is déanaí: cé acu ab fhearr, cad atá i gcoiteann acu agus cad ba cheart dúinn a thriail ansin."
+        }
+      },
       "when": "Nuair a fhoilsítear postálacha gach lá do dhá chliant nó níos mó",
       "keeps": {
         "posts": "Postálacha sóisialta, a bhfaomhadh agus freagraí ar an bpobal"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Scáileáin agus córais dearaidh",
+      "starters": {
+        "screen": {
+          "label": "Dear scáileán",
+          "message": "Dear an scáileán seo. Fiafraigh ar dtús cad is gá duit a bheith ar eolas agat, ansin taispeáin an chéad leagan. Cé a úsáideann é agus cad is gá dóibh a dhéanamh:"
+        },
+        "review": {
+          "label": "Athbhreithnigh dearadh",
+          "message": "Athbhreithnigh an dearadh a cheanglaím leis seo: cad nach dtuigfeadh duine nua, cad atá deacair le húsáid agus cad ba cheart a athrú ar dtús."
+        },
+        "system": {
+          "label": "Tosaigh córas dearaidh",
+          "message": "Socraigh tús córais dearaidh don chliant seo: dathanna, clónna, spásáil agus na chéad rialtáin. An branda agus cad chuige é:"
+        }
+      },
       "when": "Nuair a bhíonn gach tionscadal nua ag fanacht le dearadh sular féidir tosú",
       "keeps": {
         "screens": "Scáileáin, córais dearaidh agus faomhadh dearaí"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Tástáil",
+      "starters": {
+        "test": {
+          "label": "Tástáil leathanach nó aip",
+          "message": "Tástáil é seo mar a dhéanfadh duine, ar ghuthán agus ar ríomhaire. Liostaigh cad a bhriseann, leis na céimeanna chun é a fheiceáil, an ceann is measa ar dtús. An seoladh:"
+        },
+        "plan": {
+          "label": "Scríobh plean tástála",
+          "message": "Scríobh plean tástála gearr don athrú seo: cad a d’fhéadfadh briseadh, conas gach cuid a sheiceáil agus cad is féidir linn a fhágáil ar lár. An t-athrú:"
+        },
+        "ready": {
+          "label": "An bhfuil sé seo réidh le foilsiú?",
+          "message": "Téigh trí na fabhtanna oscailte agus na tástálacha deireanacha den tionscadal seo agus abair an féidir é a fhoilsiú, agus cad atá sa bhealach mura féidir. An tionscadal:"
+        }
+      },
       "when": "Nuair a eisítear rud éigin gach seachtain, nó nuair a aimsíonn cliant locht nár thugamar faoi deara, faoi dhó in aon mhí amháin",
       "keeps": {
         "tests": "Tástálacha, seiceálacha roimh eisiúint agus tuairiscí ar lochtanna"

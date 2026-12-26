@@ -12,7 +12,7 @@ export const accounts: Translated = {
   defaultTitle: "Modelo padrão",
   defaultNone: "Nenhum ainda",
   defaultFooter:
-    "{{name}} usa este modelo. Os novos Bots neste computador também começam com ele. Cada Bot pode trocar de modelo na própria página.",
+    "{{name}} usa este modelo. Novos Bots neste computador também começam com ele, e um Bot sem modelo próprio nem da equipe o segue. Cada Bot pode trocar na própria página.",
   pickTitle: "Modelo padrão",
   cancel: "Cancelar",
   saved: "{{model}} agora é o modelo padrão",
@@ -38,6 +38,8 @@ export const accounts: Translated = {
     action: "Entrar de novo",
     row: "O login de {{account}} expirou",
     rowAnonymous: "O login expirou",
+    until: "Login válido até {{date}}",
+    soon: "Este login termina em {{date}}. Entre de novo antes disso, para que nenhum Bot precise parar.",
     card: "O login em {{service}} expirou. {{name}} não pode usar o serviço até alguém entrar de novo.",
     sheet:
       "O login de {{account}} expirou. Os Bots não podem usar {{name}} até alguém entrar de novo.",

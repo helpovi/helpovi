@@ -2,6 +2,20 @@
   "title": "Assistenza clienti",
   "promise": "Risponde ai clienti con gentilezza e prontezza",
   "purpose": "Domande e problemi dei clienti",
+  "starters": {
+    "answer": {
+      "label": "Rispondi a un cliente",
+      "message": "Prepara la bozza di una risposta a questo messaggio di un cliente, gentile e breve, e dimmi di cosa non hai certezza:"
+    },
+    "waiting": {
+      "label": "Chi ci sta aspettando?",
+      "message": "Elenca i clienti che aspettano una risposta, da quello che aspetta da più tempo, con cosa serve a ognuno e chi può darglielo."
+    },
+    "topics": {
+      "label": "Cosa chiedono di più?",
+      "message": "Esamina le domande recenti dei clienti ed elenca le cinque più frequenti, con una risposta riutilizzabile per ognuna."
+    }
+  },
   "keeps": {
     "questions": "Le domande dei clienti, dall’arrivo alla soluzione, in records/tickets",
     "answers": "Le risposte da dare ai clienti, in company/answers.md"

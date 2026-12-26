@@ -2,6 +2,20 @@
   "title": "Planowanie",
   "promise": "Zamienia napięty tydzień w plan",
   "purpose": "Plany, terminarz i lista spraw",
+  "starters": {
+    "week": {
+      "label": "Zaplanuj mój tydzień",
+      "message": "Zaplanuj mój tydzień z tego, co ci powiem, z czasem na każdą rzecz i zapasem na niespodzianki. Co mam do zrobienia i do kiedy:"
+    },
+    "steps": {
+      "label": "Podziel dużą pracę na kroki",
+      "message": "Podziel tę pracę na kroki, które skończę w jeden dzień lub krócej, po kolei, z datą przy każdym. Praca i termin:"
+    },
+    "calendar": {
+      "label": "Zajrzyj do mojego kalendarza",
+      "message": "Przeczytaj mój kalendarz na najbliższe siedem dni. Powiedz, co się nakłada, do czego się przygotować i kiedy mam czas na pracę. Niczego nie zmieniaj i nie wysyłaj."
+    }
+  },
   "keeps": {
     "week": "Plan tygodnia, w plans/"
   },

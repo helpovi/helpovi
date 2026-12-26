@@ -2,6 +2,20 @@
   "title": "Riset",
   "promise": "Mencari informasi dan memeriksa kebenarannya untuk Anda",
   "purpose": "Riset dan pemeriksaan fakta",
+  "starters": {
+    "find": {
+      "label": "Riset sebuah pertanyaan",
+      "message": "Cari jawaban yang kuat untuk pertanyaan ini. Berikan jawabannya dulu, lalu sumbernya dan seberapa yakin kamu:"
+    },
+    "check": {
+      "label": "Periksa sebuah klaim",
+      "message": "Periksa apakah ini benar. Sebutkan yang mendukungnya, yang membantahnya, dan yang belum diketahui siapa pun:"
+    },
+    "compare": {
+      "label": "Bandingkan opsi",
+      "message": "Bandingkan opsi ini dengan fakta yang kamu cari, dalam satu tabel, dan katakan mana yang akan kamu pilih dan alasannya:"
+    }
+  },
   "keeps": {
     "findings": "Temuan riset dan sumbernya, di research/"
   },

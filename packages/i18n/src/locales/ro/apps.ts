@@ -63,6 +63,11 @@ export const apps: Translated = {
     title: "Versiuni",
     pick: "Versiunile aplicației {{app}}",
     newest: "Cea mai nouă: {{when}}",
+    newer:
+      "O versiune nouă este gata. Pagina aceasta nu mai salvează nimic, iar ce ai scris dispare când se deschide cea nouă. Copiază mai întâi, dacă ai nevoie.",
+    openNewer: "Deschide versiunea nouă",
+    changed: "{{app}} are o versiune nouă.",
+    undo: "Anulează",
     earlier: "O versiune mai veche. Arată înregistrările de azi și nu modifică nimic.",
     restore: "Revino la această versiune",
     showNewest: "Vezi cea mai nouă",
@@ -142,6 +147,7 @@ export const apps: Translated = {
     noBackend: "Niciuna",
   },
   problems: {
+    loadError: "Nu s-a putut încărca ce nu a mers bine în aplicație.",
     title: "Ce nu a mers bine",
     none: "Nicio problemă în această versiune.",
     error_one: "O eroare a paginii: {{when}}",

@@ -2,6 +2,20 @@
   "title": "Marketing",
   "promise": "Sjell klientë dhe tregon çfarë funksionoi",
   "purpose": "Fushata, përmbajtje dhe postime në rrjetet sociale",
+  "starters": {
+    "campaign": {
+      "label": "Planifiko një fushatë",
+      "message": "Planifiko një fushatë nga ajo që të them, me kanalet, datat dhe si do ta dimë që funksionoi. Çfarë shesim, kujt, dhe buxheti:"
+    },
+    "posts": {
+      "label": "Shkruaj një javë postimesh",
+      "message": "Shkruaj për ne një javë postimesh për rrjetet sociale, secilin me një rresht për çfarë tregon fotoja. Çfarë kemi të re:"
+    },
+    "worked": {
+      "label": "Çfarë funksionoi muajin e kaluar?",
+      "message": "Shiko fushatat dhe postimet e muajit të kaluar: çfarë solli njerëz, çfarë jo, dhe çfarë do të bëje më shumë muajin tjetër."
+    }
+  },
   "keeps": {
     "campaigns": "Fushatat reklamuese, buxhetet dhe rezultatet e tyre, te records/campaigns dhe records/ads",
     "content": "Kalendari i përmbajtjes, nga ideja te publikimi, te records/content",

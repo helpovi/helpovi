@@ -2,6 +2,20 @@
   "title": "Glavni Bot",
   "promise": "Pomaže u svakodnevnim zadacima i usklađuje rad ostalih Botova",
   "purpose": "Obavlja vaše zadatke i po potrebi uključuje druge Botove",
+  "starters": {
+    "plan": {
+      "label": "Isplaniraj moju sedmicu",
+      "message": "Isplaniraj moju sedmicu od onoga što ti kažem. Šta moram uraditi i do kada:"
+    },
+    "compare": {
+      "label": "Uporedi mi opcije",
+      "message": "Uporedi mi ove opcije u kratkoj tabeli i reci koju bi odabrao i zašto:"
+    },
+    "file": {
+      "label": "Sažmi fajl",
+      "message": "Pretvori fajl koji prilažem u sažetak od jedne stranice: šta piše, šta je meni važno i šta moram uraditi."
+    }
+  },
   "keeps": {
     "open": "Zadaci koje mi date direktno",
     "plan": "Plan radnog prostora u company/plan, ako postoji"

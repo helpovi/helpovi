@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Synlighet i søk",
+      "starters": {
+        "audit": {
+          "label": "Se over en side for søk",
+          "message": "Se over denne siden slik en søkemotor og en leser ser den, og list opp de fem endringene som ville hjulpet mest, den beste først. Adressen:"
+        },
+        "words": {
+          "label": "Finn ut hva folk søker etter",
+          "message": "Finn ut hva folk søker etter rundt dette temaet, grupper det etter hva de vil, og si hvilke sider vi bør skrive først:"
+        },
+        "changes": {
+          "label": "Hva endret seg denne måneden?",
+          "message": "Vis hvilke sider som fikk og mistet søkebesøk denne måneden, hvorfor du tror det, og hva vi bør gjøre med hver av dem."
+        }
+      },
       "when": "Når tre kunder betaler for søkeoptimalisering",
       "keeps": {
         "rankings": "Plasseringer i søk, teknisk søkeoptimalisering og omdirigeringer for alle kunder"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Artikler, sider og e-poster",
+      "starters": {
+        "article": {
+          "label": "Lag utkast til en artikkel",
+          "message": "Lag utkast til en artikkel for denne kunden. Temaet, hvem som leser den, og hva de skal gjøre etter å ha lest:"
+        },
+        "email": {
+          "label": "Skriv et nyhetsbrev",
+          "message": "Skriv et nyhetsbrev ut fra disse nyhetene, med tre emnelinjer å velge mellom:"
+        },
+        "calendar": {
+          "label": "Planlegg en måned med innhold",
+          "message": "Planlegg en måned med innhold for denne kunden: hva som går ut, når, hvor og hvorfor. Kunden og hva de vil oppnå:"
+        }
+      },
       "when": "Når kundene er lovet mer enn ti tekster i måneden",
       "keeps": {
         "calendar": "Briefer, utkast og innholdskalenderen"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Annonsekampanjer",
+      "starters": {
+        "campaign": {
+          "label": "Planlegg en annonsekampanje",
+          "message": "Planlegg en annonsekampanje med målgruppene, fordelingen av budsjettet og tallet som viser at den virker. Kunden, tilbudet og budsjettet:"
+        },
+        "texts": {
+          "label": "Skriv annonsetekster",
+          "message": "Skriv fem annonsetekster for dette tilbudet, hver med en egen grunn til å klikke, og hold deg innenfor grensene til plattformen. Tilbudet og plattformen:"
+        },
+        "spend": {
+          "label": "Hvor sløses penger bort?",
+          "message": "Gå gjennom kampanjene som kjører, vis hvor pengene ikke gir noe, og si hva du ville stoppet eller flyttet. Ikke endre noe ennå."
+        }
+      },
       "when": "Når mer enn tre annonsekontoer er i bruk, eller annonseforbruket går over 10 000 dollar i måneden",
       "keeps": {
         "campaigns": "Annonsekampanjer: budsjetter, forbruk og avkastning"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Sosiale medier",
+      "starters": {
+        "week": {
+          "label": "Planlegg en uke med innlegg",
+          "message": "Planlegg en uke med innlegg for denne kunden, med teksten, hva bildet viser og beste tidspunkt for hvert. Kunden og hva som er nytt:"
+        },
+        "reply": {
+          "label": "Svar på en kommentar",
+          "message": "Skriv to svar på denne kommentaren, ett kort og ett varmere, i tonen til kunden. Kunden og kommentaren:"
+        },
+        "best": {
+          "label": "Hvilke innlegg gikk best?",
+          "message": "Se på innleggene den siste måneden: hvilke gikk best, hva de har til felles og hva vi bør prøve neste gang."
+        }
+      },
       "when": "Når to eller flere kunder får publisert innlegg hver dag",
       "keeps": {
         "posts": "Innlegg i sosiale medier, godkjenning av dem og svar til følgerne"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Skjermdesign og designsystemer",
+      "starters": {
+        "screen": {
+          "label": "Design en skjerm",
+          "message": "Design denne skjermen. Spør først om det du trenger å vite, og vis så en første versjon. Hvem som bruker den, og hva de må få gjort:"
+        },
+        "review": {
+          "label": "Se over et design",
+          "message": "Se over designet jeg legger ved: hva en ny person ikke ville forstått, hva som er vanskelig å bruke, og hva som bør endres først."
+        },
+        "system": {
+          "label": "Start et designsystem",
+          "message": "Sett opp starten på et designsystem for denne kunden: farger, typografi, avstander og de første kontrollene. Merkevaren og hva den er for:"
+        }
+      },
       "when": "Når alle nye prosjekter må vente på design før de kan starte",
       "keeps": {
         "screens": "Skjermdesign, designsystemer og kundenes godkjenning av design"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Testing",
+      "starters": {
+        "test": {
+          "label": "Test en side eller en app",
+          "message": "Test dette slik et menneske ville gjort, på telefon og på datamaskin. List opp det som går i stykker, med trinnene for å se det, det verste først. Adressen:"
+        },
+        "plan": {
+          "label": "Skriv en testplan",
+          "message": "Skriv en kort testplan for denne endringen: hva som kan gå i stykker, hvordan hver del sjekkes og hva vi kan utelate. Endringen:"
+        },
+        "ready": {
+          "label": "Er dette klart til å gå ut?",
+          "message": "Gå gjennom de åpne feilene og de siste testkjøringene i dette prosjektet, og si om det kan gå ut, og hva som stopper det hvis ikke. Prosjektet:"
+        }
+      },
       "when": "Når noe lanseres hver uke, eller en kunde to ganger på en måned har funnet en feil vi overså",
       "keeps": {
         "tests": "Testkjøringer, sjekker før lansering og feilrapporter"

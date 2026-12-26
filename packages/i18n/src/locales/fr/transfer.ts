@@ -1,9 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Déplacer ou transmettre",
-  intro:
-    "Déplacez cet espace de travail vers une autre installation de Novogent, ou transmettez-le à quelqu’un.",
+  title: "Déplacer l’espace de travail",
+  intro: "Emportez les paramètres et les Bots vers un autre Novogent, ou importez-les d’un autre.",
   settings: {
     title: "Paramètres de l’espace de travail",
     explain:
@@ -13,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Impossible d’exporter les paramètres. Réessayez.",
     import: "Importer des paramètres",
     importing: "Importation…",
-    ownerOnly: "Seul un propriétaire peut importer des paramètres.",
+    ownerOnly:
+      "Seul un propriétaire sort les paramètres et les Bots de cet espace de travail ou les importe.",
     notSettings: "Ce n’est pas un fichier de paramètres Novogent.",
     tooLong:
       "Les règles d’autonomie de ce fichier sont trop longues pour les instructions des Bots.",
@@ -53,19 +53,6 @@ export const transfer: Translated = {
     export: "Exporter",
     exportFailed: "Impossible d’exporter {{name}}. Réessayez.",
     import: "Importer un fichier de Bot",
-  },
-  owner: {
-    title: "Propriétaires",
-    you: "Vous êtes propriétaire de cette installation : vous invitez des personnes, modifiez les règles d’autonomie et les budgets, et répondez aux questions que les Bots posent aux propriétaires.",
-    member:
-      "Les propriétaires invitent des personnes, modifient les règles d’autonomie et les budgets, et répondent aux questions que les Bots leur posent.",
-    unknown: "Impossible de lire la liste des propriétaires pour le moment.",
-    nobody: "Invitez d’abord quelqu’un : il faut un compte pour devenir propriétaire.",
-    switch: "{{name}} a le rôle de propriétaire",
-    last: "L’installation doit garder au moins un propriétaire.",
-    made: "{{name}} a maintenant le rôle de propriétaire.",
-    removed: "{{name}} a maintenant le rôle de membre.",
-    failed: "Impossible de changer ce rôle. Réessayez.",
   },
   webhooks: {
     title: "Webhooks à renouveler",

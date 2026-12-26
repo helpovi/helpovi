@@ -2,13 +2,12 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "Pozvať ľudí",
-  title: "Pozvánky",
   intro: "Cez odkaz s pozvánkou si účet vytvorí jedna osoba. Každý odkaz funguje iba raz.",
   label: "Pre koho je?",
   labelHint: "Nepovinné. Vidíte to iba vy.",
   bots: "Boty pre túto osobu",
   botsHint:
-    "Uvidí iba Boty, ktoré tu povolíte. Neskôr to môžete zmeniť na stránke „Štruktúra tímu“.",
+    "Uvidí iba Boty, ktoré tu povolíte. Každý má vlastné čety a cudzie sa mu nezobrazujú. So spoločnými četmi číta aj témy Bota otvorené všetkým, od prvej správy. Neskôr to môžete zmeniť na stránke „Štruktúra tímu“.",
   newPerson: "Nová osoba",
   first: "Ako prvý sa otvorí",
   theyChoose: "Podľa vlastného výberu",
@@ -32,5 +31,4 @@ export const invitations: Translated = {
   expired: "Platnosť vypršala",
   revoked: "Zrušené",
   revoke: "Zrušiť",
-  forbidden: "Ľudí môže pozývať iba ten, kto nainštaloval Novogent.",
 };

@@ -1,8 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Siirto ja luovutus",
-  intro: "Siirrä työtila toiseen Novogent-asennukseen tai luovuta se jollekulle toiselle.",
+  title: "Siirrä työtila",
+  intro: "Vie asetukset ja Botit toiseen Novogentiin tai tuo ne sellaisesta.",
   settings: {
     title: "Työtilan asetukset",
     explain:
@@ -12,7 +12,7 @@ export const transfer: Translated = {
     exportFailed: "Asetuksia ei voitu viedä. Yritä uudelleen.",
     import: "Tuo asetukset",
     importing: "Tuodaan…",
-    ownerOnly: "Vain omistaja voi tuoda asetuksia.",
+    ownerOnly: "Vain omistaja voi viedä asetukset ja Botit tästä työtilasta tai tuoda ne.",
     notSettings: "Tämä ei ole Novogentin asetustiedosto.",
     tooLong: "Tiedoston toimintaperiaatteet ovat liian pitkät Bottien ohjeisiin.",
     unreachable:
@@ -46,19 +46,6 @@ export const transfer: Translated = {
     export: "Vie",
     exportFailed: "{{name}} jäi viemättä. Yritä uudelleen.",
     import: "Tuo Botti-tiedosto",
-  },
-  owner: {
-    title: "Omistajat",
-    you: "Olet tämän asennuksen omistaja: kutsut ihmisiä, muutat toimintaperiaatteita ja budjetteja ja vastaat, kun Botit kysyvät omistajilta.",
-    member:
-      "Omistajat kutsuvat ihmisiä, muuttavat toimintaperiaatteita ja budjetteja ja vastaavat, kun Botit kysyvät omistajilta.",
-    unknown: "Omistajia ei voi lukea juuri nyt.",
-    nobody: "Kutsu ensin joku: omistajaksi voi tulla vain henkilö, jolla on tili.",
-    switch: "{{name}} on omistaja",
-    last: "Asennuksella on oltava vähintään yksi omistaja.",
-    made: "{{name}} on nyt omistaja.",
-    removed: "{{name}} on nyt jäsen.",
-    failed: "Muutos ei onnistunut. Yritä uudelleen.",
   },
   webhooks: {
     title: "Uusittavat webhookit",

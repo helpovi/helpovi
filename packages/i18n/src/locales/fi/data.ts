@@ -1,0 +1,48 @@
+import type { Translated } from "../../translation";
+
+export const data: Translated = {
+  title: "Tiedot",
+  intro:
+    "Luettelot ja tietueet, joiden parissa Bottisi työskentelevät. Kullakin on Botti, joka pitää sen ajan tasalla, ja kun se vanhenee liikaa, työ annetaan sille itsestään.",
+  rowDetail: "Mitä Bottisi käyttävät ja kuka pitää sen ajan tasalla",
+  count_one: "{{count}} tietoaineisto",
+  count_other: "{{count}} tietoaineistoa",
+  countStale_one: "{{count}} on vanhentunut",
+  countStale_other: "{{count}} on vanhentunutta",
+  loadError:
+    "Tietoja ei voi ladata juuri nyt. Tarkista, että palvelin on käynnissä, ja yritä uudelleen.",
+  empty: "Ei vielä tietoja",
+  emptyDetail:
+    "Kerro Botille, mitä luetteloa sinun pitää saada ajan tasalla, kuten toimittajien hintoja tai varastoa. Se luo luettelon, täyttää sen ja lisää sen tänne.",
+  stale: "Vanhentunut",
+  fresh: "Ajan tasalla",
+  staleFooter: "Työ on annettu kunkin Botille tai sen yläpuoliselle Botille.",
+  line: "{{bot}} · {{when}}",
+  asked: "Työn alla",
+  missing: "Siellä ei ole vielä mitään",
+  sheet: {
+    place: "Sijainti",
+    file: "{{file}} Tiedostoissa",
+    app: "Sovelluksen {{app}} tietueet",
+    outside: "Novogentin ulkopuolella",
+    source: "Mistä se tulee",
+    freshAt: "Viimeksi ajan tasalla",
+    keeper: "Ylläpitäjä",
+    valid: "Vanhenee, kun on kulunut",
+    validHint: "Sen jälkeen Botti lukee sen uudelleen lähteestään.",
+    never: "Ei koskaan",
+    hours_one: "{{count}} tunti",
+    hours_other: "{{count}} tuntia",
+    days_one: "{{count}} päivä",
+    days_other: "{{count}} päivää",
+    wakes: "Kerro Botille uusista merkinnöistä",
+    wakesHint: "Kun joku lisää tai muuttaa jotain, Botti katsoo sen muutamassa minuutissa.",
+    save: "Tallenna",
+    remove: "Poista luettelosta",
+    readOnly: "Tätä voi muuttaa jokainen, joka saa antaa töitä Botille {{bot}}.",
+  },
+  saved: "Tallennettu",
+  removed: "Poistettu luettelosta. Itse tiedot ovat yhä olemassa.",
+  gone: "Tämä on muuttunut välillä. Sulje se ja avaa uudelleen.",
+  failed: "Tallennus epäonnistui. Yritä uudelleen.",
+};

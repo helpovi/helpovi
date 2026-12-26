@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Pregledana navodila",
     failed: "Navodil ni bilo mogoče pregledati",
   },
+  skill: {
+    running: "Zapisuje, kako se to naredi",
+    done: "Zapisan postopek",
+    failed: "Zapisovanje ni uspelo",
+  },
   code: {
     running: "Izvaja kodo",
     done: "Zagnana koda",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Predlagane nastavitve",
     failed: "Nastavitev ni bilo mogoče predlagati",
   },
+  share: {
+    running: "Sprašuje, ali smejo to vedeti drugi",
+    done: "Postavljeno vprašanje, ali smejo to vedeti drugi",
+    failed: "Vprašanje, ali smejo to vedeti drugi, ni uspelo",
+  },
   checkReply: {
     running: "Preverja videz odgovora",
     done: "Preverjen videz odgovora",
     failed: "Preverjanje videza odgovora ni uspelo",
+  },
+  workspace: {
+    running: "Dela v delovnem prostoru",
+    done: "Opravljeno delo v delovnem prostoru",
+    failed: "Delo v delovnem prostoru ni uspelo",
+  },
+  newBot: {
+    running: "Nastavlja Bota",
+    done: "Nastavljen Bot",
+    failed: "Nastavljanje Bota ni uspelo",
+  },
+  decision: {
+    running: "Zapisuje odločitev",
+    done: "Zapisana odločitev",
+    failed: "Zapisovanje odločitve ni uspelo",
+  },
+  bring: {
+    running: "Vam prinaša",
+    done: "Prineseno",
+    failed: "Prinašanje ni uspelo",
+  },
+  precedent: {
+    running: "Gleda prejšnje odločitve",
+    done: "Pregledane prejšnje odločitve",
+    failed: "Pregled prejšnjih odločitev ni uspel",
+  },
+  goal: {
+    running: "Posodablja cilj",
+    done: "Posodobljen cilj",
+    failed: "Posodabljanje cilja ni uspelo",
+  },
+  report: {
+    running: "Objavlja poročilo",
+    done: "Objavljeno poročilo",
+    failed: "Objava poročila ni uspela",
+  },
+  react: {
+    running: "Odziva se na sporočilo",
+    done: "Dodan odziv na sporočilo",
+    failed: "Odziv na sporočilo ni uspel",
+  },
+  video: {
+    running: "Ustvarja video",
+    done: "Ustvarjen video",
+    failed: "Ustvarjanje videa ni uspelo",
   },
   other: {
     running: "Dela",

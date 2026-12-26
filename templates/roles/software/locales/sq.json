@@ -2,6 +2,20 @@
   "title": "Softuer",
   "promise": "Zhvillon, teston dhe ndreq softuerin tënd",
   "purpose": "Kod, teste dhe publikime",
+  "starters": {
+    "bug": {
+      "label": "Rregullo një gabim",
+      "message": "Gjej pse ndodh kjo, rregulloje dhe më trego testin që e vërteton. Çfarë bëra dhe çfarë pashë:"
+    },
+    "feature": {
+      "label": "Ndërto diçka të vogël",
+      "message": "Ndërtoje këtë. Më parë më thuaj me pak rreshta si do ta bësh dhe çfarë prek. Çfarë dua:"
+    },
+    "review": {
+      "label": "Shqyrto një ndryshim",
+      "message": "Shqyrtoje këtë ndryshim. Thuaj çfarë mund të prishet, çfarë nuk e mbulon asnjë test dhe çfarë do ta shkruaje ndryshe:"
+    }
+  },
   "keeps": {
     "projects": "Projektet softuerike dhe etapat e tyre, te records/projects dhe records/milestones",
     "code": "Kodi te projects/ dhe testet e tij"

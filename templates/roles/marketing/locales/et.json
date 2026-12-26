@@ -2,6 +2,20 @@
   "title": "Turundus",
   "promise": "Toob inimesi ja näitab, mis töötas",
   "purpose": "Kampaaniad, sisu ja sotsiaalmeedia",
+  "starters": {
+    "campaign": {
+      "label": "Plaani kampaania",
+      "message": "Plaani kampaania selle järgi, mis ma ütlen, koos kanalite, kuupäevade ja sellega, kuidas saame teada, kas see töötas. Mida müüme, kellele ja eelarve:"
+    },
+    "posts": {
+      "label": "Kirjuta nädala postitused",
+      "message": "Kirjuta meile nädala sotsiaalmeedia postitused, igaüks reaga selle kohta, mida pilt näitab. Mis meil uut on:"
+    },
+    "worked": {
+      "label": "Mis töötas eelmisel kuul?",
+      "message": "Vaata eelmise kuu kampaaniaid ja postitusi: mis tõi inimesi, mis mitte ja mida teeksid järgmisel kuul rohkem."
+    }
+  },
   "keeps": {
     "campaigns": "Reklaamikampaaniad, nende eelarved ja tulemused, kaustades records/campaigns ja records/ads",
     "content": "Sisukalender ideest avaldamiseni, kaustas records/content",

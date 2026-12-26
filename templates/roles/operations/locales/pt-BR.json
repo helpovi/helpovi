@@ -2,6 +2,20 @@
   "title": "Operações",
   "promise": "Mantém estoque e pedidos em dia",
   "purpose": "Estoque, pedidos e fornecedores",
+  "starters": {
+    "low": {
+      "label": "O que está acabando?",
+      "message": "Liste o que está acabando, quantos dias cada item dura no ritmo em que vende e o que pedir primeiro."
+    },
+    "orders": {
+      "label": "Quais pedidos estão atrasados?",
+      "message": "Liste os pedidos em aberto que estão atrasados ou quase, o motivo e o que dizer a cada cliente."
+    },
+    "supplier": {
+      "label": "Comparar fornecedores",
+      "message": "Compare estes fornecedores em preço, prazo de entrega e condições e diga de qual você compraria:"
+    }
+  },
   "keeps": {
     "stock": "Contagem de estoque e pontos de reposição, em records/products",
     "orders": "Pedidos, da compra à entrega, em records/orders",

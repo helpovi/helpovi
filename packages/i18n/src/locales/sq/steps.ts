@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Pa si bëhet",
     failed: "Nuk e gjeti dot si bëhet",
   },
+  skill: {
+    running: "Po shënon si bëhet",
+    done: "Shënoi si bëhet",
+    failed: "Nuk e shënoi dot",
+  },
   code: {
     running: "Po ekzekuton kod",
     done: "Ekzekutoi kod",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Propozoi cilësime",
     failed: "Nuk i propozoi dot cilësimet",
   },
+  share: {
+    running: "Po pyet nëse mund ta dinë edhe të tjerët",
+    done: "Pyeti nëse mund ta dinë edhe të tjerët",
+    failed: "Nuk pyeti dot nëse mund ta dinë edhe të tjerët",
+  },
   checkReply: {
     running: "Po sheh si duket përgjigjja",
     done: "Pa si duket përgjigjja",
     failed: "Nuk e pa dot si duket përgjigjja",
+  },
+  workspace: {
+    running: "Po punon në hapësirën e punës",
+    done: "Punoi në hapësirën e punës",
+    failed: "Nuk e bëri dot në hapësirën e punës",
+  },
+  newBot: {
+    running: "Po konfiguron një Bot",
+    done: "Konfiguroi një Bot",
+    failed: "Nuk e konfiguroi dot Botin",
+  },
+  decision: {
+    running: "Po regjistron një vendim",
+    done: "Regjistroi një vendim",
+    failed: "Nuk e regjistroi dot vendimin",
+  },
+  bring: {
+    running: "Po ta sjell",
+    done: "Ta solli",
+    failed: "Nuk ta solli dot",
+  },
+  precedent: {
+    running: "Po shikon vendimet e mëparshme",
+    done: "Shikoi vendimet e mëparshme",
+    failed: "Nuk i shikoi dot vendimet e mëparshme",
+  },
+  goal: {
+    running: "Po përditëson një objektiv",
+    done: "Përditësoi një objektiv",
+    failed: "Nuk e përditësoi dot objektivin",
+  },
+  report: {
+    running: "Po publikon një raport",
+    done: "Publikoi një raport",
+    failed: "Nuk e publikoi dot raportin",
+  },
+  react: {
+    running: "Po reagon ndaj një mesazhi",
+    done: "Reagoi ndaj një mesazhi",
+    failed: "Nuk reagoi dot ndaj mesazhit",
+  },
+  video: {
+    running: "Po krijon një video",
+    done: "Krijoi një video",
+    failed: "Nuk e krijoi dot videon",
   },
   other: {
     running: "Po punon",

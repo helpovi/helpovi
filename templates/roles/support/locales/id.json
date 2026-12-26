@@ -2,6 +2,20 @@
   "title": "Layanan pelanggan",
   "promise": "Menjawab pelanggan dengan ramah dan cepat",
   "purpose": "Pertanyaan dan masalah pelanggan",
+  "starters": {
+    "answer": {
+      "label": "Jawab pelanggan",
+      "message": "Susun draf jawaban untuk pesan pelanggan ini, ramah dan singkat, dan beri tahu saya apa yang kamu belum yakin:"
+    },
+    "waiting": {
+      "label": "Siapa yang menunggu kami?",
+      "message": "Daftar pelanggan yang menunggu jawaban, yang paling lama lebih dulu, beserta kebutuhan masing-masing dan siapa yang bisa memenuhinya."
+    },
+    "topics": {
+      "label": "Apa yang paling sering ditanyakan?",
+      "message": "Telusuri pertanyaan pelanggan terbaru dan daftar lima yang paling sering muncul, beserta jawaban yang bisa kami pakai ulang untuk masing-masing."
+    }
+  },
   "keeps": {
     "questions": "Pertanyaan pelanggan, dari masuk sampai selesai, di records/tickets",
     "answers": "Jawaban untuk pelanggan, di company/answers.md"

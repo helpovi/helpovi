@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} želi spremeniti datoteke v mapi",
     site: "{{name}} želi dostopati do naslova {{host}}",
     screen: "{{name}} želi uporabiti svoj računalnik",
+    schedule: "{{name}} želi nastaviti rutino",
+    scheduleEdit: "{{name}} želi spremeniti rutino",
     reason: "Razlog: {{reason}}",
     once: "Dovoli",
     session: "Dovoli za ta klepet",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Botu doda povezavo prek njenega naslova",
+      },
+      mail: {
+        setUp: "Da Botu lasten e-poštni naslov",
       },
       memory: {
         addLinkedSpace: "Poveže prostor spomina z drugega računalnika",
@@ -129,6 +134,35 @@ export const asks: Translated = {
       "S tem se spremeni način dela Botov v tem prostoru. Prosite lastnika, naj odpre ta klepet.",
     failed: "Nekaterih nastavitev ni bilo mogoče shraniti. Poskusite znova.",
   },
+  share: {
+    title: "Naj to vedo vsi tukaj?",
+    titleTeam: "Naj to ve ekipa Bota {{name}}?",
+    readers:
+      "Če pritrdite, lahko vsak Bot uporablja natanko ta stavek, vsi tukaj pa ga lahko z vašim imenom preberejo v skupnem spominu.",
+    readersTeam:
+      "Če pritrdite, lahko Boti iz ekipe Bota {{name}} uporabljajo natanko ta stavek, kdor sme odpreti spomin te ekipe, pa ga prebere z vašim imenom.",
+    rest: "Iz tega klepeta se ne prenese nič drugega. Brez odgovora ostane samo vaš.",
+    replaces: "Nadomesti »{{text}}«.",
+    contradicts: "V nasprotju je z »{{text}}«. To velja, dokler lastnik ne izbere.",
+    yes: "Da, deli",
+    no: "Samo jaz",
+    outcome: {
+      shared: "Deljeno",
+      waiting: "Čaka na lastnika",
+      private: "Ostane samo vaše",
+      refused: "Obvelja prejšnji podatek",
+      removed: "Ni več deljeno",
+    },
+    outcomeLine: {
+      shared: "Drugi Boti lahko ta stavek uporabijo od naslednjega odgovora.",
+      waiting:
+        "V nasprotju je z nečim, kar je bilo deljeno prej. To velja, dokler lastnik ne izbere.",
+      private: "Nikomur drugemu ni bilo povedano.",
+      refused: "Lastnik je pogledal oboje in obdržal to, kar je bilo prej.",
+      removed: "Umaknjeno je, zato ga drugi Boti ne uporabljajo.",
+    },
+    failed: "Vašega odgovora ni bilo mogoče shraniti. Poskusite znova.",
+  },
   sudo: {
     title: "{{name}} potrebuje geslo računalnika",
     field: "Geslo",
@@ -180,6 +214,24 @@ export const asks: Translated = {
     forgot: "{{name}} vas naslednjič spet vpraša.",
     failed: "Odgovora ni bilo mogoče umakniti. Poskusite znova.",
     gone: "Tega odgovora ni več mogoče umakniti.",
+  },
+  files: {
+    attach: "Dodaj sliko ali datoteko",
+    failed: "Datoteke ni bilo mogoče naložiti. Poskusite znova ali pošljite besedilo brez nje.",
+    retry: "Poskusi znova: {{name}}",
+  },
+  settled: {
+    region: "Odgovori, ki niso bili poslani",
+    title: "To je bilo urejeno, medtem ko ste pisali",
+    copy: "Kopiraj",
+    copied: "Kopirano",
+    send: "Pošlji v klepet z Botom {{name}}",
+    message: "O zadevi »{{title}}«, ki je bila urejena med pisanjem mojega odgovora:\n\n{{text}}",
+    sent: "Poslano Botu {{name}}.",
+    sendFailed: "Do Bota {{name}} ni prišlo. Vaše besedilo je še tukaj.",
+    letGo: "Opusti ta odgovor",
+    gone: "Odgovor je opuščen.",
+    undo: "Razveljavi",
   },
   stopAsking: {
     action: "Ne sprašuj več v tem klepetu",

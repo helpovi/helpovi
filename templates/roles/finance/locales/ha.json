@@ -2,6 +2,20 @@
   "title": "Kuɗi",
   "promise": "Ya san bashin da ake bi da lokacin biyansa",
   "purpose": "Invoices, kuɗaɗen biya da tsabar kuɗi",
+  "starters": {
+    "owed": {
+      "label": "Wa muke bi bashi?",
+      "message": "Jera kowane invoice da muke jiran biyansa: abokin hulɗa, adadin, ranar biya da kwanakin da ya makara. Sannan ka gaya mini uku da za a fara bibiya."
+    },
+    "invoice": {
+      "label": "Shirya daftarin invoice",
+      "message": "Shirya mini daftarin invoice daga abin da zan gaya maka. Abokin hulɗa, aikin da adadin kuɗi:"
+    },
+    "cash": {
+      "label": "Duba kuɗin kwana 30 masu zuwa",
+      "message": "Nuna abin da zai shigo da abin da zai fita cikin kwana 30 masu zuwa, ka faɗi makonnin da suka yi tsauri da abin da za ka yi a kansu."
+    }
+  },
   "keeps": {
     "invoices": "Invoices da bashin da kwastomomi ba su biya ba, a records/invoices",
     "bills": "Kuɗaɗen da za a biya da ranakun biyansu, a records/bills",

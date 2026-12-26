@@ -2,6 +2,20 @@
   "title": "Finantsid",
   "promise": "Teab, kes kui palju võlgu on ja mis ajaks",
   "purpose": "Arved, maksed ja raha",
+  "starters": {
+    "owed": {
+      "label": "Kes meile võlgneb?",
+      "message": "Loetle kõik arved, mille laekumist veel ootame: klient, summa, tähtaeg ja mitu päeva see on üle tähtaja. Siis ütle, millise kolmega esimesena tegeleda."
+    },
+    "invoice": {
+      "label": "Koosta arve",
+      "message": "Koosta arve selle järgi, mis ma ütlen. Klient, töö ja summa:"
+    },
+    "cash": {
+      "label": "Vaata järgmise 30 päeva raha",
+      "message": "Näita, mis järgmise 30 päeva jooksul sisse tuleb ja välja läheb, nimeta nädalad, mis paistavad kitsad, ja ütle, mida sa nendega teeksid."
+    }
+  },
   "keeps": {
     "invoices": "Müügiarved ja klientide võlgnevused, kaustas records/invoices",
     "bills": "Ostuarved ja nende maksetähtajad, kaustas records/bills",

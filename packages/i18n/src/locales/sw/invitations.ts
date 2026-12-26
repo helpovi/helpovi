@@ -2,12 +2,12 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "Alika watu",
-  title: "Mialiko",
   intro: "Kiungo cha mwaliko humruhusu mtu mmoja kufungua akaunti. Kila kiungo hutumika mara moja.",
   label: "Ni cha nani?",
   labelHint: "Si lazima. Ni wewe pekee unayeona.",
   bots: "Bot wa mtu huyu",
-  botsHint: "Ataona tu Bot unaomfungulia hapa. Unaweza kubadilisha baadaye kwenye Muundo wa timu.",
+  botsHint:
+    "Ataona tu Bot unaomfungulia hapa. Kila mtu ana magumzo yake mwenyewe: haonyeshwi ya mtu mwingine yeyote. Akiwa na “Magumzo ya pamoja” husoma pia mada za Bot zilizo wazi kwa kila mtu, kuanzia ujumbe wa kwanza. Unaweza kubadilisha hili baadaye kwenye Muundo wa timu.",
   newPerson: "Mtu mpya",
   first: "Hufunguka kwanza",
   theyChoose: "Achague mwenyewe",
@@ -31,5 +31,4 @@ export const invitations: Translated = {
   expired: "Muda umekwisha",
   revoked: "Umeghairiwa",
   revoke: "Ghairi",
-  forbidden: "Ni mtu aliyesakinisha Novogent pekee anayeweza kualika watu.",
 };

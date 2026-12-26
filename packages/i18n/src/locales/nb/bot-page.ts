@@ -17,6 +17,15 @@ export const botPage: Translated = {
     chart: "Meldingene dine til {{name}} dag for dag denne uken. Flest: {{day}}, {{count}}.",
     mostUsed: "Mest brukt",
   },
+  firstTime: {
+    line_one: "{{accepted}} av {{count}} arbeid ble godtatt første gang denne måneden",
+    line_other: "{{accepted}} av {{count}} arbeider ble godtatt første gang denne måneden",
+    unchecked_one: "Ingen sjekket {{count}} til, så det er ikke talt med.",
+    unchecked_other: "Ingen sjekket {{count}} til, så de er ikke talt med.",
+    returned: "Arbeid som kom tilbake",
+    unseen_one: "{{count}} til kom tilbake, som du ikke kan åpne.",
+    unseen_other: "{{count}} til kom tilbake, som du ikke kan åpne.",
+  },
   kinds: {
     web: "Nettet",
     browser: "Nettleser",
@@ -38,6 +47,37 @@ export const botPage: Translated = {
     title: "Utseende og oppførsel",
     save: "Lagre endringer",
     discard: "Forkast",
+  },
+  initiative: {
+    title: "Det Boten tar opp",
+    advice: "Når Boten sier ifra av seg selv",
+    inherit: "Som arbeidsområdet ({{level}})",
+    askedHint: "Gir ingen tips og tar ikke opp oppfølginger med mindre noen spør.",
+    mattersHint: "Tar noe opp én gang, når det endrer resultatet.",
+    alwaysHint: "Tar noe opp hver gang Boten ser en bedre måte.",
+    wishes: "Hva som skal tas opp, og hva som skal utelates",
+    wishesHint: "{{name}} følger ordene dine før valget ovenfor.",
+    examplesLabel: "Linjer å begynne med",
+    examples: {
+      raise: "Ta opp: regninger med forfall denne uken og kunder som venter på svar",
+      leaveOut: "Utelat: fakturaer under 100",
+      often: "Hvor ofte: høyst to ganger i uken",
+      tone: "Tone: én kort setning, uten ros",
+    },
+    learned: "Hva Boten har lært",
+    learnedHint:
+      "{{name}} skrev dette ut fra hvordan du vurderte kortene sine. Du kan rette eller tømme det.",
+    learnedNone:
+      "Ingenting ennå. {{name}} skriver et kort sammendrag her når noen har vurdert noen av kortene.",
+    always:
+      "Ingenting av dette holder tilbake feil, farer, frister som forfaller eller spørsmål som stopper arbeidet til {{name}}.",
+    onlyMe: "Gjelder noe bare deg?",
+    ownRules: "Skriv en egen arbeidsregel",
+    save: "Lagre",
+    clear: "Tøm",
+    cleared: "Tømt.",
+    failed: "Dette kunne ikke lagres. Prøv igjen.",
+    loadError: "Kunne ikke laste inn det Boten tar opp. Prøv igjen.",
   },
   manage: {
     title: "Administrer",

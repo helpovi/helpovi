@@ -14,7 +14,7 @@ export const readiness: Translated = {
   todo_other: "Še {{count}} korakov",
   onboarding: {
     title: "Začetna nastavitev z Botom {{main}}",
-    footer: "{{main}} vam med skupnim delom korake predstavi enega za drugim.",
+    footer: "{{main}} med skupnim delom predstavi vsako nastavitev, ko je pomembna.",
     steps: {
       preferences: "Kako Boti delajo za vas",
       firstWork: "Prvo pravo delo",
@@ -29,7 +29,7 @@ export const readiness: Translated = {
     continue: "Nadaljuj v klepetu",
     start: "Začni nastavitev v klepetu",
     again: "Znova začni nastavitev",
-    startLine: "{{main}} predlaga nastavitve, ki vam ustrezajo, nato nadaljuje korak za korakom.",
+    startLine: "{{main}} začne z enim delom za vas in drugo predlaga, ko je pomembno.",
     draft: "Nadaljujva z začetno nastavitvijo Novogenta.",
     failed: "Začetne nastavitve ni bilo mogoče spremeniti. Poskusite znova.",
   },
@@ -81,6 +81,7 @@ export const readiness: Translated = {
     toolsWaiting_few: "{{count}} vklopljena orodja je treba še nastaviti.",
     toolsWaiting_other: "{{count}} vklopljenih orodij je treba še nastaviti.",
     memoryOn: "Vklopljen za vse Bote.",
+    memorySilent: "Vklopljen, a se ne odziva. Boti delajo brez njega.",
     memoryHere: "Izklopljen. Ta strežnik ga lahko poganja v Dockerju.",
     memoryDocker:
       "Izklopljen. Docker tukaj ne deluje, zato se poveže s storitvijo za spomin drugje.",
@@ -97,6 +98,7 @@ export const readiness: Translated = {
     backupsNotYet: "Vklopljene. Nobena še ni bila ustvarjena.",
     backupsFailed: "Zadnja varnostna kopija ni uspela.",
     backupsOnlyHere: "Vse kopije ostanejo na tem računalniku.",
+    backupsSameVolume: "Vsaka kopija je v lastnem nosilcu vsebnika in se izgubi z njim.",
     backupsCopyFailed: "Zadnje kopije ni bilo mogoče shraniti zunaj tega računalnika.",
     backupsUnavailable: "Ta strežnik ne ustvarja varnostnih kopij.",
     phoneReady_one: "Lastnik jih prejema v {{count}} napravi.",
@@ -109,6 +111,8 @@ export const readiness: Translated = {
     hermesCurrent: "Posodobljen.",
     hermesUpdate: "Na voljo je novejša različica.",
     hermesUpdating: "Posodobitev poteka.",
+    hermesOutlived:
+      "Posodobljeno, vendar še teče starejša različica. Znova se zažene, ko noben Bot ne dela.",
     hermesUpdateElsewhere:
       "Na voljo je novejša različica; Hermes posodobite tam, od koder se zaganja.",
     hermesUntested:

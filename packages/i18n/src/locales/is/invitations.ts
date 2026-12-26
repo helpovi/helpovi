@@ -2,13 +2,12 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "Bjóða fólki",
-  title: "Boð",
   intro: "Með boðstengli getur ein manneskja stofnað reikning. Hver tengill virkar einu sinni.",
   label: "Fyrir hvern er boðið?",
   labelHint: "Valfrjálst. Aðeins þú sérð þetta.",
   bots: "Bottar sem viðkomandi fær",
   botsHint:
-    "Viðkomandi sér aðeins þá Botta sem þú opnar hér. Þú getur breytt þessu síðar í skipuritinu.",
+    "Viðkomandi sér aðeins Bottana sem þú opnar hér. Hver og einn á sín eigin samtöl og sér ekki annarra. Með sameiginlegu spjalli les viðkomandi líka þá þræði Botta sem eru opnir öllum, frá fyrstu skilaboðum. Þú getur breytt þessu síðar í skipuritinu.",
   newPerson: "Nýja manneskjan",
   first: "Opnast fyrst",
   theyChoose: "Viðkomandi velur",
@@ -32,5 +31,4 @@ export const invitations: Translated = {
   expired: "Útrunnið",
   revoked: "Afturkallað",
   revoke: "Afturkalla",
-  forbidden: "Aðeins sá sem setti Novogent upp getur boðið fólki.",
 };

@@ -32,6 +32,7 @@ export const settings: Translated = {
     backups: "Varnostne kopije",
     memory: "Spomin",
     server: "Strežnik",
+    deleted: "Izbrisano",
     about: "O aplikaciji",
   },
   frame: {
@@ -101,6 +102,9 @@ export const settings: Translated = {
     lookout: "Opombe ob robu, ko Bot dela",
     lookoutNote:
       "Ko Bot za vas konča daljše delo, lahko kratek pregled klepeta opozori na eno stvar, ki je ne bi želeli spregledati. Pregled uporablja model tega Bota.",
+    suggest: "Predlagaj moje naslednje sporočilo",
+    suggestNote:
+      "Po odgovoru prazno polje za sporočilo pokaže, kaj bi lahko vprašali naprej. Pošlje se šele, ko ga pošljete. Vsak predlog je še ena kratka zahteva lastnemu modelu Bota, ki nekaj stane.",
   },
   appearance: {
     title: "Videz",
@@ -116,6 +120,7 @@ export const settings: Translated = {
     larger: "Večje besedilo",
     largest: "Največje besedilo",
     note: "Shranjeno je v vašem računu, zato je videz enak v vseh napravah, v katerih se prijavite.",
+    columnsNote: "Na zaslonu ostane samo stran. Vrnete jih s tipkami {{keys}}",
     companyColour: "Barva delovnega prostora",
     companyColourNote:
       "Ikona na vrhu menija je za vse v tej barvi. Izberite barvo, po kateri boste zlahka ločili svoje delovne prostore.",
@@ -162,9 +167,9 @@ export const settings: Translated = {
     intro:
       "Novogent po vašem urniku ustvarja varnostne kopije zapisov, računov, delovne mape in spomina delovnega prostora. V kopiji so tudi Boti, pogovori in rutine z vseh povezanih računalnikov.",
     unavailable:
-      "Ta strežnik deluje brez namestitvene mape, zato ne ustvarja varnostnih kopij. Kopirajte podatkovno mapo tam, kjer strežnik deluje.",
+      "Ta strežnik deluje brez namestitvene mape, zato ne ustvarja varnostnih kopij. Ustavite Novogent in sami kopirajte njegovo podatkovno mapo.",
     unavailableRestore:
-      "Če se želite vrniti v prejšnje stanje, ustavite vsebnik, njegov podatkovni nosilec obnovite iz varnostne kopije platforme, na kateri deluje (Docker, Coolify), in vsebnik znova zaženite.",
+      "Če se želite vrniti v prejšnje stanje, ustavite Novogent, vrnite podatkovno mapo iz svoje kopije in ga znova zaženite.",
     off: {
       title: "Redne varnostne kopije delovnega prostora",
       body: "Vsaka kopija je šifrirana z obnovitvenim ključem, ki ga imate samo vi. Brez ključa je ne more odpreti nihče, niti Novogent.",
@@ -208,6 +213,8 @@ export const settings: Translated = {
       off: "Varnostne kopije še nimajo obnovitvenega ključa.",
       notInstalled: "Ta strežnik ne ustvarja varnostnih kopij.",
       busy: "Drugo varnostno kopiranje ali obnovitev še poteka. Ko se konča, poskusite znova.",
+      changed:
+        "Med ustvarjanjem varnostne kopije so Boti delali, zato ni bila shranjena nobena kopija. Poskusite znova, ko končajo.",
       hermes:
         "Hermes ni mogel ustvariti svoje varnostne kopije. Preverite, ali deluje, in poskusite znova.",
       database: "Novogentovih zapisov ni bilo mogoče prebrati.",
@@ -219,6 +226,18 @@ export const settings: Translated = {
     missingMemory:
       "Podatkovne zbirke spomina ni v zadnji kopiji, ker storitev spomina ni delovala. Stanje si oglejte pod Nastavitve > Spomin.",
     missingHermesFiles: "Hermes je v zadnji kopiji izpustil nekaj datotek. Vse drugo je v njej.",
+    missingMemoryElsewhere:
+      "Spomin teče kot lastna storitev, za katero Novogent od tukaj ne more ustvariti kopije, zato njegove zbirke ni v varnostni kopiji. Kopijo zanjo ustvarite tam, kjer teče. Obnovitev jo pusti, kot je.",
+    sameVolume:
+      "Novogent teče v vsebniku, te varnostne kopije pa so v istem nosilcu kot delovni prostor. Če se ta nosilec izgubi, se izgubijo tudi one. Spodaj nastavite kopiranje v shrambo S3 ali pa kopijo prenesite in jo hranite drugje.",
+    leftOut: {
+      title: "Česa ni v varnostni kopiji",
+      signIns:
+        "Strani, v katere so Boti prijavljeni v brskalniku. Po obnovitvi jih prijavite znova.",
+      downloads:
+        "Kar orodja Botov lahko prenesejo znova, na primer lokalni modeli, programi in predpomnilniki. Prva uporaba po obnovitvi traja dlje.",
+      memory: "Zbirka storitve spomina, ki je Novogent ne poganja sam.",
+    },
     folderFailed: "Zadnje kopije ni bilo mogoče prenesti v mapo.",
     s3Failed: "Zadnje kopije ni bilo mogoče naložiti v shrambo.",
     kept: {
@@ -311,6 +330,8 @@ export const settings: Translated = {
         "Na vsakem seznanjenem računalniku odprite namizno aplikacijo Novogent. Uporabite arhiv tega računalnika iz obnovljene kopije in novo kodo za seznanitev iz delovnega prostora.",
       start: "Obnovi iz varnostne kopije",
       startHint: "S strežnika, iz mape, shrambe ali datoteke v tej napravi",
+      container:
+        "Tukaj Novogent teče v vsebniku. Obnovitev vsebnik ustavi in kopijo postavi na mesto, ko se znova zažene. Docker in Coolify ga zaženeta sama, razen če je pravilnik o vnovičnem zagonu izklopljen. Takrat ga zaženite sami.",
       noService: {
         title: "Ta strežnik se ne more sam znova zagnati",
         body: "Med obnovitvijo se Novogent ustavi, tukaj pa ni storitve, ki bi ga znova zagnala. Na računalniku, kjer deluje strežnik, zaženite novogent restore z datoteko varnostne kopije.",
@@ -341,7 +362,7 @@ export const settings: Translated = {
         "Novogent spet deluje, z računi iz varnostne kopije. Če želite videti, kako se je obnovitev končala, se prijavite z enim od njih in s takratnim geslom.",
       signInAction: "Prijava",
       notBack:
-        "Novogent še ne deluje. Čez nekaj minut znova naložite to stran. Če se ne odpre, zaženite Novogent na računalniku, kjer deluje strežnik.",
+        "Novogent se še ni vrnil. Čez nekaj minut znova naložite to stran. Če se ne vrne, na računalniku strežnika zaženite Novogent ali vsebnik, v katerem teče.",
       problems: {
         notInstalled: "Na tem strežniku ni namestitve, ki bi jo bilo mogoče obnoviti.",
         noService:
@@ -353,6 +374,10 @@ export const settings: Translated = {
           "Varnostne kopije ni bilo mogoče prenesti iz shrambe. Preverite razdelek »Kopija v shrambi S3« in poskusite znova.",
         wrongKey: "Ta obnovitveni ključ ne odpre te varnostne kopije.",
         notABackup: "Te varnostne kopije ni bilo mogoče preveriti. Izberite drugo popolno kopijo.",
+        otherVersion:
+          "To varnostno kopijo je ustvarila druga različica Novogenta ali Hermesa, zato ni bilo nič spremenjeno. Obnovite jo z različico, ki jo je ustvarila, in posodobite pozneje.",
+        otherAccess:
+          "Računi ali dovoljenja so se po tej varnostni kopiji spremenili ali pa je iz drugega delovnega prostora, zato ni bilo nič spremenjeno. Obnovite jo v nov, prazen Novogent, preden tam kdo ustvari račun.",
         undoPoint: "Sedanjega stanja ni bilo mogoče najprej shraniti, zato ni bilo nič obnovljeno.",
         hermesRefused:
           "Hermes je zavrnil varnostno kopijo in ni obnovil ničesar. Ta Novogent je nespremenjen.",
@@ -399,7 +424,7 @@ export const settings: Translated = {
     moving: {
       title: "Selitev na drug računalnik",
       steps:
-        "Ustvarite popolno varnostno kopijo in izklopite stari strežnik, da Boti ne delajo na dveh mestih hkrati. Na novem računalniku namestite Novogent. V nastavitvah odprite »Varnostne kopije« in naložite datoteko ali izberite mapo oziroma shrambo, v kateri je kopija. Obnovite jo s svojim obnovitvenim ključem.",
+        "Ustvarite popolno varnostno kopijo in izklopite stari strežnik, da Boti delajo samo na enem mestu. Na novem računalniku namestite isto različico Novogenta. Preden tam kdo ustvari račun, zaženite novogent restore z datoteko kopije in svojim obnovitvenim ključem.",
     },
   },
   remoteAccess: {
@@ -570,6 +595,44 @@ export const settings: Translated = {
       low: "Nizka",
       unknown: "Neocenjena",
     },
+  },
+  problems: {
+    what: {
+      value: "Nastavitev »{{setting}}« ima vrednost, ki je Hermes ne more uporabiti: {{now}}.",
+      hidden: "Nastavitev »{{setting}}« ima vrednost, ki je Hermes ne more uporabiti.",
+      timezone:
+        "Časovni pas tega Bota, »{{now}}«, ne obstaja, zato njegova ura in rutine uporabljajo čas strežnika.",
+      list: "Nastavitev »{{setting}}« ima seznam kot navadno besedilo, zato jo Hermes prezre: {{now}}",
+      misplaced: "Nastavitev »{{setting}}« je tam, kjer je Hermes ne bere.",
+      twice: "Nastavitev »{{setting}}« je tam dvakrat in Hermes prebere samo eno.",
+      differs:
+        "Nastavitev »{{setting}}« ima dve različni vrednosti: {{next}}, ki jo uporablja model tega Bota, in {{now}}, ki je Hermes ne bere.",
+      servers: "Seznam strežnikov modelov, ki jih lahko uporablja ta Bot, ima napako.",
+      backup:
+        "Rezervni model tega Bota ni pravilno nastavljen, zato morda ne bo vskočil, ko glavni odpove.",
+      unreadable: "Nastavitev tega Bota ni mogoče prebrati, zato morda ne bo odgovarjal.",
+      other: "V nastavitvah tega Bota nekaj ni v redu.",
+    },
+    repair: {
+      usual: "»Popravi« vrne Hermesovo vrednost: {{next}}.",
+      cleared: "»Popravi« to vrednost odstrani in Hermes nadaljuje brez nje.",
+      timezone: "»Popravi« ga odstrani in Bot obdrži časovni pas strežnika.",
+      list: "»Popravi« besedilo spremeni v seznam, ki ga vsebuje, in od takrat velja: {{next}}",
+      twice: "»Popravi« odstrani tistega, ki ga Hermes ne bere. Drugo se ne spremeni.",
+    },
+    fix: "Popravi",
+    fixFor: "Popravi to nastavitev Bota {{name}}",
+    fixed: "Nastavitev Bota {{name}} je popravljena",
+    stays: "Hermes še vedno najde to težavo v nastavitvah Bota {{name}}",
+    fixFailed: "Tega ni bilo mogoče popraviti. Poskusite znova.",
+    undoFailed: "Stare vrednosti ni bilo mogoče vrniti. Poskusite znova.",
+    ask: "Naj to popravi Bot",
+    askFor: "Naj Bot popravi to nastavitev Bota {{name}}",
+    mainOut:
+      "Vašega glavnega Bota {{bot}} trenutno ni mogoče vprašati. Popravite povezavo strežnika s Hermesom in poskusite znova.",
+    details: "Podrobnosti",
+    message:
+      "Hermes je v nastavitvah Bota {{name}} našel težavo. Popravi jo: najprej poglej nastavitev, spremeni jo z dejanjem za nastavitve, da jo lahko razveljavim, nato preveri, da težave ni več. Če je ne smeš spremeniti ali se vrednosti razlikujeta in ne moreš ugotoviti, katera je prava, ne spremeni ničesar in mi s preprostimi besedami povej, kaj storiti. Hermes pravi tole:",
   },
   logs: {
     title: "Dnevniki",
@@ -775,13 +838,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Ta Novogent deluje iz slike Docker. Za nove različice posodobite sliko tam, kjer jo gostite.",
+        "Ta Novogent teče iz slike Docker. Preden ga posodobite, ustvarite varnostno kopijo in jo prenesite ali kopirajte v shrambo S3. Nato posodobite sliko tam, kjer jo gostite.",
       noService:
         "Ta strežnik nima storitve v ozadju, zato se ne more sam znova zagnati. Za nove različice na strežniku zaženite novogent update.",
       development: "To je razvojni izvod. Nove različice dobi skupaj s svojo kodo.",
       workspace:
         "Za posodobitve vseh delovnih prostorov na tem strežniku skrbi prvi med njimi. Najdete jih v njegovih nastavitvah.",
     },
+    backUpFirst: "Pojdi na varnostne kopije",
     notes: "Kaj se spremeni",
     install: "Namesti zdaj",
     postpone: "Preloži za en dan",
@@ -820,7 +884,8 @@ export const settings: Translated = {
         shared:
           "Isti Hermes uporablja še en Novogent na tem računalniku, zato se posodobitev ne namesti sama. Izberite primeren čas in jo namestite pod Nastavitve > Strežnik.",
         off: "Samodejna namestitev je izklopljena. Posodobitev namestite pod Nastavitve > Strežnik.",
-        container: "Ta Novogent deluje iz slike Docker. Posodobite sliko tam, kjer jo gostite.",
+        container:
+          "Ta Novogent teče iz slike Docker. Najprej v Nastavitve > Varnostne kopije ustvarite kopijo in jo prenesite. Nato posodobite sliko tam, kjer jo gostite.",
         noService: "Za namestitev na strežniku zaženite novogent update.",
       },
       doneTitle: "Novogent {{version}} je nameščen",
@@ -914,6 +979,62 @@ export const settings: Translated = {
     done: "Razumem",
     open: "Odpri",
     notes: {
+      quietTopics: {
+        title: "Mirne teme se pospravijo same",
+        body: "Tema, v katero 30 dni nihče ni pisal, gre v arhiv. Pripete in tiste z odprtim delom ostanejo. Pišite v arhivirano in spet je tu.",
+      },
+      botMail: {
+        title: "Posredujte pošto Botu",
+        body: "Lastnik na strani Bota poveže nabiralnik z njim. Nato mu posredujte, na čem naj dela. Naslove, s katerih pišete, enkrat potrdite.",
+      },
+      meetingNotes: {
+        title: "Naj Bot dela zapiske v klicu",
+        body: "Z Botove strani ga pošljite v klic Google Meet. Potem preberete povzetek in odločitve ter naloge postavite na tablo.",
+      },
+      fileVersions: {
+        title: "Vrnite se k prejšnji datoteki",
+        body: "Ko Bot znova preda datoteko, prejšnje različice ostanejo. Odprite datoteko, da jih primerjate ali katero vrnete.",
+      },
+      mailStyle: {
+        title: "Boti lahko pišejo pošto kot vi",
+        body: "Izberite sporočila, ki ste jih poslali, in Boti se naučijo, kako pozdravite, odgovorite in zaključite. Sami določite, kaj od tega obdržijo.",
+      },
+      nameThings: {
+        title: "Z @ pokažite na temo, nalogo ali datoteko",
+        body: "V klepetu z Botom vtipkajte @ in izberite, kaj mislite. Bot potem prebere natanko to.",
+      },
+      decideAlone: {
+        title: "Izberite, koliko Boti odločajo sami",
+        body: "Za celo podjetje, ekipo ali posameznega Bota izberite »Vodeno«, »Običajno« ali »Samostojno«. Sporočila vodenega Bota zunanjim osebam počakajo na vas kot osnutki.",
+      },
+      sendsOutside: {
+        title: "Boti zdaj pošiljajo zunanjim osebam",
+        body: "Ko za delom stoji kdo v podjetju, gre Botovo sporočilo ven in se zabeleži v »Odločitve«. Delo, ki ga je začelo sporočilo od zunaj, še vedno počaka kot osnutek. Lastnik lahko v pravilniku delovanja zadrži vsako sporočilo.",
+      },
+      peopleRights: {
+        title: "Dajte ljudem natanko to, kar potrebujejo",
+        body: "Lastniki dosežejo vsakega Bota, ne pa tujih zasebnih pogovorov. Članu lahko posebej dovolite ustvarjati Bote, uporabljati delovno mapo, določati proračune ali vabiti ljudi.",
+      },
+      freshData: {
+        title: "Stari podatki ne ostanejo več neopaženi",
+        body: "Naštejte podatke, na katere se opira vaše podjetje, Bota, ki skrbi zanje, in kako stari smejo biti. Ko se preveč postarajo, ta Bot dobi nalogo, da jih osveži.",
+      },
+      routineChecked: {
+        title: "Bot lahko preverja rezultate rutine",
+        body: "Izberite Bota, ki prebere vsak rezultat rutine in zahteva popravke. Po dveh popravkih odloči oseba. Rutina, ki ne uspe, gre k Botu nad njim.",
+      },
+      signInCode: {
+        title: "Koda po geslu",
+        body: "Pod »Prijava in varnost« dodajte aplikacijo za preverjanje pristnosti. Prijava z geslom potem zahteva tudi njeno kodo.",
+      },
+      ownLayout: {
+        title: "Uredite klepet po svoje",
+        body: "Skrijte obe stranski vrstici, pripnite klepete na vrh seznama in izberite širino sporočil. Druge vaše naprave sledijo.",
+      },
+      menuBarPanel: {
+        title: "Vaši Boti v menijski vrstici Maca",
+        body: "Ikona namizne aplikacije v menijski vrstici odpre ploščo z vašimi delovnimi prostori, njihovimi Boti in hitrim klepetom.",
+      },
       makingBot: {
         title: "Spremljajte, kako nastaja nov Bot",
         body: "Ko Hermes pripravlja novega Bota, njegova stran sproti pokaže vsak končani korak. Stran lahko zapustite, Bot bo vseeno nastal.",

@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} na neman canza fayiloli a wata folda",
     site: "{{name}} na neman shiga {{host}}",
     screen: "{{name}} na neman amfani da kwamfutarsa",
+    schedule: "{{name}} na so a kafa aikin kullum",
+    scheduleEdit: "{{name}} na so a canza aikin kullum",
     reason: "Dalilin tambayar: {{reason}}",
     once: "Ba da izini",
     session: "Ba da izini a wannan hirar",
@@ -63,6 +65,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Don ƙara wa Bot haɗi da adireshinsa",
+      },
+      mail: {
+        setUp: "Yana ba Bot adireshin imel nasa",
       },
       memory: {
         addLinkedSpace: "Don haɗa wurin ƙwaƙwalwa daga wata kwamfuta",
@@ -130,6 +135,34 @@ export const asks: Translated = {
       "Za su canza yadda Bots ke aiki a nan. Ku nemi mai mallaka ya buɗe wannan hirar.",
     failed: "Akwai saitunan da ba a ajiye ba. Ku sake gwadawa.",
   },
+  share: {
+    title: "Kowa a nan ya san wannan?",
+    titleTeam: "Tawagar {{name}} ta san wannan?",
+    readers:
+      "Idan kun ce eh, kowane Bot zai iya amfani da wannan jimlar kamar yadda take, kuma kowa a nan zai iya karanta ta a ƙwaƙwalwar tarayya tare da sunanku.",
+    readersTeam:
+      "Idan kun ce eh, Bots na tawagar {{name}} za su iya amfani da wannan jimlar kamar yadda take, kuma duk wanda ke iya buɗe ƙwaƙwalwar tawagar zai karanta ta tare da sunanku.",
+    rest: "Ba wani abu daga wannan hirar da zai tafi tare da ita. Idan ba ku amsa ba, za ta tsaya taku kaɗai.",
+    replaces: "Tana maye gurbin “{{text}}”.",
+    contradicts: "Tana saɓa wa “{{text}}”. Waccan ce ke aiki sai mai mallaka ya zaɓa.",
+    yes: "Eh, a raba",
+    no: "Ni kaɗai",
+    outcome: {
+      shared: "An raba",
+      waiting: "Ana jiran mai mallaka",
+      private: "An ajiye muku ku kaɗai",
+      refused: "Bayanin baya yana nan",
+      removed: "Ba a rabawa yanzu",
+    },
+    outcomeLine: {
+      shared: "Sauran Bots za su iya amfani da wannan jimlar daga amsarsu ta gaba.",
+      waiting: "Tana saɓa wa abin da aka raba a baya. Wancan ne ke aiki sai mai mallaka ya zaɓa.",
+      private: "Ba a gaya wa kowa ba.",
+      refused: "Mai mallaka ya duba duka biyun, ya bar wanda ke nan a baya.",
+      removed: "An janye ta, don haka sauran Bots ba sa amfani da ita.",
+    },
+    failed: "Ba a ajiye amsarku ba. Ku sake gwadawa.",
+  },
   sudo: {
     title: "{{name}} na buƙatar kalmar sirrin kwamfutar",
     field: "Kalmar sirri",
@@ -181,6 +214,24 @@ export const asks: Translated = {
     forgot: "Bot {{name}} zai sake tambayar ku a gaba.",
     failed: "An kasa janyewa. Ku sake gwadawa.",
     gone: "Ba za a iya janye wannan amsar ba yanzu.",
+  },
+  files: {
+    attach: "Ƙara hoto ko fayil",
+    failed: "Wani fayil bai ɗoru ba. Ku sake gwada shi, ko ku aika kalmominku ba tare da shi ba.",
+    retry: "Sake gwada {{name}}",
+  },
+  settled: {
+    region: "Amsoshin da ba a aika ba",
+    title: "An gama da wannan batun yayin da kuke rubutu",
+    copy: "Kwafa",
+    copied: "An kwafa",
+    send: "Aika zuwa hirar {{name}}",
+    message: "Game da “{{title}}”, wanda aka gama da shi yayin da nake rubuta amsata:\n\n{{text}}",
+    sent: "An aika wa {{name}}.",
+    sendFailed: "Bai isa ga {{name}} ba. Kalmominku suna nan har yanzu.",
+    letGo: "Yi watsi da amsar",
+    gone: "An yi watsi da amsar.",
+    undo: "Warware",
   },
   stopAsking: {
     action: "Daina tambaya a wannan hirar",

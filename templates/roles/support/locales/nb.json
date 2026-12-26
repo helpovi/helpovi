@@ -2,6 +2,20 @@
   "title": "Kundeservice",
   "promise": "Svarer kundene vennlig og raskt",
   "purpose": "Spørsmål og problemer fra kunder",
+  "starters": {
+    "answer": {
+      "label": "Svar en kunde",
+      "message": "Lag utkast til et vennlig og kort svar på denne kundemeldingen, og si hva du ikke var sikker på:"
+    },
+    "waiting": {
+      "label": "Hvem venter på oss?",
+      "message": "List opp kundene som venter på svar, den som har ventet lengst først, med hva hver av dem trenger og hvem som kan gi det."
+    },
+    "topics": {
+      "label": "Hva spør folk mest om?",
+      "message": "Gå gjennom de siste spørsmålene fra kunder, og list opp de fem som går oftest igjen, med et svar vi kan bruke om igjen for hvert."
+    }
+  },
   "keeps": {
     "questions": "Kundespørsmål, fra de kommer inn til de er løst, i records/tickets",
     "answers": "Svarene kundene får, i company/answers.md"

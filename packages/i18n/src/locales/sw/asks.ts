@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} anataka kubadilisha faili kwenye folda",
     site: "{{name}} anataka kufikia {{host}}",
     screen: "{{name}} anataka kutumia kompyuta yake",
+    schedule: "{{name}} anataka kuweka utaratibu",
+    scheduleEdit: "{{name}} anataka kubadilisha utaratibu",
     reason: "Kwa nini anauliza: {{reason}}",
     once: "Ruhusu",
     session: "Ruhusu kwenye gumzo hili",
@@ -63,6 +65,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Humwongezea Bot muunganisho kwa kutumia anwani yake",
+      },
+      mail: {
+        setUp: "Humpa Bot anwani yake mwenyewe ya barua pepe",
       },
       memory: {
         addLinkedSpace: "Huunganisha eneo la kumbukumbu kutoka kompyuta nyingine",
@@ -129,6 +134,35 @@ export const asks: Translated = {
       "Inabadilisha namna Bot wanavyofanya kazi hapa. Mwombe mmiliki afungue gumzo hili.",
     failed: "Baadhi ya mipangilio haikuhifadhiwa. Jaribu tena.",
   },
+  share: {
+    title: "Kila mtu hapa ajue hili?",
+    titleTeam: "Timu ya {{name}} ijue hili?",
+    readers:
+      "Ukikubali, kila Bot anaweza kutumia sentensi hii hasa, na kila mtu hapa anaweza kuisoma kwenye kumbukumbu za pamoja ikiwa na jina lako.",
+    readersTeam:
+      "Ukikubali, Bot wa timu ya {{name}} wanaweza kutumia sentensi hii hasa, na yeyote anayeweza kufungua kumbukumbu za timu hiyo ataisoma ikiwa na jina lako.",
+    rest: "Hakuna kingine kutoka gumzo hili kinachoenda nayo. Usipojibu, inabaki yako peke yako.",
+    replaces: "Inachukua nafasi ya “{{text}}”.",
+    contradicts: "Inapingana na “{{text}}”. Hiyo ndiyo inayotumika hadi mmiliki achague.",
+    yes: "Ndiyo, shiriki",
+    no: "Mimi tu",
+    outcome: {
+      shared: "Imeshirikiwa",
+      waiting: "Inamsubiri mmiliki",
+      private: "Imehifadhiwa kwa ajili yako tu",
+      refused: "Jambo la awali linabaki",
+      removed: "Haishirikiwi tena",
+    },
+    outcomeLine: {
+      shared: "Bot wengine wanaweza kutumia sentensi hii kuanzia jibu lao linalofuata.",
+      waiting:
+        "Inapingana na jambo lililoshirikiwa awali. Hilo ndilo linalotumika hadi mmiliki achague.",
+      private: "Hakuna mwingine aliyeambiwa.",
+      refused: "Mmiliki aliangalia yote mawili na kubakiza lililokuwepo.",
+      removed: "Imebatilishwa, kwa hiyo Bot wengine hawaitumii.",
+    },
+    failed: "Jibu lako halikuhifadhiwa. Jaribu tena.",
+  },
   sudo: {
     title: "{{name}} anahitaji nenosiri la kompyuta",
     field: "Nenosiri",
@@ -180,6 +214,24 @@ export const asks: Translated = {
     forgot: "{{name}} atauliza tena wakati mwingine.",
     failed: "Imeshindwa kubatilisha. Jaribu tena.",
     gone: "Jibu hili haliwezi tena kubatilishwa.",
+  },
+  files: {
+    attach: "Ongeza picha au faili",
+    failed: "Kuna faili ambayo haikupakiwa. Jaribu tena, au tuma maneno yako bila faili hiyo.",
+    retry: "Jaribu tena {{name}}",
+  },
+  settled: {
+    region: "Majibu ambayo hayakutumwa",
+    title: "Hili liliamuliwa ulipokuwa unaandika",
+    copy: "Nakili",
+    copied: "Imenakiliwa",
+    send: "Tuma kwenye gumzo la {{name}}",
+    message: "Kuhusu “{{title}}”, iliyoamuliwa nilipokuwa naandika jibu langu:\n\n{{text}}",
+    sent: "Imetumwa kwa {{name}}.",
+    sendFailed: "Haikumfikia {{name}}. Maneno yako bado yako hapa.",
+    letGo: "Achana na jibu hili",
+    gone: "Jibu limetupwa.",
+    undo: "Tendua",
   },
   stopAsking: {
     action: "Acha kuniuliza kwenye gumzo hili",

@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "SEO",
+      "starters": {
+        "audit": {
+          "label": "Verifică o pagină pentru căutare",
+          "message": "Verifică această pagină cum o văd un motor de căutare și un cititor și enumeră cele cinci schimbări care ar ajuta cel mai mult, cea mai bună prima. Adresa:"
+        },
+        "words": {
+          "label": "Află ce caută oamenii",
+          "message": "Află ce caută oamenii în legătură cu acest subiect, grupează după ce vor și spune ce pagini să scriem mai întâi:"
+        },
+        "changes": {
+          "label": "Ce s-a mișcat luna aceasta?",
+          "message": "Arată ce pagini au câștigat și ce pagini au pierdut vizite din căutare luna aceasta, de ce crezi asta și ce facem cu fiecare."
+        }
+      },
       "when": "Când trei clienți plătesc pentru SEO",
       "keeps": {
         "rankings": "Pozițiile în căutări, partea tehnică de SEO și redirecționările fiecărui client"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Articole, pagini și e-mailuri",
+      "starters": {
+        "article": {
+          "label": "Schițează un articol",
+          "message": "Schițează un articol pentru acest client. Subiectul, cine îl citește și ce ar trebui să facă după ce citește:"
+        },
+        "email": {
+          "label": "Scrie un newsletter",
+          "message": "Scrie un newsletter din aceste noutăți, cu trei variante de subiect din care să aleg:"
+        },
+        "calendar": {
+          "label": "Planifică o lună de conținut",
+          "message": "Planifică o lună de conținut pentru acest client: ce se publică, când, unde și de ce. Clientul și ce vrea să obțină:"
+        }
+      },
       "when": "Când clienților li s-au promis peste zece materiale pe lună",
       "keeps": {
         "calendar": "Briefuri, ciorne și calendarul de conținut"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Campanii publicitare",
+      "starters": {
+        "campaign": {
+          "label": "Planifică o campanie publicitară",
+          "message": "Planifică o campanie publicitară cu publicurile, împărțirea bugetului și numărul care spune că funcționează. Clientul, oferta și bugetul:"
+        },
+        "texts": {
+          "label": "Scrie texte de reclame",
+          "message": "Scrie cinci texte de reclamă pentru această ofertă, fiecare cu alt motiv de a da clic, și respectă limitele platformei. Oferta și platforma:"
+        },
+        "spend": {
+          "label": "Unde se irosesc bani?",
+          "message": "Ia campaniile în curs, arată unde banii nu aduc nimic și spune ce ai opri sau ai muta. Nu schimba nimic încă."
+        }
+      },
       "when": "Când sunt active peste trei conturi de reclame sau cheltuielile cu reclamele trec de 10.000 USD pe lună",
       "keeps": {
         "campaigns": "Campaniile publicitare: bugete, cheltuieli și randament"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Rețele sociale",
+      "starters": {
+        "week": {
+          "label": "Planifică o săptămână de postări",
+          "message": "Planifică o săptămână de postări pentru acest client, cu textul, ce arată imaginea și ora cea mai bună pentru fiecare. Clientul și ce este nou:"
+        },
+        "reply": {
+          "label": "Răspunde la un comentariu",
+          "message": "Scrie două răspunsuri la acest comentariu, unul scurt și unul mai cald, în vocea clientului. Clientul și comentariul:"
+        },
+        "best": {
+          "label": "Ce postări au mers cel mai bine?",
+          "message": "Uită-te la postările din ultima lună: care au mers cel mai bine, ce au în comun și ce ar trebui să încercăm în continuare."
+        }
+      },
       "when": "Când se publică zilnic pentru cel puțin doi clienți",
       "keeps": {
         "posts": "Postările, aprobarea lor și răspunsurile către comunitate"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Ecrane și sisteme de design",
+      "starters": {
+        "screen": {
+          "label": "Proiectează un ecran",
+          "message": "Proiectează acest ecran. Întreabă mai întâi ce trebuie să știi, apoi arată o primă versiune. Cine îl folosește și ce are de făcut:"
+        },
+        "review": {
+          "label": "Verifică un design",
+          "message": "Verifică designul atașat: ce nu ar înțelege cineva nou, ce este greu de folosit și ce să schimbăm mai întâi."
+        },
+        "system": {
+          "label": "Începe un sistem de design",
+          "message": "Pune bazele unui sistem de design pentru acest client: culori, tipografie, spațiere și primele controale. Brandul și la ce servește:"
+        }
+      },
       "when": "Când fiecare proiect nou așteaptă designul ca să poată începe",
       "keeps": {
         "screens": "Ecrane, sisteme de design și aprobările de design"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Testare",
+      "starters": {
+        "test": {
+          "label": "Testează o pagină sau o aplicație",
+          "message": "Testează asta ca un om, pe telefon și pe computer. Enumeră ce se strică, cu pașii de reprodus, cele mai grave primele. Adresa:"
+        },
+        "plan": {
+          "label": "Scrie un plan de testare",
+          "message": "Scrie un scurt plan de testare pentru această modificare: ce se poate strica, cum se verifică fiecare parte și ce putem lăsa deoparte. Modificarea:"
+        },
+        "ready": {
+          "label": "Este gata de lansare?",
+          "message": "Ia erorile deschise și ultimele teste ale acestui proiect și spune dacă poate fi lansat, iar dacă nu, ce îl oprește. Proiectul:"
+        }
+      },
       "when": "Când se lansează ceva în fiecare săptămână sau un client a găsit de două ori într-o lună o eroare scăpată de noi",
       "keeps": {
         "tests": "Teste, verificări înainte de lansare și rapoarte de erori"

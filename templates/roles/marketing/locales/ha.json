@@ -2,6 +2,20 @@
   "title": "Tallatawa",
   "promise": "Yana jawo mutane, yana nuna abin da ya yi tasiri",
   "purpose": "Kamfen, abubuwan wallafa da saƙonnin sada zumunta",
+  "starters": {
+    "campaign": {
+      "label": "Tsara kamfen",
+      "message": "Tsara kamfen daga abin da zan gaya maka, da tashoshi, kwanakin wata da yadda za mu san ya yi aiki. Abin da muke sayarwa, ga wa, da kasafin kuɗi:"
+    },
+    "posts": {
+      "label": "Rubuta rubuce-rubucen mako",
+      "message": "Rubuta mana rubuce-rubucen kafofin sada zumunta na mako ɗaya, kowanne da layin da ke faɗin abin da hoton ke nunawa. Abin da yake sabo a nan:"
+    },
+    "worked": {
+      "label": "Me ya yi aiki watan jiya?",
+      "message": "Duba kamfen da rubuce-rubucen watan jiya: abin da ya kawo mutane, abin da bai kawo ba, da abin da za ka ƙara yi a wata mai zuwa."
+    }
+  },
   "keeps": {
     "campaigns": "Kamfen ɗin talla, kasafin kuɗinsu da sakamakonsu, a records/campaigns da records/ads",
     "content": "Jadawalin wallafa, daga tunani har fitarwa, a records/content",

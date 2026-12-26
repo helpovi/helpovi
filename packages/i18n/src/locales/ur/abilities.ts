@@ -270,6 +270,7 @@ export const abilities: Translated = {
     loadFailed: "ابھی ٹولز لوڈ نہیں ہو پا رہے۔",
     empty: "دکھانے کے لیے کوئی ٹول نہیں ہے۔",
     needsSetup: "پہلے ایک سروس سیٹ اپ کرنی ہو گی",
+    blocked: "اس بوٹ کے کمپیوٹر پر ابھی کام نہیں کرتا",
     setUp: "سیٹ اپ کریں",
     setUpInModels: "ماڈلز میں سیٹ اپ کریں",
     ownerOnly:

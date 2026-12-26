@@ -21,6 +21,7 @@ export const rules: Translated = {
   readWhen: "Ana karantawa: {{when}}",
   writtenBy: "{{name}}, {{when}}",
   writtenVia: "{{name}} ta hannun {{bot}}, {{when}}",
+  learnedBy: "{{bot}}: an koyi wannan daga aikinsa, {{when}}",
   someone: "Wani",
   scope: {
     label: "Waɗanda ta shafa",

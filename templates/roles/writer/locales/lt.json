@@ -2,8 +2,22 @@
   "title": "Tekstai",
   "promise": "Padrikas mintis paverčia aiškiu tekstu",
   "purpose": "Rašymas ir redagavimas",
+  "starters": {
+    "draft": {
+      "label": "Parašyti pirmą juodraštį",
+      "message": "Parašyk pirmą juodraštį iš šių užrašų. Kas skaitys, kokio ilgio turi būti ir užrašai:"
+    },
+    "edit": {
+      "label": "Padaryti tekstą aiškesnį",
+      "message": "Padaryk šį tekstą aiškesnį ir trumpesnį, nekeisdamas prasmės, tada surašyk, ką pakeitei:"
+    },
+    "titles": {
+      "label": "Pasiūlyti dešimt pavadinimų",
+      "message": "Pasiūlyk dešimt šio teksto pavadinimų, nuo paprastų iki drąsių, ir pasakyk, kurį naudotum:"
+    }
+  },
   "keeps": {
-    "voice": "Įmonės kalbos stilius ir tekstai (writing/)"
+    "voice": "Įmonės kalbos stilius (company/brand.md) ir tekstai (writing/)"
   },
   "firstTask": "Pagal jau parašytus tekstus aprašyk mūsų kalbos stilių"
 }

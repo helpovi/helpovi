@@ -2,6 +2,20 @@
   "title": "마케팅",
   "promise": "고객을 모으고 무엇이 효과 있었는지 보여 줘요",
   "purpose": "캠페인, 콘텐츠, 소셜 게시물",
+  "starters": {
+    "campaign": {
+      "label": "캠페인 기획",
+      "message": "내가 알려 주는 내용으로 채널, 날짜, 성공을 확인할 방법을 담은 캠페인을 기획해 줘. 무엇을, 누구에게 파는지, 예산:"
+    },
+    "posts": {
+      "label": "일주일 게시물 쓰기",
+      "message": "우리의 일주일 SNS 게시물을 써 줘. 각각 사진에 담을 내용을 한 줄씩 넣어 줘. 새 소식:"
+    },
+    "worked": {
+      "label": "지난달에 통한 것은?",
+      "message": "지난달 캠페인과 게시물을 살펴봐 줘: 사람을 끌어온 것, 그렇지 않은 것, 다음 달에 더 할 것."
+    }
+  },
   "keeps": {
     "campaigns": "광고 캠페인의 예산과 결과 (records/campaigns, records/ads)",
     "content": "아이디어부터 게시까지의 콘텐츠 캘린더 (records/content)",

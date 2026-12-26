@@ -1,8 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "ማዛወር እና ማስተላለፍ",
-  intro: "ይህን የሥራ ቦታ ወደ ሌላ የNovogent ጭነት ያዛውሩ ወይም ለሌላ ሰው ያስተላልፉ።",
+  title: "የሥራ ቦታውን አዛውር",
+  intro: "ቅንብሮቹን እና ቦቶቹን ወደ ሌላ Novogent ይውሰዱ ወይም ከሌላ ያምጧቸው።",
   settings: {
     title: "የሥራ ቦታ ቅንብሮች",
     explain:
@@ -12,7 +12,7 @@ export const transfer: Translated = {
     exportFailed: "ቅንብሮቹን ወደ ውጭ መላክ አልተቻለም። እንደገና ይሞክሩ።",
     import: "ቅንብሮችን አስመጣ",
     importing: "በማስመጣት ላይ…",
-    ownerOnly: "ቅንብሮችን ማስመጣት የሚችሉት ባለቤቶች ብቻ ናቸው።",
+    ownerOnly: "ቅንብሮችን እና ቦቶችን ከዚህ ሥራ ቦታ የሚያወጣ ወይም የሚያስገባ ባለቤት ብቻ ነው።",
     notSettings: "ይህ የNovogent ቅንብሮች ፋይል አይደለም።",
     tooLong: "በፋይሉ ውስጥ ያለው የአሠራር ፖሊሲ ለቦቶቹ መመሪያ በጣም ረጅም ነው።",
     unreachable: "አሁን ቦቶቹን ማንበብ ስላልተቻለ ምንም አልመጣም። ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።",
@@ -44,18 +44,6 @@ export const transfer: Translated = {
     export: "ወደ ውጭ ላክ",
     exportFailed: "{{name}}ን ወደ ውጭ መላክ አልተቻለም። እንደገና ይሞክሩ።",
     import: "የቦት ፋይል አስመጣ",
-  },
-  owner: {
-    title: "ባለቤቶች",
-    you: "እርስዎ የዚህ ጭነት ባለቤት ነዎት፦ ሰዎችን ይጋብዛሉ፣ ፖሊሲውን እና በጀቶችን ይቀይራሉ፣ ቦቶች ባለቤቶችን ለሚጠይቁት ይመልሳሉ።",
-    member: "ባለቤቶች ሰዎችን ይጋብዛሉ፣ ፖሊሲውን እና በጀቶችን ይቀይራሉ፣ ቦቶች ባለቤቶችን ለሚጠይቁት ይመልሳሉ።",
-    unknown: "አሁን ባለቤቶቹን ማንበብ አልተቻለም።",
-    nobody: "መጀመሪያ ሰው ይጋብዙ፦ ባለቤት መሆን የሚችለው መለያ ያለው ሰው ብቻ ነው።",
-    switch: "{{name}} ባለቤት ናቸው",
-    last: "ጭነቱ ቢያንስ አንድ ባለቤት ያስፈልገዋል።",
-    made: "{{name}} አሁን ባለቤት ናቸው።",
-    removed: "{{name}} አሁን አባል ናቸው።",
-    failed: "ይህን መቀየር አልተቻለም። እንደገና ይሞክሩ።",
   },
   webhooks: {
     title: "የሚታደሱ የwebhook ቁልፎች",

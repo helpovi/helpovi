@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} 봇이 폴더 안의 파일을 변경하려고 해요",
     site: "{{name}} 봇이 {{host}} 사이트에 접속하려고 해요",
     screen: "{{name}} 봇이 컴퓨터를 쓰려고 해요",
+    schedule: "{{name}}의 루틴 설정 요청",
+    scheduleEdit: "{{name}}의 루틴 변경 요청",
     reason: "묻는 이유: {{reason}}",
     once: "허용",
     session: "이 채팅에서 허용",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "주소로 봇에 연결을 추가해요",
+      },
+      mail: {
+        setUp: "봇에게 전용 이메일 주소를 만들어 줘요",
       },
       memory: {
         addLinkedSpace: "다른 컴퓨터의 메모리 워크스페이스를 연결해요",
@@ -127,6 +132,34 @@ export const asks: Translated = {
       "여기에서 봇이 일하는 방식을 바꾸는 설정이에요. 소유자에게 이 채팅을 열어 달라고 하세요.",
     failed: "일부 설정을 저장하지 못했어요. 다시 시도해 주세요.",
   },
+  share: {
+    title: "여기 있는 모두가 알아야 할까요?",
+    titleTeam: "{{name}} 팀이 알아야 할까요?",
+    readers:
+      "동의하면 모든 봇이 이 문장만 그대로 사용할 수 있고, 여기 있는 모두가 공유 메모리에서 내 이름과 함께 읽을 수 있어요.",
+    readersTeam:
+      "동의하면 {{name}} 팀의 봇이 이 문장만 그대로 사용할 수 있고, 그 팀의 메모리를 열 수 있는 사람이 내 이름과 함께 읽어요.",
+    rest: "이 채팅의 다른 내용은 함께 공유되지 않아요. 답하지 않으면 나만 볼 수 있어요.",
+    replaces: "“{{text}}” 내용을 대신해요.",
+    contradicts: "“{{text}}” 내용과 어긋나요. 소유자가 고를 때까지는 기존 내용이 유지돼요.",
+    yes: "네, 공유할게요",
+    no: "나만",
+    outcome: {
+      shared: "공유됨",
+      waiting: "소유자 확인 대기 중",
+      private: "나만 보도록 보관됨",
+      refused: "기존 내용 유지",
+      removed: "공유 중단됨",
+    },
+    outcomeLine: {
+      shared: "다른 봇은 다음 답장부터 이 문장을 쓸 수 있어요.",
+      waiting: "앞서 공유된 내용과 어긋나요. 소유자가 고를 때까지는 기존 내용이 유지돼요.",
+      private: "다른 누구에게도 알리지 않았어요.",
+      refused: "소유자가 둘 다 살펴보고 기존 내용을 남겼어요.",
+      removed: "회수되어 다른 봇은 쓰지 않아요.",
+    },
+    failed: "답변을 저장하지 못했어요. 다시 시도해 주세요.",
+  },
   sudo: {
     title: "{{name}} 봇에 컴퓨터 비밀번호가 필요해요",
     field: "비밀번호",
@@ -178,6 +211,24 @@ export const asks: Translated = {
     forgot: "다음에는 {{name}} 봇이 다시 물어봐요.",
     failed: "취소하지 못했어요. 다시 시도해 주세요.",
     gone: "이 답변은 더 이상 취소할 수 없어요.",
+  },
+  files: {
+    attach: "사진이나 파일 추가",
+    failed: "파일을 업로드하지 못했어요. 다시 시도하거나 파일 없이 글만 보내 주세요.",
+    retry: "{{name}} 다시 시도",
+  },
+  settled: {
+    region: "보내지 않은 답변",
+    title: "작성하는 동안 결정된 건이에요",
+    copy: "복사",
+    copied: "복사됨",
+    send: "{{name}}의 채팅으로 보내기",
+    message: "“{{title}}” 건이에요. 답변을 쓰는 동안 결정됐어요.\n\n{{text}}",
+    sent: "{{name}}에게 보냈어요.",
+    sendFailed: "{{name}}에게 전달되지 않았어요. 작성한 글은 여기에 남아 있어요.",
+    letGo: "이 답변 버리기",
+    gone: "답변을 버렸어요.",
+    undo: "실행 취소",
   },
   stopAsking: {
     action: "이 채팅에서는 묻지 않기",

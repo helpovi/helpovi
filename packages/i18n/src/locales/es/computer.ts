@@ -166,7 +166,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Un contenedor de Docker",
-        hint: "Los comandos se ejecutan en su propio contenedor, con un espacio de trabajo que se conserva. El servidor queda fuera de su alcance.",
+        hint: "Los comandos se ejecutan en su propio contenedor, con un espacio de trabajo que se conserva. Los pasos en su navegador siguen ejecutándose en el servidor.",
       },
       modal: {
         label: "Un sandbox de Modal en la nube",

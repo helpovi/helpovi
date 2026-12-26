@@ -84,6 +84,29 @@ export const passwords: Translated = {
     not_found: "Već je uklonjeno.",
     failed: "Nije spremljeno. Pokušajte ponovno.",
   },
+  signIns: {
+    title: "Prijavljen na",
+    note: "Web-stranice na kojima je {{name}} prijavljen u svom pregledniku. Odjavom ovdje ne završavaju prijave drugdje, a račun ostaje. Da biste i njih zatvorili, upotrijebite postavke same stranice.",
+    empty:
+      "Još nema web-stranica. Ovdje se pojavi kad se {{name}} prijavi spremljenim podacima za prijavu ili kad se vi prijavite za njega na njegovu računalu.",
+    loadError: "Nije se moglo pročitati gdje je Bot prijavljen.",
+    by: {
+      login: "Od {{day}}, spremljenim podacima za prijavu",
+      person: "Od {{day}}, prijava osobe na njegovu računalu",
+    },
+    waiting: "Još nije odjavljen. To se dogodi prije nego što Bot sljedeći put otvori stranicu.",
+    signOut: "Odjavi",
+    signOutOf: "Odjavi s {{site}}",
+    ask: "Odjava se ne može poništiti. Bot se mora ponovno prijaviti da bi koristio ovu stranicu.",
+    along: "S tim se odjavljuje i: {{sites}}.",
+    alongMore_one: "S tim se odjavljuje i: {{sites}} i još {{count}}.",
+    alongMore_few: "S tim se odjavljuje i: {{sites}} i još {{count}}.",
+    alongMore_other: "S tim se odjavljuje i: {{sites}} i još {{count}}.",
+    ended: "Odjavljeno s {{site}}.",
+    willEnd:
+      "S {{site}} još nije odjavljen. To se dogodi prije nego što Bot sljedeći put otvori stranicu.",
+    failed: "Odjava nije uspjela. Pokušajte ponovno.",
+  },
   keys: {
     title: "Ključevi",
     note: "Ovdje su ključevi koje {{name}} ima od integracija i usluga, uz one koje sami dodate za naredbe. Novogent nikad ne prikazuje vrijednost ključa.",

@@ -2,6 +2,20 @@
   "title": "Sayarwa",
   "promise": "Yana bibiyar kowane mai sha’awa",
   "purpose": "Masu sha’awa, tayi da bibiya",
+  "starters": {
+    "followup": {
+      "label": "Wa ke buƙatar bibiya?",
+      "message": "Jera masu sha’awa da babu wanda ya rubuta musu har mako ɗaya ko fiye, ka shirya daftarin gajeren saƙo ga kowanne. Kada ka aika komai."
+    },
+    "offer": {
+      "label": "Rubuta tayi",
+      "message": "Rubuta tayi daga abin da zan gaya maka. Abokin hulɗa, abin da yake buƙata da farashinmu:"
+    },
+    "meeting": {
+      "label": "Shirya taron sayarwa",
+      "message": "Shirya ni don taron sayarwa: su wane ne, abin da mai yiwuwa suke buƙata, tambayoyi biyar da zan yi da ƙin da zan yi tsammani. Zan gana da:"
+    }
+  },
   "keeps": {
     "leads": "Masu sha’awa da mataki na gaba ga kowannensu, a records/leads",
     "offers": "Tayi da bibiyarsa, har a sami kwastoma ko a rasa shi"

@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Nachgesehen, wie es geht",
     failed: "Nachsehen hat nicht geklappt",
   },
+  skill: {
+    running: "Schreibt auf, wie es geht",
+    done: "Aufgeschrieben, wie es geht",
+    failed: "Aufschreiben nicht abgeschlossen",
+  },
   code: {
     running: "Führt Code aus",
     done: "Code ausgeführt",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Einstellungen vorgeschlagen",
     failed: "Einstellungen konnten nicht vorgeschlagen werden",
   },
+  share: {
+    running: "Fragt, ob andere es wissen dürfen",
+    done: "Gefragt, ob andere es wissen dürfen",
+    failed: "Nachfrage nicht abgeschlossen",
+  },
   checkReply: {
     running: "Prüft, wie die Antwort aussieht",
     done: "Aussehen der Antwort geprüft",
     failed: "Aussehen der Antwort konnte nicht geprüft werden",
+  },
+  workspace: {
+    running: "Arbeitet im Workspace",
+    done: "Im Workspace gearbeitet",
+    failed: "Arbeit im Workspace nicht abgeschlossen",
+  },
+  newBot: {
+    running: "Richtet einen Bot ein",
+    done: "Bot eingerichtet",
+    failed: "Bot-Einrichtung nicht abgeschlossen",
+  },
+  decision: {
+    running: "Hält eine Entscheidung fest",
+    done: "Entscheidung festgehalten",
+    failed: "Entscheidung nicht festgehalten",
+  },
+  bring: {
+    running: "Bringt es dir",
+    done: "Dir gebracht",
+    failed: "Zu dir bringen nicht abgeschlossen",
+  },
+  precedent: {
+    running: "Sieht frühere Entscheidungen an",
+    done: "Frühere Entscheidungen angesehen",
+    failed: "Frühere Entscheidungen nicht angesehen",
+  },
+  goal: {
+    running: "Aktualisiert ein Ziel",
+    done: "Ziel aktualisiert",
+    failed: "Ziel nicht aktualisiert",
+  },
+  report: {
+    running: "Veröffentlicht einen Bericht",
+    done: "Bericht veröffentlicht",
+    failed: "Bericht nicht veröffentlicht",
+  },
+  react: {
+    running: "Reagiert auf eine Nachricht",
+    done: "Auf eine Nachricht reagiert",
+    failed: "Reaktion nicht abgeschlossen",
+  },
+  video: {
+    running: "Erstellt ein Video",
+    done: "Video erstellt",
+    failed: "Video nicht erstellt",
   },
   other: {
     running: "Arbeitet",

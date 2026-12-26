@@ -2,6 +2,20 @@
   "title": "Software",
   "promise": "Desenvolve, testa e corrige seu software",
   "purpose": "Código, testes e lançamentos",
+  "starters": {
+    "bug": {
+      "label": "Corrigir um bug",
+      "message": "Descubra por que isto acontece, corrija e mostre o teste que comprova. O que fiz e o que vi:"
+    },
+    "feature": {
+      "label": "Construir algo pequeno",
+      "message": "Construa isto. Primeiro diga em poucas linhas como vai fazer e o que vai afetar. O que eu quero:"
+    },
+    "review": {
+      "label": "Revisar uma alteração",
+      "message": "Revise esta alteração. Aponte o que pode quebrar, o que nenhum teste cobre e o que você escreveria de outro jeito:"
+    }
+  },
   "keeps": {
     "projects": "Projetos de software e seus marcos, em records/projects e records/milestones",
     "code": "O código em projects/ e os testes dele"

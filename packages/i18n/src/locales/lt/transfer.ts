@@ -1,8 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Perkėlimas ir perdavimas",
-  intro: "Perkelkite šią darbo erdvę į kitą „Novogent“ arba perduokite ją kitam žmogui.",
+  title: "Perkelti darbo erdvę",
+  intro: "Perkelkite nustatymus ir Botus į kitą „Novogent“ arba atsineškite juos iš ten.",
   settings: {
     title: "Darbo erdvės nustatymai",
     explain:
@@ -12,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Nepavyko eksportuoti nustatymų. Bandykite dar kartą.",
     import: "Importuoti nustatymus",
     importing: "Importuojama…",
-    ownerOnly: "Importuoti nustatymus gali tik savininkas.",
+    ownerOnly:
+      "Išnešti nustatymus ir Botus iš šios darbo erdvės ar juos įkelti gali tik savininkas.",
     notSettings: "Tai ne „Novogent“ nustatymų failas.",
     tooLong: "Šiame faile esanti veiklos politika per ilga, kad tilptų į Botų nurodymus.",
     unreachable:
@@ -55,19 +56,6 @@ export const transfer: Translated = {
     export: "Eksportuoti",
     exportFailed: "Nepavyko eksportuoti Boto {{name}}. Bandykite dar kartą.",
     import: "Importuoti Boto failą",
-  },
-  owner: {
-    title: "Savininkai",
-    you: "Turite savininko teises: kviečiate žmones, keičiate veiklos politiką bei biudžetus ir atsakote į Botų klausimus savininkams.",
-    member:
-      "Savininkai kviečia žmones, keičia veiklos politiką bei biudžetus ir atsako į Botų klausimus savininkams.",
-    unknown: "Šiuo metu nepavyksta įkelti savininkų.",
-    nobody: "Pirma ką nors pakvieskite: savininku gali tapti tik paskyrą turintis žmogus.",
-    switch: "{{name}} turi savininko teises",
-    last: "Bent vienas savininkas turi likti.",
-    made: "Dabar {{name}} turi savininko teises.",
-    removed: "Dabar {{name}} turi nario teises.",
-    failed: "Nepavyko pakeisti. Bandykite dar kartą.",
   },
   webhooks: {
     title: "Atnaujintini webhookai",

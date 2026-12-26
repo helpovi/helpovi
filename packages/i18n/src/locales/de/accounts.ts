@@ -12,7 +12,7 @@ export const accounts: Translated = {
   defaultTitle: "Standardmodell",
   defaultNone: "Noch keins",
   defaultFooter:
-    "{{name}} nutzt dieses Modell. Auch neue Bots auf diesem Computer starten damit. Auf der Seite jedes Bots kannst du ein anderes wählen.",
+    "{{name}} nutzt dieses Modell. Auch neue Bots auf diesem Computer starten damit, und ein Bot ohne eigenes Modell oder eines seines Teams folgt ihm. Jeder Bot kann auf seiner eigenen Seite wechseln.",
   pickTitle: "Standardmodell",
   cancel: "Abbrechen",
   saved: "{{model}} ist jetzt das Standardmodell",
@@ -37,6 +37,8 @@ export const accounts: Translated = {
     action: "Neu anmelden",
     row: "Anmeldung von {{account}} abgelaufen",
     rowAnonymous: "Anmeldung abgelaufen",
+    until: "Angemeldet bis {{date}}",
+    soon: "Diese Anmeldung endet: {{date}}. Melde dich vorher neu an, damit kein Bot aufhören muss.",
     card: "Die Anmeldung bei {{service}} ist abgelaufen. {{name}} kann den Dienst erst wieder nutzen, wenn sich jemand neu anmeldet.",
     sheet:
       "Die Anmeldung von {{account}} ist abgelaufen. Bots können {{name}} erst wieder nutzen, wenn sich jemand neu anmeldet.",

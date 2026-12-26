@@ -16,7 +16,8 @@ export const readiness: Translated = {
   todo_other: "{{count}} do zrobienia",
   onboarding: {
     title: "Konfiguracja z Botem {{main}}",
-    footer: "Gdy razem pracujecie, {{main}} proponuje po jednym kroku naraz.",
+    footer:
+      "{{main}} proponuje każdą z nich, gdy zaczyna mieć znaczenie, podczas waszej wspólnej pracy.",
     steps: {
       preferences: "Jak Boty mają dla ciebie pracować",
       firstWork: "Pierwsze prawdziwe zadanie",
@@ -32,7 +33,7 @@ export const readiness: Translated = {
     start: "Zacznij konfigurację na czacie",
     again: "Zacznij konfigurację od nowa",
     startLine:
-      "{{main}} zaproponuje ustawienia dopasowane do ciebie, a potem poprowadzi cię krok po kroku.",
+      "{{main}} zaczyna od pracy dla ciebie, a resztę proponuje, gdy zaczyna mieć znaczenie.",
     draft: "Przejdźmy dalej z konfiguracją aplikacji Novogent.",
     failed: "Konfiguracja się nie zmieniła. Spróbuj ponownie.",
   },
@@ -84,6 +85,7 @@ export const readiness: Translated = {
     toolsWaiting_many: "{{count}} włączonych narzędzi wymaga jeszcze konfiguracji.",
     toolsWaiting_other: "{{count}} włączonego narzędzia wymaga jeszcze konfiguracji.",
     memoryOn: "Włączona dla każdego Bota.",
+    memorySilent: "Włączona, ale nie odpowiada. Boty działają bez niej.",
     memoryHere: "Wyłączona. Ten serwer może ją uruchomić w Dockerze.",
     memoryDocker:
       "Wyłączona. Docker tu nie działa, więc trzeba połączyć usługę pamięci z innego miejsca.",
@@ -100,6 +102,7 @@ export const readiness: Translated = {
     backupsNotYet: "Włączone. Żadna kopia jeszcze nie powstała.",
     backupsFailed: "Nie udało się utworzyć ostatniej kopii.",
     backupsOnlyHere: "Wszystkie kopie są tylko na tym komputerze.",
+    backupsSameVolume: "Każda kopia leży w woluminie samego kontenera i przepada razem z nim.",
     backupsCopyFailed: "Nie udało się zapisać ostatniej kopii poza tym komputerem.",
     backupsUnavailable: "Ten serwer nie tworzy kopii zapasowych.",
     phoneReady_one: "Właściciel dostaje je na {{count}} urządzeniu.",
@@ -112,6 +115,8 @@ export const readiness: Translated = {
     hermesCurrent: "Aktualny.",
     hermesUpdate: "Jest nowsza wersja.",
     hermesUpdating: "Trwa aktualizacja.",
+    hermesOutlived:
+      "Zaktualizowano, ale nadal działa starsza wersja. Uruchomi się ponownie, gdy żaden Bot nie będzie pracować.",
     hermesUpdateElsewhere:
       "Jest nowsza wersja. Aktualizuje się ją tam, skąd uruchamiany jest Hermes.",
     hermesUntested:

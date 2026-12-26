@@ -2,6 +2,20 @@
   "title": "Operações",
   "promise": "Mantém o stock e as encomendas em andamento",
   "purpose": "Stock, encomendas e fornecedores",
+  "starters": {
+    "low": {
+      "label": "O que está a acabar?",
+      "message": "Lista o que está a acabar, quantos dias dura cada coisa ao ritmo a que se vende e o que encomendar primeiro."
+    },
+    "orders": {
+      "label": "Que encomendas estão atrasadas?",
+      "message": "Lista as encomendas em aberto que estão atrasadas ou prestes a ficar, porquê, e o que dizer a cada cliente."
+    },
+    "supplier": {
+      "label": "Comparar fornecedores",
+      "message": "Compara estes fornecedores em preço, prazo de entrega e condições e diz a qual encomendarias:"
+    }
+  },
   "keeps": {
     "stock": "As contagens de stock e os limites de reposição, em records/products",
     "orders": "As encomendas, do pedido à entrega, em records/orders",

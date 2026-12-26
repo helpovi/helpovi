@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Posicionamiento en buscadores",
+      "starters": {
+        "audit": {
+          "label": "Revisar una página para buscadores",
+          "message": "Revisa esta página como la ven un buscador y un lector, y haz una lista con los cinco cambios que más ayudarían, el mejor primero. La dirección:"
+        },
+        "words": {
+          "label": "Saber qué busca la gente",
+          "message": "Averigua qué busca la gente sobre este tema, agrúpalo según lo que quiere y di qué páginas deberíamos escribir primero:"
+        },
+        "changes": {
+          "label": "¿Qué cambió este mes?",
+          "message": "Muestra qué páginas ganaron y perdieron visitas desde buscadores este mes, por qué crees que pasó y qué hacer con cada una."
+        }
+      },
       "when": "Cuando tres clientes paguen por posicionamiento en buscadores",
       "keeps": {
         "rankings": "Posiciones en buscadores, SEO técnico y redirecciones de cada cliente"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Artículos, páginas y correos",
+      "starters": {
+        "article": {
+          "label": "Redactar un artículo",
+          "message": "Redacta un artículo para este cliente. El tema, quién lo lee y qué debería hacer después de leerlo:"
+        },
+        "email": {
+          "label": "Escribir un boletín",
+          "message": "Escribe un boletín con estas noticias, con tres asuntos para elegir:"
+        },
+        "calendar": {
+          "label": "Planear un mes de contenido",
+          "message": "Planea un mes de contenido para este cliente: qué sale, cuándo, dónde y por qué. El cliente y lo que quiere lograr:"
+        }
+      },
       "when": "Cuando se prometan a los clientes más de diez piezas al mes",
       "keeps": {
         "calendar": "Briefs, borradores y el calendario de contenido"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Campañas publicitarias",
+      "starters": {
+        "campaign": {
+          "label": "Planear una campaña",
+          "message": "Planea una campaña de anuncios con los públicos, el reparto del presupuesto y la cifra que diga que funciona. El cliente, la oferta y el presupuesto:"
+        },
+        "texts": {
+          "label": "Escribir textos de anuncios",
+          "message": "Escribe cinco textos de anuncios para esta oferta, cada uno con un motivo distinto para hacer clic, y respeta los límites de la plataforma. La oferta y la plataforma:"
+        },
+        "spend": {
+          "label": "¿Dónde se pierde dinero?",
+          "message": "Revisa las campañas en marcha, muestra dónde el dinero no da nada y di qué detendrías o moverías. Todavía no cambies nada."
+        }
+      },
       "when": "Cuando haya más de tres cuentas publicitarias activas o el gasto en anuncios pase de 10.000 USD al mes",
       "keeps": {
         "campaigns": "Campañas publicitarias: presupuestos, gasto y retorno"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Redes sociales",
+      "starters": {
+        "week": {
+          "label": "Planear publicaciones",
+          "message": "Planea una semana de publicaciones para este cliente, con el texto, lo que muestra la imagen y la mejor hora de cada una. El cliente y las novedades:"
+        },
+        "reply": {
+          "label": "Responder un comentario",
+          "message": "Escribe dos respuestas a este comentario, una corta y otra más cálida, con la voz del cliente. El cliente y el comentario:"
+        },
+        "best": {
+          "label": "¿Qué funcionó mejor?",
+          "message": "Mira las publicaciones del último mes: cuáles funcionaron mejor, qué tienen en común y qué deberíamos probar ahora."
+        }
+      },
       "when": "Cuando se publique todos los días para dos clientes o más",
       "keeps": {
         "posts": "Publicaciones en redes, su aprobación y las respuestas a la comunidad"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Pantallas y sistemas de diseño",
+      "starters": {
+        "screen": {
+          "label": "Diseñar una pantalla",
+          "message": "Diseña esta pantalla. Primero pregunta lo que necesites saber y después muestra una primera versión. Quién la usa y qué necesita lograr:"
+        },
+        "review": {
+          "label": "Revisar un diseño",
+          "message": "Revisa el diseño que adjunto: qué no entendería una persona nueva, qué cuesta usar y qué cambiar primero."
+        },
+        "system": {
+          "label": "Empezar un sistema de diseño",
+          "message": "Prepara el comienzo de un sistema de diseño para este cliente: colores, tipografía, espaciado y los primeros controles. La marca y para qué es:"
+        }
+      },
       "when": "Cuando cada proyecto nuevo tenga que esperar un diseño para empezar",
       "keeps": {
         "screens": "Pantallas, sistemas de diseño y aprobaciones de diseño"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Pruebas",
+      "starters": {
+        "test": {
+          "label": "Probar una página o app",
+          "message": "Prueba esto como lo haría una persona, en un teléfono y en una computadora. Haz una lista de lo que falla con los pasos para verlo, lo peor primero. La dirección:"
+        },
+        "plan": {
+          "label": "Escribir un plan de pruebas",
+          "message": "Escribe un plan de pruebas corto para este cambio: qué puede fallar, cómo revisar cada parte y qué podemos dejar fuera. El cambio:"
+        },
+        "ready": {
+          "label": "¿Está listo para salir?",
+          "message": "Revisa los errores abiertos y las últimas pruebas de este proyecto y di si puede salir, y qué lo impide si no. El proyecto:"
+        }
+      },
       "when": "Cuando se publique una versión cada semana o un cliente encuentre dos veces en un mes un error que se nos pasó",
       "keeps": {
         "tests": "Pruebas, revisión de cada versión y registro de errores"

@@ -2,6 +2,20 @@
   "title": "Finansai",
   "promise": "Žino, kas kam skolingas ir iki kada",
   "purpose": "Sąskaitos, mokėjimai ir pinigai",
+  "starters": {
+    "owed": {
+      "label": "Kas mums skolingas?",
+      "message": "Surašyk visas sąskaitas, kurių apmokėjimo dar laukiame: klientą, sumą, terminą ir kiek dienų vėluoja. Tada pasakyk, kurias tris priminti pirmiausia."
+    },
+    "invoice": {
+      "label": "Paruošti sąskaitos juodraštį",
+      "message": "Paruošk sąskaitos juodraštį iš to, ką papasakosiu. Klientas, darbas ir suma:"
+    },
+    "cash": {
+      "label": "Patikrinti artimiausių 30 dienų pinigų srautus",
+      "message": "Parodyk, kas įplauks ir kas išeis per artimiausias 30 dienų, įvardyk savaites, kurios atrodo įtemptos, ir pasakyk, ką dėl jų darytum."
+    }
+  },
   "keeps": {
     "invoices": "Išrašytos sąskaitos ir klientų skolos (records/invoices)",
     "bills": "Gautos sąskaitos ir jų apmokėjimo terminai (records/bills)",

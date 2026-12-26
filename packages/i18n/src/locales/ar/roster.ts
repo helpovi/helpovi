@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "جارٍ تحميل البوتات…",
   unread: "رسائل جديدة",
+  markUnread: "وضع علامة غير مقروء",
+  unreadFailed: "تعذّر وضع علامة غير مقروء. حاول مرة أخرى.",
+  markedUnread: "عليها علامة غير مقروء",
   more: "المزيد من خيارات {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -33,6 +36,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} مساعد يعملون…",
     empty: "لا توجد رسائل بعد",
     unreachable: "يتعذّر الوصول إلى هذا البوت",
+    failed: "لم يكتمل الرد الأخير",
+    carriesOn: "تم بلوغ الحد، يتابع في الساعة {{time}}",
   },
   doing: {
     web: "يبحث في الويب…",
@@ -60,6 +65,10 @@ export const roster: Translated = {
     groupNamed: "يكتب في المجموعة «{{title}}»…",
     chat: "يتحدث في تطبيق آخر…",
     chatOn: "يتحدث عبر {{app}}…",
+    topic: "يعمل في موضوع…",
+    topicNamed: "يعمل في الموضوع «{{title}}»…",
+    topicWaits: "بانتظارك في موضوع",
+    topicWaitsNamed: "بانتظارك في الموضوع «{{title}}»",
     waitingThere: "بانتظار إجابة هناك",
   },
   app: {
@@ -116,6 +125,8 @@ export const roster: Translated = {
     failed: "تعذّر حفظ اختيارك. حاول مرة أخرى.",
   },
   menu: {
+    pin: "تثبيت",
+    unpin: "إلغاء التثبيت",
     home: "فتحه في صفحتي الرئيسية",
     leaveHome: "عدم فتحه في صفحتي الرئيسية",
     edit: "تعديل",
@@ -138,6 +149,8 @@ export const roster: Translated = {
     giveWork: "اختر بوتًا على اليمين، أو اكتب المهمة هنا ليسندها البوت {{name}} إلى من ينفّذها.",
     yours: "ما المطلوب من {{name}}؟",
     writeHere: "اختر بوتًا آخر على اليمين، أو اكتب إلى {{name}} هنا.",
+    giveWorkAlone: "اكتب العمل هنا ويوزعه البوت {{name}}.",
+    writeAlone: "اكتب إلى {{name}} هنا.",
     placeholder: "أسند مهمة إلى {{name}} أو اسأل…",
     waiting: "بانتظارك",
     openForYou: "فتح صفحة «لك»",

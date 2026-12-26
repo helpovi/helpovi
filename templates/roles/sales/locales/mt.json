@@ -2,6 +2,20 @@
   "title": "Bejgħ",
   "promise": "Isegwi kull klijent potenzjali",
   "purpose": "Klijenti potenzjali, offerti u follow-ups",
+  "starters": {
+    "followup": {
+      "label": "Min għandu bżonn follow-up?",
+      "message": "Elenka l-klijenti potenzjali li ħadd ma kitbilhom għal ġimgħa jew iktar, u ħejji abbozz ta’ messaġġ qasir għal kull wieħed. Tibgħat xejn."
+    },
+    "offer": {
+      "label": "Ikteb offerta",
+      "message": "Ikteb offerta minn dak li ngħidlek. Il-klijent, x’għandu bżonn u l-prezz tagħna:"
+    },
+    "meeting": {
+      "label": "Ħejji laqgħa tal-bejgħ",
+      "message": "Ħejjini għal laqgħa tal-bejgħ: min huma, x’għandhom bżonn probabbilment, ħames mistoqsijiet x’nistaqsi u l-oġġezzjonijiet li nista’ nistenna. Se niltaqa’ ma’:"
+    }
+  },
   "keeps": {
     "leads": "Il-klijenti potenzjali u l-pass li jmiss ma’ kull wieħed, f’records/leads",
     "offers": "L-offerti u l-follow-ups, sakemm il-klijent jaċċetta jew jirrifjuta"

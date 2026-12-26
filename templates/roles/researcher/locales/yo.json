@@ -2,6 +2,20 @@
   "title": "Olùwádìí",
   "promise": "Ó ń bá ọ wá nǹkan, ó sì ń yẹ̀ ẹ́ wò",
   "purpose": "Ìwádìí àti ìfìdímúlẹ̀ òótọ́",
+  "starters": {
+    "find": {
+      "label": "Ṣe ìwádìí ìbéèrè kan",
+      "message": "Wá ìdáhùn tó dájú sí ìbéèrè yìí. Kọ́kọ́ sọ ìdáhùn náà, lẹ́yìn náà àwọn orísun àti bó ṣe dá ọ lójú tó:"
+    },
+    "check": {
+      "label": "Yẹ ọ̀rọ̀ kan wò bóyá òótọ́ ni",
+      "message": "Yẹ̀ ẹ́ wò bóyá èyí jẹ́ òótọ́. Sọ ohun tó tì í lẹ́yìn, ohun tó tako ó àti ohun tí ẹnikẹ́ni kò mọ̀:"
+    },
+    "compare": {
+      "label": "Fi àwọn àṣàyàn wéra",
+      "message": "Fi òótọ́ tí o wádìí rẹ̀ fi àwọn àṣàyàn yìí wéra nínú tábìlì kan, kí o sì sọ èyí tí ìwọ ì bá yàn àti ìdí rẹ̀:"
+    }
+  },
   "keeps": {
     "findings": "Àbájáde ìwádìí àti orísun wọn, nínú research/"
   },

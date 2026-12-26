@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "बॉट लोड हो रहे हैं…",
   unread: "नए मैसेज",
+  markUnread: "न पढ़ा हुआ मार्क करें",
+  unreadFailed: "न पढ़ा हुआ मार्क नहीं हो पाया। फिर से कोशिश करें।",
+  markedUnread: "न पढ़ा हुआ मार्क किया गया",
   more: "{{name}} के और विकल्प",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -29,6 +32,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} सहायक काम पर हैं…",
     empty: "अभी कोई मैसेज नहीं है",
     unreachable: "इस बॉट से कनेक्ट नहीं हो पा रहा है",
+    failed: "आखिरी जवाब पूरा नहीं हुआ",
+    carriesOn: "लिमिट पूरी हो गई, {{time}} से आगे बढ़ेगा",
   },
   doing: {
     web: "वेब पर खोज हो रही है…",
@@ -56,6 +61,10 @@ export const roster: Translated = {
     groupNamed: "“{{title}}” ग्रुप में लिखा जा रहा है…",
     chat: "दूसरे ऐप पर चैट हो रही है…",
     chatOn: "{{app}} पर चैट हो रही है…",
+    topic: "एक टॉपिक में काम जारी…",
+    topicNamed: "“{{title}}” टॉपिक में काम जारी…",
+    topicWaits: "एक टॉपिक में आपका इंतज़ार है",
+    topicWaitsNamed: "“{{title}}” टॉपिक में आपका इंतज़ार है",
     waitingThere: "वहाँ जवाब का इंतज़ार है",
   },
   app: {
@@ -109,6 +118,8 @@ export const roster: Translated = {
     failed: "आपकी पसंद सेव नहीं हो पाई। फिर से कोशिश करें।",
   },
   menu: {
+    pin: "पिन करें",
+    unpin: "पिन हटाएँ",
     home: "मेरे होम पर खोलें",
     leaveHome: "मेरे होम पर न खोलें",
     edit: "बदलाव करें",
@@ -131,6 +142,8 @@ export const roster: Translated = {
     giveWork: "बाईं ओर से बॉट चुनें या काम यहाँ लिखें। {{name}} को पता है कि काम किसे सौंपना है।",
     yours: "{{name}} क्या काम करे?",
     writeHere: "बाईं ओर से कोई दूसरा बॉट चुनें या यहाँ {{name}} को मैसेज करें।",
+    giveWorkAlone: "काम यहाँ लिखें, {{name}} उसे बाँट देगा।",
+    writeAlone: "{{name}} को यहाँ लिखें।",
     placeholder: "{{name}} को काम दें या कुछ पूछें…",
     waiting: "आपका इंतज़ार है",
     openForYou: "“आपके लिए” खोलें",

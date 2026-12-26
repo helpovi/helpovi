@@ -11,7 +11,7 @@ export const accounts: Translated = {
   defaultTitle: "Zadani model",
   defaultNone: "Još nema",
   defaultFooter:
-    "{{name}} koristi ovaj model. S njim počinju i novi Botovi na ovom računaru. Svakom Botu možete promijeniti model na njegovoj stranici.",
+    "Ovaj model koristi {{name}}. S njim počinju i novi Botovi na ovom računaru, a prati ga i Bot koji nema ni svoj model ni model tima. Svaki Bot može preći na drugi model na svojoj stranici.",
   pickTitle: "Zadani model",
   cancel: "Otkaži",
   saved: "Zadani model je sada {{model}}",
@@ -37,6 +37,8 @@ export const accounts: Translated = {
     action: "Prijavi se ponovo",
     row: "Prijava je istekla: {{account}}",
     rowAnonymous: "Prijava je istekla",
+    until: "Prijava vrijedi do: {{date}}",
+    soon: "Ova prijava ističe: {{date}} Prijavite se ponovo prije toga, da nijedan Bot ne bi morao stati.",
     card: "Prijava na uslugu {{service}} je istekla. {{name}} je ne može koristiti dok se neko ponovo ne prijavi.",
     sheet:
       "Prijava za račun {{account}} je istekla. Botovi ne mogu koristiti uslugu {{name}} dok se neko ponovo ne prijavi.",

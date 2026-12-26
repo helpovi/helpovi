@@ -2,6 +2,20 @@
   "title": "Fejlesztés",
   "promise": "Megírja, teszteli és javítja a szoftveredet",
   "purpose": "Kód, tesztek és kiadások",
+  "starters": {
+    "bug": {
+      "label": "Hiba javítása",
+      "message": "Derítsd ki, miért történik ez, javítsd meg, és mutasd meg a tesztet, amely bizonyítja. Amit csináltam, és amit láttam:"
+    },
+    "feature": {
+      "label": "Valami kisebb elkészítése",
+      "message": "Készítsd el ezt. Előbb néhány sorban mondd el, hogyan csinálod és mit érint. Amit szeretnék:"
+    },
+    "review": {
+      "label": "Módosítás átnézése",
+      "message": "Nézd át ezt a módosítást. Nevezd meg, mi romolhat el, mit nem fed le teszt, és mit írnál másképp:"
+    }
+  },
   "keeps": {
     "projects": "Szoftverprojektek és a mérföldköveik, itt: records/projects és records/milestones",
     "code": "A projects/ mappában lévő kód és a tesztjei"

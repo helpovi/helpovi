@@ -40,7 +40,57 @@ export const security: Translated = {
     changed: "Athraíodh an pasfhocal. Logáladh do chuid gléasanna eile amach.",
     cancel: "Cealaigh",
   },
+  authenticator: {
+    title: "Aip fíordheimhnithe",
+    footer:
+      "Tar éis do phasfhocail, iarrann Novogent an cód a thaispeánann aip ar do ghuthán. Ní theastaíonn cód le paseochair.",
+    on: "Ar siúl",
+    off: "Múchta",
+    needsPassword: "Socraigh pasfhocal ar dtús. Ní theastaíonn cód le paseochair.",
+    turnOn: "Cuir ar siúl",
+    turnOff: "Múch",
+    newCodes: "Cruthaigh cóid chúltaca nua",
+    password: "Do phasfhocal",
+    continue: "Lean ar aghaidh",
+    cancel: "Cealaigh",
+    codesTitle: "Sábháil do chóid chúltaca",
+    codesBody:
+      "Má chailleann tú do ghuthán, logálann gach ceann díobh seo isteach thú uair amháin. Coinnigh in áit eile iad seachas ar do ghuthán. Ní thaispeánfar arís iad.",
+    codesReplace: "Ní oibríonn na seanchóid chúltaca a thuilleadh.",
+    copy: "Cóipeáil",
+    copied: "Cóipeáilte",
+    download: "Íoslódáil",
+    share: "Sábháil nó comhroinn",
+    saved: "Shábháil mé iad",
+    fileName: "novogent-coid-chultaca",
+    appTitle: "Cuir Novogent le d’aip",
+    appBody:
+      "Scan é seo leis an aip fíordheimhnithe, ansin scríobh na sé dhigit a thaispeánann sí.",
+    appHere:
+      "Cuir Novogent leis an aip fíordheimhnithe ar an nguthán seo, ansin scríobh na sé dhigit a thaispeánann sí.",
+    openApp: "Oscail san aip",
+    noApp:
+      "Ní ghlacann aon aip ar an nguthán seo leis an eochair. Cóipeáil í agus cuir leis de láimh í.",
+    key: "Nó scríobh an eochair seo",
+    copyKey: "Cóipeáil an eochair",
+    qr: "Cód socraithe d’aip fíordheimhnithe",
+    doneOn: "Tá an aip fíordheimhnithe ar siúl.",
+    doneOff: "Tá an aip fíordheimhnithe múchta. Is leor do phasfhocal chun logáil isteach.",
+    doneCodes: "Tá do chóid chúltaca nua réidh.",
+  },
+  pairing: {
+    title: "Aip ghutháin",
+    body: "Logáil do ghuthán isteach gan seoladh ná pasfhocal a scríobh.",
+    show: "Taispeáin cód",
+    scan: "Scan an cód seo le do ghuthán. Oibríonn sé uair amháin, ar feadh cúig nóiméad, agus logálann sé an guthán isteach mar thú féin, mar sin ná taispeáin d’aon duine eile é.",
+    done: "Tá do ghuthán logáilte isteach.",
+    unreachable:
+      "Ní féidir le guthán teacht ar an Novogent seo fós, mar ní fhreagraíonn sé ach ar a ríomhaire féin. Tá an t-úinéir in ann é sin a athrú faoi Socruithe > Cianrochtain.",
+    failed:
+      "Níorbh fhéidir an cód a chruthú. Féach an bhfuil ceangal agat agus bain triail eile as.",
+  },
   devices: {
+    phoneApp: "Aip ghutháin Novogent",
     title: "Gléasanna",
     footer:
       "Má logálann tú gléas amach, ní bheidh rochtain aige go dtí go logálfar isteach arís air.",

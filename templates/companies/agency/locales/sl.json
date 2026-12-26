@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Optimizacija za iskalnike",
+      "starters": {
+        "audit": {
+          "label": "Preglej stran za iskalnike",
+          "message": "Preglej to stran, kot jo vidita iskalnik in bralec, in naštej pet sprememb, ki bi najbolj pomagale, najboljšo najprej. Naslov:"
+        },
+        "words": {
+          "label": "Poišči, kaj ljudje iščejo",
+          "message": "Poišči, kaj ljudje iščejo o tej temi, razvrsti po tem, kaj želijo, in povej, katere strani naj napišemo najprej:"
+        },
+        "changes": {
+          "label": "Kaj se je premaknilo ta mesec?",
+          "message": "Pokaži, katere strani so ta mesec pridobile in izgubile obiske iz iskanja, zakaj tako misliš in kaj narediti pri vsaki."
+        }
+      },
       "when": "Tri stranke plačujejo za optimizacijo za iskalnike",
       "keeps": {
         "rankings": "Uvrstitve v iskalnikih, tehnična optimizacija in preusmeritve vseh strank"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Članki, strani in e-sporočila",
+      "starters": {
+        "article": {
+          "label": "Pripravi članek",
+          "message": "Pripravi članek za to stranko. Tema, kdo ga bere in kaj naj po branju naredi:"
+        },
+        "email": {
+          "label": "Napiši e-novice",
+          "message": "Iz teh novic napiši e-novice s tremi zadevami na izbiro:"
+        },
+        "calendar": {
+          "label": "Načrtuj mesec vsebin",
+          "message": "Načrtuj mesec vsebin za to stranko: kaj gre ven, kdaj, kje in zakaj. Stranka in kaj želi doseči:"
+        }
+      },
       "when": "Strankam je obljubljenih več kot deset vsebin na mesec",
       "keeps": {
         "calendar": "Izhodišča, osnutki in koledar vsebin"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Oglaševalske kampanje",
+      "starters": {
+        "campaign": {
+          "label": "Načrtuj oglasno akcijo",
+          "message": "Načrtuj oglasno akcijo z občinstvi, razdelitvijo proračuna in številko, ki pove, da deluje. Stranka, ponudba in proračun:"
+        },
+        "texts": {
+          "label": "Napiši oglasna besedila",
+          "message": "Napiši pet oglasnih besedil za to ponudbo, vsako z drugim razlogom za klik, in upoštevaj omejitve platforme. Ponudba in platforma:"
+        },
+        "spend": {
+          "label": "Kje se zapravlja denar?",
+          "message": "Preglej tekoče akcije, pokaži, kje denar ne prinese ničesar, in povej, kaj bi ustavil ali premaknil. Za zdaj ne spremeni ničesar."
+        }
+      },
       "when": "Aktivni so več kot trije oglaševalski računi ali pa poraba za oglase preseže 10.000 USD na mesec",
       "keeps": {
         "campaigns": "Oglaševalske kampanje: proračuni, poraba in donos"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Družbena omrežja",
+      "starters": {
+        "week": {
+          "label": "Načrtuj teden objav",
+          "message": "Načrtuj teden objav za to stranko, z besedilom, tem, kaj kaže slika, in najboljšim časom za vsako. Stranka in kaj je novega:"
+        },
+        "reply": {
+          "label": "Odgovori na komentar",
+          "message": "Napiši dva odgovora na ta komentar, kratkega in toplejšega, v slogu stranke. Stranka in komentar:"
+        },
+        "best": {
+          "label": "Katere objave so bile najboljše?",
+          "message": "Preglej objave zadnjega meseca: katere so šle najbolje, kaj imajo skupnega in kaj naj poskusimo naslednjič."
+        }
+      },
       "when": "Objave za vsaj dve stranki izhajajo vsak dan",
       "keeps": {
         "posts": "Objave na družbenih omrežjih, njihova odobritev in odgovarjanje skupnosti"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Zasloni in oblikovalski sistemi",
+      "starters": {
+        "screen": {
+          "label": "Oblikuj zaslon",
+          "message": "Oblikuj ta zaslon. Najprej vprašaj, kar moraš vedeti, nato pokaži prvo različico. Kdo ga uporablja in kaj mora opraviti:"
+        },
+        "review": {
+          "label": "Preglej zasnovo",
+          "message": "Preglej zasnovo, ki jo prilagam: česa nova oseba ne bi razumela, kaj je težko uporabljati in kaj spremeniti najprej."
+        },
+        "system": {
+          "label": "Začni oblikovalski sistem",
+          "message": "Postavi začetek oblikovalskega sistema za to stranko: barve, tipografijo, razmike in prve kontrolnike. Znamka in čemu je namenjena:"
+        }
+      },
       "when": "Vsak nov projekt pred začetkom čaka na oblikovanje",
       "keeps": {
         "screens": "Zasloni, oblikovalski sistemi in potrditve oblikovanja"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Testiranje",
+      "starters": {
+        "test": {
+          "label": "Preizkusi stran ali aplikacijo",
+          "message": "Preizkusi to, kot bi naredil človek, na telefonu in računalniku. Naštej, kaj ne deluje, s koraki, po katerih se to vidi, najhujše najprej. Naslov:"
+        },
+        "plan": {
+          "label": "Napiši načrt preizkusov",
+          "message": "Napiši kratek načrt preizkusov za to spremembo: kaj se lahko pokvari, kako preveriti vsak del in kaj lahko izpustimo. Sprememba:"
+        },
+        "ready": {
+          "label": "Je to pripravljeno za objavo?",
+          "message": "Preglej odprte napake in zadnje preizkuse tega projekta in povej, ali lahko gre ven, in če ne, kaj ga ustavlja. Projekt:"
+        }
+      },
       "when": "Vsak teden kaj izide ali pa je stranka dvakrat v mesecu našla napako, ki smo jo spregledali",
       "keeps": {
         "tests": "Izvajanje testov, preverjanje izdaj in prijave napak"

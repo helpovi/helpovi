@@ -2,6 +2,20 @@
   "title": "Izpēte",
   "promise": "Sameklē un pārbauda informāciju jūsu vietā",
   "purpose": "Izpēte un faktu pārbaude",
+  "starters": {
+    "find": {
+      "label": "Izpētīt jautājumu",
+      "message": "Atrodi pamatotu atbildi uz šo jautājumu. Vispirms dod atbildi, tad avotus un cik tu esi drošs:"
+    },
+    "check": {
+      "label": "Pārbaudīt apgalvojumu",
+      "message": "Pārbaudi, vai tā ir patiesība. Pasaki, kas to apstiprina, kas runā pretī un ko neviens nezina:"
+    },
+    "compare": {
+      "label": "Salīdzināt variantus",
+      "message": "Salīdzini šos variantus pēc faktiem, ko esi atradis, vienā tabulā un pasaki, kuru tu izvēlētos un kāpēc:"
+    }
+  },
   "keeps": {
     "findings": "Izpētes rezultāti un to avoti, mapē research/"
   },

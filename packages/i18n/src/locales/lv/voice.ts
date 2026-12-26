@@ -30,6 +30,7 @@ export const voice: Translated = {
   dictate: "Runāt, nevis rakstīt",
   dictation: {
     listening: "Klausās…",
+    allowMic: "Lai sāktu, atļaujiet pārlūkā mikrofonu.",
     working: "Pārvērš tekstā…",
     done: "Gatavs, pārvērst tekstā",
     cancel: "Atcelt",
@@ -45,6 +46,11 @@ export const voice: Translated = {
   },
   readAloud: "Lasīt balsī",
   stopReading: "Beigt lasīšanu",
+  replies: {
+    read: "Lasīt atbildes skaļi",
+    costs: "Šī balss maksā naudu par katru nolasīto atbildi.",
+    mayCost: "Šī balss var maksāt naudu par katru atbildi.",
+  },
   listen: "Klausīties",
   listenTo: "Klausīties: {{name}}",
   problems: {

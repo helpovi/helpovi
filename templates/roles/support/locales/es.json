@@ -2,6 +2,20 @@
   "title": "Atención al cliente",
   "promise": "Responde a los clientes con amabilidad y rapidez",
   "purpose": "Consultas y problemas de los clientes",
+  "starters": {
+    "answer": {
+      "label": "Responder a un cliente",
+      "message": "Redacta una respuesta a este mensaje de un cliente, amable y corta, y dime de qué no tenías seguridad:"
+    },
+    "waiting": {
+      "label": "¿Quién espera respuesta?",
+      "message": "Haz una lista de los clientes que esperan respuesta, primero quien lleva más tiempo, con lo que necesita cada uno y quién puede dárselo."
+    },
+    "topics": {
+      "label": "¿Qué pregunta más la gente?",
+      "message": "Revisa las preguntas recientes de los clientes y haz una lista con las cinco más frecuentes, con una respuesta que podamos reutilizar para cada una."
+    }
+  },
   "keeps": {
     "questions": "Las consultas de los clientes, desde que llegan hasta que se resuelven, en records/tickets",
     "answers": "Las respuestas que reciben los clientes, en company/answers.md"

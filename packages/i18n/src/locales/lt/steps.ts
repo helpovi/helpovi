@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Išsiaiškino, kaip tai daroma",
     failed: "Nepavyko išsiaiškinti",
   },
+  skill: {
+    running: "Užsirašo, kaip tai daryti",
+    done: "Užsirašė, kaip tai daryti",
+    failed: "Nepavyko užsirašyti",
+  },
   code: {
     running: "Vykdo kodą",
     done: "Įvykdė kodą",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Pasiūlė nustatymus",
     failed: "Nepavyko pasiūlyti nustatymų",
   },
+  share: {
+    running: "Klausia, ar gali žinoti ir kiti",
+    done: "Paklausė, ar gali žinoti ir kiti",
+    failed: "Nepavyko paklausti, ar gali žinoti ir kiti",
+  },
   checkReply: {
     running: "Tikrina, kaip atrodo atsakymas",
     done: "Patikrino, kaip atrodo atsakymas",
     failed: "Nepavyko patikrinti, kaip atrodo atsakymas",
+  },
+  workspace: {
+    running: "Dirba darbo erdvėje",
+    done: "Padirbėjo darbo erdvėje",
+    failed: "Nepavyko atlikti darbo erdvėje",
+  },
+  newBot: {
+    running: "Kuria Botą",
+    done: "Sukūrė Botą",
+    failed: "Nepavyko sukurti Boto",
+  },
+  decision: {
+    running: "Įrašo sprendimą",
+    done: "Įrašė sprendimą",
+    failed: "Nepavyko įrašyti sprendimo",
+  },
+  bring: {
+    running: "Neša jums",
+    done: "Atnešė jums",
+    failed: "Nepavyko jums atnešti",
+  },
+  precedent: {
+    running: "Peržiūri ankstesnius sprendimus",
+    done: "Peržiūrėjo ankstesnius sprendimus",
+    failed: "Nepavyko peržiūrėti ankstesnių sprendimų",
+  },
+  goal: {
+    running: "Atnaujina tikslą",
+    done: "Atnaujino tikslą",
+    failed: "Nepavyko atnaujinti tikslo",
+  },
+  report: {
+    running: "Skelbia ataskaitą",
+    done: "Paskelbė ataskaitą",
+    failed: "Nepavyko paskelbti ataskaitos",
+  },
+  react: {
+    running: "Reaguoja į žinutę",
+    done: "Sureagavo į žinutę",
+    failed: "Nepavyko sureaguoti į žinutę",
+  },
+  video: {
+    running: "Kuria vaizdo įrašą",
+    done: "Sukūrė vaizdo įrašą",
+    failed: "Nepavyko sukurti vaizdo įrašo",
   },
   other: {
     running: "Dirba",

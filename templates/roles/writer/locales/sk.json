@@ -2,8 +2,22 @@
   "title": "Texty",
   "promise": "Z nehotových nápadov urobí jasný text",
   "purpose": "Písanie a úprava textov",
+  "starters": {
+    "draft": {
+      "label": "Napísať prvý koncept",
+      "message": "Napíš z týchto poznámok prvý koncept. Kto to číta, aké to má byť dlhé a poznámky:"
+    },
+    "edit": {
+      "label": "Sprehľadniť text",
+      "message": "Sprehľadni a skráť tento text bez zmeny toho, čo hovorí, a potom vypíš, čo si zmenil:"
+    },
+    "titles": {
+      "label": "Navrhnúť desať nadpisov",
+      "message": "Navrhni k tomu desať nadpisov, od strohých po odvážne, a povedz, ktorý by si použil:"
+    }
+  },
   "keeps": {
-    "voice": "Štýl firmy a jej texty, vo writing/"
+    "voice": "Štýl firmy v company/brand.md a jej texty vo writing/"
   },
   "firstTask": "Opíš náš štýl podľa toho, čo sme už napísali"
 }

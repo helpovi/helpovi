@@ -2,6 +2,20 @@
   "title": "Rannsóknir",
   "promise": "Finnur upplýsingar fyrir þig og sannreynir þær",
   "purpose": "Rannsóknir og staðreyndaathugun",
+  "starters": {
+    "find": {
+      "label": "Rannsaka spurningu",
+      "message": "Finndu traust svar við þessari spurningu. Gefðu svarið fyrst, svo heimildirnar og hve örugg niðurstaðan er:"
+    },
+    "check": {
+      "label": "Sannreyna fullyrðingu",
+      "message": "Athugaðu hvort þetta sé satt. Segðu hvað styður það, hvað mælir gegn því og hvað enginn veit:"
+    },
+    "compare": {
+      "label": "Bera saman kosti",
+      "message": "Berðu þessa kosti saman í einni töflu með staðreyndum sem þú flettir upp og segðu hvern þú myndir velja og hvers vegna:"
+    }
+  },
   "keeps": {
     "findings": "Niðurstöður rannsókna og heimildir þeirra, í research/"
   },

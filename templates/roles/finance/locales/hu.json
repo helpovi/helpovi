@@ -2,6 +2,20 @@
   "title": "Pénzügy",
   "promise": "Tudja, ki mennyivel tartozik, és mikor esedékes",
   "purpose": "Kimenő és bejövő számlák, pénzforgalom",
+  "starters": {
+    "owed": {
+      "label": "Ki tartozik nekünk?",
+      "message": "Sorold fel az összes számlát, amelynek a kifizetésére még várunk: ügyfél, összeg, fizetési határidő és hány napja késik. Aztán mondd meg, melyik hármat sürgessük először."
+    },
+    "invoice": {
+      "label": "Számlapiszkozat készítése",
+      "message": "Készíts számlapiszkozatot abból, amit mondok. Az ügyfél, az elvégzett munka és az összeg:"
+    },
+    "cash": {
+      "label": "A következő 30 nap pénzforgalma",
+      "message": "Mutasd meg, mi jön be és mi megy ki a következő 30 napban, nevezd meg a szűkösnek látszó heteket, és mondd meg, mit tennél velük."
+    }
+  },
   "keeps": {
     "invoices": "Kimenő számlák és az ügyfelek tartozásai, itt: records/invoices",
     "bills": "Fizetendő számlák és a határidejük, itt: records/bills",

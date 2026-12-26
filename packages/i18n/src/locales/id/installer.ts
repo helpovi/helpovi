@@ -121,6 +121,8 @@ export const installer: Translated = {
     root: "Berjalan sebagai root. Akun biasa lebih aman untuk Bot.",
     tools: "Ditemukan: {{tools}}",
     hermesNone: "Tidak ada Hermes di komputer ini",
+    hermesWsl:
+      "Ada Hermes yang terinstal di dalam Linux di komputer ini (WSL): {{path}}. Novogent memerlukan Hermes di Windows sendiri. Untuk memindahkan agennya, jalankan hermes backup di Linux, lalu setelah Hermes terinstal di Windows, jalankan hermes import di sana dengan file yang dibuatnya.",
     hermesBroken: "tidak bisa berjalan: {{error}}",
     hermesMethod: "diinstal dengan {{method}} di {{dir}}",
     hermesOld: "lebih lama dari {{min}}, versi Hermes terlama yang didukung Novogent",
@@ -148,6 +150,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} lebih lama dari {{min}}. Apa yang ingin Anda lakukan?",
     update: "Perbarui Hermes ini",
     install: "Instal Hermes baru dengan penginstal resminya",
+    folder: "Ada di folder lain",
+    folderQuestion: "Hermes Anda ada di folder mana?",
+    folderEmpty:
+      "Folder ini tidak berisi Hermes. Pilih folder yang berisi config.yaml milik Hermes.",
+    folderTaken: "Folder ini milik Novogent yang terinstal di komputer ini. Pilih folder lain.",
+    folderNoProgram:
+      "Folder ini berisi agen sebuah Hermes, tetapi tidak berisi program yang menjalankannya. Pilih folder lain. Untuk mempertahankan agen ini, batalkan, mulai lagi, instal Hermes baru, dan sebutkan folder ini saat ditanya tempat tinggal Bot.",
     stop: "Berhenti di sini",
     stopHint: "Instal Hermes sendiri, lalu jalankan lagi",
     missingQuestion:
@@ -163,6 +172,11 @@ export const installer: Translated = {
     updateFailed: "Pembaruan Hermes berakhir dengan kode {{code}}.",
     installing: "Menjalankan penginstal Hermes ({{url}})",
     installFailed: "Penginstal Hermes berakhir dengan kode {{code}}.",
+    installerChanged:
+      "Unduhan penginstal Hermes bukan yang diharapkan Novogent ({{url}}). Tidak ada yang dijalankan.",
+    installerUnreachable:
+      "Penginstal Hermes gagal diunduh ({{url}}). Tidak ada yang dijalankan. Periksa koneksi internet komputer ini.",
+    retry: "Coba lagi",
     installed: "Hermes terinstal",
     notSettled:
       "Masih belum ada Hermes yang bisa dipakai Novogent, bahkan setelah instalasi dan pembaruan. Periksa dengan novogent doctor.",
@@ -179,6 +193,7 @@ export const installer: Translated = {
     existing: "Di Hermes Anda",
     existingHint_other: "{{path}}; {{count}} agen di dalamnya menjadi Bot",
     existingNew: "{{path}}, dibuat sekarang",
+    folder: "Di Hermes pada folder lain",
     sharedGateway: "Gateway Hermes Anda sedang berjalan; Novogent ikut memakainya.",
   },
   workspace: {
@@ -534,6 +549,7 @@ export const installer: Translated = {
       off: "Cadangan belum punya kunci pemulihan.",
       notInstalled: "Novogent tidak terinstal di sini.",
       busy: "Pencadangan atau pemulihan lain sedang berjalan.",
+      changed: "Bot sedang bekerja saat cadangan dibuat. Coba lagi setelah selesai.",
       hermes: "Hermes gagal mencadangkan datanya.",
       database: "Database Novogent tidak bisa dibaca.",
       archive: "Gagal menulis file cadangan. Periksa ruang disk yang kosong.",
@@ -543,6 +559,10 @@ export const installer: Translated = {
       "Cadangan ini tidak memuat data dari satu atau beberapa instalasi Hermes. Periksa koneksinya di Pengaturan > Server, lalu cadangkan lagi.",
     missingMemory: "Database memori tidak ada di cadangan ini: Honcho sedang tidak berjalan.",
     missingHermesFiles: "Hermes tidak menyertakan sebagian filenya; sisanya ada di cadangan.",
+    missingMemoryElsewhere:
+      "Basis data memori tidak ada di cadangan ini: layanannya berjalan terpisah dari Novogent. Cadangkan di tempat layanan itu berjalan.",
+    otherUser:
+      "Perintah ini harus dijalankan sebagai pengguna yang menjalankan Novogent, jika tidak, file yang ditinggalkannya tidak bisa dibaca Novogent. Di container, tambahkan --user hermes tepat setelah docker exec atau docker compose exec.",
     folderFailed: "Gagal menyalin ke folder cadangan.",
     s3Failed: "Gagal mengunggah ke penyimpanan.",
   },
@@ -556,6 +576,14 @@ export const installer: Translated = {
     opened: "Cadangan yang dibuat {{date}} sudah dibuka",
     wrongKey: "Kunci pemulihan ini tidak cocok dengan cadangannya.",
     notABackup: "File ini bukan cadangan Novogent, atau filenya rusak.",
+    otherVersion:
+      "Cadangan ini dibuat oleh versi Novogent atau Hermes yang lain, jadi tidak ada yang diubah. Pulihkan dengan versi yang membuatnya, lalu perbarui setelah itu.",
+    otherAccess:
+      "Novogent ini sudah punya akun, dan berbeda dari yang ada di cadangan, jadi tidak ada yang diubah. Pulihkan cadangan ke Novogent baru yang kosong sebelum ada yang membuat akun di sana.",
+    nextStart:
+      "Cadangan sudah diperiksa dan siap. Novogent berhenti sekarang dan memasangnya saat container dijalankan lagi. Jika container tidak berjalan sendiri dalam semenit, jalankan. Log-nya menunjukkan kapan pemulihan selesai.",
+    nextStartUndo:
+      "Untuk mengurungkannya nanti, pulihkan {{file}} dengan kunci pemulihan yang sama.",
     summaryTitle: "Isi cadangan",
     summary: "Dibuat {{date}} oleh Novogent {{novogent}}, dengan Hermes {{hermes}}.",
     summaryMemory: "Database memori ada di dalamnya.",
@@ -584,6 +612,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Versi ini tidak bisa membaca ID Bot ruang kerja. Pulihkan versi sebelumnya beserta database dan folder ruang kerjanya sendiri.",
+    newerData:
+      "Tidak ada yang diubah. Versi yang Anda jalankan sekarang sudah mengubah basis data, jadi versi lama tidak bisa membukanya.",
+    savedData:
+      "Basis data sebelum pembaruan itu ada di {{saved}}. Untuk kembali ke sana, jalankan novogent stop, pindahkan {{file}} beserta file di sebelahnya yang berakhiran -wal, -shm, dan -journal ke folder lain, salin basis data yang tersimpan ke {{file}}, lalu jalankan lagi novogent rollback. Yang tercatat di Novogent sejak pembaruan itu akan hilang.",
     none: "Tidak ada versi sebelumnya yang bisa dipulihkan.",
     done: "Sudah kembali ke {{folder}}.",
   },

@@ -2,6 +2,20 @@
   "title": "Programmatūras izstrāde",
   "promise": "Izstrādā, testē un labo jūsu programmatūru",
   "purpose": "Kods, testi un versijas",
+  "starters": {
+    "bug": {
+      "label": "Salabot kļūdu",
+      "message": "Noskaidro, kāpēc tā notiek, salabo un parādi testu, kas to pierāda. Ko darīju un ko redzēju:"
+    },
+    "feature": {
+      "label": "Uzbūvēt ko nelielu",
+      "message": "Uzbūvē šo. Vispirms dažās rindās pasaki, kā to darīsi un ko tas skars. Ko gribu:"
+    },
+    "review": {
+      "label": "Izvērtēt izmaiņu",
+      "message": "Izvērtē šo izmaiņu. Nosauc, kas var salūzt, ko neviens tests nesedz un ko tu rakstītu citādi:"
+    }
+  },
   "keeps": {
     "projects": "Programmatūras projekti un to starpmērķi, mapēs records/projects un records/milestones",
     "code": "Kods mapē projects/ un tā testi"

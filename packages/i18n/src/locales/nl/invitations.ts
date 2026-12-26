@@ -2,13 +2,12 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "Mensen uitnodigen",
-  title: "Uitnodigingen",
   intro: "Met een uitnodigingslink kan één persoon een account aanmaken. Elke link werkt één keer.",
   label: "Voor wie is de link?",
   labelHint: "Optioneel. Alleen jij ziet dit.",
   bots: "Bots voor deze persoon",
   botsHint:
-    "Die persoon ziet alleen de Bots die je hier aanzet. Je kunt dit later wijzigen in het organogram.",
+    "Die persoon ziet alleen de Bots die je hier openzet. Ieder heeft eigen chats: die van anderen worden niet getoond. Met Gedeelde chats leest die persoon ook de onderwerpen van een Bot die voor iedereen openstaan, vanaf het eerste bericht. Je kunt dit later wijzigen in het organogram.",
   newPerson: "De nieuwe persoon",
   first: "Opent als eerste",
   theyChoose: "Zelf laten kiezen",
@@ -32,5 +31,4 @@ export const invitations: Translated = {
   expired: "Verlopen",
   revoked: "Ingetrokken",
   revoke: "Intrekken",
-  forbidden: "Alleen degene die Novogent heeft geïnstalleerd, kan mensen uitnodigen.",
 };

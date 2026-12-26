@@ -81,6 +81,27 @@ export const passwords: Translated = {
     not_found: "Ishte hequr tashmë.",
     failed: "Nuk u ruajt. Provo përsëri.",
   },
+  signIns: {
+    title: "Hyrjet e hapura",
+    note: "Sajtet ku {{name}} ka hyrë në shfletuesin e vet. Dalja këtu nuk i mbyll hyrjet askund tjetër, dhe llogaria mbetet. Për t’i mbyllur edhe ato, përdor cilësimet e vetë sajtit.",
+    empty:
+      "Ende asnjë sajt. Shfaqet një këtu kur {{name}} hyn me të dhëna hyrjeje të ruajtura, ose kur hyn ti për të në kompjuterin e tij.",
+    loadError: "Nuk u lexua se ku ka hyrë Boti.",
+    by: {
+      login: "Që nga {{day}}, me të dhëna hyrjeje të ruajtura",
+      person: "Që nga {{day}}, nga një person në kompjuterin e tij",
+    },
+    waiting: "Ende pa dalë. Ndodh para se Boti të hapë faqen tjetër.",
+    signOut: "Dil",
+    signOutOf: "Dil nga {{site}}",
+    ask: "Dalja nuk zhbëhet dot. Boti duhet të hyjë përsëri për ta përdorur këtë sajt.",
+    along: "Bashkë me të mbyllen: {{sites}}.",
+    alongMore_one: "Bashkë me të mbyllen: {{sites}} dhe {{count}} më shumë.",
+    alongMore_other: "Bashkë me të mbyllen: {{sites}} dhe {{count}} më shumë.",
+    ended: "Boti doli nga {{site}}.",
+    willEnd: "Boti nuk ka dalë ende nga {{site}}. Ndodh para se të hapë faqen tjetër.",
+    failed: "Dalja nuk u krye. Provo përsëri.",
+  },
   keys: {
     title: "Çelësat",
     note: "Këtu ruhen çelësat që {{name}} mori nga lidhjet dhe shërbimet, bashkë me ata që shton ti për komandat. Novogent nuk e shfaq kurrë vlerën e një çelësi.",

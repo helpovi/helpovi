@@ -269,6 +269,7 @@ export const abilities: Translated = {
     loadFailed: "Алатките не може да се вчитаат во моментов.",
     empty: "Нема алатки за приказ.",
     needsSetup: "Прво треба да се постави услуга",
+    blocked: "Сѐ уште не работи на компјутерот на овој бот",
     setUp: "Постави",
     setUpInModels: "Постави во „Модели“",
     ownerOnly:

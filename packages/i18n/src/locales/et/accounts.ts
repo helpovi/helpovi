@@ -11,7 +11,7 @@ export const accounts: Translated = {
   defaultTitle: "Vaikemudel",
   defaultNone: "Veel pole",
   defaultFooter:
-    "Seda mudelit kasutab {{name}}. Sellega alustavad ka uued Botid selles arvutis. Iga Boti mudelit saab vahetada tema enda lehel.",
+    "Seda mudelit kasutab {{name}}. Sellega alustavad ka uued Botid selles arvutis ja seda järgib Bot, millel pole enda ega oma tiimi mudelit. Iga Boti mudelit saab vahetada tema enda lehel.",
   pickTitle: "Vaikemudel",
   cancel: "Loobu",
   saved: "{{model}} on nüüd vaikemudel",
@@ -36,6 +36,8 @@ export const accounts: Translated = {
     action: "Logi uuesti sisse",
     row: "Sisselogimine on aegunud: {{account}}",
     rowAnonymous: "Sisselogimine on aegunud",
+    until: "Sisse logitud kuni: {{date}}",
+    soon: "Sisselogimine kehtib kuni: {{date}}. Logi enne seda uuesti sisse, et ükski Bot ei peaks seisma jääma.",
     card: "Teenuse {{service}} sisselogimine on aegunud. {{name}} ei saa seda kasutada, kuni keegi uuesti sisse logib.",
     sheet:
       "Konto {{account}} sisselogimine on aegunud. Botid ei saa teenust {{name}} kasutada, kuni keegi uuesti sisse logib.",

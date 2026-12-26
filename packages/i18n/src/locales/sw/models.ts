@@ -5,6 +5,23 @@ export const models: Translated = {
   description: "Modeli ambayo {{name}} hutumia kufikiria.",
   routineDescription: "Modeli ya utaratibu huu. Hadi uchague, hutumia ile ya {{name}}.",
   botsOwn: "Sawa na {{name}}",
+  follow: {
+    same: "Sawa na {{name}} ({{model}})",
+    workspace: "eneo la kazi",
+    itsTeam: "timu yake",
+    line: "Hutumia modeli ileile ya {{name}}",
+    own: "Ana modeli yake mwenyewe",
+  },
+  team: {
+    title: "Modeli ya timu",
+    hint: "Bot wake wasio na modeli yao wenyewe huitumia.",
+    unread: "Imeshindwa kusoma modeli",
+    saved: "Timu ya {{name}} itatumia {{model}}.",
+    savedInherit: "Timu ya {{name}} inafuata tena ile iliyo juu yake.",
+    kept_one: "{{names}} hawezi kutumia modeli hiyo na anabaki na yake.",
+    kept_other: "{{names}} hawawezi kutumia modeli hiyo na wanabaki na zao.",
+    nobody: "Hakuna Bot wa timu hii anayeweza kutumia modeli hiyo.",
+  },
   search: "Tafuta modeli",
   pinned: "Zilizobandikwa juu",
   pin: "Bandika {{model}} juu",
@@ -53,5 +70,11 @@ export const models: Translated = {
     note: "Wasaidizi wakiwa na modeli yao wenyewe, hawahamii modeli mbadala inaposhindwa kujibu.",
     saved: "Wasaidizi wapya watatumia {{model}}",
     savedOwn: "Wasaidizi wapya watatumia modeli ya Bot mwenyewe",
+    carryOn: "Waendelee wenyewe",
+    carryOnHint:
+      "Msaidizi aliyekatizwa na kikomo cha matumizi au kuanzishwa upya huendelea alipoishia, mara mbili tu na ndani ya saa sita. Hii hutumia zaidi bajeti ya Bot bila mtu kutazama. Uliyemsimamisha hubaki amesimama.",
+    needsBudget:
+      "Wasaidizi wa {{name}} wanaweza kuendelea wenyewe bajeti ikishawekea kikomo pesa anazotumia.",
+    setBudget: "Weka bajeti kwanza",
   },
 };

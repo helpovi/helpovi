@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} quer alterar ficheiros numa pasta",
     site: "{{name}} quer aceder a {{host}}",
     screen: "{{name}} quer usar o seu computador",
+    schedule: "{{name}} quer configurar uma rotina",
+    scheduleEdit: "{{name}} quer alterar uma rotina",
     reason: "Motivo: {{reason}}",
     once: "Permitir",
     session: "Permitir nesta conversa",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Adiciona uma ligação a um Bot através do endereço",
+      },
+      mail: {
+        setUp: "Dá a um Bot um endereço de email próprio",
       },
       memory: {
         addLinkedSpace: "Associa um espaço de memória de outro computador",
@@ -129,6 +134,35 @@ export const asks: Translated = {
       "Alteram a forma como os Bots trabalham aqui. Pede a um proprietário que abra esta conversa.",
     failed: "Nem todas as definições ficaram guardadas. Tenta novamente.",
   },
+  share: {
+    title: "Toda a gente aqui deve saber isto?",
+    titleTeam: "A equipa de {{name}} deve saber isto?",
+    readers:
+      "Se aceitares, todos os Bots podem usar exatamente esta frase, e toda a gente aqui pode lê-la na memória partilhada com o teu nome.",
+    readersTeam:
+      "Se aceitares, os Bots da equipa de {{name}} podem usar exatamente esta frase, e quem puder abrir a memória dessa equipa lê-a com o teu nome.",
+    rest: "Mais nada desta conversa vai com ela. Sem resposta, fica só contigo.",
+    replaces: "Substitui “{{text}}”.",
+    contradicts: "Contradiz “{{text}}”. Essa continua válida até um proprietário escolher.",
+    yes: "Sim, partilhar",
+    no: "Só eu",
+    outcome: {
+      shared: "Partilhada",
+      waiting: "À espera de um proprietário",
+      private: "Ficou só contigo",
+      refused: "Fica a informação anterior",
+      removed: "Já não é partilhada",
+    },
+    outcomeLine: {
+      shared: "Os outros Bots podem usar esta frase a partir da próxima resposta.",
+      waiting:
+        "Contradiz algo partilhado antes. Essa informação continua válida até um proprietário escolher.",
+      private: "Ninguém mais foi informado.",
+      refused: "Um proprietário analisou as duas e manteve a que já existia.",
+      removed: "Foi retirada, por isso os outros Bots não a usam.",
+    },
+    failed: "A tua resposta não foi guardada. Tenta novamente.",
+  },
   sudo: {
     title: "{{name}} precisa da palavra-passe do computador",
     field: "Palavra-passe",
@@ -180,6 +214,24 @@ export const asks: Translated = {
     forgot: "{{name}} volta a perguntar da próxima vez.",
     failed: "Não foi possível retirar a resposta. Tenta novamente.",
     gone: "Já não é possível retirar esta resposta.",
+  },
+  files: {
+    attach: "Adicionar imagem ou ficheiro",
+    failed: "Um ficheiro não foi carregado. Tenta novamente, ou envia o texto sem ele.",
+    retry: "Tentar {{name}} novamente",
+  },
+  settled: {
+    region: "Respostas não enviadas",
+    title: "O assunto ficou resolvido enquanto escrevias",
+    copy: "Copiar",
+    copied: "Copiado",
+    send: "Enviar para a conversa de {{name}}",
+    message: "Sobre “{{title}}”, que ficou resolvido enquanto eu escrevia a resposta:\n\n{{text}}",
+    sent: "Enviado a {{name}}.",
+    sendFailed: "Não chegou a {{name}}. O que escreveste continua aqui.",
+    letGo: "Descartar esta resposta",
+    gone: "Resposta descartada.",
+    undo: "Anular",
   },
   stopAsking: {
     action: "Não perguntar mais nesta conversa",

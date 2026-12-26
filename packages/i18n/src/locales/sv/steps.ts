@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Tog reda på hur man gör",
     failed: "Kunde inte ta reda på det",
   },
+  skill: {
+    running: "Skriver ner hur man gör",
+    done: "Skrev ner hur man gör",
+    failed: "Kunde inte skriva ner det",
+  },
   code: {
     running: "Kör kod",
     done: "Körde kod",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Föreslog inställningar",
     failed: "Kunde inte föreslå inställningarna",
   },
+  share: {
+    running: "Frågar om andra får veta",
+    done: "Frågade om andra får veta",
+    failed: "Kunde inte fråga om andra får veta",
+  },
   checkReply: {
     running: "Kontrollerar hur svaret ser ut",
     done: "Kontrollerade hur svaret ser ut",
     failed: "Kunde inte kontrollera hur svaret ser ut",
+  },
+  workspace: {
+    running: "Jobbar i arbetsytan",
+    done: "Jobbade i arbetsytan",
+    failed: "Kunde inte göra det i arbetsytan",
+  },
+  newBot: {
+    running: "Ställer in en Bot",
+    done: "Ställde in en Bot",
+    failed: "Kunde inte ställa in Boten",
+  },
+  decision: {
+    running: "Registrerar ett beslut",
+    done: "Registrerade ett beslut",
+    failed: "Kunde inte registrera beslutet",
+  },
+  bring: {
+    running: "Hämtar det till dig",
+    done: "Hämtade det till dig",
+    failed: "Kunde inte hämta det till dig",
+  },
+  precedent: {
+    running: "Tittar på tidigare beslut",
+    done: "Tittade på tidigare beslut",
+    failed: "Kunde inte titta på tidigare beslut",
+  },
+  goal: {
+    running: "Uppdaterar ett mål",
+    done: "Uppdaterade ett mål",
+    failed: "Kunde inte uppdatera målet",
+  },
+  report: {
+    running: "Publicerar en rapport",
+    done: "Publicerade en rapport",
+    failed: "Kunde inte publicera rapporten",
+  },
+  react: {
+    running: "Reagerar på ett meddelande",
+    done: "Reagerade på ett meddelande",
+    failed: "Kunde inte reagera på meddelandet",
+  },
+  video: {
+    running: "Gör en video",
+    done: "Gjorde en video",
+    failed: "Kunde inte göra videon",
   },
   other: {
     running: "Jobbar",

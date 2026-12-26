@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Optimizācija meklētājiem",
+      "starters": {
+        "audit": {
+          "label": "Pārbaudīt lapu meklēšanai",
+          "message": "Pārbaudi šo lapu tā, kā to redz meklētājprogramma un lasītājs, un uzskaiti piecas izmaiņas, kas palīdzētu visvairāk, labāko vispirms. Adrese:"
+        },
+        "words": {
+          "label": "Atrast, ko cilvēki meklē",
+          "message": "Atrodi, ko cilvēki meklē par šo tematu, sagrupē pēc tā, ko viņi grib, un pasaki, kuras lapas rakstīt vispirms:"
+        },
+        "changes": {
+          "label": "Kas šomēnes mainījās?",
+          "message": "Parādi, kuras lapas šomēnes ieguva un zaudēja apmeklējumus no meklēšanas, kāpēc tā domā un ko ar katru darīt."
+        }
+      },
       "when": "Par optimizāciju meklētājiem maksā trīs klienti",
       "keeps": {
         "rankings": "Visu klientu pozīcijas meklētājos, tehniskie uzlabojumi un pāradresācijas"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Raksti, lapas un e-pasta vēstules",
+      "starters": {
+        "article": {
+          "label": "Sagatavot rakstu",
+          "message": "Sagatavo rakstu šim klientam. Temats, kas to lasa un ko viņiem pēc lasīšanas darīt:"
+        },
+        "email": {
+          "label": "Uzrakstīt jaunumu vēstuli",
+          "message": "Uzraksti jaunumu vēstuli no šīm ziņām ar trim virsraksta variantiem:"
+        },
+        "calendar": {
+          "label": "Izplānot mēneša saturu",
+          "message": "Izplāno šim klientam mēneša saturu: kas iziet, kad, kur un kāpēc. Klients un ko viņš grib sasniegt:"
+        }
+      },
       "when": "Klientiem apsolītas vairāk nekā desmit satura vienības mēnesī",
       "keeps": {
         "calendar": "Darba uzdevumi, melnraksti un satura kalendārs"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Reklāmas kampaņas",
+      "starters": {
+        "campaign": {
+          "label": "Izplānot reklāmas kampaņu",
+          "message": "Izplāno reklāmas kampaņu ar auditorijām, budžeta sadalījumu un skaitli, kas rāda, ka tā strādā. Klients, piedāvājums un budžets:"
+        },
+        "texts": {
+          "label": "Uzrakstīt reklāmas tekstus",
+          "message": "Uzraksti piecus reklāmas tekstus šim piedāvājumam, katru ar citu iemeslu klikšķināt, un ievēro platformas ierobežojumus. Piedāvājums un platforma:"
+        },
+        "spend": {
+          "label": "Kur izšķiež naudu?",
+          "message": "Izej cauri notiekošajām kampaņām, parādi, kur nauda nedod neko, un pasaki, ko tu apturētu vai pārceltu. Pagaidām neko nemaini."
+        }
+      },
       "when": "Darbojas vairāk nekā trīs reklāmas konti vai izdevumi reklāmai pārsniedz 10 000 USD mēnesī",
       "keeps": {
         "campaigns": "Reklāmas kampaņas: budžeti, izdevumi un atdeve"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Sociālie tīkli",
+      "starters": {
+        "week": {
+          "label": "Izplānot nedēļas ierakstus",
+          "message": "Izplāno šim klientam nedēļas ierakstus ar tekstu, attēla saturu un labāko laiku katram. Klients un kas jauns:"
+        },
+        "reply": {
+          "label": "Atbildēt uz komentāru",
+          "message": "Uzraksti divas atbildes uz šo komentāru, vienu īsu un vienu siltāku, klienta balsī. Klients un komentārs:"
+        },
+        "best": {
+          "label": "Kuri ieraksti gāja vislabāk?",
+          "message": "Apskati pēdējā mēneša ierakstus: kuri gāja vislabāk, kas tiem kopīgs un ko izmēģināt tālāk."
+        }
+      },
       "when": "Vismaz diviem klientiem ieraksti jāpublicē katru dienu",
       "keeps": {
         "posts": "Ieraksti sociālajos tīklos, to apstiprināšana un atbildes sekotājiem"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Ekrāni un dizaina sistēmas",
+      "starters": {
+        "screen": {
+          "label": "Izveidot ekrāna dizainu",
+          "message": "Izveido šī ekrāna dizainu. Vispirms pajautā, kas tev jāzina, tad parādi pirmo versiju. Kas to lietos un kas viņiem jāpaveic:"
+        },
+        "review": {
+          "label": "Izvērtēt dizainu",
+          "message": "Izvērtē pievienoto dizainu: ko jauns cilvēks nesaprastu, kas grūti lietojams un ko mainīt vispirms."
+        },
+        "system": {
+          "label": "Sākt dizaina sistēmu",
+          "message": "Izveido šim klientam dizaina sistēmas sākumu: krāsas, fontus, atstarpes un pirmās vadīklas. Zīmols un kam tas domāts:"
+        }
+      },
       "when": "Neviens jauns projekts nevar sākties, kamēr nav dizaina",
       "keeps": {
         "screens": "Ekrāni, dizaina sistēmas un dizaina apstiprinājumi"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Testēšana",
+      "starters": {
+        "test": {
+          "label": "Pārbaudīt lapu vai lietotni",
+          "message": "Pārbaudi to kā cilvēks, tālrunī un datorā. Uzskaiti, kas nedarbojas, ar soļiem, kā to redzēt, smagāko vispirms. Adrese:"
+        },
+        "plan": {
+          "label": "Uzrakstīt testu plānu",
+          "message": "Uzraksti īsu testu plānu šai izmaiņai: kas var salūzt, kā pārbaudīt katru daļu un ko varam izlaist. Izmaiņa:"
+        },
+        "ready": {
+          "label": "Vai to var laist klajā?",
+          "message": "Izej cauri šī projekta atvērtajām kļūdām un pēdējiem testiem un pasaki, vai to var laist klajā, un ja nē, kas to kavē. Projekts:"
+        }
+      },
       "when": "Katru nedēļu iznāk jauna versija vai klients mēnesī divas reizes atrod kļūdu, ko palaidām garām",
       "keeps": {
         "tests": "Testi, versiju pārbaudes un kļūdu pieteikumi"

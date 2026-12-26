@@ -2,6 +2,20 @@
   "title": "Kundenservice",
   "promise": "Antwortet Kunden freundlich und schnell",
   "purpose": "Fragen und Probleme von Kunden",
+  "starters": {
+    "answer": {
+      "label": "Kundschaft antworten",
+      "message": "Entwirf eine freundliche, kurze Antwort auf diese Kundennachricht und sag mir, wobei du unsicher warst:"
+    },
+    "waiting": {
+      "label": "Wer wartet auf uns?",
+      "message": "Liste die Kunden auf, die auf Antwort warten, die am längsten wartenden zuerst, mit dem, was jeder braucht und wer es geben kann."
+    },
+    "topics": {
+      "label": "Was wird am häufigsten gefragt?",
+      "message": "Geh die neuesten Kundenfragen durch und liste die fünf häufigsten auf, mit je einer wiederverwendbaren Antwort."
+    }
+  },
   "keeps": {
     "questions": "Kundenfragen vom Eingang bis zur Lösung, in records/tickets",
     "answers": "Die Antworten, die Kunden bekommen, in company/answers.md"

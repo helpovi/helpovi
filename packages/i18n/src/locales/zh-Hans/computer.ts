@@ -158,7 +158,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Docker 容器",
-        hint: "命令在单独的容器中运行，工作区会一直保留，但无法访问服务器。",
+        hint: "命令在各自独立的容器中运行，工作区会一直保留。浏览器中的步骤仍在服务器上运行。",
       },
       modal: {
         label: "Modal 云端沙盒",

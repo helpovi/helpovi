@@ -18,6 +18,15 @@ export const botPage: Translated = {
       "Saƙonninku zuwa ga {{name}} a kowace ranar wannan makon. Ranar da ta fi yawa: {{day}}, {{count}}.",
     mostUsed: "Waɗanda aka fi amfani da su",
   },
+  firstTime: {
+    line_one: "A wannan watan an karɓi aiki {{accepted}} cikin {{count}} tun farko",
+    line_other: "A wannan watan an karɓi ayyuka {{accepted}} cikin {{count}} tun farko",
+    unchecked_one: "Babu wanda ya duba ƙarin {{count}}, don haka ba a ƙirga shi ba.",
+    unchecked_other: "Babu wanda ya duba ƙarin {{count}}, don haka ba a ƙirga su ba.",
+    returned: "Aikin da aka mayar baya",
+    unseen_one: "An mayar da ƙarin {{count}} da ba za ku iya buɗewa ba.",
+    unseen_other: "An mayar da ƙarin {{count}} da ba za ku iya buɗewa ba.",
+  },
   kinds: {
     web: "Intanet",
     browser: "Burauza",
@@ -39,6 +48,38 @@ export const botPage: Translated = {
     title: "Kamanni da ɗabi’a",
     save: "Ajiye canje-canje",
     discard: "Yi watsi",
+  },
+  initiative: {
+    title: "Abin da yake kawowa da kansa",
+    advice: "Lokacin da yake magana da kansa",
+    inherit: "Kamar wurin aiki ({{level}})",
+    askedHint: "Ba ya ƙara dabaru ko fara bibiya sai an tambaye shi.",
+    mattersHint: "Yana kawo abu sau ɗaya, idan zai canza sakamakon.",
+    alwaysHint: "Yana kawo abu duk lokacin da ya ga hanya mafi kyau.",
+    wishes: "Abin da zai kawo da abin da zai bari",
+    wishesHint: "{{name}} na bin kalmominku kafin zaɓin da ke sama.",
+    examplesLabel: "Layukan da za ku fara da su",
+    examples: {
+      raise:
+        "A kawo: takardun kuɗin da wa’adinsu ke cikin wannan makon da kwastomomin da ke jiran amsa",
+      leaveOut: "A bari: invoices ƙasa da 100",
+      often: "Sau nawa: kar ya wuce sau biyu a mako",
+      tone: "Salo: gajeriyar jimla ɗaya, babu yabo",
+    },
+    learned: "Abin da ya koya",
+    learnedHint:
+      "Bot {{name}} ya rubuta wannan daga yadda kuka auna katunansa. Kuna iya gyara shi ko goge shi.",
+    learnedNone:
+      "Babu komai tukuna. Bot {{name}} zai rubuta gajeriyar taƙaitawa a nan idan mutane sun auna wasu katunansa.",
+    always:
+      "Babu ɗaya daga cikin waɗannan da ke hana faɗin kurakurai, haɗari, kwanakin da wa’adinsu ya yi ko tambayoyin da ke tsayar da aikin {{name}}.",
+    onlyMe: "Akwai abin da ya shafe ku kaɗai?",
+    ownRules: "Rubuta ƙa’idar aikinku",
+    save: "Ajiye",
+    clear: "Goge",
+    cleared: "An goge.",
+    failed: "An kasa ajiye wannan. Ku sake gwadawa.",
+    loadError: "An kasa loda abin da yake kawowa da kansa. Ku sake gwadawa.",
   },
   manage: {
     title: "Kula da Bot",

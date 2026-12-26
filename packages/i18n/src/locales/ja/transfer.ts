@@ -1,8 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "移行と引き継ぎ",
-  intro: "このワークスペースを別のNovogentに移すか、ほかの人に引き継ぎます。",
+  title: "ワークスペースの移行",
+  intro: "設定とボットを別のNovogentに持っていくか、別のNovogentから読み込みます。",
   settings: {
     title: "ワークスペースの設定",
     explain:
@@ -12,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "設定を書き出せませんでした。もう一度お試しください。",
     import: "設定を読み込む",
     importing: "読み込み中…",
-    ownerOnly: "設定を読み込めるのはオーナーだけです。",
+    ownerOnly:
+      "このワークスペースの設定とボットを書き出したり読み込んだりできるのはオーナーだけです。",
     notSettings: "Novogentの設定ファイルではありません。",
     tooLong: "ファイル内の運用ポリシーが長すぎて、ボットの指示に入りません。",
     unreachable:
@@ -42,19 +43,6 @@ export const transfer: Translated = {
     export: "書き出す",
     exportFailed: "{{name}}を書き出せませんでした。もう一度お試しください。",
     import: "ボットのファイルを読み込む",
-  },
-  owner: {
-    title: "オーナー",
-    you: "このNovogentのオーナーになっています。人の招待、運用ポリシーと予算の変更、オーナー宛ての質問への回答ができます。",
-    member:
-      "オーナーは、人の招待、運用ポリシーと予算の変更、オーナー宛ての質問への回答ができます。",
-    unknown: "現在、オーナーの情報を読み込めません。",
-    nobody: "先に誰かを招待してください。オーナーになれるのは、アカウントを持つ人だけです。",
-    switch: "{{name}}をオーナーにする",
-    last: "オーナーは少なくとも1人必要です。",
-    made: "{{name}}がオーナーになりました。",
-    removed: "{{name}}がメンバーになりました。",
-    failed: "変更できませんでした。もう一度お試しください。",
   },
   webhooks: {
     title: "更新が必要なWebhook",

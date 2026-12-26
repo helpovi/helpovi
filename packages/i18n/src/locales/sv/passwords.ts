@@ -81,6 +81,27 @@ export const passwords: Translated = {
     not_found: "Det var redan borttaget.",
     failed: "Det gick inte att spara. Försök igen.",
   },
+  signIns: {
+    title: "Inloggad på",
+    note: "Webbplatserna som {{name}} är inloggad på i sin webbläsare. Att logga ut här avslutar inte inloggningar någon annanstans och kontot finns kvar. Vill du avsluta även dem, använd webbplatsens egna inställningar.",
+    empty:
+      "Inga webbplatser än. En visas här när {{name}} loggar in med en sparad inloggning eller när du loggar in åt {{name}} på dess dator.",
+    loadError: "Det gick inte att läsa var Boten är inloggad.",
+    by: {
+      login: "Sedan {{day}}, med sparad inloggning",
+      person: "Sedan {{day}}, av en person på dess dator",
+    },
+    waiting: "Inte utloggad än. Det sker innan Boten öppnar en sida nästa gång.",
+    signOut: "Logga ut",
+    signOutOf: "Logga ut från {{site}}",
+    ask: "Utloggningen går inte att ångra. Boten måste logga in igen för att använda webbplatsen.",
+    along: "De här följer med: {{sites}}.",
+    alongMore_one: "De här följer med: {{sites}} och {{count}} till.",
+    alongMore_other: "De här följer med: {{sites}} och {{count}} till.",
+    ended: "Utloggad från {{site}}.",
+    willEnd: "Inte utloggad från {{site}} än. Det sker innan Boten öppnar en sida nästa gång.",
+    failed: "Det gick inte att logga ut. Försök igen.",
+  },
   keys: {
     title: "Nycklar",
     note: "Här finns nycklarna som {{name}} har fått av anslutningar och tjänster, och de du själv lägger till för kommandon. Novogent visar aldrig vad som står i en nyckel.",

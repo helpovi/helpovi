@@ -6,6 +6,23 @@ export const models: Translated = {
   routineDescription:
     "Malli, jota tämä rutiini käyttää. Jos et valitse mallia, rutiini käyttää samaa kuin {{name}}.",
   botsOwn: "Sama kuin {{name}}",
+  follow: {
+    same: "Sama kuin: {{name}} ({{model}})",
+    workspace: "työtila",
+    itsTeam: "oma tiimi",
+    line: "Käyttää samaa mallia kuin {{name}}",
+    own: "Sillä on oma malli",
+  },
+  team: {
+    title: "Tiimin malli",
+    hint: "Tiimin Botit, joilla ei ole omaa mallia, käyttävät sitä.",
+    unread: "Mallia ei voitu lukea",
+    saved: "Tiimi (vetäjä {{name}}) käyttää mallia {{model}}.",
+    savedInherit: "Tiimi (vetäjä {{name}}) seuraa taas yläpuolellaan olevaa.",
+    kept_one: "{{names}} ei voi käyttää tuota mallia ja pysyy omassaan.",
+    kept_other: "{{names}} eivät voi käyttää tuota mallia ja pysyvät omissaan.",
+    nobody: "Yksikään tämän tiimin Botti ei voi käyttää tuota mallia.",
+  },
   search: "Hae malleista",
   pinned: "Kiinnitetyt",
   pin: "Kiinnitä {{model}}",
@@ -54,5 +71,11 @@ export const models: Translated = {
     note: "Jos apureilla on oma malli, ne eivät vaihda varamalliin silloin, kun oma malli ei pysty vastaamaan.",
     saved: "Uudet apurit käyttävät mallia {{model}}",
     savedOwn: "Uudet apurit käyttävät Botin omaa mallia",
+    carryOn: "Jatkavat itsestään",
+    carryOnHint:
+      "Apuri, jonka käyttöraja tai uudelleenkäynnistys keskeytti, jatkaa siitä, mihin jäi, enintään kahdesti ja kuuden tunnin sisällä. Se kuluttaa enemmän Botin budjettia, kun kukaan ei katso. Itse pysäyttämäsi pysyy pysäytettynä.",
+    needsBudget:
+      "Botin {{name}} apurit voivat jatkaa itsestään, kun budjetti rajoittaa sen kuluja.",
+    setBudget: "Aseta ensin budjetti",
   },
 };

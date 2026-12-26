@@ -20,6 +20,16 @@ export const botPage: Translated = {
       "Deine Nachrichten an {{name}} pro Tag in dieser Woche. Aktivster Tag: {{day}}, {{count}}.",
     mostUsed: "Am häufigsten genutzt",
   },
+  firstTime: {
+    line_one: "{{accepted}} von {{count}} Arbeit wurde diesen Monat beim ersten Mal angenommen",
+    line_other:
+      "{{accepted}} von {{count}} Arbeiten wurden diesen Monat beim ersten Mal angenommen",
+    unchecked_one: "{{count}} weitere hat niemand geprüft, deshalb zählt sie nicht.",
+    unchecked_other: "{{count}} weitere hat niemand geprüft, deshalb zählen sie nicht.",
+    returned: "Arbeit, die zurückkam",
+    unseen_one: "{{count}} weitere kam zurück, die du nicht öffnen kannst.",
+    unseen_other: "{{count}} weitere kamen zurück, die du nicht öffnen kannst.",
+  },
   kinds: {
     web: "Web",
     browser: "Browser",
@@ -41,6 +51,39 @@ export const botPage: Translated = {
     title: "Aussehen und Verhalten",
     save: "Änderungen speichern",
     discard: "Verwerfen",
+  },
+  initiative: {
+    title: "Was der Bot von sich aus vorbringt",
+    advice: "Wann er sich von selbst meldet",
+    inherit: "Wie im Workspace ({{level}})",
+    askedHint: "Keine Tipps und keine Nachfasskarten, außer jemand fragt danach.",
+    mattersHint: "Etwas wird einmal angesprochen, wenn es das Ergebnis ändert.",
+    alwaysHint: "Etwas wird jedes Mal angesprochen, wenn es einen besseren Weg gibt.",
+    wishes: "Was angesprochen und was weggelassen werden soll",
+    wishesHint: "{{name}} folgt deinen Worten vor der Auswahl oben.",
+    examplesLabel: "Zeilen zum Anfangen",
+    examples: {
+      raise:
+        "Ansprechen: Rechnungen, die diese Woche fällig sind, und Kunden, die auf Antwort warten",
+      leaveOut: "Weglassen: Rechnungen unter 100",
+      often: "Wie oft: höchstens zweimal pro Woche",
+      tone: "Ton: ein kurzer Satz, kein Lob",
+    },
+    learned: "Was der Bot gelernt hat",
+    learnedHint:
+      "{{name}} hat das daraus geschrieben, wie du die Karten bewertet hast. Du kannst es korrigieren oder leeren.",
+    learnedNone:
+      "Noch nichts. {{name}} schreibt hier eine kurze Zusammenfassung, sobald Personen ein paar Karten bewertet haben.",
+    always:
+      "Nichts davon hält Fehler, Gefahren, fällige Termine oder Fragen zurück, die die Arbeit von {{name}} stoppen.",
+    onlyMe: "Soll etwas nur für dich gelten?",
+    ownRules: "Eigene Arbeitsregel schreiben",
+    save: "Speichern",
+    clear: "Leeren",
+    cleared: "Geleert.",
+    failed: "Das konnte nicht gespeichert werden. Versuch es noch einmal.",
+    loadError:
+      "Was der Bot von sich aus vorbringt, konnte nicht geladen werden. Versuch es noch einmal.",
   },
   manage: {
     title: "Verwalten",

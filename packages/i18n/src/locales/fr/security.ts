@@ -41,7 +41,56 @@ export const security: Translated = {
     changed: "Mot de passe modifié. Vos autres appareils ont été déconnectés.",
     cancel: "Annuler",
   },
+  authenticator: {
+    title: "Appli d’authentification",
+    footer:
+      "Après votre mot de passe, Novogent demande le code affiché par une appli de votre téléphone. Une clé d’accès n’a pas besoin de code.",
+    on: "Activée",
+    off: "Désactivée",
+    needsPassword: "Définissez d’abord un mot de passe. Une clé d’accès n’a pas besoin de code.",
+    turnOn: "Activer",
+    turnOff: "Désactiver",
+    newCodes: "Créer de nouveaux codes de secours",
+    password: "Votre mot de passe",
+    continue: "Continuer",
+    cancel: "Annuler",
+    codesTitle: "Conservez vos codes de secours",
+    codesBody:
+      "Si vous perdez votre téléphone, chacun de ces codes permet de vous connecter une fois. Gardez-les ailleurs que sur le téléphone. Ils ne seront plus affichés.",
+    codesReplace: "Les anciens codes de secours ne fonctionnent plus.",
+    copy: "Copier",
+    copied: "Copié",
+    download: "Télécharger",
+    share: "Enregistrer ou partager",
+    saved: "Je les ai enregistrés",
+    fileName: "novogent-codes-de-secours",
+    appTitle: "Ajoutez Novogent à votre appli",
+    appBody:
+      "Scannez ceci avec votre appli d’authentification, puis saisissez les six chiffres qu’elle affiche.",
+    appHere:
+      "Ajoutez Novogent à l’appli d’authentification de ce téléphone, puis saisissez les six chiffres qu’elle affiche.",
+    openApp: "Ouvrir dans l’appli",
+    noApp: "Aucune appli de ce téléphone ne prend la clé. Copiez-la et ajoutez-la à la main.",
+    key: "Ou saisissez cette clé",
+    copyKey: "Copier la clé",
+    qr: "Code de configuration pour une appli d’authentification",
+    doneOn: "L’appli d’authentification est activée.",
+    doneOff:
+      "L’appli d’authentification est désactivée. Votre mot de passe suffit pour vous connecter.",
+    doneCodes: "Vos nouveaux codes de secours sont prêts.",
+  },
+  pairing: {
+    title: "Appli mobile",
+    body: "Connectez votre téléphone sans saisir d’adresse ni de mot de passe.",
+    show: "Afficher un code",
+    scan: "Scannez ce code avec votre téléphone. Il fonctionne une fois, pendant cinq minutes, et connecte le téléphone à votre compte : ne le montrez à personne d’autre.",
+    done: "Votre téléphone est connecté.",
+    unreachable:
+      "Un téléphone ne peut pas encore atteindre ce Novogent, car il ne répond que sur son propre ordinateur. Le propriétaire peut le changer dans Paramètres, Accès à distance.",
+    failed: "Impossible de créer le code. Vérifiez la connexion, puis réessayez.",
+  },
   devices: {
+    phoneApp: "Appli mobile Novogent",
     title: "Appareils",
     footer:
       "Déconnecter un appareil met fin à la session ouverte dessus. Il pourra se reconnecter.",

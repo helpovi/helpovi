@@ -2,8 +2,22 @@
   "title": "Kitba",
   "promise": "Ibiddel ideat mhux maħduma fi kliem ċar",
   "purpose": "Kitba u editjar",
+  "starters": {
+    "draft": {
+      "label": "Ikteb l-ewwel abbozz",
+      "message": "Ikteb l-ewwel abbozz minn dawn in-noti. Min jaqrah, kemm għandu jkun twil, u n-noti:"
+    },
+    "edit": {
+      "label": "Agħmel test iktar ċar",
+      "message": "Agħmel dan it-test iktar ċar u iqsar mingħajr ma tibdel dak li jgħid, imbagħad elenka x’bidilt:"
+    },
+    "titles": {
+      "label": "Agħtini għaxar titli",
+      "message": "Agħtini għaxar titli għal dan, minn sempliċi sa kuraġġużi, u għid liema kont tuża int:"
+    }
+  },
   "keeps": {
-    "voice": "It-ton tal-kumpanija u t-testi tagħha, f’writing/"
+    "voice": "Il-vuċi tal-kumpanija f’company/brand.md, u t-testi tagħha f’writing/"
   },
   "firstTask": "Iddeskrivi t-ton tagħna minn dak li diġà ktibna"
 }

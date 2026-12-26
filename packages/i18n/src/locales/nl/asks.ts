@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} wil bestanden in een map wijzigen",
     site: "{{name}} wil verbinding maken met {{host}}",
     screen: "{{name}} wil de eigen computer gebruiken",
+    schedule: "{{name}} wil een routine instellen",
+    scheduleEdit: "{{name}} wil een routine wijzigen",
     reason: "Reden: {{reason}}",
     once: "Toestaan",
     session: "Toestaan voor deze chat",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Voegt via een adres een koppeling toe aan een Bot",
+      },
+      mail: {
+        setUp: "Geeft een Bot een eigen e-mailadres",
       },
       memory: {
         addLinkedSpace: "Koppelt een geheugenruimte van een andere computer",
@@ -128,6 +133,35 @@ export const asks: Translated = {
     forbiddenLine: "Ze bepalen hoe Bots hier werken. Vraag een eigenaar om deze chat te openen.",
     failed: "Niet alle instellingen zijn opgeslagen. Probeer het opnieuw.",
   },
+  share: {
+    title: "Moet iedereen hier dit weten?",
+    titleTeam: "Moet het team van {{name}} dit weten?",
+    readers:
+      "Met jouw ja kan elke Bot precies deze zin gebruiken, en kan iedereen hier hem met jouw naam in het gedeelde geheugen lezen.",
+    readersTeam:
+      "Met jouw ja kunnen de Bots van het team van {{name}} precies deze zin gebruiken, en wie het geheugen van dat team mag openen, leest hem met jouw naam.",
+    rest: "Verder gaat er niets uit deze chat mee. Zonder antwoord blijft het alleen van jou.",
+    replaces: "Het komt in de plaats van “{{text}}”.",
+    contradicts: "Het spreekt “{{text}}” tegen. Dat blijft gelden tot een eigenaar kiest.",
+    yes: "Ja, delen",
+    no: "Alleen ik",
+    outcome: {
+      shared: "Gedeeld",
+      waiting: "Wacht op een eigenaar",
+      private: "Alleen van jou",
+      refused: "Het eerdere feit blijft",
+      removed: "Niet meer gedeeld",
+    },
+    outcomeLine: {
+      shared: "Andere Bots kunnen deze zin vanaf hun volgende antwoord gebruiken.",
+      waiting:
+        "Het spreekt iets tegen dat eerder is gedeeld. Dat blijft gelden tot een eigenaar kiest.",
+      private: "Niemand anders heeft het te horen gekregen.",
+      refused: "Een eigenaar heeft beide bekeken en het oude behouden.",
+      removed: "Het is ingetrokken, dus andere Bots gebruiken het niet.",
+    },
+    failed: "Je antwoord is niet opgeslagen. Probeer het opnieuw.",
+  },
   sudo: {
     title: "{{name}} heeft het wachtwoord van de computer nodig",
     field: "Wachtwoord",
@@ -179,6 +213,25 @@ export const asks: Translated = {
     forgot: "{{name}} vraagt het de volgende keer weer.",
     failed: "Intrekken is niet gelukt. Probeer het opnieuw.",
     gone: "Dit antwoord kan niet meer worden ingetrokken.",
+  },
+  files: {
+    attach: "Afbeelding of bestand bijvoegen",
+    failed:
+      "Een bestand is niet geüpload. Probeer het opnieuw, of verstuur je tekst zonder dat bestand.",
+    retry: "{{name}} opnieuw proberen",
+  },
+  settled: {
+    region: "Antwoorden die niet zijn verstuurd",
+    title: "Dit is afgehandeld terwijl je schreef",
+    copy: "Kopiëren",
+    copied: "Gekopieerd",
+    send: "Naar de chat van {{name}} sturen",
+    message: "Over “{{title}}”, afgehandeld terwijl ik mijn antwoord schreef:\n\n{{text}}",
+    sent: "Verstuurd naar {{name}}.",
+    sendFailed: "Het is niet bij {{name}} aangekomen. Je tekst staat er nog.",
+    letGo: "Antwoord weggooien",
+    gone: "Antwoord weggegooid.",
+    undo: "Ongedaan maken",
   },
   stopAsking: {
     action: "Niet meer vragen in deze chat",

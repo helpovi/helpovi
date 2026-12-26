@@ -21,6 +21,7 @@ export const rules: Translated = {
   readWhen: "Ekkor olvassa el: {{when}}",
   writtenBy: "{{name}}, {{when}}",
   writtenVia: "{{name}} és {{bot}}, {{when}}",
+  learnedBy: "{{bot}} ezt a munkájából tanulta meg, {{when}}",
   someone: "Valaki",
   scope: {
     label: "Kinek szól",

@@ -63,6 +63,11 @@ export const apps: Translated = {
     title: "Versões",
     pick: "Versões de {{app}}",
     newest: "Mais recente, {{when}}",
+    newer:
+      "Uma versão nova está pronta. Esta página não salva mais nada, e o que você digitou se perde quando a nova abrir. Copie antes, se precisar.",
+    openNewer: "Abrir a versão nova",
+    changed: "O app {{app}} tem uma versão nova.",
+    undo: "Desfazer",
     earlier: "Uma versão anterior. Mostra os registros de hoje e não altera nada.",
     restore: "Voltar para esta versão",
     showNewest: "Mostrar a mais recente",
@@ -142,6 +147,7 @@ export const apps: Translated = {
     noBackend: "Nenhuma",
   },
   problems: {
+    loadError: "Não foi possível carregar o que deu errado no app.",
     title: "O que deu errado",
     none: "Nada deu errado nesta versão.",
     error_one: "A página falhou {{count}} vez: {{when}}",

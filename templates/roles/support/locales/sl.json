@@ -2,6 +2,20 @@
   "title": "Podpora strankam",
   "promise": "Strankam odgovarja prijazno in hitro",
   "purpose": "Vprašanja in težave strank",
+  "starters": {
+    "answer": {
+      "label": "Odgovori stranki",
+      "message": "Pripravi prijazen in kratek odgovor na to sporočilo stranke in mi povej, pri čem nisi bil prepričan:"
+    },
+    "waiting": {
+      "label": "Kdo čaka na nas?",
+      "message": "Naštej stranke, ki čakajo na odgovor, najdlje čakajoče najprej, s tem, kaj vsaka potrebuje in kdo ji lahko to da."
+    },
+    "topics": {
+      "label": "Kaj ljudje največ sprašujejo?",
+      "message": "Preglej nedavna vprašanja strank in naštej pet najpogostejših, z odgovorom, ki ga lahko pri vsakem znova uporabimo."
+    }
+  },
   "keeps": {
     "questions": "Vprašanja strank od prejema do rešitve, v records/tickets",
     "answers": "Odgovori za stranke, v company/answers.md"

@@ -168,7 +168,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Docker-konténer",
-        hint: "A parancsok saját konténerben futnak, tartós munkaterülettel. A szervert nem érik el.",
+        hint: "A parancsok saját, megmaradó munkaterületű konténerben futnak. A böngészőben végzett lépések továbbra is a szerveren futnak.",
       },
       modal: {
         label: "Modal felhős homokozó",

@@ -2,6 +2,20 @@
   "title": "Finance",
   "promise": "Ve, kdo je koliko dolžan in do kdaj",
   "purpose": "Računi, plačila in denar",
+  "starters": {
+    "owed": {
+      "label": "Kdo nam dolguje denar?",
+      "message": "Naštej vse izdane račune, na katere še čakamo: stranka, znesek, rok plačila in koliko dni zamujajo. Nato mi povej, katere tri terjati najprej."
+    },
+    "invoice": {
+      "label": "Pripravi račun",
+      "message": "Pripravi izdani račun iz tega, kar ti povem. Stranka, delo in znesek:"
+    },
+    "cash": {
+      "label": "Preveri denar za 30 dni",
+      "message": "Pokaži, koliko pride in gre v naslednjih 30 dneh, imenuj tedne, ki bodo tesni, in povej, kaj bi naredil."
+    }
+  },
   "keeps": {
     "invoices": "Izdani računi in kar stranke še dolgujejo, v records/invoices",
     "bills": "Prejeti računi in dnevi, ko zapadejo, v records/bills",

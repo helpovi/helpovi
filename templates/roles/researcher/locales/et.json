@@ -2,6 +2,20 @@
   "title": "Uurija",
   "promise": "Otsib ja kontrollib sinu eest",
   "purpose": "Uurimistöö ja faktikontroll",
+  "starters": {
+    "find": {
+      "label": "Uuri küsimust",
+      "message": "Leia sellele küsimusele kindel vastus. Anna enne vastus, siis allikad ja see, kui kindel oled:"
+    },
+    "check": {
+      "label": "Kontrolli väidet",
+      "message": "Kontrolli, kas see on tõsi. Ütle, mis seda toetab, mis räägib vastu ja mida keegi ei tea:"
+    },
+    "compare": {
+      "label": "Võrdle variante",
+      "message": "Võrdle neid variante enda otsitud faktidega ühes tabelis ja ütle, millise sa valiksid ja miks:"
+    }
+  },
   "keeps": {
     "findings": "Uurimistulemused ja nende allikad, kaustas research/"
   },

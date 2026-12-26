@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "已查找做法",
     failed: "做法查找失败",
   },
+  skill: {
+    running: "正在记录做法",
+    done: "已记录做法",
+    failed: "做法记录未完成",
+  },
   code: {
     running: "正在运行代码",
     done: "已运行代码",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "已提出设置建议",
     failed: "没能提出设置建议",
   },
+  share: {
+    running: "正在询问能否让别人知道",
+    done: "已询问能否让别人知道",
+    failed: "询问能否让别人知道未完成",
+  },
   checkReply: {
     running: "正在检查回复的显示效果",
     done: "已检查回复的显示效果",
     failed: "没能检查回复的显示效果",
+  },
+  workspace: {
+    running: "正在工作区中操作",
+    done: "已在工作区中操作",
+    failed: "工作区操作未完成",
+  },
+  newBot: {
+    running: "正在设置 Bot",
+    done: "已设置 Bot",
+    failed: "Bot 设置未完成",
+  },
+  decision: {
+    running: "正在记录决策",
+    done: "已记录决策",
+    failed: "决策记录未完成",
+  },
+  bring: {
+    running: "正在呈给你",
+    done: "已呈给你",
+    failed: "呈给你未完成",
+  },
+  precedent: {
+    running: "正在查看以往决策",
+    done: "已查看以往决策",
+    failed: "查看以往决策未完成",
+  },
+  goal: {
+    running: "正在更新目标",
+    done: "已更新目标",
+    failed: "目标更新未完成",
+  },
+  report: {
+    running: "正在发布报告",
+    done: "已发布报告",
+    failed: "报告发布未完成",
+  },
+  react: {
+    running: "正在回应消息",
+    done: "已回应消息",
+    failed: "消息回应未完成",
+  },
+  video: {
+    running: "正在制作视频",
+    done: "已制作视频",
+    failed: "视频制作未完成",
   },
   other: {
     running: "正在处理",

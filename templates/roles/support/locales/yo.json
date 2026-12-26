@@ -2,6 +2,20 @@
   "title": "Ìtọ́jú oníbàárà",
   "promise": "Ó ń dá oníbàárà lóhùn kíákíá pẹ̀lú ọ̀yàyà",
   "purpose": "Ìbéèrè àti ìṣòro oníbàárà",
+  "starters": {
+    "answer": {
+      "label": "Dáhùn oníbàárà kan",
+      "message": "Kọ àkọpamọ́ ìdáhùn sí àtẹ̀jíṣẹ́ oníbàárà yìí, pẹ̀lú inú rere àti ní kúkúrú, kí o sì sọ ohun tí kò dá ọ lójú fún mi:"
+    },
+    "waiting": {
+      "label": "Ta ló ń dúró dè wá?",
+      "message": "Kọ àwọn oníbàárà tó ń dúró de ìdáhùn, ẹni tó ti pẹ́ jù ló ṣáájú, pẹ̀lú ohun tí ọ̀kọ̀ọ̀kan nílò àti ẹni tó lè fún un."
+    },
+    "topics": {
+      "label": "Kí ni àwọn èèyàn ń béèrè jù?",
+      "message": "Wo ìbéèrè àwọn oníbàárà láìpẹ́ yìí, kí o sì kọ àwọn 5 tó wáyé jù, pẹ̀lú ìdáhùn tí a tún lè lò fún ọ̀kọ̀ọ̀kan."
+    }
+  },
   "keeps": {
     "questions": "Ìbéèrè oníbàárà, láti ìgbà tó dé títí tó fi yanjú, nínú records/tickets",
     "answers": "Ìdáhùn tí oníbàárà ń gbà, nínú company/answers.md"

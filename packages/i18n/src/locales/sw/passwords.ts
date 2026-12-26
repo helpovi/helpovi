@@ -81,6 +81,27 @@ export const passwords: Translated = {
     not_found: "Ilikuwa imeshaondolewa.",
     failed: "Imeshindwa kuhifadhi. Jaribu tena.",
   },
+  signIns: {
+    title: "Ameingia kwenye",
+    note: "Tovuti ambazo {{name}} ameingia kwenye kivinjari chake. Kumwondoa hapa hakumwondoi mahali pengine popote, na akaunti inabaki. Ili kumwondoa huko pia, tumia mipangilio ya tovuti yenyewe.",
+    empty:
+      "Bado hakuna tovuti. Moja itaonekana hapa {{name}} akiingia kwa maelezo ya kuingia yaliyohifadhiwa, au ukimwingiza wewe kwenye kompyuta yake.",
+    loadError: "Imeshindwa kusoma tovuti ambazo Bot ameingia.",
+    by: {
+      login: "Tangu {{day}}, kwa maelezo ya kuingia yaliyohifadhiwa",
+      person: "Tangu {{day}}, na mtu kwenye kompyuta yake",
+    },
+    waiting: "Bado hajaondolewa. Itafanyika kabla Bot hajafungua ukurasa tena.",
+    signOut: "Mwondoe",
+    signOutOf: "Mwondoe kwenye {{site}}",
+    ask: "Kumwondoa hakuwezi kutenduliwa. Bot atalazimika kuingia tena ili kutumia tovuti hii.",
+    along: "Ataondolewa pia kwenye: {{sites}}.",
+    alongMore_one: "Ataondolewa pia kwenye: {{sites}} na nyingine {{count}}.",
+    alongMore_other: "Ataondolewa pia kwenye: {{sites}} na nyingine {{count}}.",
+    ended: "Ameondolewa kwenye {{site}}.",
+    willEnd: "Bado hajaondolewa kwenye {{site}}. Itafanyika kabla Bot hajafungua ukurasa tena.",
+    failed: "Imeshindwa kumwondoa. Jaribu tena.",
+  },
   keys: {
     title: "Funguo",
     note: "Hapa ndipo zilipo funguo ambazo miunganisho na huduma zilimpa {{name}}, pamoja na zile unazoongeza kwa ajili ya amri zake. Novogent haionyeshi kamwe thamani ya ufunguo.",

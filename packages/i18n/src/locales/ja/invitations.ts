@@ -2,12 +2,12 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "メンバーを招待",
-  title: "招待",
   intro: "1つの招待リンクで、1人がアカウントを作成できます。使えるのは1回だけです。",
   label: "誰を招待しますか？",
   labelHint: "任意。自分にだけ表示されます。",
   bots: "この人が使えるボット",
-  botsHint: "この人には、ここで選んだボットだけが表示されます。あとで「組織図」から変更できます。",
+  botsHint:
+    "この人には、ここで開いたボットだけが表示されます。各自に専用のチャットがあり、ほかの人のものは表示されません。「共有チャット」を使うと、全員に公開されたボットのトピックを最初のメッセージから読めます。あとで「組織図」から変更できます。",
   newPerson: "新しいメンバー",
   first: "最初に開くボット",
   theyChoose: "本人が選ぶ",
@@ -31,5 +31,4 @@ export const invitations: Translated = {
   expired: "期限切れ",
   revoked: "取り消し済み",
   revoke: "取り消す",
-  forbidden: "招待できるのは、Novogentをセットアップした人だけです。",
 };

@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Vindbaarheid in zoekmachines",
+      "starters": {
+        "audit": {
+          "label": "Pagina op zoeken controleren",
+          "message": "Controleer deze pagina zoals een zoekmachine en een lezer haar zien, en noem de vijf wijzigingen die het meest helpen, de beste eerst. Het adres:"
+        },
+        "words": {
+          "label": "Vind waarop mensen zoeken",
+          "message": "Zoek uit waarop mensen rond dit onderwerp zoeken, groepeer dat naar wat ze willen en zeg welke pagina’s we eerst moeten schrijven:"
+        },
+        "changes": {
+          "label": "Wat bewoog deze maand?",
+          "message": "Toon welke pagina’s deze maand zoekbezoek wonnen en verloren, waarom je denkt dat dat zo is en wat we met elk moeten doen."
+        }
+      },
       "when": "Als drie klanten betalen voor werk aan hun vindbaarheid",
       "keeps": {
         "rankings": "Zoekposities, technische SEO en redirects van elke klant"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Artikelen, pagina’s en e-mails",
+      "starters": {
+        "article": {
+          "label": "Artikel opstellen",
+          "message": "Stel een artikel op voor deze klant. Het onderwerp, wie het leest en wat die daarna moet doen:"
+        },
+        "email": {
+          "label": "Nieuwsbrief schrijven",
+          "message": "Schrijf een nieuwsbrief uit deze nieuwsberichten, met drie onderwerpregels om uit te kiezen:"
+        },
+        "calendar": {
+          "label": "Een maand content plannen",
+          "message": "Plan een maand content voor deze klant: wat er uitgaat, wanneer, waar en waarom. De klant en wat die wil bereiken:"
+        }
+      },
       "when": "Als er meer dan tien stukken per maand aan klanten zijn beloofd",
       "keeps": {
         "calendar": "Briefings, concepten en de contentkalender"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Advertentiecampagnes",
+      "starters": {
+        "campaign": {
+          "label": "Advertentiecampagne plannen",
+          "message": "Plan een advertentiecampagne met de doelgroepen, de verdeling van het budget en het getal dat zegt of het werkt. De klant, het aanbod en het budget:"
+        },
+        "texts": {
+          "label": "Advertentieteksten schrijven",
+          "message": "Schrijf vijf advertentieteksten voor dit aanbod, elk met een andere reden om te klikken, en blijf binnen de limieten van het platform. Het aanbod en het platform:"
+        },
+        "spend": {
+          "label": "Waar wordt geld verspild?",
+          "message": "Loop de lopende campagnes door, toon waar het geld niets oplevert en zeg wat je zou stoppen of verschuiven. Wijzig nog niets."
+        }
+      },
       "when": "Als er meer dan drie advertentieaccounts lopen of de advertentiekosten boven 10.000 USD per maand komen",
       "keeps": {
         "campaigns": "Advertentiecampagnes: budgetten, uitgaven en opbrengst"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Social media",
+      "starters": {
+        "week": {
+          "label": "Een week posts plannen",
+          "message": "Plan een week posts voor deze klant, met de tekst, wat de afbeelding toont en de beste tijd voor elk. De klant en wat er nieuw is:"
+        },
+        "reply": {
+          "label": "Op een reactie antwoorden",
+          "message": "Schrijf twee antwoorden op deze reactie, een kort en een warmer, in de stem van de klant. De klant en de reactie:"
+        },
+        "best": {
+          "label": "Welke posts deden het best?",
+          "message": "Kijk naar de posts van de laatste maand: welke deden het best, wat hebben ze gemeen en wat moeten we hierna proberen."
+        }
+      },
       "when": "Als er voor twee of meer klanten elke dag posts uitgaan",
       "keeps": {
         "posts": "Posts op social media, de goedkeuring ervan en antwoorden aan volgers"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Schermen en designsystemen",
+      "starters": {
+        "screen": {
+          "label": "Een scherm ontwerpen",
+          "message": "Ontwerp dit scherm. Vraag eerst wat je moet weten en toon daarna een eerste versie. Wie het gebruikt en wat die voor elkaar moet krijgen:"
+        },
+        "review": {
+          "label": "Een ontwerp beoordelen",
+          "message": "Beoordeel het ontwerp dat ik bijvoeg: wat een nieuw iemand niet zou begrijpen, wat lastig te gebruiken is en wat eerst moet veranderen."
+        },
+        "system": {
+          "label": "Een designsysteem starten",
+          "message": "Zet het begin op van een designsysteem voor deze klant: kleuren, letters, afstanden en de eerste bedieningselementen. Het merk en waarvoor het is:"
+        }
+      },
       "when": "Als elk nieuw project op een ontwerp moet wachten voordat het kan beginnen",
       "keeps": {
         "screens": "Schermen, designsystemen en akkoorden op ontwerpen"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Testen",
+      "starters": {
+        "test": {
+          "label": "Pagina of app testen",
+          "message": "Test dit zoals een mens zou doen, op een telefoon en op een computer. Noem wat breekt, met de stappen om het te zien, het ergste eerst. Het adres:"
+        },
+        "plan": {
+          "label": "Testplan schrijven",
+          "message": "Schrijf een kort testplan voor deze wijziging: wat kan breken, hoe we elk deel controleren en wat we mogen weglaten. De wijziging:"
+        },
+        "ready": {
+          "label": "Kan dit de deur uit?",
+          "message": "Loop de openstaande bugs en de laatste testrondes van dit project door en zeg of het de deur uit kan, en zo niet, wat het tegenhoudt. Het project:"
+        }
+      },
       "when": "Als er elke week een release is of een klant twee keer in een maand een fout vond die wij misten",
       "keeps": {
         "tests": "Testrondes, releasecontroles en foutmeldingen"

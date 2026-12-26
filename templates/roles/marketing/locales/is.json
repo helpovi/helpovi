@@ -2,6 +2,20 @@
   "title": "Markaðsmál",
   "promise": "Laðar að fólk og sýnir hvað virkaði",
   "purpose": "Herferðir, efni og færslur á samfélagsmiðlum",
+  "starters": {
+    "campaign": {
+      "label": "Skipuleggja herferð",
+      "message": "Skipuleggðu herferð út frá því sem ég segi, með miðlunum, dagsetningunum og hvernig við sjáum hvort hún virkaði. Hvað við seljum, hverjum og fjárhæðin:"
+    },
+    "posts": {
+      "label": "Skrifa viku af færslum",
+      "message": "Skrifaðu samfélagsmiðlafærslur í eina viku fyrir okkur, hverja með línu um hvað myndin sýnir. Það sem er nýtt hér:"
+    },
+    "worked": {
+      "label": "Hvað virkaði í síðasta mánuði?",
+      "message": "Skoðaðu herferðir og færslur síðasta mánaðar: hvað dró fólk að, hvað gerði það ekki og af hverju þú myndir gera meira í næsta mánuði."
+    }
+  },
   "keeps": {
     "campaigns": "Auglýsingaherferðir, fjárheimildir þeirra og niðurstöður, í records/campaigns og records/ads",
     "content": "Efnisdagatalið, frá hugmynd að birtingu, í records/content",

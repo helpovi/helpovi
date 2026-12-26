@@ -2,6 +2,20 @@
   "title": "Verkoop",
   "promise": "Volgt elke lead op",
   "purpose": "Leads, offertes en opvolging",
+  "starters": {
+    "followup": {
+      "label": "Wie moet worden opgevolgd?",
+      "message": "Zet de leads op een rij die al een week of langer niemand heeft geschreven, en stel voor elk een kort bericht op. Verstuur niets."
+    },
+    "offer": {
+      "label": "Offerte schrijven",
+      "message": "Schrijf een offerte uit wat ik je vertel. De klant, wat die nodig heeft en onze prijs:"
+    },
+    "meeting": {
+      "label": "Verkoopgesprek voorbereiden",
+      "message": "Bereid me voor op een verkoopgesprek: wie het zijn, wat ze waarschijnlijk nodig hebben, vijf vragen om te stellen en de bezwaren die je verwacht. Ik spreek met:"
+    }
+  },
   "keeps": {
     "leads": "Leads en de volgende stap voor elke lead, in records/leads",
     "offers": "Offertes en opvolging, tot een lead klant wordt of afhaakt"

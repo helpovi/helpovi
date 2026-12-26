@@ -1,0 +1,58 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "Activitate",
+  intro: "Ce au făcut Boții tăi și când.",
+  views: "Ce să se afișeze",
+  worked: {
+    title: "Cine a lucrat când",
+    period: "Perioadă",
+    day: "24 de ore",
+    week: "7 zile",
+    waits: "Cere atenția ta",
+    waiting: "Te așteaptă",
+    busy: "Ocupat",
+    busyNote:
+      "„Ocupat” înseamnă muncă pe care nu o poți deschide, de exemplu conversația altcuiva.",
+    runs_one: "{{name}}, de {{count}} ori",
+    runs_few: "{{name}}, de {{count}} ori",
+    runs_other: "{{name}}, de {{count}} de ori",
+    several_one: "O lucrare",
+    several_few: "{{count}} lucrări",
+    several_other: "{{count}} de lucrări",
+    kinds: {
+      cards: "Sarcini",
+      routines: "Rutine",
+      chats: "Conversații",
+      busy: "Ocupat",
+    },
+    empty: "Niciun Bot nu a lucrat în acest interval.",
+    loadFailed: "Momentan nu s-a putut încărca cine a lucrat când.",
+  },
+  between: {
+    title: "Între Boți",
+    intro_one: "Ce s-au întrebat Boții tăi în ultima zi.",
+    intro_few: "Ce s-au întrebat Boții tăi în ultimele {{count}} zile.",
+    intro_other: "Ce s-au întrebat Boții tăi în ultimele {{count}} de zile.",
+    empty: "În ultima vreme niciun Bot nu a întrebat nimic pe alt Bot.",
+    loadFailed: "Momentan nu s-a putut încărca ce s-au întrebat Boții tăi.",
+    unread: "Momentan nu se poate citi: {{names}}, deci e posibil să lipsească ceva.",
+    earlier: "Afișează mai vechi",
+    forCard: "Pentru „{{title}}”",
+    answer: "Răspuns de la {{name}}",
+    why: "De ce nu există răspuns",
+    line: {
+      answered: "{{from}} a întrebat, {{to}} a răspuns",
+      waiting: "{{from}} așteaptă răspuns de la {{to}}",
+      elsewhere: "{{from}} a întrebat, {{to}} a răspuns mai târziu",
+      failed: "{{from}} nu a primit răspuns de la {{to}}",
+      told: "{{from}} a scris, destinatar: {{to}}",
+    },
+    note: {
+      waiting: "Niciun răspuns încă.",
+      elsewhere: "Răspunsul a venit mai târziu, în conversația cu {{to}}.",
+      failed: "Întrebarea s-a încheiat fără răspuns.",
+      told: "Nu s-a cerut niciun răspuns.",
+    },
+  },
+};

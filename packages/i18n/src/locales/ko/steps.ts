@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "방법 찾아봄",
     failed: "방법 찾기 실패",
   },
+  skill: {
+    running: "방법을 적는 중",
+    done: "방법을 적음",
+    failed: "방법 적기 실패",
+  },
   code: {
     running: "코드 실행 중",
     done: "코드 실행함",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "설정 추천함",
     failed: "설정 추천 실패",
   },
+  share: {
+    running: "다른 사람에게 알려도 되는지 묻는 중",
+    done: "다른 사람에게 알려도 되는지 물음",
+    failed: "알려도 되는지 묻기 실패",
+  },
   checkReply: {
     running: "답장 표시 상태 확인 중",
     done: "답장 표시 상태 확인함",
     failed: "답장 표시 상태 확인 실패",
+  },
+  workspace: {
+    running: "워크스페이스에서 작업 중",
+    done: "워크스페이스에서 작업함",
+    failed: "워크스페이스 작업 실패",
+  },
+  newBot: {
+    running: "봇 설정 중",
+    done: "봇 설정함",
+    failed: "봇 설정 실패",
+  },
+  decision: {
+    running: "결정 기록 중",
+    done: "결정 기록함",
+    failed: "결정 기록 실패",
+  },
+  bring: {
+    running: "가져다주는 중",
+    done: "가져다줌",
+    failed: "가져다주기 실패",
+  },
+  precedent: {
+    running: "이전 결정 확인 중",
+    done: "이전 결정 확인함",
+    failed: "이전 결정 확인 실패",
+  },
+  goal: {
+    running: "목표 업데이트 중",
+    done: "목표 업데이트함",
+    failed: "목표 업데이트 실패",
+  },
+  report: {
+    running: "보고서 게시 중",
+    done: "보고서 게시함",
+    failed: "보고서 게시 실패",
+  },
+  react: {
+    running: "메시지에 반응하는 중",
+    done: "메시지에 반응함",
+    failed: "메시지 반응 실패",
+  },
+  video: {
+    running: "동영상 만드는 중",
+    done: "동영상 만듦",
+    failed: "동영상 만들기 실패",
   },
   other: {
     running: "작업 중",

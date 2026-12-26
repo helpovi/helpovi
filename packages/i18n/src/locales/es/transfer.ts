@@ -1,9 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Mover y traspasar",
-  intro:
-    "Mueve este espacio de trabajo a otra instalación de Novogent o traspásalo a otra persona.",
+  title: "Mover el espacio de trabajo",
+  intro: "Lleva los ajustes y los Bots a otro Novogent, o tráelos desde uno.",
   settings: {
     title: "Ajustes del espacio de trabajo",
     explain:
@@ -13,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "No se pudieron exportar los ajustes. Inténtalo de nuevo.",
     import: "Importar ajustes",
     importing: "Importando…",
-    ownerOnly: "Solo un propietario puede importar ajustes.",
+    ownerOnly:
+      "Solo un propietario saca los ajustes y los Bots de este espacio de trabajo o los trae.",
     notSettings: "Ese no es un archivo de ajustes de Novogent.",
     tooLong:
       "La política operativa de ese archivo es demasiado larga para las instrucciones de los Bots.",
@@ -53,19 +53,6 @@ export const transfer: Translated = {
     export: "Exportar",
     exportFailed: "No se pudo exportar el Bot {{name}}. Inténtalo de nuevo.",
     import: "Importar un archivo de Bot",
-  },
-  owner: {
-    title: "Propietarios",
-    you: "Tienes el rol de propietario en esta instalación: invitas a personas, cambias la política y los presupuestos, y respondes lo que los Bots preguntan a los propietarios.",
-    member:
-      "Los propietarios invitan a personas, cambian la política y los presupuestos, y responden lo que les preguntan los Bots.",
-    unknown: "Ahora no se pueden leer los propietarios.",
-    nobody: "Primero invita a alguien: solo una persona con cuenta puede ser propietaria.",
-    switch: "{{name}} tiene el rol de propietario",
-    last: "La instalación necesita al menos un propietario.",
-    made: "{{name}} ahora tiene el rol de propietario.",
-    removed: "{{name}} ahora tiene el rol de miembro.",
-    failed: "No se pudo cambiar. Inténtalo de nuevo.",
   },
   webhooks: {
     title: "Webhooks por renovar",

@@ -2,6 +2,20 @@
   "title": "Marketing",
   "promise": "Přivádí lidi a ukazuje, co zabralo",
   "purpose": "Kampaně, obsah a příspěvky na sociální sítě",
+  "starters": {
+    "campaign": {
+      "label": "Naplánovat kampaň",
+      "message": "Naplánuj kampaň z toho, co ti řeknu, s kanály, termíny a tím, jak poznáme, že zabrala. Co prodáváme, komu a jaký je rozpočet:"
+    },
+    "posts": {
+      "label": "Napsat týden příspěvků",
+      "message": "Napiš nám týden příspěvků na sociální sítě a ke každému řádek o tom, co je na obrázku. Co je u nás nového:"
+    },
+    "worked": {
+      "label": "Co fungovalo minulý měsíc?",
+      "message": "Podívej se na kampaně a příspěvky za minulý měsíc: co přivedlo lidi, co ne a čeho dělat příští měsíc víc."
+    }
+  },
   "keeps": {
     "campaigns": "Reklamní kampaně, jejich rozpočty a výsledky, v records/campaigns a records/ads",
     "content": "Obsahový kalendář od nápadu po zveřejnění, v records/content",

@@ -2,6 +2,20 @@
   "title": "Investigação",
   "promise": "Procura e confirma informação por ti",
   "purpose": "Pesquisa e verificação de factos",
+  "starters": {
+    "find": {
+      "label": "Investigar uma pergunta",
+      "message": "Encontra uma resposta sólida para esta pergunta. Dá primeiro a resposta, depois as fontes e o grau de certeza:"
+    },
+    "check": {
+      "label": "Verificar uma afirmação",
+      "message": "Verifica se isto é verdade. Diz o que o sustenta, o que o contraria e o que ninguém sabe:"
+    },
+    "compare": {
+      "label": "Comparar opções",
+      "message": "Compara estas opções com factos que pesquisaste, numa só tabela, e diz qual escolherias e porquê:"
+    }
+  },
   "keeps": {
     "findings": "As conclusões das pesquisas e as suas fontes, em research/"
   },

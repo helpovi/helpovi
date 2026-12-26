@@ -2,6 +2,20 @@
   "title": "运营",
   "promise": "让库存和订单顺畅运转",
   "purpose": "库存、订单和供应商",
+  "starters": {
+    "low": {
+      "label": "什么快缺货了？",
+      "message": "列出快缺货的产品、按当前销量还能撑几天、应该先订什么。"
+    },
+    "orders": {
+      "label": "哪些订单延误了？",
+      "message": "列出已经延误或即将延误的未完成订单、原因，以及该怎么告诉每位客户。"
+    },
+    "supplier": {
+      "label": "比较供应商",
+      "message": "从价格、交期和条款上比较这些供应商，说说你会向哪家下单："
+    }
+  },
   "keeps": {
     "stock": "库存数量和补货线，存放在 records/products",
     "orders": "从下单到送达的订单，存放在 records/orders",

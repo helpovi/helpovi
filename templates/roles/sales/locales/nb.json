@@ -2,6 +2,20 @@
   "title": "Salg",
   "promise": "Følger opp alle leads",
   "purpose": "Leads, tilbud og oppfølging",
+  "starters": {
+    "followup": {
+      "label": "Hvem trenger en oppfølging?",
+      "message": "List opp leadene ingen har skrevet til på en uke eller mer, og lag utkast til en kort melding til hver. Ikke send noe."
+    },
+    "offer": {
+      "label": "Skriv et tilbud",
+      "message": "Skriv et tilbud ut fra det jeg sier. Kunden, hva de trenger og prisen vår:"
+    },
+    "meeting": {
+      "label": "Forbered et salgsmøte",
+      "message": "Forbered meg til et salgsmøte: hvem de er, hva de sannsynligvis trenger, fem spørsmål å stille og innvendingene jeg kan vente meg. Jeg skal møte:"
+    }
+  },
   "keeps": {
     "leads": "Leads og neste trinn for hvert av dem, i records/leads",
     "offers": "Tilbud og oppfølging, til et lead er vunnet eller tapt"

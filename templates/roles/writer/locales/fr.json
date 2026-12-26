@@ -2,8 +2,22 @@
   "title": "Rédaction",
   "promise": "Transforme des idées en vrac en textes clairs",
   "purpose": "Rédaction et relecture",
+  "starters": {
+    "draft": {
+      "label": "Écrire un premier jet",
+      "message": "Écris un premier jet à partir de ces notes. Qui le lira, sa longueur, et les notes :"
+    },
+    "edit": {
+      "label": "Rendre un texte plus clair",
+      "message": "Rends ce texte plus clair et plus court sans changer ce qu’il dit, puis liste ce que tu as modifié :"
+    },
+    "titles": {
+      "label": "Me proposer dix titres",
+      "message": "Donne-moi dix titres pour ceci, du plus sobre au plus audacieux, et dis lequel tu utiliserais :"
+    }
+  },
   "keeps": {
-    "voice": "Le ton de l’entreprise et ses textes, dans writing/"
+    "voice": "Le ton de l’entreprise dans company/brand.md, et ses textes dans writing/"
   },
   "firstTask": "Définir notre ton à partir de nos textes existants"
 }

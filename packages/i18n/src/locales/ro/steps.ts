@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "A căutat cum se face",
     failed: "Nu a găsit cum se face",
   },
+  skill: {
+    running: "Notează cum se face",
+    done: "A notat cum se face",
+    failed: "Nu a putut nota",
+  },
   code: {
     running: "Rulează cod",
     done: "A rulat cod",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Ți-a recomandat setări",
     failed: "Nu ți-a putut recomanda setările",
   },
+  share: {
+    running: "Întreabă dacă pot afla și alții",
+    done: "A întrebat dacă pot afla și alții",
+    failed: "Întrebarea dacă pot afla și alții nu a reușit",
+  },
   checkReply: {
     running: "Verifică cum arată răspunsul",
     done: "A verificat cum arată răspunsul",
     failed: "Nu a putut verifica cum arată răspunsul",
+  },
+  workspace: {
+    running: "Lucrează în spațiul de lucru",
+    done: "A lucrat în spațiul de lucru",
+    failed: "Lucrul în spațiul de lucru nu a reușit",
+  },
+  newBot: {
+    running: "Configurează un Bot",
+    done: "A configurat un Bot",
+    failed: "Configurarea Botului nu a reușit",
+  },
+  decision: {
+    running: "Consemnează o decizie",
+    done: "A consemnat o decizie",
+    failed: "Consemnarea deciziei nu a reușit",
+  },
+  bring: {
+    running: "Ți-o aduce",
+    done: "Ți-a adus-o",
+    failed: "Nu a reușit să ți-o aducă",
+  },
+  precedent: {
+    running: "Se uită la deciziile anterioare",
+    done: "S-a uitat la deciziile anterioare",
+    failed: "Căutarea în deciziile anterioare nu a reușit",
+  },
+  goal: {
+    running: "Actualizează un obiectiv",
+    done: "A actualizat un obiectiv",
+    failed: "Actualizarea obiectivului nu a reușit",
+  },
+  report: {
+    running: "Publică un raport",
+    done: "A publicat un raport",
+    failed: "Publicarea raportului nu a reușit",
+  },
+  react: {
+    running: "Reacționează la un mesaj",
+    done: "A reacționat la un mesaj",
+    failed: "Reacția la mesaj nu a reușit",
+  },
+  video: {
+    running: "Face un videoclip",
+    done: "A făcut un videoclip",
+    failed: "Crearea videoclipului nu a reușit",
   },
   other: {
     running: "Lucrează",

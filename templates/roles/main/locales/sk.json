@@ -2,6 +2,20 @@
   "title": "Hlavný Bot",
   "promise": "Pomáha s každodennými úlohami a koordinuje ostatné Boty",
   "purpose": "Rieši vaše úlohy a podľa potreby zapojí ďalšie Boty",
+  "starters": {
+    "plan": {
+      "label": "Naplánovať môj týždeň",
+      "message": "Naplánuj mi týždeň z toho, čo ti poviem. Čo mám urobiť a dokedy:"
+    },
+    "compare": {
+      "label": "Porovnať možnosti",
+      "message": "Porovnaj mi tieto možnosti v krátkej tabuľke a povedz, ktorú by si vybral a prečo:"
+    },
+    "file": {
+      "label": "Zhrnúť súbor",
+      "message": "Premeň súbor, ktorý prikladám, na zhrnutie na jednu stranu: čo hovorí, čo je pre mňa dôležité a čo mám urobiť."
+    }
+  },
   "keeps": {
     "open": "Úlohy, ktoré mi zadáte priamo",
     "plan": "Plán pracovného priestoru v company/plan, ak nejaký máte"

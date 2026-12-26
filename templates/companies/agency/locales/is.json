@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Leitarvélar",
+      "starters": {
+        "audit": {
+          "label": "Skoða síðu með leit í huga",
+          "message": "Skoðaðu þessa síðu eins og leitarvél og lesandi sjá hana og teldu upp þær fimm breytingar sem myndu hjálpa mest, þá bestu fyrst. Veffangið:"
+        },
+        "words": {
+          "label": "Finna hvað fólk leitar að",
+          "message": "Finndu hvað fólk leitar að í kringum þetta efni, flokkaðu það eftir því hvað það vill og segðu hvaða síður við ættum að skrifa fyrst:"
+        },
+        "changes": {
+          "label": "Hvað breyttist í mánuðinum?",
+          "message": "Sýndu hvaða síður fengu fleiri og færri heimsóknir úr leit í þessum mánuði, hvers vegna þú heldur það og hvað eigi að gera við hverja."
+        }
+      },
       "when": "Þrír viðskiptavinir greiða fyrir vinnu við leitarvélar",
       "keeps": {
         "rankings": "Sæti í leitarniðurstöðum, tæknileg leitarvélavinna og framsendingar hjá öllum viðskiptavinum"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Greinar, síður og tölvupóstur",
+      "starters": {
+        "article": {
+          "label": "Semja grein",
+          "message": "Semdu drög að grein fyrir þennan viðskiptavin. Efnið, hver les hana og hvað lesandinn á að gera að lestri loknum:"
+        },
+        "email": {
+          "label": "Skrifa fréttabréf",
+          "message": "Skrifaðu fréttabréf úr þessum fréttum með þremur efnislínum til að velja úr:"
+        },
+        "calendar": {
+          "label": "Skipuleggja mánuð af efni",
+          "message": "Skipuleggðu efni í einn mánuð fyrir þennan viðskiptavin: hvað fer út, hvenær, hvar og hvers vegna. Viðskiptavinurinn og það sem hann vill ná fram:"
+        }
+      },
       "when": "Viðskiptavinum er lofað meira en tíu textum á mánuði",
       "keeps": {
         "calendar": "Verklýsingar, drög og efnisdagatalið"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Auglýsingaherferðir",
+      "starters": {
+        "campaign": {
+          "label": "Skipuleggja auglýsingaherferð",
+          "message": "Skipuleggðu auglýsingaherferð með markhópum, skiptingu fjárins og tölunni sem sýnir að hún virkar. Viðskiptavinurinn, tilboðið og fjárhæðin:"
+        },
+        "texts": {
+          "label": "Skrifa auglýsingatexta",
+          "message": "Skrifaðu fimm auglýsingatexta fyrir þetta tilboð, hvern með sína ástæðu til að smella og haltu þig innan marka miðilsins. Tilboðið og miðillinn:"
+        },
+        "spend": {
+          "label": "Hvar fer fé til spillis?",
+          "message": "Farðu yfir herferðirnar sem eru í gangi, sýndu hvar féð skilar engu og segðu hvað þú myndir stöðva eða færa. Breyttu engu enn."
+        }
+      },
       "when": "Fleiri en þrír auglýsingareikningar eru í gangi eða auglýsingakostnaður fer yfir 10.000 USD á mánuði",
       "keeps": {
         "campaigns": "Auglýsingaherferðir: fjárheimildir, kostnaður og ávöxtun"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Samfélagsmiðlar",
+      "starters": {
+        "week": {
+          "label": "Skipuleggja viku af færslum",
+          "message": "Skipuleggðu viku af færslum fyrir þennan viðskiptavin með texta, hvað myndin sýnir og besta tímann fyrir hverja. Viðskiptavinurinn og það sem er nýtt:"
+        },
+        "reply": {
+          "label": "Svara athugasemd",
+          "message": "Skrifaðu tvö svör við þessari athugasemd, annað stutt og hitt hlýlegra, í rödd viðskiptavinarins. Viðskiptavinurinn og athugasemdin:"
+        },
+        "best": {
+          "label": "Hvaða færslur gengu best?",
+          "message": "Skoðaðu færslur síðasta mánaðar: hverjar gengu best, hvað þær eiga sameiginlegt og hvað við ættum að reyna næst."
+        }
+      },
       "when": "Færslur birtast daglega fyrir tvo viðskiptavini eða fleiri",
       "keeps": {
         "posts": "Færslur á samfélagsmiðlum, samþykki þeirra og svör til fylgjenda"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Skjámyndir og hönnunarkerfi",
+      "starters": {
+        "screen": {
+          "label": "Hanna skjámynd",
+          "message": "Hannaðu þessa skjámynd. Spyrðu fyrst um það sem þú þarft að vita og sýndu svo fyrstu útgáfu. Hver notar hana og hverju þarf hann að koma í verk:"
+        },
+        "review": {
+          "label": "Rýna hönnun",
+          "message": "Rýndu hönnunina sem ég hengi við: hvað nýr notandi myndi ekki skilja, hvað er erfitt í notkun og hverju eigi að breyta fyrst."
+        },
+        "system": {
+          "label": "Byrja hönnunarkerfi",
+          "message": "Leggðu grunn að hönnunarkerfi fyrir þennan viðskiptavin: liti, leturgerð, bil og fyrstu stýringarnar. Vörumerkið og til hvers það er:"
+        }
+      },
       "when": "Öll ný verkefni þurfa að bíða eftir hönnun áður en þau hefjast",
       "keeps": {
         "screens": "Skjámyndir, hönnunarkerfi og samþykki á hönnun"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Prófanir",
+      "starters": {
+        "test": {
+          "label": "Prófa síðu eða forrit",
+          "message": "Prófaðu þetta eins og manneskja myndi gera, í síma og í tölvu. Teldu upp það sem bilar með skrefunum til að sjá það, það versta fyrst. Veffangið:"
+        },
+        "plan": {
+          "label": "Skrifa prófunaráætlun",
+          "message": "Skrifaðu stutta prófunaráætlun fyrir þessa breytingu: hvað getur bilað, hvernig á að athuga hvern hluta og hverju má sleppa. Breytingin:"
+        },
+        "ready": {
+          "label": "Er þetta tilbúið til útgáfu?",
+          "message": "Farðu yfir opnar villur og síðustu prófanir þessa verkefnaflokks og segðu hvort hann megi fara út og hvað stöðvar það ef ekki. Verkefnaflokkurinn:"
+        }
+      },
       "when": "Eitthvað er gefið út í hverri viku eða viðskiptavinur fann tvisvar í sama mánuði villu sem við misstum af",
       "keeps": {
         "tests": "Prófanir, útgáfuathuganir og villuskýrslur"

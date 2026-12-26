@@ -118,6 +118,8 @@ export const installer: Translated = {
     root: "Töötab juurkasutajana (root). Bottide jaoks on tavaline kasutajakonto turvalisem.",
     tools: "Leitud: {{tools}}",
     hermesNone: "Selles arvutis pole Hermest",
+    hermesWsl:
+      "Selles arvutis on Hermes installitud Linuxi sisse (WSL): {{path}}. Novogent vajab Hermest Windowsis endas. Selle agentide ületoomiseks käivita Linuxis hermes backup ja kui Hermes on Windowsisse installitud, käivita seal hermes import saadud failiga.",
     hermesBroken: "ei käivitu: {{error}}",
     hermesMethod: "installiviis: {{method}}, kaust: {{dir}}",
     hermesOld: "vanem kui {{min}}, vanim Hermes, millega Novogent töötab",
@@ -147,6 +149,12 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} on vanem kui {{min}}. Mida teha?",
     update: "Uuenda seda Hermest",
     install: "Installi uus Hermes selle ametliku installiprogrammiga",
+    folder: "See on teises kaustas",
+    folderQuestion: "Millises kaustas sinu Hermes on?",
+    folderEmpty: "Selles kaustas pole Hermest. Vali see, kus on Hermese config.yaml.",
+    folderTaken: "See kaust kuulub sellesse arvutisse installitud Novogentile. Vali teine kaust.",
+    folderNoProgram:
+      "Selles kaustas on Hermese agendid, kuid mitte neid käitav programm. Vali teine kaust. Nende agentide säilitamiseks loobu, alusta uuesti, installi uus Hermes ja nimeta see kaust, kui küsitakse, kus Botid elavad.",
     stop: "Peatu siin",
     stopHint: "Installi ise Hermes ja käivita siis see käsk uuesti",
     missingQuestion:
@@ -162,6 +170,11 @@ export const installer: Translated = {
     updateFailed: "Hermese uuendamine lõppes koodiga {{code}}.",
     installing: "Hermese installiprogrammi käitamine ({{url}})",
     installFailed: "Hermese installiprogramm lõpetas koodiga {{code}}.",
+    installerChanged:
+      "Hermese installiprogrammi allalaadimine pole see, mida Novogent ootab ({{url}}). Midagi ei käivitatud.",
+    installerUnreachable:
+      "Hermese installiprogrammi ei õnnestunud alla laadida ({{url}}). Midagi ei käivitatud. Kontrolli selle arvuti internetiühendust.",
+    retry: "Proovi uuesti",
     installed: "Hermes installitud",
     notSettled:
       "Ka pärast installimist ja uuendamist pole Hermest, mida Novogent saaks kasutada. Vaata põhjust käsuga novogent doctor.",
@@ -179,6 +192,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}; seal olevast {{count}} agendist saab Bot",
     existingHint_other: "{{path}}; seal olevast {{count}} agendist saavad Botid",
     existingNew: "{{path}}, luuakse kohe",
+    folder: "Hermeses teises kaustas",
     sharedGateway: "Sinu Hermese lüüs töötab ja Novogent kasutab sama lüüsi.",
   },
   workspace: {
@@ -533,6 +547,7 @@ export const installer: Translated = {
       off: "Varukoopiatel pole veel taastevõtit.",
       notInstalled: "Novogent pole siia installitud.",
       busy: "Teine varundamine või taastamine juba käib.",
+      changed: "Botid töötasid varukoopia tegemise ajal. Proovi uuesti, kui nad on lõpetanud.",
       hermes: "Hermes ei suutnud end varundada.",
       database: "Novogenti andmebaasi ei õnnestunud lugeda.",
       archive: "Varukoopiafaili ei õnnestunud kirjutada. Kontrolli vaba kettaruumi.",
@@ -542,6 +557,10 @@ export const installer: Translated = {
       "Sellest varukoopiast puuduvad ühe või mitme Hermese andmed. Kontrolli nende ühendust (Seaded > Server) ja varunda uuesti.",
     missingMemory: "Mälu andmebaasi selles varukoopias pole: Honcho ei töötanud.",
     missingHermesFiles: "Hermes jättis oma osast mõned failid välja, ülejäänu on varukoopias.",
+    missingMemoryElsewhere:
+      "Mälu andmebaas pole selles varukoopias: selle teenus töötab Novogentist eraldi. Varunda see seal, kus see töötab.",
+    otherUser:
+      "See käsk tuleb käivitada kasutajana, kellena Novogent töötab, muidu jäävad maha failid, mida Novogent lugeda ei saa. Konteineris lisa --user hermes kohe pärast docker exec või docker compose exec.",
     folderFailed: "Varukoopiate kausta kopeerimine ebaõnnestus.",
     s3Failed: "Salvestusruumi üleslaadimine ebaõnnestus.",
   },
@@ -555,6 +574,13 @@ export const installer: Translated = {
     opened: "Varukoopia avatud, tehtud: {{date}}",
     wrongKey: "See taastevõti ei ava varukoopiat.",
     notABackup: "See fail pole Novogenti varukoopia või on rikutud.",
+    otherVersion:
+      "Selle varukoopia tegi teine Novogenti või Hermese versioon, seega midagi ei muudetud. Taasta see versiooniga, mis selle tegi, ja uuenda alles pärast seda.",
+    otherAccess:
+      "Selles Novogentis on juba kontod ja need erinevad varukoopias olevatest, seega midagi ei muudetud. Taasta varukoopia uude tühja Novogenti, enne kui keegi seal konto loob.",
+    nextStart:
+      "Varukoopia on kontrollitud ja valmis. Novogent peatub nüüd ja paneb selle paika, kui tema konteiner uuesti käivitub. Kui konteiner minuti jooksul ise ei käivitu, käivita see. Logi ütleb, millal taastamine on tehtud.",
+    nextStartUndo: "Hiljem tagasivõtmiseks taasta {{file}} sama taastevõtmega.",
     summaryTitle: "Varukoopias",
     summary: "Tehtud: {{date}}, Novogent {{novogent}}, Hermes {{hermes}}.",
     summaryMemory: "Mälu andmebaas on kaasas.",
@@ -583,6 +609,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "See versioon ei oska tööruumi Bottide ID-sid lugeda. Taasta varasem versioon koos selle enda andmebaasi ja tööruumi kaustadega.",
+    newerData:
+      "Midagi ei muudetud. Praegu töötav versioon on andmebaasi muutnud, seega varasem versioon seda avada ei saa.",
+    savedData:
+      "Andmebaas, nagu see oli enne seda uuendust, on siin: {{saved}}. Selle juurde naasmiseks käivita novogent stop, teisalda {{file}} ja selle kõrval olevad failid lõpuga -wal, -shm ja -journal teise kausta, kopeeri salvestatud andmebaas asukohta {{file}} ja käivita uuesti novogent rollback. See, mis Novogentisse pärast uuendust kirja pandi, on siis puudu.",
     none: "Varasemat versiooni, mille juurde tagasi minna, pole.",
     done: "Tagasi versioonil {{folder}}.",
   },

@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Slo opp hvordan det gjøres",
     failed: "Kunne ikke slå det opp",
   },
+  skill: {
+    running: "Skriver ned hvordan det gjøres",
+    done: "Skrev ned hvordan det gjøres",
+    failed: "Kunne ikke skrive det ned",
+  },
   code: {
     running: "Kjører kode",
     done: "Kjørte kode",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Foreslo innstillinger",
     failed: "Kunne ikke foreslå innstillingene",
   },
+  share: {
+    running: "Spør om andre får vite det",
+    done: "Spurte om andre får vite det",
+    failed: "Kunne ikke spørre om andre får vite det",
+  },
   checkReply: {
     running: "Sjekker hvordan svaret ser ut",
     done: "Sjekket hvordan svaret ser ut",
     failed: "Kunne ikke sjekke hvordan svaret ser ut",
+  },
+  workspace: {
+    running: "Jobber i arbeidsområdet",
+    done: "Jobbet i arbeidsområdet",
+    failed: "Kunne ikke gjøre det i arbeidsområdet",
+  },
+  newBot: {
+    running: "Setter opp en Bot",
+    done: "Satte opp en Bot",
+    failed: "Kunne ikke sette opp Boten",
+  },
+  decision: {
+    running: "Registrerer en beslutning",
+    done: "Registrerte en beslutning",
+    failed: "Kunne ikke registrere beslutningen",
+  },
+  bring: {
+    running: "Henter det fram til deg",
+    done: "Hentet det fram til deg",
+    failed: "Kunne ikke hente det fram til deg",
+  },
+  precedent: {
+    running: "Ser på tidligere beslutninger",
+    done: "Så på tidligere beslutninger",
+    failed: "Kunne ikke se på tidligere beslutninger",
+  },
+  goal: {
+    running: "Oppdaterer et mål",
+    done: "Oppdaterte et mål",
+    failed: "Kunne ikke oppdatere målet",
+  },
+  report: {
+    running: "Publiserer en rapport",
+    done: "Publiserte en rapport",
+    failed: "Kunne ikke publisere rapporten",
+  },
+  react: {
+    running: "Reagerer på en melding",
+    done: "Reagerte på en melding",
+    failed: "Kunne ikke reagere på meldingen",
+  },
+  video: {
+    running: "Lager en video",
+    done: "Lagde en video",
+    failed: "Kunne ikke lage videoen",
   },
   other: {
     running: "Jobber",

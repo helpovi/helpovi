@@ -125,6 +125,8 @@ export const installer: Translated = {
     root: "Körs som root. Ett vanligt användarkonto är säkrare för Botarna.",
     tools: "Hittade: {{tools}}",
     hermesNone: "Hermes finns inte på den här datorn",
+    hermesWsl:
+      "En Hermes är installerad i Linux på den här datorn (WSL): {{path}}. Novogent behöver en i själva Windows. För att ta med agenterna, kör hermes backup i Linux och kör sedan, när Hermes är installerat i Windows, hermes import där med filen den skapade.",
     hermesBroken: "går inte att köra: {{error}}",
     hermesMethod: "installerat med {{method}} i {{dir}}",
     hermesOld: "äldre än {{min}}, den äldsta version av Hermes som Novogent fungerar med",
@@ -154,6 +156,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} är äldre än {{min}}. Vad vill du göra?",
     update: "Uppdatera Hermes",
     install: "Installera ett nytt Hermes med det officiella installationsprogrammet",
+    folder: "Den finns i en annan mapp",
+    folderQuestion: "I vilken mapp ligger din Hermes?",
+    folderEmpty: "Mappen innehåller ingen Hermes. Välj den som har Hermes filen config.yaml.",
+    folderTaken:
+      "Mappen tillhör ett Novogent som är installerat på den här datorn. Välj en annan mapp.",
+    folderNoProgram:
+      "Mappen innehåller agenterna för en Hermes men inte programmet som kör dem. Välj en annan mapp. Vill du behålla agenterna, avbryt, börja om, installera en ny Hermes och ange den här mappen när du får frågan var Botarna ska finnas.",
     stop: "Avbryt här",
     stopHint: "Installera Hermes själv och kör det här igen",
     missingQuestion:
@@ -169,6 +178,11 @@ export const installer: Translated = {
     updateFailed: "Uppdateringen av Hermes avslutades med kod {{code}}.",
     installing: "Kör installationsprogrammet för Hermes ({{url}})",
     installFailed: "Installationsprogrammet för Hermes avslutades med kod {{code}}.",
+    installerChanged:
+      "Det nedladdade installationsprogrammet för Hermes är inte vad Novogent väntar sig ({{url}}). Inget kördes.",
+    installerUnreachable:
+      "Det gick inte att ladda ner installationsprogrammet för Hermes ({{url}}). Inget kördes. Kontrollera datorns uppkoppling.",
+    retry: "Försök igen",
     installed: "Hermes har installerats",
     notSettled:
       "Det finns fortfarande inget Hermes som Novogent kan använda, trots installation och uppdatering. Kör novogent doctor för att se varför.",
@@ -186,6 +200,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}; agenten där blir en Bot",
     existingHint_other: "{{path}}; de {{count}} agenterna där blir Botar",
     existingNew: "{{path}}, skapas nu",
+    folder: "I en Hermes i en annan mapp",
     sharedGateway: "Gatewayen i ditt Hermes är igång, så Novogent använder den också.",
   },
   workspace: {
@@ -544,6 +559,7 @@ export const installer: Translated = {
       off: "Säkerhetskopiorna har ingen återställningsnyckel än.",
       notInstalled: "Novogent är inte installerat här.",
       busy: "En annan säkerhetskopiering eller återställning pågår.",
+      changed: "Botar jobbade medan säkerhetskopian togs. Försök igen när de är klara.",
       hermes: "Hermes kunde inte säkerhetskopieras.",
       database: "Det gick inte att läsa Novogents databas.",
       archive:
@@ -555,6 +571,10 @@ export const installer: Translated = {
     missingMemory: "Minnets databas är inte med i säkerhetskopian: Honcho var inte igång.",
     missingHermesFiles:
       "Hermes hoppade över några filer i sin del. Resten finns i säkerhetskopian.",
+    missingMemoryElsewhere:
+      "Minnets databas finns inte med i säkerhetskopian: tjänsten körs skild från Novogent. Säkerhetskopiera den där den körs.",
+    otherUser:
+      "Kommandot måste köras som den användare som Novogent körs som, annars lämnar det filer som Novogent inte kan läsa. I en container, lägg till --user hermes direkt efter docker exec eller docker compose exec.",
     folderFailed: "Det gick inte att kopiera till mappen för säkerhetskopior.",
     s3Failed: "Det gick inte att ladda upp till lagringen.",
   },
@@ -568,6 +588,13 @@ export const installer: Translated = {
     opened: "Öppnade säkerhetskopian från {{date}}",
     wrongKey: "Återställningsnyckeln passar inte till säkerhetskopian.",
     notABackup: "Filen är ingen säkerhetskopia från Novogent, eller så är den skadad.",
+    otherVersion:
+      "Säkerhetskopian togs av en annan version av Novogent eller Hermes, så inget ändrades. Återställ den med versionen som tog den och uppdatera efter det.",
+    otherAccess:
+      "Det här Novogent har redan konton som skiljer sig från dem i säkerhetskopian, så inget ändrades. Återställ kopian i ett nytt, tomt Novogent innan någon skapar ett konto där.",
+    nextStart:
+      "Säkerhetskopian är kontrollerad och klar. Novogent stannar nu och lägger den på plats när containern startar igen. Startar containern inte av sig själv inom en minut, starta den. I loggen står det när återställningen är klar.",
+    nextStartUndo: "För att ångra det efteråt, återställ {{file}} med samma återställningsnyckel.",
     summaryTitle: "I säkerhetskopian",
     summary: "Skapad {{date}} av Novogent {{novogent}} med Hermes {{hermes}}.",
     summaryMemory: "Minnets databas är med.",
@@ -597,6 +624,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Den här versionen kan inte läsa Botarnas ID:n i arbetsytan. Återställ den tidigare versionen tillsammans med databasen och arbetsmapparna som hör till den.",
+    newerData:
+      "Inget ändrades. Versionen du kör nu har ändrat databasen, så den tidigare versionen kan inte öppna den.",
+    savedData:
+      "Databasen som den var före uppdateringen finns i {{saved}}. För att gå tillbaka till den, kör novogent stop, flytta {{file}} och filerna bredvid som slutar på -wal, -shm och -journal till en annan mapp, kopiera den sparade databasen till {{file}} och kör novogent rollback igen. Det som har registrerats i Novogent sedan uppdateringen saknas då.",
     none: "Det finns ingen tidigare version att gå tillbaka till.",
     done: "Tillbaka på {{folder}}.",
   },

@@ -2,6 +2,20 @@
   "title": "Operaciones",
   "promise": "Mantiene al día el inventario y los pedidos",
   "purpose": "Inventario, pedidos y proveedores",
+  "starters": {
+    "low": {
+      "label": "¿Qué se está acabando?",
+      "message": "Haz una lista de lo que se está acabando, cuántos días dura cada cosa al ritmo al que se vende y qué pedir primero."
+    },
+    "orders": {
+      "label": "¿Qué pedidos van tarde?",
+      "message": "Haz una lista de los pedidos abiertos que van tarde o están por retrasarse, por qué y qué decirle a cada cliente."
+    },
+    "supplier": {
+      "label": "Comparar proveedores",
+      "message": "Compara estos proveedores por precio, plazo de entrega y condiciones, y di a cuál le pedirías:"
+    }
+  },
   "keeps": {
     "stock": "Existencias y mínimos para reponer, en records/products",
     "orders": "Pedidos, desde la compra hasta la entrega, en records/orders",

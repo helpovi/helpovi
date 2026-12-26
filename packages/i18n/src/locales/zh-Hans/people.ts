@@ -1,0 +1,58 @@
+import type { Translated } from "../../translation";
+
+export const people: Translated = {
+  title: "成员",
+  intro: "谁有账号、每个人使用哪些 Bot、还能做什么。",
+  introInviter: "你创建的邀请链接。每个链接可供一人注册账号。",
+  forbidden: "只有所有者或所有者允许邀请成员的人才能打开。",
+  loadError: "成员加载失败。",
+  list: "账号",
+  closed: "已关闭的账号",
+  closedSince: "关闭日期：{{date}}",
+  you: "{{name}}（你）",
+  everything: "所有者 · 所有 Bot 和所有权限",
+  role: {
+    label: "角色",
+    owner: "所有者",
+    member: "成员",
+    ownerHint: "在工作区可以做任何事，并使用所有 Bot。别人的私密聊天对所有者同样不可见。",
+    memberHint: "使用你分配的 Bot，并可做你在下面开启的事。",
+    last: "工作区必须有一位所有者，请先让别人成为所有者。",
+    made: "{{name}} 现在是所有者。",
+    removed: "{{name}} 现在是普通成员。",
+    failed: "更改失败，请重试。",
+  },
+  permissions: {
+    title: "工作区权限",
+    makeBots: "新建 Bot",
+    files: "工作文件夹",
+    budget: "预算",
+    invite: "邀请成员",
+  },
+  hints: {
+    makeBots:
+      "对方的 Bot 在容器中运行命令，但浏览器中的步骤在服务器本机运行。请只给你放心交付服务器的人开启。",
+    files: "打开、修改和删除 Bot 使用的任何文件。",
+    budget: "查看费用，并更改工作区以及对方所用 Bot 的预算。",
+    invite: "给新成员的权限不能超过自己拥有的。",
+  },
+  switch: {
+    makeBots: "{{name}} 可以新建 Bot",
+    files: "{{name}} 可以使用工作文件夹",
+    budget: "{{name}} 可以更改预算",
+    invite: "{{name}} 可以邀请成员",
+  },
+  changedMeanwhile: "这期间有人改过。请重新查看后再修改。",
+  saveFailed: "保存失败，请重试。",
+  close: {
+    title: "关闭账号",
+    hint: "对方会在所有设备上退出登录且无法再登录。聊天和 Bot 保留，重新开启账号后可继续使用。",
+    own: "不能关闭自己的账号，需由另一位所有者操作。",
+    reopen: "重新开启账号",
+    reopenHint: "对方照常登录，并找回自己的 Bot 和聊天。",
+    done: "已关闭 {{name}} 的账号。",
+    undo: "撤销",
+    reopened: "{{name}} 的账号已重新开启。",
+    failed: "账号更改失败，请重试。",
+  },
+};

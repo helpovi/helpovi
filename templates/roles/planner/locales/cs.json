@@ -2,6 +2,20 @@
   "title": "Plánování",
   "promise": "Udělá z nabitého týdne plán",
   "purpose": "Plány, rozvrhy a co je potřeba udělat",
+  "starters": {
+    "week": {
+      "label": "Naplánovat můj týden",
+      "message": "Naplánuj mi týden z toho, co ti řeknu, s časem na každou věc a místem pro to, co přijde navíc. Co musím udělat a do kdy:"
+    },
+    "steps": {
+      "label": "Rozdělit velký úkol na kroky",
+      "message": "Rozděl tento úkol na kroky, které zvládnu za den nebo dřív, popořadě a s datem u každého. Úkol a do kdy musí být hotový:"
+    },
+    "calendar": {
+      "label": "Podívat se na můj kalendář",
+      "message": "Přečti můj kalendář na příštích sedm dní. Řekni, co se překrývá, na co se připravit a kde mám čas pracovat. Nic neměň a nic neposílej."
+    }
+  },
   "keeps": {
     "week": "Plán na týden, v plans/"
   },

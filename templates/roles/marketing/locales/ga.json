@@ -2,6 +2,20 @@
   "title": "Margaíocht",
   "promise": "Meallann sé daoine agus taispeánann sé cad a d’oibrigh",
   "purpose": "Feachtais, ábhar agus postálacha sóisialta",
+  "starters": {
+    "campaign": {
+      "label": "Pleanáil feachtas",
+      "message": "Pleanáil feachtas ón méid a insím duit, leis na cainéil, na dátaí agus conas a bheidh a fhios againn gur éirigh leis. Cad a dhíolaimid, cé leis, agus an buiséad:"
+    },
+    "posts": {
+      "label": "Scríobh seachtain de phostálacha",
+      "message": "Scríobh seachtain de phostálacha sóisialta dúinn, le líne do gach ceann faoi cad a thaispeánann an pictiúr. Cad atá nua anseo:"
+    },
+    "worked": {
+      "label": "Cad a d’oibrigh an mhí seo caite?",
+      "message": "Féach ar fheachtais agus ar phostálacha na míosa seo caite: cad a mheall daoine, cad nár mheall, agus cad a dhéanfá níos mó de an mhí seo chugainn."
+    }
+  },
   "keeps": {
     "campaigns": "Feachtais fógraíochta, a mbuiséid agus a dtorthaí, i records/campaigns agus records/ads",
     "content": "An féilire ábhair, ón smaoineamh go dtí an foilsiú, i records/content",

@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Ha guardato come si fa",
     failed: "Istruzioni non trovate",
   },
+  skill: {
+    running: "Sta annotando come si fa",
+    done: "Ha annotato come si fa",
+    failed: "Impossibile annotarlo",
+  },
   code: {
     running: "Sta eseguendo del codice",
     done: "Ha eseguito del codice",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Ha proposto delle impostazioni",
     failed: "Impostazioni non proposte",
   },
+  share: {
+    running: "Sta chiedendo se altri possono saperlo",
+    done: "Ha chiesto se altri possono saperlo",
+    failed: "Impossibile chiedere se altri possono saperlo",
+  },
   checkReply: {
     running: "Sta controllando come si vede la risposta",
     done: "Ha controllato come si vede la risposta",
     failed: "Controllo della risposta non riuscito",
+  },
+  workspace: {
+    running: "Sta lavorando nello spazio di lavoro",
+    done: "Ha lavorato nello spazio di lavoro",
+    failed: "Impossibile farlo nello spazio di lavoro",
+  },
+  newBot: {
+    running: "Sta configurando un Bot",
+    done: "Ha configurato un Bot",
+    failed: "Impossibile configurare il Bot",
+  },
+  decision: {
+    running: "Sta registrando una decisione",
+    done: "Ha registrato una decisione",
+    failed: "Impossibile registrare la decisione",
+  },
+  bring: {
+    running: "Te lo sta portando",
+    done: "Te l’ha portato",
+    failed: "Impossibile portartelo",
+  },
+  precedent: {
+    running: "Sta guardando le decisioni precedenti",
+    done: "Ha guardato le decisioni precedenti",
+    failed: "Impossibile guardare le decisioni precedenti",
+  },
+  goal: {
+    running: "Sta aggiornando un obiettivo",
+    done: "Ha aggiornato un obiettivo",
+    failed: "Impossibile aggiornare l’obiettivo",
+  },
+  report: {
+    running: "Sta pubblicando un report",
+    done: "Ha pubblicato un report",
+    failed: "Impossibile pubblicare il report",
+  },
+  react: {
+    running: "Sta reagendo a un messaggio",
+    done: "Ha reagito a un messaggio",
+    failed: "Impossibile reagire al messaggio",
+  },
+  video: {
+    running: "Sta creando un video",
+    done: "Ha creato un video",
+    failed: "Impossibile creare il video",
   },
   other: {
     running: "Al lavoro",

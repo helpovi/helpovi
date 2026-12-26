@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Provo përsëri",
+  copyFailed: "Nuk u kopjua. Zgjidhe dhe kopjoje vetë.",
   loadFailed: "Një pjesë e kësaj faqeje nuk u ngarkua.",
+  refreshFailed: "Nuk u ringarkua. Çfarë sheh mund të jetë e vjetruar.",
+  ownerOnly: "Këtë e hap vetëm një pronar. Kërkojani njërit nëse të duhet.",
   loading: "Po ngarkohet…",
   refreshing: "Faqja po ringarkohet…",
   back: "Prapa",

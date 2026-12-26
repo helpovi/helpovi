@@ -2,6 +2,20 @@
   "title": "营销",
   "promise": "带来客户，并告诉你哪些做法有效",
   "purpose": "广告、内容和社交媒体",
+  "starters": {
+    "campaign": {
+      "label": "策划一次活动",
+      "message": "根据我说的内容策划一次营销活动，包括渠道、日期和如何判断是否有效。卖什么、卖给谁、预算："
+    },
+    "posts": {
+      "label": "写一周的帖子",
+      "message": "为我们写一周的社交媒体帖子，每条附一句配图内容。我们的新动态："
+    },
+    "worked": {
+      "label": "上个月什么有效果？",
+      "message": "看看上个月的活动和帖子：什么带来了客户、什么没有，下个月你会多做什么。"
+    }
+  },
   "keeps": {
     "campaigns": "广告系列及其预算和效果，存放在 records/campaigns 和 records/ads",
     "content": "从构思到发布的内容日历，存放在 records/content",

@@ -2,6 +2,20 @@
   "title": "Planering",
   "promise": "Gör en plan av en fullspäckad vecka",
   "purpose": "Planer, scheman och att göra-listor",
+  "starters": {
+    "week": {
+      "label": "Planera min vecka",
+      "message": "Planera min vecka utifrån det jag berättar, med en tid för varje sak och plats för det som dyker upp. Vad jag måste göra och till när:"
+    },
+    "steps": {
+      "label": "Dela upp ett stort jobb i steg",
+      "message": "Dela upp det här jobbet i steg jag kan bli klar med på högst en dag, i ordning och med datum för varje. Jobbet och när det måste vara klart:"
+    },
+    "calendar": {
+      "label": "Titta i min kalender",
+      "message": "Läs min kalender för de kommande sju dagarna. Säg vad som krockar, vad jag bör förbereda och när jag har tid att jobba. Ändra inget och skicka inget."
+    }
+  },
   "keeps": {
     "week": "Veckans plan, i plans/"
   },

@@ -28,6 +28,7 @@ export const voice: Translated = {
   dictate: "Sọ̀rọ̀ dípò kí o kọ̀wé",
   dictation: {
     listening: "Ń tẹ́tí sílẹ̀…",
+    allowMic: "Gba gbohùngbohùn láàyè nínú aṣàwákiri rẹ láti bẹ̀rẹ̀.",
     working: "Ń sọ ọ́ di ọ̀rọ̀ kíkọ…",
     done: "Mo ti sọ tán, sọ ọ́ di ọ̀rọ̀ kíkọ",
     cancel: "Fagilé",
@@ -43,6 +44,11 @@ export const voice: Translated = {
   },
   readAloud: "Kà á síta",
   stopReading: "Má kà á mọ́",
+  replies: {
+    read: "Máa ka èsì sókè",
+    costs: "Ohùn yìí ń gba owó fún èsì kọ̀ọ̀kan tó bá kà.",
+    mayCost: "Ohùn yìí lè gba owó fún èsì kọ̀ọ̀kan.",
+  },
   listen: "Gbọ́ ọ",
   listenTo: "Gbọ́ ohùn {{name}}",
   problems: {

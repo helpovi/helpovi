@@ -33,6 +33,7 @@ export const voice: Translated = {
   dictate: "التحدث بدلًا من الكتابة",
   dictation: {
     listening: "جارٍ الاستماع…",
+    allowMic: "اسمح للمتصفح باستخدام الميكروفون للبدء.",
     working: "جارٍ التحويل إلى نص…",
     done: "إنهاء التسجيل وتحويله إلى نص",
     cancel: "إلغاء",
@@ -48,6 +49,11 @@ export const voice: Translated = {
   },
   readAloud: "قراءة بصوت عالٍ",
   stopReading: "إيقاف القراءة",
+  replies: {
+    read: "قراءة الردود بصوت عالٍ",
+    costs: "هذا الصوت يكلّف مالًا عن كل رد يقرؤه.",
+    mayCost: "قد يكلّف هذا الصوت مالًا عن كل رد.",
+  },
   listen: "استماع",
   listenTo: "الاستماع إلى {{name}}",
   problems: {

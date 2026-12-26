@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Ra kif issir",
     failed: "Ma setax jara kif issir",
   },
+  skill: {
+    running: "Qed jikteb kif isir",
+    done: "Kiteb kif isir",
+    failed: "Ma rnexxilux jikteb kif isir",
+  },
   code: {
     running: "Qed iħaddem kodiċi",
     done: "Ħaddem kodiċi",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Issuġġerixxa settings",
     failed: "Ma setax jissuġġerixxi s-settings",
   },
+  share: {
+    running: "Qed jistaqsi jekk oħrajn jistgħux ikunu jafu",
+    done: "Staqsa jekk oħrajn jistgħux ikunu jafu",
+    failed: "Ma rnexxilux jistaqsi jekk oħrajn jistgħux ikunu jafu",
+  },
   checkReply: {
     running: "Qed jara kif tidher ir-risposta",
     done: "Ra kif tidher ir-risposta",
     failed: "Ma setax jara kif tidher ir-risposta",
+  },
+  workspace: {
+    running: "Qed jaħdem fl-ispazju tax-xogħol",
+    done: "Ħadem fl-ispazju tax-xogħol",
+    failed: "Ma rnexxilux jagħmel dan fl-ispazju tax-xogħol",
+  },
+  newBot: {
+    running: "Qed jissettja Bot",
+    done: "Issettja Bot",
+    failed: "Ma rnexxilux jissettja l-Bot",
+  },
+  decision: {
+    running: "Qed iniżżel deċiżjoni",
+    done: "Niżżel deċiżjoni",
+    failed: "Ma rnexxilux iniżżel id-deċiżjoni",
+  },
+  bring: {
+    running: "Qed iġibhielek",
+    done: "Ġabhielek",
+    failed: "Ma rnexxilux iġibhielek",
+  },
+  precedent: {
+    running: "Qed jara deċiżjonijiet ta’ qabel",
+    done: "Ra deċiżjonijiet ta’ qabel",
+    failed: "Ma rnexxilux jara deċiżjonijiet ta’ qabel",
+  },
+  goal: {
+    running: "Qed jaġġorna għan",
+    done: "Aġġorna għan",
+    failed: "Ma rnexxilux jaġġorna l-għan",
+  },
+  report: {
+    running: "Qed jippubblika rapport",
+    done: "Ippubblika rapport",
+    failed: "Ma rnexxilux jippubblika r-rapport",
+  },
+  react: {
+    running: "Qed jirreaġixxi għal messaġġ",
+    done: "Irreaġixxa għal messaġġ",
+    failed: "Ma rnexxilux jirreaġixxi għall-messaġġ",
+  },
+  video: {
+    running: "Qed jagħmel vidjow",
+    done: "Għamel vidjow",
+    failed: "Ma rnexxilux jagħmel il-vidjow",
   },
   other: {
     running: "Qed jaħdem",

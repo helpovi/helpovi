@@ -85,6 +85,29 @@ export const passwords: Translated = {
     not_found: "Ya se había quitado.",
     failed: "No se pudo guardar. Inténtalo de nuevo.",
   },
+  signIns: {
+    title: "Sesiones iniciadas",
+    note: "Los sitios web en los que {{name}} tiene la sesión iniciada en su navegador. Cerrar sesión aquí no la cierra en otros lugares y la cuenta se conserva. Para cerrar también esas, usa los ajustes del propio sitio.",
+    empty:
+      "Aún no hay sitios web. Aparece uno aquí cuando {{name}} inicia sesión con un usuario y contraseña guardados, o cuando tú la inicias en su computadora.",
+    loadError: "No se pudo leer dónde tiene sesión iniciada el Bot.",
+    by: {
+      login: "Desde el {{day}}, con un usuario y contraseña guardados",
+      person: "Desde el {{day}}, por una persona en su computadora",
+    },
+    waiting: "Aún no se cerró la sesión. Se cierra antes de que el Bot abra otra página.",
+    signOut: "Cerrar sesión",
+    signOutOf: "Cerrar sesión en {{site}}",
+    ask: "Cerrar sesión no se puede deshacer. El Bot tendrá que volver a iniciar sesión para usar este sitio.",
+    along: "También se cierran: {{sites}}.",
+    alongMore_one: "También se cierran: {{sites}} y {{count}} más.",
+    alongMore_many: "También se cierran: {{sites}} y {{count}} más.",
+    alongMore_other: "También se cierran: {{sites}} y {{count}} más.",
+    ended: "Se cerró la sesión en {{site}}.",
+    willEnd:
+      "Aún no se cerró la sesión en {{site}}. Se cierra antes de que el Bot abra otra página.",
+    failed: "No se pudo cerrar la sesión. Inténtalo de nuevo.",
+  },
   keys: {
     title: "Claves",
     note: "Aquí están las claves que las conexiones y los servicios le dieron a {{name}}, junto a las que tú agregas para sus comandos. Novogent nunca muestra el valor de una clave.",

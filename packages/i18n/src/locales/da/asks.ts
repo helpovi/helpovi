@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} vil ændre filer i en mappe",
     site: "{{name}} vil have adgang til {{host}}",
     screen: "{{name}} vil bruge sin computer",
+    schedule: "{{name}} vil oprette en rutine",
+    scheduleEdit: "{{name}} vil ændre en rutine",
     reason: "Derfor spørger Botten: {{reason}}",
     once: "Tillad",
     session: "Tillad i denne chat",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Tilføjer en forbindelse til en Bot ud fra adressen",
+      },
+      mail: {
+        setUp: "Giver en Bot sin egen mailadresse",
       },
       memory: {
         addLinkedSpace: "Tilknytter et hukommelsesområde fra en anden computer",
@@ -127,6 +132,34 @@ export const asks: Translated = {
     forbiddenLine: "De ændrer, hvordan Bots arbejder her. Bed en ejer om at åbne denne chat.",
     failed: "Ikke alle indstillinger blev gemt. Prøv igen.",
   },
+  share: {
+    title: "Skal alle her vide det?",
+    titleTeam: "Skal teamet under {{name}} vide det?",
+    readers:
+      "Siger du ja, kan alle Bots bruge netop denne sætning, og alle her kan læse den i den fælles hukommelse med dit navn.",
+    readersTeam:
+      "Siger du ja, kan Botterne i teamet under {{name}} bruge netop denne sætning, og de, der må åbne teamets hukommelse, læser den med dit navn.",
+    rest: "Intet andet fra denne chat følger med. Uden svar bliver det kun dit.",
+    replaces: "Den træder i stedet for “{{text}}”.",
+    contradicts: "Den modsiger “{{text}}”. Den gælder, indtil en ejer vælger.",
+    yes: "Ja, del den",
+    no: "Kun mig",
+    outcome: {
+      shared: "Delt",
+      waiting: "Venter på en ejer",
+      private: "Beholdt kun for dig",
+      refused: "Den tidligere oplysning gælder",
+      removed: "Deles ikke længere",
+    },
+    outcomeLine: {
+      shared: "Andre Bots kan bruge sætningen fra deres næste svar.",
+      waiting: "Den modsiger noget, der er delt tidligere. Det gælder, indtil en ejer vælger.",
+      private: "Ingen andre fik det at vide.",
+      refused: "En ejer så på begge og beholdt det, der stod før.",
+      removed: "Den er trukket tilbage, så andre Bots bruger den ikke.",
+    },
+    failed: "Dit svar blev ikke gemt. Prøv igen.",
+  },
   sudo: {
     title: "{{name}} mangler adgangskoden til computeren",
     field: "Adgangskode",
@@ -178,6 +211,24 @@ export const asks: Translated = {
     forgot: "{{name}} spørger igen næste gang.",
     failed: "Svaret kunne ikke trækkes tilbage. Prøv igen.",
     gone: "Svaret kan ikke længere trækkes tilbage.",
+  },
+  files: {
+    attach: "Tilføj et billede eller en fil",
+    failed: "En fil blev ikke uploadet. Prøv den igen, eller send dit svar uden.",
+    retry: "Prøv {{name}} igen",
+  },
+  settled: {
+    region: "Svar, der ikke blev sendt",
+    title: "Det blev afgjort, mens du skrev",
+    copy: "Kopiér",
+    copied: "Kopieret",
+    send: "Send til chatten med {{name}}",
+    message: "Om “{{title}}”, som blev afgjort, mens jeg skrev mit svar:\n\n{{text}}",
+    sent: "Sendt til {{name}}.",
+    sendFailed: "Det nåede ikke frem til {{name}}. Det, du skrev, er her stadig.",
+    letGo: "Kassér svaret",
+    gone: "Svaret er kasseret.",
+    undo: "Fortryd",
   },
   stopAsking: {
     action: "Spørg ikke mere i denne chat",

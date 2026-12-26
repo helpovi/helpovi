@@ -128,6 +128,8 @@ export const installer: Translated = {
     root: "Root felhasználóként fut. A Botokhoz biztonságosabb egy hétköznapi felhasználói fiók.",
     tools: "Megvan: {{tools}}",
     hermesNone: "Nincs Hermes ezen a gépen",
+    hermesWsl:
+      "Ezen a számítógépen Linuxon (WSL) belül van egy Hermes: {{path}}. A Novogentnek magán a Windowson telepített Hermes kell. Az ügynökei átviteléhez futtasd Linuxban a hermes backup parancsot, majd ha a Hermes Windowson telepítve van, ott futtasd a hermes import parancsot az elkészült fájllal.",
     hermesBroken: "nem fut: {{error}}",
     hermesMethod: "telepítés módja: {{method}}, helye: {{dir}}",
     hermesOld: "régebbi, mint {{min}}, a legrégebbi Hermes, amellyel a Novogent működik",
@@ -157,6 +159,14 @@ export const installer: Translated = {
     oldQuestion: "A Hermes {{version}} régebbi, mint {{min}}. Mi legyen?",
     update: "Hermes frissítése",
     install: "Új Hermes telepítése a hivatalos telepítővel",
+    folder: "Másik mappában van",
+    folderQuestion: "Melyik mappában van a Hermesed?",
+    folderEmpty:
+      "Ebben a mappában nincs Hermes. Válaszd azt, amelyikben a Hermes config.yaml fájlja van.",
+    folderTaken:
+      "Ez a mappa egy ezen a számítógépen telepített Novogenthez tartozik. Válassz másik mappát.",
+    folderNoProgram:
+      "Ebben a mappában egy Hermes ügynökei vannak, de az őket futtató program nincs. Válassz másik mappát. Az ügynökök megtartásához vond vissza, kezdd újra, telepíts új Hermest, és ezt a mappát add meg, amikor megkérdezzük, hol legyenek a Botok.",
     stop: "Leállítás",
     stopHint: "Telepítsd a Hermest magad, majd futtasd ezt újra",
     missingQuestion:
@@ -173,6 +183,11 @@ export const installer: Translated = {
     updateFailed: "A Hermes frissítése ezzel a kóddal ért véget: {{code}}.",
     installing: "A Hermes telepítőjének futtatása ({{url}})",
     installFailed: "A Hermes telepítője ezzel a kóddal állt le: {{code}}.",
+    installerChanged:
+      "A Hermes letöltött telepítője nem az, amit a Novogent vár ({{url}}). Semmi sem futott le.",
+    installerUnreachable:
+      "A Hermes telepítőjét nem sikerült letölteni ({{url}}). Semmi sem futott le. Ellenőrizd a számítógép internetkapcsolatát.",
+    retry: "Újra",
     installed: "A Hermes telepítve",
     notSettled:
       "A telepítés és a frissítés után sincs olyan Hermes, amelyet a Novogent használni tudna. Nézd meg a novogent doctor paranccsal.",
@@ -190,6 +205,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}; a benne lévő {{count}} ügynökből Bot lesz",
     existingHint_other: "{{path}}; a benne lévő {{count}} ügynökből Bot lesz",
     existingNew: "{{path}}, most jön létre",
+    folder: "Egy másik mappában lévő Hermesben",
     sharedGateway: "A Hermesed átjárója fut; a Novogent is ezt használja.",
   },
   workspace: {
@@ -550,6 +566,7 @@ export const installer: Translated = {
       off: "A biztonsági mentésekhez még nincs helyreállítási kulcs.",
       notInstalled: "A Novogent itt nincs telepítve.",
       busy: "Másik biztonsági mentés vagy visszaállítás fut.",
+      changed: "A mentés készítése közben Botok dolgoztak. Próbáld újra, ha végeztek.",
       hermes: "A Hermes nem tudott biztonsági mentést készíteni magáról.",
       database: "Nem sikerült olvasni a Novogent adatbázisát.",
       archive: "Nem sikerült megírni a mentés fájlját. Ellenőrizd a szabad lemezterületet.",
@@ -560,6 +577,10 @@ export const installer: Translated = {
     missingMemory: "A memória adatbázisa nincs benne ebben a mentésben: a Honcho nem futott.",
     missingHermesFiles:
       "A Hermes kihagyott néhány fájlt a saját részéből; a többi benne van a mentésben.",
+    missingMemoryElsewhere:
+      "A memória adatbázisa nincs benne ebben a mentésben: a szolgáltatása a Novogenttől külön fut. Ott készíts róla mentést, ahol fut.",
+    otherUser:
+      "Ezt a parancsot azzal a felhasználóval kell futtatni, akivel a Novogent fut, különben olyan fájlok maradnak, amelyeket a Novogent nem tud olvasni. Konténerben add hozzá a --user hermes kapcsolót közvetlenül a docker exec vagy a docker compose exec után.",
     folderFailed: "Nem sikerült a mentések mappájába másolni.",
     s3Failed: "Nem sikerült feltölteni a tárhelyre.",
   },
@@ -573,6 +594,14 @@ export const installer: Translated = {
     opened: "Mentés megnyitva, készült: {{date}}",
     wrongKey: "Ez a helyreállítási kulcs nem nyitja a mentést.",
     notABackup: "Ez a fájl nem a Novogent biztonsági mentése, vagy megsérült.",
+    otherVersion:
+      "Ezt a mentést a Novogent vagy a Hermes másik verziója készítette, ezért semmi sem változott. Állítsd vissza azzal a verzióval, amelyik készítette, és utána frissíts.",
+    otherAccess:
+      "Ebben a Novogentben már vannak fiókok, és eltérnek a mentésben lévőktől, ezért semmi sem változott. A mentést egy új, üres Novogentbe állítsd vissza, mielőtt ott bárki fiókot hoz létre.",
+    nextStart:
+      "A mentés ellenőrizve, készen áll. A Novogent most leáll, és a konténer újraindulásakor a helyére teszi. Ha a konténer egy percen belül nem indul el magától, indítsd el. A naplójában látszik, mikor készült el a visszaállítás.",
+    nextStartUndo:
+      "Ha utána vissza akarod vonni, állítsd vissza ezt ugyanazzal a helyreállítási kulccsal: {{file}}.",
     summaryTitle: "A mentés tartalma",
     summary: "Készült: {{date}}, Novogent {{novogent}}, Hermes {{hermes}}.",
     summaryMemory: "A memória adatbázisa benne van.",
@@ -604,6 +633,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Ez a verzió nem tudja olvasni a munkaterület Bot-azonosítóit. A korábbi verziót a saját adatbázisával és munkamappáival együtt állítsd vissza.",
+    newerData:
+      "Semmi sem változott. A most futó verzió módosította az adatbázist, ezért a korábbi verzió nem tudja megnyitni.",
+    savedData:
+      "A frissítés előtti adatbázis itt van: {{saved}}. A visszatéréshez futtasd a novogent stop parancsot, helyezd át ezt a fájlt ({{file}}) és a mellette lévő, -wal, -shm és -journal végződésű fájlokat egy másik mappába, másold a mentett adatbázist ennek a helyére: {{file}}, majd futtasd újra a novogent rollback parancsot. Ilyenkor a frissítés óta a Novogentben rögzítettek hiányozni fognak.",
     none: "Nincs korábbi verzió, amelyre vissza lehetne térni.",
     done: "Újra ez a verzió fut: {{folder}}.",
   },

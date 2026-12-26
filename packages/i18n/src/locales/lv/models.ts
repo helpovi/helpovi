@@ -6,6 +6,24 @@ export const models: Translated = {
   routineDescription:
     "Modelis, ko izmanto šī rutīna. Kamēr citu neizvēlaties, tas ir tāds pats kā Botam {{name}}.",
   botsOwn: "Tāds pats kā Botam {{name}}",
+  follow: {
+    same: "Tāds pats kā {{name}} ({{model}})",
+    workspace: "darbvieta",
+    itsTeam: "savai komandai",
+    line: "Izmanto to pašu modeli, ko {{name}}",
+    own: "Ir savs modelis",
+  },
+  team: {
+    title: "Komandas modelis",
+    hint: "To izmanto komandas Boti, kam nav sava modeļa.",
+    unread: "Neizdevās nolasīt modeli",
+    saved: "Komanda, ko vada {{name}}, izmantos modeli {{model}}.",
+    savedInherit: "Komanda, ko vada {{name}}, atkal seko augstākajai.",
+    kept_zero: "{{names}} nevar izmantot šo modeli un paliek pie sava.",
+    kept_one: "{{names}} nevar izmantot šo modeli un paliek pie sava.",
+    kept_other: "{{names}} nevar izmantot šo modeli un paliek pie sava.",
+    nobody: "Neviens šīs komandas Bots nevar izmantot šo modeli.",
+  },
   search: "Meklēt modeļus",
   pinned: "Piespraustie",
   pin: "Piespraust modeli {{model}}",
@@ -55,5 +73,10 @@ export const models: Translated = {
     note: "Ja palīgiem ir savs modelis un tas nevar atbildēt, tie nepāriet uz rezerves modeli.",
     saved: "Jaunie palīgi izmantos modeli {{model}}",
     savedOwn: "Jaunie palīgi izmantos paša Bota modeli",
+    carryOn: "Turpināt pašiem",
+    carryOnHint:
+      "Palīgs, ko pārtrauca lietojuma limits vai restartēšana, turpina, kur apstājās, ne vairāk kā divreiz un sešu stundu laikā. Tas izmanto vairāk Bota budžeta, kamēr neviens neskatās. Jūsu apturēts palīgs paliek apturēts.",
+    needsBudget: "Bota {{name}} palīgi varēs turpināt paši, kad tā izdevumus ierobežos budžets.",
+    setBudget: "Vispirms noteikt budžetu",
   },
 };

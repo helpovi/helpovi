@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "Greitis",
     channels: "Žinučių programėlėse",
   },
+  looks: "Peržiūrėti dokumentus prieš perduodant",
+  looksNote:
+    "Peržiūri kiekvieną baigtų skaidrių, „Word“ ir PDF failų puslapį ir pataiso, ką randa. Tai trunka šiek tiek ilgiau ir labiau naudoja modelį.",
+  looksError: "Nepavyko išsaugoti. Patikrinkite, ar „Hermes“ veikia, ir bandykite dar kartą.",
   summaryNote: "Šie pakeitimai įsigalios nuo kitos žinutės.",
   helpersNote:
     "Pagalbininkai yra Boto kopijos, kurios vienu metu dirba su skirtingomis didelės užduoties dalimis.",

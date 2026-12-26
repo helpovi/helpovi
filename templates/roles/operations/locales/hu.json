@@ -2,6 +2,20 @@
   "title": "Működés",
   "promise": "Rendben tartja a készletet és a rendeléseket",
   "purpose": "Készlet, rendelések és beszállítók",
+  "starters": {
+    "low": {
+      "label": "Mi fogy ki?",
+      "message": "Sorold fel, mi van fogytán, a mostani eladási ütemben hány napig elég, és mit rendeljünk meg először."
+    },
+    "orders": {
+      "label": "Mely rendelések késnek?",
+      "message": "Sorold fel a késő vagy hamarosan késő nyitott rendeléseket, az okát, és hogy mit mondjunk az egyes vevőknek."
+    },
+    "supplier": {
+      "label": "Beszállítók összehasonlítása",
+      "message": "Hasonlítsd össze ezeket a beszállítókat ár, szállítási idő és feltételek szerint, és mondd meg, melyiktől rendelnél:"
+    }
+  },
   "keeps": {
     "stock": "Készletszámok és minimumkészletek, itt: records/products",
     "orders": "Rendelések a leadástól a kézbesítésig, itt: records/orders",

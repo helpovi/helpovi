@@ -111,6 +111,8 @@ export const installer: Translated = {
     root: "يعمل بصلاحيات root. حساب مستخدم عادي أكثر أمانًا للبوتات.",
     tools: "الأدوات الموجودة: {{tools}}",
     hermesNone: "لا يوجد Hermes على هذا الكمبيوتر",
+    hermesWsl:
+      "هناك Hermes مثبّت داخل Linux على هذا الكمبيوتر (WSL): {{path}}. يحتاج Novogent إلى نسخة على Windows نفسه. لنقل وكلائها، شغّل في Linux الأمر hermes backup، وبعد تثبيت Hermes على Windows، شغّل هناك على الملف الناتج الأمر hermes import",
     hermesBroken: "لا يعمل: {{error}}",
     hermesMethod: "مثبّت عبر {{method}} في {{dir}}",
     hermesOld: "أقدم من {{min}}، وهو أقدم إصدار من Hermes يعمل معه Novogent",
@@ -148,6 +150,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} أقدم من الإصدار {{min}}. ما الخطوة التالية؟",
     update: "تحديث نسخة Hermes هذه",
     install: "تثبيت نسخة Hermes جديدة ببرنامج التثبيت الرسمي",
+    folder: "هو في مجلد آخر",
+    folderQuestion: "في أي مجلد نسخة Hermes لديك؟",
+    folderEmpty:
+      "لا توجد نسخة Hermes في هذا المجلد. اختر المجلد الذي يحتوي ملف Hermes المسمى config.yaml",
+    folderTaken: "هذا المجلد يخص نسخة Novogent مثبّتة على هذا الكمبيوتر. اختر مجلدًا آخر.",
+    folderNoProgram:
+      "يحتوي هذا المجلد وكلاء Hermes، لكن ليس البرنامج الذي يشغّلهم. اختر مجلدًا آخر. للاحتفاظ بهؤلاء الوكلاء، ألغِ وابدأ من جديد، وثبّت Hermes جديدًا، واذكر هذا المجلد حين يُسأل عن مكان البوتات.",
     stop: "التوقف هنا",
     stopHint: "ثبّت Hermes بنفسك، ثم نفّذ هذا الأمر مرة أخرى",
     missingQuestion: "لا توجد على هذا الكمبيوتر نسخة Hermes يمكن أن يستخدمها Novogent. تثبيتها الآن؟",
@@ -161,6 +170,10 @@ export const installer: Translated = {
     updateFailed: "انتهى تحديث Hermes بالرمز {{code}}.",
     installing: "جارٍ تشغيل برنامج تثبيت Hermes ({{url}})",
     installFailed: "انتهى برنامج تثبيت Hermes بالرمز {{code}}.",
+    installerChanged: "ملف تثبيت Hermes المنزَّل ليس ما يتوقعه Novogent ({{url}}). لم يُنفَّذ شيء.",
+    installerUnreachable:
+      "تعذّر تنزيل ملف تثبيت Hermes ({{url}}). لم يُنفَّذ شيء. تحقّق من اتصال هذا الكمبيوتر بالإنترنت.",
+    retry: "إعادة المحاولة",
     installed: "تم تثبيت Hermes",
     notSettled:
       "بعد التثبيت والتحديث، لم تتوفر نسخة Hermes يمكن أن يستخدمها Novogent. للتفاصيل نفّذ الأمر novogent doctor.",
@@ -182,6 +195,7 @@ export const installer: Translated = {
     existingHint_many: "{{path}}؛ فيه {{count}} وكيلًا سيصبحون بوتات",
     existingHint_other: "{{path}}؛ فيه {{count}} وكيل سيصبحون بوتات",
     existingNew: "{{path}}، يُنشأ الآن",
+    folder: "في Hermes بمجلد آخر",
     sharedGateway: "بوابة Hermes لديك تعمل؛ سيستخدمها Novogent أيضًا.",
   },
   workspace: {
@@ -539,6 +553,7 @@ export const installer: Translated = {
       off: "لا يوجد مفتاح استرداد للنسخ الاحتياطي بعد.",
       notInstalled: "Novogent غير مثبّت هنا.",
       busy: "توجد عملية نسخ احتياطي أو استعادة أخرى جارية.",
+      changed: "كانت البوتات تعمل أثناء أخذ النسخة الاحتياطية. حاول مرة أخرى حين تنتهي.",
       hermes: "تعذّر على Hermes إنشاء نسخته الاحتياطية.",
       database: "تعذّرت قراءة قاعدة بيانات Novogent.",
       archive: "تعذّرت كتابة ملف النسخة الاحتياطية. تحقّق من المساحة الفارغة على القرص.",
@@ -548,6 +563,10 @@ export const installer: Translated = {
       "تنقص هذه النسخة الاحتياطية بيانات من نسخة Hermes واحدة أو أكثر. تحقّق من اتصالها في الإعدادات > الخادم، ثم أنشئ نسخة احتياطية جديدة.",
     missingMemory: "لا تتضمن هذه النسخة الاحتياطية قاعدة بيانات الذاكرة، لأن خدمة Honcho كانت متوقفة.",
     missingHermesFiles: "استثنى Hermes بعض ملفاته؛ البقية موجودة في النسخة الاحتياطية.",
+    missingMemoryElsewhere:
+      "قاعدة بيانات الذاكرة ليست في هذه النسخة الاحتياطية: خدمتها تعمل منفصلة عن Novogent. انسخها احتياطيًا حيث تعمل.",
+    otherUser:
+      "يجب تشغيل هذا الأمر بالمستخدم الذي يعمل به Novogent، وإلا ترك ملفات لا يستطيع Novogent قراءتها. في الحاوية، أضف مباشرة بعد docker exec أو docker compose exec الخيار --user hermes",
     folderFailed: "تعذّر النسخ إلى مجلد النسخ الاحتياطي.",
     s3Failed: "تعذّر الرفع إلى مساحة التخزين.",
   },
@@ -561,6 +580,13 @@ export const installer: Translated = {
     opened: "تم فتح النسخة الاحتياطية المُنشأة بتاريخ {{date}}",
     wrongKey: "مفتاح الاسترداد هذا لا يفتح النسخة الاحتياطية.",
     notABackup: "هذا الملف ليس نسخة احتياطية من Novogent، أو أنه تالف.",
+    otherVersion:
+      "أخذ هذه النسخة الاحتياطية إصدار آخر من Novogent أو Hermes، فلم يتغير شيء. استعدها بالإصدار الذي أخذها، ثم حدّث بعد ذلك.",
+    otherAccess:
+      "في نسخة Novogent هذه حسابات بالفعل، وهي تختلف عما في النسخة الاحتياطية، فلم يتغير شيء. استعد النسخة الاحتياطية في نسخة Novogent جديدة فارغة قبل أن ينشئ أحد حسابًا هناك.",
+    nextStart:
+      "تم فحص النسخة الاحتياطية وهي جاهزة. يتوقف Novogent الآن ويضعها مكانها عند بدء حاويته من جديد. إن لم تبدأ الحاوية من تلقاء نفسها خلال دقيقة، فشغّلها. يذكر سجلها متى تنتهي الاستعادة.",
+    nextStartUndo: "للتراجع عن ذلك لاحقًا، استعد {{file}} بمفتاح الاسترداد نفسه.",
     summaryTitle: "محتوى النسخة الاحتياطية",
     summary: "تاريخ الإنشاء: {{date}}، بإصدار Novogent {{novogent}} مع Hermes {{hermes}}.",
     summaryMemory: "تتضمن قاعدة بيانات الذاكرة.",
@@ -588,6 +614,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "لا يمكن لهذا الإصدار قراءة معرّفات بوتات مساحة العمل. استعد الإصدار السابق مع قاعدة بياناته ومجلدات عمله.",
+    newerData:
+      "لم يتغير شيء. غيّر الإصدار الذي تشغّله الآن قاعدة البيانات، فلا يستطيع الإصدار السابق فتحها.",
+    savedData:
+      "قاعدة البيانات كما كانت قبل ذلك التحديث موجودة في {{saved}}. للعودة إليها، شغّل الأمر novogent stop ثم انقل {{file}} والملفات المجاورة له المنتهية بـ -wal و-shm و-journal إلى مجلد آخر، وانسخ قاعدة البيانات المحفوظة إلى {{file}}، ثم شغّل مجددًا الأمر novogent rollback. ما سُجّل في Novogent بعد التحديث سيكون مفقودًا حينئذ.",
     none: "لا يوجد إصدار أقدم للرجوع إليه.",
     done: "تم الرجوع إلى {{folder}}.",
   },

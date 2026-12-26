@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "Kecepatan",
     channels: "Di aplikasi pesan",
   },
+  looks: "Periksa dokumen sebelum diserahkan",
+  looksNote:
+    "Bot melihat setiap halaman slide, file Word, dan PDF yang sudah jadi lalu memperbaiki yang ditemukan. Ini perlu waktu sedikit lebih lama dan memakai model lebih banyak.",
+  looksError: "Gagal menyimpan. Pastikan Hermes berjalan, lalu coba lagi.",
   summaryNote: "Perubahan di sini berlaku mulai pesan berikutnya.",
   helpersNote:
     "Asisten adalah salinan Bot yang mengerjakan bagian-bagian tugas besar secara bersamaan.",

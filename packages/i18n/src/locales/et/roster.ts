@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Bottide laadimine…",
   unread: "uued sõnumid",
+  markUnread: "Märgi lugemata",
+  unreadFailed: "Lugemata märkimine ei õnnestunud. Proovi uuesti.",
+  markedUnread: "märgitud lugemata",
   more: "Valikud: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -29,6 +32,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} abilist töötab…",
     empty: "Sõnumeid veel pole",
     unreachable: "Selle Botiga ei saa ühendust",
+    failed: "Viimane vastus ei valminud",
+    carriesOn: "Limiit on täis, jätkab kell {{time}}",
   },
   doing: {
     web: "Otsib veebist…",
@@ -56,6 +61,10 @@ export const roster: Translated = {
     groupNamed: "Kirjutab grupis „{{title}}“…",
     chat: "Vestleb teises rakenduses…",
     chatOn: "Vestleb rakenduses {{app}}…",
+    topic: "Töötab teemas…",
+    topicNamed: "Töötab teemas „{{title}}“…",
+    topicWaits: "Ootab sind ühes teemas",
+    topicWaitsNamed: "Ootab sind teemas „{{title}}“",
     waitingThere: "Ootab seal vastust",
   },
   app: {
@@ -108,6 +117,8 @@ export const roster: Translated = {
     failed: "Valikut ei õnnestunud salvestada. Proovi uuesti.",
   },
   menu: {
+    pin: "Kinnita",
+    unpin: "Vabasta",
     home: "Ava minu avalehel",
     leaveHome: "Ära ava minu avalehel",
     edit: "Muuda",
@@ -131,6 +142,8 @@ export const roster: Translated = {
     giveWork: "Vali vasakult Bot või kirjuta töö siia ja {{name}} jagab selle välja.",
     yours: "Mida {{name}} võiks teha?",
     writeHere: "Vali vasakult teine Bot või kirjuta siia Botile {{name}}.",
+    giveWorkAlone: "Kirjuta töö siia ja {{name}} jagab selle edasi.",
+    writeAlone: "Kirjuta siia, saaja: {{name}}.",
     placeholder: "Anna Botile {{name}} ülesanne või küsi…",
     waiting: "Ootab sind",
     openForYou: "Ava „Sulle“",

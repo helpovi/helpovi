@@ -19,6 +19,19 @@ export const botPage: Translated = {
       "Mesajele tale către {{name}} în fiecare zi din această săptămână. Ziua cea mai plină: {{day}}, {{count}}.",
     mostUsed: "Cele mai folosite",
   },
+  firstTime: {
+    line_one: "{{accepted}} din {{count}} lucrare a fost acceptată din prima luna aceasta",
+    line_few: "{{accepted}} din {{count}} lucrări au fost acceptate din prima luna aceasta",
+    line_other: "{{accepted}} din {{count}} de lucrări au fost acceptate din prima luna aceasta",
+    unchecked_one: "Încă {{count}} nu a fost verificată de nimeni, deci nu este numărată.",
+    unchecked_few: "Încă {{count}} nu au fost verificate de nimeni, deci nu sunt numărate.",
+    unchecked_other:
+      "Încă {{count}} de lucrări nu au fost verificate de nimeni, deci nu sunt numărate.",
+    returned: "Lucrări întoarse",
+    unseen_one: "Încă {{count}} a fost întoarsă și nu o poți deschide.",
+    unseen_few: "Încă {{count}} au fost întoarse și nu le poți deschide.",
+    unseen_other: "Încă {{count}} de lucrări au fost întoarse și nu le poți deschide.",
+  },
   kinds: {
     web: "Web",
     browser: "Browser",
@@ -40,6 +53,38 @@ export const botPage: Translated = {
     title: "Aspect și comportament",
     save: "Salvează modificările",
     discard: "Renunță",
+  },
+  initiative: {
+    title: "Ce aduce în discuție",
+    advice: "Când intervine din proprie inițiativă",
+    inherit: "Ca în spațiul de lucru ({{level}})",
+    askedHint: "Nu adaugă sfaturi și nu ridică follow-up-uri decât dacă cineva cere.",
+    mattersHint: "Aduce ceva în discuție o dată, când schimbă rezultatul.",
+    alwaysHint: "Aduce ceva în discuție de fiecare dată când vede o cale mai bună.",
+    wishes: "Ce să aducă în discuție și ce să lase deoparte",
+    wishesHint: "{{name}} urmează cuvintele tale înaintea alegerii de mai sus.",
+    examplesLabel: "Rânduri de la care să pornești",
+    examples: {
+      raise:
+        "Aduci în discuție: facturile scadente săptămâna aceasta și clienții care așteaptă un răspuns",
+      leaveOut: "Lași deoparte: facturile sub 100",
+      often: "Cât de des: cel mult de două ori pe săptămână",
+      tone: "Ton: o propoziție scurtă, fără laude",
+    },
+    learned: "Ce a învățat",
+    learnedHint:
+      "{{name}} a scris asta din felul în care i-ai evaluat cardurile. Poți corecta sau șterge.",
+    learnedNone:
+      "Nimic încă. {{name}} scrie aici un scurt rezumat după ce câteva carduri sunt evaluate.",
+    always:
+      "Nimic de aici nu reține erorile, pericolele, termenele care sosesc sau întrebările care opresc munca Botului {{name}}.",
+    onlyMe: "Este ceva doar pentru tine?",
+    ownRules: "Scrie o regulă de lucru proprie",
+    save: "Salvează",
+    clear: "Șterge",
+    cleared: "Șters.",
+    failed: "Nu s-a putut salva. Încearcă din nou.",
+    loadError: "Nu s-a putut încărca ce aduce în discuție. Încearcă din nou.",
   },
   manage: {
     title: "Administrare",

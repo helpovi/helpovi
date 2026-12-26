@@ -2,13 +2,12 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "Stieden lin-nies",
-  title: "Stediniet",
   intro: "B’link ta’ stedina persuna waħda tista’ toħloq kont. Kull link jaħdem darba biss.",
   label: "Għal min hi?",
   labelHint: "Mhux obbligatorju. Tarah int biss.",
   bots: "Bots għal din il-persuna",
   botsHint:
-    "Il-persuna tara biss il-Bots li tiftħilha hawn. Dan tista’ tibdlu iktar tard fl-Organigramma.",
+    "Il-persuna tara biss il-Bots li tiftħilha hawn. Kull persuna għandha ċ-chats tagħha: dawk ta’ ħaddieħor ma jidhrux. B’Chats komuni taqra wkoll is-suġġetti ta’ Bot li huma miftuħa għal kulħadd, mill-ewwel messaġġ. Dan tista’ tibdlu iktar tard fl-Organigramma.",
   newPerson: "Il-persuna l-ġdida",
   first: "Jinfetaħ l-ewwel",
   theyChoose: "Għażla tal-persuna",
@@ -32,5 +31,4 @@ export const invitations: Translated = {
   expired: "Skaduta",
   revoked: "Ikkanċellata",
   revoke: "Ikkanċella",
-  forbidden: "Jista’ jistieden lin-nies biss min installa Novogent.",
 };

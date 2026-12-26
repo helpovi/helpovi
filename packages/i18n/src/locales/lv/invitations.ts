@@ -2,13 +2,12 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "Uzaicināt cilvēkus",
-  title: "Uzaicinājumi",
   intro: "Ar uzaicinājuma saiti kontu var izveidot viens cilvēks. Katra saite derīga vienu reizi.",
   label: "Kam tas domāts?",
   labelHint: "Neobligāti. To redzat tikai jūs.",
   bots: "Boti šim cilvēkam",
   botsHint:
-    "Šim cilvēkam būs redzami tikai tie Boti, ko atvērsiet šeit. Vēlāk to var mainīt lapā „Komandas struktūra”.",
+    "Viņi redz tikai šeit atvērtos Botus. Katram cilvēkam ir savi čati: citu čatus viņiem nerāda. Ar kopīgajiem čatiem viņi lasa arī Bota visiem atvērtās tēmas no pirmās ziņas. Vēlāk to var mainīt lapā „Komandas struktūra”.",
   newPerson: "Jaunais dalībnieks",
   first: "Vispirms atvērsies",
   theyChoose: "Pēc dalībnieka izvēles",
@@ -32,5 +31,4 @@ export const invitations: Translated = {
   expired: "Derīgums beidzies",
   revoked: "Atsaukts",
   revoke: "Atsaukt",
-  forbidden: "Uzaicināt cilvēkus var tikai tas, kurš instalēja Novogent.",
 };

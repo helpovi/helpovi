@@ -32,6 +32,7 @@ import { messaging } from "./messaging";
 import { computer } from "./computer";
 import { palette } from "./palette";
 import { voice } from "./voice";
+import { work } from "./work";
 import { call } from "./call";
 import { desktop } from "./desktop";
 import { notifications } from "./notifications";
@@ -42,12 +43,25 @@ import { company } from "./company";
 import { board } from "./board";
 import { files } from "./files";
 import { topics } from "./topics";
+import { trash } from "./trash";
 import { transfer } from "./transfer";
+import { people } from "./people";
 import { installer } from "./installer";
 import { actions } from "./actions";
+import { activity } from "./activity";
+import { following } from "./following";
+import { colleagues } from "./colleagues";
 import { readiness } from "./readiness";
 import { views } from "./views";
+import { data } from "./data";
+import { bringOver } from "./bring-over";
+import { lessons } from "./lessons";
+import { mail } from "./mail";
+import { meetings } from "./meetings";
 import { rules } from "./rules";
+import { readyJobs } from "./ready-jobs";
+import { phone } from "./phone";
+import { phonePermissions } from "./phone-permissions";
 
 export const he = {
   app,
@@ -84,6 +98,7 @@ export const he = {
   computer,
   palette,
   voice,
+  work,
   call,
   desktop,
   notifications,
@@ -94,10 +109,23 @@ export const he = {
   board,
   files,
   topics,
+  trash,
   transfer,
+  people,
   installer,
   actions,
+  activity,
+  following,
+  colleagues,
   readiness,
   views,
+  data,
+  bringOver,
+  lessons,
+  mail,
+  meetings,
   rules,
+  readyJobs,
+  phone,
+  phonePermissions,
 };

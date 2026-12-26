@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "بوٹس لوڈ ہو رہے ہیں…",
   unread: "نئے پیغامات",
+  markUnread: "ان پڑھا نشان لگائیں",
+  unreadFailed: "ان پڑھا نشان نہیں لگ سکا۔ دوبارہ کوشش کریں۔",
+  markedUnread: "ان پڑھا نشان لگا ہے",
   more: "{{name}} کے مزید آپشنز",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -29,6 +32,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} معاون کام پر ہیں…",
     empty: "ابھی کوئی پیغام نہیں ہے",
     unreachable: "اس بوٹ سے رابطہ نہیں ہو پا رہا",
+    failed: "آخری جواب مکمل نہیں ہوا",
+    carriesOn: "حد پوری ہو گئی، {{time}} پر جاری ہو گا",
   },
   doing: {
     web: "ویب پر تلاش جاری ہے…",
@@ -56,6 +61,10 @@ export const roster: Translated = {
     groupNamed: "گروپ “{{title}}” میں لکھا جا رہا ہے…",
     chat: "کسی اور ایپ میں چیٹ جاری ہے…",
     chatOn: "{{app}} پر چیٹ جاری ہے…",
+    topic: "ایک موضوع میں کام جاری…",
+    topicNamed: "موضوع “{{title}}” میں کام جاری…",
+    topicWaits: "ایک موضوع میں آپ کا انتظار ہے",
+    topicWaitsNamed: "موضوع “{{title}}” میں آپ کا انتظار ہے",
     waitingThere: "وہاں جواب کا انتظار ہے",
   },
   app: {
@@ -109,6 +118,8 @@ export const roster: Translated = {
     failed: "آپ کا انتخاب محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
   },
   menu: {
+    pin: "پن کریں",
+    unpin: "پن ہٹائیں",
     home: "ہوم پر کھولیں",
     leaveHome: "ہوم پر نہ کھولیں",
     edit: "ترمیم کریں",
@@ -133,6 +144,8 @@ export const roster: Translated = {
     giveWork: "دائیں طرف سے کوئی بوٹ چنیں، یا کام یہاں لکھیں اور {{name}} کو اسے بانٹنے دیں۔",
     yours: "{{name}} کیا کرے؟",
     writeHere: "دائیں طرف سے کوئی اور بوٹ چنیں، یا یہاں {{name}} کو پیغام لکھیں۔",
+    giveWorkAlone: "کام یہاں لکھیں اور {{name}} اسے بانٹ دے گا۔",
+    writeAlone: "{{name}} کو یہاں لکھیں۔",
     placeholder: "{{name}} کو ٹاسک دیں یا کچھ پوچھیں…",
     waiting: "آپ کا انتظار ہے",
     openForYou: "“آپ کے لیے” کھولیں",

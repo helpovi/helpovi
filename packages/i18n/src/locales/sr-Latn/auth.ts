@@ -8,6 +8,12 @@ export const auth: Translated = {
   ownerTitle: "Podesite Novogent",
   ownerIntro:
     "Vi ste prva osoba ovde. Možete da upravljate ovim radnim prostorom i da pozovete druge.",
+  dataMissing:
+    "Ako je u ovom Novogentu već postojala firma, stanite ovde: njeni podaci nisu povezani sa ovim serverom.",
+  dataMissingCheck:
+    "U tom slučaju ne pravite nalog ovde. Ponovo povežite volumen ili folder u kom je bila firma na /opt/data i restartujte Novogent. Firma se vraća kakva je bila. Ako je ovo novi Novogent, nastavite niže.",
+  dataLost:
+    "Ovaj server ne čuva svoje podatke. Sve na njemu se gubi kad se server ažurira ili zameni. Povežite imenovani volumen ili folder na /opt/data pre nego što napravite nalog.",
   ownerCode: "Kôd za podešavanje",
   ownerCodeHint: "Kôd sa kraja instalacije, a u kontejneru NOVOGENT_OWNER_CODE.",
   ownerCodeMissing: "Unesite kôd za podešavanje",
@@ -31,5 +37,19 @@ export const auth: Translated = {
   createAccountWithPassword: "Napravi nalog sa lozinkom",
   usePasswordInstead: "Koristi lozinku",
   usePasskeyInstead: "Koristi pristupni ključ",
+  code: {
+    title: "Unesite kôd",
+    body: "Otvorite aplikaciju za potvrdu identiteta i unesite šest cifara koje prikazuje za ovaj radni prostor.",
+    label: "Šestocifreni kôd",
+    backupTitle: "Unesite rezervni kôd",
+    backupBody:
+      "Upotrebite jedan od kodova koje ste sačuvali kad ste uključili aplikaciju. Svaki važi jednom.",
+    backupLabel: "Rezervni kôd",
+    useBackup: "Upotrebi rezervni kôd",
+    useApp: "Upotrebi aplikaciju za potvrdu",
+    trust: "Ne traži kôd na ovom uređaju 30 dana",
+    submit: "Nastavi",
+    checking: "Proverava se…",
+  },
   passkeyNotHere: "Pristupni ključevi ne rade na ovoj adresi, pa se za ovaj nalog koristi lozinka.",
 };

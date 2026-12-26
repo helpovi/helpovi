@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Se încarcă Boții…",
   unread: "mesaje noi",
+  markUnread: "Marchează ca necitit",
+  unreadFailed: "Nu s-a putut marca drept necitit. Încearcă din nou.",
+  markedUnread: "marcat ca necitit",
   more: "Mai multe opțiuni pentru {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -30,6 +33,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} de ajutoare lucrează…",
     empty: "Niciun mesaj încă",
     unreachable: "Botul nu răspunde",
+    failed: "Ultimul răspuns nu s-a terminat",
+    carriesOn: "Limită atinsă, continuă la {{time}}",
   },
   doing: {
     web: "Caută pe web…",
@@ -57,6 +62,10 @@ export const roster: Translated = {
     groupNamed: "Scrie în grupul „{{title}}”…",
     chat: "Vorbește în altă aplicație…",
     chatOn: "Vorbește pe {{app}}…",
+    topic: "Lucrează într-un subiect…",
+    topicNamed: "Lucrează în subiectul „{{title}}”…",
+    topicWaits: "Te așteaptă într-un subiect",
+    topicWaitsNamed: "Te așteaptă în subiectul „{{title}}”",
     waitingThere: "Așteaptă un răspuns acolo",
   },
   app: {
@@ -110,6 +119,8 @@ export const roster: Translated = {
     failed: "Alegerea nu s-a putut salva. Încearcă din nou.",
   },
   menu: {
+    pin: "Fixează",
+    unpin: "Anulează fixarea",
     home: "Deschide pe pagina Acasă",
     leaveHome: "Nu mai deschide pe pagina Acasă",
     edit: "Editează",
@@ -132,6 +143,8 @@ export const roster: Translated = {
     giveWork: "Alege un Bot din stânga sau scrie aici ce ai de făcut, iar {{name}} împarte munca.",
     yours: "Ce vrei să facă {{name}}?",
     writeHere: "Alege alt Bot din stânga sau scrie aici un mesaj pentru {{name}}.",
+    giveWorkAlone: "Scrie aici ce este de făcut, iar {{name}} împarte.",
+    writeAlone: "Scrie aici pentru {{name}}.",
     placeholder: "O sarcină sau o întrebare pentru {{name}}…",
     waiting: "Te așteaptă",
     openForYou: "Deschide Pentru tine",

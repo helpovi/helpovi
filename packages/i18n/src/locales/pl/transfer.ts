@@ -1,8 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Przenoszenie i przekazywanie",
-  intro: "Przenieś ten obszar roboczy do innej instalacji Novogent albo przekaż go innej osobie.",
+  title: "Przenieś obszar roboczy",
+  intro: "Zabierz ustawienia i Boty do innego Novogent albo sprowadź je z innego.",
   settings: {
     title: "Ustawienia obszaru roboczego",
     explain:
@@ -12,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Nie udało się wyeksportować ustawień. Spróbuj ponownie.",
     import: "Importuj ustawienia",
     importing: "Importowanie…",
-    ownerOnly: "Ustawienia może importować tylko właściciel.",
+    ownerOnly:
+      "Tylko właściciel może wynieść ustawienia i Boty z tego obszaru roboczego lub je sprowadzić.",
     notSettings: "To nie jest plik ustawień Novogent.",
     tooLong:
       "Polityka działania w tym pliku jest za długa, żeby zmieścić się w instrukcjach Botów.",
@@ -56,19 +57,6 @@ export const transfer: Translated = {
     export: "Eksportuj",
     exportFailed: "Nie udało się wyeksportować Bota {{name}}. Spróbuj ponownie.",
     import: "Importuj plik Bota",
-  },
-  owner: {
-    title: "Właściciele",
-    you: "Masz rolę właściciela tej instalacji: zapraszasz ludzi, zmieniasz politykę i budżety oraz odpowiadasz, gdy Boty pytają o coś właścicieli.",
-    member:
-      "Właściciele zapraszają ludzi, zmieniają politykę i budżety oraz odpowiadają, gdy Boty o coś ich pytają.",
-    unknown: "Teraz nie można odczytać listy właścicieli.",
-    nobody: "Najpierw zaproś kogoś: rolę właściciela może dostać tylko osoba, która ma konto.",
-    switch: "{{name}} ma rolę właściciela",
-    last: "Instalacja musi mieć co najmniej jednego właściciela.",
-    made: "{{name}} ma teraz rolę właściciela.",
-    removed: "{{name}} ma teraz rolę członka.",
-    failed: "Nie udało się tego zmienić. Spróbuj ponownie.",
   },
   webhooks: {
     title: "Webhooki do odnowienia",

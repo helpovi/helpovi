@@ -1,0 +1,53 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "Aktiviteti",
+  intro: "Çfarë bënë Botët e tu dhe kur.",
+  views: "Çfarë të shfaqet",
+  worked: {
+    title: "Kush punoi dhe kur",
+    period: "Periudha",
+    day: "24 orë",
+    week: "7 ditë",
+    waits: "Të pret",
+    waiting: "Në pritje për ty",
+    busy: "Me punë",
+    busyNote: "“Me punë” është punë që nuk e hap dot ti, si biseda e dikujt tjetër.",
+    runs: "{{name}}, {{count}} herë",
+    several_one: "Një punë",
+    several_other: "{{count}} punë",
+    kinds: {
+      cards: "Detyrat",
+      routines: "Rutinat",
+      chats: "Bisedat",
+      busy: "Me punë",
+    },
+    empty: "Asnjë Bot nuk punoi në këtë periudhë.",
+    loadFailed: "Kush punoi dhe kur nuk ngarkohet dot tani.",
+  },
+  between: {
+    title: "Mes Botëve",
+    intro_one: "Çfarë e pyetën Botët njëri-tjetrin në ditën e fundit.",
+    intro_other: "Çfarë e pyetën Botët njëri-tjetrin në {{count}} ditët e fundit.",
+    empty: "Kohët e fundit asnjë Bot nuk ka pyetur një tjetër.",
+    loadFailed: "Pyetjet mes Botëve nuk ngarkohen dot tani.",
+    unread: "Nuk lexohen dot tani: {{names}}. Prandaj mund të mungojë diçka.",
+    earlier: "Shfaq më të hershmet",
+    forCard: "Për “{{title}}”",
+    answer: "Përgjigje nga {{name}}",
+    why: "Pse nuk ka përgjigje",
+    line: {
+      answered: "{{from}} pyeti, {{to}} u përgjigj",
+      waiting: "{{from}} pret përgjigje nga {{to}}",
+      elsewhere: "{{from}} pyeti, {{to}} u përgjigj më vonë",
+      failed: "{{from}} nuk mori përgjigje nga {{to}}",
+      told: "{{from}} shkroi te {{to}}",
+    },
+    note: {
+      waiting: "Ende pa përgjigje.",
+      elsewhere: "Përgjigjja erdhi më vonë, në bisedën me {{to}}.",
+      failed: "Pyetja u mbyll pa përgjigje.",
+      told: "Nuk u kërkua përgjigje.",
+    },
+  },
+};

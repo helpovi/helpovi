@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} chce zmienić pliki w folderze",
     site: "{{name}} chce połączyć się z {{host}}",
     screen: "{{name}} chce użyć swojego komputera",
+    schedule: "{{name}} chce utworzyć rutynę",
+    scheduleEdit: "{{name}} chce zmienić rutynę",
     reason: "Dlaczego pyta: {{reason}}",
     once: "Zezwól",
     session: "Zezwól na tym czacie",
@@ -63,6 +65,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Dodaje Botowi połączenie na podstawie adresu",
+      },
+      mail: {
+        setUp: "Daje Botowi własny adres e-mail",
       },
       memory: {
         addLinkedSpace: "Łączy obszar roboczy pamięci z innego komputera",
@@ -129,6 +134,35 @@ export const asks: Translated = {
       "Zmieniają one sposób pracy Botów w tym obszarze roboczym. Poproś właściciela, żeby otworzył ten czat.",
     failed: "Nie udało się zapisać wszystkich ustawień. Spróbuj ponownie.",
   },
+  share: {
+    title: "Czy wszyscy tutaj powinni to wiedzieć?",
+    titleTeam: "Czy zespół, który prowadzi {{name}}, powinien to wiedzieć?",
+    readers:
+      "Jeśli się zgodzisz, każdy Bot może używać dokładnie tego zdania, a wszyscy tutaj mogą je przeczytać we wspólnej pamięci razem z twoim imieniem.",
+    readersTeam:
+      "Jeśli się zgodzisz, Boty z zespołu, który prowadzi {{name}}, mogą używać dokładnie tego zdania, a osoby z dostępem do pamięci tego zespołu przeczytają je razem z twoim imieniem.",
+    rest: "Nic więcej z tego czatu nie zostanie udostępnione. Bez odpowiedzi zdanie zostaje tylko dla ciebie.",
+    replaces: "Zastępuje „{{text}}”.",
+    contradicts: "Jest sprzeczne z „{{text}}”. Tamto obowiązuje, dopóki właściciel nie wybierze.",
+    yes: "Tak, udostępnij",
+    no: "Tylko ja",
+    outcome: {
+      shared: "Udostępniono",
+      waiting: "Czeka na właściciela",
+      private: "Zostaje tylko dla ciebie",
+      refused: "Zostaje wcześniejsza informacja",
+      removed: "Już nie jest udostępniane",
+    },
+    outcomeLine: {
+      shared: "Inne Boty mogą używać tego zdania od następnej odpowiedzi.",
+      waiting:
+        "Jest sprzeczne z czymś udostępnionym wcześniej. Tamto obowiązuje, dopóki właściciel nie wybierze.",
+      private: "Nikt inny się o tym nie dowiedział.",
+      refused: "Właściciel porównał obie informacje i zostawił poprzednią.",
+      removed: "Wycofano to, więc inne Boty z tego nie korzystają.",
+    },
+    failed: "Nie zapisano twojej odpowiedzi. Spróbuj ponownie.",
+  },
   sudo: {
     title: "{{name}} potrzebuje hasła do komputera",
     field: "Hasło",
@@ -180,6 +214,25 @@ export const asks: Translated = {
     forgot: "Następnym razem {{name}} znów zapyta.",
     failed: "Nie udało się tego wycofać. Spróbuj ponownie.",
     gone: "Tej odpowiedzi nie można już wycofać.",
+  },
+  files: {
+    attach: "Dodaj zdjęcie lub plik",
+    failed: "Nie udało się przesłać pliku. Spróbuj ponownie albo wyślij sam tekst.",
+    retry: "Spróbuj ponownie przesłać plik {{name}}",
+  },
+  settled: {
+    region: "Niewysłane odpowiedzi",
+    title: "Sprawę rozstrzygnięto, gdy trwało pisanie",
+    copy: "Kopiuj",
+    copied: "Skopiowano",
+    send: "Wyślij do czatu Bota {{name}}",
+    message:
+      "W sprawie „{{title}}”, rozstrzygniętej, gdy trwało pisanie mojej odpowiedzi:\n\n{{text}}",
+    sent: "Wysłano do Bota {{name}}.",
+    sendFailed: "Wiadomość nie dotarła do Bota {{name}}. Twój tekst nadal tu jest.",
+    letGo: "Porzuć tę odpowiedź",
+    gone: "Porzucono odpowiedź.",
+    undo: "Cofnij",
   },
   stopAsking: {
     action: "Nie pytaj więcej na tym czacie",

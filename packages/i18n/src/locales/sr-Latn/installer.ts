@@ -122,6 +122,8 @@ export const installer: Translated = {
     root: "Pokrenuto kao root. Običan korisnički nalog je bezbedniji za Botove.",
     tools: "Pronađeno: {{tools}}",
     hermesNone: "Na ovom računaru nema Hermesa",
+    hermesWsl:
+      "Na ovom računaru Hermes je instaliran unutar Linuxa (WSL): {{path}}. Novogentu treba Hermes na samom Windows-u. Da biste preneli njegove agente, pokrenite hermes backup u Linuxu, a kad se Hermes instalira na Windows-u, tamo pokrenite hermes import sa fajlom koji je napravljen.",
     hermesBroken: "ne radi: {{error}}",
     hermesMethod: "instaliran u {{dir}}, način: {{method}}",
     hermesOld: "stariji od verzije {{min}}, najstarije sa kojom Novogent radi",
@@ -153,6 +155,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} je stariji od verzije {{min}}. Šta želite da uradite?",
     update: "Ažuriraj ovaj Hermes",
     install: "Instaliraj novi Hermes zvaničnim instalacionim programom",
+    folder: "U drugom je folderu",
+    folderQuestion: "U kom je folderu vaš Hermes?",
+    folderEmpty: "U ovom folderu nema Hermesa. Izaberite onaj u kom je Hermesov config.yaml.",
+    folderTaken:
+      "Ovaj folder pripada Novogentu instaliranom na ovom računaru. Izaberite drugi folder.",
+    folderNoProgram:
+      "U ovom folderu su Hermesovi agenti, ali ne i program koji ih pokreće. Izaberite drugi folder. Da biste zadržali ove agente, otkažite, počnite ponovo, instalirajte novi Hermes i navedite ovaj folder kad vas pita gde žive Botovi.",
     stop: "Zaustavi se ovde",
     stopHint: "Sami instalirajte Hermes i pokrenite ovo ponovo",
     missingQuestion:
@@ -168,6 +177,11 @@ export const installer: Translated = {
     updateFailed: "Ažuriranje Hermesa se završilo sa kodom {{code}}.",
     installing: "Radi Hermesov instalacioni program ({{url}})",
     installFailed: "Hermesov instalacioni program se završio sa kodom {{code}}.",
+    installerChanged:
+      "Preuzeti Hermesov instalacioni program nije ono što Novogent očekuje ({{url}}). Ništa nije pokrenuto.",
+    installerUnreachable:
+      "Hermesov instalacioni program nije preuzet ({{url}}). Ništa nije pokrenuto. Proverite internet vezu ovog računara.",
+    retry: "Pokušaj ponovo",
     installed: "Hermes je instaliran",
     notSettled:
       "Ni posle instalacije i ažuriranja nema Hermesa koji Novogent može da koristi. Pokrenite novogent doctor.",
@@ -186,6 +200,7 @@ export const installer: Translated = {
     existingHint_few: "{{path}}; {{count}} agenta iz njega postaju Botovi",
     existingHint_other: "{{path}}; {{count}} agenata iz njega postaju Botovi",
     existingNew: "{{path}}, pravi se sada",
+    folder: "U Hermesu u drugom folderu",
     sharedGateway: "Gateway vašeg Hermesa već radi; koristiće ga i Novogent.",
   },
   workspace: {
@@ -548,6 +563,7 @@ export const installer: Translated = {
       off: "Rezervne kopije još nemaju ključ za oporavak.",
       notInstalled: "Novogent nije instaliran ovde.",
       busy: "Već se pravi ili vraća druga rezervna kopija.",
+      changed: "Botovi su radili dok se pravila rezervna kopija. Pokušajte ponovo kad završe.",
       hermes: "Hermes nije uspeo da napravi svoju rezervnu kopiju.",
       database: "Baza podataka Novogenta nije pročitana.",
       archive: "Fajl rezervne kopije nije upisan. Proverite slobodan prostor na disku.",
@@ -558,6 +574,10 @@ export const installer: Translated = {
     missingMemory: "U ovoj rezervnoj kopiji nema baze podataka memorije: server Honcho nije radio.",
     missingHermesFiles:
       "Hermes je izostavio neke fajlove iz svog dela; ostalo je u rezervnoj kopiji.",
+    missingMemoryElsewhere:
+      "Baza memorije nije u ovoj rezervnoj kopiji: njena usluga radi odvojeno od Novogenta. Napravite joj kopiju tamo gde radi.",
+    otherUser:
+      "Ova komanda mora da se pokrene kao korisnik pod kojim radi Novogent, inače ostavlja fajlove koje Novogent ne može da čita. U kontejneru dodajte --user hermes odmah posle docker exec ili docker compose exec.",
     folderFailed: "Kopiranje u folder za rezervne kopije nije uspelo.",
     s3Failed: "Otpremanje u skladište nije uspelo.",
   },
@@ -571,6 +591,13 @@ export const installer: Translated = {
     opened: "Rezervna kopija je otvorena (napravljena: {{date}})",
     wrongKey: "Ovaj ključ za oporavak ne otvara rezervnu kopiju.",
     notABackup: "Ovaj fajl nije rezervna kopija Novogenta ili je oštećen.",
+    otherVersion:
+      "Ovu rezervnu kopiju napravila je druga verzija Novogenta ili Hermesa, pa ništa nije promenjeno. Vratite je verzijom koja ju je napravila, a ažurirajte posle toga.",
+    otherAccess:
+      "Ovaj Novogent već ima naloge i oni se razlikuju od onih u rezervnoj kopiji, pa ništa nije promenjeno. Vratite kopiju u nov, prazan Novogent pre nego što iko tamo napravi nalog.",
+    nextStart:
+      "Rezervna kopija je proverena i spremna. Novogent sada staje i vraća je na mesto kad se njegov kontejner ponovo pokrene. Ako se kontejner sam ne pokrene za minut, pokrenite ga. U njegovoj evidenciji piše kad je vraćanje gotovo.",
+    nextStartUndo: "Da biste ovo posle opozvali, vratite {{file}} istim ključem za oporavak.",
     summaryTitle: "U rezervnoj kopiji",
     summary: "Napravljena: {{date}}, Novogent {{novogent}}, Hermes {{hermes}}.",
     summaryMemory: "Sadrži i bazu podataka memorije.",
@@ -599,6 +626,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Ova verzija ne može da čita ID-ove Botova u radnom prostoru. Vratite raniju verziju zajedno sa njenom bazom podataka i radnim folderima.",
+    newerData:
+      "Ništa nije promenjeno. Verzija koja sada radi promenila je bazu podataka, pa ranija verzija ne može da je otvori.",
+    savedData:
+      "Baza podataka kakva je bila pre tog ažuriranja nalazi se na {{saved}}. Da biste se vratili na nju, pokrenite novogent stop, premestite {{file}} i fajlove pored njega koji se završavaju na -wal, -shm i -journal u drugi folder, kopirajte sačuvanu bazu na {{file}} i ponovo pokrenite novogent rollback. Tada nedostaje ono što je u Novogentu zabeleženo od ažuriranja.",
     none: "Nema ranije verzije na koju biste mogli da se vratite.",
     done: "Vraćena je verzija {{folder}}.",
   },

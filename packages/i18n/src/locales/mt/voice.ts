@@ -32,6 +32,7 @@ export const voice: Translated = {
   dictate: "Iddetta minflok tikteb",
   dictation: {
     listening: "Qed jisma’…",
+    allowMic: "Ħalli l-mikrofonu fil-browser tiegħek biex tibda.",
     working: "Qed jaqleb f’kitba…",
     done: "Lest, aqleb f’kitba",
     cancel: "Ikkanċella",
@@ -47,6 +48,11 @@ export const voice: Translated = {
   },
   readAloud: "Aqra b’leħen għoli",
   stopReading: "Waqqaf il-qari",
+  replies: {
+    read: "Aqra r-risposti b’leħen għoli",
+    costs: "Din il-vuċi tiswa l-flus għal kull risposta li taqra.",
+    mayCost: "Din il-vuċi tista’ tiswa l-flus għal kull risposta.",
+  },
   listen: "Isma’",
   listenTo: "Isma’ lil {{name}}",
   problems: {

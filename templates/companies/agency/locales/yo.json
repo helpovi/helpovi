@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Ìṣàwárí ayélujára",
+      "starters": {
+        "audit": {
+          "label": "Yẹ ojú ìwé kan wò fún ìṣàwárí",
+          "message": "Yẹ ojú ìwé yìí wò bí ẹ̀rọ ìṣàwárí àti òǹkàwé ṣe ń rí i, kí o sì kọ àyípadà 5 tó máa ṣe ìrànlọ́wọ́ jù, èyí tó dára jù ló ṣáájú. Àdírẹ́sì náà:"
+        },
+        "words": {
+          "label": "Wá ohun tí àwọn èèyàn ń ṣàwárí",
+          "message": "Wá ohun tí àwọn èèyàn ń ṣàwárí nípa ọ̀rọ̀ yìí, pín in sí ọ̀wọ́ gẹ́gẹ́ bí ohun tí wọ́n fẹ́, kí o sì sọ ojú ìwé tó yẹ ká kọ́kọ́ kọ:"
+        },
+        "changes": {
+          "label": "Kí ló yí padà ní oṣù yìí?",
+          "message": "Fi ojú ìwé tí ìbẹ̀wò láti inú ìṣàwárí wọn pọ̀ sí i àti èyí tí tiwọn dín kù ní oṣù yìí hàn, ìdí tí o rò pé ó fà á àti ohun tí a máa ṣe sí ọ̀kọ̀ọ̀kan."
+        }
+      },
       "when": "Oníbàárà 3 ń sanwó fún iṣẹ́ ìṣàwárí",
       "keeps": {
         "rankings": "Ipò oníbàárà kọ̀ọ̀kan nínú ìṣàwárí, iṣẹ́ ìmọ̀ ẹ̀rọ rẹ̀ àti ìdarí àdírẹ́sì"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Àpilẹ̀kọ, ojú ìwé àti ímeèlì",
+      "starters": {
+        "article": {
+          "label": "Kọ àkọpamọ́ àpilẹ̀kọ",
+          "message": "Kọ àkọpamọ́ àpilẹ̀kọ kan fún oníbàárà yìí. Ohun tó dá lé, ẹni tó máa kà á àti ohun tó yẹ kí wọ́n ṣe lẹ́yìn tí wọ́n bá kà á:"
+        },
+        "email": {
+          "label": "Kọ lẹ́tà ìròyìn",
+          "message": "Kọ lẹ́tà ìròyìn kan láti inú ìròyìn yìí, pẹ̀lú àkọlé 3 tí mo lè yàn nínú wọn:"
+        },
+        "calendar": {
+          "label": "Ṣètò àkóónú oṣù kan",
+          "message": "Ṣètò àkóónú oṣù kan fún oníbàárà yìí: ohun tó máa jáde, ìgbà, ibi àti ìdí. Oníbàárà náà àti ohun tí wọ́n fẹ́ dé:"
+        }
+      },
       "when": "Àkóónú tí ilé-iṣẹ́ ṣèlérí fún oníbàárà ju 10 lọ lóṣù",
       "keeps": {
         "calendar": "Àlàyé iṣẹ́, àkọpamọ́ àti kàlẹ́ńdà àkóónú"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Ìpolongo ìpolówó",
+      "starters": {
+        "campaign": {
+          "label": "Ṣètò ìpolongo ìpolówó",
+          "message": "Ṣètò ìpolongo ìpolówó kan pẹ̀lú àwọn tó máa rí i, bí ìṣúná ṣe pín àti nọ́ńbà tó máa fi hàn pé ó ń ṣiṣẹ́. Oníbàárà, ohun tí a ń tà àti ìṣúná:"
+        },
+        "texts": {
+          "label": "Kọ ọ̀rọ̀ ìpolówó",
+          "message": "Kọ ọ̀rọ̀ ìpolówó 5 fún ohun tí a ń tà yìí, kí ọ̀kọ̀ọ̀kan ní ìdí mìíràn láti tẹ̀ ẹ́, kí o má sì kọjá ààlà ìkànnì náà. Ohun tí a ń tà àti ìkànnì náà:"
+        },
+        "spend": {
+          "label": "Ibo ni owó ti ń ṣòfò?",
+          "message": "Yẹ àwọn ìpolongo tó ń lọ wò, fi ibi tí owó kò ti mú nǹkan kan wá hàn, kí o sì sọ ohun tí ìwọ ì bá dá dúró tàbí sún. Má tíì yí nǹkan kan padà."
+        }
+      },
       "when": "Ju àkáǹtì ìpolówó 3 lọ ló ń ṣiṣẹ́, tàbí ìnáwó ìpolówó kọjá 10,000 dọ́là Amẹ́ríkà lóṣù",
       "keeps": {
         "campaigns": "Ìpolongo ìpolówó: ìṣúná, ìnáwó àti èrè"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Ìkànnì àwùjọ",
+      "starters": {
+        "week": {
+          "label": "Ṣètò àtẹ̀jáde ọ̀sẹ̀ kan",
+          "message": "Ṣètò àtẹ̀jáde ọ̀sẹ̀ kan fún oníbàárà yìí, pẹ̀lú ọ̀rọ̀, ohun tí àwòrán máa fi hàn àti àkókò tó dára jù fún ọ̀kọ̀ọ̀kan. Oníbàárà náà àti ohun tuntun:"
+        },
+        "reply": {
+          "label": "Dáhùn èrò kan",
+          "message": "Kọ ìdáhùn 2 sí èrò yìí, ọ̀kan kúkúrú, ìkejì pẹ̀lú ọ̀yàyà sí i, ní ohùn oníbàárà náà. Oníbàárà náà àti èrò náà:"
+        },
+        "best": {
+          "label": "Àtẹ̀jáde wo ló ṣe dáadáa jù?",
+          "message": "Wo àtẹ̀jáde oṣù tó kọjá: èyí tó ṣe dáadáa jù, ohun tí wọ́n jọ ní àti ohun tó yẹ ká gbìyànjú lẹ́yìn èyí."
+        }
+      },
       "when": "Àtẹ̀jáde ń jáde lójoojúmọ́ fún oníbàárà 2 tàbí jù bẹ́ẹ̀ lọ",
       "keeps": {
         "posts": "Àtẹ̀jáde orí ìkànnì àwùjọ, ìfọwọ́sí wọn àti èsì sí àwọn èèyàn"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Ojú áàpù àti ìlànà iṣẹ́ ọnà",
+      "starters": {
+        "screen": {
+          "label": "Ya ojú ìwé áàpù kan",
+          "message": "Ya ojú ìwé yìí. Kọ́kọ́ béèrè ohun tí o nílò láti mọ̀, lẹ́yìn náà fi ẹ̀yà àkọ́kọ́ hàn. Ẹni tó máa lò ó àti ohun tó fẹ́ ṣe:"
+        },
+        "review": {
+          "label": "Yẹ iṣẹ́ ọnà kan wò",
+          "message": "Yẹ iṣẹ́ ọnà tí mo fi mọ́ ọn wò: ohun tí kò ní yé ẹni tuntun, ohun tó ṣòro láti lò àti ohun tó yẹ ká kọ́kọ́ yí padà."
+        },
+        "system": {
+          "label": "Bẹ̀rẹ̀ ètò ìrísí",
+          "message": "Bẹ̀rẹ̀ ètò ìrísí kan fún oníbàárà yìí: àwọ̀, irú lẹ́tà, àyè àárín àti àwọn bọ́tìnì àkọ́kọ́. Orúkọ ilé-iṣẹ́ náà àti ohun tó wà fún:"
+        }
+      },
       "when": "Gbogbo iṣẹ́ àkànṣe tuntun ń dúró de iṣẹ́ ọnà kó tó lè bẹ̀rẹ̀",
       "keeps": {
         "screens": "Ojú áàpù, ìlànà iṣẹ́ ọnà àti ìfọwọ́sí wọn"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Ìdánwò",
+      "starters": {
+        "test": {
+          "label": "Dán ojú ìwé tàbí áàpù kan wò",
+          "message": "Dán èyí wò bí èèyàn ṣe máa lò ó, lórí fóònù àti lórí kọ̀ǹpútà. Kọ ohun tó bàjẹ́ pẹ̀lú ìgbésẹ̀ tó ń fi í hàn, èyí tó burú jù ló ṣáájú. Àdírẹ́sì náà:"
+        },
+        "plan": {
+          "label": "Kọ ètò ìdánwò",
+          "message": "Kọ ètò ìdánwò kúkúrú kan fún àyípadà yìí: ohun tó lè bàjẹ́, bí a ṣe máa yẹ apá kọ̀ọ̀kan wò àti ohun tí a lè fi sílẹ̀. Àyípadà náà:"
+        },
+        "ready": {
+          "label": "Ṣé èyí ti ṣe tán láti jáde?",
+          "message": "Yẹ àṣìṣe tó ṣì wà nílẹ̀ àti ìdánwò tó kẹ́yìn iṣẹ́ àkànṣe yìí wò, kí o sì sọ bóyá ó lè jáde, àti ohun tó ń dá a dúró bí kò bá lè jáde. Iṣẹ́ àkànṣe náà:"
+        }
+      },
       "when": "Ẹ̀yà tuntun ń jáde lọ́sọ̀ọ̀sẹ̀, tàbí oníbàárà rí àṣìṣe tí a kò rí lẹ́ẹ̀mejì láàárín oṣù kan",
       "keeps": {
         "tests": "Ìdánwò, àyẹ̀wò ṣáájú ìgbéjáde àti ìjábọ̀ àṣìṣe"

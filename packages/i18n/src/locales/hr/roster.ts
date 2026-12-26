@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Učitavanje Botova…",
   unread: "nove poruke",
+  markUnread: "Označi kao nepročitano",
+  unreadFailed: "Nije označeno kao nepročitano. Pokušajte ponovno.",
+  markedUnread: "označeno kao nepročitano",
   more: "Više za: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -30,6 +33,8 @@ export const roster: Translated = {
     helpers_other: "Radi {{count}} pomoćnika…",
     empty: "Još nema poruka",
     unreachable: "Bot nije dostupan",
+    failed: "Posljednji odgovor nije dovršen",
+    carriesOn: "Limit je dosegnut, nastavlja u {{time}}",
   },
   doing: {
     web: "Pretražuje internet…",
@@ -57,6 +62,10 @@ export const roster: Translated = {
     groupNamed: "Piše u grupi „{{title}}”…",
     chat: "Razgovara u drugoj aplikaciji…",
     chatOn: "Razgovara u aplikaciji {{app}}…",
+    topic: "Radi u temi…",
+    topicNamed: "Radi u temi „{{title}}”…",
+    topicWaits: "Čeka vas u temi",
+    topicWaitsNamed: "Čeka vas u temi „{{title}}”",
     waitingThere: "Ondje čeka odgovor",
   },
   app: {
@@ -110,6 +119,8 @@ export const roster: Translated = {
     failed: "Odabir nije spremljen. Pokušajte ponovno.",
   },
   menu: {
+    pin: "Prikvači",
+    unpin: "Otkvači",
     home: "Otvaraj na početnoj stranici",
     leaveHome: "Ne otvaraj na početnoj stranici",
     edit: "Uredi",
@@ -134,6 +145,8 @@ export const roster: Translated = {
       "Odaberite Bota s lijeve strane ili ovdje opišite posao, a {{name}} će ga dodijeliti Botovima.",
     yours: "Što će {{name}} raditi?",
     writeHere: "Odaberite drugog Bota s lijeve strane ili ovdje pišite Botu {{name}}.",
+    giveWorkAlone: "Napišite posao ovdje i {{name}} ga podijeli.",
+    writeAlone: "Ovdje pišite Botu {{name}}.",
     placeholder: "Dajte zadatak Botu {{name}} ili pitajte…",
     waiting: "Čeka vas",
     openForYou: "Otvori „Za vas”",

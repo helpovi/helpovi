@@ -125,6 +125,8 @@ export const installer: Translated = {
     root: "Działa jako root. Dla Botów bezpieczniejsze jest zwykłe konto użytkownika.",
     tools: "Znaleziono: {{tools}}",
     hermesNone: "Na tym komputerze nie ma Hermesa",
+    hermesWsl:
+      "Na tym komputerze Hermes jest zainstalowany w Linuksie (WSL): {{path}}. Novogent potrzebuje go w samym Windows. Aby przenieść jego agentów, uruchom hermes backup w Linuksie, a po zainstalowaniu Hermesa w Windows uruchom tam hermes import z utworzonym plikiem.",
     hermesBroken: "nie działa: {{error}}",
     hermesMethod: "zainstalowany przez {{method}} w {{dir}}",
     hermesOld: "starszy niż {{min}}, czyli najstarszy Hermes, z którym działa Novogent",
@@ -158,6 +160,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} jest starszy niż {{min}}. Co zrobić?",
     update: "Zaktualizuj tego Hermesa",
     install: "Zainstaluj nowego Hermesa oficjalnym instalatorem",
+    folder: "Jest w innym folderze",
+    folderQuestion: "W którym folderze jest twój Hermes?",
+    folderEmpty: "W tym folderze nie ma Hermesa. Wybierz ten z plikiem config.yaml Hermesa.",
+    folderTaken:
+      "Ten folder należy do aplikacji Novogent zainstalowanej na tym komputerze. Wybierz inny folder.",
+    folderNoProgram:
+      "W tym folderze są agenci Hermesa, ale nie ma programu, który ich uruchamia. Wybierz inny folder. Żeby zachować tych agentów, anuluj, zacznij od nowa, zainstaluj nowego Hermesa i wskaż ten folder, gdy pojawi się pytanie, gdzie są Boty.",
     stop: "Zatrzymaj w tym miejscu",
     stopHint: "Zainstaluj Hermesa samodzielnie, a potem spróbuj ponownie",
     missingQuestion:
@@ -173,6 +182,11 @@ export const installer: Translated = {
     updateFailed: "Aktualizacja Hermesa zakończyła się kodem {{code}}.",
     installing: "Uruchamianie instalatora Hermesa ({{url}})",
     installFailed: "Instalator Hermesa zakończył się kodem {{code}}.",
+    installerChanged:
+      "Pobrany instalator Hermesa różni się od oczekiwanego przez Novogent ({{url}}). Nic nie uruchomiono.",
+    installerUnreachable:
+      "Nie udało się pobrać instalatora Hermesa ({{url}}). Nic nie uruchomiono. Sprawdź połączenie tego komputera z internetem.",
+    retry: "Spróbuj ponownie",
     installed: "Zainstalowano Hermesa",
     notSettled:
       "Mimo instalacji i aktualizacji nadal nie ma Hermesa, z którego Novogent może korzystać. Sprawdź przyczynę poleceniem novogent doctor.",
@@ -192,6 +206,7 @@ export const installer: Translated = {
     existingHint_many: "{{path}}; {{count}} agentów stanie się Botami",
     existingHint_other: "{{path}}; {{count}} agenta stanie się Botami",
     existingNew: "{{path}}, powstanie teraz",
+    folder: "W Hermesie z innego folderu",
     sharedGateway: "Gateway twojego Hermesa działa, więc Novogent też z niego skorzysta.",
   },
   workspace: {
@@ -557,6 +572,7 @@ export const installer: Translated = {
       off: "Kopie zapasowe nie mają jeszcze klucza odzyskiwania.",
       notInstalled: "Novogent nie jest tu zainstalowany.",
       busy: "Trwa już tworzenie albo przywracanie innej kopii zapasowej.",
+      changed: "Boty pracowały podczas tworzenia kopii zapasowej. Spróbuj ponownie, gdy skończą.",
       hermes: "Hermes nie mógł utworzyć swojej kopii zapasowej.",
       database: "Nie udało się odczytać bazy danych Novogent.",
       archive: "Nie udało się zapisać pliku kopii zapasowej. Sprawdź wolne miejsce na dysku.",
@@ -566,6 +582,10 @@ export const installer: Translated = {
       "W tej kopii brakuje danych z co najmniej jednej instalacji Hermesa. Sprawdź połączenia na stronie Ustawienia > Serwer i utwórz kopię ponownie.",
     missingMemory: "W tej kopii nie ma bazy danych pamięci, bo jej Honcho nie działało.",
     missingHermesFiles: "Hermes pominął niektóre pliki w swojej części; reszta jest w kopii.",
+    missingMemoryElsewhere:
+      "Bazy danych pamięci nie ma w tej kopii zapasowej: jej usługa działa poza Novogent. Zrób jej kopię tam, gdzie działa.",
+    otherUser:
+      "To polecenie musi być uruchomione jako użytkownik, na którym działa Novogent, inaczej zostawi pliki, których Novogent nie odczyta. W kontenerze dodaj --user hermes zaraz po docker exec lub docker compose exec.",
     folderFailed: "Nie udało się skopiować do folderu kopii zapasowych.",
     s3Failed: "Nie udało się przesłać do magazynu danych.",
   },
@@ -579,6 +599,13 @@ export const installer: Translated = {
     opened: "Otwarto kopię zapasową, data utworzenia: {{date}}",
     wrongKey: "Ten klucz odzyskiwania nie otwiera tej kopii.",
     notABackup: "Ten plik nie jest kopią zapasową Novogent albo jest uszkodzony.",
+    otherVersion:
+      "Tę kopię zapasową utworzyła inna wersja Novogent lub Hermesa, więc nic nie zmieniono. Przywróć ją wersją, która ją utworzyła, a potem zaktualizuj.",
+    otherAccess:
+      "Ten Novogent ma już konta i różnią się od tych w kopii, więc nic nie zmieniono. Przywróć kopię w nowym, pustym Novogent, zanim ktoś założy tam konto.",
+    nextStart:
+      "Kopia została sprawdzona i jest gotowa. Novogent teraz się zatrzyma i wgra ją, gdy jego kontener znów wystartuje. Jeśli kontener nie uruchomi się sam w ciągu minuty, uruchom go. Jego log powie, kiedy przywracanie się zakończy.",
+    nextStartUndo: "Aby to później cofnąć, przywróć {{file}} tym samym kluczem odzyskiwania.",
     summaryTitle: "Zawartość kopii",
     summary: "Data utworzenia: {{date}}. Wersje: Novogent {{novogent}}, Hermes {{hermes}}.",
     summaryMemory: "Zawiera bazę danych pamięci.",
@@ -607,6 +634,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Ta wersja nie odczyta ID Botów z obszaru roboczego. Przywróć wcześniejszą wersję razem z jej własną bazą danych i folderami roboczymi.",
+    newerData:
+      "Nic nie zmieniono. Obecna wersja zmieniła bazę danych, więc wcześniejsza nie może jej otworzyć.",
+    savedData:
+      "Baza danych sprzed tej aktualizacji jest w {{saved}}. Aby do niej wrócić, uruchom novogent stop, przenieś {{file}} i leżące obok pliki kończące się na -wal, -shm i -journal do innego folderu, skopiuj zapisaną bazę do {{file}} i ponownie uruchom novogent rollback. To, co zapisano w Novogent od aktualizacji, zniknie.",
     none: "Nie ma wcześniejszej wersji, do której można wrócić.",
     done: "Przywrócono wersję {{folder}}.",
   },

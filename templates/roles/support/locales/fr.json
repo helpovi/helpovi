@@ -2,6 +2,20 @@
   "title": "Service client",
   "promise": "Répond aux clients vite et avec gentillesse",
   "purpose": "Questions et problèmes des clients",
+  "starters": {
+    "answer": {
+      "label": "Répondre à un client",
+      "message": "Prépare une réponse aimable et courte à ce message d’un client, et dis-moi de quoi tu n’as pas la certitude :"
+    },
+    "waiting": {
+      "label": "Qui attend une réponse de nous ?",
+      "message": "Liste les clients qui attendent une réponse, la plus longue attente d’abord, avec ce qu’il faut à chacun et qui peut le donner."
+    },
+    "topics": {
+      "label": "Qu’est-ce qu’on demande le plus ?",
+      "message": "Passe en revue les dernières questions des clients et liste les cinq plus fréquentes, avec pour chacune une réponse que nous pouvons réutiliser."
+    }
+  },
   "keeps": {
     "questions": "Les questions des clients, de leur arrivée à leur résolution, dans records/tickets",
     "answers": "Les réponses données aux clients, dans company/answers.md"

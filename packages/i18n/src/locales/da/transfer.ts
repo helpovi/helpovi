@@ -1,9 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Flyt og overdrag",
-  intro:
-    "Flyt arbejdsområdet til en anden Novogent-installation, eller overdrag det til en anden person.",
+  title: "Flyt arbejdsområdet",
+  intro: "Tag indstillingerne og Botterne med til en anden Novogent, eller hent dem ind fra en.",
   settings: {
     title: "Arbejdsområdets indstillinger",
     explain:
@@ -13,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Indstillingerne kunne ikke eksporteres. Prøv igen.",
     import: "Importer indstillinger",
     importing: "Importerer…",
-    ownerOnly: "Kun ejeren kan importere indstillinger.",
+    ownerOnly:
+      "Kun en ejer kan tage indstillingerne og Botterne ud af arbejdsområdet eller hente dem ind.",
     notSettings: "Det er ikke en fil med Novogent-indstillinger.",
     tooLong: "Retningslinjerne i filen er for lange til Botternes instruktioner.",
     unreachable: "Dine Bots kan ikke læses lige nu, så intet er importeret. Prøv igen om lidt.",
@@ -46,19 +46,6 @@ export const transfer: Translated = {
     export: "Eksporter",
     exportFailed: "{{name}} kunne ikke eksporteres. Prøv igen.",
     import: "Importer en Bot fra en fil",
-  },
-  owner: {
-    title: "Ejere",
-    you: "Du er ejer af denne installation: Du inviterer personer, ændrer retningslinjer og budgetter og svarer på det, Bots spørger ejerne om.",
-    member:
-      "Ejere inviterer personer, ændrer retningslinjer og budgetter og svarer på det, Bots spørger ejerne om.",
-    unknown: "Ejerne kan ikke hentes lige nu.",
-    nobody: "Inviter først en anden: Kun en person med en konto kan blive ejer.",
-    switch: "{{name}} er ejer",
-    last: "Installationen skal have mindst én ejer.",
-    made: "{{name}} er nu ejer.",
-    removed: "{{name}} er nu medlem.",
-    failed: "Det kunne ikke ændres. Prøv igen.",
   },
   webhooks: {
     title: "Webhooks, der skal fornyes",

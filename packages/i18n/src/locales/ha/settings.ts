@@ -35,6 +35,7 @@ export const settings: Translated = {
     backups: "Kwafin ajiya",
     memory: "Ƙwaƙwalwa",
     server: "Server",
+    deleted: "Abin da aka goge",
     about: "Game da Novogent",
   },
   frame: {
@@ -100,6 +101,9 @@ export const settings: Translated = {
     lookout: "Bayanan gefe yayin da Bot ke aiki",
     lookoutNote:
       "Bayan Bot ya gama muku dogon aiki, za a ɗan duba hirar a nuna muku abu ɗaya da bai kamata ku rasa ba, idan akwai. Ana yin hakan da model ɗin Bot ɗin.",
+    suggest: "Gabatar da saƙona na gaba",
+    suggestNote:
+      "Bayan amsa, akwatin saƙo da babu komai a ciki na nuna abin da za ku iya tambaya a gaba. Ana aika shi ne kawai idan kun aika. Kowace gabatarwa ƙarin gajeriyar tambaya ce ga model na Bot, wadda ke cin kuɗi kaɗan.",
   },
   appearance: {
     title: "Kamanni",
@@ -115,6 +119,7 @@ export const settings: Translated = {
     larger: "Rubutu mai girma sosai",
     largest: "Rubutu mafi girma",
     note: "Ana ajiye kamannin a asusunku, don haka zai zama iri ɗaya a kowace na’urar da kuka shiga.",
+    columnsNote: "Shafin kaɗai zai tsaya a sikirin. Ku dawo da su da {{keys}}",
     companyColour: "Launin wurin aiki",
     companyColourNote:
       "Alamar da ke saman menu tana ɗaukar wannan launin ga kowa. Ku zaɓi launin da zai taimaka muku bambanta wuraren aikinku.",
@@ -162,9 +167,9 @@ export const settings: Translated = {
     intro:
       "Novogent na yin kwafin ajiya na bayanan wurin aiki, asusai, foldar aiki da ƙwaƙwalwa bisa jadawalinku. Yana kuma haɗawa da Bots, tattaunawa da ayyukan kullum na kowace kwamfuta da aka haɗa.",
     unavailable:
-      "Wannan server na aiki ba tare da foldar girkawa ba, don haka ba ya yin kwafin ajiya. Ku yi kwafin ajiya na foldar bayanai a inda yake aiki.",
+      "Wannan server na aiki ba tare da foldar girkawa ba, don haka ba ya yin kwafin ajiya. Ku tsayar da Novogent ku kwafa foldar bayanansa da kanku.",
     unavailableRestore:
-      "Don komawa yanayin baya, ku tsayar da container, ku dawo da volume na bayanansa daga kwafin ajiyar da dandalin da ke gudanar da shi (Docker, Coolify) ke riƙewa, sannan ku sake kunna shi.",
+      "Don komawa yanayin baya, ku tsayar da Novogent, ku dawo da foldar bayanai daga kwafinku, sannan ku sake kunna shi.",
     off: {
       title: "Yi kwafin ajiya na wurin aiki bisa jadawali",
       body: "Ana ɓoye kowane kwafi da sirri ta mabuɗin dawo da bayanai da ku kaɗai kuke riƙe da shi. Idan babu mabuɗin, ba wanda zai iya buɗe kwafin, har da Novogent.",
@@ -208,6 +213,8 @@ export const settings: Translated = {
       off: "Babu mabuɗin dawo da bayanai na kwafin ajiya tukuna.",
       notInstalled: "Wannan server ba ya yin kwafin ajiya.",
       busy: "Ana cikin yin wani kwafin ajiya ko dawo da bayanai. Ku sake gwadawa idan an gama.",
+      changed:
+        "Bots na aiki yayin da ake yin kwafin ajiya, don haka ba a riƙe kwafin ajiya ba. Ku sake gwadawa idan sun gama.",
       hermes: "Hermes ya kasa yin kwafin ajiyarsa. Ku tabbatar yana aiki, sannan ku sake gwadawa.",
       database: "An kasa karanta bayanan Novogent.",
       archive: "An kasa rubuta kwafin. Ku duba sararin faifai da ya rage a server.",
@@ -218,6 +225,18 @@ export const settings: Translated = {
       "Rumbun bayanan ƙwaƙwalwa ba ya cikin kwafi na ƙarshe, saboda sabis ɗin ƙwaƙwalwa ba ya aiki a lokacin. Ku duba shi a Saituna > Ƙwaƙwalwa.",
     missingHermesFiles:
       "Hermes ya bar ’yan fayiloli a wajen kwafi na ƙarshe. Sauran duk suna ciki.",
+    missingMemoryElsewhere:
+      "Ƙwaƙwalwa na aiki a matsayin sabis na kanta da Novogent ba zai iya yi wa kwafin ajiya daga nan ba, don haka rumbun bayananta ba ya cikin kwafin ajiya. Ku yi kwafin ajiyarsa a inda yake aiki. Dawo da kwafin ajiya na barin sa yadda yake.",
+    sameVolume:
+      "Novogent na aiki a cikin container, kuma waɗannan kwafin ajiya na cikin volume ɗaya da wurin aiki. Idan volume ɗin ya ɓace, su ma sun ɓace. Ku kafa “Kwafa zuwa ma’ajiyar S3” a ƙasa, ko ku sauke kwafin ajiya ku ajiye shi a wani wuri.",
+    leftOut: {
+      title: "Abin da ba ya cikin kwafin ajiya",
+      signIns:
+        "Shafukan intanet da Bots suka shiga a burauzarsu. Bayan dawo da kwafin ajiya, ku sake shigar da su.",
+      downloads:
+        "Abin da kayan aikin Bots za su iya sake saukewa, kamar models na kwamfuta, manhajoji da cache. Amfani na farko bayan dawo da kwafin ajiya zai ɗauki lokaci mai tsawo.",
+      memory: "Rumbun bayanai na sabis ɗin ƙwaƙwalwa da Novogent ba ya gudanarwa da kansa.",
+    },
     folderFailed: "Kwafi na ƙarshe bai shiga foldar ba.",
     s3Failed: "Kwafi na ƙarshe bai shiga ma’ajiyar ba.",
     kept: {
@@ -304,6 +323,8 @@ export const settings: Translated = {
         "A kowace kwamfuta da aka haɗa, ku buɗe manhajar Novogent ta kwamfuta. Ku yi amfani da fayil ɗin wannan kwamfutar daga kwafin da aka dawo da shi, tare da sabuwar lambar haɗawa daga wurin aikin.",
       start: "Dawo da kwafin ajiya",
       startHint: "Daga server, folda, ma’ajiya ko fayil a wannan na’urar",
+      container:
+        "Novogent na aiki a cikin container a nan. Dawo da kwafin ajiya na tsayar da container ya saka kwafin ajiya a wurinsa idan ya sake farawa. Docker da Coolify na fara shi da kansu, sai dai idan an kashe restart policy ɗinsa. A wannan yanayin, ku fara shi da kanku.",
       noService: {
         title: "Wannan server ba ya iya sake kunna kansa",
         body: "Novogent na tsayawa kafin a dawo da kwafi, amma a nan babu sabis da zai sake kunna shi. Ku gudanar da novogent restore tare da fayil ɗin kwafin a kwamfutar server.",
@@ -334,7 +355,7 @@ export const settings: Translated = {
         "Novogent ya dawo, tare da asusan da ke cikin kwafin. Ku shiga da ɗayansu, da bayanan shigarsa na lokacin, don ganin yadda aikin ya ƙare.",
       signInAction: "Shiga",
       notBack:
-        "Novogent bai dawo ba tukuna. Ku sake loda wannan shafin nan da ’yan mintuna. Idan bai dawo ba, ku kunna Novogent a kwamfutar server.",
+        "Novogent bai dawo ba tukuna. Ku sake loda wannan shafin nan da ’yan mintuna. Idan bai dawo ba, ku kunna Novogent, ko container da yake aiki a ciki, a kwamfutar server.",
       problems: {
         notInstalled: "Babu Novogent da aka girka a wannan server da za a dawo da shi.",
         noService:
@@ -346,6 +367,10 @@ export const settings: Translated = {
           "An kasa sauke kwafin daga ma’ajiya. Ku duba “Kwafa zuwa ma’ajiyar S3”, sannan ku sake gwadawa.",
         wrongKey: "Wannan mabuɗin dawo da bayanai bai buɗe kwafin ba.",
         notABackup: "Novogent ya kasa tantance wannan kwafin. Ku zaɓi wani cikakken kwafi.",
+        otherVersion:
+          "Wata sigar Novogent ko Hermes ce ta yi wannan kwafin ajiya, don haka ba a canza komai ba. Ku dawo da shi da sigar da ta yi shi, ku sabunta bayan haka.",
+        otherAccess:
+          "Asusai ko izini na nan sun canza tun wannan kwafin ajiya, ko na wani wurin aiki ne, don haka ba a canza komai ba. Ku dawo da shi a sabon Novogent da babu komai a ciki kafin kowa ya ƙirƙiri asusu a can.",
         undoPoint: "An kasa yin kwafin abin da ke nan yanzu, don haka ba a dawo da komai ba.",
         hermesRefused:
           "Hermes ya ƙi kwafin kuma bai dawo da komai ba. Wannan Novogent bai canza ba.",
@@ -391,7 +416,7 @@ export const settings: Translated = {
     moving: {
       title: "Ƙaura zuwa wata kwamfuta",
       steps:
-        "Ku yi cikakken kwafin ajiya ku kashe tsohon server, don kada Bots su yi aiki a wurare biyu. Ku girka Novogent a sabuwar kwamfutar. A Saituna, ku buɗe Kwafin ajiya ku ɗora fayil ɗin, ko ku zaɓi foldarsa ko ma’ajiyarsa. Sannan ku dawo da shi da mabuɗinku na dawo da bayanai.",
+        "Ku yi cikakken kwafin ajiya ku kashe tsohon server, don Bots su yi aiki a wuri ɗaya kawai. Ku girka sigar Novogent iri ɗaya a sabuwar kwamfutar. Kafin kowa ya ƙirƙiri asusu a can, ku gudanar da novogent restore da fayil na kwafin ajiya da mabuɗinku na dawo da bayanai.",
     },
   },
   remoteAccess: {
@@ -557,6 +582,44 @@ export const settings: Translated = {
       low: "Ƙarami",
       unknown: "Ba a auna ba",
     },
+  },
+  problems: {
+    what: {
+      value: "Saitin “{{setting}}” na da darajar da Hermes ba zai iya amfani da ita ba: {{now}}.",
+      hidden: "Saitin “{{setting}}” na da darajar da Hermes ba zai iya amfani da ita ba.",
+      timezone:
+        "Yankin lokaci na wannan Bot, “{{now}}”, babu shi, don haka agogonsa da ayyukansa na kullum na bin lokacin server.",
+      list: "Saitin “{{setting}}” na ɗauke da jeri a matsayin rubutu kawai, don haka Hermes ba ya kula da shi: {{now}}",
+      misplaced: "Saitin “{{setting}}” na wurin da Hermes ba ya karantawa.",
+      twice: "Saitin “{{setting}}” na nan sau biyu, kuma Hermes na karanta ɗaya kawai.",
+      differs:
+        "Saitin “{{setting}}” na da daraja biyu mabambanta: {{next}}, wadda model na wannan Bot ke amfani da ita, da {{now}}, wadda Hermes ba ya karantawa.",
+      servers: "Akwai kuskure a jerin servers na model da wannan Bot ke iya amfani da su.",
+      backup:
+        "Ba a saita model na ajiya na wannan Bot daidai ba, don haka mai yiwuwa ba zai shigo ba idan babban model ya kasa.",
+      unreadable: "Ba za a iya karanta saitunan wannan Bot ba, don haka mai yiwuwa ba zai amsa ba.",
+      other: "Akwai abin da ba daidai ba a saitunan wannan Bot.",
+    },
+    repair: {
+      usual: "“Gyara matsala” na dawo da darajar Hermes ta asali: {{next}}.",
+      cleared: "“Gyara matsala” na cire wannan darajar, Hermes kuma na ci gaba ba tare da ita ba.",
+      timezone: "“Gyara matsala” na cire shi, Bot ɗin kuma na riƙe yankin lokaci na server.",
+      list: "“Gyara matsala” na mayar da rubutun jerin da yake ɗauke da shi, kuma zai yi aiki daga lokacin: {{next}}",
+      twice: "“Gyara matsala” na cire wanda Hermes ba ya karantawa. Ba wani abu da zai canza.",
+    },
+    fix: "Gyara matsala",
+    fixFor: "Gyara wannan saitin na {{name}}",
+    fixed: "An gyara saitin {{name}}",
+    stays: "Hermes na ganin wannan matsalar a saitunan {{name}} har yanzu",
+    fixFailed: "An kasa gyara shi. Ku sake gwadawa.",
+    undoFailed: "An kasa dawo da tsohuwar darajar. Ku sake gwadawa.",
+    ask: "A bar Bot ya gyara wannan",
+    askFor: "A bar Bot ya gyara wannan saitin na {{name}}",
+    mainOut:
+      "Yanzu ba za a iya tambayar babban Bot ɗinku {{bot}} ba. Ku gyara haɗin server da Hermes, sannan ku sake gwadawa.",
+    details: "Cikakken bayani",
+    message:
+      "Hermes ya sami matsala a saitunan {{name}}. Gyara ta: ka fara duba saitin, ka canza shi da aikin saituna don in iya warware shi, sannan ka tabbatar matsalar ta tafi. Idan ba ka da izinin canza shi, ko daraja biyu sun bambanta kuma ba za ka iya gane wadda take daidai ba, kada ka canza komai, ka gaya mini da sauƙaƙan kalmomi abin da zan yi. Ga abin da Hermes ya ce:",
   },
   logs: {
     title: "Logs",
@@ -760,7 +823,7 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Wannan Novogent na aiki ne daga Docker image. Don samun sababbin sigogi, ku sabunta image ɗin a inda kuke gudanar da shi.",
+        "Wannan Novogent na aiki ne daga Docker image. Kafin ku sabunta shi, ku yi kwafin ajiya ku sauke shi ko ku kwafa shi zuwa ma’ajiyar S3. Sannan ku sabunta image ɗin a inda kuke gudanar da shi.",
       noService:
         "Wannan server ba shi da sabis na bayan fage, don haka ba zai iya sake kunna kansa ba. Ku gudanar da novogent update a server don samun sababbin sigogi.",
       development:
@@ -768,6 +831,7 @@ export const settings: Translated = {
       workspace:
         "Wurin aiki na farko a wannan server ne ke kula da sabuntawa a madadin sauran. Ku buɗe saitunansa don ganin su.",
     },
+    backUpFirst: "Je zuwa Kwafin ajiya",
     notes: "Abin da zai canza",
     install: "Girka yanzu",
     postpone: "Jinkirta kwana ɗaya",
@@ -809,7 +873,7 @@ export const settings: Translated = {
           "Wani Novogent a wannan kwamfutar na amfani da wannan Hermes ma, don haka ba za a girka shi kai tsaye ba. Ku zaɓi lokacin da ya dace, ku girka shi a Saituna > Server.",
         off: "Girkawa ta atomatik a kashe take. Ku girka shi a Saituna > Server.",
         container:
-          "Wannan Novogent na aiki ne daga Docker image. Ku sabunta image ɗin a inda kuke gudanar da shi.",
+          "Wannan Novogent na aiki ne daga Docker image. Ku fara yin kwafin ajiya a Saituna > Kwafin ajiya ku sauke shi. Sannan ku sabunta image ɗin a inda kuke gudanar da shi.",
         noService: "Ku gudanar da novogent update a server don girka shi.",
       },
       doneTitle: "An girka Novogent {{version}}",
@@ -898,6 +962,62 @@ export const settings: Translated = {
     done: "Na gane",
     open: "Buɗe",
     notes: {
+      quietTopics: {
+        title: "Batutuwan da suka yi shiru na adana kansu",
+        body: "Batun da babu wanda ya yi rubutu a ciki har kwana 30 ana adana shi. Waɗanda aka liƙa da waɗanda ke da aikin da ba a gama ba na zama. Ku yi rubutu a batun da aka adana, zai dawo.",
+      },
+      botMail: {
+        title: "Ku tura imel ga Bot",
+        body: "Mai mallaka na haɗa akwatin imel da Bot a shafin Bot. Sannan ku tura masa abin da zai yi aiki a kai. Ku tabbatar da adiresoshin da kuke rubutawa daga gare su sau ɗaya.",
+      },
+      meetingNotes: {
+        title: "Ku bar Bot ya ɗauki bayanan kula a taro",
+        body: "Ku aika Bot zuwa taron Google Meet daga shafinsa. Bayan haka ku karanta taƙaitawa da shawarwarin da aka yanke, ku saka ayyuka a kan allo.",
+      },
+      fileVersions: {
+        title: "Ku koma fayil na baya",
+        body: "Idan Bot ya sake miƙa fayil, sigogin baya na zama. Ku buɗe fayil ɗin don kwatanta su ko dawo da ɗaya.",
+      },
+      mailStyle: {
+        title: "Bots na iya rubuta imel kamar yadda kuke yi",
+        body: "Ku zaɓi imel ɗin da kuka aika, Bots ɗinku za su koyi yadda kuke gaisuwa, amsawa da rufewa. Ku kuke yanke abin da za su riƙe.",
+      },
+      nameThings: {
+        title: "Ku nuna batu, aiki ko fayil da @",
+        body: "Ku rubuta @ a hirar Bot ku zaɓi abin da kuke nufi. Sai Bot ya karanta wannan kansa.",
+      },
+      decideAlone: {
+        title: "Ku zaɓi yadda Bots ke yanke shawara su kaɗai",
+        body: "Ku saita “Bisa jagora”, “Na yau da kullum” ko “Mai ’yanci” ga duk kamfani, tawaga ko Bot ɗaya. Saƙonnin Bot da ke “Bisa jagora” zuwa ga mutanen waje na jiran ku a matsayin daftari.",
+      },
+      sendsOutside: {
+        title: "Bots yanzu na aika saƙo ga mutanen waje",
+        body: "Idan wani a kamfanin na bayan aikin, saƙon Bot na tafiya kuma ana rubuta shi a “Yanke shawara”. Aikin da saƙo daga waje ya fara na jira a matsayin daftari har yanzu. Mai mallaka na iya tsayar da kowane saƙo a “Manufar aiki”.",
+      },
+      peopleRights: {
+        title: "Ku ba mutane daidai abin da suke buƙata",
+        body: "Masu mallaka na isa ga kowane Bot, amma ba tattaunawar sirri ta wasu ba. Ana iya ba mamba izinin ƙirƙirar Bots, amfani da foldar aiki, saita kasafin kuɗi ko gayyatar mutane, kowanne shi kaɗai.",
+      },
+      freshData: {
+        title: "Tsofaffin bayanai ba sa wucewa ba a gani ba",
+        body: "Ku jera bayanan da kamfaninku ke dogaro da su, Bot da ke kula da su da tsawon lokacin da za su iya yi. Idan suka tsufa, ana ba wannan Bot aikin sabunta su.",
+      },
+      routineChecked: {
+        title: "Bot na iya duba sakamakon aikin kullum",
+        body: "Ku zaɓi Bot da ke karanta kowane sakamakon aikin kullum yana neman gyara. Bayan gyara biyu, mutum ne zai yanke shawara. Aikin kullum da ya kasa ana ba Bot da ke sama.",
+      },
+      signInCode: {
+        title: "Lamba bayan kalmar sirrinku",
+        body: "Ku ƙara manhajar tantancewa a Shiga da tsaro. Sai shiga da kalmar sirrinku ya tambayi lambarta ma.",
+      },
+      ownLayout: {
+        title: "Ku tsara hirar yadda kuke so",
+        body: "Ku ɓoye ɓangarorin gefe biyu, ku liƙa hirarraki a saman jerin, ku zaɓi faɗin saƙonni. Sauran na’urorinku za su bi.",
+      },
+      menuBarPanel: {
+        title: "Bots ɗinku a menu bar na Mac",
+        body: "Alamar manhajar kwamfuta a menu bar na buɗe ɓangare mai wuraren aikinku, Bots nasu da hirar gaggawa.",
+      },
       makingBot: {
         title: "Ku kalli yadda ake shirya sabon Bot",
         body: "Yayin da Hermes ke kafa sabon Bot, shafinsa na nuna kowane mataki da zarar an gama shi. Kuna iya barin shafin, za a ci gaba da kafa Bot ɗin.",

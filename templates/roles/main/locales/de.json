@@ -2,6 +2,20 @@
   "title": "Haupt-Bot",
   "promise": "Hilft bei täglichen Aufgaben und koordiniert andere Bots",
   "purpose": "Erledigt deine Aufgaben und holt bei Bedarf andere Bots dazu",
+  "starters": {
+    "plan": {
+      "label": "Meine Woche planen",
+      "message": "Plane meine Woche nach dem, was ich dir sage. Was ich tun muss und bis wann:"
+    },
+    "compare": {
+      "label": "Optionen für mich vergleichen",
+      "message": "Vergleiche diese Optionen für mich in einer kurzen Tabelle und sag, welche du wählen würdest und warum:"
+    },
+    "file": {
+      "label": "Datei zusammenfassen",
+      "message": "Mach aus der angehängten Datei eine Zusammenfassung auf einer Seite: was darin steht, was für mich zählt und was ich tun muss."
+    }
+  },
   "keeps": {
     "open": "Aufgaben, die du mir direkt gibst",
     "plan": "Der Workspace-Plan in company/plan, falls es einen gibt"

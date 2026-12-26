@@ -13,7 +13,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} مورد برای انجام",
   onboarding: {
     title: "راه‌اندازی با {{main}}",
-    footer: "همین‌طور که با هم کار می‌کنید، {{main}} مرحله‌ها را یکی‌یکی مطرح می‌کند.",
+    footer: "{{main}} هر کدام را وقتی لازم شد، در حین کار با هم، مطرح می‌کند.",
     steps: {
       preferences: "روش کار ربات‌ها برای شما",
       firstWork: "اولین کار واقعی",
@@ -28,7 +28,7 @@ export const readiness: Translated = {
     continue: "ادامه در گفتگو",
     start: "شروع راه‌اندازی در گفتگو",
     again: "شروع دوبارهٔ راه‌اندازی",
-    startLine: "{{main}} تنظیمات مناسب شما را پیشنهاد می‌دهد و بعد مرحله‌به‌مرحله پیش می‌رود.",
+    startLine: "{{main}} با کاری برای شما شروع می‌کند و بقیه را وقتی لازم شد مطرح می‌کند.",
     draft: "بیا راه‌اندازی Novogent را ادامه بدهیم.",
     failed: "وضعیت راه‌اندازی تغییر نکرد. دوباره امتحان کنید.",
   },
@@ -76,6 +76,7 @@ export const readiness: Translated = {
     toolsWaiting_one: "{{count}} ابزار روشن هنوز باید راه‌اندازی شود.",
     toolsWaiting_other: "{{count}} ابزار روشن هنوز باید راه‌اندازی شود.",
     memoryOn: "برای همهٔ ربات‌ها روشن است.",
+    memorySilent: "روشن است، اما پاسخ نمی‌دهد. ربات‌ها بدون آن ادامه می‌دهند.",
     memoryHere: "خاموش. این سرور می‌تواند آن را در Docker اجرا کند.",
     memoryDocker:
       "خاموش. اینجا Docker روشن نیست، برای همین باید به یک سرویس حافظه در جای دیگر متصل شود.",
@@ -92,6 +93,7 @@ export const readiness: Translated = {
     backupsNotYet: "روشن. هنوز پشتیبان‌گیری انجام نشده است.",
     backupsFailed: "آخرین پشتیبان‌گیری ناموفق بود.",
     backupsOnlyHere: "همهٔ نسخه‌ها روی همین کامپیوتر می‌ماند.",
+    backupsSameVolume: "همهٔ نسخه‌ها در حجم خود کانتینر هستند و با آن از بین می‌روند.",
     backupsCopyFailed: "آخرین نسخه بیرون از این کامپیوتر کپی نشد.",
     backupsUnavailable: "این سرور نسخهٔ پشتیبان نگه نمی‌دارد.",
     phoneReady_one: "یکی از مالکان روی {{count}} دستگاه اعلان می‌گیرد.",
@@ -102,6 +104,8 @@ export const readiness: Translated = {
     hermesCurrent: "به‌روز است.",
     hermesUpdate: "نسخهٔ جدیدتری آمده است.",
     hermesUpdating: "در حال به‌روزرسانی.",
+    hermesOutlived:
+      "به‌روزرسانی شد، اما نسخهٔ قدیمی هنوز اجرا می‌شود. وقتی هیچ رباتی کار نکند دوباره راه‌اندازی می‌شود.",
     hermesUpdateElsewhere:
       "نسخهٔ جدیدتری آمده است؛ به‌روزرسانی با سیستمی است که Hermes را اجرا می‌کند.",
     hermesUntested: "برای این Novogent به‌روز است. نسخهٔ جدیدتری آمده که هنوز آزمایش نشده است.",

@@ -1,0 +1,43 @@
+import type { Translated } from "../../translation";
+
+export const data: Translated = {
+  title: "데이터",
+  intro:
+    "봇이 다루는 목록과 항목이에요. 각 데이터마다 정확하게 관리하는 봇이 있고, 너무 오래되면 그 봇에게 자동으로 일이 맡겨져요.",
+  rowDetail: "봇이 다루는 것과 관리하는 봇",
+  count_other: "데이터 모음 {{count}}개",
+  countStale_other: "{{count}}개가 오래됨",
+  loadError: "지금은 데이터를 불러올 수 없어요. 서버가 실행 중인지 확인하고 다시 시도해 주세요.",
+  empty: "아직 데이터가 없어요",
+  emptyDetail:
+    "공급업체 가격이나 재고처럼 정확하게 관리해야 하는 목록을 봇에게 알려 주세요. 봇이 목록을 만들고 채워서 여기에 추가해요.",
+  stale: "오래됨",
+  fresh: "최신",
+  staleFooter: "각 데이터의 담당 봇 또는 그 위의 봇에게 일이 맡겨졌어요.",
+  line: "{{bot}} · {{when}}",
+  asked: "작업 중",
+  missing: "아직 아무것도 없음",
+  sheet: {
+    place: "위치",
+    file: "파일의 {{file}}",
+    app: "{{app}} 앱의 항목",
+    outside: "Novogent 외부",
+    source: "출처",
+    freshAt: "마지막으로 정확했던 때",
+    keeper: "담당",
+    valid: "오래된 것으로 보는 시점",
+    validHint: "그 뒤에는 담당 봇이 출처에서 다시 읽어요.",
+    never: "없음",
+    hours_other: "{{count}}시간",
+    days_other: "{{count}}일",
+    wakes: "새 항목이 생기면 담당 봇에게 알리기",
+    wakesHint: "누군가 추가하거나 바꾸면 봇이 몇 분 안에 살펴봐요.",
+    save: "저장",
+    remove: "목록에서 빼기",
+    readOnly: "{{bot}}에게 일을 맡길 수 있는 사람이 바꿀 수 있어요.",
+  },
+  saved: "저장됨",
+  removed: "목록에서 뺐어요. 데이터 자체는 그대로 있어요.",
+  gone: "그사이에 바뀌었어요. 닫았다가 다시 여세요.",
+  failed: "저장하지 못했어요. 다시 시도해 주세요.",
+};

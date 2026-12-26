@@ -14,7 +14,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} zu erledigen",
   onboarding: {
     title: "Einrichtung mit {{main}}",
-    footer: "{{main}} geht die Schritte nach und nach mit dir durch, während ihr zusammenarbeitet.",
+    footer: "{{main}} richtet jedes ein, wenn es zählt, während ihr zusammenarbeitet.",
     steps: {
       preferences: "Wie Bots für dich arbeiten",
       firstWork: "Eine erste echte Aufgabe",
@@ -29,8 +29,7 @@ export const readiness: Translated = {
     continue: "Im Chat weitermachen",
     start: "Einrichtung im Chat starten",
     again: "Einrichtung erneut starten",
-    startLine:
-      "{{main}} schlägt dir passende Einstellungen vor und macht dann Schritt für Schritt weiter.",
+    startLine: "{{main}} beginnt mit einer Arbeit für dich und bringt den Rest auf, wenn es zählt.",
     draft: "Lass uns mit der Einrichtung von Novogent weitermachen.",
     failed: "An der Einrichtung hat sich nichts geändert. Versuch es noch einmal.",
   },
@@ -78,6 +77,7 @@ export const readiness: Translated = {
     toolsWaiting_one: "{{count}} eingeschaltetes Tool muss noch eingerichtet werden.",
     toolsWaiting_other: "{{count}} eingeschaltete Tools müssen noch eingerichtet werden.",
     memoryOn: "Für alle Bots eingeschaltet.",
+    memorySilent: "An, antwortet aber nicht. Bots machen ohne weiter.",
     memoryHere: "Aus. Dieser Server kann es in Docker ausführen.",
     memoryDocker:
       "Aus. Hier läuft kein Docker, deshalb braucht es einen Gedächtnisdienst, der woanders läuft.",
@@ -95,6 +95,8 @@ export const readiness: Translated = {
     backupsNotYet: "An. Bisher gibt es noch kein Backup.",
     backupsFailed: "Das letzte Backup ist fehlgeschlagen.",
     backupsOnlyHere: "Alle Kopien bleiben auf diesem Computer.",
+    backupsSameVolume:
+      "Jede Kopie liegt im eigenen Volume des Containers und geht mit ihm verloren.",
     backupsCopyFailed: "Die letzte Kopie außerhalb dieses Computers ist fehlgeschlagen.",
     backupsUnavailable: "Dieser Server erstellt keine Backups.",
     phoneReady_one: "Ein Admin bekommt sie auf {{count}} Gerät.",
@@ -105,6 +107,8 @@ export const readiness: Translated = {
     hermesCurrent: "Auf dem neuesten Stand.",
     hermesUpdate: "Es gibt eine neuere Version.",
     hermesUpdating: "Wird gerade aktualisiert.",
+    hermesOutlived:
+      "Aktualisiert, aber die ältere Version läuft noch. Sie startet neu, sobald kein Bot arbeitet.",
     hermesUpdateElsewhere:
       "Es gibt eine neuere Version. Aktualisiert wird sie dort, wo Hermes läuft.",
     hermesUntested:

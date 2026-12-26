@@ -29,6 +29,7 @@ export const voice: Translated = {
   dictate: "Inspreken in plaats van typen",
   dictation: {
     listening: "Luistert…",
+    allowMic: "Sta de microfoon toe in je browser om te beginnen.",
     working: "Omzetten in tekst…",
     done: "Klaar, omzetten in tekst",
     cancel: "Annuleren",
@@ -44,6 +45,11 @@ export const voice: Translated = {
   },
   readAloud: "Voorlezen",
   stopReading: "Stoppen met voorlezen",
+  replies: {
+    read: "Antwoorden voorlezen",
+    costs: "Deze stem kost geld voor elk antwoord dat ze voorleest.",
+    mayCost: "Deze stem kan geld kosten voor elk antwoord.",
+  },
   listen: "Luisteren",
   listenTo: "Luisteren naar {{name}}",
   problems: {

@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "重试",
+  copyFailed: "复制失败，请选中后自行复制。",
   loadFailed: "页面的部分内容加载失败。",
+  refreshFailed: "刷新失败，看到的内容可能不是最新的。",
+  ownerOnly: "只有所有者可以打开。如果需要，请找所有者。",
   loading: "加载中…",
   refreshing: "正在重新加载页面…",
   back: "返回",

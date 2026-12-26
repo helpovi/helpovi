@@ -2,6 +2,20 @@
   "title": "Operaatiot",
   "promise": "Pitää varaston ja tilaukset liikkeessä",
   "purpose": "Varasto, tilaukset ja toimittajat",
+  "starters": {
+    "low": {
+      "label": "Mikä on loppumassa?",
+      "message": "Luettele, mikä on loppumassa, montako päivää kukin riittää nykyisellä myyntitahdilla ja mitä tilata ensin."
+    },
+    "orders": {
+      "label": "Mitkä tilaukset ovat myöhässä?",
+      "message": "Luettele avoimet tilaukset, jotka ovat myöhässä tai kohta myöhässä, miksi ja mitä kullekin asiakkaalle sanotaan."
+    },
+    "supplier": {
+      "label": "Vertaile toimittajia",
+      "message": "Vertaile näitä toimittajia hinnan, toimitusajan ja ehtojen mukaan ja kerro, keneltä tilaisit:"
+    }
+  },
   "keeps": {
     "stock": "Varastosaldot ja tilausrajat (records/products)",
     "orders": "Tilaukset tekohetkestä toimitukseen (records/orders)",

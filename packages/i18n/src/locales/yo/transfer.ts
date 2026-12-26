@@ -1,8 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Kó lọ tàbí fi lé lọ́wọ́",
-  intro: "Kó ibi iṣẹ́ yìí lọ sínú Novogent mìíràn, tàbí fi lé ẹlòmíràn lọ́wọ́.",
+  title: "Sún ibi iṣẹ́ yìí",
+  intro: "Kó ààtò àti àwọn Bot lọ sínú Novogent mìíràn, tàbí kó wọn wá láti inú ọ̀kan.",
   settings: {
     title: "Ààtò ibi iṣẹ́",
     explain:
@@ -12,7 +12,7 @@ export const transfer: Translated = {
     exportFailed: "Ààtò náà kò ṣeé kó jáde. Tún gbìyànjú.",
     import: "Kó ààtò wọlé",
     importing: "Ń kó o wọlé…",
-    ownerOnly: "Olùdarí nìkan ló lè kó ààtò wọlé.",
+    ownerOnly: "Olùdarí nìkan ló lè kó ààtò àti Bot jáde kúrò ní ibi iṣẹ́ yìí tàbí kó wọn wọlé.",
     notSettings: "Ìyẹn kì í ṣe fáìlì ààtò Novogent.",
     tooLong: "Ìlànà ìṣàkóso inú fáìlì yẹn gùn jù fún ìtọ́ni àwọn Bot.",
     unreachable: "Àwọn Bot kò ṣeé kàn sí báyìí, nítorí náà kò sí ohun tó wọlé. Tún gbìyànjú láìpẹ́.",
@@ -42,19 +42,6 @@ export const transfer: Translated = {
     export: "Kó jáde",
     exportFailed: "{{name}} kò ṣeé kó jáde. Tún gbìyànjú.",
     import: "Kó fáìlì Bot wọlé",
-  },
-  owner: {
-    title: "Olùdarí",
-    you: "O jẹ́ olùdarí Novogent yìí: ìwọ lò ń pe èèyàn wá, tó ń yí ìlànà àti ìṣúná padà, tó sì ń dáhùn ohun tí àwọn Bot bá béèrè lọ́wọ́ olùdarí.",
-    member:
-      "Àwọn olùdarí ló ń pe èèyàn wá, tó ń yí ìlànà àti ìṣúná padà, tó sì ń dáhùn ohun tí àwọn Bot bá béèrè lọ́wọ́ wọn.",
-    unknown: "Orúkọ àwọn olùdarí kò ṣeé kà báyìí.",
-    nobody: "Kọ́kọ́ pe ẹnì kan wá: ẹni tó ní àkáǹtì nìkan ló lè di olùdarí.",
-    switch: "{{name}} jẹ́ olùdarí",
-    last: "Novogent yìí gbọ́dọ̀ ní olùdarí kan.",
-    made: "{{name}} ti di olùdarí.",
-    removed: "{{name}} ti di ọmọ ẹgbẹ́.",
-    failed: "Kò yí padà. Tún gbìyànjú.",
   },
   webhooks: {
     title: "Webhook tó nílò ohun àṣírí tuntun",

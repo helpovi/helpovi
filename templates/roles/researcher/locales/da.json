@@ -2,6 +2,20 @@
   "title": "Research",
   "promise": "Finder og tjekker ting for dig",
   "purpose": "Research og faktatjek",
+  "starters": {
+    "find": {
+      "label": "Undersøg et spørgsmål",
+      "message": "Find et solidt svar på dette spørgsmål. Giv svaret først, derefter kilderne, og hvor sikker du er:"
+    },
+    "check": {
+      "label": "Tjek en påstand",
+      "message": "Tjek, om dette er rigtigt. Sig, hvad der støtter det, hvad der taler imod, og hvad ingen ved:"
+    },
+    "compare": {
+      "label": "Sammenlign valgmuligheder",
+      "message": "Sammenlign disse valgmuligheder med fakta, du har slået op, i én tabel, og sig, hvilken du ville vælge og hvorfor:"
+    }
+  },
   "keeps": {
     "findings": "Resultater af research og deres kilder, i research/"
   },

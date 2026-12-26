@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} tahab muuta ühes kaustas faile",
     site: "{{name}} tahab ühenduda aadressiga {{host}}",
     screen: "{{name}} tahab kasutada oma arvutit",
+    schedule: "{{name}} tahab rutiini luua",
+    scheduleEdit: "{{name}} tahab rutiini muuta",
     reason: "Miks ta küsib: {{reason}}",
     once: "Luba",
     session: "Luba selles vestluses",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Lisab Botile ühenduse aadressi järgi",
+      },
+      mail: {
+        setUp: "Annab Botile oma e-posti aadressi",
       },
       memory: {
         addLinkedSpace: "Seob mäluruumi teisest arvutist",
@@ -128,6 +133,34 @@ export const asks: Translated = {
       "Need muudavad seda, kuidas Botid siin töötavad. Palu omanikul see vestlus avada.",
     failed: "Kõiki seadeid ei õnnestunud salvestada. Proovi uuesti.",
   },
+  share: {
+    title: "Kas kõik siin peaksid seda teadma?",
+    titleTeam: "Kas Boti {{name}} tiim peaks seda teadma?",
+    readers:
+      "Kui oled nõus, saavad kõik Botid kasutada täpselt seda lauset ja kõik siin saavad seda koos sinu nimega jagatud mälust lugeda.",
+    readersTeam:
+      "Kui oled nõus, saab Boti {{name}} tiim kasutada täpselt seda lauset ja igaüks, kes tohib selle tiimi mälu avada, loeb seda koos sinu nimega.",
+    rest: "Midagi muud sellest vestlusest kaasa ei lähe. Ilma vastuseta jääb see ainult sinu teada.",
+    replaces: "See asendab teksti „{{text}}“.",
+    contradicts: "See on vastuolus tekstiga „{{text}}“. Varasem kehtib, kuni omanik on valinud.",
+    yes: "Jah, jaga",
+    no: "Ainult mina",
+    outcome: {
+      shared: "Jagatud",
+      waiting: "Ootab omanikku",
+      private: "Jäi ainult sinu teada",
+      refused: "Varasem teadmine jääb kehtima",
+      removed: "Enam ei jagata",
+    },
+    outcomeLine: {
+      shared: "Teised Botid saavad seda lauset kasutada alates oma järgmisest vastusest.",
+      waiting: "See on vastuolus varem jagatuga. Varasem kehtib, kuni omanik on valinud.",
+      private: "Kellelegi teisele ei öeldud.",
+      refused: "Omanik vaatas mõlemad üle ja jättis varasema alles.",
+      removed: "See võeti tagasi, nii et teised Botid seda ei kasuta.",
+    },
+    failed: "Vastust ei õnnestunud salvestada. Proovi uuesti.",
+  },
   sudo: {
     title: "{{name}} vajab arvuti parooli",
     field: "Parool",
@@ -179,6 +212,24 @@ export const asks: Translated = {
     forgot: "{{name}} küsib järgmisel korral uuesti.",
     failed: "Vastust ei õnnestunud tagasi võtta. Proovi uuesti.",
     gone: "Seda vastust ei saa enam tagasi võtta.",
+  },
+  files: {
+    attach: "Lisa pilt või fail",
+    failed: "Faili ei õnnestunud üles laadida. Proovi uuesti või saada tekst ilma selleta.",
+    retry: "Proovi faili {{name}} uuesti",
+  },
+  settled: {
+    region: "Saatmata vastused",
+    title: "See lahendati, kui sa veel kirjutasid",
+    copy: "Kopeeri",
+    copied: "Kopeeritud",
+    send: "Saada Boti {{name}} vestlusesse",
+    message: "„{{title}}“ kohta. See lahendati, kui ma alles vastust kirjutasin:\n\n{{text}}",
+    sent: "Saadetud Boti {{name}} vestlusesse.",
+    sendFailed: "Sõnum ei jõudnud kohale, saaja: {{name}}. Sinu tekst on alles.",
+    letGo: "Loobu sellest vastusest",
+    gone: "Vastusest loobutud.",
+    undo: "Võta tagasi",
   },
   stopAsking: {
     action: "Ära selles vestluses enam küsi",

@@ -75,6 +75,8 @@ export const messaging: Translated = {
     home: "Oletuskeskustelu",
     homeNote: "Hermes lähettää rutiinien tulokset tänne.",
     guide: "Käyttöönotto-opas: {{platform}}",
+    dropsAllMail:
+      "Yksikään sähköposti ei vielä tavoita Bottia {{name}}. Se ei voi päätellä, keneltä posti todella tulee, ennen kuin on nähnyt muutaman. Lähetä sille vähintään kolme viestiä kahdelta eri sähköpostipalvelulta ja paina ”Tarkista”. Jos tämä viesti pysyy, täytä Asetuksissa kenttä ”{{setting}}” käyttöönotto-ohjeen mukaan.",
     settings: "Asetukset",
     settingsNote:
       "Hermes säilyttää nämä vain tätä Bottia varten. Tallennettua avainta ei näytetä enää uudelleen.",
@@ -171,6 +173,8 @@ export const messaging: Translated = {
       "Yhdistetty. Vain käyttöönotossa valitut ihmiset voivat lähettää viestejä {{name}}-botille.",
     paired: "Yhdistetty. Sallimasi ihmiset voivat lähettää viestejä {{name}}-botille.",
     nobody: "Yhdistetty, mutta kenenkään viestit eivät pääse vielä perille. Salli joku alta.",
+    senders_unknown:
+      "Yhdistetty, mutta posti ei vielä tavoita Bottia {{name}}, koska se ei voi päätellä, keneltä viesti todella tulee. Lähetä sille muutama viesti kahdelta eri sähköpostipalvelulta ja tarkista uudelleen.",
     connected: "Yhdistetty.",
     off: "Pois käytöstä.",
     incomplete: "Käyttöönotto on kesken.",
@@ -336,6 +340,35 @@ export const messaging: Translated = {
       "Jos sallit, myös {{person}} keskustelee {{name}}-botin kanssa. Botin muistiinpanot ja haku aiemmista keskusteluista ovat silloin pois käytöstä kaikilta.",
     notKeptApart:
       "Ketään ei päästetty sisään. Tietokone, jolla {{name}} toimii, ei vahvistanut keskustelujasi suojaavia asetuksia. Yritä uudelleen hetken päästä.",
+  },
+  chats: {
+    title: "Keskustelut muualla",
+    intro:
+      "Mitä ihmiset kirjoittavat Botille {{name}} viestisovelluksissa. Lue täällä, vastaa sovelluksessa.",
+    empty: "Kukaan ei ole vielä kirjoittanut Botille {{name}} viestisovelluksessa.",
+    failed:
+      "Keskusteluja ei voitu ladata. Tarkista, että Botin {{name}} tietokone on päällä, ja yritä uudelleen.",
+    search: "Hae näistä keskusteluista",
+    searchFailed:
+      "Hakua ei voitu tehdä. Tarkista, että Botin {{name}} tietokone on päällä, ja yritä uudelleen.",
+    noMatch: "Näitä sanoja ei ole yhdessäkään keskustelussa.",
+    older: "Näytä vanhemmat keskustelut",
+    group: "Ryhmä, {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} yksityinen keskustelu, {{platform}}",
+    closed_other: "{{count}} yksityistä keskustelua, {{platform}}",
+    closedWhy: "Kirjoittajalla on tili täällä, joten vain hän voi lukea sen.",
+    with: "{{platform}}, keskustelukumppani {{name}}",
+    messages: "Viestit",
+    readFailed:
+      "Tätä keskustelua ei voitu ladata. Tarkista, että Botin {{name}} tietokone on päällä, ja yritä uudelleen.",
+    gone: "Ei enää tallessa",
+    goneBody: "Keskustelu on poistettu Botin tietokoneelta.",
+    refused: "Sinulla ei ole oikeutta lukea tätä keskustelua.",
+    answerThere: "Tämä keskustelu käydään sovelluksessa {{platform}}. Vastaa siellä.",
+    onlyRead: "Tämä keskustelu käydään sovelluksessa {{platform}}. Täällä voit vain lukea sitä.",
+    mine: "Vain sinä voit lukea sitä täällä.",
+    open: "Avaa {{platform}}",
   },
   person: {
     telegram: "Telegram-käyttäjä {{id}}",

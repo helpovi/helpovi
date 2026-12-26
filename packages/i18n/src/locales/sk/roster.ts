@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Načítavajú sa Boty…",
   unread: "nové správy",
+  markUnread: "Označiť ako neprečítané",
+  unreadFailed: "Nepodarilo sa označiť ako neprečítané. Skúste to znova.",
+  markedUnread: "označené ako neprečítané",
   more: "Ďalšie možnosti: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -31,6 +34,8 @@ export const roster: Translated = {
     helpers_other: "Pracuje {{count}} pomocníkov…",
     empty: "Zatiaľ žiadne správy",
     unreachable: "S týmto Botom sa nedá spojiť",
+    failed: "Posledná odpoveď sa nedokončila",
+    carriesOn: "Limit vyčerpaný, pokračuje o {{time}}",
   },
   doing: {
     web: "Hľadá na webe…",
@@ -58,6 +63,10 @@ export const roster: Translated = {
     groupNamed: "Píše v skupine „{{title}}“…",
     chat: "Píše si v inej aplikácii…",
     chatOn: "Píše si cez {{app}}…",
+    topic: "Pracuje v téme…",
+    topicNamed: "Pracuje v téme „{{title}}“…",
+    topicWaits: "Čaká na vás v téme",
+    topicWaitsNamed: "Čaká na vás v téme „{{title}}“",
     waitingThere: "Čaká tam na odpoveď",
   },
   app: {
@@ -112,6 +121,8 @@ export const roster: Translated = {
     failed: "Nepodarilo sa uložiť výber. Skúste to znova.",
   },
   menu: {
+    pin: "Pripnúť",
+    unpin: "Odopnúť",
     home: "Otvárať na domovskej stránke",
     leaveHome: "Neotvárať na domovskej stránke",
     edit: "Upraviť",
@@ -135,6 +146,8 @@ export const roster: Translated = {
     giveWork: "Vyberte Bota vľavo alebo sem napíšte, čo treba urobiť, a {{name}} prácu rozdelí.",
     yours: "Čo má robiť {{name}}?",
     writeHere: "Vyberte iného Bota vľavo alebo sem napíšte Botovi {{name}}.",
+    giveWorkAlone: "Napíšte prácu sem a {{name}} ju rozdelí.",
+    writeAlone: "Sem píšte Botovi {{name}}.",
     placeholder: "Úloha alebo otázka pre Bota {{name}}…",
     waiting: "Čaká na vás",
     openForYou: "Otvoriť „Pre vás“",

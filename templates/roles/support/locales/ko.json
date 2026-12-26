@@ -2,6 +2,20 @@
   "title": "고객 지원",
   "promise": "고객에게 친절하고 빠르게 답해요",
   "purpose": "고객 문의와 문제",
+  "starters": {
+    "answer": {
+      "label": "고객에게 답하기",
+      "message": "이 고객 메시지에 친절하고 짧은 답 초안을 쓰고 확실하지 않은 것을 알려 줘:"
+    },
+    "waiting": {
+      "label": "누가 우리를 기다리지?",
+      "message": "답을 기다리는 고객을 오래 기다린 순으로, 각각 필요한 것과 답할 수 있는 사람과 함께 정리해 줘."
+    },
+    "topics": {
+      "label": "가장 많이 묻는 것은?",
+      "message": "최근 고객 질문을 살펴보고 가장 많이 나온 다섯 가지를 다시 쓸 수 있는 답과 함께 정리해 줘."
+    }
+  },
   "keeps": {
     "questions": "접수부터 해결까지의 고객 문의 (records/tickets)",
     "answers": "고객에게 보내는 답변 (company/answers.md)"

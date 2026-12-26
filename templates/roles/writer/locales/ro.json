@@ -2,8 +2,22 @@
   "title": "Redactare",
   "promise": "Pune ideile brute în cuvinte clare",
   "purpose": "Scriere și editare",
+  "starters": {
+    "draft": {
+      "label": "Scrie o primă ciornă",
+      "message": "Scrie o primă ciornă din aceste note. Cine o citește, cât de lungă să fie și notele:"
+    },
+    "edit": {
+      "label": "Fă un text mai clar",
+      "message": "Fă textul mai clar și mai scurt fără să schimbi ce spune, apoi enumeră ce ai schimbat:"
+    },
+    "titles": {
+      "label": "Dă-mi zece titluri",
+      "message": "Dă-mi zece titluri pentru asta, de la simple la îndrăznețe, și spune pe care l-ai folosi:"
+    }
+  },
   "keeps": {
-    "voice": "Stilul companiei și textele ei, în writing/"
+    "voice": "Vocea companiei în company/brand.md și textele ei în writing/"
   },
   "firstTask": "Descrie-ne stilul pornind de la ce am scris până acum"
 }

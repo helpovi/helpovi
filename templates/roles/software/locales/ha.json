@@ -2,6 +2,20 @@
   "title": "Software",
   "promise": "Yana gina software ɗinku, yana gwada shi, yana gyara shi",
   "purpose": "Code, gwaje-gwaje da fitarwa",
+  "starters": {
+    "bug": {
+      "label": "Gyara matsala a code",
+      "message": "Gano dalilin da hakan ke faruwa, ka gyara shi, ka nuna mini gwajin da ya tabbatar da shi. Abin da na yi da abin da na gani:"
+    },
+    "feature": {
+      "label": "Gina ƙaramin abu",
+      "message": "Gina wannan. Ka fara gaya mini a ’yan layuka yadda za ka yi shi da abin da zai taɓa. Abin da nake so:"
+    },
+    "review": {
+      "label": "Yi bitar canji",
+      "message": "Yi bitar wannan canjin. Ka faɗi abin da zai iya lalacewa, abin da babu gwajin da ya duba da abin da za ka rubuta dabam:"
+    }
+  },
   "keeps": {
     "projects": "Shirye-shiryen software da matakansu, a records/projects da records/milestones",
     "code": "Code da ke cikin projects/ da gwaje-gwajensa"

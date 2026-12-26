@@ -75,6 +75,8 @@ export const messaging: Translated = {
     home: "Galvenais čats",
     homeNote: "Šurp Hermes sūta rutīnu rezultātus.",
     guide: "Iestatīšanas norādījumi: {{platform}}",
+    dropsAllMail:
+      "Vēstules vēl nesasniedz Botu {{name}}. Kamēr tas nav redzējis dažas, tas nevar noteikt, no kā vēstule patiesībā nāk. Nosūtiet tam vismaz trīs vēstules no diviem dažādiem e-pasta nodrošinātājiem un nospiediet „Pārbaudīt”. Ja šis paziņojums paliek, iestatījumos aizpildiet „{{setting}}”, kā aprakstīts iestatīšanas pamācībā.",
     settings: "Iestatījumi",
     settingsNote: "Hermes tos glabā tikai šim Botam. Saglabāta atslēga vairs netiek rādīta.",
     advanced_zero: "Vēl {{count}} iestatījumi",
@@ -167,6 +169,8 @@ export const messaging: Translated = {
     listed: "Savienots. Botam {{name}} var rakstīt tikai iestatījumos norādītie cilvēki.",
     paired: "Savienots. Botam {{name}} var rakstīt cilvēki, kuriem to atļaujat.",
     nobody: "Savienots, bet rakstīt pagaidām nevar neviens. Atļaujiet kādam zemāk.",
+    senders_unknown:
+      "Savienots, bet vēstules vēl nesasniedz Botu {{name}}, jo tas nevar noteikt, no kā vēstule patiesībā nāk. Nosūtiet tam dažas no diviem dažādiem e-pasta nodrošinātājiem un pārbaudiet vēlreiz.",
     connected: "Savienots.",
     off: "Izslēgts.",
     incomplete: "Iestatīšana nav pabeigta.",
@@ -327,6 +331,35 @@ export const messaging: Translated = {
       "Ja atļausiet, ar Botu {{name}} sarunāsies arī {{person}}. Tad Bota piezīmes un meklēšana agrākos čatos visiem būs izslēgta.",
     notKeptApart:
       "Atļauja nav dota. Dators, kurā darbojas Bots {{name}}, neapstiprināja iestatījumus, kas aizsargā jūsu čatus. Pēc minūtes mēģiniet vēlreiz.",
+  },
+  chats: {
+    title: "Sarunas citur",
+    intro: "Ko cilvēki raksta Botam {{name}} saziņas lietotnēs. Lasiet šeit, atbildiet lietotnē.",
+    empty: "Saziņas lietotnē Botam {{name}} vēl neviens nav rakstījis.",
+    failed:
+      "Neizdevās ielādēt sarunas. Pārbaudiet, vai dators, kurā strādā {{name}}, ir ieslēgts, un mēģiniet vēlreiz.",
+    search: "Meklēt šajās sarunās",
+    searchFailed:
+      "Neizdevās meklēt sarunās. Pārbaudiet, vai dators, kurā strādā {{name}}, ir ieslēgts, un mēģiniet vēlreiz.",
+    noMatch: "Nevienā sarunā šo vārdu nav.",
+    older: "Rādīt vecākas sarunas",
+    group: "Grupa lietotnē {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_zero: "{{count}} privātu sarunu lietotnē {{platform}}",
+    closed_one: "{{count}} privāta saruna lietotnē {{platform}}",
+    closed_other: "{{count}} privātas sarunas lietotnē {{platform}}",
+    closedWhy: "Rakstītājam šeit ir konts, tāpēc to var lasīt tikai viņš.",
+    with: "{{platform}}, ar {{name}}",
+    messages: "Ziņas",
+    readFailed:
+      "Neizdevās ielādēt sarunu. Pārbaudiet, vai dators, kurā strādā {{name}}, ir ieslēgts, un mēģiniet vēlreiz.",
+    gone: "Vairs netiek glabāta",
+    goneBody: "Šī saruna Bota datorā tika izdzēsta.",
+    refused: "Šo sarunu jūs nedrīkstat lasīt.",
+    answerThere: "Šī saruna notiek lietotnē {{platform}}. Atbildiet tur.",
+    onlyRead: "Šī saruna notiek lietotnē {{platform}}. Šeit to var tikai lasīt.",
+    mine: "Šeit to varat lasīt tikai jūs.",
+    open: "Atvērt {{platform}}",
   },
   person: {
     telegram: "Telegram lietotājs {{id}}",

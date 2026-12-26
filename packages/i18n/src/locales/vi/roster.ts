@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Đang tải Bot…",
   unread: "tin nhắn mới",
+  markUnread: "Đánh dấu chưa đọc",
+  unreadFailed: "Không đánh dấu chưa đọc được. Hãy thử lại.",
+  markedUnread: "đã đánh dấu chưa đọc",
   more: "Tùy chọn khác cho {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -29,6 +32,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} phụ tá đang làm việc…",
     empty: "Chưa có tin nhắn nào",
     unreachable: "Không kết nối được với Bot này",
+    failed: "Câu trả lời cuối chưa hoàn tất",
+    carriesOn: "Đã chạm giới hạn, làm tiếp lúc {{time}}",
   },
   doing: {
     web: "Đang tìm trên web…",
@@ -56,6 +61,10 @@ export const roster: Translated = {
     groupNamed: "Đang viết trong nhóm “{{title}}”…",
     chat: "Đang chat trong ứng dụng khác…",
     chatOn: "Đang chat trên {{app}}…",
+    topic: "Đang làm việc trong một chủ đề…",
+    topicNamed: "Đang làm việc trong chủ đề “{{title}}”…",
+    topicWaits: "Đang chờ bạn trong một chủ đề",
+    topicWaitsNamed: "Đang chờ bạn trong chủ đề “{{title}}”",
     waitingThere: "Đang chờ câu trả lời ở đó",
   },
   app: {
@@ -108,6 +117,8 @@ export const roster: Translated = {
     failed: "Không lưu được lựa chọn. Hãy thử lại.",
   },
   menu: {
+    pin: "Ghim",
+    unpin: "Bỏ ghim",
     home: "Mở trên trang chủ",
     leaveHome: "Không mở trên trang chủ",
     edit: "Sửa",
@@ -130,6 +141,8 @@ export const roster: Translated = {
     giveWork: "Chọn một Bot ở bên trái, hoặc viết việc cần làm ở đây để {{name}} phân công.",
     yours: "Bạn muốn {{name}} làm gì?",
     writeHere: "Chọn Bot khác ở bên trái, hoặc nhắn cho {{name}} ở đây.",
+    giveWorkAlone: "Viết công việc ở đây và {{name}} sẽ giao đi.",
+    writeAlone: "Viết cho {{name}} ở đây.",
     placeholder: "Giao việc hoặc hỏi {{name}}…",
     waiting: "Đang chờ bạn",
     openForYou: "Mở Dành cho bạn",

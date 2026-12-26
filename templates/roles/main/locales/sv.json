@@ -2,6 +2,20 @@
   "title": "Huvudbot",
   "promise": "Hjälper till i vardagen och samordnar andra Botar",
   "purpose": "Tar hand om dina uppgifter och tar in andra Botar vid behov",
+  "starters": {
+    "plan": {
+      "label": "Planera min vecka",
+      "message": "Planera min vecka utifrån det jag berättar. Vad jag måste göra och till när:"
+    },
+    "compare": {
+      "label": "Jämför alternativ åt mig",
+      "message": "Jämför de här alternativen i en kort tabell och säg vilket du skulle välja och varför:"
+    },
+    "file": {
+      "label": "Sammanfatta en fil",
+      "message": "Gör om filen jag bifogar till en sammanfattning på en sida: vad den säger, vad som är viktigt för mig och vad jag måste göra."
+    }
+  },
   "keeps": {
     "open": "Uppgifter som du ger direkt till mig",
     "plan": "Arbetsytans plan i company/plan, om det finns en"

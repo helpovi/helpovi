@@ -22,6 +22,7 @@ export const rules: Translated = {
   readWhen: "Se citește: {{when}}",
   writtenBy: "{{name}}, {{when}}",
   writtenVia: "{{name}} prin {{bot}}, {{when}}",
+  learnedBy: "{{bot}} a învățat asta din munca lui, {{when}}",
   someone: "Cineva",
   scope: {
     label: "Pentru cine este",

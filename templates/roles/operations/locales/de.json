@@ -2,6 +2,20 @@
   "title": "Betrieb",
   "promise": "Hat Bestand und Bestellungen im Griff",
   "purpose": "Bestand, Bestellungen und Lieferanten",
+  "starters": {
+    "low": {
+      "label": "Was wird knapp?",
+      "message": "Liste auf, was knapp wird, wie viele Tage es beim jetzigen Verkaufstempo noch reicht und was zuerst bestellt werden soll."
+    },
+    "orders": {
+      "label": "Welche Bestellungen sind verspätet?",
+      "message": "Liste die offenen Bestellungen auf, die verspätet sind oder bald sein werden, warum, und was wir jedem Kunden sagen."
+    },
+    "supplier": {
+      "label": "Lieferanten vergleichen",
+      "message": "Vergleiche diese Lieferanten nach Preis, Lieferzeit und Konditionen und sag, bei welchem du bestellen würdest:"
+    }
+  },
   "keeps": {
     "stock": "Bestandszahlen und Meldebestände, in records/products",
     "orders": "Bestellungen vom Eingang bis zur Zustellung, in records/orders",

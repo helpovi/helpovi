@@ -1,0 +1,53 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "Virkni",
+  intro: "Það sem Bottarnir gerðu og hvenær.",
+  views: "Hvað á að sýna",
+  worked: {
+    title: "Hver vann hvenær",
+    period: "Tímabil",
+    day: "24 klukkustundir",
+    week: "7 dagar",
+    waits: "Bíður þín",
+    waiting: "Bíður þín",
+    busy: "Upptekinn",
+    busyNote: "„Upptekinn“ er vinna sem þú getur ekki opnað, til dæmis spjall einhvers annars.",
+    runs: "{{name}}, {{count}} sinni",
+    several_one: "{{count}} verk",
+    several_other: "{{count}} verk",
+    kinds: {
+      cards: "Verkefni",
+      routines: "Rútínur",
+      chats: "Samtöl",
+      busy: "Upptekinn",
+    },
+    empty: "Enginn Botti vann á þessu tímabili.",
+    loadFailed: "Ekki er hægt að sækja núna hver vann hvenær.",
+  },
+  between: {
+    title: "Á milli Botta",
+    intro_one: "Það sem Bottarnir spurðu hver annan. Tímabil: {{count}} dagur.",
+    intro_other: "Það sem Bottarnir spurðu hver annan. Tímabil: {{count}} dagar.",
+    empty: "Enginn Botti hefur spurt annan neins nýlega.",
+    loadFailed: "Ekki er hægt að sækja núna það sem Bottarnir spurðu hver annan.",
+    unread: "Ekki er hægt að lesa {{names}} núna, svo eitthvað gæti vantað.",
+    earlier: "Sýna eldra",
+    forCard: "Vegna „{{title}}“",
+    answer: "Svar: {{name}}",
+    why: "Af hverju ekkert svar er komið",
+    line: {
+      answered: "{{from}} spurði, {{to}} svaraði",
+      waiting: "{{from}} spurði, {{to}} hefur ekki svarað",
+      elsewhere: "{{from}} spurði, {{to}} svaraði síðar",
+      failed: "{{from}} spurði, ekkert svar: {{to}}",
+      told: "{{from}} skrifaði, viðtakandi: {{to}}",
+    },
+    note: {
+      waiting: "Ekkert svar enn.",
+      elsewhere: "Svarið kom síðar, í spjallinu hjá Bottanum {{to}}.",
+      failed: "Spurningunni lauk án svars.",
+      told: "Ekki var beðið um svar.",
+    },
+  },
+};

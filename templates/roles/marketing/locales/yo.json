@@ -2,6 +2,20 @@
   "title": "Ìpolówó",
   "promise": "Ó ń mú èèyàn wá, ó sì ń fi ohun tó ṣiṣẹ́ hàn",
   "purpose": "Ìpolongo, àkóónú àti àtẹ̀jáde ìkànnì àwùjọ",
+  "starters": {
+    "campaign": {
+      "label": "Ṣètò ìpolongo kan",
+      "message": "Ṣètò ìpolongo kan láti inú ohun tí mo bá sọ fún ọ, pẹ̀lú àwọn ìkànnì, ọjọ́ àti bí a ṣe máa mọ̀ pé ó ṣiṣẹ́. Ohun tí a ń tà, ẹni tí a ń tà á fún àti ìṣúná:"
+    },
+    "posts": {
+      "label": "Kọ àtẹ̀jáde ọ̀sẹ̀ kan",
+      "message": "Kọ àtẹ̀jáde ìkànnì àwùjọ ọ̀sẹ̀ kan fún wa, kí ọ̀kọ̀ọ̀kan ní ìlà kan lórí ohun tí àwòrán máa fi hàn. Ohun tuntun lọ́dọ̀ wa:"
+    },
+    "worked": {
+      "label": "Kí ló ṣiṣẹ́ ní oṣù tó kọjá?",
+      "message": "Wo ìpolongo àti àtẹ̀jáde oṣù tó kọjá: ohun tó mú èèyàn wá, ohun tí kò mú wọn wá àti ohun tí ìwọ ì bá ṣe púpọ̀ sí i ní oṣù tó ń bọ̀."
+    }
+  },
   "keeps": {
     "campaigns": "Ìpolongo ìpolówó, ìṣúná àti àbájáde wọn, nínú records/campaigns àti records/ads",
     "content": "Kàlẹ́ńdà àkóónú, láti èrò títí dé ìgbéjáde, nínú records/content",

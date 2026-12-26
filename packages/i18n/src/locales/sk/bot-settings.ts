@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "Rýchlosť",
     channels: "V komunikačných aplikáciách",
   },
+  looks: "Pred odovzdaním si prezrieť dokumenty",
+  looksNote:
+    "Prezrie každú stranu hotových prezentácií, súborov Word a PDF a opraví, čo nájde. Trvá to o niečo dlhšie a viac sa využíva model.",
+  looksError: "Nepodarilo sa to uložiť. Skontrolujte, či Hermes beží, a skúste to znova.",
   summaryNote: "Zmeny v tejto časti platia od ďalšej správy.",
   helpersNote: "Pomocníci sú kópie Bota, ktoré naraz pracujú na častiach veľkej úlohy.",
   known: {

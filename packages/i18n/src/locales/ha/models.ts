@@ -6,6 +6,23 @@ export const models: Translated = {
   routineDescription:
     "Model ɗin da ake yin wannan aikin kullum da shi. Kafin ku zaɓa, ana amfani da na {{name}}.",
   botsOwn: "Iri ɗaya da na {{name}}",
+  follow: {
+    same: "Kamar {{name}} ({{model}})",
+    workspace: "wurin aiki",
+    itsTeam: "tawagarsa",
+    line: "Yana amfani da model ɗaya da {{name}}",
+    own: "Yana da model na kansa",
+  },
+  team: {
+    title: "Model na tawagar",
+    hint: "Bots nata da ba su da model na kansu na amfani da shi.",
+    unread: "An kasa karanta model ɗin",
+    saved: "Tawagar {{name}} za ta yi amfani da {{model}}.",
+    savedInherit: "Tawagar {{name}} ta koma bin wadda ke samanta.",
+    kept_one: "Bot {{names}} ba zai iya amfani da wannan model ɗin ba, zai tsaya kan nasa.",
+    kept_other: "Bots {{names}} ba za su iya amfani da wannan model ɗin ba, za su tsaya kan nasu.",
+    nobody: "Babu Bot na wannan tawagar da ke iya amfani da wannan model ɗin.",
+  },
   search: "Bincika models",
   pinned: "An liƙa",
   pin: "Liƙa {{model}}",
@@ -54,5 +71,11 @@ export const models: Translated = {
     note: "Idan mataimaka na da nasu model, ba sa komawa model na ajiya idan ya kasa amsawa.",
     saved: "Sababbin mataimaka za su yi amfani da {{model}}",
     savedOwn: "Sababbin mataimaka za su yi amfani da model na Bot ɗin",
+    carryOn: "Ci gaba da kansu",
+    carryOnHint:
+      "Mataimakin da iyakar amfani ko sake kunnawa ya katse zai ci gaba daga inda ya tsaya, sau biyu ne iyaka kuma cikin awa shida. Wannan na ƙara cin kasafin kuɗin Bot yayin da babu mai kallo. Wanda kuka tsayar zai tsaya a tsaye.",
+    needsBudget:
+      "Mataimakan {{name}} za su iya ci gaba da kansu idan akwai kasafin kuɗi da ke iyakance abin da yake kashewa.",
+    setBudget: "Ku fara saita kasafin kuɗi",
   },
 };

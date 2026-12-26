@@ -2,6 +2,20 @@
   "title": "Taimakon kwastomomi",
   "promise": "Yana amsa wa kwastomomi cikin kirki da sauri",
   "purpose": "Tambayoyi da matsalolin kwastomomi",
+  "starters": {
+    "answer": {
+      "label": "Amsa wa kwastoma",
+      "message": "Shirya daftarin amsa ga wannan saƙon kwastoma, mai kirki kuma gajere, ka gaya mini abin da ba ka da tabbas a kai:"
+    },
+    "waiting": {
+      "label": "Wa ke jiranmu?",
+      "message": "Jera kwastomomin da ke jiran amsa, wanda ya fi daɗewa a farko, da abin da kowanne ke buƙata da wanda zai iya ba da shi."
+    },
+    "topics": {
+      "label": "Me mutane suka fi tambaya?",
+      "message": "Bi tambayoyin kwastomomi na baya-bayan nan, ka jera biyar da suka fi maimaituwa, da amsar da za mu iya sake amfani da ita ga kowace."
+    }
+  },
   "keeps": {
     "questions": "Tambayoyin kwastomomi, daga zuwansu har warwarewa, a records/tickets",
     "answers": "Amsoshin da ake ba kwastomomi, a company/answers.md"

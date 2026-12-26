@@ -2,6 +2,20 @@
   "title": "Þjónustuver",
   "promise": "Svarar viðskiptavinum hlýlega og hratt",
   "purpose": "Spurningar og vandamál viðskiptavina",
+  "starters": {
+    "answer": {
+      "label": "Svara viðskiptavini",
+      "message": "Semdu vingjarnlegt og stutt svar við þessum skilaboðum frá viðskiptavini og segðu mér hvað þér fannst óljóst:"
+    },
+    "waiting": {
+      "label": "Hver bíður eftir okkur?",
+      "message": "Teldu upp viðskiptavini sem bíða eftir svari, þann sem hefur beðið lengst fyrst, með því sem hver þarf og hver getur veitt það."
+    },
+    "topics": {
+      "label": "Um hvað spyr fólk mest?",
+      "message": "Farðu yfir nýlegar spurningar viðskiptavina og teldu upp þær fimm sem koma oftast, með svari við hverri sem við getum notað aftur."
+    }
+  },
   "keeps": {
     "questions": "Spurningar viðskiptavina, frá því þær berast þar til þær leysast, í records/tickets",
     "answers": "Svörin sem viðskiptavinir fá, í company/answers.md"

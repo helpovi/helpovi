@@ -83,6 +83,28 @@ export const passwords: Translated = {
     not_found: "Tas jau ir noņemts.",
     failed: "Neizdevās saglabāt. Mēģiniet vēlreiz.",
   },
+  signIns: {
+    title: "Pierakstīts vietnēs",
+    note: "Vietnes, kurās {{name}} pierakstījās savā pārlūkā. Izrakstīšanās šeit neizbeidz pierakstīšanos citur, un konts paliek. Lai izbeigtu arī tās, izmantojiet vietnes iestatījumus.",
+    empty:
+      "Vietņu vēl nav. Tā parādīsies šeit, kad {{name}} pierakstīsies ar saglabātiem datiem vai kad pierakstīsieties tā datorā.",
+    loadError: "Neizdevās nolasīt, kur Bots ir pierakstīts.",
+    by: {
+      login: "Kopš {{day}}, ar saglabātiem pierakstīšanās datiem",
+      person: "Kopš {{day}}, pierakstīja cilvēks tā datorā",
+    },
+    waiting: "Vēl nav izrakstīts. Tas notiks, pirms Bots nākamreiz atvērs lapu.",
+    signOut: "Izrakstīties",
+    signOutOf: "Izrakstīties no {{site}}",
+    ask: "Izrakstīšanos nevar atsaukt. Lai šo vietni izmantotu, Botam būs jāpierakstās vēlreiz.",
+    along: "Kopā ar to: {{sites}}.",
+    alongMore_zero: "Kopā ar to: {{sites}} un vēl {{count}}.",
+    alongMore_one: "Kopā ar to: {{sites}} un vēl {{count}}.",
+    alongMore_other: "Kopā ar to: {{sites}} un vēl {{count}}.",
+    ended: "Izrakstīts no {{site}}.",
+    willEnd: "Vēl nav izrakstīts no {{site}}. Tas notiks, pirms Bots nākamreiz atvērs lapu.",
+    failed: "Neizdevās izrakstīties. Mēģiniet vēlreiz.",
+  },
   keys: {
     title: "Atslēgas",
     note: "Šeit glabājas atslēgas, ko {{name}} saņem no savienojumiem un pakalpojumiem, kā arī tās, ko pievienojat Bota komandām. Novogent nekad nerāda atslēgas vērtību.",

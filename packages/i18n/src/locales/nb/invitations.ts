@@ -2,12 +2,12 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "Inviter folk",
-  title: "Invitasjoner",
   intro: "Med en invitasjonslenke kan én person opprette en konto. Hver lenke virker én gang.",
   label: "Hvem er den til?",
   labelHint: "Valgfritt. Bare du ser det.",
   bots: "Boter for denne personen",
-  botsHint: "Personen ser bare Botene du åpner her. Du kan endre det senere i Teamoversikt.",
+  botsHint:
+    "Personen ser bare Botene du åpner her. Alle har sine egne chatter: ingen andres vises. Med «Delte chatter» leser vedkommende også emnene i en Bot som er åpne for alle, fra første melding. Du kan endre dette senere under Teamoversikt.",
   newPerson: "Den nye personen",
   first: "Åpnes først",
   theyChoose: "Personen velger selv",
@@ -31,5 +31,4 @@ export const invitations: Translated = {
   expired: "Utløpt",
   revoked: "Trukket tilbake",
   revoke: "Trekk tilbake",
-  forbidden: "Bare den som satte opp Novogent, kan invitere folk.",
 };

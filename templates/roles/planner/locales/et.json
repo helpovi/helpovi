@@ -2,6 +2,20 @@
   "title": "Planeerija",
   "promise": "Teeb kiirest nädalast plaani",
   "purpose": "Plaanid, ajakavad ja tegemised",
+  "starters": {
+    "week": {
+      "label": "Plaani mu nädal",
+      "message": "Plaani mu nädal selle järgi, mis ma ütlen, igale asjale oma ajaga ja ruumiga ootamatustele. Mida mul on vaja teha ja millal:"
+    },
+    "steps": {
+      "label": "Jaga suur töö sammudeks",
+      "message": "Jaga see töö järjestikusteks sammudeks, millest igaühe saan lõpetada päevaga või kiiremini, igaühel kuupäev. Töö ja millal see peab valmis olema:"
+    },
+    "calendar": {
+      "label": "Vaata mu kalendrit",
+      "message": "Loe mu kalendrit järgmise seitsme päeva kohta. Ütle, mis kattub, milleks valmistuda ja millal mul on aega töötada. Ära muuda ega saada midagi."
+    }
+  },
   "keeps": {
     "week": "Nädala plaan, kaustas plans/"
   },

@@ -270,6 +270,7 @@ export const abilities: Translated = {
     loadFailed: "Ekki er hægt að sækja verkfærin núna.",
     empty: "Engin verkfæri til að sýna.",
     needsSetup: "Fyrst þarf að setja upp þjónustu",
+    blocked: "Virkar ekki enn á tölvu þessa Botta",
     setUp: "Setja upp",
     setUpInModels: "Setja upp undir „Líkön“",
     ownerOnly:

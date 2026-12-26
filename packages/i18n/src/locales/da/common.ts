@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Prøv igen",
+  copyFailed: "Det kunne ikke kopieres. Marker det, og kopiér det selv.",
   loadFailed: "En del af siden kunne ikke hentes.",
+  refreshFailed: "Der kunne ikke opdateres. Det, du ser, kan være forældet.",
+  ownerOnly: "Kun en ejer kan åbne det her. Spørg en, hvis du har brug for det.",
   loading: "Indlæser…",
   refreshing: "Genindlæser siden…",
   back: "Tilbage",

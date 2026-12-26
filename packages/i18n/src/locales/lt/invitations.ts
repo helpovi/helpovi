@@ -2,14 +2,13 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "Pakviesti žmonių",
-  title: "Kvietimai",
   intro:
     "Su kvietimo nuoroda paskyrą susikuria vienas žmogus. Kiekviena nuoroda veikia vieną kartą.",
   label: "Kam skirta?",
   labelHint: "Neprivaloma. Matote tik jūs.",
   bots: "Botai šiam žmogui",
   botsHint:
-    "Žmogus matys tik tuos Botus, kuriuos čia įjungsite. Vėliau tai galėsite pakeisti puslapyje „Komandos struktūra“.",
+    "Žmogus mato tik tuos Botus, kuriuos čia atveriate. Kiekvienas turi savo pokalbius: kitų pokalbiai jam nerodomi. Su bendrais pokalbiais jis taip pat skaito visiems atviras Boto temas nuo pirmos žinutės. Vėliau tai galite pakeisti puslapyje „Komandos struktūra“.",
   newPerson: "Naujas žmogus",
   first: "Pirmiausia atsidaro",
   theyChoose: "Pasirinks pats žmogus",
@@ -33,5 +32,4 @@ export const invitations: Translated = {
   expired: "Nebegalioja",
   revoked: "Atšaukta",
   revoke: "Atšaukti",
-  forbidden: "Pakviesti žmonių gali tik „Novogent“ įdiegęs žmogus.",
 };

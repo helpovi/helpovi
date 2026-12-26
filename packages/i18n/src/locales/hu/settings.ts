@@ -33,6 +33,7 @@ export const settings: Translated = {
     backups: "Biztonsági mentések",
     memory: "Memória",
     server: "Szerver",
+    deleted: "Töröltek",
     about: "Névjegy",
   },
   frame: {
@@ -99,6 +100,9 @@ export const settings: Translated = {
     lookout: "Széljegyzetek munka közben",
     lookoutNote:
       "Amikor egy Bot hosszabb munkát fejez be neked, egy gyors ellenőrzés átnézi a csevegést, és szól, ha van valami, amiről kár lenne lemaradnod. Ez is a Bot saját modelljével fut.",
+    suggest: "Javasolja a következő üzenetemet",
+    suggestNote:
+      "Egy válasz után az üres üzenetmezőben látszik, mit kérhetnél legközelebb. Csak akkor megy el, ha te küldöd el. Minden javaslat egy újabb rövid kérés a Bot saját modelljéhez, ami egy kicsit kerül.",
   },
   appearance: {
     title: "Megjelenés",
@@ -114,6 +118,7 @@ export const settings: Translated = {
     larger: "Nagyobb betűk",
     largest: "Legnagyobb betűk",
     note: "A fiókodhoz tartozik, így minden készüléken ugyanazt látod, ahol bejelentkezel.",
+    columnsNote: "Csak az oldal marad a képernyőn. Visszahozás: {{keys}}",
     companyColour: "A munkaterület színe",
     companyColourNote:
       "A menü tetején lévő ikon mindenkinél ilyen színű. Olyat válassz, amelyről könnyen megismered ezt a munkaterületet.",
@@ -161,9 +166,9 @@ export const settings: Translated = {
     intro:
       "A Novogent a megadott ütemezés szerint biztonsági mentést készít a munkaterület adatairól, fiókjairól, munkamappájáról és memóriájáról, valamint a csatlakoztatott számítógépek Botjairól, beszélgetéseiről és rutinjairól.",
     unavailable:
-      "Ez a szerver telepítési mappa nélkül fut, ezért nem készít biztonsági mentést. Mentsd az adatmappát ott, ahol a szerver fut.",
+      "Ez a szerver telepítési mappa nélkül fut, ezért nem készít biztonsági mentést. Állítsd le a Novogentet, és másold le az adatmappáját magad.",
     unavailableRestore:
-      "Ha egy korábbi állapothoz szeretnél visszatérni, állítsd le a konténert, állítsd vissza az adatkötetét a futtató platform (Docker, Coolify) mentéséből, majd indítsd el újra.",
+      "Ha egy korábbi állapothoz szeretnél visszatérni, állítsd le a Novogentet, tedd vissza az adatmappát a saját másolatodból, majd indítsd el újra.",
     off: {
       title: "Rendszeres mentés a munkaterületről",
       body: "Minden mentést egy helyreállítási kulcs titkosít, amely csak nálad van meg. Enélkül senki sem tudja megnyitni a mentést, a Novogent sem.",
@@ -207,6 +212,8 @@ export const settings: Translated = {
       off: "A biztonsági mentésekhez még nincs helyreállítási kulcs.",
       notInstalled: "Ez a szerver nem készít biztonsági mentést.",
       busy: "Már folyamatban van egy mentés vagy visszaállítás. Próbáld újra, ha befejeződött.",
+      changed:
+        "A mentés készítése közben Botok dolgoztak, ezért nem maradt meg mentés. Próbáld újra, ha végeztek.",
       hermes:
         "A Hermes nem tudott mentést készíteni magáról. Ellenőrizd, hogy fut-e, majd próbáld újra.",
       database: "A Novogent adatait nem sikerült beolvasni.",
@@ -219,6 +226,18 @@ export const settings: Translated = {
       "A memória adatbázisa nincs benne a legutóbbi mentésben, mert a memória szolgáltatása nem futott. Az állapotát itt látod: Beállítások > Memória.",
     missingHermesFiles:
       "A Hermes néhány fájlt kihagyott a legutóbbi mentésből, minden más benne van.",
+    missingMemoryElsewhere:
+      "A memória saját szolgáltatásként fut, amelyet a Novogent innen nem tud menteni, ezért az adatbázisa nincs benne a mentésben. Mentsd ott, ahol fut. A visszaállítás nem nyúl hozzá.",
+    sameVolume:
+      "A Novogent konténerben fut, és ezek a mentések ugyanazon a köteten vannak, mint a munkaterület. Ha a kötet elvész, ezek is elvesznek. Állítsd be lent a „Másolás S3-tárhelyre” részt, vagy tölts le egy mentést, és tartsd máshol.",
+    leftOut: {
+      title: "Ami nincs a mentésben",
+      signIns:
+        "Azok az oldalak, ahová a Botok a böngészőjükben bejelentkeztek. Visszaállítás után jelentkeztesd be őket újra.",
+      downloads:
+        "Amit a Botok eszközei újra le tudnak tölteni, például helyi modellek, programok és gyorsítótárak. A visszaállítás utáni első használat tovább tart.",
+      memory: "Egy olyan memóriaszolgáltatás adatbázisa, amelyet nem maga a Novogent futtat.",
+    },
     folderFailed: "A legutóbbi mentést nem sikerült a mappába másolni.",
     s3Failed: "A legutóbbi mentést nem sikerült feltölteni a tárhelyre.",
     kept: {
@@ -305,6 +324,8 @@ export const settings: Translated = {
         "Minden párosított számítógépen nyisd meg a Novogent asztali alkalmazást. Használd a visszaállított mentésből az adott számítógép saját archívumát és egy új párosítási kódot a munkaterületről.",
       start: "Visszaállítás mentésből",
       startHint: "A szerverről, a mappából, a tárhelyről vagy egy fájlból ezen a készüléken",
+      container:
+        "A Novogent itt konténerben fut. A visszaállítás leállítja a konténert, és az újraindulásakor teszi helyére a mentést. A Docker és a Coolify magától elindítja, hacsak nincs kikapcsolva az újraindítási szabálya. Akkor indítsd el magad.",
       noService: {
         title: "Ez a szerver nem tudja újraindítani magát",
         body: "A visszaállításhoz a Novogent leáll, és itt nincs szolgáltatás, amely újra elindítaná. Futtasd a novogent restore parancsot a mentés fájljával a szerver számítógépén.",
@@ -336,7 +357,7 @@ export const settings: Translated = {
         "A Novogent újra fut, a mentésben lévő fiókokkal. Jelentkezz be az egyikkel, az akkori adataival, és megtudod, hogyan zárult a visszaállítás.",
       signInAction: "Bejelentkezés",
       notBack:
-        "A Novogent még nem indult újra. Töltsd újra ezt az oldalt néhány perc múlva. Ha akkor sem elérhető, indítsd el a Novogentet a szerver számítógépén.",
+        "A Novogent még nem indult újra. Töltsd újra ezt az oldalt néhány perc múlva. Ha akkor sem elérhető, indítsd el a szerver számítógépén a Novogentet vagy a konténert, amelyben fut.",
       problems: {
         notInstalled: "Ezen a szerveren nincs visszaállítható telepítés.",
         noService:
@@ -349,6 +370,10 @@ export const settings: Translated = {
         wrongKey: "Ez a helyreállítási kulcs nem nyitja a mentést.",
         notABackup:
           "A Novogent nem tudta ellenőrizni ezt a mentést. Válassz egy másik, teljes mentést.",
+        otherVersion:
+          "Ezt a mentést a Novogent vagy a Hermes másik verziója készítette, ezért semmi sem változott. Állítsd vissza azzal a verzióval, amely készítette, és utána frissíts.",
+        otherAccess:
+          "Az itteni fiókok vagy jogosultságok megváltoztak a mentés óta, vagy a mentés egy másik munkaterületről való, ezért semmi sem változott. Állítsd vissza egy új, üres Novogentbe, mielőtt ott bárki fiókot hozna létre.",
         undoPoint:
           "A jelenlegi állapotról nem sikerült mentést készíteni, ezért semmi sem állt vissza.",
         hermesRefused:
@@ -396,7 +421,7 @@ export const settings: Translated = {
     moving: {
       title: "Átköltözés másik számítógépre",
       steps:
-        "Készíts teljes biztonsági mentést, és kapcsold ki a régi szervert, hogy a Botok csak egy helyen fussanak. Telepítsd a Novogentet az új számítógépre. A „Beállítások” oldalon nyisd meg a „Biztonsági mentések” részt, és töltsd fel a fájlt, vagy válaszd ki a mappáját vagy a tárhelyét. Végül állítsd vissza a helyreállítási kulcsoddal.",
+        "Készíts teljes biztonsági mentést, és kapcsold ki a régi szervert, hogy a Botok csak egy helyen fussanak. Telepítsd a Novogent ugyanazon verzióját az új számítógépre. Mielőtt ott bárki fiókot hozna létre, futtasd a novogent restore parancsot a mentés fájljával és a helyreállítási kulcsoddal.",
     },
   },
   remoteAccess: {
@@ -564,6 +589,46 @@ export const settings: Translated = {
       low: "Enyhe",
       unknown: "Nincs besorolva",
     },
+  },
+  problems: {
+    what: {
+      value:
+        "A Hermes nem tudja használni ennek a beállításnak az értékét: „{{setting}}”, értéke: {{now}}.",
+      hidden: "Ennek a beállításnak az értékét a Hermes nem tudja használni: „{{setting}}”.",
+      timezone:
+        "Ennek a Botnak az időzónája, „{{now}}”, nem létezik, ezért az órája és a rutinjai a szerver idejét használják.",
+      list: "Ez a beállítás listát tartalmaz sima szövegként, ezért a Hermes figyelmen kívül hagyja: „{{setting}}”, értéke: {{now}}",
+      misplaced: "Ez a beállítás olyan helyen áll, ahol a Hermes nem olvassa: „{{setting}}”.",
+      twice: "Ez a beállítás kétszer szerepel, és a Hermes csak az egyiket olvassa: „{{setting}}”.",
+      differs:
+        "Ennek a beállításnak két eltérő értéke van: „{{setting}}”. A Bot modellje ezt használja: {{next}}. A Hermes ezt nem olvassa: {{now}}.",
+      servers: "Hiba van azon modellszerverek listájában, amelyeket ez a Bot használhat.",
+      backup:
+        "Ennek a Botnak a tartalék modellje nincs jól beállítva, ezért lehet, hogy nem lép be, ha a fő modell nem működik.",
+      unreadable:
+        "Ennek a Botnak a beállításait nem lehet olvasni, ezért lehet, hogy nem válaszol.",
+      other: "Valami nincs rendben ennek a Botnak a beállításaiban.",
+    },
+    repair: {
+      usual: "A javítás visszaállítja a Hermes saját értékét: {{next}}.",
+      cleared: "A javítás eltávolítja ezt az értéket, és a Hermes érték nélkül folytatja.",
+      timezone: "A javítás eltávolítja, és a Bot a szerver időzónáját tartja.",
+      list: "A javítás a szöveget a benne lévő listává alakítja, és onnantól ez számít: {{next}}",
+      twice: "A javítás azt törli, amelyiket a Hermes nem olvassa. Más nem változik.",
+    },
+    fix: "Javítás",
+    fixFor: "{{name}} e beállításának javítása",
+    fixed: "Beállítás megjavítva: {{name}}",
+    stays: "A Hermes még mindig talál ilyen hibát a beállításokban: {{name}}",
+    fixFailed: "Nem sikerült megjavítani. Próbáld újra.",
+    undoFailed: "Nem sikerült visszahozni a régi értéket. Próbáld újra.",
+    ask: "Javítsa egy Bot",
+    askFor: "Javítsa egy Bot {{name}} e beállítását",
+    mainOut:
+      "A fő Botod, {{bot}}, most nem kérhető meg. Javítsd meg a szerver kapcsolatát a Hermesszel, aztán próbáld újra.",
+    details: "Részletek",
+    message:
+      "A Hermes hibát talált {{name}} beállításaiban. Kérlek, javítsd meg: először nézd meg a beállítást, módosítsd a beállítási művelettel, hogy visszavonhassam, aztán ellenőrizd, hogy a hiba megszűnt. Ha nem módosíthatod, vagy két érték eltér, és nem tudod eldönteni, melyik a helyes, ne változtass semmit, hanem mondd el egyszerűen, mit kell tennem. Ezt mondja a Hermes:",
   },
   logs: {
     title: "Naplók",
@@ -767,13 +832,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Ez a Novogent Docker-lemezképből fut. Az új verziókhoz ott frissítsd a lemezképet, ahol futtatod.",
+        "Ez a Novogent Docker-lemezképből fut. Frissítés előtt készíts biztonsági mentést, és töltsd le vagy másold S3-tárhelyre. Ezután frissítsd a lemezképet ott, ahol futtatod.",
       noService:
         "Ennek a szervernek nincs háttérszolgáltatása, ezért nem tudja újraindítani magát. Az új verziókhoz futtasd a szerveren a novogent update parancsot.",
       development: "Ez egy fejlesztői példány. Az új verziókat a kódjával együtt kapja meg.",
       workspace:
         "Ezen a szerveren az első munkaterület intézi a frissítéseket az összes többi helyett is. Ha látni szeretnéd őket, nyisd meg annak a munkaterületnek a beállításait.",
     },
+    backUpFirst: "Ugrás a mentésekhez",
     notes: "Mi változik",
     install: "Telepítés most",
     postpone: "Halasztás egy nappal",
@@ -814,7 +880,7 @@ export const settings: Translated = {
           "Ugyanezt a Hermest egy másik Novogent is használja ezen a számítógépen, ezért ez a verzió nem települ magától. Válassz egy alkalmas időpontot, és telepítsd itt: Beállítások > Szerver.",
         off: "Az automatikus telepítés ki van kapcsolva. Itt telepítheted: Beállítások > Szerver.",
         container:
-          "Ez a Novogent Docker-lemezképből fut. Ott frissítsd a lemezképet, ahol futtatod.",
+          "Ez a Novogent Docker-lemezképből fut. Előbb készíts biztonsági mentést a Beállítások „Biztonsági mentések” oldalán, és töltsd le. Ezután frissítsd a lemezképet ott, ahol futtatod.",
         noService: "A telepítéshez futtasd a szerveren a novogent update parancsot.",
       },
       doneTitle: "A Novogent {{version}} telepítve",
@@ -903,6 +969,62 @@ export const settings: Translated = {
     done: "Értem",
     open: "Megnyitás",
     notes: {
+      quietTopics: {
+        title: "A csendes témák maguktól archiválódnak",
+        body: "Az a téma, amelybe 30 napja senki sem írt, az archívumba kerül. A kitűzött és a nyitott munkát tartalmazó témák maradnak. Ha egy archiváltba írsz, visszakerül.",
+      },
+      botMail: {
+        title: "Továbbíts e-mailt egy Botnak",
+        body: "Egy tulajdonos postafiókot csatlakoztat a Bot oldalán. Utána oda továbbítsd, amin dolgoznia kell. Egyszer erősítsd meg azokat a címeket, amelyekről írsz.",
+      },
+      meetingNotes: {
+        title: "Jegyzeteljen egy Bot a hívásban",
+        body: "Küldj egy Botot a saját oldaláról egy Google Meet-hívásra. Utána elolvashatod az összefoglalót és a döntéseket, és feladatokat tehetsz a táblára.",
+      },
+      fileVersions: {
+        title: "Térj vissza egy korábbi fájlhoz",
+        body: "Ha egy Bot újra átad egy fájlt, a korábbi verziók megmaradnak. Nyisd meg a fájlt, hogy összehasonlítsd őket, vagy visszaállíts egyet.",
+      },
+      mailStyle: {
+        title: "A Botok úgy írhatnak e-mailt, ahogy te",
+        body: "Válassz az elküldött leveleid közül, és a Botjaid megtanulják, hogyan köszönsz, válaszolsz és zársz. Te döntöd el, mit tartanak meg belőle.",
+      },
+      nameThings: {
+        title: "Mutass témára, feladatra vagy fájlra @ jellel",
+        body: "Írj @ jelet egy Bot csevegésében, és válaszd ki, mire gondolsz. A Bot pontosan azt olvassa el.",
+      },
+      decideAlone: {
+        title: "Válaszd meg, mennyit döntsenek egyedül a Botok",
+        body: "Állíts be Vezetett, Normál vagy Önálló szintet az egész cégre, egy csapatra vagy egy Botra. Egy Vezetett Bot külsősöknek szánt üzenetei piszkozatként rád várnak.",
+      },
+      sendsOutside: {
+        title: "A Botok mostantól küldenek külsősöknek",
+        body: "Ha a cégből valaki a munka mögött áll, a Bot üzenete elmegy, és bekerül a Döntések közé. A kívülről jött üzenet által indított munka továbbra is piszkozatként vár. Egy tulajdonos a Működési szabályzatban minden üzenetet visszatarthat.",
+      },
+      peopleRights: {
+        title: "Adj az embereknek pontosan annyit, amennyi kell",
+        body: "A tulajdonosok minden Botot elérnek, mások magánbeszélgetéseit viszont nem. Egy tagnak külön-külön engedheted meg, hogy Botot hozzon létre, használja a munkamappát, költségkeretet állítson be vagy embereket hívjon meg.",
+      },
+      freshData: {
+        title: "Az elavult adat nem marad észrevétlen",
+        body: "Sorold fel azokat az adatokat, amelyekre a cég támaszkodik, a Botot, amelyik karbantartja őket, és hogy mennyire lehetnek régiek. Ha egy adat túl régi lesz, az a Bot feladatot kap a frissítésére.",
+      },
+      routineChecked: {
+        title: "Egy Bot ellenőrizheti egy rutin eredményeit",
+        body: "Válassz egy Botot, amely a rutin minden eredményét elolvassa, és javítást kér. Két javítás után egy ember dönt. A sikertelen rutin a fölötte lévő Bothoz kerül.",
+      },
+      signInCode: {
+        title: "Kód a jelszavad után",
+        body: "Adj hozzá hitelesítő alkalmazást a Bejelentkezés és biztonság oldalon. A jelszavas bejelentkezés ezután a kódját is kéri.",
+      },
+      ownLayout: {
+        title: "Rendezd el a csevegést a magad módján",
+        body: "Rejtsd el mindkét oldalsávot, tűzd a csevegéseket a lista tetejére, és válaszd meg, milyen szélesek legyenek az üzenetek. A többi eszközöd követi.",
+      },
+      menuBarPanel: {
+        title: "Botjaid a Mac menüsorában",
+        body: "Az asztali alkalmazás menüsorikonja egy panelt nyit meg a munkaterületeiddel, azok Botjaival és egy gyors csevegéssel.",
+      },
       makingBot: {
         title: "Kövesd, ahogy elkészül az új Bot",
         body: "Amíg a Hermes beállítja az új Botot, az oldalán minden lépés megjelenik, amint kész van. Nyugodtan továbbmehetsz, a Bot akkor is elkészül.",

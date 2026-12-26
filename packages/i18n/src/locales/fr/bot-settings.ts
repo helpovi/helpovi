@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "Vitesse",
     channels: "Dans les applis de messagerie",
   },
+  looks: "Relire les documents avant de les remettre",
+  looksNote:
+    "Le Bot regarde chaque page des diapos, fichiers Word et PDF terminés et corrige ce qu’il trouve. C’est un peu plus long et utilise davantage le modèle.",
+  looksError: "Impossible d’enregistrer. Vérifiez qu’Hermes fonctionne, puis réessayez.",
   summaryNote: "Ces modifications prennent effet dès le prochain message.",
   helpersNote:
     "Les assistants sont des copies du Bot qui travaillent en même temps sur les différentes parties d’une grande tâche.",

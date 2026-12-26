@@ -14,7 +14,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} teendő",
   onboarding: {
     title: "Beállítás {{main}} Bottal",
-    footer: "{{main}} közös munka közben, egyesével veszi elő a lépéseket.",
+    footer: "{{main}} minden lépést akkor vesz elő, amikor számít, miközben együtt dolgoztok.",
     steps: {
       preferences: "Hogyan dolgozzanak neked a Botok",
       firstWork: "Az első igazi feladat",
@@ -29,7 +29,7 @@ export const readiness: Translated = {
     continue: "Folytatás a csevegésben",
     start: "Beállítás indítása a csevegésben",
     again: "Beállítás újrakezdése",
-    startLine: "{{main}} hozzád illő beállításokat javasol, majd lépésről lépésre halad tovább.",
+    startLine: "{{main}} egy neked szóló munkával kezd, a többit akkor veszi elő, amikor számít.",
     draft: "Folytassuk a Novogent beállítását.",
     failed: "A beállítás állapota nem változott. Próbáld újra.",
   },
@@ -77,6 +77,7 @@ export const readiness: Translated = {
     toolsWaiting_one: "{{count}} bekapcsolt eszközt még be kell állítani.",
     toolsWaiting_other: "{{count}} bekapcsolt eszközt még be kell állítani.",
     memoryOn: "Minden Botnál bekapcsolva.",
+    memorySilent: "Be van kapcsolva, de nem válaszol. A Botok nélküle folytatják.",
     memoryHere: "Kikapcsolva. Ez a szerver Dockerben tudja futtatni.",
     memoryDocker:
       "Kikapcsolva. Itt nem fut a Docker, ezért egy máshol futó memóriaszolgáltatáshoz csatlakozik.",
@@ -93,6 +94,7 @@ export const readiness: Translated = {
     backupsNotYet: "Bekapcsolva. Még nem készült mentés.",
     backupsFailed: "A legutóbbi biztonsági mentés nem sikerült.",
     backupsOnlyHere: "Minden másolat ezen a gépen marad.",
+    backupsSameVolume: "Minden másolat a konténer saját kötetén van, és azzal együtt elvész.",
     backupsCopyFailed: "A gépen kívüli legutóbbi másolat nem sikerült.",
     backupsUnavailable: "Ez a szerver nem készít biztonsági mentést.",
     phoneReady_one: "Egy tulajdonos {{count}} készüléken kap értesítést.",
@@ -103,6 +105,8 @@ export const readiness: Translated = {
     hermesCurrent: "Naprakész.",
     hermesUpdate: "Megjelent egy újabb verzió.",
     hermesUpdating: "Most frissül.",
+    hermesOutlived:
+      "Frissítve, de még a régebbi verzió fut. Akkor indul újra, amikor egy Bot sem dolgozik.",
     hermesUpdateElsewhere:
       "Megjelent egy újabb verzió. A frissítést az a rendszer végzi, amely a Hermest futtatja.",
     hermesUntested:

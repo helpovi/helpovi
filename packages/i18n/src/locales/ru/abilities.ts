@@ -282,6 +282,7 @@ export const abilities: Translated = {
     loadFailed: "Сейчас не удаётся загрузить инструменты.",
     empty: "Инструментов нет.",
     needsSetup: "Сначала нужно настроить сервис",
+    blocked: "Пока не работает на компьютере этого бота",
     setUp: "Настроить",
     setUpInModels: "Настроить на странице «Модели»",
     ownerOnly:

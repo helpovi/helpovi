@@ -19,6 +19,20 @@ export const botPage: Translated = {
       "Vos messages à {{name}}, jour par jour cette semaine. Jour le plus chargé : {{day}}, {{count}}.",
     mostUsed: "Les plus utilisés",
   },
+  firstTime: {
+    line_one: "{{accepted}} travail sur {{count}} accepté du premier coup ce mois-ci",
+    line_many: "{{accepted}} sur {{count}} de travaux acceptés du premier coup ce mois-ci",
+    line_other: "{{accepted}} travaux sur {{count}} acceptés du premier coup ce mois-ci",
+    unchecked_one: "Personne n’a vérifié {{count}} travail de plus, il n’est donc pas compté.",
+    unchecked_many:
+      "Personne n’a vérifié {{count}} de travaux de plus, ils ne sont donc pas comptés.",
+    unchecked_other:
+      "Personne n’a vérifié {{count}} travaux de plus, ils ne sont donc pas comptés.",
+    returned: "Travaux renvoyés",
+    unseen_one: "{{count}} autre travail renvoyé, que vous ne pouvez pas ouvrir.",
+    unseen_many: "{{count}} d’autres travaux renvoyés, que vous ne pouvez pas ouvrir.",
+    unseen_other: "{{count}} autres travaux renvoyés, que vous ne pouvez pas ouvrir.",
+  },
   kinds: {
     web: "Web",
     browser: "Navigateur",
@@ -40,6 +54,38 @@ export const botPage: Translated = {
     title: "Apparence et comportement",
     save: "Enregistrer les modifications",
     discard: "Abandonner",
+  },
+  initiative: {
+    title: "Ce que le Bot signale de lui-même",
+    advice: "Quand le Bot prend la parole de lui-même",
+    inherit: "Comme dans l’espace de travail ({{level}})",
+    askedHint: "Il n’ajoute aucun conseil et ne crée aucun suivi sans qu’on le demande.",
+    mattersHint: "Il signale quelque chose une fois, quand cela change le résultat.",
+    alwaysHint: "Il signale quelque chose chaque fois qu’il voit une meilleure façon de faire.",
+    wishes: "Ce qu’il faut signaler et ce qu’il faut laisser",
+    wishesHint: "Vos mots passent avant le choix ci-dessus. {{name}} les suit.",
+    examplesLabel: "Exemples pour commencer",
+    examples: {
+      raise:
+        "Signale : les factures à payer cette semaine et les clients qui attendent une réponse",
+      leaveOut: "Laisse de côté : les factures de moins de 100",
+      often: "Fréquence : deux fois par semaine au maximum",
+      tone: "Ton : une phrase courte, pas de compliments",
+    },
+    learned: "Ce que le Bot a appris",
+    learnedHint:
+      "{{name}} a écrit ceci d’après vos évaluations de ses cartes. Vous pouvez le corriger ou l’effacer.",
+    learnedNone:
+      "Rien pour le moment. {{name}} écrit un court résumé ici une fois que quelques cartes ont été évaluées.",
+    always:
+      "Rien de tout cela ne retient les erreurs, les dangers, les échéances ou les questions qui bloquent le travail. {{name}} les signale toujours.",
+    onlyMe: "Quelque chose qui ne concerne que vous ?",
+    ownRules: "Écrivez votre propre règle de travail",
+    save: "Enregistrer",
+    clear: "Effacer",
+    cleared: "Effacé.",
+    failed: "Impossible d’enregistrer. Réessayez.",
+    loadError: "Impossible de charger ce que le Bot signale. Réessayez.",
   },
   manage: {
     title: "Gérer",

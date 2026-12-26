@@ -14,7 +14,7 @@ export const readiness: Translated = {
   todo_other: "Mambo {{count}} ya kufanya",
   onboarding: {
     title: "Maandalizi na {{main}}",
-    footer: "{{main}} huleta hatua moja baada ya nyingine mnapofanya kazi pamoja.",
+    footer: "{{main}} huleta kila moja inapohitajika, mnapofanya kazi pamoja.",
     steps: {
       preferences: "Namna Bot watakavyokufanyia kazi",
       firstWork: "Kazi halisi ya kwanza",
@@ -29,7 +29,7 @@ export const readiness: Translated = {
     continue: "Endelea kwenye gumzo",
     start: "Anza maandalizi kwenye gumzo",
     again: "Anza maandalizi upya",
-    startLine: "{{main}} atapendekeza mipangilio inayokufaa, kisha ataendelea hatua kwa hatua.",
+    startLine: "{{main}} huanza na kazi moja kwa ajili yako na kuleta mengine yanapohitajika.",
     draft: "Tuendelee na maandalizi ya Novogent.",
     failed: "Maandalizi hayakubadilika. Jaribu tena.",
   },
@@ -77,6 +77,7 @@ export const readiness: Translated = {
     toolsWaiting_one: "Zana {{count}} iliyowashwa bado inahitaji kuwekwa.",
     toolsWaiting_other: "Zana {{count}} zilizowashwa bado zinahitaji kuwekwa.",
     memoryOn: "Imewashwa kwa kila Bot.",
+    memorySilent: "Zimewashwa, lakini hazijibu. Bot wanaendelea bila hizo.",
     memoryHere: "Imezimwa. Seva hii inaweza kuiendesha kwenye Docker.",
     memoryDocker:
       "Imezimwa. Docker haifanyi kazi hapa, kwa hiyo unganisha huduma ya kumbukumbu iliyo kwingine.",
@@ -93,6 +94,8 @@ export const readiness: Translated = {
     backupsNotYet: "Zimewashwa. Bado hakuna iliyohifadhiwa.",
     backupsFailed: "Nakala rudufu ya mwisho ilishindwa.",
     backupsOnlyHere: "Nakala zote ziko kwenye kompyuta hii tu.",
+    backupsSameVolume:
+      "Kila nakala iko kwenye volume ya container yenyewe na itapotea pamoja nayo.",
     backupsCopyFailed: "Imeshindwa kuweka nakala ya mwisho nje ya kompyuta hii.",
     backupsUnavailable: "Seva hii haihifadhi nakala rudufu.",
     phoneReady_one: "Mmiliki huzipata kwenye kifaa {{count}}.",
@@ -103,6 +106,8 @@ export const readiness: Translated = {
     hermesCurrent: "Ni toleo la karibuni.",
     hermesUpdate: "Kuna toleo jipya zaidi.",
     hermesUpdating: "Inasasishwa sasa.",
+    hermesOutlived:
+      "Imesasishwa, lakini toleo la awali bado linafanya kazi. Itaanza upya Bot wote wakiwa huru.",
     hermesUpdateElsewhere: "Kuna toleo jipya zaidi. Hermes husasishwa mahali inapoendeshwa.",
     hermesUntested:
       "Toleo lililopo linaifaa Novogent hii. Kuna jipya zaidi, lakini bado halijajaribiwa.",

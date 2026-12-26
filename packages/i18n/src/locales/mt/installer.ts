@@ -127,6 +127,8 @@ export const installer: Translated = {
     root: "Qed jaħdem bħala root. Kont normali huwa iktar sigur għall-Bots.",
     tools: "Instabu: {{tools}}",
     hermesNone: "M’hemmx Hermes fuq dan il-kompjuter",
+    hermesWsl:
+      "Hemm Hermes installat ġo Linux fuq dan il-kompjuter (WSL): {{path}}. Novogent għandu bżonn wieħed fuq Windows innifsu. Biex iġġib l-aġenti tiegħu, ħaddem hermes backup f’Linux, u meta Hermes ikun installat fuq Windows, ħaddem hermes import hemm bil-fajl li ħareġ.",
     hermesBroken: "mhux jaħdem: {{error}}",
     hermesMethod: "installat permezz ta’ {{method}} fil-folder {{dir}}",
     hermesOld: "eqdem minn {{min}}, l-eqdem Hermes li jaħdem ma’ Novogent",
@@ -162,6 +164,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} eqdem minn {{min}}. X’tixtieq tagħmel?",
     update: "Aġġorna dan Hermes",
     install: "Installa Hermes ġdid bl-installer uffiċjali tiegħu",
+    folder: "Qiegħed f’folder ieħor",
+    folderQuestion: "F’liema folder qiegħed Hermes tiegħek?",
+    folderEmpty: "F’dan il-folder m’hemmx Hermes. Agħżel dak li fih il-config.yaml ta’ Hermes.",
+    folderTaken:
+      "Dan il-folder hu ta’ Novogent installat fuq dan il-kompjuter. Agħżel folder ieħor.",
+    folderNoProgram:
+      "F’dan il-folder hemm l-aġenti ta’ Hermes, imma mhux il-programm li jħaddimhom. Agħżel folder ieħor. Biex iżżomm dawn l-aġenti, ikkanċella, erġa’ ibda, installa Hermes ġdid, u semmi dan il-folder meta tintalab fejn jgħixu l-Bots.",
     stop: "Ieqaf hawn",
     stopHint: "Installa Hermes int, imbagħad erġa’ ħaddem dan",
     missingQuestion:
@@ -177,6 +186,11 @@ export const installer: Translated = {
     updateFailed: "L-aġġornament ta’ Hermes intemm bil-kodiċi {{code}}.",
     installing: "Qed iħaddem l-installer ta’ Hermes ({{url}})",
     installFailed: "L-installer ta’ Hermes intemm bil-kodiċi {{code}}.",
+    installerChanged:
+      "L-installer ta’ Hermes li tniżżel mhux dak li jistenna Novogent ({{url}}). Ma tħaddem xejn.",
+    installerUnreachable:
+      "L-installer ta’ Hermes ma tniżżilx ({{url}}). Ma tħaddem xejn. Ara l-konnessjoni tal-internet ta’ dan il-kompjuter.",
+    retry: "Erġa’ pprova",
     installed: "Hermes installat",
     notSettled:
       "Anke wara l-installazzjoni u l-aġġornament, għad m’hemmx Hermes li Novogent jista’ juża. Ara novogent doctor.",
@@ -197,6 +211,7 @@ export const installer: Translated = {
     existingHint_many: "{{path}}; fih {{count}}-il aġent li jsiru Bots",
     existingHint_other: "{{path}}; fih {{count}} aġent li jsiru Bots",
     existingNew: "{{path}}, jinħoloq issa",
+    folder: "F’Hermes f’folder ieħor",
     sharedGateway: "Il-gateway ta’ Hermes tiegħek qed jaħdem; Novogent jużah ukoll.",
   },
   workspace: {
@@ -566,6 +581,8 @@ export const installer: Translated = {
       off: "Il-backups għad m’għandhomx ċavetta tal-irkupru.",
       notInstalled: "Novogent mhux installat hawn.",
       busy: "Għaddej backup jew irkupru ieħor.",
+      changed:
+        "Kien hemm Bots qed jaħdmu waqt li kien qed isir il-backup. Erġa’ pprova meta jkunu lesti.",
       hermes: "Hermes ma rnexxilux jagħmel backup tiegħu nnifsu.",
       database: "Id-database ta’ Novogent ma setgħetx tinqara.",
       archive: "Il-fajl tal-backup ma nkitibx. Ara kemm fadal spazju fuq id-disk.",
@@ -576,6 +593,10 @@ export const installer: Translated = {
     missingMemory: "Id-database tal-memorja mhix f’dan il-backup, għax Honcho ma kienx qed jaħdem.",
     missingHermesFiles:
       "Hermes ħalla xi fajls barra mill-parti tiegħu; il-bqija qegħdin fil-backup.",
+    missingMemoryElsewhere:
+      "Id-database tal-memorja mhix f’dan il-backup: is-servizz tagħha jaħdem barra minn Novogent. Agħmel backup tagħha fejn taħdem.",
+    otherUser:
+      "Dan il-kmand irid jitħaddem bħala l-utent li bih jaħdem Novogent, inkella jħalli fajls li Novogent ma jistax jaqra. F’container, żid --user hermes eżatt wara docker exec jew docker compose exec.",
     folderFailed: "Il-kopja fil-folder tal-backups ma saritx.",
     s3Failed: "Il-backup ma telax fil-ħażna.",
   },
@@ -589,6 +610,13 @@ export const installer: Translated = {
     opened: "Infetaħ il-backup li sar: {{date}}",
     wrongKey: "Din iċ-ċavetta tal-irkupru ma tiftaħx il-backup.",
     notABackup: "Dan il-fajl mhux backup ta’ Novogent, jew għandu l-ħsara.",
+    otherVersion:
+      "Dan il-backup sar b’verżjoni oħra ta’ Novogent jew ta’ Hermes, għalhekk ma nbidel xejn. Irkuprah bil-verżjoni li għamlitu, u aġġorna wara.",
+    otherAccess:
+      "Dan in-Novogent diġà għandu kontijiet, u mhumiex l-istess bħal dawk tal-backup, għalhekk ma nbidel xejn. Irkupra l-backup f’Novogent ġdid u vojt qabel ma xi ħadd joħloq kont hemm.",
+    nextStart:
+      "Il-backup hu ċċekkjat u lest. Novogent issa jieqaf u jpoġġih f’postu meta jerġa’ jibda l-container tiegħu. Jekk il-container ma jibdiex waħdu f’minuta, ibdih int. Il-log tiegħu jgħid meta l-irkupru jkun lest.",
+    nextStartUndo: "Biex treġġgħu lura wara, irkupra {{file}} bl-istess ċavetta tal-irkupru.",
     summaryTitle: "Fil-backup",
     summary: "Data: {{date}}. Magħmul b’Novogent {{novogent}} u Hermes {{hermes}}.",
     summaryMemory: "Fih id-database tal-memorja.",
@@ -620,6 +648,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Din il-verżjoni ma tistax taqra l-IDs tal-Bots tal-ispazju tax-xogħol. Irkupra l-verżjoni ta’ qabel bid-database u l-folders tax-xogħol tagħha.",
+    newerData:
+      "Ma nbidel xejn. Il-verżjoni li qed tħaddem issa bidlet id-database, għalhekk il-verżjoni ta’ qabel ma tistax tiftaħha.",
+    savedData:
+      "Id-database kif kienet qabel dak l-aġġornament tinsab f’{{saved}}. Biex terġa’ lura għaliha, ħaddem novogent stop, mexxi {{file}} u l-fajls ta’ ħdejh li jispiċċaw b’-wal, -shm u -journal f’folder ieħor, ikkopja d-database issejvjata f’{{file}}, u erġa’ ħaddem novogent rollback. Dak li tniżżel f’Novogent wara l-aġġornament imbagħad ikun nieqes.",
     none: "M’hemmx verżjoni ta’ qabel li tmur lura għaliha.",
     done: "Mort lura għal {{folder}}.",
   },

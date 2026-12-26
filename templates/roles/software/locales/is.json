@@ -2,6 +2,20 @@
   "title": "Hugbúnaður",
   "promise": "Smíðar, prófar og lagar hugbúnaðinn þinn",
   "purpose": "Kóði, prófanir og útgáfur",
+  "starters": {
+    "bug": {
+      "label": "Laga villu",
+      "message": "Komstu að því hvers vegna þetta gerist, lagaðu það og sýndu mér prófið sem sannar það. Það sem ég gerði og það sem ég sá:"
+    },
+    "feature": {
+      "label": "Smíða eitthvað lítið",
+      "message": "Smíðaðu þetta. Segðu mér fyrst í nokkrum línum hvernig þú gerir það og hvað það snertir. Það sem ég vil:"
+    },
+    "review": {
+      "label": "Rýna breytingu",
+      "message": "Rýndu þessa breytingu. Nefndu hvað getur bilað, hvað ekkert próf nær yfir og hvað þú myndir skrifa öðruvísi:"
+    }
+  },
   "keeps": {
     "projects": "Hugbúnaðarverkefni og áfangar þeirra, í records/projects og records/milestones",
     "code": "Kóðinn undir projects/ og prófanir hans"

@@ -28,6 +28,7 @@ export const voice: Translated = {
   dictate: "Ketik dengan suara",
   dictation: {
     listening: "Mendengarkan…",
+    allowMic: "Izinkan mikrofon di browser untuk mulai.",
     working: "Mengubahnya menjadi teks…",
     done: "Selesai, ubah menjadi teks",
     cancel: "Batal",
@@ -43,6 +44,11 @@ export const voice: Translated = {
   },
   readAloud: "Bacakan",
   stopReading: "Berhenti membacakan",
+  replies: {
+    read: "Bacakan balasan",
+    costs: "Suara ini berbayar untuk setiap balasan yang dibacakan.",
+    mayCost: "Suara ini mungkin berbayar untuk setiap balasan.",
+  },
   listen: "Dengarkan",
   listenTo: "Dengarkan {{name}}",
   problems: {

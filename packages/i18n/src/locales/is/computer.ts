@@ -169,7 +169,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Docker-gámur",
-        hint: "Skipanir keyra í eigin gámi með vinnusvæði sem varðveitist. Þær ná ekki til netþjónsins.",
+        hint: "Skipanir keyra í eigin gámi með vinnusvæði sem varðveitist. Skref í vafra hans keyra enn á netþjóninum.",
       },
       modal: {
         label: "Modal-sandkassi í skýinu",

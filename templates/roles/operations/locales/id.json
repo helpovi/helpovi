@@ -2,6 +2,20 @@
   "title": "Operasional",
   "promise": "Menjaga stok dan pesanan tetap lancar",
   "purpose": "Stok, pesanan, dan pemasok",
+  "starters": {
+    "low": {
+      "label": "Apa yang mulai menipis?",
+      "message": "Daftar yang mulai menipis, berapa hari tiap barang bertahan dengan laju penjualannya, dan apa yang perlu dipesan lebih dulu."
+    },
+    "orders": {
+      "label": "Pesanan mana yang terlambat?",
+      "message": "Daftar pesanan terbuka yang terlambat atau hampir terlambat, sebabnya, dan apa yang perlu disampaikan ke tiap pelanggan."
+    },
+    "supplier": {
+      "label": "Bandingkan pemasok",
+      "message": "Bandingkan pemasok ini dari harga, waktu kirim, dan syaratnya, lalu katakan mana yang akan kamu pesani:"
+    }
+  },
   "keeps": {
     "stock": "Jumlah stok dan batas pesan ulang, di records/products",
     "orders": "Pesanan dari masuk sampai diterima, di records/orders",

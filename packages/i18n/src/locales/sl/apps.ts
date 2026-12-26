@@ -67,6 +67,11 @@ export const apps: Translated = {
     title: "Različice",
     pick: "Različice aplikacije {{app}}",
     newest: "Najnovejša, {{when}}",
+    newer:
+      "Pripravljena je nova različica. Ta stran ne shranjuje več ničesar in vneseno besedilo izgine, ko se odpre nova. Če ga potrebujete, ga najprej kopirajte.",
+    openNewer: "Odpri novo različico",
+    changed: "Aplikacija {{app}} ima novo različico.",
+    undo: "Razveljavi",
     earlier: "Prejšnja različica. Prikazuje današnje zapise in ničesar ne spreminja.",
     restore: "Obnovi to različico",
     showNewest: "Pokaži najnovejšo",
@@ -149,6 +154,7 @@ export const apps: Translated = {
     noBackend: "Brez",
   },
   problems: {
+    loadError: "Ni bilo mogoče naložiti, kaj je šlo v aplikaciji narobe.",
     title: "Napake",
     none: "V tej različici ni bilo napak.",
     error_one: "{{count}} napaka strani, {{when}}",

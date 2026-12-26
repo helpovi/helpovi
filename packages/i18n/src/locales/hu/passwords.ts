@@ -82,6 +82,28 @@ export const passwords: Translated = {
     not_found: "Ezt már eltávolították.",
     failed: "Nem sikerült menteni. Próbáld újra.",
   },
+  signIns: {
+    title: "Bejelentkezve itt",
+    note: "Azok a webhelyek, ahol {{name}} a böngészőjében be van jelentkezve. Az itteni kijelentkezés máshol nem szünteti meg a bejelentkezést, és a fiók megmarad. Azokhoz használd a webhely saját beállításait.",
+    empty:
+      "Még nincs webhely. Akkor jelenik meg, amikor {{name}} egy mentett bejelentkezéssel lép be, vagy te jelentkezel be helyette a számítógépén.",
+    loadError: "Nem sikerült kiolvasni, hol van a Bot bejelentkezve.",
+    by: {
+      login: "{{day}} óta, mentett bejelentkezéssel",
+      person: "{{day}} óta, egy ember a számítógépén jelentkezett be",
+    },
+    waiting: "Még nincs kijelentkezve. Ez a Bot következő oldalnyitása előtt történik meg.",
+    signOut: "Kijelentkezés",
+    signOutOf: "Kijelentkezés innen: {{site}}",
+    ask: "A kijelentkezés nem vonható vissza. A Botnak újra be kell jelentkeznie, hogy ezt az oldalt használhassa.",
+    along: "Ezekről is kijelentkezik: {{sites}}.",
+    alongMore_one: "Ezekről is kijelentkezik: {{sites}} és még {{count}} másik.",
+    alongMore_other: "Ezekről is kijelentkezik: {{sites}} és még {{count}} másik.",
+    ended: "Kijelentkezve innen: {{site}}.",
+    willEnd:
+      "Még nincs kijelentkezve innen: {{site}}. Ez a Bot következő oldalnyitása előtt történik meg.",
+    failed: "Nem sikerült kijelentkezni. Próbáld újra.",
+  },
   keys: {
     title: "Kulcsok",
     note: "Itt vannak azok a kulcsok, amelyeket a kapcsolatok és a szolgáltatások adtak {{name}} részére, és azok is, amelyeket te adsz hozzá a parancsaihoz. A Novogent soha nem mutatja meg egy kulcs értékét.",

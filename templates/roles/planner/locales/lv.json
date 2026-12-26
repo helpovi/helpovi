@@ -2,6 +2,20 @@
   "title": "Plānošana",
   "promise": "Saspringtu nedēļu pārvērš plānā",
   "purpose": "Plāni, grafiki un darāmie darbi",
+  "starters": {
+    "week": {
+      "label": "Izplānot manu nedēļu",
+      "message": "Izplāno manu nedēļu pēc tā, ko pastāstīšu, ar laiku katrai lietai un rezervi neparedzētam. Kas man jāizdara un līdz kuram laikam:"
+    },
+    "steps": {
+      "label": "Sadalīt lielu darbu soļos",
+      "message": "Sadali šo darbu soļos, ko varu pabeigt dienas laikā vai ātrāk, pēc kārtas, ar datumu katram. Darbs un līdz kuram laikam tas jāizdara:"
+    },
+    "calendar": {
+      "label": "Apskatīt manu kalendāru",
+      "message": "Izlasi manu kalendāru nākamajām septiņām dienām. Pasaki, kas pārklājas, kam sagatavoties un kad man ir laiks strādāt. Neko nemaini un nesūti."
+    }
+  },
   "keeps": {
     "week": "Nedēļas plāns, mapē plans/"
   },

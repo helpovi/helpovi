@@ -18,6 +18,15 @@ export const botPage: Translated = {
       "Jumbe ulizomwandikia {{name}} kila siku wiki hii. Siku yenye nyingi zaidi: {{day}}, {{count}}.",
     mostUsed: "Zinazotumika zaidi",
   },
+  firstTime: {
+    line_one: "Kazi {{accepted}} kati ya {{count}} ilikubaliwa mara ya kwanza mwezi huu",
+    line_other: "Kazi {{accepted}} kati ya {{count}} zilikubaliwa mara ya kwanza mwezi huu",
+    unchecked_one: "Kazi nyingine {{count}} haikukaguliwa na yeyote, kwa hiyo haihesabiwi.",
+    unchecked_other: "Kazi nyingine {{count}} hazikukaguliwa na yeyote, kwa hiyo hazihesabiwi.",
+    returned: "Kazi zilizorudishwa",
+    unseen_one: "Imerudishwa kazi nyingine {{count}} usiyoweza kuifungua.",
+    unseen_other: "Zimerudishwa kazi nyingine {{count}} usizoweza kuzifungua.",
+  },
   kinds: {
     web: "Mtandao",
     browser: "Kivinjari",
@@ -39,6 +48,37 @@ export const botPage: Translated = {
     title: "Sura na tabia",
     save: "Hifadhi mabadiliko",
     discard: "Tupa",
+  },
+  initiative: {
+    title: "Anayoyaleta mwenyewe",
+    advice: "Wakati wa kusema bila kuulizwa",
+    inherit: "Kama eneo la kazi ({{level}})",
+    askedHint: "Haongezi vidokezo wala kuleta ufuatiliaji mtu asipouliza.",
+    mattersHint: "Hutaja jambo mara moja, likibadilisha matokeo.",
+    alwaysHint: "Hutaja jambo kila anapoona njia bora zaidi.",
+    wishes: "Ya kuleta na ya kuacha",
+    wishesHint: "{{name}} hufuata maneno yako kabla ya chaguo la hapo juu.",
+    examplesLabel: "Mistari ya kuanzia",
+    examples: {
+      raise: "Leta: ankara za kulipwa wiki hii na wateja wanaosubiri jibu",
+      leaveOut: "Acha: ankara zilizo chini ya 100",
+      often: "Mara ngapi: isizidi mara mbili kwa wiki",
+      tone: "Mtindo: sentensi moja fupi, bila sifa",
+    },
+    learned: "Aliyojifunza",
+    learnedHint:
+      "{{name}} aliandika haya kutokana na jinsi ulivyotathmini kadi zake. Unaweza kuyasahihisha au kuyafuta.",
+    learnedNone:
+      "Bado hakuna kitu. {{name}} ataandika muhtasari mfupi hapa watu wakishatathmini kadi zake chache.",
+    always:
+      "Hakuna kati ya haya kinachozuia hitilafu, hatari, tarehe za mwisho zinazofika au maswali yanayosimamisha kazi ya {{name}}.",
+    onlyMe: "Kuna jambo ni la kwako tu?",
+    ownRules: "Andika kanuni yako mwenyewe ya kazi",
+    save: "Hifadhi",
+    clear: "Futa",
+    cleared: "Imefutwa.",
+    failed: "Imeshindwa kuhifadhi hili. Jaribu tena.",
+    loadError: "Imeshindwa kupakia anayoyaleta. Jaribu tena.",
   },
   manage: {
     title: "Dhibiti",

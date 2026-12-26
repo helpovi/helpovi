@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "속도",
     channels: "메신저 앱",
   },
+  looks: "전달 전에 문서 살펴보기",
+  looksNote:
+    "완성된 슬라이드, Word, PDF 파일의 모든 페이지를 살펴보고 문제를 고쳐요. 시간이 조금 더 걸리고 모델을 더 많이 써요.",
+  looksError: "저장하지 못했어요. Hermes가 실행 중인지 확인하고 다시 시도해 주세요.",
   summaryNote: "여기에서 바꾼 내용은 다음 메시지부터 적용돼요.",
   helpersNote: "도우미는 큰 일을 나눠서 동시에 처리하는 봇의 복사본이에요.",
   known: {

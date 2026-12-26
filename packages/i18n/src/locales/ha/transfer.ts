@@ -1,8 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Ƙaura da miƙawa",
-  intro: "Ku matsar da wannan wurin aiki zuwa wani Novogent, ko ku miƙa shi ga wani.",
+  title: "Matsar da wurin aiki",
+  intro: "Ku kai saituna da Bots wani Novogent, ko ku shigo da su daga wani.",
   settings: {
     title: "Saitunan wurin aiki",
     explain:
@@ -12,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "An kasa fitar da saitunan. Ku sake gwadawa.",
     import: "Shigo da saituna",
     importing: "Ana shigowa da su…",
-    ownerOnly: "Mai mallaka kaɗai ke shigo da saituna.",
+    ownerOnly:
+      "Mai mallaka ne kaɗai ke fitar da saituna da Bots daga wannan wurin aiki ko shigo da su.",
     notSettings: "Wannan ba fayil ɗin saitunan Novogent ba ne.",
     tooLong: "Manufar aikin da ke fayil ɗin ta yi tsawo da yawa ga umarnin Bots.",
     unreachable:
@@ -47,19 +48,6 @@ export const transfer: Translated = {
     export: "Fitar",
     exportFailed: "An kasa fitar da {{name}}. Ku sake gwadawa.",
     import: "Shigo da fayil ɗin Bot",
-  },
-  owner: {
-    title: "Masu mallaka",
-    you: "Kuna cikin masu mallakar wannan Novogent: kuna gayyatar mutane, kuna canza manufar aiki da kasafin kuɗi, kuma kuna amsa tambayoyin Bots ga masu mallaka.",
-    member:
-      "Masu mallaka na gayyatar mutane, suna canza manufar aiki da kasafin kuɗi, kuma suna amsa tambayoyin Bots gare su.",
-    unknown: "Yanzu ba za a iya karanta jerin masu mallaka ba.",
-    nobody: "Ku fara gayyatar wani: mai asusu kaɗai zai iya zama mai mallaka.",
-    switch: "Mai mallaka: {{name}}",
-    last: "Dole a sami aƙalla mai mallaka ɗaya.",
-    made: "Yanzu {{name}} na cikin masu mallaka.",
-    removed: "Yanzu {{name}} na cikin mambobi.",
-    failed: "An kasa canza wannan. Ku sake gwadawa.",
   },
   webhooks: {
     title: "Webhooks da za a sabunta",

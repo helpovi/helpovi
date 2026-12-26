@@ -59,6 +59,11 @@ export const apps: Translated = {
     title: "Matoleo",
     pick: "Matoleo ya {{app}}",
     newest: "Jipya zaidi, {{when}}",
+    newer:
+      "Toleo jipya liko tayari. Ukurasa huu hauhifadhi tena chochote, na ulichoandika kitapotea toleo jipya likifunguka. Kinakili kwanza ukikihitaji.",
+    openNewer: "Fungua toleo jipya",
+    changed: "{{app}} ina toleo jipya.",
+    undo: "Tendua",
     earlier: "Toleo la awali. Linaonyesha rekodi za leo na halibadilishi chochote.",
     restore: "Rudi kwenye toleo hili",
     showNewest: "Onyesha jipya zaidi",
@@ -135,6 +140,7 @@ export const apps: Translated = {
     noBackend: "Hakuna",
   },
   problems: {
+    loadError: "Imeshindwa kupakia hitilafu zilizotokea kwenye programu.",
     title: "Hitilafu zilizotokea",
     none: "Hakuna hitilafu iliyotokea kwenye toleo hili.",
     error_one: "Ukurasa umepata hitilafu mara moja, {{when}}",

@@ -2,6 +2,20 @@
   "title": "Marketing",
   "promise": "Gewinnt Kunden und zeigt, was funktioniert hat",
   "purpose": "Kampagnen, Content und Social Media",
+  "starters": {
+    "campaign": {
+      "label": "Kampagne planen",
+      "message": "Plane eine Kampagne aus dem, was ich dir sage, mit den Kanälen, den Terminen und woran wir erkennen, dass sie gewirkt hat. Was wir an wen verkaufen und das Budget:"
+    },
+    "posts": {
+      "label": "Eine Woche Beiträge schreiben",
+      "message": "Schreib eine Woche Social-Media-Beiträge für uns, je mit einer Zeile dazu, was das Bild zeigt. Was es bei uns Neues gibt:"
+    },
+    "worked": {
+      "label": "Was hat letzten Monat gewirkt?",
+      "message": "Sieh dir die Kampagnen und Beiträge des letzten Monats an: was Leute gebracht hat, was nicht und wovon du nächsten Monat mehr machen würdest."
+    }
+  },
   "keeps": {
     "campaigns": "Werbekampagnen mit Budgets und Ergebnissen, in records/campaigns und records/ads",
     "content": "Der Redaktionsplan, von der Idee bis zur Veröffentlichung, in records/content",

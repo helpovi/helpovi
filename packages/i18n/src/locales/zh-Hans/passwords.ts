@@ -77,6 +77,26 @@ export const passwords: Translated = {
     not_found: "该项已被移除。",
     failed: "保存失败，请重试。",
   },
+  signIns: {
+    title: "已登录的网站",
+    note: "{{name}} 在它的浏览器中已登录的网站。在这里退出不会结束其他地方的登录，账号也保留。如需一并结束，请使用网站自身的设置。",
+    empty:
+      "还没有网站。当 {{name}} 用已保存的登录信息登录，或你在它的电脑上替它登录时，会显示在这里。",
+    loadError: "无法读取 Bot 的登录状态。",
+    by: {
+      login: "{{day}} 起登录（使用已保存的登录信息）",
+      person: "{{day}} 起登录（有人在它的电脑上操作）",
+    },
+    waiting: "还没有退出。Bot 下次打开网页前会完成退出。",
+    signOut: "退出登录",
+    signOutOf: "退出 {{site}}",
+    ask: "退出后无法撤销。Bot 需要重新登录才能使用这个网站。",
+    along: "这些网站会一起退出：{{sites}}。",
+    alongMore_other: "这些网站会一起退出：{{sites}} 以及另外 {{count}} 个。",
+    ended: "已退出 {{site}}。",
+    willEnd: "还没有退出 {{site}}。Bot 下次打开网页前会完成退出。",
+    failed: "退出失败，请重试。",
+  },
   keys: {
     title: "密钥",
     note: "连接器和服务交给 {{name}} 的密钥，以及你为它的命令添加的密钥，都保存在这里。Novogent 从不显示密钥内容。",

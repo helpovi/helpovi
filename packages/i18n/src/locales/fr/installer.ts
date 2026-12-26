@@ -129,6 +129,8 @@ export const installer: Translated = {
     root: "Fonctionne avec le compte root. Un compte utilisateur ordinaire est plus sûr pour les Bots.",
     tools: "Outils trouvés : {{tools}}",
     hermesNone: "Hermes n’est pas installé sur cet ordinateur",
+    hermesWsl:
+      "Une installation d’Hermes se trouve dans Linux sur cet ordinateur (WSL) : {{path}}. Novogent en a besoin d’une sur Windows même. Pour y reprendre ses agents, exécutez hermes backup sous Linux et, une fois Hermes installé sous Windows, exécutez-y hermes import avec le fichier créé.",
     hermesBroken: "ne fonctionne pas : {{error}}",
     hermesMethod: "installé avec {{method}} dans {{dir}}",
     hermesOld: "plus ancien que {{min}}, la première version d’Hermes compatible avec Novogent",
@@ -162,6 +164,14 @@ export const installer: Translated = {
       "Hermes {{version}} est plus ancien que la version {{min}}. Que voulez-vous faire ?",
     update: "Mettre à jour cette installation d’Hermes",
     install: "Installer une nouvelle copie d’Hermes avec son programme d’installation officiel",
+    folder: "Elle est dans un autre dossier",
+    folderQuestion: "Dans quel dossier est votre installation d’Hermes ?",
+    folderEmpty:
+      "Ce dossier ne contient pas d’installation d’Hermes. Choisissez celui qui contient le fichier config.yaml d’Hermes.",
+    folderTaken:
+      "Ce dossier appartient à une installation de Novogent sur cet ordinateur. Choisissez un autre dossier.",
+    folderNoProgram:
+      "Ce dossier contient les agents d’Hermes, mais pas le programme qui les fait tourner. Choisissez un autre dossier. Pour garder ces agents, annulez, recommencez, installez une nouvelle version d’Hermes et indiquez ce dossier quand on vous demande où vivent les Bots.",
     stop: "S’arrêter là",
     stopHint: "Installez Hermes vous-même, puis relancez l’installation",
     missingQuestion:
@@ -177,6 +187,11 @@ export const installer: Translated = {
     updateFailed: "La mise à jour d’Hermes s’est terminée avec le code {{code}}.",
     installing: "Lancement du programme d’installation d’Hermes ({{url}})",
     installFailed: "Le programme d’installation d’Hermes s’est terminé avec le code {{code}}.",
+    installerChanged:
+      "Le téléchargement de l’installateur d’Hermes n’est pas ce que Novogent attend ({{url}}). Rien n’a été exécuté.",
+    installerUnreachable:
+      "Impossible de télécharger l’installateur d’Hermes ({{url}}). Rien n’a été exécuté. Vérifiez la connexion internet de cet ordinateur.",
+    retry: "Réessayer",
     installed: "Hermes est installé",
     notSettled:
       "Même après l’installation et la mise à jour, Novogent ne trouve aucune installation d’Hermes utilisable. Consultez novogent doctor.",
@@ -195,6 +210,7 @@ export const installer: Translated = {
     existingHint_many: "{{path}} ; {{count}} d’agents deviendront des Bots",
     existingHint_other: "{{path}} ; {{count}} agents deviendront des Bots",
     existingNew: "{{path}}, créé maintenant",
+    folder: "Dans une installation d’Hermes située dans un autre dossier",
     sharedGateway: "La passerelle de votre Hermes fonctionne ; Novogent l’utilise aussi.",
   },
   workspace: {
@@ -570,6 +586,7 @@ export const installer: Translated = {
       off: "Les sauvegardes n’ont pas encore de clé de récupération.",
       notInstalled: "Novogent n’est pas installé ici.",
       busy: "Une autre sauvegarde ou restauration est en cours.",
+      changed: "Des Bots travaillaient pendant la sauvegarde. Réessayez quand ils auront terminé.",
       hermes: "Hermes n’a pas pu se sauvegarder.",
       database: "Impossible de lire la base de données de Novogent.",
       archive:
@@ -582,6 +599,10 @@ export const installer: Translated = {
       "La base de données de la mémoire n’est pas dans cette sauvegarde : son service Honcho était à l’arrêt.",
     missingHermesFiles:
       "Hermes a laissé de côté certains de ses fichiers ; les autres sont dans la sauvegarde.",
+    missingMemoryElsewhere:
+      "La base de données de la mémoire n’est pas dans cette sauvegarde : son service fonctionne à part de Novogent. Sauvegardez-la là où il fonctionne.",
+    otherUser:
+      "Cette commande doit s’exécuter avec le même compte système que Novogent, sinon elle laisse des fichiers que Novogent ne peut pas lire. Dans un conteneur, ajoutez --user hermes juste après docker exec ou docker compose exec.",
     folderFailed: "La copie dans le dossier de sauvegarde a échoué.",
     s3Failed: "L’envoi vers le stockage a échoué.",
   },
@@ -595,6 +616,13 @@ export const installer: Translated = {
     opened: "Sauvegarde ouverte ({{date}})",
     wrongKey: "Cette clé de récupération n’ouvre pas la sauvegarde.",
     notABackup: "Ce fichier n’est pas une sauvegarde de Novogent, ou il est endommagé.",
+    otherVersion:
+      "Une autre version de Novogent ou d’Hermes a fait cette sauvegarde, rien n’a donc été modifié. Restaurez-la avec la version qui l’a faite, puis mettez à jour.",
+    otherAccess:
+      "Cette installation de Novogent a déjà des comptes, différents de ceux de la sauvegarde, rien n’a donc été modifié. Restaurez la sauvegarde dans une nouvelle installation de Novogent vide, avant qu’un compte y soit créé.",
+    nextStart:
+      "La sauvegarde est vérifiée et prête. Novogent s’arrête maintenant et la met en place au redémarrage de son conteneur. Si le conteneur ne démarre pas tout seul en une minute, démarrez-le. Son journal indique quand la restauration est terminée.",
+    nextStartUndo: "Pour l’annuler ensuite, restaurez {{file}} avec la même clé de récupération.",
     summaryTitle: "Contenu de la sauvegarde",
     summary: "Date : {{date}}. Faite par Novogent {{novogent}}, avec Hermes {{hermes}}.",
     summaryMemory: "Elle contient la base de données de la mémoire.",
@@ -624,6 +652,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Cette version ne sait pas lire les ID des Bots de l’espace de travail. Restaurez la version antérieure avec sa propre base de données et ses dossiers de travail.",
+    newerData:
+      "Rien n’a été modifié. La version que vous utilisez maintenant a changé la base de données, la version précédente ne peut donc pas l’ouvrir.",
+    savedData:
+      "La base de données telle qu’elle était avant cette mise à jour se trouve à {{saved}}. Pour y revenir, exécutez novogent stop, déplacez {{file}} et les fichiers à côté qui finissent par -wal, -shm et -journal dans un autre dossier, copiez la base enregistrée vers {{file}}, puis exécutez de nouveau novogent rollback. Ce qui a été enregistré dans Novogent depuis la mise à jour manquera alors.",
     none: "Il n’y a pas de version antérieure à rétablir.",
     done: "Retour à la version {{folder}} terminé.",
   },

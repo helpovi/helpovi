@@ -60,6 +60,11 @@ export const apps: Translated = {
     title: "Verziók",
     pick: "{{app}} verziói",
     newest: "Legújabb, {{when}}",
+    newer:
+      "Elkészült egy új verzió. Ez az oldal már semmit sem ment, és amit beírtál, elvész, amikor az új megnyílik. Ha szükséged van rá, előbb másold ki.",
+    openNewer: "Új verzió megnyitása",
+    changed: "{{app}} új verzióra váltott.",
+    undo: "Visszavonás",
     earlier: "Korábbi verzió. A mostani bejegyzéseket mutatja, és semmit sem módosít.",
     restore: "Visszatérés ehhez a verzióhoz",
     showNewest: "Legújabb megjelenítése",
@@ -135,6 +140,7 @@ export const apps: Translated = {
     noBackend: "Nincs",
   },
   problems: {
+    loadError: "Az alkalmazásban történt hibák nem tölthetők be.",
     title: "Hibák",
     none: "Ebben a verzióban nem történt hiba.",
     error_one: "Az oldal egyszer hibázott, {{when}}",

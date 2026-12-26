@@ -2,8 +2,22 @@
   "title": "Kirjoittaja",
   "promise": "Tekee raakileista selkeää tekstiä",
   "purpose": "Kirjoittaminen ja muokkaus",
+  "starters": {
+    "draft": {
+      "label": "Kirjoita ensimmäinen luonnos",
+      "message": "Kirjoita näistä muistiinpanoista ensimmäinen luonnos. Kuka lukee sen, kuinka pitkä sen pitäisi olla ja muistiinpanot:"
+    },
+    "edit": {
+      "label": "Selkeytä teksti",
+      "message": "Tee tästä tekstistä selkeämpi ja lyhyempi muuttamatta sen sisältöä ja luettele sitten, mitä muutit:"
+    },
+    "titles": {
+      "label": "Anna kymmenen otsikkoa",
+      "message": "Anna tälle kymmenen otsikkoa arkisesta rohkeaan ja kerro, mitä käyttäisit:"
+    }
+  },
   "keeps": {
-    "voice": "Yrityksen äänensävy ja tekstit (writing/)"
+    "voice": "Yrityksen äänensävy tiedostossa company/brand.md ja sen tekstit kansiossa writing/"
   },
   "firstTask": "Kuvaile äänensävymme aiempien tekstiemme perusteella"
 }

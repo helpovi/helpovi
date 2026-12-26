@@ -1,9 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Mover e passar a outra pessoa",
-  intro:
-    "Move este espaço de trabalho para outra instalação do Novogent ou passa-o a outra pessoa.",
+  title: "Mover o espaço de trabalho",
+  intro: "Leva as definições e os Bots para outro Novogent, ou traz de um.",
   settings: {
     title: "Definições do espaço de trabalho",
     explain:
@@ -13,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Não foi possível exportar as definições. Tenta novamente.",
     import: "Importar definições",
     importing: "A importar…",
-    ownerOnly: "Só o proprietário pode importar definições.",
+    ownerOnly:
+      "Só um proprietário exporta as definições e os Bots deste espaço de trabalho ou os importa.",
     notSettings: "Este não é um ficheiro de definições do Novogent.",
     tooLong: "A política operacional desse ficheiro é demasiado longa para as instruções dos Bots.",
     unreachable:
@@ -52,19 +52,6 @@ export const transfer: Translated = {
     export: "Exportar",
     exportFailed: "Não foi possível exportar {{name}}. Tenta novamente.",
     import: "Importar ficheiro de Bot",
-  },
-  owner: {
-    title: "Proprietários",
-    you: "Tens a função de proprietário nesta instalação: convidas pessoas, alteras a política e os orçamentos e respondes ao que os Bots perguntam aos proprietários.",
-    member:
-      "Os proprietários convidam pessoas, alteram a política e os orçamentos e respondem ao que os Bots lhes perguntam.",
-    unknown: "De momento não é possível ver quem são os proprietários.",
-    nobody: "Convida primeiro alguém: só uma pessoa com conta pode passar a proprietário.",
-    switch: "{{name}} tem a função de proprietário",
-    last: "A instalação precisa de um proprietário.",
-    made: "{{name}} tem agora a função de proprietário.",
-    removed: "{{name}} tem agora a função de membro.",
-    failed: "Não foi possível fazer a alteração. Tenta novamente.",
   },
   webhooks: {
     title: "Webhooks a renovar",

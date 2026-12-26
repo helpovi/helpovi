@@ -2,6 +2,20 @@
   "title": "Vendas",
   "promise": "Não deixa nenhum potencial cliente sem seguimento",
   "purpose": "Potenciais clientes, propostas e seguimento",
+  "starters": {
+    "followup": {
+      "label": "Quem precisa de seguimento?",
+      "message": "Lista os potenciais clientes a quem ninguém escreve há uma semana ou mais e faz o rascunho de uma mensagem curta para cada um. Não envies nada."
+    },
+    "offer": {
+      "label": "Escrever uma proposta",
+      "message": "Escreve uma proposta com o que te digo. O cliente, o que precisa e o nosso preço:"
+    },
+    "meeting": {
+      "label": "Preparar uma reunião de vendas",
+      "message": "Prepara-me para uma reunião de vendas: quem são, do que provavelmente precisam, cinco perguntas a fazer e as objeções a esperar. Vou reunir com:"
+    }
+  },
   "keeps": {
     "leads": "Os potenciais clientes e o próximo passo com cada um, em records/leads",
     "offers": "As propostas e o seu seguimento, até o negócio ser ganho ou perdido"

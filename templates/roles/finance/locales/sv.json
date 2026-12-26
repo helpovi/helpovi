@@ -2,6 +2,20 @@
   "title": "Ekonomi",
   "promise": "Vet vad som ska betalas och när",
   "purpose": "Fakturor, räkningar och kassa",
+  "starters": {
+    "owed": {
+      "label": "Vem är skyldig oss pengar?",
+      "message": "Lista alla fakturor vi fortfarande väntar på: kunden, beloppet, förfallodagen och hur många dagar de är försenade. Säg sedan vilka tre vi ska jaga först."
+    },
+    "invoice": {
+      "label": "Gör ett fakturautkast",
+      "message": "Gör ett fakturautkast av det jag berättar. Kunden, arbetet och beloppet:"
+    },
+    "cash": {
+      "label": "Se kassan de närmaste 30 dagarna",
+      "message": "Visa vad som kommer in och går ut under de närmaste 30 dagarna, nämn veckorna som ser knappa ut och säg vad du skulle göra åt dem."
+    }
+  },
   "keeps": {
     "invoices": "Fakturor och vad kunderna är skyldiga, i records/invoices",
     "bills": "Räkningar och deras förfallodagar, i records/bills",

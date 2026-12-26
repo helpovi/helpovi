@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Postup zjištěn",
     failed: "Postup se nepodařilo zjistit",
   },
+  skill: {
+    running: "Zapisuje, jak na to",
+    done: "Zapsáno, jak na to",
+    failed: "Zapsat se to nepodařilo",
+  },
   code: {
     running: "Spouští kód",
     done: "Kód spuštěn",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Nastavení navrženo",
     failed: "Nastavení se nepodařilo navrhnout",
   },
+  share: {
+    running: "Ptá se, jestli to smějí vědět ostatní",
+    done: "Dotaz, jestli to smějí vědět ostatní, odeslán",
+    failed: "Nepodařilo se zeptat, jestli to smějí vědět ostatní",
+  },
   checkReply: {
     running: "Kontroluje, jak odpověď vypadá",
     done: "Vzhled odpovědi zkontrolován",
     failed: "Vzhled odpovědi se nepodařilo zkontrolovat",
+  },
+  workspace: {
+    running: "Pracuje v pracovním prostoru",
+    done: "Práce v pracovním prostoru dokončena",
+    failed: "V pracovním prostoru se to nepodařilo",
+  },
+  newBot: {
+    running: "Nastavuje Bota",
+    done: "Bot nastaven",
+    failed: "Bota se nepodařilo nastavit",
+  },
+  decision: {
+    running: "Zapisuje rozhodnutí",
+    done: "Rozhodnutí zapsáno",
+    failed: "Rozhodnutí se nepodařilo zapsat",
+  },
+  bring: {
+    running: "Přináší vám to",
+    done: "Doručeno vám",
+    failed: "Doručit vám to se nepodařilo",
+  },
+  precedent: {
+    running: "Dívá se na dřívější rozhodnutí",
+    done: "Dřívější rozhodnutí prohlédnuta",
+    failed: "Dřívější rozhodnutí se nepodařilo prohlédnout",
+  },
+  goal: {
+    running: "Aktualizuje cíl",
+    done: "Cíl aktualizován",
+    failed: "Cíl se nepodařilo aktualizovat",
+  },
+  report: {
+    running: "Zveřejňuje report",
+    done: "Report zveřejněn",
+    failed: "Report se nepodařilo zveřejnit",
+  },
+  react: {
+    running: "Reaguje na zprávu",
+    done: "Reakce na zprávu přidána",
+    failed: "Na zprávu se nepodařilo reagovat",
+  },
+  video: {
+    running: "Vytváří video",
+    done: "Video vytvořeno",
+    failed: "Video se nepodařilo vytvořit",
   },
   other: {
     running: "Pracuje",

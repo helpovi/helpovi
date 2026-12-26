@@ -6,6 +6,23 @@ export const models: Translated = {
   routineDescription:
     "Det, rutinen tænker med. Indtil du vælger, bruger den det samme som {{name}}.",
   botsOwn: "Samme som {{name}}",
+  follow: {
+    same: "Samme som {{name}} ({{model}})",
+    workspace: "arbejdsområdet",
+    itsTeam: "eget team",
+    line: "Bruger samme model som {{name}}",
+    own: "Har sin egen model",
+  },
+  team: {
+    title: "Teamets model",
+    hint: "Teamets Bots uden egen model bruger den.",
+    unread: "Modellen kunne ikke læses",
+    saved: "Teamet under {{name}} bruger {{model}}.",
+    savedInherit: "Teamet under {{name}} følger igen det over.",
+    kept_one: "{{names}} kan ikke bruge den model og bliver ved sin egen.",
+    kept_other: "{{names}} kan ikke bruge den model og bliver ved deres egne.",
+    nobody: "Ingen Bot i teamet kan bruge den model.",
+  },
   search: "Søg i modeller",
   pinned: "Fastgjort",
   pin: "Fastgør {{model}}",
@@ -55,5 +72,11 @@ export const models: Translated = {
     note: "Hjælpere med deres egen model skifter ikke til en reservemodel, når den ikke kan svare.",
     saved: "Nye hjælpere bruger {{model}} fra nu af",
     savedOwn: "Nye hjælpere bruger Bottens egen model fra nu af",
+    carryOn: "Fortsæt af sig selv",
+    carryOnHint:
+      "En hjælper, der blev afbrudt af en forbrugsgrænse eller en genstart, fortsætter, hvor den slap, højst to gange og inden for seks timer. Det bruger mere af Bottens budget, mens ingen holder øje. En, du har stoppet, forbliver stoppet.",
+    needsBudget:
+      "Hjælpere hos {{name}} kan fortsætte af sig selv, når et budget begrænser forbruget.",
+    setBudget: "Sæt først et budget",
   },
 };

@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Thử lại",
+  copyFailed: "Không sao chép được. Hãy chọn và tự sao chép.",
   loadFailed: "Một phần của trang chưa tải được.",
+  refreshFailed: "Không tải lại được. Nội dung đang xem có thể đã cũ.",
+  ownerOnly: "Chỉ chủ sở hữu mở được. Hãy hỏi chủ sở hữu nếu bạn cần.",
   loading: "Đang tải…",
   refreshing: "Đang tải lại trang…",
   back: "Quay lại",

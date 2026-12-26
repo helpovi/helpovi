@@ -273,6 +273,7 @@ export const abilities: Translated = {
     loadFailed: "De tools laden lukt nu niet.",
     empty: "Geen tools om te tonen.",
     needsSetup: "Hiervoor moet eerst een dienst worden ingesteld",
+    blocked: "Werkt nog niet op de computer van deze Bot",
     setUp: "Instellen",
     setUpInModels: "Instellen bij Modellen",
     ownerOnly:

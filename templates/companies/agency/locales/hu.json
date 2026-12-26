@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Keresőoptimalizálás",
+      "starters": {
+        "audit": {
+          "label": "Oldal ellenőrzése keresőre",
+          "message": "Nézd meg ezt az oldalt úgy, ahogy egy kereső és egy olvasó látja, és sorold fel azt az öt módosítást, amely a legtöbbet segítene, a legfontosabbal kezdve. A cím:"
+        },
+        "words": {
+          "label": "Mire keresnek az emberek",
+          "message": "Nézd meg, mire keresnek az emberek ebben a témában, csoportosítsd a szándékuk szerint, és mondd meg, mely oldalakat írjuk meg először:"
+        },
+        "changes": {
+          "label": "Mi változott a hónapban?",
+          "message": "Mutasd meg, mely oldalak kereséses látogatottsága nőtt és csökkent ebben a hónapban, szerinted miért, és mit tegyünk mindegyikkel."
+        }
+      },
       "when": "Ha három ügyfél fizet keresőoptimalizálásért",
       "keeps": {
         "rankings": "Minden ügyfél keresési helyezései, technikai SEO-feladatai és átirányításai"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Cikkek, oldalak és e-mailek",
+      "starters": {
+        "article": {
+          "label": "Cikkvázlat készítése",
+          "message": "Készíts cikkvázlatot ennek az ügyfélnek. A téma, az olvasók, és amit az olvasás után tenniük kellene:"
+        },
+        "email": {
+          "label": "Hírlevél írása",
+          "message": "Írj hírlevelet ezekből a hírekből, három választható tárgysorral:"
+        },
+        "calendar": {
+          "label": "Havi tartalomterv",
+          "message": "Tervezz egyhavi tartalmat ennek az ügyfélnek: mi, mikor, hol és miért jelenjen meg. Az ügyfél és amit el akar érni:"
+        }
+      },
       "when": "Ha havonta több mint tíz anyagot ígértetek az ügyfeleknek",
       "keeps": {
         "calendar": "Briefek, piszkozatok és a tartalomnaptár"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Hirdetési kampányok",
+      "starters": {
+        "campaign": {
+          "label": "Reklámkampány tervezése",
+          "message": "Tervezz reklámkampányt a célközönségekkel, a keret felosztásával és azzal a számmal, amely megmutatja, hogy bevált. Az ügyfél, az ajánlat és a keret:"
+        },
+        "texts": {
+          "label": "Hirdetésszövegek írása",
+          "message": "Írj öt hirdetésszöveget ehhez az ajánlathoz, mindegyik más okot adjon a kattintásra, és tartsd be a platform limitjeit. Az ajánlat és a platform:"
+        },
+        "spend": {
+          "label": "Hol vész kárba pénz?",
+          "message": "Nézd végig a futó kampányokat, mutasd meg, hol nem hoz eredményt a pénz, és mondd meg, mit állítanál le vagy csoportosítanál át. Még ne változtass semmit."
+        }
+      },
       "when": "Ha háromnál több hirdetési fiók fut, vagy a hirdetési költés meghaladja a havi 10 000 USD-t",
       "keeps": {
         "campaigns": "Hirdetési kampányok: keret, költés és megtérülés"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Közösségi média",
+      "starters": {
+        "week": {
+          "label": "Heti posztterv",
+          "message": "Tervezd meg egy hét posztjait ennek az ügyfélnek: a szöveget, hogy mit mutat a kép, és a legjobb időpontot. Az ügyfél és az újdonságok:"
+        },
+        "reply": {
+          "label": "Válasz egy hozzászólásra",
+          "message": "Írj két választ erre a hozzászólásra, egy rövidet és egy barátságosabbat, az ügyfél hangnemében. Az ügyfél és a hozzászólás:"
+        },
+        "best": {
+          "label": "Mely posztok mentek jól?",
+          "message": "Nézd meg az elmúlt hónap posztjait: melyik ment a legjobban, mi bennük a közös, és mit próbáljunk legközelebb."
+        }
+      },
       "when": "Ha legalább két ügyfélnek minden nap megy ki poszt",
       "keeps": {
         "posts": "Közösségi posztok, a jóváhagyásuk és a követőknek adott válaszok"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Képernyőtervek és dizájnrendszerek",
+      "starters": {
+        "screen": {
+          "label": "Képernyő tervezése",
+          "message": "Tervezd meg ezt a képernyőt. Előbb kérdezd meg, amit tudnod kell, aztán mutass egy első változatot. Ki használja, és mit kell elvégeznie:"
+        },
+        "review": {
+          "label": "Terv átnézése",
+          "message": "Nézd át a csatolt tervet: mit nem értene egy új ember, mi nehezen használható, és mit változtassunk először."
+        },
+        "system": {
+          "label": "Tervezőrendszer indítása",
+          "message": "Rakd le egy tervezőrendszer alapjait ennek az ügyfélnek: színek, betűk, térközök és az első vezérlők. A márka és a célja:"
+        }
+      },
       "when": "Ha minden új projekt dizájnra vár, mielőtt elindulhat",
       "keeps": {
         "screens": "Képernyőtervek, dizájnrendszerek és dizájn-jóváhagyások"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Tesztelés",
+      "starters": {
+        "test": {
+          "label": "Oldal vagy alkalmazás tesztje",
+          "message": "Teszteld ezt úgy, ahogy egy ember tenné, telefonon és számítógépen. Sorold fel, mi romlik el, a lépésekkel együtt, a legsúlyosabbal kezdve. A cím:"
+        },
+        "plan": {
+          "label": "Tesztterv írása",
+          "message": "Írj rövid teszttervet ehhez a módosításhoz: mi romolhat el, hogyan ellenőrizzük az egyes részeket, és mit hagyhatunk ki. A módosítás:"
+        },
+        "ready": {
+          "label": "Kiadható már?",
+          "message": "Nézd végig a projekt nyitott hibáit és utolsó tesztfutásait, és mondd meg, kiadható-e, ha nem, mi akadályozza. A projekt:"
+        }
+      },
       "when": "Ha minden héten kiadtok valamit, vagy egy ügyfél egy hónapon belül kétszer talált olyan hibát, amelyet nem vettetek észre",
       "keeps": {
         "tests": "Tesztfutások, kiadás előtti ellenőrzések és hibajelentések"

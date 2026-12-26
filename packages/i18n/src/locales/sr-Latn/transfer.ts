@@ -1,9 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Premeštanje i predaja",
-  intro:
-    "Premestite ovaj radni prostor u drugu instalaciju Novogenta ili ga predajte nekom drugom.",
+  title: "Premesti radni prostor",
+  intro: "Prenesite podešavanja i Botove u drugi Novogent ili ih uvezite iz nekog.",
   settings: {
     title: "Podešavanja radnog prostora",
     explain:
@@ -13,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Podešavanja nisu izvezena. Pokušajte ponovo.",
     import: "Uvezi podešavanja",
     importing: "Uvozi se…",
-    ownerOnly: "Podešavanja može da uveze samo vlasnik.",
+    ownerOnly:
+      "Podešavanja i Botove iz ovog radnog prostora iznosi ili u njega uvozi samo vlasnik.",
     notSettings: "To nije fajl sa podešavanjima Novogenta.",
     tooLong: "Ovlašćenja u tom fajlu su preduga za uputstva Botova.",
     unreachable:
@@ -52,19 +52,6 @@ export const transfer: Translated = {
     export: "Izvezi",
     exportFailed: "Bot {{name}} nije izvezen. Pokušajte ponovo.",
     import: "Uvezi fajl Bota",
-  },
-  owner: {
-    title: "Vlasnici",
-    you: "Vi ste vlasnik ove instalacije: pozivate ljude, menjate ovlašćenja i budžete i odgovarate na ono što Botovi pitaju vlasnike.",
-    member:
-      "Vlasnici pozivaju ljude, menjaju ovlašćenja i budžete i odgovaraju na ono što Botovi pitaju vlasnike.",
-    unknown: "Vlasnici trenutno ne mogu da se učitaju.",
-    nobody: "Prvo pozovite nekoga: vlasnik može da bude samo osoba koja ima nalog.",
-    switch: "{{name}} ima ulogu vlasnika",
-    last: "Instalacija mora da ima bar jednog vlasnika.",
-    made: "{{name}} sada ima ulogu vlasnika.",
-    removed: "{{name}} sada ima ulogu člana.",
-    failed: "Promena nije sačuvana. Pokušajte ponovo.",
   },
   webhooks: {
     title: "Webhookovi koje treba obnoviti",

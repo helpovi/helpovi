@@ -1,0 +1,53 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "Ayyukan Bots",
+  intro: "Abin da Bots ɗinku suka yi, da lokacin da suka yi shi.",
+  views: "Abin da za a nuna",
+  worked: {
+    title: "Wa ya yi aiki a yaushe",
+    period: "Tsawon lokaci",
+    day: "Awa 24",
+    week: "Kwana 7",
+    waits: "Ana jiranku",
+    waiting: "Abin da ke jiranku",
+    busy: "Ana kan aiki",
+    busyNote: "“Ana kan aiki” aiki ne da ba za ku iya buɗewa ba, kamar hirar wani.",
+    runs: "{{name}}, sau {{count}}",
+    several_one: "Aiki ɗaya",
+    several_other: "Ayyuka {{count}}",
+    kinds: {
+      cards: "Ayyuka",
+      routines: "Ayyukan kullum",
+      chats: "Hirarraki",
+      busy: "Ana kan aiki",
+    },
+    empty: "Babu Bot ɗin da ya yi aiki a wannan lokacin.",
+    loadFailed: "Yanzu ba za a iya loda wa ya yi aiki a yaushe ba.",
+  },
+  between: {
+    title: "Tsakanin Bots",
+    intro_one: "Abin da Bots ɗinku suka tambayi juna a kwana ɗaya da ya gabata.",
+    intro_other: "Abin da Bots ɗinku suka tambayi juna a kwana {{count}} da suka gabata.",
+    empty: "A ’yan kwanakin nan babu Bot ɗin da ya tambayi wani komai.",
+    loadFailed: "Yanzu ba za a iya loda abin da Bots ɗinku suka tambayi juna ba.",
+    unread: "Yanzu ba za a iya karanta {{names}} ba, don haka wani abu na iya ɓacewa.",
+    earlier: "Nuna na baya",
+    forCard: "Don “{{title}}”",
+    answer: "Amsa daga {{name}}",
+    why: "Dalilin rashin amsa",
+    line: {
+      answered: "{{from}} zuwa {{to}}: an yi tambaya",
+      waiting: "{{from}} na jiran {{to}}",
+      elsewhere: "{{from}} zuwa {{to}}: an yi tambaya",
+      failed: "{{from}} zuwa {{to}}: ba a sami amsa ba",
+      told: "{{from}} zuwa {{to}}: an rubuta saƙo",
+    },
+    note: {
+      waiting: "Babu amsa tukuna.",
+      elsewhere: "Amsar ta zo daga baya, a hirar {{to}}.",
+      failed: "Tambayar ta ƙare ba tare da amsa ba.",
+      told: "Ba a nemi amsa ba.",
+    },
+  },
+};

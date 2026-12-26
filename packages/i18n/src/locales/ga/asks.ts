@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "Tá {{name}} ag iarraidh comhaid i bhfillteán a athrú",
     site: "Tá {{name}} ag iarraidh dul chuig {{host}}",
     screen: "Tá {{name}} ag iarraidh a ríomhaire a úsáid",
+    schedule: "Tá {{name}} ag iarraidh gnáthamh a shocrú",
+    scheduleEdit: "Tá {{name}} ag iarraidh gnáthamh a athrú",
     reason: "Cén fáth: {{reason}}",
     once: "Ceadaigh",
     session: "Ceadaigh don chomhrá seo",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Ceangal a chur le Bot de réir a sheolta",
+      },
+      mail: {
+        setUp: "Tugann sé a sheoladh ríomhphoist féin do Bhot",
       },
       memory: {
         addLinkedSpace: "Spás cuimhne ó ríomhaire eile a cheangal",
@@ -129,6 +134,36 @@ export const asks: Translated = {
       "Athraíonn siad an chaoi a n-oibríonn na Botanna anseo. Iarr ar úinéir an comhrá seo a oscailt.",
     failed: "Tá socruithe ann nár sábháladh. Bain triail eile as.",
   },
+  share: {
+    title: "Ar cheart go mbeadh a fhios seo ag gach duine anseo?",
+    titleTeam: "Ar cheart go mbeadh a fhios seo ag an bhfoireann atá ag {{name}}?",
+    readers:
+      "Má deir tú go bhfuil, beidh gach Bot in ann an abairt seo go díreach a úsáid, agus beidh gach duine anseo in ann í a léamh sa chuimhne chomhroinnte le d’ainm.",
+    readersTeam:
+      "Má deir tú go bhfuil, beidh Botanna na foirne atá ag {{name}} in ann an abairt seo go díreach a úsáid, agus léifidh aon duine a bhfuil cead aige cuimhne na foirne sin a oscailt í le d’ainm.",
+    rest: "Ní rachaidh aon rud eile ón gcomhrá seo léi. Mura bhfreagraíonn tú, fanfaidh sí agatsa amháin.",
+    replaces: "Tagann sí in áit “{{text}}”.",
+    contradicts:
+      "Tagann sí salach ar “{{text}}”. Is é sin a sheasfaidh go dtí go roghnóidh úinéir.",
+    yes: "Comhroinn í",
+    no: "Mise amháin",
+    outcome: {
+      shared: "Comhroinnte",
+      waiting: "Ag fanacht le húinéir",
+      private: "Agatsa amháin",
+      refused: "Seasann an fhíric a bhí ann",
+      removed: "Gan a bheith comhroinnte a thuilleadh",
+    },
+    outcomeLine: {
+      shared: "Beidh na Botanna eile in ann an abairt seo a úsáid ón gcéad fhreagra eile uathu.",
+      waiting:
+        "Tagann sí salach ar rud a comhroinneadh roimhe seo. Is é sin a sheasfaidh go dtí go roghnóidh úinéir.",
+      private: "Níor insíodh d’aon duine eile í.",
+      refused: "D’fhéach úinéir ar an dá cheann agus choinnigh sé an ceann a bhí ann roimhe.",
+      removed: "Tarraingíodh siar í, agus mar sin ní úsáideann na Botanna eile í.",
+    },
+    failed: "Níor sábháladh do fhreagra. Bain triail eile as.",
+  },
   sudo: {
     title: "Tá pasfhocal an ríomhaire ag teastáil ón mBot {{name}}",
     field: "Pasfhocal",
@@ -180,6 +215,24 @@ export const asks: Translated = {
     forgot: "Fiafróidh {{name}} arís an chéad uair eile.",
     failed: "Níorbh fhéidir é a tharraingt siar. Bain triail eile as.",
     gone: "Ní féidir an freagra seo a tharraingt siar a thuilleadh.",
+  },
+  files: {
+    attach: "Cuir pictiúr nó comhad leis",
+    failed: "Níor uaslódáladh comhad. Bain triail eile as, nó seol do fhreagra gan é.",
+    retry: "Bain triail eile as {{name}}",
+  },
+  settled: {
+    region: "Freagraí nár seoladh",
+    title: "Socraíodh é seo fad a bhí tú ag scríobh",
+    copy: "Cóipeáil",
+    copied: "Cóipeáilte",
+    send: "Seol chuig an gcomhrá: {{name}}",
+    message: "Faoi “{{title}}”, a socraíodh fad a bhí mé ag scríobh mo fhreagra:\n\n{{text}}",
+    sent: "Seolta chuig {{name}}.",
+    sendFailed: "Níor shroich sé {{name}}. Tá a bhfuil scríofa agat anseo fós.",
+    letGo: "Ná coinnigh an freagra seo",
+    gone: "Níor coinníodh an freagra.",
+    undo: "Cuir ar ceal",
   },
   stopAsking: {
     action: "Stop de bheith ag fiafraí sa chomhrá seo",

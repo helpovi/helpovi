@@ -2,8 +2,22 @@
   "title": "Redação",
   "promise": "Transforma ideias soltas em textos claros",
   "purpose": "Escrita e edição",
+  "starters": {
+    "draft": {
+      "label": "Escrever um primeiro rascunho",
+      "message": "Escreva um primeiro rascunho a partir destas notas. Quem vai ler, o tamanho e as notas:"
+    },
+    "edit": {
+      "label": "Deixar um texto mais claro",
+      "message": "Deixe este texto mais claro e mais curto sem mudar o que ele diz e depois liste o que você mudou:"
+    },
+    "titles": {
+      "label": "Sugerir dez títulos",
+      "message": "Sugira dez títulos para isto, do mais sóbrio ao mais ousado, e diga qual você usaria:"
+    }
+  },
   "keeps": {
-    "voice": "O tom de voz e os textos da empresa, em writing/"
+    "voice": "A voz da empresa em company/brand.md, e os textos dela em writing/"
   },
   "firstTask": "Descreva nosso tom de voz com base no que já escrevemos"
 }

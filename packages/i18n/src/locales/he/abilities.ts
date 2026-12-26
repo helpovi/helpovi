@@ -265,6 +265,7 @@ export const abilities: Translated = {
     loadFailed: "אי אפשר לטעון את הכלים כרגע.",
     empty: "אין כלים להצגה.",
     needsSetup: "קודם צריך להגדיר שירות",
+    blocked: "עדיין לא פועל במחשב של הבוט הזה",
     setUp: "הגדרה",
     setUpInModels: "הגדרה בדף המודלים",
     ownerOnly: "רק מי שהתקין את Novogent יכול להפעיל את זה, כי זה מתקין תוכנה בשרת.",

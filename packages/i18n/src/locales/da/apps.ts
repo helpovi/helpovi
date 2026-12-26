@@ -59,6 +59,11 @@ export const apps: Translated = {
     title: "Versioner",
     pick: "Versioner af {{app}}",
     newest: "Nyeste, {{when}}",
+    newer:
+      "En ny version er klar. Denne side gemmer ikke længere noget, og det, du har skrevet, forsvinder, når den nye åbnes. Kopiér det først, hvis du skal bruge det.",
+    openNewer: "Åbn den nye version",
+    changed: "{{app}} har fået en ny version.",
+    undo: "Fortryd",
     earlier: "En tidligere version. Den viser de nuværende data og ændrer ingenting.",
     restore: "Gå tilbage til denne version",
     showNewest: "Vis den nyeste",
@@ -135,6 +140,7 @@ export const apps: Translated = {
     noBackend: "Ingen",
   },
   problems: {
+    loadError: "Fejlene i appen kunne ikke hentes.",
     title: "Fejl",
     none: "Ingen fejl i denne version.",
     error_one: "Siden fejlede én gang, {{when}}",

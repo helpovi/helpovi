@@ -167,7 +167,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Container Docker",
-        hint: "Perintah berjalan di container tersendiri dengan ruang kerja yang tetap tersimpan. Server tidak bisa dijangkau.",
+        hint: "Perintah berjalan di container tersendiri dengan ruang kerja yang tetap tersimpan. Langkah di browsernya tetap berjalan di server.",
       },
       modal: {
         label: "Sandbox cloud Modal",

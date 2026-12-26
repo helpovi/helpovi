@@ -12,7 +12,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} saker att göra",
   onboarding: {
     title: "Kom igång med {{main}}",
-    footer: "{{main}} tar upp ett steg i taget medan ni jobbar ihop.",
+    footer: "{{main}} tar upp varje sak när det spelar roll, medan ni jobbar ihop.",
     steps: {
       preferences: "Så jobbar Botarna åt dig",
       firstWork: "En första riktig uppgift",
@@ -27,7 +27,7 @@ export const readiness: Translated = {
     continue: "Fortsätt i chatten",
     start: "Starta guiden i chatten",
     again: "Starta guiden igen",
-    startLine: "{{main}} föreslår inställningar som passar dig och fortsätter sedan steg för steg.",
+    startLine: "{{main}} börjar med en uppgift åt dig och tar upp resten när det spelar roll.",
     draft: "Nu fortsätter vi att ställa in Novogent.",
     failed: "Det gick inte att starta eller avsluta guiden. Försök igen.",
   },
@@ -75,6 +75,7 @@ export const readiness: Translated = {
     toolsWaiting_one: "{{count}} verktyg som är på behöver fortfarande ställas in.",
     toolsWaiting_other: "{{count}} verktyg som är på behöver fortfarande ställas in.",
     memoryOn: "På för alla Botar.",
+    memorySilent: "Påslaget men svarar inte. Botarna fortsätter utan det.",
     memoryHere: "Av. Den här servern kan köra det i Docker.",
     memoryDocker:
       "Av. Docker är inte igång här, så minnet får anslutas till en minnestjänst någon annanstans.",
@@ -91,6 +92,7 @@ export const readiness: Translated = {
     backupsNotYet: "På. Ingen säkerhetskopia har gjorts än.",
     backupsFailed: "Den senaste säkerhetskopieringen misslyckades.",
     backupsOnlyHere: "Alla kopior ligger på den här datorn.",
+    backupsSameVolume: "Alla kopior ligger i containerns egen volym och går förlorade med den.",
     backupsCopyFailed: "Den senaste kopian utanför den här datorn misslyckades.",
     backupsUnavailable: "Den här servern har inga säkerhetskopior.",
     phoneReady_one: "En ägare får dem på {{count}} enhet.",
@@ -101,6 +103,8 @@ export const readiness: Translated = {
     hermesCurrent: "Senaste versionen.",
     hermesUpdate: "Det finns en nyare version.",
     hermesUpdating: "Uppdateras nu.",
+    hermesOutlived:
+      "Uppdaterad, men den äldre versionen körs fortfarande. Den startar om när ingen Bot jobbar.",
     hermesUpdateElsewhere: "Det finns en nyare version. Hermes uppdateras där det körs.",
     hermesUntested:
       "Rätt version för ditt Novogent. Det finns en nyare, men den är inte testad än.",

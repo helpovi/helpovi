@@ -2,6 +2,20 @@
   "title": "Fedha",
   "promise": "Anajua nani anadaiwa nini na lini",
   "purpose": "Ankara, bili na mtiririko wa pesa",
+  "starters": {
+    "owed": {
+      "label": "Nani anadaiwa nasi?",
+      "message": "Orodhesha kila ankara ambayo bado tunasubiri kulipwa: mteja, kiasi, tarehe ya mwisho na imechelewa siku ngapi. Kisha uniambie tatu za kufuatilia kwanza."
+    },
+    "invoice": {
+      "label": "Andaa rasimu ya ankara",
+      "message": "Andaa rasimu ya ankara kutokana na nitakayokuambia. Mteja, kazi na kiasi:"
+    },
+    "cash": {
+      "label": "Angalia pesa za siku 30 zijazo",
+      "message": "Onyesha kinachoingia na kinachotoka katika siku 30 zijazo, taja wiki zinazoonekana kuwa ngumu na useme ungefanya nini kuzihusu."
+    }
+  },
   "keeps": {
     "invoices": "Ankara na madeni ya wateja, kwenye records/invoices",
     "bills": "Bili na tarehe zake za mwisho za kulipa, kwenye records/bills",

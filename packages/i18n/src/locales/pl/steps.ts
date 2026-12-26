@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Sprawdzono, jak to zrobić",
     failed: "Nie udało się tego sprawdzić",
   },
+  skill: {
+    running: "Zapisuje, jak to zrobić",
+    done: "Zapisano, jak to zrobić",
+    failed: "Nie udało się tego zapisać",
+  },
   code: {
     running: "Uruchamia kod",
     done: "Uruchomiono kod",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Zaproponowano ustawienia",
     failed: "Nie udało się zaproponować ustawień",
   },
+  share: {
+    running: "Pyta, czy inni mogą to wiedzieć",
+    done: "Zapytano, czy inni mogą to wiedzieć",
+    failed: "Nie udało się zapytać, czy inni mogą to wiedzieć",
+  },
   checkReply: {
     running: "Sprawdza wygląd odpowiedzi",
     done: "Sprawdzono wygląd odpowiedzi",
     failed: "Nie udało się sprawdzić wyglądu odpowiedzi",
+  },
+  workspace: {
+    running: "Pracuje w obszarze roboczym",
+    done: "Wykonano pracę w obszarze roboczym",
+    failed: "Nie udało się tego zrobić w obszarze roboczym",
+  },
+  newBot: {
+    running: "Konfiguruje Bota",
+    done: "Skonfigurowano Bota",
+    failed: "Nie udało się skonfigurować Bota",
+  },
+  decision: {
+    running: "Zapisuje decyzję",
+    done: "Zapisano decyzję",
+    failed: "Nie udało się zapisać decyzji",
+  },
+  bring: {
+    running: "Przynosi to do ciebie",
+    done: "Przyniesiono to do ciebie",
+    failed: "Nie udało się tego przynieść",
+  },
+  precedent: {
+    running: "Przegląda wcześniejsze decyzje",
+    done: "Przejrzano wcześniejsze decyzje",
+    failed: "Nie udało się przejrzeć wcześniejszych decyzji",
+  },
+  goal: {
+    running: "Aktualizuje cel",
+    done: "Zaktualizowano cel",
+    failed: "Nie udało się zaktualizować celu",
+  },
+  report: {
+    running: "Publikuje raport",
+    done: "Opublikowano raport",
+    failed: "Nie udało się opublikować raportu",
+  },
+  react: {
+    running: "Reaguje na wiadomość",
+    done: "Zareagowano na wiadomość",
+    failed: "Nie udało się zareagować na wiadomość",
+  },
+  video: {
+    running: "Tworzy wideo",
+    done: "Utworzono wideo",
+    failed: "Nie udało się utworzyć wideo",
   },
   other: {
     running: "Pracuje",

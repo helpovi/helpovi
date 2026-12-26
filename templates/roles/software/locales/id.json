@@ -2,6 +2,20 @@
   "title": "Software",
   "promise": "Membuat, menguji, dan memperbaiki software Anda",
   "purpose": "Kode, pengujian, dan rilis",
+  "starters": {
+    "bug": {
+      "label": "Perbaiki sebuah bug",
+      "message": "Cari tahu mengapa ini terjadi, perbaiki, dan tunjukkan tes yang membuktikannya. Yang saya lakukan dan yang saya lihat:"
+    },
+    "feature": {
+      "label": "Bangun sesuatu yang kecil",
+      "message": "Bangun ini. Beri tahu saya dulu dalam beberapa baris bagaimana kamu akan mengerjakannya dan apa yang tersentuh. Yang saya inginkan:"
+    },
+    "review": {
+      "label": "Tinjau sebuah perubahan",
+      "message": "Tinjau perubahan ini. Sebutkan apa yang bisa rusak, apa yang tidak dicakup tes, dan apa yang akan kamu tulis berbeda:"
+    }
+  },
   "keeps": {
     "projects": "Proyek software dan tahap pentingnya, di records/projects dan records/milestones",
     "code": "Kode di projects/ dan pengujiannya"

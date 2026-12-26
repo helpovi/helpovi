@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Utánanézett, hogyan kell",
     failed: "Nem tudott utánanézni",
   },
+  skill: {
+    running: "Feljegyzi, hogyan kell csinálni",
+    done: "Feljegyezte, hogyan kell csinálni",
+    failed: "Nem tudta feljegyezni",
+  },
   code: {
     running: "Kódot futtat",
     done: "Kódot futtatott",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Beállításokat javasolt",
     failed: "Nem tudott beállításokat javasolni",
   },
+  share: {
+    running: "Megkérdezi, tudhatják-e mások is",
+    done: "Megkérdezte, tudhatják-e mások is",
+    failed: "Nem tudta megkérdezni, tudhatják-e mások is",
+  },
   checkReply: {
     running: "Megnézi, hogy fest a válasz",
     done: "Megnézte, hogy fest a válasz",
     failed: "Nem tudta megnézni, hogy fest a válasz",
+  },
+  workspace: {
+    running: "A munkaterületen dolgozik",
+    done: "A munkaterületen dolgozott",
+    failed: "Nem tudta elvégezni a munkaterületen",
+  },
+  newBot: {
+    running: "Botot állít be",
+    done: "Botot állított be",
+    failed: "Nem tudta beállítani a Botot",
+  },
+  decision: {
+    running: "Döntést rögzít",
+    done: "Döntést rögzített",
+    failed: "Nem tudta rögzíteni a döntést",
+  },
+  bring: {
+    running: "Elhozza neked",
+    done: "Elhozta neked",
+    failed: "Nem tudta elhozni neked",
+  },
+  precedent: {
+    running: "Korábbi döntéseket néz át",
+    done: "Átnézte a korábbi döntéseket",
+    failed: "Nem tudta átnézni a korábbi döntéseket",
+  },
+  goal: {
+    running: "Célt frissít",
+    done: "Célt frissített",
+    failed: "Nem tudta frissíteni a célt",
+  },
+  report: {
+    running: "Jelentést tesz közzé",
+    done: "Jelentést tett közzé",
+    failed: "Nem tudta közzétenni a jelentést",
+  },
+  react: {
+    running: "Reagál egy üzenetre",
+    done: "Reagált egy üzenetre",
+    failed: "Nem tudott reagálni az üzenetre",
+  },
+  video: {
+    running: "Videót készít",
+    done: "Videót készített",
+    failed: "Nem tudta elkészíteni a videót",
   },
   other: {
     running: "Dolgozik",

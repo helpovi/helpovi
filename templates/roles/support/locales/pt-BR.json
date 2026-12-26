@@ -2,6 +2,20 @@
   "title": "Suporte",
   "promise": "Responde aos clientes com gentileza e rapidez",
   "purpose": "Dúvidas e problemas dos clientes",
+  "starters": {
+    "answer": {
+      "label": "Responder um cliente",
+      "message": "Redija uma resposta para esta mensagem de cliente, gentil e curta, e diga do que você não teve certeza:"
+    },
+    "waiting": {
+      "label": "Quem está nos esperando?",
+      "message": "Liste os clientes que esperam uma resposta, começando pela espera mais longa, com o que cada um precisa e quem pode resolver."
+    },
+    "topics": {
+      "label": "O que mais perguntam?",
+      "message": "Passe pelas perguntas recentes de clientes e liste as cinco mais frequentes, com uma resposta que possamos reutilizar para cada uma."
+    }
+  },
   "keeps": {
     "questions": "Perguntas dos clientes, da chegada à solução, em records/tickets",
     "answers": "As respostas que os clientes recebem, em company/answers.md"

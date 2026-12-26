@@ -274,6 +274,7 @@ export const abilities: Translated = {
     loadFailed: "Alatke trenutno ne mogu da se učitaju.",
     empty: "Nema alatki za prikaz.",
     needsSetup: "Prvo treba podesiti uslugu",
+    blocked: "Još ne radi na računaru ovog Bota",
     setUp: "Podesi",
     setUpInModels: "Podesi na stranici „Modeli“",
     ownerOnly:

@@ -2,6 +2,20 @@
   "title": "Glavni Bot",
   "promise": "Pomaga pri vsakdanjih nalogah in usklajuje druge Bote",
   "purpose": "Opravi vaše naloge in po potrebi vključi druge Bote",
+  "starters": {
+    "plan": {
+      "label": "Načrtuj moj teden",
+      "message": "Načrtuj moj teden iz tega, kar ti povem. Kaj moram narediti in do kdaj:"
+    },
+    "compare": {
+      "label": "Primerjaj možnosti zame",
+      "message": "Primerjaj te možnosti v kratki tabeli in povej, katero bi izbral in zakaj:"
+    },
+    "file": {
+      "label": "Povzemi datoteko",
+      "message": "Iz datoteke, ki jo prilagam, naredi povzetek na eni strani: kaj pravi, kaj je zame pomembno in kaj moram narediti."
+    }
+  },
   "keeps": {
     "open": "Naloge, ki jih dobi neposredno od vas",
     "plan": "Načrt delovnega prostora v company/plan, če ga imate"

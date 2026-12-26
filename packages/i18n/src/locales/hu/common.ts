@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Újra",
+  copyFailed: "Nem sikerült másolni. Jelöld ki, és másold ki te magad.",
   loadFailed: "Az oldal egy része nem töltődött be.",
+  refreshFailed: "Nem sikerült frissíteni a nézetet. Lehet, hogy elavult, amit látsz.",
+  ownerOnly: "Ezt csak egy tulajdonos nyithatja meg. Ha szükséged van rá, kérd meg valamelyiküket.",
   loading: "Betöltés…",
   refreshing: "Oldal újratöltése…",
   back: "Vissza",

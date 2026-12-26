@@ -82,6 +82,27 @@ export const passwords: Translated = {
     not_found: "See on juba eemaldatud.",
     failed: "Salvestamine ei õnnestunud. Proovi uuesti.",
   },
+  signIns: {
+    title: "Sisse logitud",
+    note: "Veebilehed, kuhu {{name}} on oma brauseris sisse logitud. Siin väljalogimine ei lõpeta sisselogimisi mujal ja konto jääb alles. Nende lõpetamiseks kasuta veebilehe enda seadeid.",
+    empty:
+      "Veebilehti veel pole. Siia ilmub üks, kui {{name}} logib sisse salvestatud andmetega või kui logid tema eest sisse tema arvutis.",
+    loadError: "Ei õnnestunud lugeda, kuhu Bot on sisse logitud.",
+    by: {
+      login: "Alates {{day}}, salvestatud andmetega",
+      person: "Alates {{day}}, logis sisse inimene tema arvutis",
+    },
+    waiting: "Veel välja logimata. See juhtub enne, kui Bot järgmisena lehe avab.",
+    signOut: "Logi välja",
+    signOutOf: "Logi välja: {{site}}",
+    ask: "Väljalogimist ei saa tagasi võtta. Bot peab selle lehe kasutamiseks uuesti sisse logima.",
+    along: "Koos sellega lähevad: {{sites}}.",
+    alongMore_one: "Koos sellega lähevad: {{sites}} ja veel {{count}}.",
+    alongMore_other: "Koos sellega lähevad: {{sites}} ja veel {{count}}.",
+    ended: "Välja logitud: {{site}}.",
+    willEnd: "Veel pole välja logitud: {{site}}. See juhtub enne, kui Bot järgmisena lehe avab.",
+    failed: "Väljalogimine ei õnnestunud. Proovi uuesti.",
+  },
   keys: {
     title: "Võtmed",
     note: "Siin on ühenduste ja teenuste võtmed, mida {{name}} kasutab, ning võtmed, mille lisad ise tema käskude jaoks. Novogent ei näita kunagi võtme väärtust.",

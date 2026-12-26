@@ -12,7 +12,7 @@ export const accounts: Translated = {
   defaultTitle: "Modeli chaguomsingi",
   defaultNone: "Bado hakuna",
   defaultFooter:
-    "{{name}} hutumia modeli hii. Bot wapya kwenye kompyuta hii pia huanza nayo. Kila Bot anaweza kubadilishiwa modeli kwenye ukurasa wake.",
+    "{{name}} hutumia modeli hii. Bot wapya kwenye kompyuta hii pia huanza nayo, na Bot asiye na modeli yake wala ya timu yake huifuata. Kila Bot anaweza kubadilishiwa modeli kwenye ukurasa wake.",
   pickTitle: "Modeli chaguomsingi",
   cancel: "Ghairi",
   saved: "{{model}} sasa ndiyo modeli chaguomsingi",
@@ -37,6 +37,8 @@ export const accounts: Translated = {
     action: "Ingia tena",
     row: "Muda wa kuingia wa {{account}} umekwisha",
     rowAnonymous: "Muda wa kuingia umekwisha",
+    until: "Umeingia hadi {{date}}",
+    soon: "Muda wa kuingia huku unakwisha {{date}}. Ingia tena kabla ya hapo, ili Bot yeyote asilazimike kusimama.",
     card: "Muda wa kuingia kwenye {{service}} umekwisha. {{name}} hawezi kuitumia hadi mtu aingie tena.",
     sheet:
       "Muda wa kuingia wa {{account}} umekwisha. Bot hawawezi kutumia {{name}} hadi mtu aingie tena.",

@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Memuat Bot…",
   unread: "pesan baru",
+  markUnread: "Tandai belum dibaca",
+  unreadFailed: "Gagal menandai belum dibaca. Coba lagi.",
+  markedUnread: "ditandai belum dibaca",
   more: "Opsi lain untuk {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -28,6 +31,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} asisten sedang bekerja…",
     empty: "Belum ada pesan",
     unreachable: "Tidak bisa terhubung ke Bot ini",
+    failed: "Balasan terakhir tidak selesai",
+    carriesOn: "Mencapai batas, lanjut pukul {{time}}",
   },
   doing: {
     web: "Mencari di web…",
@@ -55,6 +60,10 @@ export const roster: Translated = {
     groupNamed: "Menulis di grup “{{title}}”…",
     chat: "Sedang chat di aplikasi lain…",
     chatOn: "Sedang chat di {{app}}…",
+    topic: "Bekerja di sebuah topik…",
+    topicNamed: "Bekerja di topik “{{title}}”…",
+    topicWaits: "Menunggu Anda di sebuah topik",
+    topicWaitsNamed: "Menunggu Anda di topik “{{title}}”",
     waitingThere: "Menunggu jawaban di sana",
   },
   app: {
@@ -106,6 +115,8 @@ export const roster: Translated = {
     failed: "Gagal menyimpan pilihan. Coba lagi.",
   },
   menu: {
+    pin: "Sematkan",
+    unpin: "Lepas sematan",
     home: "Buka di beranda saya",
     leaveHome: "Jangan buka di beranda saya",
     edit: "Edit",
@@ -130,6 +141,8 @@ export const roster: Translated = {
       "Pilih Bot di sebelah kiri, atau tulis pekerjaannya di sini dan {{name}} akan membagikannya.",
     yours: "Apa yang perlu dikerjakan {{name}}?",
     writeHere: "Pilih Bot lain di sebelah kiri, atau tulis ke {{name}} di sini.",
+    giveWorkAlone: "Tulis pekerjaannya di sini dan {{name}} membagikannya.",
+    writeAlone: "Tulis ke {{name}} di sini.",
     placeholder: "Beri {{name}} tugas atau pertanyaan…",
     waiting: "Menunggu Anda",
     openForYou: "Buka Untuk Anda",

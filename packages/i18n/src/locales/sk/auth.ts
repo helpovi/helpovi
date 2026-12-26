@@ -8,6 +8,12 @@ export const auth: Translated = {
   ownerTitle: "Nastavte Novogent",
   ownerIntro:
     "Okrem vás tu zatiaľ nikto nie je. Tento pracovný priestor môžete spravovať a pozývať doň ďalších.",
+  dataMissing:
+    "Ak v tomto Novogente už firma bola, zastavte sa: jej údaje nie sú pripojené k tomuto serveru.",
+  dataMissingCheck:
+    "Potom tu nevytvárajte účet. Pripojte zväzok alebo priečinok s firmou znova do /opt/data a reštartujte Novogent. Firma sa vráti v pôvodnom stave. Ak ide o nový Novogent, pokračujte nižšie.",
+  dataLost:
+    "Tento server si neuchováva údaje. Po aktualizácii alebo výmene servera sa všetko v ňom stratí. Pred vytvorením účtu pripojte do /opt/data pomenovaný zväzok alebo priečinok.",
   ownerCode: "Inštalačný kód",
   ownerCodeHint: "Kód z konca inštalácie alebo NOVOGENT_OWNER_CODE, ak Novogent beží v kontajneri.",
   ownerCodeMissing: "Zadajte inštalačný kód",
@@ -31,5 +37,19 @@ export const auth: Translated = {
   createAccountWithPassword: "Vytvoriť účet s heslom",
   usePasswordInstead: "Použiť radšej heslo",
   usePasskeyInstead: "Použiť radšej prístupový kľúč",
+  code: {
+    title: "Zadajte kód",
+    body: "Otvorte svoju overovaciu aplikáciu a zadajte šesť číslic, ktoré ukazuje pre tento pracovný priestor.",
+    label: "Šesťmiestny kód",
+    backupTitle: "Zadajte záložný kód",
+    backupBody:
+      "Použite niektorý z kódov, ktoré ste si uložili pri zapnutí aplikácie. Každý funguje raz.",
+    backupLabel: "Záložný kód",
+    useBackup: "Použiť záložný kód",
+    useApp: "Použiť overovaciu aplikáciu",
+    trust: "V tomto zariadení 30 dní nežiadať kód",
+    submit: "Pokračovať",
+    checking: "Kontroluje sa…",
+  },
   passkeyNotHere: "Na tejto adrese prístupové kľúče nefungujú, preto bude mať tento účet heslo.",
 };

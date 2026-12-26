@@ -2,6 +2,20 @@
   "title": "Financie",
   "promise": "Má prehľad, kto komu dlhuje a dokedy",
   "purpose": "Faktúry, platby a hotovosť",
+  "starters": {
+    "owed": {
+      "label": "Kto nám dlhuje peniaze?",
+      "message": "Vypíš všetky faktúry, na ktoré ešte čakáme: klienta, sumu, dátum splatnosti a koľko dní mešká. Potom mi povedz, ktoré tri riešiť najprv."
+    },
+    "invoice": {
+      "label": "Pripraviť koncept faktúry",
+      "message": "Priprav koncept faktúry z toho, čo ti poviem. Klient, práca a suma:"
+    },
+    "cash": {
+      "label": "Skontrolovať peniaze na 30 dní",
+      "message": "Ukáž, čo príde a čo odíde v najbližších 30 dňoch, pomenuj týždne, ktoré vyzerajú napäto, a povedz, čo by si s nimi urobil."
+    }
+  },
   "keeps": {
     "invoices": "Vystavené faktúry a koľko zákazníci ešte dlhujú, v records/invoices",
     "bills": "Prijaté faktúry a ich splatnosť, v records/bills",

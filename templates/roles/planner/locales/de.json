@@ -2,6 +2,20 @@
   "title": "Planung",
   "promise": "Macht aus einer vollen Woche einen Plan",
   "purpose": "Pläne, Termine und To-dos",
+  "starters": {
+    "week": {
+      "label": "Meine Woche planen",
+      "message": "Plane meine Woche nach dem, was ich dir sage, mit einer Zeit für jede Sache und Platz für Unvorhergesehenes. Was ich tun muss und bis wann:"
+    },
+    "steps": {
+      "label": "Große Aufgabe in Schritte teilen",
+      "message": "Teile diese Aufgabe in Schritte, die ich jeweils an einem Tag oder weniger schaffe, der Reihe nach, mit Datum. Die Aufgabe und bis wann sie erledigt sein muss:"
+    },
+    "calendar": {
+      "label": "In meinen Kalender sehen",
+      "message": "Lies meinen Kalender für die nächsten sieben Tage. Sag mir, was sich überschneidet, worauf ich mich vorbereiten muss und wo ich Zeit zum Arbeiten habe. Ändere nichts und sende nichts."
+    }
+  },
   "keeps": {
     "week": "Der Wochenplan, in plans/"
   },

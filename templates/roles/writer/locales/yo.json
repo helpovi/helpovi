@@ -2,8 +2,22 @@
   "title": "Òǹkọ̀wé",
   "promise": "Ó ń sọ èrò tí kò tíì tò di ọ̀rọ̀ tó yéni",
   "purpose": "Ìwé kíkọ àti àtúnṣe",
+  "starters": {
+    "draft": {
+      "label": "Kọ àkọpamọ́ àkọ́kọ́",
+      "message": "Kọ àkọpamọ́ àkọ́kọ́ láti inú àkíyèsí yìí. Ẹni tó máa kà á, bó ṣe yẹ kó gùn tó àti àkíyèsí náà:"
+    },
+    "edit": {
+      "label": "Jẹ́ kí ọ̀rọ̀ kan túbọ̀ yéni",
+      "message": "Jẹ́ kí ọ̀rọ̀ yìí túbọ̀ yéni, kó sì kúrú sí i, láìyí ohun tó sọ padà, lẹ́yìn náà kọ ohun tí o yí padà:"
+    },
+    "titles": {
+      "label": "Fún mi ní àkọlé 10",
+      "message": "Fún mi ní àkọlé 10 fún èyí, láti orí èyí tó rọrùn dé èyí tó ń fa ojú mọ́ra, kí o sì sọ èyí tí ìwọ ì bá lò:"
+    }
+  },
   "keeps": {
-    "voice": "Ọ̀nà ìsọ̀rọ̀ ilé-iṣẹ́ àti àwọn ìwé rẹ̀, nínú writing/"
+    "voice": "Ohùn ilé-iṣẹ́ náà nínú company/brand.md, àti àwọn ọ̀rọ̀ rẹ̀ nínú writing/"
   },
   "firstTask": "Ṣàlàyé ọ̀nà ìsọ̀rọ̀ wa látinú ohun tí a ti kọ"
 }

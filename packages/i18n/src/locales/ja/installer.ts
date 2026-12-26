@@ -125,6 +125,8 @@ export const installer: Translated = {
     root: "rootで実行中です。ボットには通常のユーザーアカウントのほうが安全です。",
     tools: "見つかったもの: {{tools}}",
     hermesNone: "このコンピューターにHermesはありません",
+    hermesWsl:
+      "このコンピューターのLinux（WSL）にHermesがインストールされています: {{path}}。NovogentにはWindows上のHermesが必要です。エージェントを移すには、Linuxでhermes backupを実行し、WindowsにHermesをインストールしてから、作成されたファイルを使ってhermes importを実行してください。",
     hermesBroken: "起動できません: {{error}}",
     hermesMethod: "{{method}}で{{dir}}にインストール済み",
     hermesOld: "Novogentが対応する最も古いHermes {{min}}より前のバージョンです",
@@ -153,6 +155,14 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}}は{{min}}より古いバージョンです。どうしますか？",
     update: "このHermesをアップデート",
     install: "公式インストーラーで新しいHermesをインストール",
+    folder: "別のフォルダにあります",
+    folderQuestion: "Hermesはどのフォルダにありますか？",
+    folderEmpty:
+      "このフォルダにHermesはありません。Hermesのconfig.yamlがあるフォルダを選んでください。",
+    folderTaken:
+      "このフォルダは、このコンピューターにインストールされたNovogentのものです。別のフォルダを選んでください。",
+    folderNoProgram:
+      "このフォルダにはHermesのエージェントはありますが、実行するプログラムがありません。別のフォルダを選んでください。このエージェントを残すには、いったんキャンセルして最初からやり直し、新しいHermesをインストールして、ボットの保存先を聞かれたらこのフォルダを指定してください。",
     stop: "ここで停止",
     stopHint: "自分でHermesをインストールしてから、もう一度実行",
     missingQuestion:
@@ -169,6 +179,11 @@ export const installer: Translated = {
     updateFailed: "Hermesのアップデートがコード{{code}}で終了しました。",
     installing: "Hermesのインストーラーを実行中（{{url}}）",
     installFailed: "Hermesのインストーラーがコード{{code}}で終了しました。",
+    installerChanged:
+      "ダウンロードしたHermesのインストーラーがNovogentの想定と異なります（{{url}}）。何も実行していません。",
+    installerUnreachable:
+      "Hermesのインストーラーをダウンロードできませんでした（{{url}}）。何も実行していません。このコンピューターのインターネット接続を確認してください。",
+    retry: "再試行",
     installed: "Hermesをインストールしました",
     notSettled:
       "インストールとアップデートをしても、Novogentで使えるHermesがありません。novogent doctorで確認してください。",
@@ -185,6 +200,7 @@ export const installer: Translated = {
     existing: "今使っているHermes",
     existingHint_other: "{{path}}。{{count}}体のエージェントがボットになります",
     existingNew: "{{path}}（新しく作成）",
+    folder: "別のフォルダのHermes内",
     sharedGateway:
       "今使っているHermesのゲートウェイが動作中です。Novogentも同じゲートウェイを使います。",
   },
@@ -540,6 +556,8 @@ export const installer: Translated = {
       off: "バックアップの復旧キーがまだありません。",
       notInstalled: "ここにはNovogentがインストールされていません。",
       busy: "別のバックアップか復元が実行中です。",
+      changed:
+        "バックアップの作成中にボットが作業していました。作業が終わってから、もう一度お試しください。",
       hermes: "Hermesをバックアップできませんでした。",
       database: "Novogentのデータベースを読み込めませんでした。",
       archive: "バックアップファイルを書き込めませんでした。ディスクの空き容量を確認してください。",
@@ -551,6 +569,10 @@ export const installer: Translated = {
       "Honchoが起動していなかったため、このバックアップにはメモリのデータベースが入っていません。",
     missingHermesFiles:
       "Hermesのファイルの一部は含まれていません。残りはすべてバックアップに入っています。",
+    missingMemoryElsewhere:
+      "メモリのデータベースはこのバックアップに含まれていません。そのサービスはNovogentとは別に動いています。動いている場所でバックアップしてください。",
+    otherUser:
+      "このコマンドはNovogentを実行するユーザーで実行してください。そうしないと、Novogentが読めないファイルが残ります。コンテナでは、docker execまたはdocker compose execの直後に--user hermesを追加してください。",
     folderFailed: "バックアップ用のフォルダにコピーできませんでした。",
     s3Failed: "ストレージにアップロードできませんでした。",
   },
@@ -564,6 +586,13 @@ export const installer: Translated = {
     opened: "バックアップを開きました（作成日: {{date}}）",
     wrongKey: "この復旧キーではバックアップを開けません。",
     notABackup: "このファイルはNovogentのバックアップではないか、壊れています。",
+    otherVersion:
+      "このバックアップは別のバージョンのNovogentまたはHermesで作成されたため、何も変更していません。作成したバージョンで復元してから、アップデートしてください。",
+    otherAccess:
+      "このNovogentにはすでにアカウントがあり、バックアップ内のものと異なるため、何も変更していません。誰かがアカウントを作成する前に、新しい空のNovogentに復元してください。",
+    nextStart:
+      "バックアップを確認し、準備できました。Novogentは今停止し、コンテナが再び起動するときに反映します。1分たっても自動で起動しない場合は、コンテナを起動してください。復元の完了はログに表示されます。",
+    nextStartUndo: "あとで元に戻すには、同じ復旧キーを使って{{file}}を復元してください。",
     summaryTitle: "バックアップの内容",
     summary: "作成日: {{date}}、Novogent {{novogent}}、Hermes {{hermes}}。",
     summaryMemory: "メモリのデータベースも入っています。",
@@ -592,6 +621,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "このバージョンでは、ワークスペースのボットIDを読み取れません。前のバージョンに戻すときは、当時のデータベースと作業フォルダも一緒に復元してください。",
+    newerData:
+      "何も変更していません。現在のバージョンがデータベースを変更したため、以前のバージョンでは開けません。",
+    savedData:
+      "そのアップデート前のデータベースは{{saved}}にあります。戻すには、novogent stopを実行し、{{file}}と、その横にある-wal、-shm、-journalで終わるファイルを別のフォルダに移動して、保存されたデータベースを{{file}}にコピーし、もう一度novogent rollbackを実行してください。アップデート以降にNovogentに記録した内容は失われます。",
     none: "戻せる前のバージョンがありません。",
     done: "{{folder}}に戻しました。",
   },

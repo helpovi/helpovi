@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Reyna aftur",
+  copyFailed: "Ekki tókst að afrita. Veldu textann og afritaðu hann.",
   loadFailed: "Hluti síðunnar hlóðst ekki.",
+  refreshFailed: "Ekki tókst að endurnýja. Það sem þú sérð gæti verið úrelt.",
+  ownerOnly: "Aðeins eigandi getur opnað þetta. Biddu eiganda ef þú þarft það.",
   loading: "Hleður…",
   refreshing: "Hleður síðuna aftur…",
   back: "Til baka",

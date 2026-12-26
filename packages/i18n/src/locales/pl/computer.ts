@@ -169,7 +169,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Kontener Dockera",
-        hint: "Polecenia działają we własnym kontenerze z trwałym folderem roboczym. Nie mają dostępu do serwera.",
+        hint: "Polecenia działają we własnym kontenerze z trwałym folderem roboczym. Kroki w jego przeglądarce nadal działają na serwerze.",
       },
       modal: {
         label: "Sandbox w chmurze Modal",

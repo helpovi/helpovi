@@ -60,6 +60,11 @@ export const apps: Translated = {
     title: "Versioonid",
     pick: "Rakenduse {{app}} versioonid",
     newest: "Uusim, {{when}}",
+    newer:
+      "Valmis on uus versioon. See leht ei salvesta enam midagi ja uue versiooni avamisel läheb sinu kirjutatu kaduma. Kopeeri see enne, kui vajad seda.",
+    openNewer: "Ava uus versioon",
+    changed: "Rakendusel {{app}} on uus versioon.",
+    undo: "Võta tagasi",
     earlier: "Varasem versioon. See näitab praeguseid kirjeid ega muuda midagi.",
     restore: "Taasta see versioon",
     showNewest: "Näita uusimat",
@@ -136,6 +141,7 @@ export const apps: Translated = {
     noBackend: "Puudub",
   },
   problems: {
+    loadError: "Rakenduses tekkinud vea kirjeldust ei õnnestunud laadida.",
     title: "Mis läks valesti",
     none: "Selles versioonis pole midagi valesti läinud.",
     error_one: "Lehel tekkis viga ühe korra, {{when}}",

@@ -123,6 +123,8 @@ export const installer: Translated = {
     root: "Darbojas ar root tiesībām. Botiem drošāks ir parasts lietotāja konts.",
     tools: "Atrasts: {{tools}}",
     hermesNone: "Šajā datorā nav Hermes",
+    hermesWsl:
+      "Hermes ir instalēts Linux vidē šajā datorā (WSL): {{path}}. Novogent vajag Hermes pašā Windows. Lai pārnestu tā aģentus, palaidiet Linux vidē hermes backup, un, kad Hermes būs instalēts Windows, palaidiet tur hermes import ar izveidoto failu.",
     hermesBroken: "nedarbojas: {{error}}",
     hermesMethod: "instalēts ar {{method}} mapē {{dir}}",
     hermesOld: "vecāks par {{min}}, vecāko versiju, ar kuru darbojas Novogent",
@@ -154,6 +156,12 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} ir vecāks par {{min}}. Ko darīt?",
     update: "Atjaunināt šo Hermes",
     install: "Instalēt jaunu Hermes ar tā oficiālo instalētāju",
+    folder: "Tas ir citā mapē",
+    folderQuestion: "Kurā mapē ir jūsu Hermes?",
+    folderEmpty: "Šajā mapē nav Hermes. Izvēlieties to, kurā ir Hermes config.yaml.",
+    folderTaken: "Šī mape pieder Novogent, kas instalēts šajā datorā. Izvēlieties citu mapi.",
+    folderNoProgram:
+      "Šajā mapē ir Hermes aģenti, bet nav programmas, kas tos darbina. Izvēlieties citu mapi. Lai šos aģentus paturētu, atceliet, sāciet no jauna, instalējiet jaunu Hermes un, kad jautās, kur dzīvo Boti, nosauciet šo mapi.",
     stop: "Apturēt šeit",
     stopHint: "Instalējiet Hermes un pēc tam mēģiniet vēlreiz",
     missingQuestion: "Šajā datorā nav Hermes, ko Novogent varētu izmantot. Vai instalēt to tagad?",
@@ -168,6 +176,11 @@ export const installer: Translated = {
     updateFailed: "Hermes atjaunināšana beidzās ar kodu {{code}}.",
     installing: "Darbojas Hermes instalētājs ({{url}})",
     installFailed: "Hermes instalētājs beidza darbu ar kodu {{code}}.",
+    installerChanged:
+      "Lejupielādētais Hermes instalētājs nav tāds, kādu Novogent gaida ({{url}}). Nekas netika palaists.",
+    installerUnreachable:
+      "Neizdevās lejupielādēt Hermes instalētāju ({{url}}). Nekas netika palaists. Pārbaudiet šī datora interneta savienojumu.",
+    retry: "Mēģināt vēlreiz",
     installed: "Hermes instalēts",
     notSettled:
       "Arī pēc instalēšanas un atjaunināšanas nav Hermes, ko Novogent varētu izmantot. Palaidiet novogent doctor.",
@@ -186,6 +199,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}; tajā ir {{count}} aģents, kas kļūs par Botu",
     existingHint_other: "{{path}}; tajā ir {{count}} aģenti, kas kļūs par Botiem",
     existingNew: "{{path}}, tiks izveidota tagad",
+    folder: "Hermes citā mapē",
     sharedGateway: "Jūsu Hermes vārteja jau darbojas; to izmantos arī Novogent.",
   },
   workspace: {
@@ -546,6 +560,7 @@ export const installer: Translated = {
       off: "Rezerves kopijām vēl nav atkopšanas atslēgas.",
       notInstalled: "Šeit Novogent nav instalēts.",
       busy: "Jau tiek veidota cita rezerves kopija vai atjaunoti dati.",
+      changed: "Rezerves kopijas veidošanas laikā Boti strādāja. Mēģiniet vēlreiz, kad tie beigs.",
       hermes: "Hermes neizdevās izveidot savu rezerves kopiju.",
       database: "Neizdevās nolasīt Novogent datubāzi.",
       archive: "Neizdevās ierakstīt rezerves kopijas failu. Pārbaudiet, vai diskā pietiek vietas.",
@@ -555,6 +570,10 @@ export const installer: Translated = {
       "Šajā rezerves kopijā trūkst vienas vai vairāku Hermes instalāciju datu. Pārbaudiet to savienojumus (Iestatījumi > Serveris) un izveidojiet rezerves kopiju vēlreiz.",
     missingMemory: "Šajā rezerves kopijā nav atmiņas datubāzes, jo Honcho nedarbojās.",
     missingHermesFiles: "Dažus savus failus Hermes neiekļāva; pārējie ir rezerves kopijā.",
+    missingMemoryElsewhere:
+      "Atmiņas datubāze šajā kopijā nav iekļauta, jo tās pakalpojums darbojas atsevišķi no Novogent. Izveidojiet tās rezerves kopiju tur, kur tā darbojas.",
+    otherUser:
+      "Šī komanda jāizpilda ar to lietotāju, ar kuru darbojas Novogent, citādi paliek faili, ko Novogent nevar nolasīt. Konteinerā uzreiz pēc docker exec vai docker compose exec pievienojiet --user hermes.",
     folderFailed: "Neizdevās nokopēt uz rezerves kopiju mapi.",
     s3Failed: "Neizdevās augšupielādēt krātuvē.",
   },
@@ -568,6 +587,13 @@ export const installer: Translated = {
     opened: "Rezerves kopija atvērta (izveidota: {{date}})",
     wrongKey: "Ar šo atkopšanas atslēgu rezerves kopiju nevar atvērt.",
     notABackup: "Šis fails nav Novogent rezerves kopija vai ir bojāts.",
+    otherVersion:
+      "Šo rezerves kopiju izveidoja cita Novogent vai Hermes versija, tāpēc nekas netika mainīts. Atjaunojiet to ar versiju, kas to izveidoja, un pēc tam atjauniniet.",
+    otherAccess:
+      "Šajā Novogent jau ir konti, un tie atšķiras no rezerves kopijā esošajiem, tāpēc nekas netika mainīts. Atjaunojiet kopiju jaunā, tukšā Novogent, pirms tur kāds izveido kontu.",
+    nextStart:
+      "Rezerves kopija ir pārbaudīta un gatava. Novogent tagad apstājas un ieliks to vietā, kad konteiners atkal startēs. Ja konteiners minūtes laikā nestartē pats, startējiet to. Tā žurnālā redzēsiet, kad atjaunošana pabeigta.",
+    nextStartUndo: "Lai to vēlāk atsauktu, atjaunojiet {{file}} ar to pašu atkopšanas atslēgu.",
     summaryTitle: "Rezerves kopijā",
     summary: "Izveidota: {{date}}, ar Novogent {{novogent}} un Hermes {{hermes}}.",
     summaryMemory: "Atmiņas datubāze tajā ir.",
@@ -597,6 +623,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Šī versija nevar nolasīt darbvietas Botu ID. Atjaunojiet agrāko versiju kopā ar tās datubāzi un darba mapēm.",
+    newerData:
+      "Nekas netika mainīts. Pašreizējā versija ir mainījusi datubāzi, tāpēc agrākā versija to nevar atvērt.",
+    savedData:
+      "Datubāze, kāda tā bija pirms šīs atjaunināšanas, ir šeit: {{saved}}. Lai pie tās atgrieztos, palaidiet novogent stop, pārvietojiet {{file}} un blakus esošos failus, kas beidzas ar -wal, -shm un -journal, uz citu mapi, nokopējiet saglabāto datubāzi uz {{file}} un palaidiet novogent rollback vēlreiz. Tad Novogent pazudīs tas, kas pierakstīts kopš atjaunināšanas.",
     none: "Nav agrākas versijas, pie kuras atgriezties.",
     done: "Atkal darbojas {{folder}}.",
   },

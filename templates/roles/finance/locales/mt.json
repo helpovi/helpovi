@@ -2,6 +2,20 @@
   "title": "Finanzi",
   "promise": "Jaf min għandu jagħti lil min, u meta",
   "purpose": "Fatturi, ħlasijiet u flus",
+  "starters": {
+    "owed": {
+      "label": "Min għad irid iħallasna?",
+      "message": "Elenka kull fattura li għadna nistennew: il-klijent, l-ammont, l-iskadenza u kemm ilha tard ġranet. Imbagħad għidli liema tlieta għandna nfittxu l-ewwel."
+    },
+    "invoice": {
+      "label": "Ħejji abbozz ta’ fattura",
+      "message": "Ħejji abbozz ta’ fattura minn dak li ngħidlek. Il-klijent, ix-xogħol u l-ammont:"
+    },
+    "cash": {
+      "label": "Ara l-flus tat-30 ġurnata li ġejjin",
+      "message": "Uri x’jidħol u x’joħroġ fit-30 ġurnata li ġejjin, semmi l-ġimgħat li jidhru ssikkati u għid x’kont tagħmel dwarhom."
+    }
+  },
   "keeps": {
     "invoices": "Il-fatturi u dak li għad iridu jħallsu l-klijenti, f’records/invoices",
     "bills": "Il-fatturi li rridu nħallsu u l-iskadenzi tagħhom, f’records/bills",

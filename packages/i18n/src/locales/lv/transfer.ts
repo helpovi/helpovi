@@ -1,8 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Pārcelšana un nodošana",
-  intro: "Pārceliet šo darbvietu uz citu Novogent instalāciju vai nododiet to kādam citam.",
+  title: "Pārcelt darbvietu",
+  intro: "Pārnesiet iestatījumus un Botus uz citu Novogent vai atnesiet tos no tāda.",
   settings: {
     title: "Darbvietas iestatījumi",
     explain:
@@ -12,7 +12,7 @@ export const transfer: Translated = {
     exportFailed: "Neizdevās eksportēt iestatījumus. Mēģiniet vēlreiz.",
     import: "Importēt iestatījumus",
     importing: "Importē…",
-    ownerOnly: "Iestatījumus importē tikai īpašnieks.",
+    ownerOnly: "Tikai īpašnieks var iznest iestatījumus un Botus no šīs darbvietas vai tos ienest.",
     notSettings: "Tas nav Novogent iestatījumu fails.",
     tooLong: "Darbības politika šajā failā ir pārāk gara, lai to iekļautu Botu norādījumos.",
     unreachable:
@@ -50,19 +50,6 @@ export const transfer: Translated = {
     export: "Eksportēt",
     exportFailed: "Neizdevās eksportēt Botu {{name}}. Mēģiniet vēlreiz.",
     import: "Importēt Bota failu",
-  },
-  owner: {
-    title: "Īpašnieki",
-    you: "Jūs esat šīs instalācijas īpašnieks: uzaicināt cilvēkus, maināt politiku un budžetus un atbildat uz Botu jautājumiem īpašniekiem.",
-    member:
-      "Īpašnieki uzaicina cilvēkus, maina politiku un budžetus un atbild uz Botu jautājumiem īpašniekiem.",
-    unknown: "Pašlaik nevar ielādēt īpašniekus.",
-    nobody: "Vispirms kādu uzaiciniet: par īpašnieku var kļūt tikai cilvēks, kuram ir konts.",
-    switch: "{{name}} ir īpašnieks",
-    last: "Instalācijai vajadzīgs vismaz viens īpašnieks.",
-    made: "{{name}} tagad ir īpašnieks.",
-    removed: "{{name}} tagad ir dalībnieks.",
-    failed: "Neizdevās to mainīt. Mēģiniet vēlreiz.",
   },
   webhooks: {
     title: "Atjaunojamie webhook",

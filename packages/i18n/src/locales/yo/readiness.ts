@@ -12,7 +12,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} ló kù láti ṣe",
   onboarding: {
     title: "Ìṣètò pẹ̀lú {{main}}",
-    footer: "Bí o ṣe ń bá {{main}} ṣiṣẹ́, á máa mú ìgbésẹ̀ wá lọ́kọ̀ọ̀kan.",
+    footer: "{{main}} máa mú ọ̀kọ̀ọ̀kan wá nígbà tó bá ṣe pàtàkì, bí ẹ ṣe ń ṣiṣẹ́ pọ̀.",
     steps: {
       preferences: "Bí àwọn Bot á ṣe máa ṣiṣẹ́ fún ọ",
       firstWork: "Iṣẹ́ gidi àkọ́kọ́",
@@ -27,7 +27,7 @@ export const readiness: Translated = {
     continue: "Tẹ̀síwájú nínú ìtàkùrọ̀sọ",
     start: "Bẹ̀rẹ̀ ìṣètò nínú ìtàkùrọ̀sọ",
     again: "Tún ìṣètò bẹ̀rẹ̀",
-    startLine: "{{main}} máa dábàá ààtò tó bá ọ mu, á sì máa mú ìgbésẹ̀ yòókù wá lọ́kọ̀ọ̀kan.",
+    startLine: "{{main}} máa fi iṣẹ́ kan fún ọ bẹ̀rẹ̀, á sì mú èyí tó kù wá nígbà tó bá ṣe pàtàkì.",
     draft: "Jẹ́ ká tẹ̀síwájú nínú ìṣètò Novogent.",
     failed: "Ìṣètò náà kò yí padà. Tún gbìyànjú.",
   },
@@ -73,6 +73,7 @@ export const readiness: Translated = {
     toolsReady: "Gbogbo irinṣẹ́ tó wà ní títàn ń ṣiṣẹ́.",
     toolsWaiting_other: "Irinṣẹ́ {{count}} tó wà ní títàn ṣì nílò ìṣètò.",
     memoryOn: "Ó wà ní títàn fún gbogbo Bot.",
+    memorySilent: "Ó wà ní títàn, àmọ́ kò dáhùn. Àwọn Bot ń tẹ̀síwájú láìsí rẹ̀.",
     memoryHere: "Pípa. Sáfà yìí lè lò ó nínú Docker.",
     memoryDocker: "Pípa. Docker kò ṣiṣẹ́ níbí, nítorí náà ó máa so mọ́ olùpèsè ìrántí níbòmíràn.",
     memoryOutside: "Pípa. Sáfà yìí máa ń so mọ́ olùpèsè ìrántí tó wà níbòmíràn.",
@@ -88,6 +89,8 @@ export const readiness: Translated = {
     backupsNotYet: "Títàn. Kò tíì ṣe ẹ̀dà ìpamọ́ kankan.",
     backupsFailed: "Ẹ̀dà ìpamọ́ tó kẹ́yìn kùnà.",
     backupsOnlyHere: "Orí kọ̀ǹpútà yìí nìkan ni gbogbo ẹ̀dà wà.",
+    backupsSameVolume:
+      "Gbogbo ẹ̀dà wà nínú volume container náà fúnra rẹ̀, wọ́n á sì bá a lọ tó bá sọnù.",
     backupsCopyFailed: "Ẹ̀dà tó kẹ́yìn kò dé ibòmíràn.",
     backupsUnavailable: "Sáfà yìí kò lè ṣe ẹ̀dà ìpamọ́.",
     phoneReady_other: "Olùdarí kan ń rí i gbà lórí ẹ̀rọ {{count}}.",
@@ -97,6 +100,8 @@ export const readiness: Translated = {
     hermesCurrent: "Ó ti dójú ìwọ̀n.",
     hermesUpdate: "Ẹ̀yà tuntun ti jáde.",
     hermesUpdating: "Ìmúdójúìwọ̀n ń lọ lọ́wọ́.",
+    hermesOutlived:
+      "Ó ti dójú ìwọ̀n, àmọ́ ẹ̀yà àtijọ́ ṣì ń ṣiṣẹ́. Ó máa tún bẹ̀rẹ̀ tí kò bá sí Bot tó ń ṣiṣẹ́.",
     hermesUpdateElsewhere: "Ẹ̀yà tuntun ti jáde; ibi tí Hermes ti ń ṣiṣẹ́ ló máa mú un dójú ìwọ̀n.",
     hermesUntested: "Ó ti dójú ìwọ̀n fún Novogent yìí. Ẹ̀yà tuntun ti jáde, àmọ́ a kò tíì dán an wò.",
     hermesAffects: "Ẹ̀yà tó wà lórí ẹ̀rọ ń ba àwọn apá kan Novogent jẹ́.",

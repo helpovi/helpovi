@@ -72,6 +72,8 @@ export const messaging: Translated = {
     home: "Ìtàkùrọ̀sọ àbájáde",
     homeNote: "Ibí ni Hermes ń fi àbájáde iṣẹ́ déédéé ránṣẹ́ sí.",
     guide: "Ìtọ́ni ìṣètò {{platform}}",
+    dropsAllMail:
+      "Kò tíì sí ímeèlì tó ń dé ọ̀dọ̀ {{name}}. Kò lè mọ ẹni tí ímeèlì kan ti wá ní tòótọ́ títí á fi rí mélòó kan. Fi ímeèlì 3, ó kéré tán, ránṣẹ́ sí i láti ọ̀dọ̀ olùpèsè ímeèlì 2 tó yàtọ̀, kí o sì tẹ “Ṣàyẹ̀wò”. Tí ọ̀rọ̀ yìí bá ṣì wà níbí, kọ “{{setting}}” ní Ààtò bí ìtọ́ni ìṣètò náà ṣe sọ.",
     settings: "Ààtò",
     settingsNote:
       "Bot yìí nìkan ni Hermes ń tọ́jú ìwọ̀nyí fún. Kọ́kọ́rọ́ tó bá ti wọ ìpamọ́ kò ní hàn mọ́.",
@@ -164,6 +166,8 @@ export const messaging: Translated = {
     listed: "Ó ti so pọ̀. Àwọn tí ìṣètò rẹ̀ wà fún nìkan ló lè kọ̀wé sí {{name}}.",
     paired: "Ó ti so pọ̀. Àwọn tí o bá gbà láàyè lè kọ̀wé sí {{name}}.",
     nobody: "Ó ti so pọ̀, àmọ́ ẹnikẹ́ni kò tíì lè kọ̀wé sí i. Gba ẹnì kan láàyè nísàlẹ̀.",
+    senders_unknown:
+      "Ó ti so pọ̀, àmọ́ kò tíì sí ímeèlì tó ń dé ọ̀dọ̀ {{name}}, nítorí kò lè mọ ẹni tí ímeèlì kan ti wá ní tòótọ́. Fi mélòó kan ránṣẹ́ sí i láti ọ̀dọ̀ olùpèsè ímeèlì 2 tó yàtọ̀, kí o sì tún ṣàyẹ̀wò.",
     connected: "Ó ti so pọ̀.",
     off: "Ó wà ní pípa.",
     incomplete: "Ìṣètò náà kò tíì parí.",
@@ -319,6 +323,34 @@ export const messaging: Translated = {
       "Tí o bá gbà á láàyè, {{person}} náà á máa bá {{name}} sọ̀rọ̀. Bot náà kò ní lè lo àkíyèsí rẹ̀ mọ́, kò sì ní lè ṣàwárí nínú ìtàkùrọ̀sọ tó kọjá fún ẹnikẹ́ni.",
     notKeptApart:
       "Ẹnikẹ́ni kò rí àyè gbà. Kọ̀ǹpútà tí {{name}} wà lórí rẹ̀ kò fìdí ààtò tó ń dáàbò bo ìtàkùrọ̀sọ rẹ múlẹ̀. Tún gbìyànjú ní ìṣẹ́jú kan sí i.",
+  },
+  chats: {
+    title: "Ìtàkùrọ̀sọ níbòmíràn",
+    intro:
+      "Ohun tí àwọn èèyàn ń kọ sí {{name}} nínú áàpù ìfọ̀rọ̀ránṣẹ́. Kà á níbí, dáhùn nínú áàpù náà.",
+    empty: "Kò tíì sí ẹni tó kọ̀wé sí {{name}} nínú áàpù ìfọ̀rọ̀ránṣẹ́.",
+    failed:
+      "Àwọn ìtàkùrọ̀sọ náà kò ṣeé ṣí. Rí i dájú pé kọ̀ǹpútà {{name}} wà ní títàn, kí o sì tún gbìyànjú.",
+    search: "Wá nínú àwọn ìtàkùrọ̀sọ yìí",
+    searchFailed:
+      "Kò ṣeé wá nínú àwọn ìtàkùrọ̀sọ náà. Rí i dájú pé kọ̀ǹpútà {{name}} wà ní títàn, kí o sì tún gbìyànjú.",
+    noMatch: "Kò sí ìtàkùrọ̀sọ tó ní ọ̀rọ̀ yìí nínú.",
+    older: "Fi ìtàkùrọ̀sọ àtijọ́ hàn",
+    group: "Ẹgbẹ́ kan lórí {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_other: "ìtàkùrọ̀sọ ìkọ̀kọ̀ {{count}} lórí {{platform}}",
+    closedWhy: "Ẹni tó kọ ọ́ ní àkáǹtì níbí, nítorí náà òun nìkan ló lè kà á.",
+    with: "{{platform}}, pẹ̀lú {{name}}",
+    messages: "Àtẹ̀jíṣẹ́",
+    readFailed:
+      "Ìtàkùrọ̀sọ yìí kò ṣeé ṣí. Rí i dájú pé kọ̀ǹpútà {{name}} wà ní títàn, kí o sì tún gbìyànjú.",
+    gone: "Kò sí nípamọ́ mọ́",
+    goneBody: "Ìtàkùrọ̀sọ yìí ti parẹ́ lórí kọ̀ǹpútà Bot náà.",
+    refused: "O kò ní ìyọ̀ǹda láti ka ìtàkùrọ̀sọ yìí.",
+    answerThere: "Inú {{platform}} ni ìtàkùrọ̀sọ yìí wà. Dáhùn níbẹ̀.",
+    onlyRead: "Inú {{platform}} ni ìtàkùrọ̀sọ yìí wà. Kíkà nìkan ló ṣeé ṣe níbí.",
+    mine: "Ìwọ nìkan lo lè kà á níbí.",
+    open: "Ṣí {{platform}}",
   },
   person: {
     telegram: "Ẹni {{id}} lórí Telegram",

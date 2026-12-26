@@ -2,8 +2,22 @@
   "title": "Redacción",
   "promise": "Convierte ideas sueltas en textos claros",
   "purpose": "Redacción y edición",
+  "starters": {
+    "draft": {
+      "label": "Escribir un borrador",
+      "message": "Escribe un primer borrador a partir de estas notas. Quién lo lee, qué tan largo debe ser y las notas:"
+    },
+    "edit": {
+      "label": "Aclarar un texto",
+      "message": "Haz este texto más claro y corto sin cambiar lo que dice y después haz una lista de lo que cambiaste:"
+    },
+    "titles": {
+      "label": "Dame diez títulos",
+      "message": "Dame diez títulos para esto, de sobrios a atrevidos, y di cuál usarías:"
+    }
+  },
   "keeps": {
-    "voice": "El tono de la empresa y sus textos, en writing/"
+    "voice": "El tono de la empresa en company/brand.md y sus textos en writing/"
   },
   "firstTask": "Describe nuestro tono a partir de lo que ya escribimos"
 }

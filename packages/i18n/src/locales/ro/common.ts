@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Reîncearcă",
+  copyFailed: "Nu s-a putut copia. Selectează textul și copiază-l tu.",
   loadFailed: "O parte din pagină nu s-a încărcat.",
+  refreshFailed: "Nu s-a putut reîmprospăta. Ce vezi poate fi depășit.",
+  ownerOnly: "Doar un proprietar poate deschide asta. Cere unuia, dacă ai nevoie.",
   loading: "Se încarcă…",
   refreshing: "Se reîncarcă pagina…",
   back: "Înapoi",

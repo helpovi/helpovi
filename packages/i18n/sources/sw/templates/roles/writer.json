@@ -2,6 +2,12 @@
   "title": "32616577",
   "promise": "b58f9ac4",
   "purpose": "1292b321",
-  "keeps.voice": "91b00777",
+  "starters.draft.label": "d4f656a0",
+  "starters.draft.message": "6858c5dc",
+  "starters.edit.label": "8132ed29",
+  "starters.edit.message": "e98667a0",
+  "starters.titles.label": "2d5c855b",
+  "starters.titles.message": "6d32875c",
+  "keeps.voice": "0db50915",
   "firstTask": "4d097a06"
 }

@@ -2,13 +2,12 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "Kutsu ihmisiä",
-  title: "Kutsut",
   intro: "Yhdellä kutsulinkillä yksi henkilö voi luoda tilin. Jokainen linkki toimii kerran.",
   label: "Kenelle kutsu on?",
   labelHint: "Valinnainen. Vain sinä näet tämän.",
   bots: "Botit tälle henkilölle",
   botsHint:
-    "Hän näkee vain Botit, jotka avaat tässä. Voit muuttaa valintaa myöhemmin tiimikaaviossa.",
+    "He näkevät vain tässä avaamasi Botit. Kullakin on omat keskustelunsa, eivätkä he näe muiden keskusteluja. ”Yhteiset keskustelut” antaa heidän lukea myös Botin kaikille avoimet aiheet ensimmäisestä viestistä alkaen. Voit muuttaa tätä myöhemmin sivulla ”Tiimikaavio”.",
   newPerson: "Uusi henkilö",
   first: "Avautuu ensin",
   theyChoose: "Hän valitsee itse",
@@ -32,5 +31,4 @@ export const invitations: Translated = {
   expired: "Vanhentunut",
   revoked: "Peruttu",
   revoke: "Peru kutsu",
-  forbidden: "Vain Novogentin asentaja voi kutsua ihmisiä.",
 };

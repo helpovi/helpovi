@@ -2,8 +2,22 @@
   "title": "Penulisan",
   "promise": "Mengubah ide mentah menjadi tulisan yang jelas",
   "purpose": "Menulis dan menyunting",
+  "starters": {
+    "draft": {
+      "label": "Tulis draf pertama",
+      "message": "Tulis draf pertama dari catatan ini. Siapa pembacanya, seberapa panjang, dan catatannya:"
+    },
+    "edit": {
+      "label": "Perjelas sebuah teks",
+      "message": "Buat teks ini lebih jelas dan lebih pendek tanpa mengubah maksudnya, lalu daftar apa yang kamu ubah:"
+    },
+    "titles": {
+      "label": "Beri saya sepuluh judul",
+      "message": "Beri saya sepuluh judul untuk ini, dari yang biasa sampai yang berani, dan katakan mana yang akan kamu pakai:"
+    }
+  },
   "keeps": {
-    "voice": "Gaya bahasa perusahaan dan teks-teksnya, di writing/"
+    "voice": "Gaya bahasa perusahaan di company/brand.md, dan teks-teksnya di writing/"
   },
   "firstTask": "Jelaskan gaya bahasa kita dari tulisan yang sudah ada"
 }

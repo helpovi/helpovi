@@ -16,6 +16,10 @@ export const botSettings: Translated = {
     speed: "Sebesség",
     channels: "Az üzenetküldőkben",
   },
+  looks: "Dokumentumok átnézése átadás előtt",
+  looksNote:
+    "Megnézi az elkészült diák, Word- és PDF-fájlok minden oldalát, és kijavítja, amit talál. Ez kicsit tovább tart, és többet használja a modellt.",
+  looksError: "Nem sikerült menteni. Ellenőrizd, hogy fut-e a Hermes, majd próbáld újra.",
   summaryNote: "Az itteni módosítások a következő üzenettől érvényesek.",
   helpersNote: "A segítők a Bot másolatai, akik egy nagy feladat részein egyszerre dolgoznak.",
   known: {

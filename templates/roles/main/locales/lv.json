@@ -2,6 +2,20 @@
   "title": "Galvenais Bots",
   "promise": "Palīdz ikdienas darbos un saskaņo citu Botu darbu",
   "purpose": "Dara jūsu uzticētos darbus un, kad vajag, piesaista citus Botus",
+  "starters": {
+    "plan": {
+      "label": "Izplānot manu nedēļu",
+      "message": "Izplāno manu nedēļu pēc tā, ko pastāstīšu. Kas man jāizdara un līdz kuram laikam:"
+    },
+    "compare": {
+      "label": "Salīdzināt variantus",
+      "message": "Salīdzini šos variantus īsā tabulā un pasaki, kuru tu izvēlētos un kāpēc:"
+    },
+    "file": {
+      "label": "Apkopot failu",
+      "message": "Pārvērt pievienoto failu vienas lapas kopsavilkumā: kas tajā teikts, kas man svarīgs un kas man jādara."
+    }
+  },
   "keeps": {
     "open": "Uzdevumi, ko man uzticat tieši",
     "plan": "Darbvietas plāns mapē company/plan, ja tāds ir"

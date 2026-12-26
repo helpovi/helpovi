@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "Szybkość",
     channels: "W komunikatorach",
   },
+  looks: "Oglądaj dokumenty przed oddaniem",
+  looksNote:
+    "Bot ogląda każdą stronę gotowych slajdów oraz plików Word i PDF i naprawia to, co znajdzie. Trwa to trochę dłużej i bardziej zużywa model.",
+  looksError: "Nie udało się tego zapisać. Sprawdź, czy Hermes działa, i spróbuj ponownie.",
   summaryNote: "Zmiany w tej części działają od następnej wiadomości.",
   helpersNote: "Pomocnicy to kopie Bota, które jednocześnie pracują nad częściami dużego zadania.",
   known: {

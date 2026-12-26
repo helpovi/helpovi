@@ -263,6 +263,7 @@ export const abilities: Translated = {
     loadFailed: "現在、ツールを読み込めません。",
     empty: "表示するツールはありません。",
     needsSetup: "先にサービスのセットアップが必要です",
+    blocked: "このボットのコンピューターではまだ使えません",
     setUp: "セットアップ",
     setUpInModels: "「モデル」でセットアップ",
     ownerOnly:

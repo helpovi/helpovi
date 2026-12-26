@@ -170,7 +170,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Coimeádán Docker",
-        hint: "Ritheann na horduithe i gcoimeádán dá gcuid féin le spás oibre a mhaireann. Ní féidir leo teacht ar an bhfreastalaí.",
+        hint: "Ritheann na horduithe i gcoimeádán dá gcuid féin le spás oibre a mhaireann. Ritheann na céimeanna ina bhrabhsálaí ar an bhfreastalaí i gcónaí.",
       },
       modal: {
         label: "Bosc gainimh i néal Modal",

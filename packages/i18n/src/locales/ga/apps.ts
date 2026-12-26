@@ -72,6 +72,11 @@ export const apps: Translated = {
     title: "Leaganacha",
     pick: "Leaganacha: {{app}}",
     newest: "Is déanaí, {{when}}",
+    newer:
+      "Tá leagan nua réidh. Ní shábhálann an leathanach seo aon rud a thuilleadh, agus imeoidh a bhfuil scríofa agat nuair a osclófar an leagan nua. Cóipeáil ar dtús é má theastaíonn sé uait.",
+    openNewer: "Oscail an leagan nua",
+    changed: "Tá leagan nua ann: {{app}}",
+    undo: "Cuir ar ceal",
     earlier:
       "Leagan níos luaithe. Taispeánann sé taifid an lae inniu agus ní athraíonn sé aon rud.",
     restore: "Fill ar an leagan seo",
@@ -158,6 +163,7 @@ export const apps: Translated = {
     noBackend: "Níl ceann ann",
   },
   problems: {
+    loadError: "Níorbh fhéidir fadhbanna na haipe a lódáil.",
     title: "Cad a chuaigh amú",
     none: "Ní dheachaigh aon rud amú sa leagan seo.",
     error_one: "Theip ar an leathanach uair amháin, {{when}}",

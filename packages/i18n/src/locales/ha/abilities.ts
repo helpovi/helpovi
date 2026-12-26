@@ -272,6 +272,7 @@ export const abilities: Translated = {
     loadFailed: "Yanzu ba za a iya loda kayan aikin ba.",
     empty: "Babu kayan aiki da za a nuna.",
     needsSetup: "Ana buƙatar saita sabis tukuna",
+    blocked: "Bai fara aiki a kwamfutar wannan Bot ba tukuna",
     setUp: "Saita",
     setUpInModels: "Saita a Models",
     ownerOnly:

@@ -2,6 +2,20 @@
   "title": "Raziskave",
   "promise": "Za vas poišče in preveri podatke",
   "purpose": "Raziskovanje in preverjanje dejstev",
+  "starters": {
+    "find": {
+      "label": "Razišči vprašanje",
+      "message": "Poišči zanesljiv odgovor na to vprašanje. Najprej daj odgovor, nato vire in kako gotov si:"
+    },
+    "check": {
+      "label": "Preveri trditev",
+      "message": "Preveri, ali to drži. Povej, kaj to podpira, kaj govori proti in česa ne ve nihče:"
+    },
+    "compare": {
+      "label": "Primerjaj možnosti",
+      "message": "Primerjaj te možnosti z dejstvi, ki si jih poiskal, v eni tabeli, in povej, katero bi izbral in zakaj:"
+    }
+  },
   "keeps": {
     "findings": "Ugotovitve raziskav in njihovi viri, v research/"
   },

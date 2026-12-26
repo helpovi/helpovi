@@ -2,6 +2,20 @@
   "title": "客服",
   "promise": "回复客户又快又亲切",
   "purpose": "客户的问题和困难",
+  "starters": {
+    "answer": {
+      "label": "回复客户",
+      "message": "为这条客户消息起草一个友好简短的回复，并告诉我你不确定的地方："
+    },
+    "waiting": {
+      "label": "谁在等我们回复？",
+      "message": "列出等待回复的客户，等得最久的在前，写明各自需要什么、谁能解决。"
+    },
+    "topics": {
+      "label": "大家最常问什么？",
+      "message": "查看最近的客户提问，列出最常见的五个，并为每个写一个可重复使用的回答。"
+    }
+  },
   "keeps": {
     "questions": "从收到到解决的客户问题，存放在 records/tickets",
     "answers": "给客户的标准回答，存放在 company/answers.md"

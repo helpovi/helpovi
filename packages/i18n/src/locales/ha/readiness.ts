@@ -13,7 +13,7 @@ export const readiness: Translated = {
   todo_other: "Saura {{count}}",
   onboarding: {
     title: "Kafawa tare da {{main}}",
-    footer: "{{main}} na kawo matakan ɗaya bayan ɗaya yayin da kuke aiki tare.",
+    footer: "{{main}} na kawo kowanne lokacin da ya dace, yayin da kuke aiki tare.",
     steps: {
       preferences: "Yadda Bots za su yi muku aiki",
       firstWork: "Aikin gaske na farko",
@@ -28,8 +28,7 @@ export const readiness: Translated = {
     continue: "Ci gaba a hira",
     start: "Fara kafawa a hira",
     again: "Sake fara kafawa",
-    startLine:
-      "Bot {{main}} zai gabatar da saitunan da suka dace da ku, sannan ya ci gaba mataki-mataki.",
+    startLine: "Bot {{main}} zai fara da wani aiki dominku, ya kawo sauran lokacin da ya dace.",
     draft: "Mu ci gaba da kafa Novogent.",
     failed: "Babu abin da ya canza a kafawar. Ku sake gwadawa.",
   },
@@ -77,6 +76,7 @@ export const readiness: Translated = {
     toolsWaiting_one: "Kayan aiki {{count}} da ke kunne na jiran a kafa shi.",
     toolsWaiting_other: "Kayan aiki {{count}} da ke kunne na jiran a kafa su.",
     memoryOn: "A kunne ga kowane Bot.",
+    memorySilent: "A kunne, amma ba ta amsawa. Bots na ci gaba ba tare da ita ba.",
     memoryHere: "A kashe. Wannan server na iya gudanar da ita a Docker.",
     memoryDocker:
       "A kashe. Docker ba ya aiki a nan, don haka sai an haɗa da sabis ɗin ƙwaƙwalwa na wani wuri.",
@@ -93,6 +93,7 @@ export const readiness: Translated = {
     backupsNotYet: "A kunne. Ba a yi ko ɗaya ba tukuna.",
     backupsFailed: "Kwafin ajiya na ƙarshe bai yi nasara ba.",
     backupsOnlyHere: "Duk kwafin na kan wannan kwamfutar kaɗai.",
+    backupsSameVolume: "Kowane kwafi na cikin volume na container ɗin, kuma zai ɓace tare da shi.",
     backupsCopyFailed: "An kasa kai kwafi na ƙarshe wajen wannan kwamfutar.",
     backupsUnavailable: "Wannan server ba ya yin kwafin ajiya.",
     phoneReady_one: "Mai mallaka na samun su a na’ura {{count}}.",
@@ -103,6 +104,8 @@ export const readiness: Translated = {
     hermesCurrent: "Yana kan sabuwar siga.",
     hermesUpdate: "An fitar da sabuwar siga.",
     hermesUpdating: "Ana sabuntawa yanzu.",
+    hermesOutlived:
+      "An sabunta, amma tsohuwar siga na aiki har yanzu. Zai sake farawa idan babu Bot da ke aiki.",
     hermesUpdateElsewhere: "An fitar da sabuwar siga; za a sabunta ta a inda Hermes ke aiki.",
     hermesUntested:
       "Sigar ta dace da wannan Novogent. An fitar da sabuwa amma ba a gwada ta ba tukuna.",

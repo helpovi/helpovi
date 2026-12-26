@@ -6,6 +6,23 @@ export const models: Translated = {
   routineDescription:
     "Líkanið sem rútínan hugsar með. Þar til þú velur notar hún sama líkan og {{name}}.",
   botsOwn: "Sama og {{name}} notar",
+  follow: {
+    same: "Sama og {{name}} ({{model}})",
+    workspace: "vinnusvæðið",
+    itsTeam: "teymi þess",
+    line: "Notar sama líkan og {{name}}",
+    own: "Er með eigið líkan",
+  },
+  team: {
+    title: "Líkan teymisins",
+    hint: "Bottar þess sem hafa ekki eigið líkan nota það.",
+    unread: "Ekki tókst að lesa líkanið",
+    saved: "Teymið sem {{name}} stýrir notar nú {{model}}.",
+    savedInherit: "Teymið sem {{name}} stýrir fylgir aftur líkaninu fyrir ofan sig.",
+    kept_one: "{{names}} getur ekki notað það líkan og heldur sínu.",
+    kept_other: "{{names}} geta ekki notað það líkan og halda sínu.",
+    nobody: "Enginn Botti í þessu teymi getur notað það líkan.",
+  },
   search: "Leita að líkani",
   pinned: "Fest efst",
   pin: "Festa {{model}}",
@@ -54,5 +71,11 @@ export const models: Translated = {
     note: "Hjálparar með sitt eigið líkan skipta ekki yfir í varalíkan þó að það geti ekki svarað.",
     saved: "Nýir hjálparar nota {{model}}",
     savedOwn: "Nýir hjálparar nota sama líkan og Bottinn",
+    carryOn: "Halda áfram af sjálfsdáðum",
+    carryOnHint:
+      "Hjálpari sem notkunarmörk eða endurræsing stöðvaði heldur áfram þar sem frá var horfið, mest tvisvar og innan sex klukkustunda. Þetta notar meira af fjárheimild Bottans meðan enginn fylgist með. Hjálpari sem þú stöðvaðir helst stöðvaður.",
+    needsBudget:
+      "Hjálparar Bottans {{name}} geta haldið áfram af sjálfsdáðum þegar fjárheimild takmarkar eyðsluna.",
+    setBudget: "Setja fyrst fjárheimild",
   },
 };

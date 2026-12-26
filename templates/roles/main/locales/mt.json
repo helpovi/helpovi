@@ -2,6 +2,20 @@
   "title": "Bot prinċipali",
   "promise": "Jgħin fil-kompiti ta’ kuljum u jikkoordina l-Bots l-oħra",
   "purpose": "Jieħu ħsieb il-kompiti tiegħek u jdaħħal Bots oħra meta jkun hemm bżonn",
+  "starters": {
+    "plan": {
+      "label": "Ippjanali l-ġimgħa",
+      "message": "Ippjanali l-ġimgħa minn dak li ngħidlek. X’għandi nagħmel, u sa meta:"
+    },
+    "compare": {
+      "label": "Qabbilli l-għażliet",
+      "message": "Qabbilli dawn l-għażliet f’tabella qasira u għidli liema tagħżel int u għaliex:"
+    },
+    "file": {
+      "label": "Agħmel sommarju ta’ fajl",
+      "message": "Ibdel il-fajl li qed nehmeż f’sommarju ta’ paġna waħda: x’jgħid, x’inhu importanti għalija u x’għandi nagħmel."
+    }
+  },
   "keeps": {
     "open": "Il-kompiti li tagħtini int direttament",
     "plan": "Il-pjan tal-ispazju tax-xogħol f’company/plan, jekk hemm wieħed"

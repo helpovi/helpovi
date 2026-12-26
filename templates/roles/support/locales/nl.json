@@ -2,6 +2,20 @@
   "title": "Klantenservice",
   "promise": "Geeft klanten vriendelijk en snel antwoord",
   "purpose": "Vragen en problemen van klanten",
+  "starters": {
+    "answer": {
+      "label": "Een klant antwoorden",
+      "message": "Stel een antwoord op dit klantbericht op, vriendelijk en kort, en zeg waarover je niet zeker was:"
+    },
+    "waiting": {
+      "label": "Wie wacht op ons?",
+      "message": "Zet de klanten op een rij die op antwoord wachten, de langst wachtende eerst, met wat elk nodig heeft en wie dat kan geven."
+    },
+    "topics": {
+      "label": "Wat vragen mensen het meest?",
+      "message": "Loop de recente klantvragen door en noem de vijf die het vaakst voorkomen, met voor elk een antwoord dat we kunnen hergebruiken."
+    }
+  },
   "keeps": {
     "questions": "Vragen van klanten, van binnenkomst tot oplossing, in records/tickets",
     "answers": "De antwoorden die klanten krijgen, in company/answers.md"

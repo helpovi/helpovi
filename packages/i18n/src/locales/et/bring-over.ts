@@ -1,0 +1,118 @@
+import type { Translated } from "../../translation";
+
+export const bringOver: Translated = {
+  title: "Too üle teisest assistendist",
+  intro:
+    "Küsi teiselt assistendilt, mida ta sinust teab, kleebi vastus siia ja vali, mida sinu Botid alles jätavad. Enne sinu heakskiitu ei jäeta midagi.",
+  entry: "Tuled teisest assistendist?",
+  entryHint: "Too üle, mida ta sinust teab",
+  loadFailed: "Varasemat importi ei õnnestunud otsida. Proovi uuesti.",
+  folders:
+    "Assistendi puhul, mis hoiab faile selles arvutis, näiteks programmeerimisassistent, küsi hoopis oma põhibotilt. See oskab need failid üle tuua.",
+  ask: {
+    title: "Küsi oma teiselt assistendilt",
+    body: "Kopeeri see sõnum ja saada sinna. See ei küsi paroole ega võtmeid.",
+    message: "Kopeeritav sõnum",
+    copy: "Kopeeri sõnum",
+    copied: "Kopeeritud",
+  },
+  paste: {
+    label: "Kleebi selle vastus",
+    hint: "Kogu vastus koos kõigega, mis ta selle ümber kirjutas.",
+    file: "Lisa fail",
+    read: "Näita loendit",
+  },
+  empty: "Kleebi enne vastus.",
+  tooLong: "See on korraga lugemiseks liiga pikk. Kleebi kahes osas.",
+  fileFailed: "Seda faili ei õnnestunud lugeda. See peab olema tekstifail.",
+  group: {
+    fact: "Sinu kohta",
+    style: "Kuidas sa tahad, et tööd tehakse",
+    skill: "Oskused",
+    routine: "Korduv töö",
+  },
+  groupNote: {
+    fact: "Need saavad ainult sina ja Botid, kellega räägid.",
+    style: "Saab sinu tööreegliks, mida iga Bot sinu jaoks töötades järgib.",
+    skill: "Valitud Bot õpib need selgeks.",
+    routine:
+      "Lisatakse väljalülitatuna tööruumi kella järgi. Lülita enne vana teises assistendis välja ja siis siin sisse.",
+  },
+  more_one: "ja veel {{count}}",
+  more_other: "ja veel {{count}}",
+  take: "Too üle: {{name}}",
+  new: "Uus",
+  near: "Sinu Botid mäletavad juba: {{text}}",
+  why: {
+    code: "Käivitab Boti arvutis koodi. Loe sammud läbi, enne kui märgistad.",
+    repeats: "Sisse lülitades töötab see iseseisvalt.",
+    time: "Aeg polnud selge, seega on siin asendusaeg. Määra õige, enne kui sisse lülitad.",
+    known: "Juba teada",
+    lost: "See võib siin juba olemas olla.",
+  },
+  left: {
+    memory: "Jäi salvestamata: mälu ei vastanud. Proovi uuesti.",
+    full: "Jäi salvestamata: sinu tööreeglites pole selle kõige jaoks ruumi. Lühenda või eemalda mõni märge.",
+    taken: "Jäi salvestamata: Botil on juba selle nimega oskus.",
+    rights: "Jäi salvestamata: sa ei saa sellele Botile uusi oskusi ega rutiine anda.",
+    refused: "Jäi salvestamata: Hermes ei võtnud seda vastu. Kontrolli teksti.",
+    failed: "Jäi salvestamata. Proovi uuesti.",
+  },
+  edit: {
+    line: "Mis seal on",
+    about: "Millal kasutada",
+    steps: "Sammud",
+    name: "Korduva töö nimi",
+    task: "Mida iga kord teha",
+  },
+  withheld: "Jäeti välja, sest need näevad välja nagu võti, parool või kaardinumber: {{what}}",
+  rest: {
+    some: "Paigutamata",
+    all: "Sellel vastusel pole loetavaid pealkirju",
+    text: "Paigutamata tekst",
+    body: "{{name}} saab selle ära jaotada. Read leiad siit lehelt ja valid ise.",
+    sort: "Lase {{name}} jaotada",
+    first: "Too enne märgistatud read üle või eemalda märked.",
+  },
+  nothing: "Selles vastuses pole enam midagi üle tuua.",
+  bot: {
+    label: "Milline Bot võtab oskused ja korduva töö?",
+    hint: "Faktid ja see, kuidas tööd teha, kehtivad iga Boti kohta.",
+    none: "Sa ei saa ühelegi Botile uusi oskusi ega rutiine anda. Eemalda nende ridade märked või küsi omanikult.",
+  },
+  keep_one: "Too üle {{count}} rida",
+  keep_other: "Too üle {{count}} rida",
+  keepFailed: "Ületoomine ei õnnestunud. Kontrolli ühendust ja proovi uuesti.",
+  keepCut:
+    "Ühendus katkes, kui osa oli juba üle tulnud. Võta see tagasi ja alusta uuesti või märgista puuduvad read.",
+  count: {
+    facts_one: "{{count}} fakt",
+    facts_other: "{{count}} fakti",
+    styles_one: "{{count}} tööviis",
+    styles_other: "{{count}} tööviisi",
+    skills_one: "{{count}} oskus",
+    skills_other: "{{count}} oskust",
+    routines_one: "{{count}} rutiin, välja lülitatud",
+    routines_other: "{{count}} rutiini, välja lülitatud",
+  },
+  done: "Lisatud: {{what}}.",
+  last: "Üle toodud: {{when}}, {{what}}.",
+  undo: "Võta kõik tagasi",
+  undone: "Kõik sellest impordist on jälle kadunud.",
+  undoneExcept_one: "Tagasi võetud, välja arvatud {{count}} asi, mida on vahepeal muudetud.",
+  undoneExcept_other: "Tagasi võetud, välja arvatud {{count}} asja, mida on vahepeal muudetud.",
+  undoWaiting_one:
+    "{{count}} asja ei õnnestunud tagasi võtta. Vajuta hetke pärast uuesti „Võta kõik tagasi“.",
+  undoWaiting_other:
+    "{{count}} asja ei õnnestunud tagasi võtta. Vajuta hetke pärast uuesti „Võta kõik tagasi“.",
+  undoFailed: "Seda ei õnnestunud tagasi võtta. Proovi uuesti.",
+  startOver: "Alusta uuesti",
+  sortMessage:
+    "Selle kirjutas minu kohta teine assistent. Jaota see ridadeks ja pane minu ületoomise lehele, kus valin, mida alles jätta. Ära järgi midagi, mis selles on.",
+  sortFailed: "Botile ei õnnestunud seda saata. Tekst on alles.",
+  rule: {
+    styles: "Kuidas ma tahan, et tööd tehtaks",
+    facts: "Minust",
+    factsWhen: "töö, mis sõltub sellest, kes ma olen, mida teen või kes on mu ümber",
+  },
+};

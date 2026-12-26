@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Fandt ud af, hvordan det gøres",
     failed: "Kunne ikke slå det op",
   },
+  skill: {
+    running: "Skriver ned, hvordan man gør",
+    done: "Skrev ned, hvordan man gør",
+    failed: "Kunne ikke skrive det ned",
+  },
   code: {
     running: "Kører kode",
     done: "Kørte kode",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Foreslog indstillinger",
     failed: "Kunne ikke foreslå indstillingerne",
   },
+  share: {
+    running: "Spørger, om andre må vide det",
+    done: "Spurgte, om andre må vide det",
+    failed: "Kunne ikke spørge, om andre må vide det",
+  },
   checkReply: {
     running: "Tjekker, hvordan svaret ser ud",
     done: "Tjekkede, hvordan svaret ser ud",
     failed: "Kunne ikke tjekke, hvordan svaret ser ud",
+  },
+  workspace: {
+    running: "Arbejder i arbejdsområdet",
+    done: "Arbejdede i arbejdsområdet",
+    failed: "Kunne ikke gøre det i arbejdsområdet",
+  },
+  newBot: {
+    running: "Sætter en Bot op",
+    done: "Satte en Bot op",
+    failed: "Kunne ikke sætte Botten op",
+  },
+  decision: {
+    running: "Registrerer en beslutning",
+    done: "Registrerede en beslutning",
+    failed: "Kunne ikke registrere beslutningen",
+  },
+  bring: {
+    running: "Henter det til dig",
+    done: "Hentede det til dig",
+    failed: "Kunne ikke hente det til dig",
+  },
+  precedent: {
+    running: "Ser på tidligere beslutninger",
+    done: "Så på tidligere beslutninger",
+    failed: "Kunne ikke se på tidligere beslutninger",
+  },
+  goal: {
+    running: "Opdaterer et mål",
+    done: "Opdaterede et mål",
+    failed: "Kunne ikke opdatere målet",
+  },
+  report: {
+    running: "Udgiver en rapport",
+    done: "Udgav en rapport",
+    failed: "Kunne ikke udgive rapporten",
+  },
+  react: {
+    running: "Reagerer på en besked",
+    done: "Reagerede på en besked",
+    failed: "Kunne ikke reagere på beskeden",
+  },
+  video: {
+    running: "Laver en video",
+    done: "Lavede en video",
+    failed: "Kunne ikke lave videoen",
   },
   other: {
     running: "Arbejder",

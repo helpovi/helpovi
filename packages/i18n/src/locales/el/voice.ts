@@ -29,6 +29,7 @@ export const voice: Translated = {
   dictate: "Υπαγόρευση αντί για πληκτρολόγηση",
   dictation: {
     listening: "Σας ακούει…",
+    allowMic: "Επιτρέψτε το μικρόφωνο στον browser για να ξεκινήσετε.",
     working: "Μετατροπή σε κείμενο…",
     done: "Τέλος και μετατροπή σε κείμενο",
     cancel: "Ακύρωση",
@@ -44,6 +45,11 @@ export const voice: Translated = {
   },
   readAloud: "Ανάγνωση με φωνή",
   stopReading: "Διακοπή ανάγνωσης",
+  replies: {
+    read: "Ανάγνωση των απαντήσεων φωναχτά",
+    costs: "Αυτή η φωνή κοστίζει χρήματα για κάθε απάντηση που διαβάζει.",
+    mayCost: "Αυτή η φωνή ίσως κοστίζει χρήματα για κάθε απάντηση.",
+  },
   listen: "Ακρόαση",
   listenTo: "Ακρόαση από {{name}}",
   problems: {

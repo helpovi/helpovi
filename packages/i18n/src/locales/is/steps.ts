@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Kynnti sér aðferðina",
     failed: "Tókst ekki að finna aðferðina",
   },
+  skill: {
+    running: "Skrifar niður hvernig á að gera það",
+    done: "Skrifaði niður hvernig á að gera það",
+    failed: "Ekki tókst að skrifa það niður",
+  },
   code: {
     running: "Keyrir kóða",
     done: "Keyrði kóða",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Stakk upp á stillingum",
     failed: "Tókst ekki að stinga upp á stillingum",
   },
+  share: {
+    running: "Spyr hvort aðrir megi vita",
+    done: "Spurði hvort aðrir megi vita",
+    failed: "Ekki tókst að spyrja hvort aðrir megi vita",
+  },
   checkReply: {
     running: "Athugar hvernig svarið lítur út",
     done: "Athugaði hvernig svarið lítur út",
     failed: "Tókst ekki að athuga hvernig svarið lítur út",
+  },
+  workspace: {
+    running: "Vinnur á vinnusvæðinu",
+    done: "Vann á vinnusvæðinu",
+    failed: "Ekki tókst að gera það á vinnusvæðinu",
+  },
+  newBot: {
+    running: "Setur upp Botta",
+    done: "Setti upp Botta",
+    failed: "Ekki tókst að setja upp Bottann",
+  },
+  decision: {
+    running: "Skráir ákvörðun",
+    done: "Skráði ákvörðun",
+    failed: "Ekki tókst að skrá ákvörðunina",
+  },
+  bring: {
+    running: "Færir þér þetta",
+    done: "Færði þér þetta",
+    failed: "Ekki tókst að færa þér þetta",
+  },
+  precedent: {
+    running: "Skoðar fyrri ákvarðanir",
+    done: "Skoðaði fyrri ákvarðanir",
+    failed: "Ekki tókst að skoða fyrri ákvarðanir",
+  },
+  goal: {
+    running: "Uppfærir markmið",
+    done: "Uppfærði markmið",
+    failed: "Ekki tókst að uppfæra markmiðið",
+  },
+  report: {
+    running: "Birtir skýrslu",
+    done: "Birti skýrslu",
+    failed: "Ekki tókst að birta skýrsluna",
+  },
+  react: {
+    running: "Bregst við skilaboðum",
+    done: "Brást við skilaboðum",
+    failed: "Ekki tókst að bregðast við skilaboðunum",
+  },
+  video: {
+    running: "Býr til myndband",
+    done: "Bjó til myndband",
+    failed: "Ekki tókst að búa til myndbandið",
   },
   other: {
     running: "Vinnur",

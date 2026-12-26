@@ -2,6 +2,7 @@ import type { Translated } from "../../translation";
 
 export const sections: Translated = {
   name: "Skilties pavadinimas",
+  pinned: "Prisegta",
   loose: "Kiti pokalbiai",
   placeholder: "Klientai, Namai…",
   save: "Išsaugoti",

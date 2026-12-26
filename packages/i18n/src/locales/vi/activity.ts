@@ -1,0 +1,53 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "Hoạt động",
+  intro: "Bot đã làm gì và khi nào.",
+  views: "Nội dung hiển thị",
+  worked: {
+    title: "Ai làm khi nào",
+    period: "Khoảng thời gian",
+    day: "24 giờ",
+    week: "7 ngày",
+    waits: "Đang chờ bạn",
+    waiting: "Đang chờ bạn",
+    busy: "Đang bận",
+    busyNote: "“Đang bận” là việc bạn không mở được, ví dụ đoạn chat của người khác.",
+    runs: "{{name}}, {{count}} lần",
+    several_one: "{{count}} việc",
+    several_other: "{{count}} việc",
+    kinds: {
+      cards: "Công việc",
+      routines: "Việc định kỳ",
+      chats: "Đoạn chat",
+      busy: "Đang bận",
+    },
+    empty: "Không có Bot nào làm việc trong khoảng này.",
+    loadFailed: "Hiện không tải được ai đã làm việc khi nào.",
+  },
+  between: {
+    title: "Giữa các Bot",
+    intro_one: "Các Bot đã hỏi nhau những gì trong {{count}} ngày qua.",
+    intro_other: "Các Bot đã hỏi nhau những gì trong {{count}} ngày qua.",
+    empty: "Gần đây chưa có Bot nào hỏi Bot khác.",
+    loadFailed: "Hiện không tải được những gì các Bot đã hỏi nhau.",
+    unread: "Hiện không đọc được {{names}}, nên có thể còn thiếu.",
+    earlier: "Xem trước đó",
+    forCard: "Cho “{{title}}”",
+    answer: "Câu trả lời của {{name}}",
+    why: "Vì sao chưa có câu trả lời",
+    line: {
+      answered: "{{from}} đã hỏi {{to}}",
+      waiting: "{{from}} đang chờ {{to}}",
+      elsewhere: "{{from}} đã hỏi {{to}}",
+      failed: "{{from}} không nhận được câu trả lời từ {{to}}",
+      told: "{{from}} đã viết cho {{to}}",
+    },
+    note: {
+      waiting: "Chưa có câu trả lời.",
+      elsewhere: "Câu trả lời đến sau, trong đoạn chat của {{to}}.",
+      failed: "Câu hỏi kết thúc mà không có câu trả lời.",
+      told: "Không yêu cầu trả lời.",
+    },
+  },
+};

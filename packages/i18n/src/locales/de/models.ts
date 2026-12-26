@@ -6,6 +6,23 @@ export const models: Translated = {
   routineDescription:
     "Womit diese Routine denkt. Bis du etwas auswählst, gilt das Modell von {{name}}.",
   botsOwn: "Wie {{name}}",
+  follow: {
+    same: "Wie {{name}} ({{model}})",
+    workspace: "der Workspace",
+    itsTeam: "sein Team",
+    line: "Nutzt dasselbe Modell wie {{name}}",
+    own: "Hat ein eigenes Modell",
+  },
+  team: {
+    title: "Modell des Teams",
+    hint: "Die Bots ohne eigenes Modell nutzen es.",
+    unread: "Das Modell konnte nicht gelesen werden",
+    saved: "Das Team von {{name}} nutzt {{model}}.",
+    savedInherit: "Das Team von {{name}} folgt wieder dem Team darüber.",
+    kept_one: "{{names}} kann dieses Modell nicht nutzen und behält das eigene.",
+    kept_other: "{{names}} können dieses Modell nicht nutzen und behalten die eigenen.",
+    nobody: "Kein Bot dieses Teams kann dieses Modell nutzen.",
+  },
   search: "Modelle suchen",
   pinned: "Angeheftet",
   pin: "{{model}} anheften",
@@ -56,5 +73,11 @@ export const models: Translated = {
     note: "Haben Helfer ein eigenes Modell und kann es nicht antworten, wechseln sie nicht zu einem Ersatzmodell.",
     saved: "Neue Helfer nutzen ab jetzt {{model}}",
     savedOwn: "Neue Helfer nutzen ab jetzt das Modell des Bots",
+    carryOn: "Von selbst weitermachen",
+    carryOnHint:
+      "Ein Helfer, den ein Nutzungslimit oder ein Neustart unterbrochen hat, macht dort weiter, wo er aufgehört hat, höchstens zweimal und innerhalb von sechs Stunden. Das verbraucht mehr vom Budget des Bots, während niemand zusieht. Einen, den du angehalten hast, bleibt angehalten.",
+    needsBudget:
+      "Die Helfer von {{name}} können von selbst weitermachen, sobald ein Budget die Ausgaben begrenzt.",
+    setBudget: "Zuerst ein Budget festlegen",
   },
 };

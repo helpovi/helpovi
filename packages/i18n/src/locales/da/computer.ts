@@ -164,7 +164,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "En Docker-container",
-        hint: "Kommandoer kører i deres egen container, hvor filerne bliver liggende. Der er ingen adgang til serveren.",
+        hint: "Kommandoer kører i deres egen container med et arbejdsområde, der bevares. Trin i browseren kører stadig på serveren.",
       },
       modal: {
         label: "En sandbox i skyen hos Modal",

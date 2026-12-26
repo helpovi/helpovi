@@ -18,6 +18,7 @@ export const rules: Translated = {
   readWhen: "适用于：{{when}}",
   writtenBy: "{{name}}，{{when}}",
   writtenVia: "{{name}} 通过 {{bot}} 添加，{{when}}",
+  learnedBy: "{{bot}} 从自己的工作中学到，{{when}}",
   someone: "有人",
   scope: {
     label: "适用范围",

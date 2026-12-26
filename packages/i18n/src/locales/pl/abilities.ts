@@ -280,6 +280,7 @@ export const abilities: Translated = {
     loadFailed: "Teraz nie można wczytać narzędzi.",
     empty: "Brak narzędzi do pokazania.",
     needsSetup: "Najpierw trzeba skonfigurować usługę",
+    blocked: "Jeszcze nie działa na komputerze tego Bota",
     setUp: "Skonfiguruj",
     setUpInModels: "Skonfiguruj w Modelach",
     ownerOnly:

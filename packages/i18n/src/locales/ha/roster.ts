@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Ana lodin Bots…",
   unread: "sababbin saƙonni",
+  markUnread: "Yi alamar ba a karanta ba",
+  unreadFailed: "An kasa yin alamar ba a karanta ba. Ku sake gwadawa.",
+  markedUnread: "an yi alamar ba a karanta ba",
   more: "Ƙarin zaɓuɓɓuka na {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -29,6 +32,8 @@ export const roster: Translated = {
     helpers_other: "Mataimaka {{count}} na aiki…",
     empty: "Babu saƙonni tukuna",
     unreachable: "An kasa haɗuwa da wannan Bot",
+    failed: "Amsar ƙarshe ba ta ƙare ba",
+    carriesOn: "An kai iyaka, za a ci gaba da ƙarfe {{time}}",
   },
   doing: {
     web: "Ana bincike a intanet…",
@@ -56,6 +61,10 @@ export const roster: Translated = {
     groupNamed: "Ana rubutu a rukunin “{{title}}”…",
     chat: "Ana hira a wata manhaja…",
     chatOn: "Ana hira a {{app}}…",
+    topic: "Ana aiki a wani batu…",
+    topicNamed: "Ana aiki a batun “{{title}}”…",
+    topicWaits: "Ana jiranku a wani batu",
+    topicWaitsNamed: "Ana jiranku a batun “{{title}}”",
     waitingThere: "Ana jiran amsa a can",
   },
   app: {
@@ -108,6 +117,8 @@ export const roster: Translated = {
     failed: "An kasa ajiye zaɓinku. Ku sake gwadawa.",
   },
   menu: {
+    pin: "Liƙa",
+    unpin: "Cire liƙi",
     home: "Buɗe a shafin farkona",
     leaveHome: "Kar a buɗe a shafin farkona",
     edit: "Gyara",
@@ -131,6 +142,8 @@ export const roster: Translated = {
       "Ku zaɓi Bot daga hagu, ko ku rubuta aikin a nan, kuma Bot {{name}} zai miƙa shi ga wanda ya dace.",
     yours: "Me kuke so daga {{name}}?",
     writeHere: "Ku zaɓi wani Bot daga hagu, ko ku rubuta wa {{name}} a nan.",
+    giveWorkAlone: "Ku rubuta aikin a nan, Bot {{name}} zai rarraba shi.",
+    writeAlone: "Ku rubuta wa {{name}} a nan.",
     placeholder: "Ba {{name}} aiki ko yi tambaya…",
     waiting: "Abin da ke jiranku",
     openForYou: "Buɗe Domin ku",

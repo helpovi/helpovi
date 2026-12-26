@@ -2,6 +2,20 @@
   "title": "Utvikling",
   "promise": "Bygger og tester programvaren din og retter feil",
   "purpose": "Kode, tester og lanseringer",
+  "starters": {
+    "bug": {
+      "label": "Fiks en feil",
+      "message": "Finn ut hvorfor dette skjer, fiks det og vis meg testen som beviser det. Det jeg gjorde og det jeg så:"
+    },
+    "feature": {
+      "label": "Bygg noe lite",
+      "message": "Bygg dette. Si først med noen få linjer hvordan du vil gjøre det, og hva det berører. Det jeg vil ha:"
+    },
+    "review": {
+      "label": "Se over en endring",
+      "message": "Se over denne endringen. Nevn hva som kan gå i stykker, hva ingen test dekker, og hva du ville skrevet annerledes:"
+    }
+  },
   "keeps": {
     "projects": "Programvareprosjekter og milepælene deres, i records/projects og records/milestones",
     "code": "Koden under projects/ og testene til den"

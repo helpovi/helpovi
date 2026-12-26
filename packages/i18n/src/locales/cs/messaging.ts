@@ -73,6 +73,8 @@ export const messaging: Translated = {
     home: "Hlavní chat",
     homeNote: "Sem Hermes posílá výsledky rutin.",
     guide: "Návod k nastavení: {{platform}}",
+    dropsAllMail:
+      "K Botovi {{name}} zatím nedorazí žádný e-mail. Dokud jich pár neuvidí, nepozná, od koho e-mail skutečně je. Pošlete mu aspoň tři e-maily od dvou různých poskytovatelů a stiskněte „Zkontrolovat“. Pokud tato zpráva zůstane, vyplňte „{{setting}}“ v Nastavení podle návodu.",
     settings: "Nastavení",
     settingsNote: "Hermes je uchovává jen pro tohoto Bota. Uložený klíč se už znovu neukáže.",
     advanced_one: "{{count}} další nastavení",
@@ -166,6 +168,8 @@ export const messaging: Translated = {
     listed: "Propojeno. Botovi {{name}} můžou psát jen lidé, pro které je to nastavené.",
     paired: "Propojeno. Botovi {{name}} můžou psát lidé, kterým to povolíte.",
     nobody: "Propojeno, ale zatím nikdo nemůže psát. Povolte to někomu níže.",
+    senders_unknown:
+      "Propojeno, ale k Botovi {{name}} zatím nedorazí žádný e-mail, protože nepozná, od koho skutečně je. Pošlete mu jich pár od dvou různých poskytovatelů a zkontrolujte to znovu.",
     connected: "Propojeno.",
     off: "Vypnuto.",
     incomplete: "Nastavení není dokončené.",
@@ -324,6 +328,37 @@ export const messaging: Translated = {
       "Když to povolíte, bude si s Botem {{name}} psát i {{person}}. Poznámky Bota a hledání v dřívějších chatech se pak vypnou pro všechny.",
     notKeptApart:
       "Nikdo nedostal přístup. Počítač, na kterém běží {{name}}, nepotvrdil nastavení, která chrání vaše chaty. Zkuste to za minutu znovu.",
+  },
+  chats: {
+    title: "Konverzace jinde",
+    intro:
+      "Co lidé píšou Botovi {{name}} v chatovacích aplikacích. Tady si to přečtete, odpovědět můžete v aplikaci.",
+    empty: "V žádné chatovací aplikaci zatím Botovi {{name}} nikdo nenapsal.",
+    failed:
+      "Konverzace se nepodařilo načíst. Zkontrolujte, jestli je zapnutý počítač Bota {{name}}, a zkuste to znovu.",
+    search: "Hledat v těchto konverzacích",
+    searchFailed:
+      "V konverzacích se nepodařilo hledat. Zkontrolujte, jestli je zapnutý počítač Bota {{name}}, a zkuste to znovu.",
+    noMatch: "Žádná konverzace tato slova neobsahuje.",
+    older: "Zobrazit starší konverzace",
+    group: "Skupina na {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} soukromá konverzace na {{platform}}",
+    closed_few: "{{count}} soukromé konverzace na {{platform}}",
+    closed_many: "{{count}} soukromé konverzace na {{platform}}",
+    closed_other: "{{count}} soukromých konverzací na {{platform}}",
+    closedWhy: "Pisatel tu má účet, takže ji může číst jen on.",
+    with: "{{platform}}, s: {{name}}",
+    messages: "Zprávy",
+    readFailed:
+      "Tuto konverzaci se nepodařilo načíst. Zkontrolujte, jestli je zapnutý počítač Bota {{name}}, a zkuste to znovu.",
+    gone: "Už není uložená",
+    goneBody: "Tato konverzace byla na počítači Bota smazána.",
+    refused: "Tuto konverzaci nesmíte číst.",
+    answerThere: "Tato konverzace běží přes {{platform}}. Odpovězte tam.",
+    onlyRead: "Tato konverzace běží přes {{platform}}. Tady si ji můžete jen přečíst.",
+    mine: "Tady si ji můžete přečíst jen vy.",
+    open: "Otevřít {{platform}}",
   },
   person: {
     telegram: "Účet v Telegramu {{id}}",

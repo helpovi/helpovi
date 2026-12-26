@@ -29,6 +29,7 @@ export const voice: Translated = {
   dictate: "Yi magana maimakon rubutu",
   dictation: {
     listening: "Ana saurare…",
+    allowMic: "Ku ba da izinin makirufo a burauzarku don farawa.",
     working: "Ana mayar da shi rubutu…",
     done: "Na gama, a mayar da shi rubutu",
     cancel: "Soke",
@@ -44,6 +45,11 @@ export const voice: Translated = {
   },
   readAloud: "Karanta da murya",
   stopReading: "Daina karantawa",
+  replies: {
+    read: "Karanta amsoshi da murya",
+    costs: "Wannan muryar na cin kuɗi ga kowace amsar da take karantawa.",
+    mayCost: "Wannan muryar na iya cin kuɗi ga kowace amsa.",
+  },
   listen: "Saurara",
   listenTo: "Saurari {{name}}",
   problems: {

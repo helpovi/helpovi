@@ -2,6 +2,20 @@
   "title": "Pleanáil",
   "promise": "Déanann sé plean de sheachtain ghnóthach",
   "purpose": "Pleananna, sceidil agus rudaí le déanamh",
+  "starters": {
+    "week": {
+      "label": "Pleanáil mo sheachtain",
+      "message": "Pleanáil mo sheachtain ón méid a insím duit, le ham do gach rud agus spás don mhéid a thiocfaidh aníos. Cad atá le déanamh agam, agus faoi cathain:"
+    },
+    "steps": {
+      "label": "Bris jab mór ina chéimeanna",
+      "message": "Bris an jab seo ina chéimeanna is féidir liom a chríochnú i lá nó níos lú, in ord, le dáta do gach ceann. An jab agus cathain is gá é a bheith déanta:"
+    },
+    "calendar": {
+      "label": "Féach ar m’fhéilire",
+      "message": "Léigh m’fhéilire do na seacht lá amach romhainn. Inis dom cad a thagann salach ar a chéile, cad is gá dom ullmhú dó agus cá bhfuil am agam le hobair. Ná hathraigh agus ná seol aon rud."
+    }
+  },
   "keeps": {
     "week": "Plean na seachtaine, i plans/"
   },

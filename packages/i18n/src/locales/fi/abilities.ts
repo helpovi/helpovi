@@ -270,6 +270,7 @@ export const abilities: Translated = {
     loadFailed: "Työkaluja ei voi ladata juuri nyt.",
     empty: "Ei näytettäviä työkaluja.",
     needsSetup: "Vaatii ensin palvelun käyttöönoton",
+    blocked: "Ei toimi vielä tämän Botin tietokoneella",
     setUp: "Ota käyttöön",
     setUpInModels: "Määritä sivulla ”Mallit”",
     ownerOnly:

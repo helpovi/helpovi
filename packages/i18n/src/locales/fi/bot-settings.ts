@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "Nopeus",
     channels: "Viestisovelluksissa",
   },
+  looks: "Katso asiakirjat läpi ennen luovutusta",
+  looksNote:
+    "Botti katsoo valmiiden diaesitysten, Word- ja PDF-tiedostojen jokaisen sivun ja korjaa löytämänsä. Tämä kestää hieman kauemmin ja kuluttaa enemmän mallia.",
+  looksError: "Tätä ei voitu tallentaa. Tarkista, että Hermes on käynnissä, ja yritä uudelleen.",
   summaryNote: "Näiden muutokset tulevat voimaan seuraavasta viestistä alkaen.",
   helpersNote: "Apurit ovat Botin kopioita, jotka tekevät ison tehtävän osia samaan aikaan.",
   known: {

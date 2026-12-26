@@ -2,6 +2,20 @@
   "title": "Mbështetje",
   "promise": "U përgjigjet klientëve shpejt dhe me mirësjellje",
   "purpose": "Pyetjet dhe problemet e klientëve",
+  "starters": {
+    "answer": {
+      "label": "Përgjigju një klienti",
+      "message": "Shkruaj draftin e një përgjigjeje për këtë mesazh klienti, të sjellshme dhe të shkurtër, dhe më thuaj për çfarë nuk ishe i sigurt:"
+    },
+    "waiting": {
+      "label": "Kush po na pret?",
+      "message": "Rendit klientët që presin përgjigje, i pari ai që pret më gjatë, me çfarë i duhet secilit dhe kush mund t’ia japë."
+    },
+    "topics": {
+      "label": "Çfarë pyesin më shumë njerëzit?",
+      "message": "Kalo pyetjet e fundit të klientëve dhe rendit pesë që dalin më shpesh, me një përgjigje që mund ta përdorim përsëri për secilën."
+    }
+  },
   "keeps": {
     "questions": "Pyetjet e klientëve, nga mbërritja te zgjidhja, te records/tickets",
     "answers": "Përgjigjet që marrin klientët, te company/answers.md"

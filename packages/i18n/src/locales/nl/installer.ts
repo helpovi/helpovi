@@ -128,6 +128,8 @@ export const installer: Translated = {
     root: "Draait als root. Een gewoon account is veiliger voor Bots.",
     tools: "Gevonden: {{tools}}",
     hermesNone: "Geen Hermes op deze computer",
+    hermesWsl:
+      "Er is een Hermes geïnstalleerd binnen Linux op deze computer (WSL): {{path}}. Novogent heeft er een nodig op Windows zelf. Om de agents mee te nemen, voer je in Linux hermes backup uit, en zodra Hermes op Windows is geïnstalleerd, voer je daar hermes import uit met het gemaakte bestand.",
     hermesBroken: "werkt niet: {{error}}",
     hermesMethod: "geïnstalleerd met {{method}} in {{dir}}",
     hermesOld: "ouder dan {{min}}, de oudste Hermes waarmee Novogent werkt",
@@ -157,6 +159,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} is ouder dan {{min}}. Wat wil je doen?",
     update: "Deze Hermes bijwerken",
     install: "Een nieuwe Hermes installeren met het officiële installatieprogramma",
+    folder: "Het staat in een andere map",
+    folderQuestion: "In welke map staat je Hermes?",
+    folderEmpty: "Deze map bevat geen Hermes. Kies de map met config.yaml van Hermes erin.",
+    folderTaken:
+      "Deze map hoort bij een Novogent die op deze computer is geïnstalleerd. Kies een andere map.",
+    folderNoProgram:
+      "Deze map bevat de agents van een Hermes, maar niet het programma dat ze uitvoert. Kies een andere map. Wil je deze agents houden, annuleer dan, begin opnieuw, installeer een nieuwe Hermes en noem deze map als wordt gevraagd waar de Bots wonen.",
     stop: "Hier stoppen",
     stopHint: "Installeer Hermes zelf en voer dit opnieuw uit",
     missingQuestion:
@@ -172,6 +181,11 @@ export const installer: Translated = {
     updateFailed: "De update van Hermes is geëindigd met code {{code}}.",
     installing: "Het installatieprogramma van Hermes uitvoeren ({{url}})",
     installFailed: "Het installatieprogramma van Hermes is geëindigd met code {{code}}.",
+    installerChanged:
+      "De download van het installatieprogramma van Hermes is niet wat Novogent verwacht ({{url}}). Er is niets uitgevoerd.",
+    installerUnreachable:
+      "Het installatieprogramma van Hermes kon niet worden gedownload ({{url}}). Er is niets uitgevoerd. Controleer de internetverbinding van deze computer.",
+    retry: "Opnieuw proberen",
     installed: "Hermes geïnstalleerd",
     notSettled:
       "Ook na installeren en bijwerken is er geen Hermes die Novogent kan gebruiken. Kijk met novogent doctor wat er aan de hand is.",
@@ -189,6 +203,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}; de {{count}} agent daarin wordt een Bot",
     existingHint_other: "{{path}}; de {{count}} agents daarin worden Bots",
     existingNew: "{{path}}, wordt nu gemaakt",
+    folder: "In een Hermes in een andere map",
     sharedGateway: "De gateway van je Hermes draait al; Novogent gebruikt die ook.",
   },
   workspace: {
@@ -552,6 +567,8 @@ export const installer: Translated = {
       off: "Er is nog geen herstelsleutel voor de back-ups.",
       notInstalled: "Novogent is hier niet geïnstalleerd.",
       busy: "Er wordt al een back-up gemaakt of teruggezet.",
+      changed:
+        "Bots waren aan het werk terwijl de back-up werd gemaakt. Probeer het opnieuw als ze klaar zijn.",
       hermes: "Hermes kon geen eigen back-up maken.",
       database: "De database van Novogent lezen is niet gelukt.",
       archive: "Het back-upbestand schrijven is niet gelukt. Controleer de vrije schijfruimte.",
@@ -562,6 +579,10 @@ export const installer: Translated = {
     missingMemory:
       "De database van het geheugen zit niet in deze back-up, omdat Honcho niet draaide.",
     missingHermesFiles: "Hermes heeft enkele bestanden weggelaten; de rest zit in de back-up.",
+    missingMemoryElsewhere:
+      "De database van het geheugen zit niet in deze back-up: de dienst draait los van Novogent. Maak er een back-up van waar die draait.",
+    otherUser:
+      "Dit commando moet worden uitgevoerd onder hetzelfde systeemaccount als Novogent, anders blijven er bestanden achter die Novogent niet kan lezen. Voeg in een container --user hermes toe direct na docker exec of docker compose exec.",
     folderFailed: "Kopiëren naar de back-upmap is niet gelukt.",
     s3Failed: "Uploaden naar de opslag is niet gelukt.",
   },
@@ -575,6 +596,14 @@ export const installer: Translated = {
     opened: "Back-up geopend, gemaakt op {{date}}",
     wrongKey: "Met deze herstelsleutel gaat de back-up niet open.",
     notABackup: "Dit bestand is geen back-up van Novogent of het is beschadigd.",
+    otherVersion:
+      "Een andere versie van Novogent of Hermes heeft deze back-up gemaakt, dus er is niets gewijzigd. Zet hem terug met de versie die hem maakte, en werk daarna bij.",
+    otherAccess:
+      "Deze Novogent heeft al accounts en die verschillen van de accounts in de back-up, dus er is niets gewijzigd. Zet de back-up terug in een nieuwe, lege Novogent voordat iemand er een account aanmaakt.",
+    nextStart:
+      "De back-up is gecontroleerd en staat klaar. Novogent stopt nu en zet hem op zijn plaats zodra de container opnieuw start. Start de container niet vanzelf binnen een minuut, start hem dan zelf. Het logboek meldt wanneer het terugzetten klaar is.",
+    nextStartUndo:
+      "Wil je dit daarna ongedaan maken, zet dan {{file}} terug met dezelfde herstelsleutel.",
     summaryTitle: "In de back-up",
     summary: "Gemaakt op {{date}} door Novogent {{novogent}} met Hermes {{hermes}}.",
     summaryMemory: "De database van het geheugen zit erin.",
@@ -605,6 +634,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Deze versie kan de ID’s van de Bots in de werkruimte niet lezen. Zet de eerdere versie terug met de eigen database en werkmappen.",
+    newerData:
+      "Er is niets gewijzigd. De versie die je nu draait heeft de database gewijzigd, dus de eerdere versie kan die niet openen.",
+    savedData:
+      "De database zoals die vóór die update was, staat op {{saved}}. Om daarnaar terug te gaan, voer je novogent stop uit, verplaats je {{file}} en de bestanden ernaast die eindigen op -wal, -shm en -journal naar een andere map, kopieer je de bewaarde database naar {{file}} en voer je novogent rollback opnieuw uit. Wat sinds de update in Novogent is vastgelegd, ontbreekt dan.",
     none: "Er is geen eerdere versie om naar terug te gaan.",
     done: "Terug op {{folder}}.",
   },

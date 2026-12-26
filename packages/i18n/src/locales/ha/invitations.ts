@@ -2,13 +2,12 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "Gayyaci mutane",
-  title: "Gayyata",
   intro: "Link ɗin gayyata na ba mutum ɗaya damar buɗe asusu. Kowane link sau ɗaya yake aiki.",
   label: "Ta wane ne?",
   labelHint: "Ba dole ba. Ku kaɗai ke gani.",
   bots: "Bots na wannan mutumin",
   botsHint:
-    "Za su ga Bots da kuka buɗe a nan kawai. Kuna iya canza wannan daga baya a Tsarin tawaga.",
+    "Za su ga Bots da kuka buɗe a nan kawai. Kowane mutum na da nasa hirarraki: ba a nuna musu na wani. Da “Hirarrakin tarayya” kuma suna karanta batutuwan Bot da ke buɗe ga kowa, tun daga saƙon farko. Kuna iya canza wannan daga baya a Tsarin tawaga.",
   newPerson: "Sabon mutum",
   first: "Wanda zai fara buɗewa",
   theyChoose: "Su zaɓa da kansu",
@@ -32,5 +31,4 @@ export const invitations: Translated = {
   expired: "Wa’adin ya ƙare",
   revoked: "An soke",
   revoke: "Soke",
-  forbidden: "Wanda ya kafa Novogent ne kaɗai zai iya gayyatar mutane.",
 };

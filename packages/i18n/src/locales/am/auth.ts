@@ -7,6 +7,11 @@ export const auth: Translated = {
   signInHint: "አዲስ ነዎት? Novogentን ካዋቀሩት ሰው የግብዣ ሊንክ ይጠይቁ።",
   ownerTitle: "Novogentን ያዋቅሩ",
   ownerIntro: "እዚህ የመጀመሪያው ሰው እርስዎ ነዎት። ይህን የሥራ ቦታ ማስተዳደር እና ሌሎችን መጋበዝ ይችላሉ።",
+  dataMissing: "በዚህ Novogent ላይ ከዚህ በፊት ኩባንያ ከነበረ እዚህ ያቁሙ፤ ውሂቡ ከዚህ ሰርቨር ጋር አልተገናኘም።",
+  dataMissingCheck:
+    "ከሆነ እዚህ መለያ አይፍጠሩ። ኩባንያው የነበረበትን ቮልዩም ወይም አቃፊ እንደገና ከ/opt/data ጋር ያገናኙና Novogentን እንደገና ያስጀምሩ። ኩባንያዎ እንደነበረ ይመለሳል። ይህ አዲስ Novogent ከሆነ ከታች ይቀጥሉ።",
+  dataLost:
+    "ይህ ሰርቨር ውሂቡን አያቆይም። ሰርቨሩ ሲዘምን ወይም ሲተካ በውስጡ ያለው ሁሉ ይጠፋል። መለያውን ከመፍጠርዎ በፊት ስም ያለው ቮልዩም ወይም አቃፊ ከ/opt/data ጋር ያገናኙ።",
   ownerCode: "የማዋቀሪያ ኮድ",
   ownerCodeHint: "ጭነቱ ሲያልቅ የታየው ኮድ፣ ወይም በኮንቴይነር ላይ NOVOGENT_OWNER_CODE።",
   ownerCodeMissing: "የማዋቀሪያ ኮዱን ያስገቡ",
@@ -30,5 +35,18 @@ export const auth: Translated = {
   createAccountWithPassword: "በይለፍ ቃል መለያ ፍጠር",
   usePasswordInstead: "በይለፍ ቃል ተጠቀም",
   usePasskeyInstead: "በይለፍ ቁልፍ ተጠቀም",
+  code: {
+    title: "ኮድዎን ያስገቡ",
+    body: "የማረጋገጫ መተግበሪያዎን ይክፈቱና ለዚህ የሥራ ቦታ የሚያሳየውን ባለ ስድስት አኃዝ ኮድ ያስገቡ።",
+    label: "ባለ ስድስት አኃዝ ኮድ",
+    backupTitle: "ተለዋጭ ኮድ ያስገቡ",
+    backupBody: "መተግበሪያውን ሲያበሩ ካስቀመጧቸው ኮዶች አንዱን ይጠቀሙ። እያንዳንዱ የሚሠራው አንድ ጊዜ ብቻ ነው።",
+    backupLabel: "ተለዋጭ ኮድ",
+    useBackup: "ተለዋጭ ኮድ ተጠቀም",
+    useApp: "የማረጋገጫ መተግበሪያውን ተጠቀም",
+    trust: "በዚህ መሣሪያ ላይ ለ30 ቀናት ኮድ አትጠይቀኝ",
+    submit: "ቀጥል",
+    checking: "በመፈተሽ ላይ…",
+  },
   passkeyNotHere: "የይለፍ ቁልፎች በዚህ አድራሻ አይሠሩም፤ ስለዚህ ይህ መለያ የይለፍ ቃል ይጠቀማል።",
 };

@@ -32,6 +32,7 @@ export const settings: Translated = {
     backups: "Backupuri",
     memory: "Memorie",
     server: "Server",
+    deleted: "Șterse",
     about: "Despre",
   },
   frame: {
@@ -100,6 +101,9 @@ export const settings: Translated = {
     lookout: "Observații cât timp lucrează un Bot",
     lookoutNote:
       "După ce un Bot termină o treabă mai lungă pentru tine, conversația este verificată pe scurt și poate apărea o observație despre un lucru pe care ți-ar părea rău să îl ratezi. Se folosește modelul Botului.",
+    suggest: "Sugerează-mi următorul mesaj",
+    suggestNote:
+      "După un răspuns, caseta goală de mesaj arată ce ai putea întreba mai departe. Se trimite doar când îl trimiți. Fiecare sugestie este încă o cerere scurtă către modelul Botului, care costă puțin.",
   },
   appearance: {
     title: "Aspect",
@@ -115,6 +119,7 @@ export const settings: Translated = {
     larger: "Text mai mare",
     largest: "Cel mai mare text",
     note: "Se păstrează în contul tău, așa că Novogent arată la fel pe toate dispozitivele de pe care te conectezi.",
+    columnsNote: "Doar pagina rămâne pe ecran. Le readuci cu {{keys}}",
     companyColour: "Culoarea spațiului de lucru",
     companyColourNote:
       "Pictograma din partea de sus a meniului are această culoare pentru toată lumea. Alege una care te ajută să îți deosebești spațiile de lucru.",
@@ -162,9 +167,9 @@ export const settings: Translated = {
     intro:
       "După programul ales de tine, Novogent face backup la datele, conturile, folderul de lucru și memoria spațiului de lucru, dar și la Boții, conversațiile și rutinele de pe fiecare computer conectat.",
     unavailable:
-      "Serverul acesta rulează fără un folder de instalare, așa că nu face backupuri. Fă backup la folderul de date din locul în care rulează.",
+      "Acest server rulează fără un folder de instalare, deci nu face backupuri. Oprește Novogent și copiază-i tu folderul de date.",
     unavailableRestore:
-      "Ca să revii la o stare anterioară, oprește containerul, pune la loc volumul de date din backupul păstrat de platforma care îl rulează (Docker, Coolify), apoi pornește-l din nou.",
+      "Ca să revii la o stare anterioară, oprește Novogent, pune la loc folderul de date din propria copie și pornește-l din nou.",
     off: {
       title: "Fă backup spațiului de lucru după un program",
       body: "Fiecare backup este criptat cu o cheie de recuperare pe care o ai doar tu. Fără cheie, nimeni nu poate deschide un backup, nici măcar Novogent.",
@@ -208,6 +213,8 @@ export const settings: Translated = {
       off: "Backupurile nu au încă o cheie de recuperare.",
       notInstalled: "Serverul acesta nu face backupuri.",
       busy: "Rulează deja un alt backup sau o restaurare. Încearcă din nou după ce se termină.",
+      changed:
+        "Boții lucrau în timp ce se făcea backupul, deci nu s-a păstrat niciun backup. Încearcă din nou după ce termină.",
       hermes: "Hermes nu și-a putut face backup. Verifică dacă rulează, apoi încearcă din nou.",
       database: "Nu s-au putut citi datele Novogent.",
       archive: "Nu s-a putut scrie backupul. Verifică spațiul liber pe discul serverului.",
@@ -218,6 +225,18 @@ export const settings: Translated = {
       "Baza de date a memoriei nu este în ultimul backup, pentru că serviciul de memorie era oprit. Vezi starea lui în Setări > Memorie.",
     missingHermesFiles:
       "Hermes a lăsat câteva fișiere în afara ultimului backup. Restul sunt incluse.",
+    missingMemoryElsewhere:
+      "Memoria rulează ca serviciu propriu, pe care Novogent nu îl poate salva de aici, deci baza ei de date nu este în backup. Fă-i backup unde rulează. O restaurare o lasă așa cum este.",
+    sameVolume:
+      "Novogent rulează într-un container, iar aceste backupuri sunt în același volum ca spațiul de lucru. Dacă volumul se pierde, se pierd și ele. Configurează mai jos Copiere în spațiu de stocare S3 sau descarcă un backup și păstrează-l în altă parte.",
+    leftOut: {
+      title: "Nu intră în backup",
+      signIns:
+        "Site-urile la care Boții sunt conectați în browser. După o restaurare, conectează-i din nou.",
+      downloads:
+        "Ce pot descărca din nou instrumentele Boților, cum ar fi modele locale, programe și cache. Prima utilizare după o restaurare durează mai mult.",
+      memory: "Baza de date a unui serviciu de memorie pe care Novogent nu îl rulează singur.",
+    },
     folderFailed: "Ultimul backup nu s-a putut copia în folder.",
     s3Failed: "Ultimul backup nu s-a putut încărca în spațiul de stocare.",
     kept: {
@@ -310,6 +329,8 @@ export const settings: Translated = {
       start: "Restaurează un backup",
       startHint:
         "De pe server, din folder, din spațiul de stocare sau dintr-un fișier de pe acest dispozitiv",
+      container:
+        "Novogent rulează aici într-un container. O restaurare oprește containerul și pune backupul la loc când pornește din nou. Docker și Coolify îl pornesc automat, dacă politica de repornire nu este dezactivată. Altfel pornește-l tu.",
       noService: {
         title: "Serverul acesta nu poate reporni pe cont propriu",
         body: "Novogent se oprește ca să pună backupul la loc, iar aici nu există un serviciu care să îl pornească din nou. Rulează novogent restore cu fișierul de backup pe computerul serverului.",
@@ -340,7 +361,7 @@ export const settings: Translated = {
         "Novogent rulează din nou, cu conturile din backup. Conectează-te cu unul dintre ele, cu datele de atunci, ca să vezi cum s-a încheiat restaurarea.",
       signInAction: "Conectează-te",
       notBack:
-        "Novogent nu a pornit încă. Reîncarcă pagina peste câteva minute. Dacă tot nu răspunde, pornește Novogent pe computerul serverului.",
+        "Novogent nu a revenit încă. Reîncarcă pagina peste câteva minute. Dacă tot nu apare, pornește Novogent, sau containerul în care rulează, pe computerul serverului.",
       problems: {
         notInstalled: "Pe acest server nu există o instalare de restaurat.",
         noService:
@@ -352,6 +373,10 @@ export const settings: Translated = {
           "Backupul nu s-a putut descărca din spațiul de stocare. Verifică secțiunea „Copiază într-un spațiu de stocare S3”, apoi încearcă din nou.",
         wrongKey: "Această cheie de recuperare nu deschide backupul.",
         notABackup: "Novogent nu a putut verifica acest backup. Alege alt backup complet.",
+        otherVersion:
+          "Backupul a fost făcut de altă versiune de Novogent sau Hermes, deci nu s-a schimbat nimic. Restaurează-l cu versiunea care l-a făcut și actualizează după aceea.",
+        otherAccess:
+          "Conturile sau permisiunile de aici s-au schimbat de la acest backup sau el vine din alt spațiu de lucru, deci nu s-a schimbat nimic. Restaurează-l într-un Novogent nou și gol, înainte să creeze cineva un cont acolo.",
         undoPoint:
           "Nu s-a putut face întâi backup la datele actuale, așa că nu s-a restaurat nimic.",
         hermesRefused:
@@ -398,7 +423,7 @@ export const settings: Translated = {
     moving: {
       title: "Mutarea pe alt computer",
       steps:
-        "Fă un backup complet și oprește serverul vechi, ca Boții să ruleze într-un singur loc. Instalează Novogent pe computerul nou. În Setări > Backupuri, încarcă fișierul sau alege folderul ori spațiul de stocare în care se află. Restaurează-l cu cheia de recuperare.",
+        "Fă un backup complet și oprește serverul vechi, ca Boții să ruleze într-un singur loc. Instalează aceeași versiune de Novogent pe computerul nou. Înainte să creeze cineva un cont acolo, rulează novogent restore cu fișierul de backup și cheia ta de recuperare.",
     },
   },
   remoteAccess: {
@@ -568,6 +593,44 @@ export const settings: Translated = {
       low: "Scăzută",
       unknown: "Neevaluată",
     },
+  },
+  problems: {
+    what: {
+      value: "Setarea „{{setting}}” are o valoare pe care Hermes nu o poate folosi: {{now}}.",
+      hidden: "Setarea „{{setting}}” are o valoare pe care Hermes nu o poate folosi.",
+      timezone:
+        "Fusul orar al acestui Bot, „{{now}}”, nu există, deci ceasul și rutinele lui folosesc ora serverului.",
+      list: "Setarea „{{setting}}” conține o listă ca text simplu, așa că Hermes o ignoră: {{now}}",
+      misplaced: "Setarea „{{setting}}” se află într-un loc pe care Hermes nu îl citește.",
+      twice: "Setarea „{{setting}}” apare de două ori, iar Hermes citește doar una.",
+      differs:
+        "Setarea „{{setting}}” are două valori diferite: {{next}}, folosită de modelul acestui Bot, și {{now}}, pe care Hermes nu o citește.",
+      servers: "Lista de servere de modele pe care le poate folosi acest Bot are o greșeală.",
+      backup:
+        "Modelul de rezervă al acestui Bot nu este configurat corect, deci s-ar putea să nu intervină când modelul principal dă greș.",
+      unreadable: "Setările acestui Bot nu pot fi citite, deci s-ar putea să nu răspundă.",
+      other: "Ceva din setările acestui Bot nu este în regulă.",
+    },
+    repair: {
+      usual: "Repararea pune la loc valoarea proprie a Hermes: {{next}}.",
+      cleared: "Repararea scoate valoarea, iar Hermes continuă fără ea.",
+      timezone: "Repararea o scoate, iar Botul păstrează fusul orar al serverului.",
+      list: "Repararea transformă textul în lista pe care o conține, care contează de acum: {{next}}",
+      twice: "Repararea elimină varianta pe care Hermes nu o citește. Restul nu se schimbă.",
+    },
+    fix: "Repară",
+    fixFor: "Repară această setare pentru {{name}}",
+    fixed: "Setarea pentru {{name}} este reparată",
+    stays: "Hermes încă găsește problema în setările Botului {{name}}",
+    fixFailed: "Nu s-a putut repara. Încearcă din nou.",
+    undoFailed: "Nu s-a putut readuce valoarea veche. Încearcă din nou.",
+    ask: "Lasă un Bot să repare",
+    askFor: "Lasă un Bot să repare această setare pentru {{name}}",
+    mainOut:
+      "Botul principal {{bot}} nu poate fi întrebat momentan. Repară conexiunea serverului la Hermes, apoi încearcă din nou.",
+    details: "Detalii",
+    message:
+      "Hermes găsește o problemă în setările Botului {{name}}. Te rog să o repari: uită-te mai întâi la setare, schimb-o cu acțiunea de setări ca să o pot anula, apoi verifică dacă problema a dispărut. Dacă nu o poți schimba sau două valori diferă și nu poți spune care este corectă, nu schimba nimic și spune-mi în cuvinte simple ce să fac. Iată ce spune Hermes:",
   },
   logs: {
     title: "Jurnale",
@@ -774,13 +837,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Acest Novogent rulează dintr-o imagine Docker. Ca să primești versiuni noi, actualizează imaginea acolo unde o găzduiești.",
+        "Acest Novogent rulează dintr-o imagine Docker. Înainte să îl actualizezi, fă un backup și descarcă-l sau copiază-l în spațiu de stocare S3. Apoi actualizează imaginea unde o găzduiești.",
       noService:
         "Acest server nu are un serviciu în fundal, așa că nu poate reporni automat. Ca să primești versiuni noi, rulează novogent update pe server.",
       development: "Aceasta este o copie de dezvoltare. Versiunile noi vin odată cu codul ei.",
       workspace:
         "Primul spațiu de lucru de pe acest server se ocupă de actualizări pentru toate. Le vezi în setările lui.",
     },
+    backUpFirst: "Mergi la Backupuri",
     notes: "Ce se schimbă",
     install: "Instalează acum",
     postpone: "Amână cu o zi",
@@ -822,7 +886,7 @@ export const settings: Translated = {
           "Alt Novogent de pe acest computer folosește același Hermes, așa că versiunea nu se instalează automat. Alege un moment potrivit și instaleaz-o din Setări > Server.",
         off: "Instalarea automată este dezactivată. Instalează versiunea din Setări > Server.",
         container:
-          "Acest Novogent rulează dintr-o imagine Docker. Actualizează imaginea acolo unde o găzduiești.",
+          "Acest Novogent rulează dintr-o imagine Docker. Fă mai întâi un backup în Setări, Backupuri și descarcă-l. Apoi actualizează imaginea unde o găzduiești.",
         noService: "Ca să instalezi versiunea nouă, rulează novogent update pe server.",
       },
       doneTitle: "Novogent {{version}} este instalat",
@@ -913,6 +977,62 @@ export const settings: Translated = {
     done: "Am înțeles",
     open: "Deschide",
     notes: {
+      quietTopics: {
+        title: "Subiectele liniștite se retrag automat",
+        body: "Un subiect în care nu a scris nimeni de 30 de zile trece în arhivă. Subiectele fixate și cele cu muncă deschisă rămân. Scrie într-unul arhivat și revine.",
+      },
+      botMail: {
+        title: "Redirecționează e-mailuri către un Bot",
+        body: "Un proprietar conectează o căsuță poștală la un Bot pe pagina Botului. Apoi redirecționezi către ea ce trebuie să lucreze. Confirmă o dată adresele de la care scrii.",
+      },
+      meetingNotes: {
+        title: "Lasă un Bot să ia notițe într-un apel",
+        body: "Trimite un Bot într-un apel Google Meet din pagina lui. După aceea citești rezumatul și deciziile și pui sarcini pe panou.",
+      },
+      fileVersions: {
+        title: "Revino la un fișier mai vechi",
+        body: "Când un Bot livrează din nou un fișier, versiunile anterioare rămân. Deschide fișierul ca să le compari sau să pui una la loc.",
+      },
+      mailStyle: {
+        title: "Boții pot scrie e-mailuri ca tine",
+        body: "Alege e-mailuri trimise de tine, iar Boții învață cum saluți, răspunzi și închei. Tu hotărăști ce păstrează din ele.",
+      },
+      nameThings: {
+        title: "Arată un subiect, o sarcină sau un fișier cu @",
+        body: "Scrie @ în conversația unui Bot și alege ce vrei. Botul citește atunci exact acel lucru.",
+      },
+      decideAlone: {
+        title: "Alege cât decid Boții pe cont propriu",
+        body: "Setează Ghidat, Standard sau Independent pentru toată compania, o echipă sau un Bot. Mesajele unui Bot Ghidat către persoane din afară te așteaptă ca ciorne.",
+      },
+      sendsOutside: {
+        title: "Boții trimit acum către persoane din afară",
+        body: "Când cineva din companie răspunde de muncă, mesajul unui Bot pleacă și este trecut la Decizii. Munca pornită de un mesaj din afară așteaptă în continuare ca ciornă. Un proprietar poate reține orice mesaj din Politica operațională.",
+      },
+      peopleRights: {
+        title: "Dă oamenilor exact ce le trebuie",
+        body: "Proprietarii au acces la toți Boții, dar nu la conversațiile private ale altora. Unui membru i se poate permite să creeze Boți, să folosească folderul de lucru, să seteze bugete sau să invite persoane, fiecare separat.",
+      },
+      freshData: {
+        title: "Datele vechi nu mai trec neobservate",
+        body: "Listează datele pe care se bazează compania, Botul care le ține și cât de vechi pot ajunge. Când se învechesc prea mult, Botul primește o sarcină să le reîmprospăteze.",
+      },
+      routineChecked: {
+        title: "Un Bot poate verifica rezultatele unei rutine",
+        body: "Alege un Bot care citește fiecare rezultat al unei rutine și cere corecturi. După două corecturi decide o persoană. O rutină care eșuează ajunge la Botul de deasupra.",
+      },
+      signInCode: {
+        title: "Un cod după parolă",
+        body: "Adaugă o aplicație de autentificare la Conectare și securitate. Atunci conectarea cu parola cere și codul ei.",
+      },
+      ownLayout: {
+        title: "Aranjează conversația cum vrei",
+        body: "Ascunde ambele bare laterale, fixează conversații în partea de sus a listei și alege cât de late sunt mesajele. Celelalte dispozitive urmează.",
+      },
+      menuBarPanel: {
+        title: "Boții tăi în bara de meniu de pe Mac",
+        body: "Pictograma din bara de meniu a aplicației desktop deschide un panou cu spațiile tale de lucru, Boții lor și o conversație rapidă.",
+      },
       makingBot: {
         title: "Urmărește cum se pregătește un Bot nou",
         body: "Cât timp Hermes configurează un Bot nou, pagina lui arată fiecare pas încheiat. Poți ieși din pagină: Botul se creează oricum.",

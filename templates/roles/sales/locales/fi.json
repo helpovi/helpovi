@@ -2,6 +2,20 @@
   "title": "Myynti",
   "promise": "Ei unohda yhtäkään liidiä",
   "purpose": "Liidit, tarjoukset ja seuranta",
+  "starters": {
+    "followup": {
+      "label": "Kenelle pitää palata?",
+      "message": "Luettele liidit, joille kukaan ei ole kirjoittanut viikkoon tai pidempään, ja luonnostele jokaiselle lyhyt viesti. Älä lähetä mitään."
+    },
+    "offer": {
+      "label": "Kirjoita tarjous",
+      "message": "Kirjoita tarjous kertomani perusteella. Asiakas, mitä hän tarvitsee ja hintamme:"
+    },
+    "meeting": {
+      "label": "Valmistaudu myyntitapaamiseen",
+      "message": "Valmistele minut myyntitapaamiseen: keitä he ovat, mitä he todennäköisesti tarvitsevat, viisi kysymystä ja odotettavat vastaväitteet. Tapaan:"
+    }
+  },
   "keeps": {
     "leads": "Liidit ja kunkin seuraava askel (records/leads)",
     "offers": "Tarjoukset ja seuranta, kunnes liidi on voitettu tai hävitty"

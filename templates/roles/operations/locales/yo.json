@@ -2,6 +2,20 @@
   "title": "Ìṣàkóso iṣẹ́",
   "promise": "Ó ń jẹ́ kí ọjà àti ìbéèrè ọjà máa lọ déédéé",
   "purpose": "Ọjà tó wà nílẹ̀, ìbéèrè ọjà àti olùpèsè ọjà",
+  "starters": {
+    "low": {
+      "label": "Kí ló ń tán lọ?",
+      "message": "Kọ ohun tó ń tán lọ, iye ọjọ́ tí ọ̀kọ̀ọ̀kan máa tó gẹ́gẹ́ bó ṣe ń tà àti ohun tó yẹ ká kọ́kọ́ béèrè."
+    },
+    "orders": {
+      "label": "Ìbéèrè ọjà wo ló ti pẹ́?",
+      "message": "Kọ ìbéèrè ọjà tó ṣì wà nílẹ̀ tó ti pẹ́ tàbí tó fẹ́ pẹ́, ìdí rẹ̀ àti ohun tí a máa sọ fún oníbàárà kọ̀ọ̀kan."
+    },
+    "supplier": {
+      "label": "Fi àwọn olùpèsè ọjà wéra",
+      "message": "Fi iye owó, àkókò ìfijíṣẹ́ àti àdéhùn àwọn olùpèsè ọjà yìí wéra, kí o sì sọ èyí tí ìwọ ì bá rà lọ́wọ́ rẹ̀:"
+    }
+  },
   "keeps": {
     "stock": "Iye ọjà tó wà nílẹ̀ àti ààlà àtúnrà, nínú records/products",
     "orders": "Ìbéèrè ọjà láti ìgbà tó wọlé títí tó fi dé ọwọ́ oníbàárà, nínú records/orders",

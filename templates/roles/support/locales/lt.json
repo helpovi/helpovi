@@ -2,6 +2,20 @@
   "title": "Klientų aptarnavimas",
   "promise": "Klientams atsako maloniai ir greitai",
   "purpose": "Klientų klausimai ir problemos",
+  "starters": {
+    "answer": {
+      "label": "Atsakyti klientui",
+      "message": "Parašyk mandagų ir trumpą atsakymo į šią kliento žinutę juodraštį ir pasakyk, dėl ko nesi tikras:"
+    },
+    "waiting": {
+      "label": "Kas laukia mūsų atsakymo?",
+      "message": "Surašyk klientus, laukiančius atsakymo, pradėdamas nuo ilgiausiai laukiančio, ko kiekvienam reikia ir kas gali tai duoti."
+    },
+    "topics": {
+      "label": "Ko žmonės klausia dažniausiai?",
+      "message": "Peržiūrėk naujausius klientų klausimus ir surašyk penkis dažniausius su atsakymu, kurį kiekvienam galėtume naudoti pakartotinai."
+    }
+  },
   "keeps": {
     "questions": "Klientų klausimai nuo gavimo iki išsprendimo (records/tickets)",
     "answers": "Atsakymai klientams (company/answers.md)"

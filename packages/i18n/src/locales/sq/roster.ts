@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Po ngarkohen Botët…",
   unread: "mesazhe të reja",
+  markUnread: "Shëno si të palexuar",
+  unreadFailed: "Nuk u shënua si e palexuar. Provo përsëri.",
+  markedUnread: "e shënuar si e palexuar",
   more: "Më shumë për {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -29,6 +32,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} ndihmës po punojnë…",
     empty: "Ende asnjë mesazh",
     unreachable: "Ky Bot nuk përgjigjet",
+    failed: "Përgjigjja e fundit nuk mbaroi",
+    carriesOn: "Kufiri u arrit, vazhdon në orën {{time}}",
   },
   doing: {
     web: "Po kërkon në internet…",
@@ -56,6 +61,10 @@ export const roster: Translated = {
     groupNamed: "Po shkruan në grupin “{{title}}”…",
     chat: "Po bisedon në një aplikacion tjetër…",
     chatOn: "Po bisedon në {{app}}…",
+    topic: "Po punon në një temë…",
+    topicNamed: "Po punon në temën “{{title}}”…",
+    topicWaits: "Të pret në një temë",
+    topicWaitsNamed: "Të pret në temën “{{title}}”",
     waitingThere: "Pret një përgjigje atje",
   },
   app: {
@@ -108,6 +117,8 @@ export const roster: Translated = {
     failed: "Zgjedhja nuk u ruajt. Provo përsëri.",
   },
   menu: {
+    pin: "Fikso",
+    unpin: "Hiq fiksimin",
     home: "Hape te Kreu",
     leaveHome: "Mos e hap te Kreu",
     edit: "Redakto",
@@ -131,6 +142,8 @@ export const roster: Translated = {
     giveWork: "Zgjidh një Bot majtas ose shkruaje punën këtu dhe {{name}} e shpërndan.",
     yours: "Me çfarë do të merret {{name}}?",
     writeHere: "Zgjidh një Bot tjetër majtas ose shkruaji këtu Botit {{name}}.",
+    giveWorkAlone: "Shkruaj punën këtu, dhe {{name}} e shpërndan.",
+    writeAlone: "Shkruaji Botit {{name}} këtu.",
     placeholder: "Një detyrë ose pyetje për {{name}}…",
     waiting: "Në pritje për ty",
     openForYou: "Hap Për ty",

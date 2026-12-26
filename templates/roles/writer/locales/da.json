@@ -2,8 +2,22 @@
   "title": "Tekst",
   "promise": "Gør løse idéer til klare ord",
   "purpose": "Skrivning og redigering",
+  "starters": {
+    "draft": {
+      "label": "Skriv en første kladde",
+      "message": "Skriv en første kladde ud fra disse noter. Hvem der læser det, hvor langt det skal være, og noterne:"
+    },
+    "edit": {
+      "label": "Gør en tekst klarere",
+      "message": "Gør teksten klarere og kortere uden at ændre, hvad den siger, og skriv så, hvad du har ændret:"
+    },
+    "titles": {
+      "label": "Giv mig ti titler",
+      "message": "Giv mig ti titler til dette, fra enkle til dristige, og sig, hvilken du ville bruge:"
+    }
+  },
   "keeps": {
-    "voice": "Virksomhedens tone og tekster, i writing/"
+    "voice": "Virksomhedens tone i company/brand.md og dens tekster i writing/"
   },
   "firstTask": "Beskriv vores tone ud fra det, vi allerede har skrevet"
 }

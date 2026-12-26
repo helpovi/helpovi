@@ -2,6 +2,20 @@
   "title": "Marketing",
   "promise": "Dovodi ljude i pokazuje šta je upalilo",
   "purpose": "Kampanje, sadržaj i društvene mreže",
+  "starters": {
+    "campaign": {
+      "label": "Isplaniraj kampanju",
+      "message": "Isplaniraj kampanju od onoga što ti kažem, s kanalima, datumima i time kako ćemo znati da je uspjela. Šta prodajemo, kome i budžet:"
+    },
+    "posts": {
+      "label": "Napiši sedmicu objava",
+      "message": "Napiši nam sedmicu objava na društvenim mrežama, svaku s redom o tome šta slika prikazuje. Šta je kod nas novo:"
+    },
+    "worked": {
+      "label": "Šta je upalilo prošlog mjeseca?",
+      "message": "Pogledaj kampanje i objave iz prošlog mjeseca: šta je dovelo ljude, šta nije i čega bi sljedećeg mjeseca radio više."
+    }
+  },
   "keeps": {
     "campaigns": "Oglasne kampanje, njihovi budžeti i rezultati, u records/campaigns i records/ads",
     "content": "Kalendar sadržaja, od ideje do objave, u records/content",

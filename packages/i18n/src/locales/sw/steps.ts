@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Ameangalia namna ya kufanya",
     failed: "Ameshindwa kuangalia namna ya kufanya",
   },
+  skill: {
+    running: "Anaandika jinsi ya kuifanya",
+    done: "Ameandika jinsi ya kuifanya",
+    failed: "Ameshindwa kuiandika",
+  },
   code: {
     running: "Anaendesha msimbo",
     done: "Ameendesha msimbo",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Amependekeza mipangilio",
     failed: "Ameshindwa kupendekeza mipangilio",
   },
+  share: {
+    running: "Anauliza kama wengine wanaweza kujua",
+    done: "Ameuliza kama wengine wanaweza kujua",
+    failed: "Ameshindwa kuuliza kama wengine wanaweza kujua",
+  },
   checkReply: {
     running: "Anaangalia jibu linavyoonekana",
     done: "Ameangalia jibu linavyoonekana",
     failed: "Ameshindwa kuangalia jibu linavyoonekana",
+  },
+  workspace: {
+    running: "Anafanya kazi kwenye eneo la kazi",
+    done: "Amefanya kazi kwenye eneo la kazi",
+    failed: "Ameshindwa kuifanya kwenye eneo la kazi",
+  },
+  newBot: {
+    running: "Anaandaa Bot",
+    done: "Ameandaa Bot",
+    failed: "Ameshindwa kuandaa Bot",
+  },
+  decision: {
+    running: "Anaandika uamuzi",
+    done: "Ameandika uamuzi",
+    failed: "Ameshindwa kuandika uamuzi",
+  },
+  bring: {
+    running: "Anakuletea",
+    done: "Amekuletea",
+    failed: "Ameshindwa kukuletea",
+  },
+  precedent: {
+    running: "Anaangalia maamuzi ya awali",
+    done: "Ameangalia maamuzi ya awali",
+    failed: "Ameshindwa kuangalia maamuzi ya awali",
+  },
+  goal: {
+    running: "Anasasisha lengo",
+    done: "Amesasisha lengo",
+    failed: "Ameshindwa kusasisha lengo",
+  },
+  report: {
+    running: "Anachapisha ripoti",
+    done: "Amechapisha ripoti",
+    failed: "Ameshindwa kuchapisha ripoti",
+  },
+  react: {
+    running: "Anaweka hisia kwenye ujumbe",
+    done: "Ameweka hisia kwenye ujumbe",
+    failed: "Ameshindwa kuweka hisia kwenye ujumbe",
+  },
+  video: {
+    running: "Anatengeneza video",
+    done: "Ametengeneza video",
+    failed: "Ameshindwa kutengeneza video",
   },
   other: {
     running: "Anafanya kazi",

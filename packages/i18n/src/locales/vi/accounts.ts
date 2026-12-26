@@ -11,7 +11,7 @@ export const accounts: Translated = {
   defaultTitle: "Mô hình mặc định",
   defaultNone: "Chưa có",
   defaultFooter:
-    "{{name}} dùng mô hình này. Bot mới trên máy tính này cũng bắt đầu với mô hình này. Bạn đổi được mô hình của từng Bot ở trang của Bot đó.",
+    "{{name}} dùng mô hình này. Bot mới trên máy tính này cũng bắt đầu với mô hình này, và Bot chưa có mô hình riêng hay của đội sẽ dùng theo. Mỗi Bot có thể tự đổi trên trang của Bot.",
   pickTitle: "Mô hình mặc định",
   cancel: "Hủy",
   saved: "Mô hình mặc định giờ là {{model}}",
@@ -36,6 +36,8 @@ export const accounts: Translated = {
     action: "Đăng nhập lại",
     row: "Phiên đăng nhập của {{account}} đã hết hạn",
     rowAnonymous: "Phiên đăng nhập đã hết hạn",
+    until: "Đã đăng nhập đến {{date}}",
+    soon: "Lần đăng nhập này hết hạn ngày {{date}}. Hãy đăng nhập lại trước đó để không Bot nào phải dừng.",
     card: "Phiên đăng nhập {{service}} đã hết hạn. {{name}} chưa dùng được dịch vụ này cho đến khi có người đăng nhập lại.",
     sheet:
       "Phiên đăng nhập của {{account}} đã hết hạn. Bot chưa dùng được {{name}} cho đến khi có người đăng nhập lại.",

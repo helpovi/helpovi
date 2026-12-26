@@ -2,6 +2,20 @@
   "title": "Nghiên cứu",
   "promise": "Tìm và kiểm chứng thông tin cho bạn",
   "purpose": "Nghiên cứu và kiểm chứng thông tin",
+  "starters": {
+    "find": {
+      "label": "Nghiên cứu một câu hỏi",
+      "message": "Tìm câu trả lời vững chắc cho câu hỏi này. Đưa câu trả lời trước, rồi nguồn và mức độ chắc chắn:"
+    },
+    "check": {
+      "label": "Kiểm tra một khẳng định",
+      "message": "Kiểm tra điều này có đúng không. Cho biết điều gì ủng hộ, điều gì phản bác và điều gì không ai biết:"
+    },
+    "compare": {
+      "label": "So sánh các lựa chọn",
+      "message": "So sánh các lựa chọn này bằng thông tin bạn tra được, trong một bảng, và cho biết bạn sẽ chọn cái nào, vì sao:"
+    }
+  },
   "keeps": {
     "findings": "Kết quả nghiên cứu và nguồn, trong research/"
   },

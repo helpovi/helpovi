@@ -30,6 +30,7 @@ export const voice: Translated = {
   dictate: "Sprechen statt tippen",
   dictation: {
     listening: "Hört zu…",
+    allowMic: "Erlaube zum Starten das Mikrofon in deinem Browser.",
     working: "Wird in Text umgewandelt…",
     done: "Fertig, in Text umwandeln",
     cancel: "Abbrechen",
@@ -45,6 +46,11 @@ export const voice: Translated = {
   },
   readAloud: "Vorlesen",
   stopReading: "Vorlesen stoppen",
+  replies: {
+    read: "Antworten vorlesen",
+    costs: "Diese Stimme kostet für jede vorgelesene Antwort Geld.",
+    mayCost: "Diese Stimme kostet vielleicht für jede Antwort Geld.",
+  },
   listen: "Anhören",
   listenTo: "{{name}} anhören",
   problems: {

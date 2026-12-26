@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Įkeliami Botai…",
   unread: "naujos žinutės",
+  markUnread: "Pažymėti kaip neskaitytą",
+  unreadFailed: "Nepavyko pažymėti kaip neskaityto. Bandykite dar kartą.",
+  markedUnread: "pažymėta kaip neskaityta",
   more: "Daugiau veiksmų: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -31,6 +34,8 @@ export const roster: Translated = {
     helpers_other: "Dirba {{count}} pagalbininkų…",
     empty: "Žinučių dar nėra",
     unreachable: "Nepavyksta pasiekti Boto",
+    failed: "Paskutinis atsakymas nebaigtas",
+    carriesOn: "Pasiektas limitas, tęsis {{time}}",
   },
   doing: {
     web: "Ieško internete…",
@@ -58,6 +63,10 @@ export const roster: Translated = {
     groupNamed: "Rašo grupėje „{{title}}“…",
     chat: "Kalbasi kitoje programėlėje…",
     chatOn: "Kalbasi per „{{app}}“…",
+    topic: "Dirba temoje…",
+    topicNamed: "Dirba temoje „{{title}}“…",
+    topicWaits: "Temoje laukia jūsų",
+    topicWaitsNamed: "Temoje „{{title}}“ laukia jūsų",
     waitingThere: "Laukia atsakymo ten",
   },
   app: {
@@ -112,6 +121,8 @@ export const roster: Translated = {
     failed: "Nepavyko išsaugoti pasirinkimo. Bandykite dar kartą.",
   },
   menu: {
+    pin: "Prisegti",
+    unpin: "Atsegti",
     home: "Atidaryti pradžios puslapyje",
     leaveHome: "Nebeatidaryti pradžios puslapyje",
     edit: "Redaguoti",
@@ -136,6 +147,8 @@ export const roster: Translated = {
     giveWork: "Pasirinkite Botą kairėje arba aprašykite darbą čia, o {{name}} jį paskirstys.",
     yours: "Ką darys {{name}}?",
     writeHere: "Pasirinkite kitą Botą kairėje arba rašykite Botui {{name}} čia.",
+    giveWorkAlone: "Parašykite darbą čia, ir {{name}} jį paskirstys.",
+    writeAlone: "Čia rašykite Botui {{name}}.",
     placeholder: "Skirkite Botui {{name}} užduotį arba klauskite…",
     waiting: "Laukia jūsų",
     openForYou: "Atidaryti „Jums“",

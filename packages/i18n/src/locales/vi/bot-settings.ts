@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "Tốc độ",
     channels: "Trong ứng dụng nhắn tin",
   },
+  looks: "Xem lại tài liệu trước khi giao",
+  looksNote:
+    "Bot xem từng trang của bản trình chiếu, tệp Word và PDF đã làm xong rồi sửa những gì thấy. Việc này lâu hơn một chút và dùng mô hình nhiều hơn.",
+  looksError: "Không lưu được. Kiểm tra xem Hermes có đang chạy không rồi thử lại.",
   summaryNote: "Thay đổi ở đây có hiệu lực từ tin nhắn tiếp theo.",
   helpersNote: "Phụ tá là bản sao của Bot, cùng lúc làm các phần khác nhau của một việc lớn.",
   known: {

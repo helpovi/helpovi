@@ -273,6 +273,7 @@ export const abilities: Translated = {
     loadFailed: "Az eszközök most nem tölthetők be.",
     empty: "Nincs megjeleníthető eszköz.",
     needsSetup: "Előbb be kell állítani hozzá egy szolgáltatást",
+    blocked: "Ennek a Botnak a számítógépén még nem működik",
     setUp: "Beállítás",
     setUpInModels: "Beállítás a „Modellek” oldalon",
     ownerOnly:

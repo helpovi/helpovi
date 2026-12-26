@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} muốn thay đổi tệp trong một thư mục",
     site: "{{name}} muốn truy cập {{host}}",
     screen: "{{name}} muốn dùng máy tính riêng",
+    schedule: "{{name}} muốn thiết lập một việc định kỳ",
+    scheduleEdit: "{{name}} muốn thay đổi một việc định kỳ",
     reason: "Lý do: {{reason}}",
     once: "Cho phép",
     session: "Cho phép trong đoạn chat này",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Thêm kết nối cho Bot theo địa chỉ",
+      },
+      mail: {
+        setUp: "Cấp cho Bot địa chỉ email riêng",
       },
       memory: {
         addLinkedSpace: "Liên kết một không gian bộ nhớ từ máy tính khác",
@@ -129,6 +134,35 @@ export const asks: Translated = {
       "Các cài đặt này thay đổi cách Bot làm việc ở đây. Hãy nhờ chủ sở hữu mở đoạn chat này.",
     failed: "Chưa lưu được hết các cài đặt. Hãy thử lại.",
   },
+  share: {
+    title: "Mọi người ở đây có nên biết điều này không?",
+    titleTeam: "Đội của {{name}} có nên biết điều này không?",
+    readers:
+      "Nếu đồng ý, mọi Bot được dùng đúng câu này, và ai ở đây cũng đọc được trong bộ nhớ chung kèm tên bạn.",
+    readersTeam:
+      "Nếu đồng ý, các Bot trong đội của {{name}} được dùng đúng câu này, và ai được mở bộ nhớ của đội sẽ đọc được kèm tên bạn.",
+    rest: "Không có gì khác trong đoạn chat này đi kèm. Nếu bạn không trả lời, điều này chỉ thuộc về bạn.",
+    replaces: "Câu này thay cho “{{text}}”.",
+    contradicts: "Câu này trái với “{{text}}”. Câu cũ vẫn có hiệu lực cho đến khi chủ sở hữu chọn.",
+    yes: "Đồng ý, chia sẻ",
+    no: "Chỉ mình tôi",
+    outcome: {
+      shared: "Đã chia sẻ",
+      waiting: "Đang chờ chủ sở hữu",
+      private: "Chỉ giữ cho bạn",
+      refused: "Giữ điều đã nhớ trước đó",
+      removed: "Không còn được chia sẻ",
+    },
+    outcomeLine: {
+      shared: "Bot khác dùng được câu này từ câu trả lời tiếp theo.",
+      waiting:
+        "Câu này trái với điều đã chia sẻ trước đó. Điều cũ vẫn có hiệu lực cho đến khi chủ sở hữu chọn.",
+      private: "Không ai khác được cho biết.",
+      refused: "Chủ sở hữu đã xem cả hai và giữ lại điều cũ.",
+      removed: "Đã được thu hồi, nên Bot khác không dùng nữa.",
+    },
+    failed: "Chưa lưu được câu trả lời. Hãy thử lại.",
+  },
   sudo: {
     title: "{{name}} cần mật khẩu của máy tính",
     field: "Mật khẩu",
@@ -180,6 +214,25 @@ export const asks: Translated = {
     forgot: "Lần sau {{name}} sẽ hỏi lại.",
     failed: "Không rút lại được. Hãy thử lại.",
     gone: "Không rút lại được câu trả lời này nữa.",
+  },
+  files: {
+    attach: "Thêm ảnh hoặc tệp",
+    failed: "Một tệp chưa tải lên được. Hãy thử lại, hoặc gửi lời nhắn không kèm tệp.",
+    retry: "Thử lại {{name}}",
+  },
+  settled: {
+    region: "Câu trả lời chưa được gửi",
+    title: "Việc này đã được giải quyết trong lúc bạn đang viết",
+    copy: "Sao chép",
+    copied: "Đã sao chép",
+    send: "Gửi vào đoạn chat với {{name}}",
+    message:
+      "Về “{{title}}”, việc này đã được giải quyết trong lúc tôi đang viết câu trả lời:\n\n{{text}}",
+    sent: "Đã gửi cho {{name}}.",
+    sendFailed: "Chưa gửi được đến {{name}}. Nội dung bạn viết vẫn còn ở đây.",
+    letGo: "Bỏ câu trả lời này",
+    gone: "Đã bỏ câu trả lời.",
+    undo: "Hoàn tác",
   },
   stopAsking: {
     action: "Đừng hỏi trước trong đoạn chat này nữa",

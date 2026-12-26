@@ -1,9 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Presun a odovzdanie",
-  intro:
-    "Presuňte tento pracovný priestor do inej inštalácie Novogentu alebo ho odovzdajte niekomu inému.",
+  title: "Presunúť pracovný priestor",
+  intro: "Preneste nastavenia a Boty do iného Novogentu alebo ich z neho načítajte.",
   settings: {
     title: "Nastavenia pracovného priestoru",
     explain:
@@ -13,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Nepodarilo sa exportovať nastavenia. Skúste to znova.",
     import: "Importovať nastavenia",
     importing: "Importuje sa…",
-    ownerOnly: "Nastavenia importuje iba vlastník.",
+    ownerOnly:
+      "Nastavenia a Boty z tohto pracovného priestoru vynáša alebo do neho načítava len vlastník.",
     notSettings: "Toto nie je súbor s nastaveniami Novogentu.",
     tooLong: "Zásady fungovania v tomto súbore sú na pokyny pre Boty príliš dlhé.",
     unreachable:
@@ -56,19 +56,6 @@ export const transfer: Translated = {
     export: "Exportovať",
     exportFailed: "Nepodarilo sa exportovať Bota {{name}}. Skúste to znova.",
     import: "Importovať súbor Bota",
-  },
-  owner: {
-    title: "Vlastníci",
-    you: "V tejto inštalácii máte rolu vlastníka: pozývate ľudí, meníte zásady a rozpočty a odpovedáte na to, čo sa Boty pýtajú vlastníkov.",
-    member:
-      "Vlastníci pozývajú ľudí, menia zásady a rozpočty a odpovedajú na to, čo sa ich Boty pýtajú.",
-    unknown: "Vlastníci sa teraz nedajú načítať.",
-    nobody: "Najprv niekoho pozvite: vlastníkom môže byť iba ten, kto má účet.",
-    switch: "{{name}} má rolu vlastníka",
-    last: "Inštalácia potrebuje aspoň jedného vlastníka.",
-    made: "{{name}} má odteraz rolu vlastníka.",
-    removed: "{{name}} má odteraz rolu člena.",
-    failed: "Nepodarilo sa to zmeniť. Skúste to znova.",
   },
   webhooks: {
     title: "Webhooky, ktoré potrebujú nový kľúč",

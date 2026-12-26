@@ -270,6 +270,7 @@ export const abilities: Translated = {
     loadFailed: "Det går inte att ladda verktygen just nu.",
     empty: "Inga verktyg att visa.",
     needsSetup: "En tjänst behöver ställas in först",
+    blocked: "Fungerar inte på den här Botens dator än",
     setUp: "Ställ in",
     setUpInModels: "Ställ in under Modeller",
     ownerOnly:

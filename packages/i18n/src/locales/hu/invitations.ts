@@ -2,13 +2,12 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "Emberek meghívása",
-  title: "Meghívók",
   intro: "Egy meghívólinkkel egy ember hozhat létre fiókot. Minden link egyszer használható.",
   label: "Kinek szól?",
   labelHint: "Nem kötelező. Csak te látod.",
   bots: "Botok ennek az embernek",
   botsHint:
-    "Csak azokat a Botokat látja, akikhez itt hozzáférést adsz neki. Később a „Csapatfelépítés” oldalon módosíthatod.",
+    "Csak azokat a Botokat látja, amelyeket itt megnyitsz. Mindenkinek saját csevegései vannak: másokét nem látja. A közös csevegés jogával a Bot mindenki számára nyitott témáit is olvassa, az első üzenettől. Ezt később a csapatfelépítés oldalon módosíthatod.",
   newPerson: "Az új ember",
   first: "Ez nyílik meg először",
   theyChoose: "Ő választ",
@@ -32,5 +31,4 @@ export const invitations: Translated = {
   expired: "Lejárt",
   revoked: "Visszavonva",
   revoke: "Visszavonás",
-  forbidden: "Csak az hívhat meg embereket, aki a Novogentet telepítette.",
 };

@@ -124,6 +124,8 @@ export const installer: Translated = {
     root: "Comanda rulează ca root. Pentru Boți este mai sigur un cont obișnuit.",
     tools: "Găsite: {{tools}}",
     hermesNone: "Hermes nu există pe acest computer",
+    hermesWsl:
+      "Pe acest computer există un Hermes instalat în Linux (WSL): {{path}}. Novogent are nevoie de unul în Windows. Ca să îi aduci agenții, rulează hermes backup în Linux, iar după ce Hermes este instalat în Windows, rulează acolo hermes import cu fișierul creat.",
     hermesBroken: "nu rulează: {{error}}",
     hermesMethod: "instalat cu {{method}} în {{dir}}",
     hermesOld:
@@ -156,6 +158,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} este mai vechi decât {{min}}. Cum continui?",
     update: "Actualizează acest Hermes",
     install: "Instalează un Hermes nou cu programul lui oficial de instalare",
+    folder: "Este în alt folder",
+    folderQuestion: "În ce folder este Hermes?",
+    folderEmpty:
+      "Folderul nu conține niciun Hermes. Alege folderul în care se află config.yaml al lui Hermes.",
+    folderTaken: "Folderul aparține unui Novogent instalat pe acest computer. Alege alt folder.",
+    folderNoProgram:
+      "Folderul conține agenții unui Hermes, dar nu și programul care îi rulează. Alege alt folder. Ca să păstrezi acești agenți, anulează, ia-o de la capăt, instalează un Hermes nou și numește acest folder când ți se cere unde stau Boții.",
     stop: "Oprește-te aici",
     stopHint: "Instalează tu Hermes, apoi rulează din nou",
     missingQuestion:
@@ -171,6 +180,11 @@ export const installer: Translated = {
     updateFailed: "Actualizarea Hermes s-a încheiat cu codul {{code}}.",
     installing: "Se rulează programul de instalare Hermes ({{url}})",
     installFailed: "Programul de instalare Hermes s-a încheiat cu codul {{code}}.",
+    installerChanged:
+      "Descărcarea programului de instalare Hermes nu este cea așteptată de Novogent ({{url}}). Nu a rulat nimic.",
+    installerUnreachable:
+      "Programul de instalare Hermes nu a putut fi descărcat ({{url}}). Nu a rulat nimic. Verifică conexiunea la internet a acestui computer.",
+    retry: "Reîncearcă",
     installed: "Hermes este instalat",
     notSettled:
       "Nici după instalare și actualizare nu există o instalare Hermes pe care Novogent să o poată folosi. Vezi novogent doctor.",
@@ -189,6 +203,7 @@ export const installer: Translated = {
     existingHint_few: "{{path}}; cei {{count}} agenți de acolo devin Boți",
     existingHint_other: "{{path}}; cei {{count}} de agenți de acolo devin Boți",
     existingNew: "{{path}}, se creează acum",
+    folder: "Într-un Hermes din alt folder",
     sharedGateway: "Gateway-ul propriului tău Hermes rulează; îl folosește și Novogent.",
   },
   workspace: {
@@ -555,6 +570,7 @@ export const installer: Translated = {
       off: "Backupurile nu au încă o cheie de recuperare.",
       notInstalled: "Novogent nu este instalat aici.",
       busy: "Alt backup sau o restaurare este deja în curs.",
+      changed: "Boții lucrau în timp ce se făcea backupul. Încearcă din nou după ce termină.",
       hermes: "Hermes nu și-a putut face backup.",
       database: "Nu s-a putut citi baza de date Novogent.",
       archive: "Nu s-a putut scrie fișierul de backup. Verifică spațiul liber pe disc.",
@@ -565,6 +581,10 @@ export const installer: Translated = {
     missingMemory: "Baza de date a memoriei nu este în acest backup: Honcho nu rula.",
     missingHermesFiles:
       "Hermes a lăsat pe dinafară câteva fișiere din partea lui; restul este în backup.",
+    missingMemoryElsewhere:
+      "Baza de date a memoriei nu este în acest backup: serviciul ei rulează separat de Novogent. Fă backup unde rulează.",
+    otherUser:
+      "Comanda trebuie rulată din contul sub care rulează Novogent, altfel lasă fișiere pe care Novogent nu le poate citi. Într-un container, adaugă --user hermes imediat după docker exec sau docker compose exec.",
     folderFailed: "Copierea în folderul de backup nu a reușit.",
     s3Failed: "Încărcarea în spațiul de stocare nu a reușit.",
   },
@@ -578,6 +598,13 @@ export const installer: Translated = {
     opened: "S-a deschis backupul. Data lui: {{date}}",
     wrongKey: "Această cheie de recuperare nu deschide backupul.",
     notABackup: "Fișierul nu este un backup Novogent sau este deteriorat.",
+    otherVersion:
+      "Backupul a fost făcut de altă versiune de Novogent sau Hermes, deci nu s-a schimbat nimic. Restaurează-l cu versiunea care l-a făcut și actualizează după aceea.",
+    otherAccess:
+      "Acest Novogent are deja conturi, diferite de cele din backup, deci nu s-a schimbat nimic. Restaurează backupul într-un Novogent nou și gol, înainte să creeze cineva un cont acolo.",
+    nextStart:
+      "Backupul este verificat și pregătit. Novogent se oprește acum și îl pune la loc când containerul pornește din nou. Dacă containerul nu pornește automat într-un minut, pornește-l. Jurnalul lui spune când s-a terminat restaurarea.",
+    nextStartUndo: "Ca să anulezi după aceea, restaurează {{file}} cu aceeași cheie de recuperare.",
     summaryTitle: "În backup",
     summary: "Data: {{date}}. Făcut de Novogent {{novogent}}, cu Hermes {{hermes}}.",
     summaryMemory: "Conține baza de date a memoriei.",
@@ -606,6 +633,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Această versiune nu poate citi ID-urile Boților din spațiul de lucru. Restaurează versiunea anterioară împreună cu baza ei de date și folderele ei de lucru.",
+    newerData:
+      "Nu s-a schimbat nimic. Versiunea pe care o rulezi acum a modificat baza de date, deci versiunea anterioară nu o poate deschide.",
+    savedData:
+      "Baza de date de dinainte de actualizare este la {{saved}}. Ca să revii la ea, rulează novogent stop, mută {{file}} și fișierele de lângă el care se termină în -wal, -shm și -journal în alt folder, copiază baza de date salvată în {{file}} și rulează din nou novogent rollback. Ce s-a înregistrat în Novogent de la actualizare lipsește apoi.",
     none: "Nu există o versiune anterioară la care să revii.",
     done: "Ai revenit la {{folder}}.",
   },

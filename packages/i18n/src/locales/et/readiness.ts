@@ -13,7 +13,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} tegemata",
   onboarding: {
     title: "Seadistamine koos Botiga {{main}}",
-    footer: "{{main}} võtab teie ühise töö käigus ette ühe sammu korraga.",
+    footer: "{{main}} võtab igaühe ette siis, kui see loeb, sel ajal kui koos töötate.",
     steps: {
       preferences: "Kuidas Botid sinu heaks töötavad",
       firstWork: "Esimene päris töö",
@@ -28,7 +28,7 @@ export const readiness: Translated = {
     continue: "Jätka vestluses",
     start: "Alusta seadistamist vestluses",
     again: "Alusta seadistamist uuesti",
-    startLine: "{{main}} pakub välja sulle sobivad seaded ja liigub siis samm-sammult edasi.",
+    startLine: "{{main}} alustab sulle mõeldud tööst ja võtab ülejäänu ette siis, kui see loeb.",
     draft: "Jätkame Novogenti seadistamist.",
     failed: "Seadistamises ei muutunud midagi. Proovi uuesti.",
   },
@@ -76,6 +76,7 @@ export const readiness: Translated = {
     toolsWaiting_one: "{{count}} sisselülitatud tööriist vajab veel seadistamist.",
     toolsWaiting_other: "{{count}} sisselülitatud tööriista vajab veel seadistamist.",
     memoryOn: "Sees kõigi Bottide jaoks.",
+    memorySilent: "Sees, kuid ei vasta. Botid töötavad ilma selleta.",
     memoryHere: "Väljas. See server saab seda Dockeris käitada.",
     memoryDocker: "Väljas. Docker siin ei tööta, nii et ühendada saab mujal töötava mäluteenuse.",
     memoryOutside: "Väljas. Selle serveriga saab ühendada mujal töötava mäluteenuse.",
@@ -91,6 +92,7 @@ export const readiness: Translated = {
     backupsNotYet: "Sees. Ühtegi varukoopiat pole veel tehtud.",
     backupsFailed: "Viimane varundamine ebaõnnestus.",
     backupsOnlyHere: "Kõik koopiad jäävad sellesse arvutisse.",
+    backupsSameVolume: "Iga koopia on konteineri enda andmekandjal ja läheb koos sellega kaduma.",
     backupsCopyFailed: "Viimast koopiat ei õnnestunud sellest arvutist välja viia.",
     backupsUnavailable: "See server ei tee varukoopiaid.",
     phoneReady_one: "Omanik saab neid {{count}} seadmes.",
@@ -101,6 +103,8 @@ export const readiness: Translated = {
     hermesCurrent: "Ajakohane.",
     hermesUpdate: "Uuem versioon on saadaval.",
     hermesUpdating: "Uuendamine käib.",
+    hermesOutlived:
+      "Uuendatud, kuid vanem versioon töötab veel. See taaskäivitub, kui ükski Bot ei tööta.",
     hermesUpdateElsewhere: "Uuem versioon on saadaval. Hermest uuendatakse seal, kus see töötab.",
     hermesUntested:
       "Selle Novogenti jaoks ajakohane. Uuem versioon on saadaval, aga veel katsetamata.",

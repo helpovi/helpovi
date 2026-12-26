@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} ingin mengubah file di folder",
     site: "{{name}} ingin mengakses {{host}}",
     screen: "{{name}} ingin memakai komputernya",
+    schedule: "{{name}} ingin membuat rutinitas",
+    scheduleEdit: "{{name}} ingin mengubah rutinitas",
     reason: "Alasan bertanya: {{reason}}",
     once: "Izinkan",
     session: "Izinkan untuk chat ini",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Menambahkan koneksi ke Bot lewat alamatnya",
+      },
+      mail: {
+        setUp: "Memberi Bot alamat email sendiri",
       },
       memory: {
         addLinkedSpace: "Menautkan ruang kerja memori dari komputer lain",
@@ -127,6 +132,36 @@ export const asks: Translated = {
     forbiddenLine: "Ini mengubah cara kerja Bot di sini. Minta pemilik untuk membuka chat ini.",
     failed: "Tidak semua pengaturan tersimpan. Coba lagi.",
   },
+  share: {
+    title: "Perlukah semua orang di sini tahu ini?",
+    titleTeam: "Perlukah tim {{name}} tahu ini?",
+    readers:
+      "Jika setuju, setiap Bot bisa memakai persis kalimat ini, dan semua orang di sini bisa membacanya di memori bersama beserta nama Anda.",
+    readersTeam:
+      "Jika setuju, Bot di tim {{name}} bisa memakai persis kalimat ini, dan siapa pun yang boleh membuka memori tim itu membacanya beserta nama Anda.",
+    rest: "Tidak ada hal lain dari chat ini yang ikut. Tanpa jawaban, kalimat ini tetap hanya milik Anda.",
+    replaces: "Kalimat ini menggantikan “{{text}}”.",
+    contradicts:
+      "Kalimat ini bertentangan dengan “{{text}}”. Yang lama tetap berlaku sampai seorang pemilik memilih.",
+    yes: "Ya, bagikan",
+    no: "Hanya saya",
+    outcome: {
+      shared: "Dibagikan",
+      waiting: "Menunggu pemilik",
+      private: "Disimpan hanya untuk Anda",
+      refused: "Fakta lama tetap berlaku",
+      removed: "Tidak lagi dibagikan",
+    },
+    outcomeLine: {
+      shared: "Bot lain bisa memakai kalimat ini mulai balasan berikutnya.",
+      waiting:
+        "Ini bertentangan dengan yang dibagikan sebelumnya. Yang lama berlaku sampai seorang pemilik memilih.",
+      private: "Tidak ada orang lain yang diberi tahu.",
+      refused: "Seorang pemilik melihat keduanya dan mempertahankan yang lama.",
+      removed: "Sudah ditarik kembali, jadi Bot lain tidak memakainya.",
+    },
+    failed: "Jawaban Anda gagal disimpan. Coba lagi.",
+  },
   sudo: {
     title: "{{name}} perlu kata sandi komputer",
     field: "Kata sandi",
@@ -178,6 +213,24 @@ export const asks: Translated = {
     forgot: "{{name}} akan bertanya lagi lain kali.",
     failed: "Gagal menariknya kembali. Coba lagi.",
     gone: "Jawaban ini sudah tidak bisa ditarik kembali.",
+  },
+  files: {
+    attach: "Tambah gambar atau file",
+    failed: "Ada file yang gagal diunggah. Coba lagi, atau kirim teks Anda tanpa file itu.",
+    retry: "Coba lagi {{name}}",
+  },
+  settled: {
+    region: "Jawaban yang belum terkirim",
+    title: "Ini sudah diselesaikan saat Anda masih menulis",
+    copy: "Salin",
+    copied: "Disalin",
+    send: "Kirim ke chat {{name}}",
+    message: "Tentang “{{title}}”, yang sudah diselesaikan saat saya menulis jawaban:\n\n{{text}}",
+    sent: "Terkirim ke {{name}}.",
+    sendFailed: "Gagal terkirim ke {{name}}. Tulisan Anda masih ada di sini.",
+    letGo: "Lepaskan jawaban ini",
+    gone: "Jawaban dilepaskan.",
+    undo: "Urungkan",
   },
   stopAsking: {
     action: "Jangan tanya lagi di chat ini",

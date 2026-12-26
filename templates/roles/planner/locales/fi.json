@@ -2,6 +2,20 @@
   "title": "Suunnittelija",
   "promise": "Tekee kiireisestä viikosta suunnitelman",
   "purpose": "Suunnitelmat, aikataulut ja tehtävälistat",
+  "starters": {
+    "week": {
+      "label": "Suunnittele viikkoni",
+      "message": "Suunnittele viikkoni kertomani perusteella, anna jokaiselle asialle aika ja jätä tilaa yllätyksille. Mitä minun täytyy tehdä ja mihin mennessä:"
+    },
+    "steps": {
+      "label": "Pilko iso työ vaiheisiin",
+      "message": "Pilko tämä työ vaiheisiin, jotka saan valmiiksi enintään päivässä, järjestyksessä ja jokaiselle päivämäärä. Työ ja milloin sen on oltava valmis:"
+    },
+    "calendar": {
+      "label": "Katso kalenteriani",
+      "message": "Lue kalenterini seuraavan seitsemän päivän ajalta. Kerro, mitkä menevät päällekkäin, mihin pitää valmistautua ja milloin minulla on aikaa työskennellä. Älä muuta mitään äläkä lähetä mitään."
+    }
+  },
   "keeps": {
     "week": "Viikon suunnitelma (plans/)"
   },

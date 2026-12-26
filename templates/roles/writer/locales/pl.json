@@ -2,8 +2,22 @@
   "title": "Teksty",
   "promise": "Zamienia luźne pomysły w jasny tekst",
   "purpose": "Pisanie i redagowanie",
+  "starters": {
+    "draft": {
+      "label": "Napisz pierwszy szkic",
+      "message": "Napisz pierwszy szkic z tych notatek. Kto to czyta, jak długi ma być i notatki:"
+    },
+    "edit": {
+      "label": "Uprość tekst",
+      "message": "Zrób ten tekst jaśniejszym i krótszym, nie zmieniając jego sensu, a potem wypisz, co zmieniono:"
+    },
+    "titles": {
+      "label": "Podaj dziesięć tytułów",
+      "message": "Podaj mi dziesięć tytułów do tego, od prostych po odważne, i powiedz, którego warto użyć:"
+    }
+  },
   "keeps": {
-    "voice": "Styl i teksty firmy, w writing/"
+    "voice": "Głos firmy w company/brand.md i jej teksty w writing/"
   },
   "firstTask": "Opisz nasz styl na podstawie tego, co już mamy napisane"
 }

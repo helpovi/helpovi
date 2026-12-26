@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Φόρτωση Bot…",
   unread: "νέα μηνύματα",
+  markUnread: "Σήμανση ως μη αναγνωσμένου",
+  unreadFailed: "Η σήμανση δεν έγινε. Δοκιμάστε ξανά.",
+  markedUnread: "σημειωμένο ως μη αναγνωσμένο",
   more: "Επιλογές για {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -29,6 +32,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} βοηθοί δουλεύουν…",
     empty: "Κανένα μήνυμα ακόμα",
     unreachable: "Αυτό το Bot δεν απαντά",
+    failed: "Η τελευταία απάντηση δεν ολοκληρώθηκε",
+    carriesOn: "Εξαντλήθηκε το όριο, συνεχίζει ώρα {{time}}",
   },
   doing: {
     web: "Ψάχνει στο διαδίκτυο…",
@@ -56,6 +61,10 @@ export const roster: Translated = {
     groupNamed: "Γράφει στην ομαδική «{{title}}»…",
     chat: "Συνομιλεί σε άλλη εφαρμογή…",
     chatOn: "Συνομιλεί στην εφαρμογή {{app}}…",
+    topic: "Δουλεύει σε θέμα…",
+    topicNamed: "Δουλεύει στο θέμα «{{title}}»…",
+    topicWaits: "Σας περιμένει σε θέμα",
+    topicWaitsNamed: "Σας περιμένει στο θέμα «{{title}}»",
     waitingThere: "Περιμένει απάντηση εκεί",
   },
   app: {
@@ -108,6 +117,8 @@ export const roster: Translated = {
     failed: "Η επιλογή σας δεν αποθηκεύτηκε. Δοκιμάστε ξανά.",
   },
   menu: {
+    pin: "Καρφίτσωμα",
+    unpin: "Ξεκαρφίτσωμα",
     home: "Να ανοίγει στην αρχική",
     leaveHome: "Να μην ανοίγει στην αρχική",
     edit: "Επεξεργασία",
@@ -133,6 +144,8 @@ export const roster: Translated = {
       "Επιλέξτε ένα Bot στα αριστερά ή γράψτε εδώ τη δουλειά και το Bot {{name}} θα την αναθέσει.",
     yours: "Τι θέλετε να αναλάβει το Bot {{name}};",
     writeHere: "Επιλέξτε άλλο Bot στα αριστερά ή γράψτε εδώ στο Bot {{name}}.",
+    giveWorkAlone: "Γράψτε εδώ τη δουλειά και {{name}} τη μοιράζει.",
+    writeAlone: "Γράψτε εδώ σε {{name}}.",
     placeholder: "Εργασία ή ερώτηση προς {{name}}…",
     waiting: "Σας περιμένουν",
     openForYou: "Άνοιγμα στη σελίδα «Για εσάς»",

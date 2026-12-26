@@ -29,6 +29,7 @@ export const voice: Translated = {
   dictate: "Tala í stað þess að skrifa",
   dictation: {
     listening: "Hlustar…",
+    allowMic: "Leyfðu hljóðnemann í vafranum til að byrja.",
     working: "Breytir í texta…",
     done: "Lokið, breyta í texta",
     cancel: "Hætta við",
@@ -44,6 +45,11 @@ export const voice: Translated = {
   },
   readAloud: "Lesa upphátt",
   stopReading: "Hætta að lesa",
+  replies: {
+    read: "Lesa svör upphátt",
+    costs: "Þessi rödd kostar pening fyrir hvert svar sem hún les.",
+    mayCost: "Þessi rödd getur kostað pening fyrir hvert svar.",
+  },
   listen: "Hlusta",
   listenTo: "Láta Bottann {{name}} lesa",
   problems: {

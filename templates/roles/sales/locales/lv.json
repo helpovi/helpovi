@@ -2,6 +2,20 @@
   "title": "Pārdošana",
   "promise": "Neaizmirst nevienu potenciālo klientu",
   "purpose": "Potenciālie klienti, piedāvājumi un tālākā saziņa",
+  "starters": {
+    "followup": {
+      "label": "Kam jāatgādina par sevi?",
+      "message": "Uzskaiti potenciālos klientus, kuriem nedēļu vai ilgāk neviens nav rakstījis, un sagatavo katram īsu ziņu. Neko nesūti."
+    },
+    "offer": {
+      "label": "Uzrakstīt piedāvājumu",
+      "message": "Uzraksti piedāvājumu no tā, ko pastāstīšu. Klients, ko viņam vajag, un mūsu cena:"
+    },
+    "meeting": {
+      "label": "Sagatavoties pārdošanas sapulcei",
+      "message": "Sagatavo mani pārdošanas sapulcei: kas viņi ir, ko viņiem droši vien vajag, pieci jautājumi, ko uzdot, un gaidāmie iebildumi. Tikšos ar:"
+    }
+  },
   "keeps": {
     "leads": "Potenciālie klienti un nākamais solis ar katru, mapē records/leads",
     "offers": "Piedāvājumi un saziņa, līdz klients piekrīt vai atsakās"

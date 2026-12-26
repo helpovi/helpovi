@@ -2,8 +2,22 @@
   "title": "写作",
   "promise": "把零散的想法写成清楚的文字",
   "purpose": "写作和编辑",
+  "starters": {
+    "draft": {
+      "label": "写一份初稿",
+      "message": "根据这些笔记写一份初稿。读者、篇幅和笔记："
+    },
+    "edit": {
+      "label": "让文字更清楚",
+      "message": "在不改变原意的前提下把这段文字改得更清楚、更短，然后列出你改了什么："
+    },
+    "titles": {
+      "label": "给我十个标题",
+      "message": "为这个内容给出十个标题，从平实到大胆，并说说你会用哪个："
+    }
+  },
   "keeps": {
-    "voice": "公司的语言风格和文稿，存放在 writing/"
+    "voice": "公司的语言风格（company/brand.md）和文稿（writing/）"
   },
   "firstTask": "根据我们写过的内容，总结我们的语言风格"
 }

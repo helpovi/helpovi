@@ -2,6 +2,20 @@
   "title": "Kutatás",
   "promise": "Utánajár a kérdéseidnek, és ellenőrzi, amit talál",
   "purpose": "Kutatás és tényellenőrzés",
+  "starters": {
+    "find": {
+      "label": "Kérdés kikutatása",
+      "message": "Keress megalapozott választ erre a kérdésre. Először a választ add meg, aztán a forrásokat és azt, mennyire vagy biztos benne:"
+    },
+    "check": {
+      "label": "Állítás ellenőrzése",
+      "message": "Ellenőrizd, igaz-e ez. Mondd meg, mi támasztja alá, mi szól ellene, és mit nem tud senki:"
+    },
+    "compare": {
+      "label": "Lehetőségek összehasonlítása",
+      "message": "Hasonlítsd össze ezeket a lehetőségeket kikeresett tények alapján, egy táblázatban, és mondd meg, melyiket választanád és miért:"
+    }
+  },
   "keeps": {
     "findings": "Kutatási eredmények és a forrásaik, itt: research/"
   },

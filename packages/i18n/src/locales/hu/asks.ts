@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} fájlokat szeretne módosítani egy mappában",
     site: "{{name}} csatlakozni szeretne ide: {{host}}",
     screen: "{{name}} használni szeretné a számítógépét",
+    schedule: "{{name}} rutint szeretne beállítani",
+    scheduleEdit: "{{name}} módosítani szeretne egy rutint",
     reason: "Ezért kérdezi: {{reason}}",
     once: "Engedélyezem",
     session: "Engedélyezem ebben a csevegésben",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Cím alapján kapcsolatot ad egy Bothoz",
+      },
+      mail: {
+        setUp: "Saját e-mail-címet ad egy Botnak",
       },
       memory: {
         addLinkedSpace: "Csatlakoztat egy memóriaterületet egy másik számítógépről",
@@ -129,6 +134,36 @@ export const asks: Translated = {
       "Ezek határozzák meg, hogyan dolgoznak itt a Botok. Kérj meg egy tulajdonost, hogy nyissa meg ezt a csevegést.",
     failed: "Nem sikerült minden beállítást menteni. Próbáld újra.",
   },
+  share: {
+    title: "Tudja ezt itt mindenki?",
+    titleTeam: "Tudja ezt {{name}} csapata is?",
+    readers:
+      "Ha igent mondasz, minden Bot pontosan ezt a mondatot használhatja, és itt mindenki elolvashatja a közös memóriában a neveddel együtt.",
+    readersTeam:
+      "Ha igent mondasz, {{name}} csapatának Botjai pontosan ezt a mondatot használhatják, és aki megnyithatja a csapat memóriáját, a neveddel együtt olvassa.",
+    rest: "Ebből a csevegésből más nem megy vele. Válasz nélkül csak a tiéd marad.",
+    replaces: "Ennek a helyébe lép: „{{text}}”",
+    contradicts:
+      "Ellentmond ennek: „{{text}}”. Amíg egy tulajdonos nem választ, az marad érvényben.",
+    yes: "Igen, megosztom",
+    no: "Csak én",
+    outcome: {
+      shared: "Megosztva",
+      waiting: "Tulajdonosra vár",
+      private: "Csak nálad maradt",
+      refused: "A korábbi tény marad",
+      removed: "Már nincs megosztva",
+    },
+    outcomeLine: {
+      shared: "A többi Bot a következő válaszától használhatja ezt a mondatot.",
+      waiting:
+        "Ellentmond valaminek, amit korábban osztottak meg. Amíg egy tulajdonos nem választ, az marad érvényben.",
+      private: "Senki más nem tud róla.",
+      refused: "Egy tulajdonos mindkettőt megnézte, és a korábbit tartotta meg.",
+      removed: "Visszavonták, ezért a többi Bot nem használja.",
+    },
+    failed: "A válaszod nem lett elmentve. Próbáld újra.",
+  },
   sudo: {
     title: "{{name}} a számítógép jelszavát kéri",
     field: "Jelszó",
@@ -180,6 +215,24 @@ export const asks: Translated = {
     forgot: "{{name}} legközelebb újra megkérdezi.",
     failed: "Nem sikerült visszavonni. Próbáld újra.",
     gone: "Ez a válasz már nem vonható vissza.",
+  },
+  files: {
+    attach: "Kép vagy fájl hozzáadása",
+    failed: "Egy fájl nem töltődött fel. Próbáld újra, vagy küldd el a válaszodat nélküle.",
+    retry: "{{name}} újrapróbálása",
+  },
+  settled: {
+    region: "El nem küldött válaszok",
+    title: "Ez lezárult, miközben írtál",
+    copy: "Másolás",
+    copied: "Másolva",
+    send: "Küldés {{name}} csevegésébe",
+    message: "Erről: „{{title}}”, ami lezárult, miközben a válaszomat írtam:\n\n{{text}}",
+    sent: "Elküldve ide: {{name}} csevegése.",
+    sendFailed: "Nem jutott el ide: {{name}}. Amit írtál, még megvan.",
+    letGo: "Válasz elvetése",
+    gone: "Válasz elvetve.",
+    undo: "Visszavonás",
   },
   stopAsking: {
     action: "Ne kérdezzen ebben a csevegésben",

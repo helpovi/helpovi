@@ -2,6 +2,20 @@
   "title": "Sala",
   "promise": "Fylgir hverju sölutækifæri eftir",
   "purpose": "Sölutækifæri, tilboð og eftirfylgni",
+  "starters": {
+    "followup": {
+      "label": "Hverjum þarf að fylgja eftir?",
+      "message": "Teldu upp sölutækifærin sem enginn hefur skrifað í viku eða lengur og semdu stutt skilaboð fyrir hvert. Sendu ekkert."
+    },
+    "offer": {
+      "label": "Skrifa tilboð",
+      "message": "Skrifaðu tilboð út frá því sem ég segi. Viðskiptavinurinn, þarfir hans og verðið okkar:"
+    },
+    "meeting": {
+      "label": "Undirbúa sölufund",
+      "message": "Undirbúðu mig fyrir sölufund: hver þau eru, hvað þau þurfa líklega, fimm spurningar til að spyrja og mótbárurnar sem má búast við. Ég er að hitta:"
+    }
+  },
   "keeps": {
     "leads": "Sölutækifæri og næsta skref í hverju þeirra, í records/leads",
     "offers": "Tilboð og eftirfylgni þar til sala næst eða tapast"

@@ -11,6 +11,7 @@ export const errors: Translated = {
   ownerCodeInvalid:
     "Este código de configuração não está certo. Usa o que apareceu no fim da instalação.",
   invitationNotPending: "Já não é possível cancelar este convite.",
+  accountClosed: "Um proprietário encerrou esta conta. Pede-lhe que a volte a abrir.",
   wrongCredentials: "O email e a palavra-passe não correspondem.",
   emailTaken: "Já existe uma conta com este email. Experimenta iniciar sessão.",
   passwordTooShort: "Esta palavra-passe é demasiado curta.",
@@ -26,11 +27,19 @@ export const errors: Translated = {
   passkeyUnsupported:
     "Este dispositivo não consegue guardar chaves de acesso. Usa antes uma palavra-passe.",
   signUpExpired: "A criação da conta demorou demasiado e expirou. Recomeça.",
-  sessionNotFresh:
-    "Por segurança, volta a iniciar sessão antes de adicionares uma chave de acesso.",
-  forbidden: "Só quem instalou o Novogent pode fazer isto.",
+  sessionNotFresh: "Por segurança, volta a iniciar sessão antes de alterares isto.",
+  wrongCode: "Esse código não está certo. Introduz o que a app mostra agora.",
+  wrongBackupCode: "Esse código de recuperação não está certo ou já foi usado.",
+  codeExpired: "O código demorou demasiado. Volta a iniciar sessão.",
+  codeTries: "Demasiados códigos errados. Volta a iniciar sessão.",
+  codeLocked: "Demasiados códigos errados. Espera 15 minutos e tenta novamente.",
+  tooMany: "Demasiadas tentativas. Espera um pouco e tenta novamente.",
+  forbidden: "A tua conta não tem permissão para isto. Pede a um proprietário.",
   unknown: "Algo correu mal. Tenta novamente.",
   page: "Não foi possível abrir esta página.",
   pageUpdated: "O Novogent foi atualizado. A carregar a nova versão…",
   pageRetry: "Recarregar",
+  noPage: "Não há nada neste endereço.",
+  noPageBody: "O link pode ser antigo ou faltar-lhe uma parte.",
+  noPageAction: "Ir para os Bots",
 };

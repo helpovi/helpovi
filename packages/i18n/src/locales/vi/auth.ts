@@ -8,6 +8,12 @@ export const auth: Translated = {
   ownerTitle: "Thiết lập Novogent",
   ownerIntro:
     "Bạn là người đầu tiên ở đây. Bạn có thể quản lý không gian làm việc này và mời thêm người.",
+  dataMissing:
+    "Nếu Novogent này từng có công ty, hãy dừng tại đây: dữ liệu của công ty chưa được kết nối với máy chủ này.",
+  dataMissingCheck:
+    "Khi đó đừng tạo tài khoản ở đây. Kết nối lại ổ lưu trữ hoặc thư mục đã chứa công ty vào /opt/data rồi khởi động lại Novogent. Công ty sẽ trở lại như cũ. Nếu đây là Novogent mới, hãy làm tiếp bên dưới.",
+  dataLost:
+    "Máy chủ này không giữ dữ liệu. Mọi thứ trong đó sẽ mất khi máy chủ được cập nhật hoặc thay thế. Hãy kết nối một ổ lưu trữ có tên hoặc một thư mục vào /opt/data trước khi tạo tài khoản.",
   ownerCode: "Mã thiết lập",
   ownerCodeHint: "Mã hiện ra khi cài đặt xong, hoặc NOVOGENT_OWNER_CODE nếu chạy trong container.",
   ownerCodeMissing: "Nhập mã thiết lập",
@@ -31,5 +37,18 @@ export const auth: Translated = {
   createAccountWithPassword: "Tạo tài khoản bằng mật khẩu",
   usePasswordInstead: "Dùng mật khẩu",
   usePasskeyInstead: "Dùng khóa truy cập",
+  code: {
+    title: "Nhập mã",
+    body: "Mở ứng dụng xác thực và nhập sáu chữ số hiển thị cho không gian làm việc này.",
+    label: "Mã sáu chữ số",
+    backupTitle: "Nhập mã dự phòng",
+    backupBody: "Dùng một trong các mã bạn đã lưu khi bật ứng dụng. Mỗi mã dùng được một lần.",
+    backupLabel: "Mã dự phòng",
+    useBackup: "Dùng mã dự phòng",
+    useApp: "Dùng ứng dụng xác thực",
+    trust: "Không hỏi mã trên thiết bị này trong 30 ngày",
+    submit: "Tiếp tục",
+    checking: "Đang kiểm tra…",
+  },
   passkeyNotHere: "Khóa truy cập không dùng được ở địa chỉ này, nên tài khoản này dùng mật khẩu.",
 };

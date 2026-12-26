@@ -2,6 +2,7 @@ import type { Translated } from "../../translation";
 
 export const sections: Translated = {
   name: "שם הקטגוריה",
+  pinned: "מוצמדים",
   loose: "צ׳אטים אחרים",
   placeholder: "לקוחות, בית…",
   save: "שמירה",

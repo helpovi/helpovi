@@ -276,6 +276,7 @@ export const abilities: Translated = {
     loadFailed: "Die Tools können gerade nicht geladen werden.",
     empty: "Keine Tools vorhanden.",
     needsSetup: "Zuerst muss ein Dienst eingerichtet werden",
+    blocked: "Geht auf dem Computer dieses Bots noch nicht",
     setUp: "Einrichten",
     setUpInModels: "Unter „Modelle“ einrichten",
     ownerOnly:

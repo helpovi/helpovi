@@ -1,0 +1,56 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "Atividade",
+  intro: "O que os teus Bots fizeram, e quando.",
+  views: "O que mostrar",
+  worked: {
+    title: "Quem trabalhou e quando",
+    period: "Período",
+    day: "24 horas",
+    week: "7 dias",
+    waits: "À tua espera",
+    waiting: "À tua espera",
+    busy: "Com trabalho",
+    busyNote: "“Com trabalho” é algo que não podes abrir, como a conversa de outra pessoa.",
+    runs: "{{name}}, {{count}} vezes",
+    several_one: "Um trabalho",
+    several_many: "{{count}} de trabalhos",
+    several_other: "{{count}} trabalhos",
+    kinds: {
+      cards: "Tarefas",
+      routines: "Rotinas",
+      chats: "Conversas",
+      busy: "Com trabalho",
+    },
+    empty: "Nenhum Bot trabalhou neste período.",
+    loadFailed: "Não é possível carregar quem trabalhou e quando, de momento.",
+  },
+  between: {
+    title: "Entre Bots",
+    intro_one: "O que os teus Bots perguntaram uns aos outros no último dia.",
+    intro_many: "O que os teus Bots perguntaram uns aos outros nos últimos {{count}} de dias.",
+    intro_other: "O que os teus Bots perguntaram uns aos outros nos últimos {{count}} dias.",
+    empty: "Nenhum Bot perguntou nada a outro ultimamente.",
+    loadFailed:
+      "Não é possível carregar o que os teus Bots perguntaram uns aos outros, de momento.",
+    unread: "Não é possível ler {{names}} de momento, por isso pode faltar alguma coisa.",
+    earlier: "Mostrar anteriores",
+    forCard: "Para “{{title}}”",
+    answer: "Resposta de {{name}}",
+    why: "Porque não há resposta",
+    line: {
+      answered: "{{from}} perguntou a {{to}}",
+      waiting: "{{from}} espera por {{to}}",
+      elsewhere: "{{from}} perguntou a {{to}}",
+      failed: "{{from}} não recebeu resposta de {{to}}",
+      told: "{{from}} escreveu a {{to}}",
+    },
+    note: {
+      waiting: "Ainda sem resposta.",
+      elsewhere: "A resposta chegou mais tarde, na conversa de {{to}}.",
+      failed: "A pergunta terminou sem resposta.",
+      told: "Não foi pedida resposta.",
+    },
+  },
+};

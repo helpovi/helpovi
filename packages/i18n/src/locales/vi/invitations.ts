@@ -2,12 +2,12 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "Mời người khác",
-  title: "Lời mời",
   intro: "Mỗi liên kết mời cho phép một người tạo tài khoản và chỉ dùng được một lần.",
   label: "Mời ai?",
   labelHint: "Không bắt buộc. Chỉ mình bạn thấy.",
   bots: "Bot cho người này",
-  botsHint: "Người này chỉ thấy những Bot bạn mở ở đây. Sau này bạn đổi được trong Sơ đồ tổ chức.",
+  botsHint:
+    "Người này chỉ thấy những Bot bạn mở ở đây. Mỗi người có đoạn chat riêng: không ai thấy đoạn chat của người khác. Với quyền Chat chung, người này còn đọc các chủ đề mở cho mọi người của Bot, từ tin đầu tiên. Bạn có thể đổi sau trong Sơ đồ tổ chức.",
   newPerson: "Người mới",
   first: "Bot mở đầu tiên",
   theyChoose: "Để người đó chọn",
@@ -31,5 +31,4 @@ export const invitations: Translated = {
   expired: "Đã hết hạn",
   revoked: "Đã hủy",
   revoke: "Hủy",
-  forbidden: "Chỉ người thiết lập Novogent mới mời được người khác.",
 };

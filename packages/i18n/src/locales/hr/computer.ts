@@ -168,7 +168,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Docker spremnik",
-        hint: "Naredbe se izvršavaju u vlastitom spremniku s trajnim radnim prostorom. Poslužitelj ostaje izvan dosega.",
+        hint: "Naredbe se izvršavaju u vlastitom spremniku s trajnim radnim prostorom. Koraci u pregledniku i dalje se izvode na poslužitelju.",
       },
       modal: {
         label: "Modalov sandbox u oblaku",

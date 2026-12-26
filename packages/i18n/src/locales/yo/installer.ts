@@ -117,6 +117,8 @@ export const installer: Translated = {
     root: "Ó ń ṣiṣẹ́ gẹ́gẹ́ bí root. Àkáǹtì lásán ló ní ààbò jù fún àwọn Bot.",
     tools: "Ohun tó rí: {{tools}}",
     hermesNone: "Kò sí Hermes lórí kọ̀ǹpútà yìí",
+    hermesWsl:
+      "Hermes kan wà nínú Linux lórí kọ̀ǹpútà yìí (WSL): {{path}}. Èyí tó wà lórí Windows fúnra rẹ̀ ni Novogent nílò. Láti kó àwọn aṣojú rẹ̀ wá, lo àṣẹ hermes backup nínú Linux, tí Hermes bá sì ti wà lórí Windows, lo àṣẹ hermes import níbẹ̀ pẹ̀lú fáìlì tó ṣẹ̀dá.",
     hermesBroken: "kò ṣiṣẹ́: {{error}}",
     hermesMethod: "{{method}} ló fi sórí ẹ̀rọ, ó wà nínú {{dir}}",
     hermesOld: "ó ti pẹ́ ju {{min}} lọ, ẹ̀yà Hermes tó pẹ́ jù tí Novogent lè lò",
@@ -144,6 +146,12 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} ti pẹ́ ju {{min}} lọ. Kí ni kó ṣe?",
     update: "Mú Hermes yìí dójú ìwọ̀n",
     install: "Fi Hermes tuntun sórí ẹ̀rọ láti orísun rẹ̀ gangan",
+    folder: "Inú fódà mìíràn ló wà",
+    folderQuestion: "Inú fódà wo ni Hermes rẹ wà?",
+    folderEmpty: "Kò sí Hermes nínú fódà yìí. Yan èyí tí config.yaml Hermes wà nínú rẹ̀.",
+    folderTaken: "Fódà yìí jẹ́ ti Novogent kan tó wà lórí kọ̀ǹpútà yìí. Yan fódà mìíràn.",
+    folderNoProgram:
+      "Àwọn aṣojú Hermes wà nínú fódà yìí, àmọ́ ètò tó ń mú wọn ṣiṣẹ́ kò sí níbẹ̀. Yan fódà mìíràn. Láti tọ́jú àwọn aṣojú yìí, fagi lé e, tún bẹ̀rẹ̀, fi Hermes tuntun sórí ẹ̀rọ, kí o sì dárúkọ fódà yìí nígbà tó bá béèrè ibi tí àwọn Bot ń gbé.",
     stop: "Dúró síbí",
     stopHint: "Fi Hermes sórí ẹ̀rọ fúnra rẹ, lẹ́yìn náà tún bẹ̀rẹ̀",
     missingQuestion: "Kò sí Hermes tí Novogent lè lò lórí kọ̀ǹpútà yìí. Ṣé kó fi sórí ẹ̀rọ báyìí?",
@@ -158,6 +166,11 @@ export const installer: Translated = {
     updateFailed: "Ìmúdójúìwọ̀n Hermes parí pẹ̀lú kóòdù {{code}}.",
     installing: "Ń fi Hermes sórí ẹ̀rọ ({{url}})",
     installFailed: "Ìfisórí-ẹ̀rọ Hermes parí pẹ̀lú kóòdù {{code}}.",
+    installerChanged:
+      "Ètò ìfisórí-ẹ̀rọ Hermes tó wọlé kì í ṣe èyí tí Novogent ń retí ({{url}}). Kò sí ohun tó ṣiṣẹ́.",
+    installerUnreachable:
+      "Ètò ìfisórí-ẹ̀rọ Hermes kò ṣeé gbà sílẹ̀ ({{url}}). Kò sí ohun tó ṣiṣẹ́. Yẹ ìsopọ̀ ayélujára kọ̀ǹpútà yìí wò.",
+    retry: "Tún gbìyànjú",
     installed: "Hermes ti wà lórí ẹ̀rọ",
     notSettled:
       "Lẹ́yìn ìfisórí-ẹ̀rọ àti ìmúdójúìwọ̀n, kò tíì sí Hermes tí Novogent lè lò. Lo novogent doctor láti mọ ìdí.",
@@ -174,6 +187,7 @@ export const installer: Translated = {
     existing: "Nínú Hermes rẹ",
     existingHint_other: "{{path}}; aṣojú {{count}} inú rẹ̀ máa di Bot",
     existingNew: "{{path}}, ó máa ṣẹ̀dá rẹ̀ báyìí",
+    folder: "Nínú Hermes tó wà ní fódà mìíràn",
     sharedGateway: "Gateway Hermes rẹ ń ṣiṣẹ́; Novogent náà máa lò ó.",
   },
   workspace: {
@@ -518,6 +532,7 @@ export const installer: Translated = {
       off: "Ẹ̀dà ìpamọ́ kò tíì ní kọ́kọ́rọ́ ìmúpadà.",
       notInstalled: "Novogent kò sí lórí ẹ̀rọ níbí.",
       busy: "Ẹ̀dà ìpamọ́ tàbí ìmúpadà mìíràn ń lọ lọ́wọ́.",
+      changed: "Àwọn Bot ń ṣiṣẹ́ nígbà tí ẹ̀dà ìpamọ́ náà ń lọ lọ́wọ́. Tún gbìyànjú tí wọ́n bá ti parí.",
       hermes: "Hermes kò lè ṣe ẹ̀dà ìpamọ́ ara rẹ̀.",
       database: "Ibùdó dátà Novogent kò ṣeé kà.",
       archive: "Fáìlì ẹ̀dà ìpamọ́ kò ṣeé kọ. Wo iye àyè dísìkì tó ṣẹ́ kù.",
@@ -527,6 +542,10 @@ export const installer: Translated = {
       "Dátà Hermes kan tàbí jù bẹ́ẹ̀ lọ kò sí nínú ẹ̀dà ìpamọ́ yìí. Yẹ ìsopọ̀ wọn wò ní Ààtò > Sáfà, kí o sì tún ṣe ẹ̀dà ìpamọ́.",
     missingMemory: "Ibùdó dátà ìrántí kò sí nínú ẹ̀dà ìpamọ́ yìí: Honcho rẹ̀ kò ṣiṣẹ́.",
     missingHermesFiles: "Hermes yọ àwọn fáìlì kan sílẹ̀ nínú apá tirẹ̀; ìyókù wà nínú ẹ̀dà ìpamọ́.",
+    missingMemoryElsewhere:
+      "Ibùdó dátà ìrántí kò sí nínú ẹ̀dà ìpamọ́ yìí: ètò rẹ̀ kò sí lára Novogent. Ṣe ẹ̀dà ìpamọ́ rẹ̀ níbi tó ti ń ṣiṣẹ́.",
+    otherUser:
+      "Orúkọ ìwọlé tí Novogent fi ń ṣiṣẹ́ ló gbọ́dọ̀ lo àṣẹ yìí, àìjẹ́ bẹ́ẹ̀ á fi fáìlì tí Novogent kò lè kà sílẹ̀. Nínú container, fi --user hermes kún un lẹ́yìn docker exec tàbí docker compose exec gan-an.",
     folderFailed: "Ẹ̀dà ìpamọ́ náà kò dé inú fódà rẹ̀.",
     s3Failed: "Ẹ̀dà ìpamọ́ náà kò dé ibi ìpamọ́.",
   },
@@ -540,6 +559,13 @@ export const installer: Translated = {
     opened: "Ó ti ṣí ẹ̀dà ìpamọ́ {{date}}",
     wrongKey: "Kọ́kọ́rọ́ ìmúpadà yìí kò ṣí ẹ̀dà ìpamọ́ náà.",
     notABackup: "Fáìlì yìí kì í ṣe ẹ̀dà ìpamọ́ Novogent, tàbí ó ti bàjẹ́.",
+    otherVersion:
+      "Ẹ̀yà Novogent tàbí Hermes mìíràn ló ṣe ẹ̀dà ìpamọ́ yìí, nítorí náà kò sí ohun tó yí padà. Fi ẹ̀yà tó ṣe é mú un padà, kí o tó mú un dójú ìwọ̀n.",
+    otherAccess:
+      "Novogent yìí ti ní àkáǹtì, wọ́n sì yàtọ̀ sí àwọn tó wà nínú ẹ̀dà ìpamọ́ náà, nítorí náà kò sí ohun tó yí padà. Mú ẹ̀dà ìpamọ́ náà padà sínú Novogent tuntun tó ṣófo kí ẹnikẹ́ni tó ṣẹ̀dá àkáǹtì níbẹ̀.",
+    nextStart:
+      "Ẹ̀dà ìpamọ́ náà ti gba àyẹ̀wò, ó sì ti ṣe tán. Novogent máa dúró báyìí, á sì fi í sípò nígbà tí container rẹ̀ bá tún bẹ̀rẹ̀. Tí container náà kò bá bẹ̀rẹ̀ fúnra rẹ̀ ní ìṣẹ́jú kan sí i, bẹ̀rẹ̀ rẹ̀. Àkọsílẹ̀ rẹ̀ máa sọ ìgbà tí ìmúpadà náà bá parí.",
+    nextStartUndo: "Láti dá a padà lẹ́yìn náà, fi kọ́kọ́rọ́ ìmúpadà kan náà mú {{file}} padà.",
     summaryTitle: "Ohun tó wà nínú ẹ̀dà ìpamọ́",
     summary: "Novogent {{novogent}} ló ṣe é {{date}}, pẹ̀lú Hermes {{hermes}}.",
     summaryMemory: "Ibùdó dátà ìrántí wà nínú rẹ̀.",
@@ -567,6 +593,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Ẹ̀yà yìí kò lè ka ID àwọn Bot ibi iṣẹ́. Mú ẹ̀yà tó ṣáájú padà pẹ̀lú ibùdó dátà àti fódà iṣẹ́ tirẹ̀.",
+    newerData:
+      "Kò sí ohun tó yí padà. Ẹ̀yà tí ò ń lò báyìí ti yí ibùdó dátà padà, nítorí náà ẹ̀yà tó ṣáájú kò lè ṣí i.",
+    savedData:
+      "Ibùdó dátà bó ṣe wà ṣáájú ìmúdójúìwọ̀n náà wà ní {{saved}}. Láti padà sí i, lo àṣẹ novogent stop, sún {{file}} àti àwọn fáìlì tó wà lẹ́gbẹ̀ẹ́ rẹ̀ tó parí sí -wal, -shm àti -journal lọ sí fódà mìíràn, ṣàdàkọ ibùdó dátà tó wà nípamọ́ sí {{file}}, kí o sì tún lo àṣẹ novogent rollback. Ohun tó wọ àkọsílẹ̀ nínú Novogent lẹ́yìn ìmúdójúìwọ̀n náà kò ní sí níbẹ̀ nígbà náà.",
     none: "Kò sí ẹ̀yà àtijọ́ tó lè padà sí.",
     done: "Ó ti padà sí {{folder}}.",
   },

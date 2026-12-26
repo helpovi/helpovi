@@ -1,8 +1,9 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Bog agus tabhair ar láimh",
-  intro: "Bog an spás oibre seo go suiteáil eile de Novogent nó tabhair ar láimh do dhuine eile é.",
+  title: "Bog an spás oibre",
+  intro:
+    "Tabhair na socruithe agus na Botanna go Novogent eile, nó tabhair isteach ó cheann eile iad.",
   settings: {
     title: "Socruithe an spáis oibre",
     explain:
@@ -12,7 +13,8 @@ export const transfer: Translated = {
     exportFailed: "Níorbh fhéidir na socruithe a easpórtáil. Bain triail eile as.",
     import: "Iompórtáil socruithe",
     importing: "Á n-iompórtáil…",
-    ownerOnly: "Is ag an úinéir amháin atá cead socruithe a iompórtáil.",
+    ownerOnly:
+      "Ní féidir ach le húinéir na socruithe agus na Botanna a thabhairt amach as an spás oibre seo nó isteach ann.",
     notSettings: "Ní comhad socruithe Novogent é sin.",
     tooLong: "Tá an polasaí oibriúcháin sa chomhad sin rófhada do threoracha na mBotanna.",
     unreachable:
@@ -59,19 +61,6 @@ export const transfer: Translated = {
     export: "Easpórtáil",
     exportFailed: "Níorbh fhéidir {{name}} a easpórtáil. Bain triail eile as.",
     import: "Tabhair comhad Bot isteach",
-  },
-  owner: {
-    title: "Úinéirí",
-    you: "Tá tú i d’úinéir ar an tsuiteáil seo: tugann tú cuireadh do dhaoine, athraíonn tú an polasaí agus na buiséid, agus freagraíonn tú ceisteanna na mBotanna ar na húinéirí.",
-    member:
-      "Tugann úinéirí cuireadh do dhaoine, athraíonn siad an polasaí agus na buiséid, agus freagraíonn siad ceisteanna na mBotanna ar na húinéirí.",
-    unknown: "Ní féidir na húinéirí a léamh faoi láthair.",
-    nobody: "Tabhair cuireadh do dhuine éigin ar dtús: teastaíonn cuntas ó gach úinéir.",
-    switch: "Úinéir: {{name}}",
-    last: "Teastaíonn úinéir amháin ar a laghad ón tsuiteáil.",
-    made: "Úinéir anois: {{name}}.",
-    removed: "Ball anois: {{name}}.",
-    failed: "Níorbh fhéidir é sin a athrú. Bain triail eile as.",
   },
   webhooks: {
     title: "Webhooks le hathnuachan",

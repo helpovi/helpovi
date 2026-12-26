@@ -1,9 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Selitev in predaja",
-  intro:
-    "Preselite ta delovni prostor v drugo namestitev Novogenta ali ga predajte nekomu drugemu.",
+  title: "Preseli delovni prostor",
+  intro: "Prenesite nastavitve in Bote v drug Novogent ali jih uvozite iz drugega.",
   settings: {
     title: "Nastavitve delovnega prostora",
     explain:
@@ -13,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Nastavitev ni bilo mogoče izvoziti. Poskusite znova.",
     import: "Uvozi nastavitve",
     importing: "Uvažanje…",
-    ownerOnly: "Nastavitve lahko uvozi samo lastnik.",
+    ownerOnly:
+      "Nastavitve in Bote iz tega delovnega prostora lahko izvozi ali vanj uvozi samo lastnik.",
     notSettings: "To ni datoteka z nastavitvami Novogenta.",
     tooLong: "Pravilnik delovanja v tej datoteki je predolg za navodila Botov.",
     unreachable:
@@ -56,19 +56,6 @@ export const transfer: Translated = {
     export: "Izvozi",
     exportFailed: "Bota {{name}} ni bilo mogoče izvoziti. Poskusite znova.",
     import: "Uvozi datoteko Bota",
-  },
-  owner: {
-    title: "Lastniki",
-    you: "V tej namestitvi imate vlogo lastnika: vabite ljudi, spreminjate pravilnik in proračune ter odgovarjate na vprašanja, ki jih Boti postavijo lastnikom.",
-    member:
-      "Lastniki vabijo ljudi, spreminjajo pravilnik in proračune ter odgovarjajo na vprašanja, ki jim jih postavijo Boti.",
-    unknown: "Seznama lastnikov trenutno ni mogoče prebrati.",
-    nobody: "Najprej koga povabite: lastnik lahko postane samo oseba z računom.",
-    switch: "{{name}} ima vlogo lastnika",
-    last: "Namestitev potrebuje vsaj enega lastnika.",
-    made: "{{name}} ima zdaj vlogo lastnika.",
-    removed: "{{name}} ima zdaj vlogo člana.",
-    failed: "Tega ni bilo mogoče spremeniti. Poskusite znova.",
   },
   webhooks: {
     title: "Webhooki, ki jih je treba obnoviti",

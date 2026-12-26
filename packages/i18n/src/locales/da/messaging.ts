@@ -73,6 +73,8 @@ export const messaging: Translated = {
     home: "Standardchat",
     homeNote: "Hermes sender resultater fra rutiner hertil.",
     guide: "Vejledning til opsætning af {{platform}}",
+    dropsAllMail:
+      "Ingen mails når frem til {{name}} endnu. Den kan ikke se, hvem en mail virkelig kommer fra, før den har set nogle stykker. Send den mindst tre mails fra to forskellige mailudbydere, og tryk på Tjek. Bliver beskeden ved, så udfyld “{{setting}}” under Indstillinger, som opsætningsguiden beskriver.",
     settings: "Indstillinger",
     settingsNote: "Hermes gemmer dem kun til denne Bot. En gemt nøgle vises aldrig igen.",
     advanced_one: "{{count}} indstilling mere",
@@ -164,6 +166,8 @@ export const messaging: Translated = {
     listed: "Forbundet. Kun de personer, der er valgt i opsætningen, kan skrive til {{name}}.",
     paired: "Forbundet. De personer, du giver lov, kan skrive til {{name}}.",
     nobody: "Forbundet, men ingen kan komme igennem endnu. Giv nogen lov nedenfor.",
+    senders_unknown:
+      "Forbundet, men ingen mails når frem til {{name}} endnu, fordi den ikke kan se, hvem en mail virkelig kommer fra. Send den et par stykker fra to forskellige mailudbydere, og tjek igen.",
     connected: "Forbundet.",
     off: "Den er slået fra.",
     incomplete: "Opsætningen er ikke færdig.",
@@ -320,6 +324,34 @@ export const messaging: Translated = {
       "Hvis du tillader det, skriver {{person}} også med {{name}}. Så bliver Bottens noter og søgning i tidligere chats slået fra for alle.",
     notKeptApart:
       "Ingen fik adgang. Computeren, som {{name}} kører på, har ikke bekræftet de indstillinger, der beskytter dine chats. Prøv igen om et minut.",
+  },
+  chats: {
+    title: "Samtaler andre steder",
+    intro: "Det, folk skriver til {{name}} i beskedapps. Læs det her, og svar i appen.",
+    empty: "Ingen har skrevet til {{name}} i en beskedapp endnu.",
+    failed:
+      "Samtalerne kunne ikke hentes. Tjek, at computeren hos {{name}} er tændt, og prøv igen.",
+    search: "Søg i samtalerne",
+    searchFailed:
+      "Der kunne ikke søges i samtalerne. Tjek, at computeren hos {{name}} er tændt, og prøv igen.",
+    noMatch: "Ingen samtale indeholder ordene.",
+    older: "Vis ældre samtaler",
+    group: "En gruppe på {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} privat samtale på {{platform}}",
+    closed_other: "{{count}} private samtaler på {{platform}}",
+    closedWhy: "Den, der skriver, har en konto her, så kun vedkommende kan læse det.",
+    with: "{{platform}}, med {{name}}",
+    messages: "Beskeder",
+    readFailed:
+      "Samtalen kunne ikke hentes. Tjek, at computeren hos {{name}} er tændt, og prøv igen.",
+    gone: "Gemmes ikke længere",
+    goneBody: "Samtalen er slettet på computeren hos Botten.",
+    refused: "Du må ikke læse denne samtale.",
+    answerThere: "Samtalen foregår i {{platform}}. Svar dér.",
+    onlyRead: "Samtalen foregår i {{platform}}. Her kan du kun læse den.",
+    mine: "Kun du kan læse det her.",
+    open: "Åbn {{platform}}",
   },
   person: {
     telegram: "Telegram-konto {{id}}",

@@ -2,8 +2,22 @@
   "title": "Tekstovi",
   "promise": "Pretvara sirove ideje u jasne riječi",
   "purpose": "Pisanje i uređivanje",
+  "starters": {
+    "draft": {
+      "label": "Napiši prvu skicu",
+      "message": "Napiši prvu skicu od ovih bilješki. Tko čita, koliko dugo treba biti i bilješke:"
+    },
+    "edit": {
+      "label": "Učini tekst jasnijim",
+      "message": "Učini ovaj tekst jasnijim i kraćim bez promjene onoga što kaže, a zatim navedi što si promijenio:"
+    },
+    "titles": {
+      "label": "Daj mi deset naslova",
+      "message": "Daj mi deset naslova za ovo, od jednostavnih do smjelih, i reci koji bi upotrijebio:"
+    }
+  },
   "keeps": {
-    "voice": "Ton komunikacije tvrtke i njezini tekstovi, u writing/"
+    "voice": "Glas tvrtke u company/brand.md i njezini tekstovi u writing/"
   },
   "firstTask": "Opiši naš ton komunikacije prema onome što smo već napisali"
 }

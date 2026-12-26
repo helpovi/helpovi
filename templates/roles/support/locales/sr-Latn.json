@@ -2,6 +2,20 @@
   "title": "Korisnička podrška",
   "promise": "Odgovara kupcima ljubazno i brzo",
   "purpose": "Pitanja i problemi kupaca",
+  "starters": {
+    "answer": {
+      "label": "Odgovori kupcu",
+      "message": "Pripremi nacrt odgovora na ovu poruku kupca, ljubazan i kratak, i reci mi u šta nisi bio siguran:"
+    },
+    "waiting": {
+      "label": "Ko nas čeka?",
+      "message": "Navedi kupce koji čekaju odgovor, od onog ko najduže čeka, sa tim šta kome treba i ko to može da pruži."
+    },
+    "topics": {
+      "label": "Šta ljudi najčešće pitaju?",
+      "message": "Prođi kroz nedavna pitanja kupaca i navedi pet najčešćih, sa odgovorom za svako koji možemo ponovo da koristimo."
+    }
+  },
   "keeps": {
     "questions": "Pitanja kupaca, od prijema do rešenja, u records/tickets",
     "answers": "Odgovori koje kupci dobijaju, u company/answers.md"

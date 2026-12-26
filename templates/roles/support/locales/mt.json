@@ -2,6 +2,20 @@
   "title": "Għajnuna lill-klijenti",
   "promise": "Iwieġeb lill-klijenti malajr u bil-ħlewwa",
   "purpose": "Mistoqsijiet u problemi tal-klijenti",
+  "starters": {
+    "answer": {
+      "label": "Wieġeb lil klijent",
+      "message": "Ħejji abbozz ta’ risposta għal dan il-messaġġ ta’ klijent, ġentili u qasira, u għidli dwar xiex ma kontx ċert:"
+    },
+    "waiting": {
+      "label": "Min qed jistenna lilna?",
+      "message": "Elenka l-klijenti li qed jistennew risposta, min ilu l-iktar l-ewwel, b’x’għandu bżonn kull wieħed u min jista’ jagħtihielu."
+    },
+    "topics": {
+      "label": "X’jistaqsu l-iktar in-nies?",
+      "message": "Għaddi mill-aħħar mistoqsijiet tal-klijenti u elenka l-ħamsa li jitilgħu l-iktar, b’risposta li nistgħu nerġgħu nużaw għal kull waħda."
+    }
+  },
   "keeps": {
     "questions": "Il-mistoqsijiet tal-klijenti, minn meta jaslu sakemm jissolvew, f’records/tickets",
     "answers": "Ir-risposti li jingħataw lill-klijenti, f’company/answers.md"

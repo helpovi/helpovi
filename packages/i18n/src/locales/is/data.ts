@@ -1,0 +1,48 @@
+import type { Translated } from "../../translation";
+
+export const data: Translated = {
+  title: "Gögn",
+  intro:
+    "Listarnir og færslurnar sem Bottarnir þínir vinna með. Hvert safn hefur Botta sem heldur því réttu og þegar það verður of gamalt fær sá Botti verkið af sjálfu sér.",
+  rowDetail: "Það sem Bottarnir vinna með og hver heldur því réttu",
+  count_one: "{{count}} gagnasafn",
+  count_other: "{{count}} gagnasöfn",
+  countStale_one: "{{count}} er úrelt",
+  countStale_other: "{{count}} eru úrelt",
+  loadError:
+    "Ekki er hægt að sækja gögnin núna. Athugaðu hvort netþjónninn sé í gangi og reyndu aftur.",
+  empty: "Engin gögn hér enn",
+  emptyDetail:
+    "Segðu Botta hvaða lista þú þarft að haldist réttur, til dæmis verð birgja eða birgðir. Bottinn setur listann upp, fyllir hann og bætir honum við hér.",
+  stale: "Úrelt",
+  fresh: "Uppfært",
+  staleFooter: "Botti hvers safns eða Bottinn fyrir ofan hann hefur fengið verkið.",
+  line: "{{bot}} · {{when}}",
+  asked: "Í vinnslu",
+  missing: "Ekkert þar enn",
+  sheet: {
+    place: "Hvar þetta er",
+    file: "{{file}} í skrám",
+    app: "Færslur forritsins „{{app}}“",
+    outside: "Utan Novogent",
+    source: "Hvaðan það kemur",
+    freshAt: "Síðast rétt",
+    keeper: "Í umsjón",
+    valid: "Verður úrelt eftir",
+    validHint: "Þá les Bottinn það aftur frá upprunanum.",
+    never: "Aldrei",
+    hours_one: "{{count}} klukkustund",
+    hours_other: "{{count}} klukkustundir",
+    days_one: "{{count}} dag",
+    days_other: "{{count}} daga",
+    wakes: "Láta Bottann vita af nýjum færslum",
+    wakesHint: "Þegar einhver bætir við eða breytir skoðar Bottinn það innan nokkurra mínútna.",
+    save: "Vista",
+    remove: "Taka af listanum",
+    readOnly: "Þeir sem mega fela Bottanum {{bot}} verkefni geta breytt þessu.",
+  },
+  saved: "Vistað",
+  removed: "Tekið af listanum. Gögnin sjálf eru enn til staðar.",
+  gone: "Þetta breyttist í millitíðinni. Lokaðu og opnaðu aftur.",
+  failed: "Ekki tókst að vista þetta. Reyndu aftur.",
+};

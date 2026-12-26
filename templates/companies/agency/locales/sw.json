@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Nafasi kwenye injini za utafutaji",
+      "starters": {
+        "audit": {
+          "label": "Kagua ukurasa kwa ajili ya utafutaji",
+          "message": "Kagua ukurasa huu kama injini ya utafutaji na msomaji wanavyouona, uorodheshe mabadiliko matano yatakayosaidia zaidi, lililo bora kwanza. Anwani:"
+        },
+        "words": {
+          "label": "Tafuta watu wanatafuta nini",
+          "message": "Tafuta watu wanatafuta nini kuhusu mada hii, uyapange kwa wanachotaka na useme tuandike kurasa zipi kwanza:"
+        },
+        "changes": {
+          "label": "Nini kimebadilika mwezi huu?",
+          "message": "Onyesha kurasa zipi zimepata na zipi zimepoteza wageni wa utafutaji mwezi huu, kwa nini unafikiri hivyo na nini cha kufanya kwa kila moja."
+        }
+      },
       "when": "Wateja watatu wakilipia kazi ya injini za utafutaji",
       "keeps": {
         "rankings": "Nafasi za kila mteja kwenye utafutaji, kazi zake za kiufundi na uelekezaji wa kurasa"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Makala, kurasa na barua pepe",
+      "starters": {
+        "article": {
+          "label": "Andaa rasimu ya makala",
+          "message": "Andaa rasimu ya makala kwa mteja huyu. Mada, nani anaisoma na anapaswa kufanya nini baada ya kusoma:"
+        },
+        "email": {
+          "label": "Andika jarida la barua pepe",
+          "message": "Andika jarida la barua pepe kutokana na habari hizi, lenye mada tatu za kuchagua:"
+        },
+        "calendar": {
+          "label": "Panga maudhui ya mwezi",
+          "message": "Panga maudhui ya mwezi mmoja kwa mteja huyu: nini kitachapishwa, lini, wapi na kwa nini. Mteja na anachotaka kufikia:"
+        }
+      },
       "when": "Wateja wakiahidiwa zaidi ya maudhui kumi kwa mwezi",
       "keeps": {
         "calendar": "Maelezo ya kazi, rasimu na kalenda ya maudhui"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Kampeni za matangazo",
+      "starters": {
+        "campaign": {
+          "label": "Panga kampeni ya matangazo",
+          "message": "Panga kampeni ya matangazo pamoja na walengwa, mgawanyo wa bajeti na namba itakayoonyesha kwamba inafanya kazi. Mteja, ofa na bajeti:"
+        },
+        "texts": {
+          "label": "Andika maandishi ya matangazo",
+          "message": "Andika maandishi matano ya matangazo kwa ofa hii, kila moja likiwa na sababu tofauti ya kubofya, na uzingatie vikomo vya jukwaa. Ofa na jukwaa:"
+        },
+        "spend": {
+          "label": "Pesa zinapotea wapi?",
+          "message": "Pitia kampeni zinazoendelea, onyesha mahali ambapo pesa hazileti chochote na useme ungesimamisha au kuhamisha nini. Usibadilishe chochote bado."
+        }
+      },
       "when": "Akaunti za matangazo zikizidi tatu, au matumizi ya matangazo yakizidi US$10,000 kwa mwezi",
       "keeps": {
         "campaigns": "Kampeni za matangazo: bajeti, matumizi ya pesa na mapato"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Mitandao ya kijamii",
+      "starters": {
+        "week": {
+          "label": "Panga machapisho ya wiki",
+          "message": "Panga machapisho ya wiki moja kwa mteja huyu, pamoja na maandishi, picha inaonyesha nini na wakati bora wa kila moja. Mteja na kilicho kipya:"
+        },
+        "reply": {
+          "label": "Jibu maoni",
+          "message": "Andika majibu mawili kwa maoni haya, moja fupi na moja la ukarimu zaidi, kwa mtindo wa mteja. Mteja na maoni:"
+        },
+        "best": {
+          "label": "Machapisho yapi yamefanya vizuri zaidi?",
+          "message": "Angalia machapisho ya mwezi uliopita: yapi yamefanya vizuri zaidi, yanafanana nini na tujaribu nini baadaye."
+        }
+      },
       "when": "Machapisho yakitoka kila siku kwa wateja wawili au zaidi",
       "keeps": {
         "posts": "Machapisho ya mitandao ya kijamii, idhini zake na majibu kwa wafuasi"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Skrini na mifumo ya usanifu",
+      "starters": {
+        "screen": {
+          "label": "Buni skrini",
+          "message": "Buni skrini hii. Kwanza uliza unachohitaji kujua, kisha uonyeshe toleo la kwanza. Nani anaitumia na anahitaji kukamilisha nini:"
+        },
+        "review": {
+          "label": "Kagua muundo",
+          "message": "Kagua muundo nitakaoambatisha: mtu mpya hataelewa nini, nini ni kigumu kutumia na nini kibadilishwe kwanza."
+        },
+        "system": {
+          "label": "Anzisha mfumo wa usanifu",
+          "message": "Andaa mwanzo wa mfumo wa usanifu kwa mteja huyu: rangi, fonti, nafasi na vidhibiti vya kwanza. Chapa na inatumika kwa nini:"
+        }
+      },
       "when": "Kila mradi mpya ukisubiri usanifu kabla ya kuanza",
       "keeps": {
         "screens": "Skrini, mifumo ya usanifu na idhini za usanifu"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Majaribio",
+      "starters": {
+        "test": {
+          "label": "Jaribu ukurasa au programu",
+          "message": "Jaribu hii kama mtu angeitumia, kwenye simu na kwenye kompyuta. Orodhesha kinachoharibika pamoja na hatua za kukiona, kibaya zaidi kwanza. Anwani:"
+        },
+        "plan": {
+          "label": "Andika mpango wa majaribio",
+          "message": "Andika mpango mfupi wa majaribio kwa badiliko hili: nini kinaweza kuharibika, jinsi ya kuangalia kila sehemu na nini tunaweza kukiacha. Badiliko:"
+        },
+        "ready": {
+          "label": "Hii iko tayari kutoka?",
+          "message": "Pitia hitilafu zilizo wazi na majaribio ya mwisho ya mradi huu na useme kama unaweza kutoka, na kama sivyo nini kinauzuia. Mradi:"
+        }
+      },
       "when": "Kukiwa na toleo jipya kila wiki, au mteja akigundua hitilafu tuliyoikosa mara mbili kwa mwezi",
       "keeps": {
         "tests": "Majaribio, ukaguzi wa matoleo na ripoti za hitilafu"

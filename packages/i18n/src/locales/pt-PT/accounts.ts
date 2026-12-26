@@ -12,7 +12,7 @@ export const accounts: Translated = {
   defaultTitle: "Modelo predefinido",
   defaultNone: "Ainda sem modelo",
   defaultFooter:
-    "{{name}} usa este modelo, e é também com ele que começam os novos Bots deste computador. Podes escolher outro na página de cada Bot.",
+    "{{name}} usa este modelo. É também com ele que começam os novos Bots deste computador, e segue-o qualquer Bot sem modelo próprio nem da sua equipa. Cada Bot pode mudar na sua própria página.",
   pickTitle: "Modelo predefinido",
   cancel: "Cancelar",
   saved: "O modelo predefinido é agora {{model}}",
@@ -38,6 +38,8 @@ export const accounts: Translated = {
     action: "Voltar a iniciar sessão",
     row: "A sessão de {{account}} expirou",
     rowAnonymous: "A sessão expirou",
+    until: "Sessão iniciada até {{date}}",
+    soon: "Este início de sessão termina em {{date}}. Volta a iniciar sessão antes disso, para que nenhum Bot tenha de parar.",
     card: "A sessão em {{service}} expirou. {{name}} não pode usar este serviço até alguém voltar a iniciar sessão.",
     sheet:
       "A sessão de {{account}} expirou. Os Bots não podem usar {{name}} até alguém voltar a iniciar sessão.",

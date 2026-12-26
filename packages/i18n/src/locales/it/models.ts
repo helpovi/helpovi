@@ -6,6 +6,24 @@ export const models: Translated = {
   routineDescription:
     "Il modello usato da questa routine. Finché non lo scegli, è quello di {{name}}.",
   botsOwn: "Come {{name}}",
+  follow: {
+    same: "Come {{name}} ({{model}})",
+    workspace: "lo spazio di lavoro",
+    itsTeam: "il suo team",
+    line: "Modello identico: {{name}}",
+    own: "Ha un modello proprio",
+  },
+  team: {
+    title: "Il modello del team",
+    hint: "Lo usano i suoi Bot senza un modello proprio.",
+    unread: "Impossibile leggere il modello",
+    saved: "Il team di {{name}} userà {{model}}.",
+    savedInherit: "Il team di {{name}} segue di nuovo quello sopra.",
+    kept_one: "Non può usare quel modello e resta sul suo: {{names}}.",
+    kept_many: "Non possono usare quel modello e restano sul loro: {{names}}.",
+    kept_other: "Non possono usare quel modello e restano sul loro: {{names}}.",
+    nobody: "Nessun Bot di questo team può usare quel modello.",
+  },
   search: "Cerca modelli",
   pinned: "Fissati",
   pin: "Fissa {{model}}",
@@ -57,5 +75,11 @@ export const models: Translated = {
     note: "Se hanno un modello proprio, gli aiutanti non passano a uno di riserva quando quel modello non può rispondere.",
     saved: "I nuovi aiutanti useranno {{model}}",
     savedOwn: "I nuovi aiutanti useranno il modello del Bot",
+    carryOn: "Continuano da soli",
+    carryOnHint:
+      "Un aiutante interrotto da un limite di utilizzo o da un riavvio riprende da dove si è fermato, al massimo due volte ed entro sei ore. Usa di più il budget del Bot mentre nessuno guarda. Quello che hai fermato tu resta fermo.",
+    needsBudget:
+      "Gli aiutanti di {{name}} possono continuare da soli quando un budget limita la sua spesa.",
+    setBudget: "Imposta prima un budget",
   },
 };

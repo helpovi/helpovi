@@ -2,6 +2,20 @@
   "title": "Planiranje",
   "promise": "Od pretrpane nedelje pravi plan",
   "purpose": "Planovi, rasporedi i obaveze",
+  "starters": {
+    "week": {
+      "label": "Isplaniraj moju nedelju",
+      "message": "Isplaniraj moju nedelju od onoga što ti kažem, sa vremenom za svaku stvar i prostorom za ono što iskrsne. Šta moram da uradim i do kada:"
+    },
+    "steps": {
+      "label": "Razloži veliki posao na korake",
+      "message": "Razloži ovaj posao na korake koje mogu da završim za dan ili manje, po redu, sa datumom za svaki. Posao i do kada mora biti gotov:"
+    },
+    "calendar": {
+      "label": "Pogledaj moj kalendar",
+      "message": "Pročitaj moj kalendar za narednih sedam dana. Reci mi šta se preklapa, za šta da se pripremim i kada imam vremena za rad. Ništa ne menjaj i ništa ne šalji."
+    }
+  },
   "keeps": {
     "week": "Plan za nedelju, u plans/"
   },

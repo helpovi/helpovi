@@ -125,6 +125,8 @@ export const installer: Translated = {
     root: "Beží pod účtom root. Pre Boty je bezpečnejší bežný používateľský účet.",
     tools: "Nájdené: {{tools}}",
     hermesNone: "Na tomto počítači nie je Hermes",
+    hermesWsl:
+      "V Linuxe na tomto počítači (WSL) je nainštalovaný Hermes: {{path}}. Novogent potrebuje Hermes priamo vo Windowse. Ak chcete preniesť jeho agentov, spustite v Linuxe hermes backup a po nainštalovaní Hermesu vo Windowse tam spustite hermes import so súborom, ktorý vznikol.",
     hermesBroken: "nefunguje: {{error}}",
     hermesMethod: "nainštalovaný cez {{method}} v priečinku {{dir}}",
     hermesOld: "starší ako {{min}}, najstaršia verzia Hermesu, s ktorou Novogent funguje",
@@ -158,6 +160,14 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} je starší ako {{min}}. Čo s ním?",
     update: "Aktualizovať tento Hermes",
     install: "Nainštalovať nový Hermes jeho oficiálnym inštalátorom",
+    folder: "Je v inom priečinku",
+    folderQuestion: "V ktorom priečinku je váš Hermes?",
+    folderEmpty:
+      "V tomto priečinku nie je Hermes. Vyberte priečinok, v ktorom je jeho súbor config.yaml.",
+    folderTaken:
+      "Tento priečinok patrí Novogentu nainštalovanému na tomto počítači. Vyberte iný priečinok.",
+    folderNoProgram:
+      "V tomto priečinku sú agenti Hermesu, ale nie program, ktorý ich spúšťa. Vyberte iný priečinok. Ak chcete týchto agentov zachovať, zrušte to, začnite znova, nainštalujte nový Hermes a keď sa vás opýta, kde majú byť Boty, uveďte tento priečinok.",
     stop: "Tu skončiť",
     stopHint: "Nainštalujte Hermes sami a potom to spustite znova",
     missingQuestion:
@@ -173,6 +183,11 @@ export const installer: Translated = {
     updateFailed: "Aktualizácia Hermesu sa skončila s kódom {{code}}.",
     installing: "Beží inštalátor Hermesu ({{url}})",
     installFailed: "Inštalátor Hermesu sa skončil s kódom {{code}}.",
+    installerChanged:
+      "Stiahnutý inštalátor Hermesu nie je to, čo Novogent očakáva ({{url}}). Nič sa nespustilo.",
+    installerUnreachable:
+      "Inštalátor Hermesu sa nepodarilo stiahnuť ({{url}}). Nič sa nespustilo. Skontrolujte pripojenie tohto počítača na internet.",
+    retry: "Skúsiť znova",
     installed: "Hermes nainštalovaný",
     notSettled:
       "Ani po inštalácii a aktualizácii tu nie je Hermes, ktorý by Novogent mohol použiť. Pozrite si novogent doctor.",
@@ -192,6 +207,7 @@ export const installer: Translated = {
     existingHint_many: "{{path}}; z {{count}} agenta v ňom budú Boty",
     existingHint_other: "{{path}}; z {{count}} agentov v ňom budú Boty",
     existingNew: "{{path}}, vytvorí sa teraz",
+    folder: "V Hermese v inom priečinku",
     sharedGateway: "Služba gateway vášho Hermesu beží; Novogent ju používa tiež.",
   },
   workspace: {
@@ -558,6 +574,7 @@ export const installer: Translated = {
       off: "Zálohy zatiaľ nemajú kľúč na obnovenie.",
       notInstalled: "Novogent tu nie je nainštalovaný.",
       busy: "Prebieha iné zálohovanie alebo obnovenie.",
+      changed: "Boty pracovali, kým sa zálohovalo. Skúste to znova, keď skončia.",
       hermes: "Hermesu sa nepodarilo urobiť vlastnú zálohu.",
       database: "Databázu Novogentu sa nepodarilo prečítať.",
       archive: "Súbor zálohy sa nepodarilo zapísať. Skontrolujte voľné miesto na disku.",
@@ -567,6 +584,10 @@ export const installer: Translated = {
       "V zálohe chýbajú údaje aspoň z jednej inštalácie Hermesu. Skontrolujte pripojenia v časti Nastavenia > Server a zálohujte znova.",
     missingMemory: "Databáza pamäti v tejto zálohe nie je, lebo služba Honcho nebežala.",
     missingHermesFiles: "Hermes niektoré súbory zo svojej časti vynechal; ostatné v zálohe sú.",
+    missingMemoryElsewhere:
+      "Databáza pamäti v tejto zálohe nie je: jej služba beží mimo Novogentu. Zálohujte ju tam, kde beží.",
+    otherUser:
+      "Tento príkaz musí bežať ako používateľ, pod ktorým beží Novogent, inak po sebe nechá súbory, ktoré Novogent nevie čítať. V kontajneri pridajte --user hermes hneď za docker exec alebo docker compose exec.",
     folderFailed: "Kopírovanie do priečinka záloh zlyhalo.",
     s3Failed: "Nahrávanie do úložiska zlyhalo.",
   },
@@ -580,6 +601,14 @@ export const installer: Translated = {
     opened: "Otvorená záloha: {{date}}",
     wrongKey: "Tento kľúč na obnovenie zálohu neotvorí.",
     notABackup: "Tento súbor nie je zálohou Novogentu alebo je poškodený.",
+    otherVersion:
+      "Túto zálohu vytvorila iná verzia Novogentu alebo Hermesu, preto sa nič nezmenilo. Obnovte ju tou verziou, ktorá ju vytvorila, a až potom aktualizujte.",
+    otherAccess:
+      "Tento Novogent už má účty a líšia sa od tých v zálohe, preto sa nič nezmenilo. Obnovte zálohu do nového, prázdneho Novogentu skôr, ako tam niekto vytvorí účet.",
+    nextStart:
+      "Záloha je skontrolovaná a pripravená. Novogent sa teraz zastaví a vloží ju na miesto, keď sa jeho kontajner znova spustí. Ak sa kontajner do minúty nespustí sám, spustite ho. Jeho záznam povie, keď bude obnovenie hotové.",
+    nextStartUndo:
+      "Ak to budete chcieť neskôr vrátiť, obnovte {{file}} tým istým kľúčom na obnovenie.",
     summaryTitle: "V zálohe",
     summary: "Vytvorená {{date}}, Novogent {{novogent}}, Hermes {{hermes}}.",
     summaryMemory: "Databáza pamäti v nej je.",
@@ -607,6 +636,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Táto verzia nevie prečítať ID Botov v pracovnom priestore. Obnovte staršiu verziu s jej vlastnou databázou a pracovnými priečinkami.",
+    newerData:
+      "Nič sa nezmenilo. Verzia, ktorú teraz používate, zmenila databázu, preto ju predchádzajúca verzia nevie otvoriť.",
+    savedData:
+      "Databáza v stave pred touto aktualizáciou je v {{saved}}. Ak sa k nej chcete vrátiť, spustite novogent stop, presuňte {{file}} a súbory vedľa neho, ktoré sa končia na -wal, -shm a -journal, do iného priečinka, skopírujte uloženú databázu do {{file}} a znova spustite novogent rollback. To, čo sa v Novogente zaznamenalo od aktualizácie, potom chýba.",
     none: "Staršia verzia, ku ktorej by sa dalo vrátiť, neexistuje.",
     done: "Znova beží verzia {{folder}}.",
   },

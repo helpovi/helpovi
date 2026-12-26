@@ -2,6 +2,7 @@ import type { Translated } from "../../translation";
 
 export const sections: Translated = {
   name: "Ainm na rannóige",
+  pinned: "Pionnáilte",
   loose: "Comhráite eile",
   placeholder: "Cliaint, Baile…",
   save: "Sábháil",

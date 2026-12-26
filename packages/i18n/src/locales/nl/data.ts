@@ -1,0 +1,48 @@
+import type { Translated } from "../../translation";
+
+export const data: Translated = {
+  title: "Gegevens",
+  intro:
+    "De lijsten en items waarmee je Bots werken. Bij elk hoort een Bot die het klopt houdt, en als het te oud wordt, krijgt die Bot vanzelf het werk.",
+  rowDetail: "Waarmee je Bots werken, en wie het klopt houdt",
+  count_one: "{{count}} gegevensset",
+  count_other: "{{count}} gegevenssets",
+  countStale_one: "{{count}} is verouderd",
+  countStale_other: "{{count}} zijn verouderd",
+  loadError:
+    "De gegevens laden lukt nu niet. Controleer of de server draait en probeer het opnieuw.",
+  empty: "Nog geen gegevens",
+  emptyDetail:
+    "Zeg tegen een Bot welke lijst je kloppend wilt houden, zoals leveranciersprijzen of voorraad. De Bot zet hem op, vult hem en voegt hem hier toe.",
+  stale: "Verouderd",
+  fresh: "Up-to-date",
+  staleFooter: "De Bot van elk, of de Bot erboven, heeft het werk gekregen.",
+  line: "{{bot}} · {{when}}",
+  asked: "Er wordt aan gewerkt",
+  missing: "Daar staat nog niets",
+  sheet: {
+    place: "Waar het staat",
+    file: "{{file}} in Bestanden",
+    app: "Items van de app {{app}}",
+    outside: "Buiten Novogent",
+    source: "Waar het vandaan komt",
+    freshAt: "Laatst kloppend",
+    keeper: "Beheerd door",
+    valid: "Verouderd na",
+    validHint: "Dan leest de Bot het opnieuw uit de bron.",
+    never: "Nooit",
+    hours_one: "{{count}} uur",
+    hours_other: "{{count}} uur",
+    days_one: "{{count}} dag",
+    days_other: "{{count}} dagen",
+    wakes: "De Bot over nieuwe items vertellen",
+    wakesHint: "Als iemand iets toevoegt of wijzigt, kijkt de Bot er binnen enkele minuten naar.",
+    save: "Opslaan",
+    remove: "Van de lijst halen",
+    readOnly: "Wie {{bot}} werk mag geven, kan dit wijzigen.",
+  },
+  saved: "Opgeslagen",
+  removed: "Van de lijst gehaald. De gegevens zelf zijn er nog.",
+  gone: "Dit is intussen veranderd. Sluit het en open het opnieuw.",
+  failed: "Opslaan is niet gelukt. Probeer het opnieuw.",
+};

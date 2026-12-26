@@ -2,6 +2,20 @@
   "title": "Sọ́fítíwíà",
   "promise": "Ó ń kọ sọ́fítíwíà rẹ, ó ń dán an wò, ó sì ń tún un ṣe",
   "purpose": "Kóòdù, ìdánwò àti ẹ̀yà tuntun",
+  "starters": {
+    "bug": {
+      "label": "Tún àṣìṣe kan ṣe",
+      "message": "Wá ìdí tí èyí fi ń ṣẹlẹ̀, tún un ṣe, kí o sì fi ìdánwò tó jẹ́rìí sí i hàn mí. Ohun tí mo ṣe àti ohun tí mo rí:"
+    },
+    "feature": {
+      "label": "Ṣe nǹkan kékeré kan",
+      "message": "Ṣe èyí. Kọ́kọ́ sọ bí o ṣe máa ṣe é àti ohun tó máa kàn fún mi ní ìlà díẹ̀. Ohun tí mo fẹ́:"
+    },
+    "review": {
+      "label": "Yẹ àyípadà kan wò",
+      "message": "Yẹ àyípadà yìí wò. Dárúkọ ohun tó lè bàjẹ́, ohun tí kò ní ìdánwò àti ohun tí ìwọ ì bá kọ lọ́nà mìíràn:"
+    }
+  },
   "keeps": {
     "projects": "Iṣẹ́ àkànṣe sọ́fítíwíà àti ìpele wọn, nínú records/projects àti records/milestones",
     "code": "Kóòdù tó wà nínú projects/ àti ìdánwò rẹ̀"

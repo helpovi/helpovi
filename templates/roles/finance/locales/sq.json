@@ -2,6 +2,20 @@
   "title": "Financa",
   "promise": "E di kush ka për të paguar, sa dhe kur",
   "purpose": "Faturat, pagesat dhe paratë në arkë",
+  "starters": {
+    "owed": {
+      "label": "Kush na ka borxh?",
+      "message": "Rendit çdo faturë që presim ende: klientin, shumën, afatin dhe sa ditë vonesë ka. Pastaj më thuaj tre të parat për t’u ndjekur."
+    },
+    "invoice": {
+      "label": "Përgatit draftin e një fature",
+      "message": "Përgatit draftin e një fature nga ajo që të them. Klienti, puna dhe shuma:"
+    },
+    "cash": {
+      "label": "Kontrollo paratë e 30 ditëve të ardhshme",
+      "message": "Trego çfarë hyn dhe çfarë del në 30 ditët e ardhshme, cilat javë duken të ngushta dhe çfarë do të bëje për to."
+    }
+  },
   "keeps": {
     "invoices": "Faturat e lëshuara dhe çfarë kanë ende për të paguar klientët, te records/invoices",
     "bills": "Faturat për t’u paguar dhe afatet e tyre, te records/bills",

@@ -122,6 +122,8 @@ export const installer: Translated = {
     root: "Käynnissä root-käyttäjänä. Tavallinen käyttäjätili on Boteille turvallisempi.",
     tools: "Löytyi: {{tools}}",
     hermesNone: "Koneella ei ole Hermestä",
+    hermesWsl:
+      "Hermes on asennettu tämän tietokoneen Linuxiin (WSL): {{path}}. Novogent tarvitsee Hermeksen suoraan Windowsiin. Tuo sen agentit mukaan suorittamalla Linuxissa hermes backup, ja kun Hermes on asennettu Windowsiin, suorita siellä hermes import syntyneellä tiedostolla.",
     hermesBroken: "ei toimi: {{error}}",
     hermesMethod: "asennustapa {{method}}, kansio {{dir}}",
     hermesOld: "vanhempi kuin {{min}}, joka on vanhin Novogentin kanssa toimiva Hermes",
@@ -151,6 +153,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} on vanhempi kuin {{min}}. Mitä tehdään?",
     update: "Päivitä tämä Hermes",
     install: "Asenna uusi Hermes sen virallisella asennusohjelmalla",
+    folder: "Se on toisessa kansiossa",
+    folderQuestion: "Missä kansiossa Hermeksesi on?",
+    folderEmpty: "Tässä kansiossa ei ole Hermestä. Valitse se, jossa on Hermeksen config.yaml.",
+    folderTaken:
+      "Tämä kansio kuuluu tälle tietokoneelle asennetulle Novogentille. Valitse toinen kansio.",
+    folderNoProgram:
+      "Tässä kansiossa on Hermeksen agentit, mutta ei niitä suorittavaa ohjelmaa. Valitse toinen kansio. Jos haluat säilyttää nämä agentit, peruuta, aloita alusta, asenna uusi Hermes ja ilmoita tämä kansio, kun kysytään, missä Botit sijaitsevat.",
     stop: "Lopeta tähän",
     stopHint: "Asenna Hermes itse ja suorita tämä sitten uudelleen",
     missingQuestion: "Koneella ei ole Hermestä, jota Novogent voi käyttää. Asennetaanko se nyt?",
@@ -165,6 +174,11 @@ export const installer: Translated = {
     updateFailed: "Hermeksen päivitys päättyi koodiin {{code}}.",
     installing: "Suoritetaan Hermeksen asennusohjelmaa ({{url}})",
     installFailed: "Hermeksen asennusohjelma päättyi koodiin {{code}}.",
+    installerChanged:
+      "Ladattu Hermeksen asennusohjelma ei ole Novogentin odottama ({{url}}). Mitään ei suoritettu.",
+    installerUnreachable:
+      "Hermeksen asennusohjelmaa ei voitu ladata ({{url}}). Mitään ei suoritettu. Tarkista tämän tietokoneen internetyhteys.",
+    retry: "Yritä uudelleen",
     installed: "Hermes asennettu",
     notSettled:
       "Asennuksen ja päivityksen jälkeenkään koneella ei ole Hermestä, jota Novogent voi käyttää. Lisätietoja: novogent doctor.",
@@ -182,6 +196,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}; sen agentista tulee Botti",
     existingHint_other: "{{path}}; sen {{count}} agentista tulee Botteja",
     existingNew: "{{path}}, luodaan nyt",
+    folder: "Toisessa kansiossa olevassa Hermeksessä",
     sharedGateway: "Hermeksesi yhdyskäytävä on käynnissä, ja myös Novogent käyttää sitä.",
   },
   workspace: {
@@ -540,6 +555,8 @@ export const installer: Translated = {
       off: "Varmuuskopioilla ei ole vielä palautusavainta.",
       notInstalled: "Novogentia ei ole asennettu tänne.",
       busy: "Toinen varmuuskopiointi tai palautus on käynnissä.",
+      changed:
+        "Botit työskentelivät, kun varmuuskopiota tehtiin. Yritä uudelleen, kun ne ovat valmiit.",
       hermes: "Hermes ei voinut varmuuskopioida itseään.",
       database: "Novogentin tietokantaa ei voitu lukea.",
       archive: "Varmuuskopiotiedostoa ei voitu kirjoittaa. Tarkista levyn vapaa tila.",
@@ -550,6 +567,10 @@ export const installer: Translated = {
     missingMemory:
       "Muistin tietokanta ei ole tässä varmuuskopiossa, koska sen Honcho ei ollut käynnissä.",
     missingHermesFiles: "Hermes jätti osan tiedostoistaan pois; muut ovat varmuuskopiossa.",
+    missingMemoryElsewhere:
+      "Muistin tietokanta ei ole tässä varmuuskopiossa: sen palvelu toimii erillään Novogentista. Varmuuskopioi se siellä, missä se toimii.",
+    otherUser:
+      "Tämä komento täytyy suorittaa sinä käyttäjänä, jona Novogent toimii, muuten siitä jää tiedostoja, joita Novogent ei voi lukea. Kontissa lisää --user hermes heti komennon docker exec tai docker compose exec jälkeen.",
     folderFailed: "Kopiointi varmuuskopiokansioon epäonnistui.",
     s3Failed: "Lähetys tallennustilaan epäonnistui.",
   },
@@ -563,6 +584,13 @@ export const installer: Translated = {
     opened: "Varmuuskopio avattu, luotu: {{date}}",
     wrongKey: "Tämä palautusavain ei avaa varmuuskopiota.",
     notABackup: "Tiedosto ei ole Novogentin varmuuskopio, tai se on vioittunut.",
+    otherVersion:
+      "Varmuuskopion on tehnyt toinen Novogentin tai Hermeksen versio, joten mitään ei muutettu. Palauta se sillä versiolla, joka sen teki, ja päivitä vasta sen jälkeen.",
+    otherAccess:
+      "Tässä Novogentissa on jo tilejä, ja ne eroavat varmuuskopion tileistä, joten mitään ei muutettu. Palauta varmuuskopio uuteen, tyhjään Novogentiin ennen kuin kukaan luo siellä tilin.",
+    nextStart:
+      "Varmuuskopio on tarkistettu ja valmis. Novogent pysähtyy nyt ja asettaa sen paikalleen, kun sen kontti käynnistyy uudelleen. Jos kontti ei käynnisty itsestään minuutissa, käynnistä se. Kontin loki kertoo, milloin palautus on valmis.",
+    nextStartUndo: "Jos haluat kumota tämän myöhemmin, palauta {{file}} samalla palautusavaimella.",
     summaryTitle: "Varmuuskopion sisältö",
     summary: "Luotu: {{date}}. Novogent {{novogent}}, Hermes {{hermes}}.",
     summaryMemory: "Muistin tietokanta on mukana.",
@@ -591,6 +619,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Tämä versio ei osaa lukea työtilan Bottien tunnisteita. Palauta aiempi versio yhdessä sen oman tietokannan ja työkansioiden kanssa.",
+    newerData:
+      "Mitään ei muutettu. Nykyinen versio on muuttanut tietokantaa, joten aiempi versio ei voi avata sitä.",
+    savedData:
+      "Tietokanta sellaisena kuin se oli ennen päivitystä on polussa {{saved}}. Palaa siihen suorittamalla novogent stop, siirtämällä {{file}} ja sen vieressä olevat päätteisiin -wal, -shm ja -journal päättyvät tiedostot toiseen kansioon, kopioimalla tallennettu tietokanta polkuun {{file}} ja suorittamalla novogent rollback uudelleen. Päivityksen jälkeen Novogentiin kirjatut tiedot puuttuvat silloin.",
     none: "Aiempaa versiota, johon palata, ei ole.",
     done: "Käytössä on taas {{folder}}.",
   },

@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Botanna á lódáil…",
   unread: "teachtaireachtaí nua",
+  markUnread: "Marcáil mar gan léamh",
+  unreadFailed: "Níorbh fhéidir é a mharcáil mar gan léamh. Bain triail eile as.",
+  markedUnread: "marcáilte mar gan léamh",
   more: "Roghanna: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -32,6 +35,8 @@ export const roster: Translated = {
     helpers_other: "Tá {{count}} cúntóir ag obair…",
     empty: "Níl aon teachtaireacht ann fós",
     unreachable: "Níl an Bot seo ag freagairt",
+    failed: "Níor críochnaíodh an freagra deireanach",
+    carriesOn: "Teorainn sroichte, leanfaidh sé ar aghaidh ag {{time}}",
   },
   doing: {
     web: "Ag cuardach ar an ngréasán…",
@@ -59,6 +64,10 @@ export const roster: Translated = {
     groupNamed: "Ag scríobh sa ghrúpa “{{title}}”…",
     chat: "Ag comhrá in aip eile…",
     chatOn: "Ag comhrá ar {{app}}…",
+    topic: "Ag obair in ábhar…",
+    topicNamed: "Ag obair san ábhar “{{title}}”…",
+    topicWaits: "Ag fanacht leat in ábhar",
+    topicWaitsNamed: "Ag fanacht leat san ábhar “{{title}}”",
     waitingThere: "Ag fanacht le freagra ansin",
   },
   app: {
@@ -114,6 +123,8 @@ export const roster: Translated = {
     failed: "Níorbh fhéidir do rogha a shábháil. Bain triail eile as.",
   },
   menu: {
+    pin: "Pionnáil",
+    unpin: "Díphionnáil",
     home: "Oscail ar mo leathanach baile",
     leaveHome: "Ná hoscail ar mo leathanach baile",
     edit: "Cuir in eagar",
@@ -137,6 +148,8 @@ export const roster: Translated = {
     giveWork: "Roghnaigh Bot ar chlé, nó scríobh an obair anseo agus roinnfidh {{name}} amach í.",
     yours: "Cad a dhéanfaidh {{name}}?",
     writeHere: "Roghnaigh Bot eile ar chlé, nó scríobh chuig {{name}} anseo.",
+    giveWorkAlone: "Scríobh an obair anseo agus roinnfidh {{name}} amach í.",
+    writeAlone: "Scríobh chuig {{name}} anseo.",
     placeholder: "Tasc nó ceist chuig {{name}}…",
     waiting: "Ag fanacht leat",
     openForYou: "Oscail Duitse",

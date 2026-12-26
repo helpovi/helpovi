@@ -2,8 +2,22 @@
   "title": "Tekst",
   "promise": "Gjør løse ideer om til klare ord",
   "purpose": "Skriving og redigering",
+  "starters": {
+    "draft": {
+      "label": "Skriv et første utkast",
+      "message": "Skriv et første utkast ut fra disse notatene. Hvem som leser det, hvor langt det skal være, og notatene:"
+    },
+    "edit": {
+      "label": "Gjør en tekst klarere",
+      "message": "Gjør denne teksten klarere og kortere uten å endre det den sier, og list så opp hva du endret:"
+    },
+    "titles": {
+      "label": "Gi meg ti titler",
+      "message": "Gi meg ti titler til dette, fra nøkterne til dristige, og si hvilken du ville brukt:"
+    }
+  },
   "keeps": {
-    "voice": "Bedriftens tone og tekster, i writing/"
+    "voice": "Tonen til bedriften i company/brand.md, og tekstene i writing/"
   },
   "firstTask": "Beskriv tonen vår ut fra det vi allerede har skrevet"
 }

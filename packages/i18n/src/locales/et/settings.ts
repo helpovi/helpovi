@@ -33,6 +33,7 @@ export const settings: Translated = {
     backups: "Varundamine",
     memory: "Mälu",
     server: "Server",
+    deleted: "Kustutatud",
     about: "Teave",
   },
   frame: {
@@ -98,6 +99,9 @@ export const settings: Translated = {
     lookout: "Näita kõrvalmärkusi, kui Bot töötab",
     lookoutNote:
       "Kui Bot on sinu jaoks pikema töö lõpetanud, vaadatakse vestlus korraks üle. Kui seal on midagi, mida oleks kahju märkamata jätta, tuuakse see ühe kõrvalmärkusena välja. Selleks kasutatakse Boti enda mudelit.",
+    suggest: "Paku mu järgmist sõnumit",
+    suggestNote:
+      "Pärast vastust näitab tühi sõnumiväli, mida võiksid järgmiseks küsida. See saadetakse alles siis, kui sina saadad. Iga soovitus on üks lisalühipäring Boti enda mudelile ja maksab veidi.",
   },
   appearance: {
     title: "Välimus",
@@ -113,6 +117,7 @@ export const settings: Translated = {
     larger: "Suurem tekst",
     largest: "Kõige suurem tekst",
     note: "Valik on seotud sinu kontoga, nii et kõik su seadmed näevad ühesugused välja.",
+    columnsNote: "Ekraanile jääb ainult leht. Tagasi tood need klahvidega {{keys}}",
     companyColour: "Tööruumi värv",
     companyColourNote:
       "Menüü ülaosas olev ikoon on kõigil seda värvi. Vali värv, mille järgi oma tööruume eristada.",
@@ -159,9 +164,9 @@ export const settings: Translated = {
     intro:
       "Novogent varundab sinu ajakava järgi tööruumi andmed, kontod, töökausta ja mälu. Samuti varundatakse iga ühendatud arvuti Botid, vestlused ja rutiinid.",
     unavailable:
-      "See server töötab ilma paigalduskaustata ega tee seepärast varukoopiaid. Varunda andmekaust seal, kus server töötab.",
+      "See server töötab ilma paigalduskaustata, seega varukoopiaid see ei tee. Peata Novogent ja kopeeri selle andmekaust ise.",
     unavailableRestore:
-      "Varasemasse seisu naasmiseks peata konteiner, taasta selle andmeköide selle platvormi varukoopiast, kus konteiner töötab (Docker, Coolify), ja käivita konteiner uuesti.",
+      "Varasemasse seisu naasmiseks peata Novogent, pane andmekaust oma koopiast tagasi ja käivita see uuesti.",
     off: {
       title: "Varunda tööruumi ajakava järgi",
       body: "Iga varukoopia krüpteeritakse taastevõtmega, mis on ainult sinu käes. Ilma selleta ei ava varukoopiat keegi, ka mitte Novogent.",
@@ -205,6 +210,8 @@ export const settings: Translated = {
       off: "Varundamiseks pole veel taastevõtit loodud.",
       notInstalled: "See server ei tee varukoopiaid.",
       busy: "Teine varundamine või taastamine käib. Proovi uuesti, kui see on lõppenud.",
+      changed:
+        "Botid töötasid varukoopia tegemise ajal, seega varukoopiat ei jäetud alles. Proovi uuesti, kui nad on lõpetanud.",
       hermes: "Hermes ei saanud ennast varundada. Kontrolli, kas see töötab, ja proovi uuesti.",
       database: "Novogenti andmeid ei õnnestunud lugeda.",
       archive: "Varukoopiat ei õnnestunud kirjutada. Kontrolli serveri vaba kettaruumi.",
@@ -215,6 +222,18 @@ export const settings: Translated = {
       "Viimases varukoopias pole mälu andmebaasi, sest mälu teenus ei töötanud. Vaata: Seaded > Mälu.",
     missingHermesFiles:
       "Hermes jättis viimasest varukoopiast mõne faili välja. Kõik muu on olemas.",
+    missingMemoryElsewhere:
+      "Mälu töötab eraldi teenusena, mida Novogent siit varundada ei saa, seega selle andmebaas pole varukoopias. Varunda see seal, kus see töötab. Taastamine jätab selle nii, nagu on.",
+    sameVolume:
+      "Novogent töötab konteineris ja need varukoopiad on tööruumiga samal andmekandjal. Kui see andmekandja kaob, kaovad ka need. Seadista allpool „Kopeeri S3 salvestusruumi“ või laadi varukoopia alla ja hoia mujal.",
+    leftOut: {
+      title: "Mida varukoopias pole",
+      signIns:
+        "Veebilehed, kuhu Botid on oma brauseris sisse logitud. Pärast taastamist logi need uuesti sisse.",
+      downloads:
+        "See, mida Botide tööriistad saavad uuesti alla laadida, näiteks kohalikud mudelid, programmid ja vahemälud. Esimene kasutus pärast taastamist võtab kauem.",
+      memory: "Mäluteenuse andmebaas, mida Novogent ise ei käita.",
+    },
     folderFailed: "Viimast varukoopiat ei õnnestunud kausta kopeerida.",
     s3Failed: "Viimast varukoopiat ei õnnestunud salvestusruumi üles laadida.",
     kept: {
@@ -302,6 +321,8 @@ export const settings: Translated = {
         "Ava igas seotud arvutis Novogenti töölauarakendus. Kasuta selle arvuti enda arhiivi taastatud varukoopiast ja uut sidumiskoodi tööruumist.",
       start: "Taasta varukoopia",
       startHint: "Serverist, kaustast, salvestusruumist või selle seadme failist",
+      container:
+        "Novogent töötab siin konteineris. Taastamine peatab konteineri ja paneb varukoopia paika, kui see uuesti käivitub. Docker ja Coolify käivitavad selle ise, kui selle taaskäivitusreegel pole välja lülitatud. Siis käivita see ise.",
       noService: {
         title: "See server ei saa ennast taaskäivitada",
         body: "Novogent peatub varukoopia taastamise ajaks, kuid siin pole teenust, mis selle uuesti käivitaks. Käivita serveri arvutis käsk novogent restore koos varukoopiafailiga.",
@@ -332,7 +353,7 @@ export const settings: Translated = {
         "Novogent töötab jälle, varukoopias olnud kontodega. Logi sisse mõne konto tolleaegsete andmetega, et näha, kuidas taastamine lõppes.",
       signInAction: "Logi sisse",
       notBack:
-        "Novogent ei tööta veel. Laadi see leht mõne minuti pärast uuesti. Kui sellest pole abi, käivita Novogent serveri arvutis.",
+        "Novogent pole veel tagasi. Laadi see leht mõne minuti pärast uuesti. Kui seda ei tule, käivita serveri arvutis Novogent või konteiner, milles see töötab.",
       problems: {
         notInstalled: "Selles serveris pole paigaldust, mida taastada.",
         noService:
@@ -345,6 +366,10 @@ export const settings: Translated = {
         wrongKey: "See taastevõti ei ava varukoopiat.",
         notABackup:
           "Novogent ei saanud selle varukoopia õigsust kontrollida. Vali mõni teine täielik varukoopia.",
+        otherVersion:
+          "Selle varukoopia tegi teine Novogenti või Hermese versioon, seega midagi ei muudetud. Taasta see versiooniga, mis selle tegi, ja uuenda alles pärast seda.",
+        otherAccess:
+          "Siinsed kontod või õigused on pärast seda varukoopiat muutunud või pärineb see teisest tööruumist, seega midagi ei muudetud. Taasta see uude tühja Novogenti, enne kui keegi seal konto loob.",
         undoPoint: "Praegust seisu ei õnnestunud enne varundada, seepärast ei taastatud midagi.",
         hermesRefused:
           "Hermes ei võtnud varukoopiat vastu ega taastanud midagi. Siinne Novogent jäi samaks.",
@@ -391,7 +416,7 @@ export const settings: Translated = {
     moving: {
       title: "Teise arvutisse kolimine",
       steps:
-        "Tee täielik varukoopia ja lülita vana server välja, et Botid töötaksid ainult ühes kohas. Installi Novogent uude arvutisse. Ava seal Seaded > Varundamine ja laadi fail üles või vali varukoopia kaust või salvestusruum. Taasta varukoopia oma taastevõtmega.",
+        "Tee täielik varukoopia ja lülita vana server välja, et Botid töötaksid ainult ühes kohas. Installi uude arvutisse sama Novogenti versioon. Enne kui keegi seal konto loob, käivita novogent restore varukoopiafaili ja oma taastevõtmega.",
     },
   },
   remoteAccess: {
@@ -556,6 +581,44 @@ export const settings: Translated = {
       low: "Madal",
       unknown: "Hindamata",
     },
+  },
+  problems: {
+    what: {
+      value: "Seadel „{{setting}}“ on väärtus, mida Hermes kasutada ei saa: {{now}}.",
+      hidden: "Seadel „{{setting}}“ on väärtus, mida Hermes kasutada ei saa.",
+      timezone:
+        "Selle Boti ajavööndit „{{now}}“ pole olemas, seega kasutavad tema kell ja rutiinid serveri aega.",
+      list: "Seadel „{{setting}}“ on loend tavatekstina, seega Hermes eirab seda: {{now}}",
+      misplaced: "Seade „{{setting}}“ on kohas, kust Hermes seda ei loe.",
+      twice: "Seade „{{setting}}“ on seal kaks korda ja Hermes loeb neist ainult ühte.",
+      differs:
+        "Seadel „{{setting}}“ on kaks eri väärtust: {{next}}, mida kasutab selle Boti mudel, ja {{now}}, mida Hermes ei loe.",
+      servers: "Selle Boti kasutatavate mudeliserverite loendis on viga.",
+      backup:
+        "Selle Boti varumudel pole õigesti seadistatud, seega ei pruugi see appi tulla, kui põhimudel tõrgub.",
+      unreadable: "Selle Boti seadeid ei saa lugeda, seega ei pruugi ta vastata.",
+      other: "Selle Boti seadetes on midagi valesti.",
+    },
+    repair: {
+      usual: "„Paranda“ taastab Hermese enda väärtuse: {{next}}.",
+      cleared: "„Paranda“ eemaldab selle väärtuse ja Hermes jätkab ilma.",
+      timezone: "„Paranda“ eemaldab selle ja Bot kasutab edasi serveri ajavööndit.",
+      list: "„Paranda“ teeb tekstist selles oleva loendi ja edaspidi see loeb: {{next}}",
+      twice: "„Paranda“ eemaldab selle, mida Hermes ei loe. Muu ei muutu.",
+    },
+    fix: "Paranda",
+    fixFor: "Paranda Boti {{name}} see seade",
+    fixed: "Boti {{name}} seade on parandatud",
+    stays: "Hermes leiab Boti {{name}} seadetes selle vea endiselt",
+    fixFailed: "Parandamine ei õnnestunud. Proovi uuesti.",
+    undoFailed: "Vana väärtust ei õnnestunud tagasi tuua. Proovi uuesti.",
+    ask: "Lase Botil see parandada",
+    askFor: "Lase Botil parandada Boti {{name}} see seade",
+    mainOut:
+      "Sinu põhibotilt {{bot}} ei saa praegu küsida. Paranda serveri ühendus Hermesega ja proovi uuesti.",
+    details: "Üksikasjad",
+    message:
+      "Hermes leiab Boti {{name}} seadetes vea. Paranda see, palun: vaata seade enne üle, muuda see seadete toiminguga, et saaksin selle tagasi võtta, ja kontrolli siis, kas viga on kadunud. Kui sa seda muuta ei tohi või kaks väärtust erinevad ja sa ei oska öelda, kumb on õige, ära muuda midagi ja ütle mulle lihtsate sõnadega, mida teha. Hermes ütleb nii:",
   },
   logs: {
     title: "Logid",
@@ -757,13 +820,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "See Novogent töötab Dockeri tõmmisest. Uute versioonide saamiseks uuenda tõmmist seal, kus Novogent töötab.",
+        "See Novogent töötab Dockeri tõmmisest. Enne uuendamist tee varukoopia ja laadi see alla või kopeeri S3 salvestusruumi. Uuenda siis tõmmist seal, kus seda majutad.",
       noService:
         "Sellel serveril pole taustateenust, seega ei saa see ennast taaskäivitada. Uute versioonide saamiseks käivita serveris novogent update.",
       development: "See on arenduskoopia. Uued versioonid tulevad koos koodiga.",
       workspace:
         "Kõigi selle serveri tööruumide uuendustega tegeleb serveri esimene tööruum. Uuendusi näed selle seadetes.",
     },
+    backUpFirst: "Mine varundamisse",
     notes: "Mis muutub",
     install: "Installi kohe",
     postpone: "Lükka päev edasi",
@@ -805,7 +869,7 @@ export const settings: Translated = {
           "Sama Hermest kasutab selles arvutis veel üks Novogent, seepärast see uuendus end ise ei installi. Vali sobiv aeg ja installi see siin: Seaded > Server.",
         off: "Automaatne installimine on väljas. Installi uuendus siin: Seaded > Server.",
         container:
-          "See Novogent töötab Dockeri tõmmisest. Uuenda tõmmist seal, kus Novogent töötab.",
+          "See Novogent töötab Dockeri tõmmisest. Tee enne varukoopia (Seaded, Varundamine) ja laadi see alla. Uuenda siis tõmmist seal, kus seda majutad.",
         noService: "Installimiseks käivita serveris novogent update.",
       },
       doneTitle: "Novogent {{version}} on installitud",
@@ -894,6 +958,62 @@ export const settings: Translated = {
     done: "Selge",
     open: "Ava",
     notes: {
+      quietTopics: {
+        title: "Vaiksed teemad panevad end ise ära",
+        body: "Teema, kuhu pole 30 päeva kirjutatud, liigub arhiivi. Kinnitatud ja pooleli töödega teemad jäävad. Kirjuta arhiivitud teemasse ja see on tagasi.",
+      },
+      botMail: {
+        title: "Edasta kiri Botile",
+        body: "Omanik ühendab postkasti Botiga Boti lehel. Seejärel edasta talle, mille kallal ta töötama peaks. Kinnita korra aadressid, millelt kirjutad.",
+      },
+      meetingNotes: {
+        title: "Lase Botil kõnes märkmeid teha",
+        body: "Saada Bot tema lehelt Google Meeti kõnesse. Pärast loed kokkuvõtet ja otsuseid ning paned ülesanded tahvlile.",
+      },
+      fileVersions: {
+        title: "Mine tagasi varasema faili juurde",
+        body: "Kui Bot annab faili uuesti üle, jäävad varasemad versioonid alles. Ava fail, et neid võrrelda või mõni tagasi panna.",
+      },
+      mailStyle: {
+        title: "Botid oskavad kirjutada kirju sinu moodi",
+        body: "Vali saadetud kirjad ja sinu Botid õpivad, kuidas sa tervitad, vastad ja lõpetad. Sina otsustad, mis neil alles jääb.",
+      },
+      nameThings: {
+        title: "Viita @ abil teemale, ülesandele või failile",
+        body: "Kirjuta Boti vestluses @ ja vali, mida mõtled. Bot loeb siis just seda.",
+      },
+      decideAlone: {
+        title: "Vali, kui palju Botid üksi otsustavad",
+        body: "Määra kogu ettevõttele, tiimile või ühele Botile „Juhendatud“, „Standardne“ või „Iseseisev“. Juhendatud Boti sõnumid välistele inimestele ootavad sind mustanditena.",
+      },
+      sendsOutside: {
+        title: "Botid saadavad nüüd välistele inimestele",
+        body: "Kui töö taga seisab keegi ettevõttest, läheb Boti sõnum välja ja pannakse kirja lehel „Otsused“. Töö, mille alustas väline sõnum, ootab endiselt mustandina. Omanik saab tegevuspõhimõtetes kõik sõnumid kinni pidada.",
+      },
+      peopleRights: {
+        title: "Anna inimestele täpselt see, mida vaja",
+        body: "Omanikud pääsevad iga Botini, kuid mitte teiste privaatsete vestlusteni. Liikmele saab eraldi lubada Botte luua, töökausta kasutada, eelarveid määrata või inimesi kutsuda.",
+      },
+      freshData: {
+        title: "Vanad andmed ei jää enam märkamata",
+        body: "Loetle andmed, millele sinu ettevõte toetub, Bot, kes neid hoiab, ja kui vanaks need võivad minna. Kui need on liiga vanad, saab see Bot ülesande neid ajakohastada.",
+      },
+      routineChecked: {
+        title: "Bot saab kontrollida rutiini tulemusi",
+        body: "Vali Bot, kes loeb rutiini iga tulemust ja küsib parandusi. Pärast kahte parandust otsustab inimene. Ebaõnnestunud rutiin antakse kõrgemal olevale Botile.",
+      },
+      signInCode: {
+        title: "Kood pärast parooli",
+        body: "Lisa autentimisrakendus lehel „Sisselogimine ja turvalisus“. Parooliga sisselogimisel küsitakse siis ka selle koodi.",
+      },
+      ownLayout: {
+        title: "Korralda vestlus oma moodi",
+        body: "Peida mõlemad külgribad, kinnita vestlusi loendi algusse ja vali, kui laiad on sõnumid. Sinu teised seadmed teevad sama.",
+      },
+      menuBarPanel: {
+        title: "Sinu Botid Maci menüüribal",
+        body: "Töölauarakenduse menüüriba ikoon avab paneeli sinu tööruumide, nende Botide ja kiirvestlusega.",
+      },
       makingBot: {
         title: "Vaata, kuidas uus Bot valmis saab",
         body: "Kui Hermes seadistab uut Botti, näitab Boti leht iga valminud sammu. Võid lehelt lahkuda, Bot saab ikka valmis.",

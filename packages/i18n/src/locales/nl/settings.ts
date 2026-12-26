@@ -34,6 +34,7 @@ export const settings: Translated = {
     backups: "Back-ups",
     memory: "Geheugen",
     server: "Server",
+    deleted: "Verwijderd",
     about: "Over Novogent",
   },
   frame: {
@@ -100,6 +101,9 @@ export const settings: Translated = {
     lookout: "Kanttekeningen terwijl een Bot werkt",
     lookoutNote:
       "Is een Bot langer voor je bezig geweest, dan wordt de chat kort nagelopen. Je krijgt hooguit één ding te zien dat je niet had willen missen. Dit gebeurt met het model van de Bot zelf.",
+    suggest: "Mijn volgende bericht voorstellen",
+    suggestNote:
+      "Na een antwoord toont het lege berichtveld wat je hierna zou kunnen vragen. Het wordt pas verstuurd als jij het verstuurt. Elk voorstel is nog een kort verzoek aan het eigen model van de Bot, wat een beetje kost.",
   },
   appearance: {
     title: "Uiterlijk",
@@ -115,6 +119,7 @@ export const settings: Translated = {
     larger: "Grotere tekst",
     largest: "Grootste tekst",
     note: "Wordt bij je account bewaard, zodat het er op elk apparaat waarop je inlogt hetzelfde uitziet.",
+    columnsNote: "Alleen de pagina blijft in beeld. Haal ze terug met {{keys}}",
     companyColour: "Kleur van de werkruimte",
     companyColourNote:
       "Het pictogram boven in het menu heeft voor iedereen deze kleur. Kies een kleur waaraan je je werkruimtes uit elkaar houdt.",
@@ -162,9 +167,9 @@ export const settings: Translated = {
     intro:
       "Novogent maakt volgens je eigen schema een back-up van de gegevens, de accounts, de werkmap en het geheugen van de werkruimte. Ook de Bots, gesprekken en routines op elke gekoppelde computer gaan mee.",
     unavailable:
-      "Deze server draait zonder installatiemap en maakt dus geen back-ups. Maak een back-up van de gegevensmap op de plek waar de server draait.",
+      "Deze server draait zonder installatiemap en maakt dus geen back-ups. Stop Novogent en kopieer de gegevensmap zelf.",
     unavailableRestore:
-      "Wil je terug naar een eerdere situatie, stop dan de container, zet het gegevensvolume terug uit de back-up van het platform waarop de container draait (Docker, Coolify) en start de container weer.",
+      "Wil je terug naar een eerdere situatie, stop dan Novogent, zet de gegevensmap terug uit je eigen kopie en start Novogent opnieuw.",
     off: {
       title: "Volgens schema een back-up van de werkruimte maken",
       body: "Elke back-up is versleuteld met een herstelsleutel die alleen jij hebt. Zonder die sleutel kan niemand een back-up openen, ook Novogent niet.",
@@ -208,6 +213,8 @@ export const settings: Translated = {
       off: "Er is nog geen herstelsleutel voor de back-ups.",
       notInstalled: "Deze server maakt geen back-ups.",
       busy: "Er wordt al een back-up gemaakt of teruggezet. Probeer het opnieuw zodra dat klaar is.",
+      changed:
+        "Bots waren aan het werk terwijl de back-up werd gemaakt, dus er is geen back-up bewaard. Probeer het opnieuw als ze klaar zijn.",
       hermes:
         "Hermes kon geen back-up van zichzelf maken. Controleer of Hermes draait en probeer het opnieuw.",
       database: "De gegevens van Novogent konden niet worden gelezen.",
@@ -220,6 +227,18 @@ export const settings: Translated = {
       "De database van het geheugen zit niet in de laatste back-up, omdat de achtergrondservice van het geheugen niet draaide. Kijk bij Instellingen > Geheugen.",
     missingHermesFiles:
       "Hermes heeft een paar bestanden niet in de laatste back-up opgenomen. De rest zit er wel in.",
+    missingMemoryElsewhere:
+      "Het geheugen draait als eigen dienst waarvan Novogent hiervandaan geen back-up kan maken, dus de database zit niet in de back-up. Maak er een back-up van waar die draait. Terugzetten laat die zoals die is.",
+    sameVolume:
+      "Novogent draait in een container en deze back-ups staan in hetzelfde volume als de werkruimte. Gaat dat volume verloren, dan ook de back-ups. Stel hieronder Kopiëren naar S3-opslag in, of download een back-up en bewaar die ergens anders.",
+    leftOut: {
+      title: "Niet in een back-up",
+      signIns:
+        "De sites waarop Bots in hun browser zijn ingelogd. Log ze na het terugzetten opnieuw in.",
+      downloads:
+        "Wat de tools van Bots opnieuw kunnen downloaden, zoals lokale modellen, programma’s en caches. Het eerste gebruik na het terugzetten duurt langer.",
+      memory: "De database van een geheugendienst die Novogent niet zelf draait.",
+    },
     folderFailed: "De laatste back-up kon niet naar de map worden gekopieerd.",
     s3Failed: "De laatste back-up kon niet naar de opslag worden geüpload.",
     kept: {
@@ -308,6 +327,8 @@ export const settings: Translated = {
         "Open op elke gekoppelde computer de desktopapp van Novogent. Gebruik daar het archief van die computer uit de teruggezette back-up en een nieuwe koppelcode uit de werkruimte.",
       start: "Back-up terugzetten",
       startHint: "Van de server, uit de map, uit de opslag of uit een bestand op dit apparaat",
+      container:
+        "Novogent draait hier in een container. Terugzetten stopt de container en zet de back-up op zijn plaats als die opnieuw start. Docker en Coolify starten hem vanzelf, tenzij het herstartbeleid uit staat. Start hem dan zelf.",
       noService: {
         title: "Deze server kan zichzelf niet opnieuw starten",
         body: "Novogent stopt om een back-up terug te zetten, en hier is geen achtergrondservice die Novogent daarna weer start. Voer op de computer van de server novogent restore uit met het back-upbestand.",
@@ -339,7 +360,7 @@ export const settings: Translated = {
         "Novogent is terug, met de accounts uit de back-up. Log in met een account zoals het toen was om te zien hoe het terugzetten is verlopen.",
       signInAction: "Inloggen",
       notBack:
-        "Novogent is nog niet terug. Laad deze pagina over een paar minuten opnieuw. Komt Novogent niet terug, start het dan op de computer van de server.",
+        "Novogent is nog niet terug. Laad deze pagina over een paar minuten opnieuw. Komt het niet terug, start Novogent of de container waarin het draait dan op de computer van de server.",
       problems: {
         notInstalled: "Deze server heeft geen installatie waarop je een back-up kunt terugzetten.",
         noService:
@@ -352,6 +373,10 @@ export const settings: Translated = {
         wrongKey: "Deze herstelsleutel past niet op de back-up.",
         notABackup:
           "Novogent kon deze back-up niet controleren. Kies een andere, volledige back-up.",
+        otherVersion:
+          "Een andere versie van Novogent of Hermes heeft deze back-up gemaakt, dus er is niets gewijzigd. Zet hem terug met de versie die hem maakte, en werk daarna bij.",
+        otherAccess:
+          "De accounts of rechten zijn sinds deze back-up gewijzigd, of hij komt uit een andere werkruimte, dus er is niets gewijzigd. Zet hem terug in een nieuwe, lege Novogent voordat iemand er een account aanmaakt.",
         undoPoint:
           "Er kon vooraf geen back-up worden gemaakt van wat er nu staat. Daarom is er niets teruggezet.",
         hermesRefused:
@@ -400,7 +425,7 @@ export const settings: Translated = {
     moving: {
       title: "Verhuizen naar een andere computer",
       steps:
-        "Maak een volledige back-up en zet de oude server uit, zodat de Bots maar op één plek draaien. Installeer Novogent op de nieuwe computer. Open daar Instellingen > Back-ups en upload het bestand, of kies de map of de opslag waar het staat. Zet de back-up terug met je herstelsleutel.",
+        "Maak een volledige back-up en zet de oude server uit, zodat de Bots maar op één plek draaien. Installeer dezelfde versie van Novogent op de nieuwe computer. Voer daar, voordat iemand een account aanmaakt, novogent restore uit met het back-upbestand en je herstelsleutel.",
     },
   },
   remoteAccess: {
@@ -568,6 +593,45 @@ export const settings: Translated = {
       low: "Laag",
       unknown: "Niet beoordeeld",
     },
+  },
+  problems: {
+    what: {
+      value: "De instelling “{{setting}}” heeft een waarde die Hermes niet kan gebruiken: {{now}}.",
+      hidden: "De instelling “{{setting}}” heeft een waarde die Hermes niet kan gebruiken.",
+      timezone:
+        "De tijdzone van deze Bot, “{{now}}”, bestaat niet, dus de klok en routines gebruiken de tijd van de server.",
+      list: "De instelling “{{setting}}” bevat een lijst als gewone tekst, dus Hermes negeert die: {{now}}",
+      misplaced: "De instelling “{{setting}}” staat op een plek waar Hermes die niet leest.",
+      twice: "De instelling “{{setting}}” staat er twee keer en Hermes leest er maar een.",
+      differs:
+        "De instelling “{{setting}}” heeft twee verschillende waarden: {{next}}, die het model van deze Bot gebruikt, en {{now}}, die Hermes niet leest.",
+      servers: "De lijst met modelservers die deze Bot kan gebruiken, bevat een fout.",
+      backup:
+        "Het reservemodel van deze Bot is niet goed ingesteld, dus het springt mogelijk niet in als het hoofdmodel uitvalt.",
+      unreadable:
+        "De instellingen van deze Bot kunnen niet worden gelezen, dus die antwoordt mogelijk niet.",
+      other: "Iets in de instellingen van deze Bot klopt niet.",
+    },
+    repair: {
+      usual: "Herstellen zet de eigen waarde van Hermes terug: {{next}}.",
+      cleared: "Herstellen haalt deze waarde weg, en Hermes gaat verder zonder.",
+      timezone: "Herstellen haalt die weg, en de Bot houdt de tijdzone van de server.",
+      list: "Herstellen maakt van de tekst de lijst die erin staat, en die telt vanaf dan: {{next}}",
+      twice: "Herstellen verwijdert de waarde die Hermes niet leest. Verder verandert er niets.",
+    },
+    fix: "Herstellen",
+    fixFor: "Deze instelling van {{name}} herstellen",
+    fixed: "De instelling van {{name}} is hersteld",
+    stays: "Hermes vindt dit probleem nog in de instellingen van {{name}}",
+    fixFailed: "Herstellen is niet gelukt. Probeer het opnieuw.",
+    undoFailed: "De oude waarde terugzetten is niet gelukt. Probeer het opnieuw.",
+    ask: "Laat een Bot dit oplossen",
+    askFor: "Laat een Bot deze instelling van {{name}} herstellen",
+    mainOut:
+      "Je hoofdbot {{bot}} kan nu niet worden gevraagd. Herstel de verbinding van de server met Hermes en probeer het opnieuw.",
+    details: "Details",
+    message:
+      "Hermes vindt een probleem in de instellingen van {{name}}. Los het op: kijk eerst naar de instelling, wijzig die met de instellingenactie zodat ik het ongedaan kan maken, en controleer daarna of het probleem weg is. Mag je het niet wijzigen, of verschillen twee waarden en weet je niet welke klopt, wijzig dan niets en vertel me in gewone woorden wat ik moet doen. Dit zegt Hermes:",
   },
   logs: {
     title: "Logs",
@@ -774,13 +838,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Deze Novogent draait vanuit een Docker-image. Werk de image bij op de plek waar je die host om nieuwe versies te krijgen.",
+        "Deze Novogent draait vanuit een Docker-image. Maak vóór het bijwerken een back-up en download die, of kopieer die naar S3-opslag. Werk daarna de image bij waar je die host.",
       noService:
         "Deze server heeft geen achtergrondservice en kan zichzelf dus niet opnieuw starten. Voer novogent update uit op de server om nieuwe versies te krijgen.",
       development: "Dit is een ontwikkelversie. Nieuwe versies komen mee met de code.",
       workspace:
         "De eerste werkruimte op deze server regelt de updates voor alle werkruimtes. Open de instellingen van die werkruimte om de updates te bekijken.",
     },
+    backUpFirst: "Naar Back-ups",
     notes: "Wat er verandert",
     install: "Nu installeren",
     postpone: "Een dag uitstellen",
@@ -823,7 +888,7 @@ export const settings: Translated = {
           "Een andere Novogent op deze computer gebruikt dezelfde Hermes. Daarom wordt deze versie niet vanzelf geïnstalleerd. Kies een goed moment en installeer die bij Instellingen > Server.",
         off: "Automatisch installeren staat uit. Installeer de update bij Instellingen > Server.",
         container:
-          "Deze Novogent draait vanuit een Docker-image. Werk de image bij op de plek waar je die host.",
+          "Deze Novogent draait vanuit een Docker-image. Maak eerst een back-up in Instellingen, Back-ups en download die. Werk daarna de image bij waar je die host.",
         noService: "Voer novogent update uit op de server om de update te installeren.",
       },
       doneTitle: "Novogent {{version}} is geïnstalleerd",
@@ -913,6 +978,62 @@ export const settings: Translated = {
     done: "Begrepen",
     open: "Openen",
     notes: {
+      quietTopics: {
+        title: "Stille onderwerpen ruimen zichzelf op",
+        body: "Een onderwerp waarin 30 dagen niemand schreef, gaat naar het archief. Vastgemaakte onderwerpen en onderwerpen met open werk blijven. Schrijf in een gearchiveerd onderwerp en het is terug.",
+      },
+      botMail: {
+        title: "E-mail doorsturen aan een Bot",
+        body: "Een eigenaar koppelt op de pagina van de Bot een postvak aan de Bot. Stuur daarna door waaraan die moet werken. Bevestig één keer de adressen waarvandaan je schrijft.",
+      },
+      meetingNotes: {
+        title: "Laat een Bot notities maken in een gesprek",
+        body: "Stuur een Bot vanaf de eigen pagina naar een Google Meet-gesprek. Daarna lees je de samenvatting en de beslissingen en zet je taken op het bord.",
+      },
+      fileVersions: {
+        title: "Terug naar een eerder bestand",
+        body: "Als een Bot een bestand opnieuw oplevert, blijven de eerdere versies. Open het bestand om ze te vergelijken of er een terug te zetten.",
+      },
+      mailStyle: {
+        title: "Bots kunnen e-mail schrijven zoals jij",
+        body: "Kies e-mails die je hebt verstuurd, en je Bots leren hoe jij groet, antwoordt en afsluit. Jij beslist wat ze daarvan bewaren.",
+      },
+      nameThings: {
+        title: "Wijs met @ naar een onderwerp, taak of bestand",
+        body: "Typ @ in de chat van een Bot en kies wat je bedoelt. De Bot leest dan precies dat.",
+      },
+      decideAlone: {
+        title: "Kies hoe ver Bots zelf beslissen",
+        body: "Stel Begeleid, Standaard of Zelfstandig in voor het hele bedrijf, een team of één Bot. Berichten van een begeleide Bot aan mensen buiten wachten als concept op jou.",
+      },
+      sendsOutside: {
+        title: "Bots versturen nu aan mensen buiten",
+        body: "Staat iemand in het bedrijf achter het werk, dan gaat het bericht van een Bot weg en wordt het vastgelegd onder Beslissingen. Werk dat door een bericht van buiten is begonnen, wacht nog als concept. Een eigenaar kan in het beleid elk bericht tegenhouden.",
+      },
+      peopleRights: {
+        title: "Geef mensen precies wat ze nodig hebben",
+        body: "Eigenaren bereiken elke Bot, maar niet de privégesprekken van anderen. Een lid kan apart worden toegestaan Bots te maken, de werkmap te gebruiken, budgetten in te stellen of mensen uit te nodigen.",
+      },
+      freshData: {
+        title: "Oude gegevens blijven niet meer onopgemerkt",
+        body: "Zet de gegevens op een rij waarop je bedrijf leunt, de Bot die ze beheert en hoe oud ze mogen worden. Worden ze te oud, dan krijgt die Bot de taak ze bij te werken.",
+      },
+      routineChecked: {
+        title: "Een Bot kan de resultaten van een routine controleren",
+        body: "Kies een Bot die elk resultaat van een routine leest en om verbeteringen vraagt. Na twee verbeteringen beslist een persoon. Een mislukte routine gaat naar de Bot erboven.",
+      },
+      signInCode: {
+        title: "Een code na je wachtwoord",
+        body: "Voeg onder Inloggen en beveiliging een authenticator-app toe. Inloggen met je wachtwoord vraagt dan ook om die code.",
+      },
+      ownLayout: {
+        title: "Richt de chat in zoals jij wilt",
+        body: "Verberg beide zijbalken, maak chats bovenaan de lijst vast en kies hoe breed berichten lopen. Je andere apparaten volgen.",
+      },
+      menuBarPanel: {
+        title: "Je Bots in de menubalk van de Mac",
+        body: "Het menubalkpictogram van de desktopapp opent een paneel met je werkruimtes, hun Bots en een snelle chat.",
+      },
       makingBot: {
         title: "Zie hoe een nieuwe Bot wordt klaargezet",
         body: "Terwijl Hermes een nieuwe Bot instelt, zie je op de pagina van de Bot elke stap die klaar is. Je kunt gerust weggaan: de Bot komt er toch.",

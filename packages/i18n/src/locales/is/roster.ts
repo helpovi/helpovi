@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Sækir Botta…",
   unread: "ný skilaboð",
+  markUnread: "Merkja sem ólesið",
+  unreadFailed: "Ekki tókst að merkja sem ólesið. Reyndu aftur.",
+  markedUnread: "merkt sem ólesið",
   more: "Fleira: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -29,6 +32,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} hjálparar að störfum…",
     empty: "Engin skilaboð enn",
     unreachable: "Ekkert samband við þennan Botta",
+    failed: "Síðasta svarið kláraðist ekki",
+    carriesOn: "Hámarkinu er náð, heldur áfram kl. {{time}}",
   },
   doing: {
     web: "Leitar á vefnum…",
@@ -56,6 +61,10 @@ export const roster: Translated = {
     groupNamed: "Skrifar í hópinn „{{title}}“…",
     chat: "Spjallar í öðru forriti…",
     chatOn: "Spjallar á {{app}}…",
+    topic: "Vinnur í þræði…",
+    topicNamed: "Vinnur í þræðinum „{{title}}“…",
+    topicWaits: "Bíður þín í þræði",
+    topicWaitsNamed: "Bíður þín í þræðinum „{{title}}“",
     waitingThere: "Bíður eftir svari þar",
   },
   app: {
@@ -108,6 +117,8 @@ export const roster: Translated = {
     failed: "Ekki tókst að vista valið. Reyndu aftur.",
   },
   menu: {
+    pin: "Festa",
+    unpin: "Losa",
     home: "Opna á upphafssíðu",
     leaveHome: "Ekki opna á upphafssíðu",
     edit: "Breyta",
@@ -131,6 +142,8 @@ export const roster: Translated = {
     giveWork: "Veldu Botta vinstra megin eða skrifaðu verkefnið hér og {{name}} útdeilir því.",
     yours: "Hvað á {{name}} að gera?",
     writeHere: "Veldu annan Botta vinstra megin eða skrifaðu hér og {{name}} svarar.",
+    giveWorkAlone: "Skrifaðu verkið hér og {{name}} útdeilir því.",
+    writeAlone: "Skrifaðu Bottanum {{name}} hér.",
     placeholder: "Skrifaðu verkefni eða spurningu og {{name}} tekur við…",
     waiting: "Bíður þín",
     openForYou: "Opna „Fyrir þig“",

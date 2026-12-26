@@ -2,8 +2,22 @@
   "title": "Text",
   "promise": "Gör tydliga texter av lösa idéer",
   "purpose": "Skriva och redigera",
+  "starters": {
+    "draft": {
+      "label": "Skriv ett första utkast",
+      "message": "Skriv ett första utkast av de här anteckningarna. Vem som läser, hur långt det ska vara och anteckningarna:"
+    },
+    "edit": {
+      "label": "Gör en text tydligare",
+      "message": "Gör den här texten tydligare och kortare utan att ändra vad den säger, och lista sedan vad du ändrade:"
+    },
+    "titles": {
+      "label": "Ge mig tio rubriker",
+      "message": "Ge mig tio rubriker till det här, från enkla till djärva, och säg vilken du skulle använda:"
+    }
+  },
   "keeps": {
-    "voice": "Företagets tonalitet och texter, i writing/"
+    "voice": "Företagets tonalitet i company/brand.md och texterna i writing/"
   },
   "firstTask": "Beskriv vår tonalitet utifrån det vi redan har skrivit"
 }

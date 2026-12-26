@@ -2,6 +2,20 @@
   "title": "Rinkodara",
   "promise": "Pritraukia žmonių ir parodo, kas suveikė",
   "purpose": "Kampanijos, turinys ir socialiniai tinklai",
+  "starters": {
+    "campaign": {
+      "label": "Suplanuoti kampaniją",
+      "message": "Suplanuok kampaniją iš to, ką papasakosiu: kanalai, datos ir kaip sužinosime, ar ji pavyko. Ką parduodame, kam ir biudžetas:"
+    },
+    "posts": {
+      "label": "Parašyti savaitės įrašus",
+      "message": "Parašyk mums savaitės socialinių tinklų įrašus, prie kiekvieno nurodyk, ką rodo paveikslėlis. Kas pas mus naujo:"
+    },
+    "worked": {
+      "label": "Kas suveikė praėjusį mėnesį?",
+      "message": "Peržiūrėk praėjusio mėnesio kampanijas ir įrašus: kas pritraukė žmonių, kas ne ir ką kitą mėnesį darytum daugiau."
+    }
+  },
   "keeps": {
     "campaigns": "Reklamos kampanijos, jų biudžetai ir rezultatai (records/campaigns ir records/ads)",
     "content": "Turinio kalendorius nuo idėjos iki paskelbimo (records/content)",

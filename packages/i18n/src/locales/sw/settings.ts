@@ -32,6 +32,7 @@ export const settings: Translated = {
     backups: "Nakala rudufu",
     memory: "Kumbukumbu",
     server: "Seva",
+    deleted: "Vilivyofutwa",
     about: "Kuhusu",
   },
   frame: {
@@ -98,6 +99,9 @@ export const settings: Translated = {
     lookout: "Madokezo ya kando Bot akiwa kazini",
     lookoutNote:
       "Bot akikumalizia kazi ndefu, gumzo hupitiwa haraka na huenda ukaonyeshwa jambo moja ambalo ungejuta kulikosa. Hutumia modeli ya Bot mwenyewe.",
+    suggest: "Pendekeza ujumbe wangu unaofuata",
+    suggestNote:
+      "Baada ya jibu, kisanduku tupu cha ujumbe huonyesha unachoweza kuuliza baadaye. Hutumwa tu unapoutuma. Kila pendekezo ni ombi moja fupi zaidi kwa modeli ya Bot mwenyewe, ambalo hugharimu kidogo.",
   },
   appearance: {
     title: "Mwonekano wa programu",
@@ -113,6 +117,7 @@ export const settings: Translated = {
     larger: "Maandishi makubwa zaidi",
     largest: "Maandishi makubwa kabisa",
     note: "Huhifadhiwa kwenye akaunti yako, kwa hiyo kila kifaa unachoingia kinaonekana vilevile.",
+    columnsNote: "Ukurasa tu ndio unaobaki kwenye skrini. Zirudishe kwa {{keys}}",
     companyColour: "Rangi ya eneo la kazi",
     companyColourNote:
       "Aikoni iliyo juu ya menyu hutumia rangi hii kwa kila mtu. Chagua rangi itakayokusaidia kutofautisha maeneo yako ya kazi.",
@@ -159,9 +164,9 @@ export const settings: Translated = {
     intro:
       "Kwa ratiba yako, Novogent huhifadhi nakala ya rekodi, akaunti, folda ya kazi na kumbukumbu za eneo la kazi. Pia huhifadhi nakala ya Bot, mazungumzo na taratibu za kila kompyuta iliyounganishwa.",
     unavailable:
-      "Seva hii inafanya kazi bila folda ya usakinishaji, kwa hiyo haitengenezi nakala rudufu. Hifadhi nakala ya folda ya data ya mahali inapofanyia kazi.",
+      "Seva hii inafanya kazi bila folda ya usakinishaji, kwa hiyo haitengenezi nakala rudufu. Simamisha Novogent na unakili folda yake ya data mwenyewe.",
     unavailableRestore:
-      "Ili kurudi kwenye hali ya awali, simamisha container, rudisha data yake kutoka kwenye nakala rudufu inayohifadhiwa na mfumo unaoiendesha (Docker, Coolify), kisha uianzishe tena.",
+      "Ili kurudi kwenye hali ya awali, simamisha Novogent, rudisha folda ya data kutoka nakala yako mwenyewe, kisha uianzishe tena.",
     off: {
       title: "Hifadhi nakala ya eneo la kazi kwa ratiba",
       body: "Kila nakala rudufu husimbwa kwa ufunguo wa kurejesha data unaokaa nawe pekee. Bila ufunguo huo hakuna anayeweza kufungua nakala, hata Novogent.",
@@ -205,6 +210,8 @@ export const settings: Translated = {
       off: "Nakala rudufu bado hazina ufunguo wa kurejesha data.",
       notInstalled: "Seva hii haitengenezi nakala rudufu.",
       busy: "Kuna nakala rudufu nyingine inayotengenezwa au kurejeshwa. Jaribu tena ikimalizika.",
+      changed:
+        "Bot walikuwa kazini nakala rudufu ilipokuwa inatengenezwa, kwa hiyo hakuna nakala iliyohifadhiwa. Jaribu tena wakimaliza.",
       hermes:
         "Hermes imeshindwa kuhifadhi nakala yake. Hakikisha inafanya kazi, kisha ujaribu tena.",
       database: "Imeshindwa kusoma rekodi za Novogent.",
@@ -216,6 +223,18 @@ export const settings: Translated = {
       "Hifadhidata ya kumbukumbu haimo kwenye nakala rudufu ya mwisho kwa sababu huduma ya kumbukumbu ilikuwa imesimama. Angalia Mipangilio > Kumbukumbu.",
     missingHermesFiles:
       "Hermes iliacha faili chache nje ya nakala rudufu ya mwisho. Nyingine zote zimo.",
+    missingMemoryElsewhere:
+      "Kumbukumbu zinafanya kazi kama huduma yake yenyewe ambayo Novogent haiwezi kuihifadhia nakala kutoka hapa, kwa hiyo hifadhidata yake haimo kwenye nakala rudufu. Hifadhi nakala yake pale inapofanya kazi. Urejeshaji huiacha ilivyo.",
+    sameVolume:
+      "Novogent inafanya kazi ndani ya container, na nakala rudufu hizi ziko kwenye volume ileile ya eneo la kazi. Volume hiyo ikipotea, nazo zinapotea. Andaa “Nakili kwenye hifadhi ya S3” hapa chini, au pakua nakala rudufu na uiweke mahali pengine.",
+    leftOut: {
+      title: "Visivyomo kwenye nakala rudufu",
+      signIns:
+        "Tovuti ambazo Bot wameingia kwenye kivinjari chao. Baada ya kurejesha, waingize tena.",
+      downloads:
+        "Vile ambavyo zana za Bot zinaweza kuvipakua tena, kama modeli za kwenye kompyuta, programu na kache. Matumizi ya kwanza baada ya kurejesha huchukua muda mrefu zaidi.",
+      memory: "Hifadhidata ya huduma ya kumbukumbu ambayo Novogent haiiendeshi yenyewe.",
+    },
     folderFailed: "Nakala rudufu ya mwisho haikunakiliwa kwenye folda.",
     s3Failed: "Nakala rudufu ya mwisho haikupakiwa kwenye hifadhi ya S3.",
     kept: {
@@ -305,6 +324,8 @@ export const settings: Translated = {
         "Kwenye kila kompyuta iliyooanishwa, fungua programu ya kompyuta ya Novogent. Tumia faili ya kompyuta hiyo iliyo ndani ya nakala iliyorejeshwa, pamoja na msimbo mpya wa kuoanisha kutoka eneo la kazi.",
       start: "Rejesha nakala rudufu",
       startHint: "Kutoka kwenye seva, folda, hifadhi ya S3 au faili iliyo kwenye kifaa hiki",
+      container:
+        "Novogent inafanya kazi ndani ya container hapa. Urejeshaji husimamisha container na kuweka nakala rudufu mahali pake inapoanza tena. Docker na Coolify huianzisha zenyewe, isipokuwa sera yake ya kuanza upya imezimwa. Hapo ianzishe mwenyewe.",
       noService: {
         title: "Seva hii haiwezi kujianzisha upya",
         body: "Novogent husimama ili kurejesha nakala rudufu, na hapa hakuna huduma ya kuianzisha tena. Endesha novogent restore pamoja na faili ya nakala rudufu kwenye kompyuta ya seva.",
@@ -336,7 +357,7 @@ export const settings: Translated = {
         "Novogent imerudi na akaunti zilizo kwenye nakala rudufu. Ingia kwa akaunti mojawapo kama ilivyokuwa wakati huo ili uone urejeshaji uliishaje.",
       signInAction: "Ingia",
       notBack:
-        "Novogent bado haijarudi. Pakia ukurasa huu upya baada ya dakika chache. Isiporudi, anzisha Novogent kwenye kompyuta ya seva.",
+        "Novogent bado haijarudi. Pakia ukurasa huu upya baada ya dakika chache. Isiporudi, anzisha Novogent, au container inamofanya kazi, kwenye kompyuta ya seva.",
       problems: {
         notInstalled: "Seva hii haina usakinishaji wa kurejesha.",
         noService:
@@ -349,6 +370,10 @@ export const settings: Translated = {
         wrongKey: "Ufunguo huu wa kurejesha data haufungui nakala rudufu hii.",
         notABackup:
           "Novogent imeshindwa kuthibitisha nakala rudufu hii. Chagua nyingine iliyo kamili.",
+        otherVersion:
+          "Nakala rudufu hii ilitengenezwa na toleo lingine la Novogent au Hermes, kwa hiyo hakuna kilichobadilishwa. Irejeshe kwa toleo lililoitengeneza, kisha usasishe baada ya hapo.",
+        otherAccess:
+          "Akaunti au ruhusa za hapa zimebadilika tangu nakala rudufu hii, au ni ya eneo lingine la kazi, kwa hiyo hakuna kilichobadilishwa. Irejeshe kwenye Novogent mpya na tupu kabla mtu yeyote hajafungua akaunti humo.",
         undoPoint:
           "Imeshindwa kuhifadhi kwanza nakala ya data ya sasa, kwa hiyo hakuna kilichorejeshwa.",
         hermesRefused:
@@ -396,7 +421,7 @@ export const settings: Translated = {
     moving: {
       title: "Kuhamia kompyuta nyingine",
       steps:
-        "Tengeneza nakala rudufu kamili, kisha uzime seva ya zamani ili Bot wafanye kazi mahali pamoja tu. Sakinisha Novogent kwenye kompyuta mpya. Fungua Mipangilio > Nakala rudufu, kisha upakie faili au uchague folda au hifadhi yake ya S3. Irejeshe kwa ufunguo wako wa kurejesha data.",
+        "Tengeneza nakala rudufu kamili, kisha uzime seva ya zamani ili Bot wafanye kazi mahali pamoja tu. Sakinisha toleo lilelile la Novogent kwenye kompyuta mpya. Kabla mtu yeyote hajafungua akaunti huko, endesha novogent restore kwa faili ya nakala rudufu na ufunguo wako wa kurejesha data.",
     },
   },
   remoteAccess: {
@@ -567,6 +592,44 @@ export const settings: Translated = {
       low: "Ndogo",
       unknown: "Haijapimwa",
     },
+  },
+  problems: {
+    what: {
+      value: "Mpangilio “{{setting}}” una thamani ambayo Hermes haiwezi kuitumia: {{now}}.",
+      hidden: "Mpangilio “{{setting}}” una thamani ambayo Hermes haiwezi kuitumia.",
+      timezone:
+        "Saa za eneo za Bot huyu, “{{now}}”, hazipo, kwa hiyo saa yake na taratibu zake hutumia saa za seva.",
+      list: "Mpangilio “{{setting}}” una orodha iliyoandikwa kama maandishi ya kawaida, kwa hiyo Hermes haiuzingatii: {{now}}",
+      misplaced: "Mpangilio “{{setting}}” uko mahali ambapo Hermes haiusomi.",
+      twice: "Mpangilio “{{setting}}” uko mara mbili, na Hermes husoma mmoja tu.",
+      differs:
+        "Mpangilio “{{setting}}” una thamani mbili tofauti: {{next}}, inayotumiwa na modeli ya Bot huyu, na {{now}}, ambayo Hermes haiisomi.",
+      servers: "Orodha ya seva za modeli ambazo Bot huyu anaweza kutumia ina kosa.",
+      backup:
+        "Modeli mbadala ya Bot huyu haijawekwa vizuri, kwa hiyo huenda isiingilie modeli kuu ikishindwa.",
+      unreadable: "Imeshindwa kusoma mipangilio ya Bot huyu, kwa hiyo huenda asijibu.",
+      other: "Kuna kitu kisicho sahihi kwenye mipangilio ya Bot huyu.",
+    },
+    repair: {
+      usual: "“Rekebisha” hurudisha thamani ya Hermes yenyewe: {{next}}.",
+      cleared: "“Rekebisha” huondoa thamani hii, na Hermes huendelea bila thamani yoyote.",
+      timezone: "“Rekebisha” huziondoa, na Bot hubaki na saa za eneo za seva.",
+      list: "“Rekebisha” hugeuza maandishi kuwa orodha iliyomo, nayo hutumika kuanzia hapo: {{next}}",
+      twice: "“Rekebisha” huondoa ule ambao Hermes haiusomi. Hakuna kingine kinachobadilika.",
+    },
+    fix: "Rekebisha",
+    fixFor: "Rekebisha mpangilio huu wa {{name}}",
+    fixed: "Mpangilio wa {{name}} umerekebishwa",
+    stays: "Hermes bado inaona tatizo hili kwenye mipangilio ya {{name}}",
+    fixFailed: "Imeshindwa kuurekebisha. Jaribu tena.",
+    undoFailed: "Imeshindwa kurudisha thamani ya awali. Jaribu tena.",
+    ask: "Mwachie Bot arekebishe",
+    askFor: "Mwachie Bot arekebishe mpangilio huu wa {{name}}",
+    mainOut:
+      "Bot mkuu {{bot}} hawezi kuombwa sasa hivi. Rekebisha muunganisho wa seva na Hermes, kisha ujaribu tena.",
+    details: "Maelezo",
+    message:
+      "Hermes imeona tatizo kwenye mipangilio ya {{name}}. Lirekebishe: angalia mpangilio kwanza, ubadilishe kwa kitendo cha mipangilio ili niweze kuutendua, kisha uhakikishe tatizo limeisha. Ikiwa huruhusiwi kuubadilisha, au thamani mbili zinatofautiana na huwezi kujua ipi ni sahihi, usibadilishe chochote na uniambie kwa maneno rahisi nifanye nini. Hivi ndivyo Hermes inavyosema:",
   },
   logs: {
     title: "Rekodi za mfumo",
@@ -771,7 +834,7 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Novogent hii inaendeshwa kutoka kwenye image ya Docker. Ili upate matoleo mapya, sasisha image hiyo mahali unapoiendeshea.",
+        "Novogent hii inaendeshwa kutoka kwenye image ya Docker. Kabla ya kuisasisha, tengeneza nakala rudufu na uipakue au uinakili kwenye hifadhi ya S3. Kisha usasishe image hiyo mahali unapoiendeshea.",
       noService:
         "Seva hii haina huduma ya chinichini, kwa hiyo haiwezi kujianzisha upya. Ili upate matoleo mapya, endesha novogent update kwenye seva.",
       development:
@@ -779,6 +842,7 @@ export const settings: Translated = {
       workspace:
         "Eneo la kwanza la kazi kwenye seva hii hushughulikia masasisho ya maeneo yote. Fungua mipangilio yake ili uyaone.",
     },
+    backUpFirst: "Nenda kwenye Nakala rudufu",
     notes: "Kinachobadilika",
     install: "Sakinisha sasa",
     postpone: "Ahirisha siku moja",
@@ -820,7 +884,7 @@ export const settings: Translated = {
           "Novogent nyingine kwenye kompyuta hii inatumia Hermes hiyohiyo, kwa hiyo toleo hili halitajisakinisha lenyewe. Chagua wakati unaofaa, kisha ulisakinishe kwenye Mipangilio > Seva.",
         off: "Usakinishaji wa kiotomatiki umezimwa. Isakinishe kwenye Mipangilio > Seva.",
         container:
-          "Novogent hii inaendeshwa kutoka kwenye image ya Docker. Sasisha image hiyo mahali unapoiendeshea.",
+          "Novogent hii inaendeshwa kutoka kwenye image ya Docker. Kwanza tengeneza nakala rudufu kwenye Mipangilio > Nakala rudufu na uipakue. Kisha usasishe image hiyo mahali unapoiendeshea.",
         noService: "Ili uisakinishe, endesha novogent update kwenye seva.",
       },
       doneTitle: "Novogent {{version}} imesakinishwa",
@@ -910,6 +974,62 @@ export const settings: Translated = {
     done: "Nimeelewa",
     open: "Fungua",
     notes: {
+      quietTopics: {
+        title: "Mada zilizo kimya hujiweka kwenye nyaraka",
+        body: "Mada ambayo hakuna aliyeiandikia kwa siku 30 huhamia kwenye nyaraka. Zilizobandikwa juu na zenye kazi zilizo wazi hubaki. Andika kwenye mada iliyo kwenye nyaraka nayo itarudi.",
+      },
+      botMail: {
+        title: "Mtumie Bot barua pepe",
+        body: "Mmiliki huunganisha kisanduku cha barua na Bot kwenye ukurasa wa Bot. Kisha mtumie anachopaswa kufanyia kazi. Thibitisha mara moja anwani unazotumia kuandika.",
+      },
+      meetingNotes: {
+        title: "Mwachie Bot aandike madokezo ya mkutano",
+        body: "Mtume Bot kwenye mkutano wa Google Meet kutoka ukurasa wake. Baadaye utasoma muhtasari na maamuzi, na kuweka kazi kwenye ubao.",
+      },
+      fileVersions: {
+        title: "Rudi kwenye toleo la awali la faili",
+        body: "Bot akikabidhi faili tena, matoleo ya awali hubaki. Fungua faili ili kuyalinganisha au kurudisha moja.",
+      },
+      mailStyle: {
+        title: "Bot wanaweza kuandika barua pepe kama wewe",
+        body: "Chagua barua pepe ulizotuma, na Bot wako watajifunza unavyosalimu, unavyojibu na unavyomaliza. Wewe unaamua wabaki na yapi.",
+      },
+      nameThings: {
+        title: "Taja mada, kazi au faili kwa @",
+        body: "Andika @ kwenye gumzo la Bot na uchague unachomaanisha. Kisha Bot atasoma hicho hasa.",
+      },
+      decideAlone: {
+        title: "Chagua Bot waamue peke yao kwa kiasi gani",
+        body: "Weka “Kwa ushauri”, “Kawaida” au “Huru” kwa kampuni nzima, timu au Bot mmoja. Jumbe za Bot wa “Kwa ushauri” kwa watu wa nje hukusubiri kama rasimu.",
+      },
+      sendsOutside: {
+        title: "Bot sasa huwatumia watu wa nje ujumbe",
+        body: "Mtu wa kampuni akiwa nyuma ya kazi, ujumbe wa Bot hutumwa na kuandikwa kwenye Maamuzi. Kazi iliyoanzishwa na ujumbe kutoka nje bado husubiri kama rasimu. Mmiliki anaweza kuzuia kila ujumbe kwenye Sera ya uendeshaji.",
+      },
+      peopleRights: {
+        title: "Wape watu wanachohitaji hasa",
+        body: "Wamiliki hufikia kila Bot, lakini si mazungumzo ya faragha ya watu wengine. Mwanachama anaweza kuruhusiwa kuunda Bot, kutumia folda ya kazi, kuweka bajeti au kualika watu, kila moja peke yake.",
+      },
+      freshData: {
+        title: "Data ya zamani haipiti tena bila kuonekana",
+        body: "Orodhesha data ambayo kampuni yako inaitegemea, Bot anayeitunza na inaweza kukaa muda gani. Ikipitwa na wakati, Bot huyo hupewa kazi ya kuisasisha.",
+      },
+      routineChecked: {
+        title: "Bot anaweza kukagua matokeo ya utaratibu",
+        body: "Chagua Bot anayesoma kila tokeo la utaratibu na kuomba masahihisho. Baada ya masahihisho mawili mtu huamua. Utaratibu unaoshindwa hupewa Bot aliye juu.",
+      },
+      signInCode: {
+        title: "Msimbo baada ya nenosiri",
+        body: "Ongeza programu ya uthibitishaji kwenye “Kuingia na usalama”. Kuingia kwa nenosiri kutauliza pia msimbo wake.",
+      },
+      ownLayout: {
+        title: "Panga gumzo unavyotaka",
+        body: "Ficha paneli zote mbili za kando, bandika magumzo juu ya orodha na uchague upana wa jumbe. Vifaa vyako vingine hufuata.",
+      },
+      menuBarPanel: {
+        title: "Bot wako kwenye upau wa menyu wa Mac",
+        body: "Aikoni ya programu ya kompyuta kwenye upau wa menyu hufungua paneli yenye maeneo yako ya kazi, Bot wake na gumzo la haraka.",
+      },
       makingBot: {
         title: "Tazama Bot mpya akiandaliwa",
         body: "Hermes ikimwandaa Bot mpya, ukurasa wake huonyesha kila hatua inapokamilika. Unaweza kuondoka: Bot ataendelea kuandaliwa.",

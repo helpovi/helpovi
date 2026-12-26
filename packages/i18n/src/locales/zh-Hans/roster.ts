@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "正在加载 Bot…",
   unread: "新消息",
+  markUnread: "标为未读",
+  unreadFailed: "无法标为未读，请重试。",
+  markedUnread: "已标为未读",
   more: "{{name}} 的更多操作",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -28,6 +31,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} 个帮手正在工作…",
     empty: "还没有消息",
     unreachable: "无法连接这个 Bot",
+    failed: "上一条回复没有完成",
+    carriesOn: "已达上限，{{time}} 继续",
   },
   doing: {
     web: "正在搜索网页…",
@@ -55,6 +60,10 @@ export const roster: Translated = {
     groupNamed: "正在群聊“{{title}}”中发言…",
     chat: "正在其他应用中聊天…",
     chatOn: "正在 {{app}} 上聊天…",
+    topic: "正在话题中工作…",
+    topicNamed: "正在话题“{{title}}”中工作…",
+    topicWaits: "在某个话题中等你处理",
+    topicWaitsNamed: "在话题“{{title}}”中等你处理",
     waitingThere: "正在那边等待回答",
   },
   app: {
@@ -106,6 +115,8 @@ export const roster: Translated = {
     failed: "选择保存失败，请重试。",
   },
   menu: {
+    pin: "置顶",
+    unpin: "取消置顶",
     home: "在首页打开",
     leaveHome: "不在首页打开",
     edit: "编辑",
@@ -128,6 +139,8 @@ export const roster: Translated = {
     giveWork: "在左侧选择一个 Bot，或把要做的事写在这里，由 {{name}} 分配。",
     yours: "想让 {{name}} 做什么？",
     writeHere: "在左侧选择其他 Bot，或在这里给 {{name}} 发消息。",
+    giveWorkAlone: "把工作写在这里，{{name}} 来分派。",
+    writeAlone: "在这里给 {{name}} 发消息。",
     placeholder: "给 {{name}} 布置任务或提问…",
     waiting: "等你处理",
     openForYou: "打开“待你处理”",

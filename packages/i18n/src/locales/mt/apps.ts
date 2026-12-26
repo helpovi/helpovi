@@ -71,6 +71,11 @@ export const apps: Translated = {
     title: "Verżjonijiet",
     pick: "Verżjonijiet ta’ {{app}}",
     newest: "L-iktar ġdida, {{when}}",
+    newer:
+      "Hemm verżjoni ġdida lesta. Din il-paġna m’għadha ssejvja xejn, u dak li ktibt jintilef meta tinfetaħ il-ġdida. Ikkopjah l-ewwel jekk għandek bżonnu.",
+    openNewer: "Iftaħ il-verżjoni l-ġdida",
+    changed: "Hemm verżjoni ġdida ta’ {{app}}.",
+    undo: "Reġġa’ lura",
     earlier: "Verżjoni ta’ qabel. Turi r-rekords tal-lum u ma tibdel xejn.",
     restore: "Erġa’ lura għal din il-verżjoni",
     showNewest: "Uri l-iktar ġdida",
@@ -157,6 +162,7 @@ export const apps: Translated = {
     noBackend: "M’hemmx",
   },
   problems: {
+    loadError: "Il-problemi tal-app ma llowdjawx.",
     title: "X’mar ħażin",
     none: "F’din il-verżjoni ma mar xejn ħażin.",
     error_one: "Il-paġna falliet darba, {{when}}",

@@ -16,6 +16,11 @@ export const botSettings: Translated = {
     speed: "Luas",
     channels: "In aipeanna teachtaireachtaí",
   },
+  looks: "Féach ar dhoiciméid sula dtugtar ar láimh iad",
+  looksNote:
+    "Féachann sé ar gach leathanach de shleamhnáin, comhaid Word agus comhaid PDF chríochnaithe agus deisíonn sé na fadhbanna a aimsíonn sé. Tógann sé seo beagán níos faide agus úsáideann sé níos mó den tsamhail.",
+  looksError:
+    "Níorbh fhéidir é seo a shábháil. Féach an bhfuil Hermes ag rith agus bain triail eile as.",
   summaryNote: "Tagann athruithe anseo i bhfeidhm ón gcéad teachtaireacht eile.",
   helpersNote:
     "Is cóipeanna den Bhot iad na cúntóirí. Oibríonn siad ar chodanna de thasc mór ag an am céanna.",

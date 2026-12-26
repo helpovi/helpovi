@@ -121,6 +121,8 @@ export const installer: Translated = {
     root: "Keyrir sem root. Venjulegur notandareikningur er öruggari fyrir Botta.",
     tools: "Fannst: {{tools}}",
     hermesNone: "Ekkert Hermes á þessari tölvu",
+    hermesWsl:
+      "Hermes er uppsett innan í Linux á þessari tölvu (WSL): {{path}}. Novogent þarf Hermes á Windows sjálfu. Til að færa fulltrúana yfir skaltu keyra hermes backup í Linux. Þegar Hermes er uppsett á Windows skaltu keyra hermes import þar með skránni sem varð til.",
     hermesBroken: "keyrir ekki: {{error}}",
     hermesMethod: "sett upp með {{method}} í {{dir}}",
     hermesOld: "eldra en {{min}}, elsta útgáfa Hermes sem Novogent virkar með",
@@ -150,6 +152,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} er eldra en {{min}}. Hvað á að gera?",
     update: "Uppfæra þetta Hermes",
     install: "Setja upp nýtt Hermes með opinbera uppsetningarforritinu",
+    folder: "Það er í annarri möppu",
+    folderQuestion: "Í hvaða möppu er Hermes?",
+    folderEmpty:
+      "Í þessari möppu er enginn Hermes. Veldu möppuna þar sem config.yaml skrá Hermes er.",
+    folderTaken: "Þessi mappa tilheyrir Novogent sem er uppsett á þessari tölvu. Veldu aðra möppu.",
+    folderNoProgram:
+      "Í þessari möppu eru fulltrúar Hermes en ekki forritið sem keyrir þá. Veldu aðra möppu. Til að halda þessum fulltrúum skaltu hætta við, byrja aftur, setja upp nýjan Hermes og nefna þessa möppu þegar spurt er hvar Bottarnir eiga að vera.",
     stop: "Hætta hér",
     stopHint: "Settu Hermes upp og keyrðu þetta svo aftur",
     missingQuestion: "Þessi tölva er ekki með Hermes sem Novogent getur notað. Setja það upp núna?",
@@ -164,6 +173,11 @@ export const installer: Translated = {
     updateFailed: "Uppfærslu Hermes lauk með kóðanum {{code}}.",
     installing: "Keyrir uppsetningarforrit Hermes ({{url}})",
     installFailed: "Uppsetningarforriti Hermes lauk með kóðanum {{code}}.",
+    installerChanged:
+      "Niðurhalaða uppsetningarforrit Hermes er ekki það sem Novogent býst við ({{url}}). Ekkert var keyrt.",
+    installerUnreachable:
+      "Ekki tókst að sækja uppsetningarforrit Hermes ({{url}}). Ekkert var keyrt. Athugaðu nettengingu tölvunnar.",
+    retry: "Reyna aftur",
     installed: "Hermes uppsett",
     notSettled:
       "Eftir uppsetningu og uppfærslu er enn ekkert Hermes sem Novogent getur notað. Sjá novogent doctor.",
@@ -181,6 +195,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}; {{count}} prófíll þar verður að Botta",
     existingHint_other: "{{path}}; {{count}} prófílar þar verða að Bottum",
     existingNew: "{{path}}, búin til núna",
+    folder: "Í Hermes í annarri möppu",
     sharedGateway: "Gáttin í þínu Hermes er í gangi og Novogent notar hana líka.",
   },
   workspace: {
@@ -537,6 +552,8 @@ export const installer: Translated = {
       off: "Öryggisafritin eru ekki með endurheimtarlykil enn.",
       notInstalled: "Novogent er ekki uppsett hér.",
       busy: "Önnur öryggisafritun eða endurheimt er í gangi.",
+      changed:
+        "Bottar voru að vinna meðan öryggisafritið var tekið. Reyndu aftur þegar þeir eru búnir.",
       hermes: "Hermes gat ekki tekið öryggisafrit af sér.",
       database: "Ekki tókst að lesa gagnagrunn Novogent.",
       archive: "Ekki tókst að skrifa öryggisafritið. Athugaðu laust pláss á diskinum.",
@@ -547,6 +564,10 @@ export const installer: Translated = {
     missingMemory: "Gagnagrunnur minnisins er ekki í þessu öryggisafriti: Honcho var ekki í gangi.",
     missingHermesFiles:
       "Hermes sleppti nokkrum skrám úr sínum hluta; afgangurinn er í öryggisafritinu.",
+    missingMemoryElsewhere:
+      "Gagnagrunnur minnisins er ekki í þessu afriti: þjónusta þess keyrir sér utan Novogent. Taktu afrit af honum þar sem hann keyrir.",
+    otherUser:
+      "Þessa skipun þarf að keyra sem notandinn sem Novogent keyrir undir, annars skilur hún eftir skrár sem Novogent getur ekki lesið. Í gámi skaltu bæta við --user hermes strax á eftir docker exec eða docker compose exec.",
     folderFailed: "Ekki tókst að afrita í öryggisafritamöppuna.",
     s3Failed: "Ekki tókst að hlaða upp í geymsluna.",
   },
@@ -560,6 +581,14 @@ export const installer: Translated = {
     opened: "Öryggisafrit opnað, tekið {{date}}",
     wrongKey: "Þessi endurheimtarlykill opnar ekki öryggisafritið.",
     notABackup: "Þessi skrá er ekki öryggisafrit úr Novogent eða hún er skemmd.",
+    otherVersion:
+      "Önnur útgáfa af Novogent eða Hermes tók þetta afrit, svo engu var breytt. Endurheimtu það með útgáfunni sem tók það og uppfærðu svo.",
+    otherAccess:
+      "Þetta Novogent er þegar með reikninga og þeir eru ólíkir þeim sem eru í afritinu, svo engu var breytt. Endurheimtu afritið inn í nýtt og tómt Novogent áður en nokkur stofnar þar reikning.",
+    nextStart:
+      "Afritið hefur verið athugað og er tilbúið. Novogent stöðvast núna og setur það á sinn stað þegar gámurinn ræsist aftur. Ef gámurinn ræsist ekki sjálfur innan mínútu skaltu ræsa hann. Atburðaskrá hans segir hvenær endurheimtinni er lokið.",
+    nextStartUndo:
+      "Til að afturkalla þetta síðar skaltu endurheimta {{file}} með sama endurheimtarlykli.",
     summaryTitle: "Í öryggisafritinu",
     summary: "Tekið {{date}} með Novogent {{novogent}} og Hermes {{hermes}}.",
     summaryMemory: "Gagnagrunnur minnisins er með.",
@@ -589,6 +618,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Þessi útgáfa getur ekki lesið auðkenni Botta í vinnusvæðinu. Endurheimtu fyrri útgáfu með hennar eigin gagnagrunni og vinnumöppum.",
+    newerData:
+      "Engu var breytt. Útgáfan sem keyrir núna hefur breytt gagnagrunninum, svo eldri útgáfan getur ekki opnað hann.",
+    savedData:
+      "Gagnagrunnurinn eins og hann var fyrir þá uppfærslu er á {{saved}}. Til að fara aftur í hann skaltu keyra novogent stop, færa {{file}} og skrárnar við hliðina sem enda á -wal, -shm og -journal í aðra möppu, afrita vistaða gagnagrunninn á {{file}} og keyra novogent rollback aftur. Það sem var skráð í Novogent eftir uppfærsluna vantar þá.",
     none: "Engin fyrri útgáfa er til að fara aftur í.",
     done: "Novogent er aftur í útgáfu {{folder}}.",
   },

@@ -12,7 +12,7 @@ export const accounts: Translated = {
   defaultTitle: "Model implicit",
   defaultNone: "Încă niciunul",
   defaultFooter:
-    "{{name}} folosește acest model. Boții noi de pe acest computer pornesc tot cu el. Fiecare Bot poate primi alt model pe pagina lui.",
+    "{{name}} folosește acest model. Boții noi de pe acest computer pornesc tot cu el, iar un Bot fără model propriu sau al echipei lui îl urmează. Fiecare Bot poate primi alt model pe pagina lui.",
   pickTitle: "Model implicit",
   cancel: "Anulează",
   saved: "Modelul implicit este acum {{model}}",
@@ -38,6 +38,8 @@ export const accounts: Translated = {
     action: "Conectează-te din nou",
     row: "Conectare expirată: {{account}}",
     rowAnonymous: "Conectare expirată",
+    until: "Conectat până pe {{date}}",
+    soon: "Această conectare expiră pe {{date}}. Conectează-te din nou înainte, ca niciun Bot să nu fie nevoit să se oprească.",
     card: "Conectarea la {{service}} a expirat. {{name}} nu poate folosi serviciul până când cineva se conectează din nou.",
     sheet:
       "Conectarea cu {{account}} a expirat. Boții nu pot folosi {{name}} până când cineva se conectează din nou.",

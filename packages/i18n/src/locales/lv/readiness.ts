@@ -13,7 +13,7 @@ export const readiness: Translated = {
   todo_other: "Jāizdara: {{count}}",
   onboarding: {
     title: "Iestatīšana kopā ar Botu {{main}}",
-    footer: "{{main}} piedāvā pa vienam solim, kamēr strādājat kopā.",
+    footer: "{{main}} katru piemin, kad tas ir svarīgi, kamēr strādājat kopā.",
     steps: {
       preferences: "Kā Botiem ar jums strādāt",
       firstWork: "Pirmais īstais darbs",
@@ -28,7 +28,7 @@ export const readiness: Translated = {
     continue: "Turpināt čatā",
     start: "Sākt iestatīšanu čatā",
     again: "Sākt iestatīšanu vēlreiz",
-    startLine: "{{main}} ieteiks jums piemērotus iestatījumus un tad turpinās soli pa solim.",
+    startLine: "{{main}} sāk ar darbu jums un pārējo piemin, kad tas ir svarīgi.",
     draft: "Turpināsim Novogent iestatīšanu.",
     failed: "Iestatīšanas statusu neizdevās mainīt. Mēģiniet vēlreiz.",
   },
@@ -78,6 +78,7 @@ export const readiness: Translated = {
     toolsWaiting_one: "Vēl jāiestata {{count}} ieslēgtais rīks.",
     toolsWaiting_other: "Vēl jāiestata {{count}} ieslēgtie rīki.",
     memoryOn: "Ieslēgta visiem Botiem.",
+    memorySilent: "Ieslēgta, bet neatbild. Boti turpina bez tās.",
     memoryHere: "Izslēgta. Šis serveris to var darbināt ar Docker.",
     memoryDocker:
       "Izslēgta. Šeit Docker nedarbojas, tāpēc jāizmanto citur izvietots atmiņas pakalpojums.",
@@ -94,6 +95,7 @@ export const readiness: Translated = {
     backupsNotYet: "Ieslēgtas. Vēl neviena nav izveidota.",
     backupsFailed: "Pēdējo rezerves kopiju neizdevās izveidot.",
     backupsOnlyHere: "Visas kopijas glabājas tikai šajā datorā.",
+    backupsSameVolume: "Visas kopijas ir konteinera paša sējumā un pazudīs kopā ar to.",
     backupsCopyFailed: "Pēdējo kopiju neizdevās saglabāt ārpus šī datora.",
     backupsUnavailable: "Šis serveris rezerves kopijas neveido.",
     phoneReady_zero: "Īpašnieks tos saņem {{count}} ierīcēs.",
@@ -105,6 +107,8 @@ export const readiness: Translated = {
     hermesCurrent: "Jaunākā versija.",
     hermesUpdate: "Pieejama jaunāka versija.",
     hermesUpdating: "Pašlaik atjaunina.",
+    hermesOutlived:
+      "Atjaunināts, bet vecā versija vēl darbojas. Tā restartēsies, kad neviens Bots nestrādās.",
     hermesUpdateElsewhere: "Pieejama jaunāka versija; to atjaunina tur, kur palaiž Hermes.",
     hermesUntested:
       "Jaunākā versija, kas piemērota šim Novogent. Ir iznākusi vēl jaunāka, bet tā nav pārbaudīta.",

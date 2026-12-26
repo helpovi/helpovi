@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Opnieuw proberen",
+  copyFailed: "Kopiëren is niet gelukt. Markeer de tekst en kopieer die zelf.",
   loadFailed: "Een deel van deze pagina is niet geladen.",
+  refreshFailed: "Vernieuwen is niet gelukt. Wat je ziet is mogelijk verouderd.",
+  ownerOnly: "Alleen een eigenaar kan dit openen. Vraag er een als je het nodig hebt.",
   loading: "Laden…",
   refreshing: "Pagina opnieuw laden…",
   back: "Terug",

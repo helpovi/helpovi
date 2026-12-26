@@ -1,0 +1,53 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "Aktivitet",
+  intro: "Vad dina Botar har gjort, och när.",
+  views: "Vad som visas",
+  worked: {
+    title: "Vem jobbade när",
+    period: "Period",
+    day: "24 timmar",
+    week: "7 dagar",
+    waits: "Väntar på dig",
+    waiting: "Väntar på dig",
+    busy: "Upptagen",
+    busyNote: "”Upptagen” är arbete som du inte kan öppna, till exempel någon annans chatt.",
+    runs: "{{name}}, {{count}} gånger",
+    several_one: "Ett jobb",
+    several_other: "{{count}} jobb",
+    kinds: {
+      cards: "Uppgifter",
+      routines: "Rutiner",
+      chats: "Chattar",
+      busy: "Upptagen",
+    },
+    empty: "Ingen Bot jobbade under den här tiden.",
+    loadFailed: "Det går inte att ladda vem som jobbade när just nu.",
+  },
+  between: {
+    title: "Mellan Botar",
+    intro_one: "Vad dina Botar frågade varandra det senaste dygnet.",
+    intro_other: "Vad dina Botar frågade varandra de senaste {{count}} dagarna.",
+    empty: "Ingen Bot har frågat någon annan något på sistone.",
+    loadFailed: "Det går inte att ladda vad dina Botar frågade varandra just nu.",
+    unread: "Går inte att läsa just nu: {{names}}. Något kan därför saknas.",
+    earlier: "Visa tidigare",
+    forCard: "För ”{{title}}”",
+    answer: "Svar från {{name}}",
+    why: "Varför det inte finns något svar",
+    line: {
+      answered: "{{from}} frågade {{to}}",
+      waiting: "{{from}} väntar på {{to}}",
+      elsewhere: "{{from}} frågade {{to}}",
+      failed: "{{from}} fick inget svar från {{to}}",
+      told: "{{from}} skrev till {{to}}",
+    },
+    note: {
+      waiting: "Inget svar än.",
+      elsewhere: "Svaret kom senare, i chatten med {{to}}.",
+      failed: "Frågan avslutades utan svar.",
+      told: "Inget svar begärdes.",
+    },
+  },
+};

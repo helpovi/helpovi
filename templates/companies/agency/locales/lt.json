@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Paieškos optimizavimas",
+      "starters": {
+        "audit": {
+          "label": "Patikrinti puslapį paieškai",
+          "message": "Pažiūrėk į šį puslapį taip, kaip jį mato paieškos sistema ir skaitytojas, ir surašyk penkis pakeitimus, kurie labiausiai padėtų, pradėdamas nuo svarbiausio. Adresas:"
+        },
+        "words": {
+          "label": "Sužinoti, ko žmonės ieško",
+          "message": "Sužinok, ko žmonės ieško šia tema, sugrupuok pagal tai, ko jie nori, ir pasakyk, kuriuos puslapius turėtume parašyti pirmiausia:"
+        },
+        "changes": {
+          "label": "Kas pasikeitė šį mėnesį?",
+          "message": "Parodyk, kurie puslapiai šį mėnesį gavo daugiau ir kurie mažiau apsilankymų iš paieškos, kodėl, tavo manymu, taip yra ir ką dėl kiekvieno daryti."
+        }
+      },
       "when": "Kai už paieškos optimizavimą moka trys klientai",
       "keeps": {
         "rankings": "Visų klientų pozicijos paieškoje, techniniai SEO darbai ir peradresavimai"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Straipsniai, puslapiai ir el. laiškai",
+      "starters": {
+        "article": {
+          "label": "Paruošti straipsnio juodraštį",
+          "message": "Paruošk šiam klientui straipsnio juodraštį. Tema, kas jį skaitys ir ką jie turėtų padaryti perskaitę:"
+        },
+        "email": {
+          "label": "Parašyti naujienlaiškį",
+          "message": "Iš šių naujienų parašyk naujienlaiškį ir pasiūlyk tris temos eilutes, iš kurių galėčiau pasirinkti:"
+        },
+        "calendar": {
+          "label": "Suplanuoti mėnesio turinį",
+          "message": "Suplanuok šio kliento mėnesio turinį: kas, kada, kur ir kodėl bus paskelbta. Klientas ir ko jis nori pasiekti:"
+        }
+      },
       "when": "Kai klientams pažadėta daugiau kaip dešimt tekstų per mėnesį",
       "keeps": {
         "calendar": "Užduočių aprašai, juodraščiai ir turinio kalendorius"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Reklamos kampanijos",
+      "starters": {
+        "campaign": {
+          "label": "Suplanuoti reklamos kampaniją",
+          "message": "Suplanuok reklamos kampaniją su auditorijomis, biudžeto paskirstymu ir skaičiumi, parodančiu, kad ji veikia. Klientas, pasiūlymas ir biudžetas:"
+        },
+        "texts": {
+          "label": "Parašyti reklamos tekstus",
+          "message": "Parašyk penkis reklamos tekstus šiam pasiūlymui, kiekvienam su kita priežastimi spustelėti, ir laikykis platformos apribojimų. Pasiūlymas ir platforma:"
+        },
+        "spend": {
+          "label": "Kur švaistomi pinigai?",
+          "message": "Peržiūrėk vykstančias kampanijas, parodyk, kur pinigai nieko neatneša, ir pasakyk, ką stabdytum ar perkeltum. Kol kas nieko nekeisk."
+        }
+      },
       "when": "Kai veikia daugiau kaip trys reklamos paskyros arba reklamai išleidžiama daugiau kaip 10 000 USD per mėnesį",
       "keeps": {
         "campaigns": "Reklamos kampanijos: biudžetai, išlaidos ir grąža"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Socialiniai tinklai",
+      "starters": {
+        "week": {
+          "label": "Suplanuoti savaitės įrašus",
+          "message": "Suplanuok šio kliento savaitės įrašus: tekstą, ką rodo paveikslėlis ir geriausią laiką kiekvienam. Klientas ir kas naujo:"
+        },
+        "reply": {
+          "label": "Atsakyti į komentarą",
+          "message": "Parašyk du atsakymus į šį komentarą kliento tonu: vieną trumpą ir vieną šiltesnį. Klientas ir komentaras:"
+        },
+        "best": {
+          "label": "Kurie įrašai pavyko geriausiai?",
+          "message": "Peržiūrėk paskutinio mėnesio įrašus: kurie pavyko geriausiai, kas jiems bendra ir ką turėtume išbandyti toliau."
+        }
+      },
       "when": "Kai bent dviem klientams įrašai skelbiami kasdien",
       "keeps": {
         "posts": "Įrašai socialiniuose tinkluose, jų pritarimai ir atsakymai bendruomenei"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Ekranai ir dizaino sistemos",
+      "starters": {
+        "screen": {
+          "label": "Suprojektuoti ekraną",
+          "message": "Suprojektuok šį ekraną. Pirma paklausk, ką tau reikia žinoti, tada parodyk pirmą variantą. Kas juo naudosis ir ką jiems reikia padaryti:"
+        },
+        "review": {
+          "label": "Peržiūrėti dizainą",
+          "message": "Peržiūrėk mano prisegtą dizainą: ko nesuprastų naujas žmogus, kuo sunku naudotis ir ką keisti pirmiausia."
+        },
+        "system": {
+          "label": "Pradėti dizaino sistemą",
+          "message": "Sukurk šiam klientui dizaino sistemos pradžią: spalvas, šriftus, tarpus ir pirmus valdiklius. Prekės ženklas ir kam ji skirta:"
+        }
+      },
       "when": "Kai kiekvienas naujas projektas negali prasidėti, kol laukia dizaino",
       "keeps": {
         "screens": "Ekranai, dizaino sistemos ir pritarimai dizainui"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Testavimas",
+      "starters": {
+        "test": {
+          "label": "Išbandyti puslapį ar programėlę",
+          "message": "Išbandyk tai kaip žmogus, telefonu ir kompiuteriu. Surašyk, kas neveikia, su žingsniais, kaip tai pamatyti, pradėdamas nuo blogiausio. Adresas:"
+        },
+        "plan": {
+          "label": "Parašyti testų planą",
+          "message": "Parašyk trumpą šio pakeitimo testų planą: kas gali sugesti, kaip patikrinti kiekvieną dalį ir ką galime praleisti. Pakeitimas:"
+        },
+        "ready": {
+          "label": "Ar jau galima išleisti?",
+          "message": "Peržiūrėk atviras šio projekto klaidas ir paskutinius testų paleidimus ir pasakyk, ar jį galima išleisti, o jei ne, kas trukdo. Projektas:"
+        }
+      },
       "when": "Kai kas savaitę išleidžiama nauja versija arba klientas per mėnesį du kartus rado mūsų nepastebėtą klaidą",
       "keeps": {
         "tests": "Testai, versijų patikros ir pranešimai apie klaidas"

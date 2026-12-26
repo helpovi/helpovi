@@ -68,6 +68,11 @@ export const apps: Translated = {
     title: "Versijos",
     pick: "Programėlės „{{app}}“ versijos",
     newest: "Naujausia, {{when}}",
+    newer:
+      "Paruošta nauja versija. Šis puslapis nebeišsaugo nieko, o tai, ką įvedėte, dings atsidarius naujajai. Jei reikia, pirmiau nusikopijuokite.",
+    openNewer: "Atidaryti naują versiją",
+    changed: "Programėlė „{{app}}“ turi naują versiją.",
+    undo: "Anuliuoti",
     earlier: "Ankstesnė versija. Ji rodo šiandienos įrašus ir nieko nekeičia.",
     restore: "Grįžti prie šios versijos",
     showNewest: "Rodyti naujausią",
@@ -149,6 +154,7 @@ export const apps: Translated = {
     noBackend: "Nėra",
   },
   problems: {
+    loadError: "Nepavyko įkelti programėlės klaidų.",
     title: "Kas nepavyko",
     none: "Ši versija veikia be klaidų.",
     error_one: "Puslapyje įvyko {{count}} klaida, paskutinė {{when}}",

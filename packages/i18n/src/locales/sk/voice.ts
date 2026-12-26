@@ -31,6 +31,7 @@ export const voice: Translated = {
   dictate: "Diktovať namiesto písania",
   dictation: {
     listening: "Počúva…",
+    allowMic: "Na začatie povoľte mikrofón v prehliadači.",
     working: "Prepisuje sa na text…",
     done: "Hotovo, prepísať na text",
     cancel: "Zrušiť",
@@ -46,6 +47,11 @@ export const voice: Translated = {
   },
   readAloud: "Prečítať nahlas",
   stopReading: "Zastaviť čítanie",
+  replies: {
+    read: "Čítať odpovede nahlas",
+    costs: "Tento hlas stojí peniaze za každú prečítanú odpoveď.",
+    mayCost: "Tento hlas môže stáť peniaze za každú odpoveď.",
+  },
   listen: "Vypočuť si",
   listenTo: "Vypočuť si Bota {{name}}",
   problems: {

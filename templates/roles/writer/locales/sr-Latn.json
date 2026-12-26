@@ -2,8 +2,22 @@
   "title": "Tekstovi",
   "promise": "Od grubih ideja pravi jasan tekst",
   "purpose": "Pisanje i uređivanje tekstova",
+  "starters": {
+    "draft": {
+      "label": "Napiši prvu verziju",
+      "message": "Napiši prvu verziju od ovih beležaka. Ko je čita, koliko treba da bude duga i beleške:"
+    },
+    "edit": {
+      "label": "Učini tekst jasnijim",
+      "message": "Učini ovaj tekst jasnijim i kraćim, bez promene onoga što kaže, pa navedi šta si promenio:"
+    },
+    "titles": {
+      "label": "Daj mi deset naslova",
+      "message": "Daj mi deset naslova za ovo, od jednostavnih do smelih, i reci koji bi upotrebio:"
+    }
+  },
   "keeps": {
-    "voice": "Ton kojim se firma obraća i njeni tekstovi, u writing/"
+    "voice": "Ton firme u company/brand.md i njeni tekstovi u writing/"
   },
   "firstTask": "Opiši naš ton na osnovu onoga što smo već napisali"
 }

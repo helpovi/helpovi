@@ -80,6 +80,26 @@ export const passwords: Translated = {
     not_found: "Ó ti kúrò tẹ́lẹ̀.",
     failed: "Kò wọ ìpamọ́. Tún gbìyànjú.",
   },
+  signIns: {
+    title: "Ibi tó ti wọlé",
+    note: "Wẹ́ẹ̀bùsáìtì tí {{name}} ti wọlé sí nínú aṣàwákiri rẹ̀. Jíjáde níbí kò fòpin sí ìwọlé níbòmíràn, àkáǹtì náà sì máa wà níbẹ̀. Láti fòpin sí ìyẹn náà, lo ààtò wẹ́ẹ̀bùsáìtì náà fúnra rẹ̀.",
+    empty:
+      "Kò tíì sí wẹ́ẹ̀bùsáìtì. Ọ̀kan máa hàn níbí tí {{name}} bá fi àlàyé ìwọlé tó wà nípamọ́ wọlé, tàbí tí ìwọ bá bá a wọlé lórí kọ̀ǹpútà rẹ̀.",
+    loadError: "Ibi tí Bot ti wọlé kò ṣeé kà.",
+    by: {
+      login: "Láti {{day}}, pẹ̀lú àlàyé ìwọlé tó wà nípamọ́",
+      person: "Láti {{day}}, èèyàn kan ló wọlé lórí kọ̀ǹpútà rẹ̀",
+    },
+    waiting: "Kò tíì jáde. Ó máa ṣẹlẹ̀ kí Bot náà tó tún ṣí ojú ìwé kan.",
+    signOut: "Jáde",
+    signOutOf: "Jáde kúrò ní {{site}}",
+    ask: "Jíjáde kò ní ṣeé dá padà. Bot náà gbọ́dọ̀ tún wọlé kó tó lè lo wẹ́ẹ̀bùsáìtì yìí.",
+    along: "Ó máa jáde kúrò ní ìwọ̀nyí pẹ̀lú rẹ̀: {{sites}}.",
+    alongMore_other: "Ó máa jáde kúrò ní ìwọ̀nyí pẹ̀lú rẹ̀: {{sites}} àti {{count}} sí i.",
+    ended: "Ó ti jáde kúrò ní {{site}}.",
+    willEnd: "Kò tíì jáde kúrò ní {{site}}. Ó máa ṣẹlẹ̀ kí Bot náà tó tún ṣí ojú ìwé kan.",
+    failed: "Kò ṣeé jáde. Tún gbìyànjú.",
+  },
   keys: {
     title: "Kọ́kọ́rọ́",
     note: "Kọ́kọ́rọ́ tí àwọn ìsopọ̀ àti olùpèsè fún {{name}} wà níbí, pẹ̀lú àwọn tí o fi kún un fún àṣẹ rẹ̀. Novogent kì í fi ohun tó wà nínú kọ́kọ́rọ́ hàn láé.",

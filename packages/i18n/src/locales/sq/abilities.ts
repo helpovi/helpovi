@@ -269,6 +269,7 @@ export const abilities: Translated = {
     loadFailed: "Mjetet nuk ngarkohen dot tani.",
     empty: "Asnjë mjet për t’u shfaqur.",
     needsSetup: "Më parë duhet konfiguruar një shërbim",
+    blocked: "Ende nuk punon në kompjuterin e këtij Boti",
     setUp: "Konfiguroje",
     setUpInModels: "Konfiguroje te Modelet",
     ownerOnly:

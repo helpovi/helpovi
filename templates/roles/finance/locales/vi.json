@@ -2,6 +2,20 @@
   "title": "Tài chính",
   "promise": "Biết khoản nào cần thu, cần trả và khi nào",
   "purpose": "Hóa đơn, khoản phải trả và dòng tiền",
+  "starters": {
+    "owed": {
+      "label": "Ai còn nợ chúng tôi?",
+      "message": "Liệt kê mọi hóa đơn chúng tôi đang chờ: khách hàng, số tiền, hạn thanh toán và trễ bao nhiêu ngày. Sau đó cho biết ba hóa đơn nên đòi trước."
+    },
+    "invoice": {
+      "label": "Soạn hóa đơn nháp",
+      "message": "Soạn hóa đơn nháp theo những gì tôi cho biết. Khách hàng, công việc và số tiền:"
+    },
+    "cash": {
+      "label": "Kiểm tra tiền mặt 30 ngày tới",
+      "message": "Cho xem tiền vào và tiền ra trong 30 ngày tới, nêu các tuần có vẻ căng và bạn sẽ làm gì."
+    }
+  },
   "keeps": {
     "invoices": "Hóa đơn đã xuất và số tiền khách hàng còn nợ, trong records/invoices",
     "bills": "Hóa đơn cần trả và ngày đến hạn, trong records/bills",

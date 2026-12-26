@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Riprova",
+  copyFailed: "Impossibile copiare. Selezionalo e copialo tu.",
   loadFailed: "Una parte della pagina non si è caricata.",
+  refreshFailed: "Impossibile ricaricare. Quello che vedi potrebbe non essere aggiornato.",
+  ownerOnly: "Solo un proprietario può aprire questa parte. Chiedi a uno di loro se ti serve.",
   loading: "Caricamento…",
   refreshing: "La pagina si sta ricaricando…",
   back: "Indietro",

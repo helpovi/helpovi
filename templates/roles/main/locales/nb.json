@@ -2,6 +2,20 @@
   "title": "Hovedbot",
   "promise": "Hjelper med daglige oppgaver og koordinerer andre Boter",
   "purpose": "Tar seg av oppgavene dine og henter inn andre Boter ved behov",
+  "starters": {
+    "plan": {
+      "label": "Planlegg uken min",
+      "message": "Planlegg uken min ut fra det jeg sier. Det jeg må gjøre, og innen når:"
+    },
+    "compare": {
+      "label": "Sammenlign alternativer for meg",
+      "message": "Sammenlign disse alternativene for meg i en kort tabell, og si hvilket du ville valgt, og hvorfor:"
+    },
+    "file": {
+      "label": "Oppsummer en fil",
+      "message": "Gjør filen jeg legger ved, om til et sammendrag på én side: hva den sier, hva som betyr noe for meg, og hva jeg må gjøre."
+    }
+  },
   "keeps": {
     "open": "Oppgaver du gir meg direkte",
     "plan": "Planen for arbeidsområdet i company/plan, hvis du har en"

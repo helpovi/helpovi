@@ -100,6 +100,8 @@ export const installer: Translated = {
     root: "正在以 root 身份运行。用普通用户账号运行 Bot 更安全。",
     tools: "已找到：{{tools}}",
     hermesNone: "本机没有 Hermes",
+    hermesWsl:
+      "这台电脑的 Linux（WSL）里装有 Hermes：{{path}}。Novogent 需要装在 Windows 本身上的 Hermes。要迁移它的智能体，请在 Linux 中运行 hermes backup，等 Windows 上装好 Hermes 后，在那里用生成的文件运行 hermes import。",
     hermesBroken: "无法运行：{{error}}",
     hermesMethod: "通过 {{method}} 安装在 {{dir}}",
     hermesOld: "低于 Novogent 支持的最低 Hermes 版本 {{min}}",
@@ -127,6 +129,12 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} 低于所需的 {{min}}，要怎么处理？",
     update: "更新这个 Hermes",
     install: "用官方安装程序安装新的 Hermes",
+    folder: "它在另一个文件夹",
+    folderQuestion: "你的 Hermes 在哪个文件夹？",
+    folderEmpty: "这个文件夹里没有 Hermes。请选择包含 Hermes 的 config.yaml 的文件夹。",
+    folderTaken: "这个文件夹属于这台电脑上安装的另一个 Novogent。请选其他文件夹。",
+    folderNoProgram:
+      "这个文件夹里有 Hermes 的智能体，但没有运行它们的程序。请选其他文件夹。要保留这些智能体，请取消后重新开始，安装新的 Hermes，并在询问 Bot 存放位置时指定这个文件夹。",
     stop: "到此为止",
     stopHint: "自行安装 Hermes，然后重新运行",
     missingQuestion: "本机没有可供 Novogent 使用的 Hermes，现在安装吗？",
@@ -140,6 +148,11 @@ export const installer: Translated = {
     updateFailed: "Hermes 更新失败，退出码 {{code}}。",
     installing: "正在运行 Hermes 安装程序（{{url}}）",
     installFailed: "Hermes 安装失败，退出码 {{code}}。",
+    installerChanged:
+      "下载到的 Hermes 安装程序与 Novogent 预期的不一致（{{url}}）。没有运行任何内容。",
+    installerUnreachable:
+      "无法下载 Hermes 安装程序（{{url}}）。没有运行任何内容。请检查这台电脑的网络连接。",
+    retry: "重试",
     installed: "Hermes 已安装",
     notSettled:
       "安装并更新后，仍然没有可供 Novogent 使用的 Hermes。请运行 novogent doctor 查看原因。",
@@ -156,6 +169,7 @@ export const installer: Translated = {
     existing: "你现有的 Hermes",
     existingHint_other: "{{path}}；其中的 {{count}} 个智能体会成为 Bot",
     existingNew: "{{path}}，现在创建",
+    folder: "放在另一个文件夹的 Hermes 中",
     sharedGateway: "你的 Hermes 网关正在运行，Novogent 也会使用它。",
   },
   workspace: {
@@ -481,6 +495,7 @@ export const installer: Translated = {
       off: "备份还没有恢复密钥。",
       notInstalled: "这里没有安装 Novogent。",
       busy: "另一项备份或恢复正在运行。",
+      changed: "备份时 Bot 正在工作。请等它们做完后重试。",
       hermes: "Hermes 未能完成自身备份。",
       database: "Novogent 的数据库无法读取。",
       archive: "备份文件写入失败，请检查磁盘可用空间。",
@@ -490,6 +505,10 @@ export const installer: Translated = {
       "这个备份缺少一个或多个 Hermes 的数据。请在“设置 > 服务器”中检查连接，然后重新备份。",
     missingMemory: "这个备份不含记忆的数据库，因为当时 Honcho 没有运行。",
     missingHermesFiles: "Hermes 的部分文件没有备份，其余内容都已在备份中。",
+    missingMemoryElsewhere:
+      "本次备份不包含记忆的数据库：它的服务独立于 Novogent 运行。请在它运行的地方备份。",
+    otherUser:
+      "这条命令必须以运行 Novogent 的用户身份执行，否则会留下 Novogent 读不了的文件。在容器中，请在 docker exec 或 docker compose exec 后紧接着加上 --user hermes。",
     folderFailed: "复制到备份文件夹失败。",
     s3Failed: "上传到存储空间失败。",
   },
@@ -503,6 +522,13 @@ export const installer: Translated = {
     opened: "已打开备份，备份时间：{{date}}",
     wrongKey: "这个恢复密钥无法打开备份。",
     notABackup: "这个文件不是 Novogent 备份，或已损坏。",
+    otherVersion:
+      "这个备份由另一个版本的 Novogent 或 Hermes 生成，因此没有做任何改动。请用生成它的版本恢复，之后再更新。",
+    otherAccess:
+      "这个 Novogent 已经有账号，且与备份中的不同，因此没有做任何改动。请在任何人注册账号之前，把备份恢复到全新的空 Novogent 中。",
+    nextStart:
+      "备份已检查完毕。Novogent 现在停止，待容器重新启动时放入备份。如果一分钟内容器没有自行启动，请手动启动。恢复完成后会写在日志中。",
+    nextStartUndo: "之后要撤销，请用同一个恢复密钥恢复 {{file}}。",
     summaryTitle: "备份内容",
     summary: "备份时间：{{date}}。版本：Novogent {{novogent}}、Hermes {{hermes}}。",
     summaryMemory: "包含记忆的数据库。",
@@ -529,6 +555,9 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "此版本无法读取工作区的 Bot ID。请将更早的版本连同它自己的数据库和工作文件夹一起恢复。",
+    newerData: "没有做任何改动。当前版本已修改数据库，因此旧版本无法打开它。",
+    savedData:
+      "那次更新之前的数据库保存在 {{saved}}。要回到它，请运行 novogent stop，把 {{file}} 以及旁边以 -wal、-shm、-journal 结尾的文件移到另一个文件夹，将保存的数据库复制到 {{file}}，再运行一次 novogent rollback。更新以来记录在 Novogent 中的内容会因此丢失。",
     none: "没有可以回到的更早版本。",
     done: "已回到 {{folder}}。",
   },

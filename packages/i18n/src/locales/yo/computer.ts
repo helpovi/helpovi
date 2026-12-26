@@ -164,7 +164,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Container Docker",
-        hint: "Àṣẹ máa ń ṣiṣẹ́ nínú container tiwọn, pẹ̀lú ibi iṣẹ́ tí kì í parẹ́. Wọn kò lè dé orí sáfà.",
+        hint: "Àṣẹ máa ń ṣiṣẹ́ nínú container tiwọn, pẹ̀lú ibi iṣẹ́ tí kì í parẹ́. Ìgbésẹ̀ inú aṣàwákiri rẹ̀ ṣì ń ṣiṣẹ́ lórí sáfà.",
       },
       modal: {
         label: "Sandbox Modal lórí ayélujára",

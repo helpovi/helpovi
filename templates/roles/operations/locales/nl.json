@@ -2,6 +2,20 @@
   "title": "Logistiek",
   "promise": "Houdt voorraad en bestellingen op orde",
   "purpose": "Voorraad, bestellingen en leveranciers",
+  "starters": {
+    "low": {
+      "label": "Wat raakt bijna op?",
+      "message": "Zet op een rij wat bijna op is, hoeveel dagen elk nog meegaat bij het huidige verkooptempo en wat we eerst moeten bestellen."
+    },
+    "orders": {
+      "label": "Welke bestellingen zijn te laat?",
+      "message": "Zet de openstaande bestellingen op een rij die te laat zijn of dreigen te worden, waarom, en wat we elke klant moeten zeggen."
+    },
+    "supplier": {
+      "label": "Leveranciers vergelijken",
+      "message": "Vergelijk deze leveranciers op prijs, levertijd en voorwaarden en zeg bij welke je zou bestellen:"
+    }
+  },
   "keeps": {
     "stock": "Voorraadaantallen en bestelpunten, in records/products",
     "orders": "Bestellingen van plaatsing tot levering, in records/orders",

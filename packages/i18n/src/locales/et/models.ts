@@ -6,6 +6,23 @@ export const models: Translated = {
   routineDescription:
     "Mudel, millega see rutiin mõtleb. Kui sa ise ei vali, on see sama, mida kasutab {{name}}.",
   botsOwn: "Sama mis Botil {{name}}",
+  follow: {
+    same: "Sama mis {{name}} ({{model}})",
+    workspace: "tööruum",
+    itsTeam: "tema tiim",
+    line: "Kasutab sama mudelit nagu {{name}}",
+    own: "On oma mudel",
+  },
+  team: {
+    title: "Tiimi mudel",
+    hint: "Seda kasutavad tiimi Botid, millel oma mudelit pole.",
+    unread: "Mudelit ei õnnestunud lugeda",
+    saved: "Boti {{name}} tiim hakkab kasutama mudelit {{model}}.",
+    savedInherit: "Boti {{name}} tiim järgib jälle kõrgemat.",
+    kept_one: "{{names}} ei saa seda mudelit kasutada ja jääb omale.",
+    kept_other: "{{names}} ei saa seda mudelit kasutada ja jäävad omale.",
+    nobody: "Ükski selle tiimi Bot ei saa seda mudelit kasutada.",
+  },
   search: "Otsi mudeleid",
   pinned: "Kinnitatud",
   pin: "Kinnita {{model}}",
@@ -54,5 +71,10 @@ export const models: Translated = {
     note: "Kui abilistel on oma mudel ja see ei saa vastata, siis nad varumudelile üle ei lähe.",
     saved: "Uued abilised kasutavad mudelit {{model}}",
     savedOwn: "Uued abilised kasutavad Boti enda mudelit",
+    carryOn: "Jätkavad ise",
+    carryOnHint:
+      "Abiline, mille kasutuslimiit või taaskäivitus katkestas, jätkab pooleli jäänud kohast, kõige rohkem kaks korda ja kuue tunni jooksul. See kasutab rohkem Boti eelarvet, kui keegi ei vaata. Peatatud abiline jääb peatatuks.",
+    needsBudget: "Boti {{name}} abilised saavad ise jätkata, kui eelarve piirab tema kulusid.",
+    setBudget: "Määra enne eelarve",
   },
 };

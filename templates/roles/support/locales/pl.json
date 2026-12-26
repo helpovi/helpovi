@@ -2,6 +2,20 @@
   "title": "Obsługa klienta",
   "promise": "Odpowiada klientom uprzejmie i szybko",
   "purpose": "Pytania i problemy klientów",
+  "starters": {
+    "answer": {
+      "label": "Odpowiedz klientowi",
+      "message": "Przygotuj odpowiedź na tę wiadomość od klienta, uprzejmą i krótką, i powiedz mi, czego nie możesz potwierdzić:"
+    },
+    "waiting": {
+      "label": "Kto na nas czeka?",
+      "message": "Wypisz klientów czekających na odpowiedź, od najdłużej czekających, z tym, czego każdy potrzebuje i kto może to dać."
+    },
+    "topics": {
+      "label": "O co ludzie pytają najczęściej?",
+      "message": "Przejrzyj ostatnie pytania klientów i wypisz pięć najczęstszych, z odpowiedzią, której można użyć ponownie przy każdym."
+    }
+  },
   "keeps": {
     "questions": "Pytania klientów, od zgłoszenia do rozwiązania, w records/tickets",
     "answers": "Odpowiedzi dla klientów, w company/answers.md"

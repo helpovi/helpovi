@@ -34,6 +34,7 @@ export const settings: Translated = {
     backups: "Varmuuskopiointi",
     memory: "Muisti",
     server: "Palvelin",
+    deleted: "Poistetut",
     about: "Tietoja",
   },
   frame: {
@@ -100,6 +101,9 @@ export const settings: Translated = {
     lookout: "Näytä sivuhuomautuksia, kun Botti työskentelee",
     lookoutNote:
       "Kun Botti on tehnyt sinulle pidemmän työn, se vilkaisee keskustelun läpi ja voi nostaa esiin yhden asian, jonka ohittaminen harmittaisi. Tähän käytetään Botin omaa mallia.",
+    suggest: "Ehdota seuraavaa viestiäni",
+    suggestNote:
+      "Vastauksen jälkeen tyhjässä viestikentässä näkyy, mitä voisit kysyä seuraavaksi. Se lähtee vain, kun lähetät sen. Jokainen ehdotus on yksi lyhyt pyyntö Botin omalle mallille, ja se maksaa hieman.",
   },
   appearance: {
     title: "Ulkoasu",
@@ -115,6 +119,7 @@ export const settings: Translated = {
     larger: "Suurempi teksti",
     largest: "Suurin teksti",
     note: "Tallentuu tilillesi, joten ulkoasu on sama kaikilla laitteilla, joilla kirjaudut sisään.",
+    columnsNote: "Vain sivu jää näytölle. Palauta ne näppäimillä {{keys}}",
     companyColour: "Työtilan väri",
     companyColourNote:
       "Valikon yläreunan kuvake näkyy kaikille tässä värissä. Valitse väri, josta erotat työtilasi toisistaan.",
@@ -161,9 +166,9 @@ export const settings: Translated = {
     intro:
       "Novogent varmuuskopioi aikataulusi mukaan työtilan tiedot, tilit, työkansion ja muistin. Mukaan tulevat myös jokaisen yhdistetyn tietokoneen Botit, keskustelut ja rutiinit.",
     unavailable:
-      "Tämä palvelin toimii ilman asennuskansiota, joten se ei tee varmuuskopioita. Varmuuskopioi datakansio siellä, missä palvelin toimii.",
+      "Tämä palvelin toimii ilman asennuskansiota, joten se ei tee varmuuskopioita. Pysäytä Novogent ja kopioi sen datakansio itse.",
     unavailableRestore:
-      "Jos haluat palata aiempaan tilaan, pysäytä kontti, palauta sen datataltio kontin alustan (Docker, Coolify) varmuuskopiosta ja käynnistä kontti uudelleen.",
+      "Palaa aiempaan tilaan pysäyttämällä Novogent, palauttamalla datakansio omasta kopiostasi ja käynnistämällä se uudelleen.",
     off: {
       title: "Varmuuskopioi työtila säännöllisesti",
       body: "Jokainen varmuuskopio salataan palautusavaimella, joka on vain sinulla. Ilman avainta varmuuskopiota ei avaa kukaan, ei edes Novogent.",
@@ -207,6 +212,8 @@ export const settings: Translated = {
       off: "Varmuuskopioilla ei ole vielä palautusavainta.",
       notInstalled: "Tämä palvelin ei tee varmuuskopioita.",
       busy: "Toinen varmuuskopiointi tai palautus on käynnissä. Yritä uudelleen, kun se on valmis.",
+      changed:
+        "Botit työskentelivät, kun varmuuskopiota tehtiin, joten kopiota ei säilytetty. Yritä uudelleen, kun ne ovat valmiit.",
       hermes:
         "Hermes ei pystynyt varmuuskopioimaan tietojaan. Tarkista, että se on käynnissä, ja yritä uudelleen.",
       database: "Novogentin tietoja ei voitu lukea.",
@@ -218,6 +225,18 @@ export const settings: Translated = {
       "Muistin tietokanta puuttuu viimeisimmästä varmuuskopiosta, koska muistin palvelu ei ollut käynnissä. Sen tila näkyy kohdassa Asetukset > Muisti.",
     missingHermesFiles:
       "Hermes jätti viimeisimmästä varmuuskopiosta pois muutaman tiedoston. Kaikki muu on mukana.",
+    missingMemoryElsewhere:
+      "Muisti toimii omana palvelunaan, jota Novogent ei voi varmuuskopioida täältä, joten sen tietokanta ei ole varmuuskopiossa. Varmuuskopioi se siellä, missä se toimii. Palautus jättää sen ennalleen.",
+    sameVolume:
+      "Novogent toimii kontissa, ja nämä varmuuskopiot ovat samalla levyllä kuin työtila. Jos levy menetetään, ne häviävät mukana. Ota alta käyttöön ”Kopioi S3-tallennustilaan” tai lataa varmuuskopio ja säilytä se muualla.",
+    leftOut: {
+      title: "Ei varmuuskopiossa",
+      signIns:
+        "Sivustot, joille Botit ovat kirjautuneet selaimessaan. Kirjaa ne uudelleen palautuksen jälkeen.",
+      downloads:
+        "Se, minkä Bottien työkalut voivat ladata uudelleen, kuten paikalliset mallit, ohjelmat ja välimuistit. Ensimmäinen käyttö palautuksen jälkeen kestää kauemmin.",
+      memory: "Muistipalvelun tietokanta, jota Novogent ei itse ylläpidä.",
+    },
     folderFailed: "Viimeisintä varmuuskopiota ei voitu kopioida kansioon.",
     s3Failed: "Viimeisintä varmuuskopiota ei voitu lähettää tallennustilaan.",
     kept: {
@@ -307,6 +326,8 @@ export const settings: Translated = {
       start: "Palauta varmuuskopio",
       startHint:
         "Palvelimelta, kansiosta, tallennustilasta tai tällä laitteella olevasta tiedostosta",
+      container:
+        "Novogent toimii tässä kontissa. Palautus pysäyttää kontin ja asettaa varmuuskopion paikalleen, kun se käynnistyy uudelleen. Docker ja Coolify käynnistävät sen itsestään, ellei uudelleenkäynnistys ole pois käytöstä. Silloin käynnistä se itse.",
       noService: {
         title: "Tämä palvelin ei voi käynnistää itseään uudelleen",
         body: "Novogent pysähtyy palautuksen ajaksi, eikä täällä ole palvelua, joka käynnistäisi sen uudelleen. Suorita palvelimen tietokoneella komento novogent restore ja anna sille varmuuskopion tiedosto.",
@@ -338,7 +359,7 @@ export const settings: Translated = {
         "Novogent on taas käynnissä, ja siinä ovat varmuuskopion tilit. Kirjaudu jollakin niistä varmuuskopion aikaisilla kirjautumistiedoilla, niin näet, miten palautus päättyi.",
       signInAction: "Kirjaudu sisään",
       notBack:
-        "Novogent ei ole vielä käynnissä. Lataa tämä sivu uudelleen muutaman minuutin päästä. Jos mitään ei tapahdu, käynnistä Novogent palvelimen tietokoneella.",
+        "Novogent ei ole vielä palannut. Lataa tämä sivu uudelleen muutaman minuutin kuluttua. Jos se ei palaa, käynnistä Novogent tai sen kontti palvelimen tietokoneella.",
       problems: {
         notInstalled: "Tällä palvelimella ei ole asennusta, jonka voisi palauttaa.",
         noService:
@@ -351,6 +372,10 @@ export const settings: Translated = {
         wrongKey: "Tämä palautusavain ei avaa varmuuskopiota.",
         notABackup:
           "Novogent ei pystynyt vahvistamaan tätä varmuuskopiota. Valitse toinen, täydellinen varmuuskopio.",
+        otherVersion:
+          "Varmuuskopion on tehnyt toinen Novogentin tai Hermeksen versio, joten mitään ei muutettu. Palauta se sillä versiolla, joka sen teki, ja päivitä vasta sen jälkeen.",
+        otherAccess:
+          "Täkäläiset tilit tai oikeudet ovat muuttuneet tämän varmuuskopion jälkeen, tai se on toisesta työtilasta, joten mitään ei muutettu. Palauta se uuteen, tyhjään Novogentiin ennen kuin kukaan luo siellä tilin.",
         undoPoint:
           "Nykyistä tilannetta ei voitu varmuuskopioida ensin, joten mitään ei palautettu.",
         hermesRefused:
@@ -397,7 +422,7 @@ export const settings: Translated = {
     moving: {
       title: "Siirtyminen toiselle tietokoneelle",
       steps:
-        "Tee täydellinen varmuuskopio ja sammuta vanha palvelin, jotta Botit toimivat vain yhdessä paikassa. Asenna Novogent uudelle tietokoneelle. Avaa siellä Asetukset > Varmuuskopiointi ja lähetä tiedosto tai valitse sen kansio tai tallennustila. Palauta varmuuskopio palautusavaimellasi.",
+        "Tee täydellinen varmuuskopio ja sammuta vanha palvelin, jotta Botit toimivat vain yhdessä paikassa. Asenna sama Novogentin versio uudelle tietokoneelle. Suorita ennen kuin kukaan luo siellä tilin komento novogent restore varmuuskopiotiedostolla ja palautusavaimellasi.",
     },
   },
   remoteAccess: {
@@ -566,6 +591,44 @@ export const settings: Translated = {
       low: "Matala",
       unknown: "Ei luokiteltu",
     },
+  },
+  problems: {
+    what: {
+      value: "Asetuksella ”{{setting}}” on arvo, jota Hermes ei voi käyttää: {{now}}.",
+      hidden: "Asetuksella ”{{setting}}” on arvo, jota Hermes ei voi käyttää.",
+      timezone:
+        "Tämän Botin aikavyöhykettä ”{{now}}” ei ole olemassa, joten sen kello ja rutiinit käyttävät palvelimen aikaa.",
+      list: "Asetuksessa ”{{setting}}” on luettelo tavallisena tekstinä, joten Hermes ohittaa sen: {{now}}",
+      misplaced: "Asetus ”{{setting}}” on paikassa, josta Hermes ei lue sitä.",
+      twice: "Asetus ”{{setting}}” on kahdesti, ja Hermes lukee vain toisen.",
+      differs:
+        "Asetuksella ”{{setting}}” on kaksi eri arvoa: {{next}}, jota tämän Botin malli käyttää, ja {{now}}, jota Hermes ei lue.",
+      servers: "Mallipalvelinten luettelossa, jota tämä Botti voi käyttää, on virhe.",
+      backup:
+        "Tämän Botin varamalli ei ole määritetty oikein, joten se ei ehkä astu tilalle, kun päämalli pettää.",
+      unreadable: "Tämän Botin asetuksia ei voi lukea, joten se ei ehkä vastaa.",
+      other: "Jokin tämän Botin asetuksissa ei ole kunnossa.",
+    },
+    repair: {
+      usual: "Korjaus palauttaa Hermeksen oman arvon: {{next}}.",
+      cleared: "Korjaus poistaa arvon, ja Hermes jatkaa ilman sitä.",
+      timezone: "Korjaus poistaa sen, ja Botti pitää palvelimen aikavyöhykkeen.",
+      list: "Korjaus muuttaa tekstin luetteloksi, joka pätee siitä lähtien: {{next}}",
+      twice: "Korjaus poistaa sen, jota Hermes ei lue. Mikään muu ei muutu.",
+    },
+    fix: "Korjaa",
+    fixFor: "Korjaa tämä asetus, Botti: {{name}}",
+    fixed: "Asetus korjattu, Botti: {{name}}",
+    stays: "Hermes löytää yhä tämän ongelman Botin {{name}} asetuksista",
+    fixFailed: "Korjaaminen ei onnistunut. Yritä uudelleen.",
+    undoFailed: "Vanhaa arvoa ei voitu palauttaa. Yritä uudelleen.",
+    ask: "Anna Botin korjata",
+    askFor: "Anna Botin korjata tämä asetus, jota käyttää {{name}}",
+    mainOut:
+      "Pääbottia ({{bot}}) ei voi nyt pyytää. Korjaa palvelimen yhteys Hermekseen ja yritä uudelleen.",
+    details: "Tiedot",
+    message:
+      "Hermes löytää ongelman Botin {{name}} asetuksista. Korjaa se: katso ensin asetus, muuta se asetustoiminnolla, jotta voin kumota muutoksen, ja tarkista sitten, että ongelma on poissa. Jos et saa muuttaa sitä tai kaksi arvoa eroaa etkä pysty sanomaan, kumpi on oikea, älä muuta mitään ja kerro selkokielellä, mitä tehdä. Hermes sanoo näin:",
   },
   logs: {
     title: "Lokit",
@@ -769,13 +832,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Tämä Novogent on käynnistetty Docker-levykuvasta. Saat uudet versiot päivittämällä levykuvan siellä, missä ylläpidät sitä.",
+        "Tämä Novogent toimii Docker-levykuvasta. Ennen kuin päivität, tee varmuuskopio ja lataa se tai kopioi S3-tallennustilaan. Päivitä sitten levykuva siellä, missä ylläpidät sitä.",
       noService:
         "Tällä palvelimella ei ole taustapalvelua, joten se ei voi käynnistää itseään uudelleen. Saat uudet versiot suorittamalla palvelimella komennon novogent update.",
       development: "Tämä on kehitysversio. Se saa uudet versiot koodinsa mukana.",
       workspace:
         "Tämän palvelimen ensimmäinen työtila huolehtii kaikkien työtilojen päivityksistä. Näet ne sen asetuksissa.",
     },
+    backUpFirst: "Siirry varmuuskopioihin",
     notes: "Mikä muuttuu",
     install: "Asenna nyt",
     postpone: "Lykkää päivällä",
@@ -816,7 +880,7 @@ export const settings: Translated = {
           "Toinen Novogent tällä tietokoneella käyttää samaa Hermestä, joten päivitys ei asennu itsestään. Valitse sopiva hetki ja asenna se kohdassa Asetukset > Palvelin.",
         off: "Automaattinen asennus on pois käytöstä. Asenna päivitys kohdassa Asetukset > Palvelin.",
         container:
-          "Tämä Novogent on käynnistetty Docker-levykuvasta. Päivitä levykuva siellä, missä ylläpidät sitä.",
+          "Tämä Novogent toimii Docker-levykuvasta. Tee ensin varmuuskopio kohdassa Asetukset > Varmuuskopiointi ja lataa se. Päivitä sitten levykuva siellä, missä ylläpidät sitä.",
         noService: "Asenna päivitys suorittamalla palvelimella komento novogent update.",
       },
       doneTitle: "Novogent {{version}} on asennettu",
@@ -907,6 +971,62 @@ export const settings: Translated = {
     done: "Selvä",
     open: "Avaa",
     notes: {
+      quietTopics: {
+        title: "Hiljaiset aiheet siirtyvät syrjään",
+        body: "Aihe, johon kukaan ei ole kirjoittanut 30 päivään, siirtyy arkistoon. Kiinnitetyt aiheet ja avointa työtä sisältävät jäävät. Kun kirjoitat arkistoituun, se palaa.",
+      },
+      botMail: {
+        title: "Välitä sähköposti Botille",
+        body: "Omistaja yhdistää postilaatikon Bottiin Botin sivulla. Välitä sille sitten se, mitä sen pitää työstää. Vahvista kerran osoitteet, joista kirjoitat.",
+      },
+      meetingNotes: {
+        title: "Anna Botin tehdä muistiinpanot puhelussa",
+        body: "Lähetä Botti Google Meet -puheluun sen sivulta. Sen jälkeen luet yhteenvedon ja päätökset ja lisäät tehtäviä taululle.",
+      },
+      fileVersions: {
+        title: "Palaa tiedoston aiempaan versioon",
+        body: "Kun Botti luovuttaa tiedoston uudelleen, aiemmat versiot säilyvät. Avaa tiedosto, kun haluat vertailla tai palauttaa jonkin.",
+      },
+      mailStyle: {
+        title: "Botit voivat kirjoittaa sähköpostia kuten sinä",
+        body: "Valitse lähettämiäsi viestejä, ja Bottisi oppivat, miten tervehdit, vastaat ja lopetat. Päätät itse, mitä niistä ne säilyttävät.",
+      },
+      nameThings: {
+        title: "Viittaa aiheeseen, tehtävään tai tiedostoon @-merkillä",
+        body: "Kirjoita @ Botin keskusteluun ja valitse, mitä tarkoitat. Botti lukee juuri sen.",
+      },
+      decideAlone: {
+        title: "Valitse, kuinka pitkälle Botit päättävät itse",
+        body: "Valitse Ohjattu, Tavallinen tai Itsenäinen koko yritykselle, tiimille tai yhdelle Botille. Ohjatun Botin viestit ulkopuolisille odottavat sinua luonnoksina.",
+      },
+      sendsOutside: {
+        title: "Botit lähettävät nyt ulkopuolisille",
+        body: "Kun yrityksessä joku seisoo työn takana, Botin viesti lähtee ja kirjautuu päätöksiin. Ulkoa tulleen viestin aloittama työ odottaa yhä luonnoksena. Omistaja voi pidättää jokaisen viestin toimintaperiaatteissa.",
+      },
+      peopleRights: {
+        title: "Anna ihmisille juuri tarvittavat oikeudet",
+        body: "Omistajat pääsevät jokaiseen Bottiin, mutta eivät muiden yksityisiin keskusteluihin. Jäsenelle voi sallia erikseen Bottien luomisen, työkansion käytön, budjettien asettamisen ja ihmisten kutsumisen.",
+      },
+      freshData: {
+        title: "Vanhentuva tieto ei enää jää huomaamatta",
+        body: "Luettele tiedot, joihin yritys nojaa, Botti, joka pitää ne ajan tasalla, ja kuinka vanhoiksi ne saavat käydä. Kun tieto vanhenee liikaa, Botille annetaan tehtävä päivittää se.",
+      },
+      routineChecked: {
+        title: "Botti voi tarkistaa rutiinin tulokset",
+        body: "Valitse Botti, joka lukee rutiinin jokaisen tuloksen ja pyytää korjauksia. Kahden korjauksen jälkeen ihminen päättää. Epäonnistuva rutiini annetaan yläpuoliselle Botille.",
+      },
+      signInCode: {
+        title: "Koodi salasanan jälkeen",
+        body: "Lisää todennussovellus kohdassa Kirjautuminen ja suojaus. Salasanalla kirjauduttaessa kysytään silloin myös sen koodi.",
+      },
+      ownLayout: {
+        title: "Järjestä keskustelu haluamallasi tavalla",
+        body: "Piilota molemmat sivupalkit, kiinnitä keskustelut luettelon alkuun ja valitse viestien leveys. Muut laitteesi seuraavat mukana.",
+      },
+      menuBarPanel: {
+        title: "Bottisi Macin valikkorivillä",
+        body: "Työpöytäsovelluksen valikkorivin kuvake avaa paneelin, jossa on työtilasi, niiden Botit ja pikakeskustelu.",
+      },
       makingBot: {
         title: "Seuraa, kun uusi Botti valmistuu",
         body: "Kun Hermes ottaa uutta Bottia käyttöön, sen sivulla näkyy jokainen vaihe sitä mukaa kuin se valmistuu. Voit poistua sivulta, Botti valmistuu silti.",

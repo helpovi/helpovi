@@ -2,6 +2,20 @@
   "title": "Tutkija",
   "promise": "Etsii ja tarkistaa asioita puolestasi",
   "purpose": "Tiedonhaku ja faktantarkistus",
+  "starters": {
+    "find": {
+      "label": "Tutki kysymystä",
+      "message": "Etsi tähän kysymykseen luotettava vastaus. Anna ensin vastaus, sitten lähteet ja kuinka varma olet:"
+    },
+    "check": {
+      "label": "Tarkista väite",
+      "message": "Tarkista, pitääkö tämä paikkansa. Kerro, mikä tukee sitä, mikä puhuu sitä vastaan ja mitä kukaan ei tiedä:"
+    },
+    "compare": {
+      "label": "Vertaile vaihtoehtoja",
+      "message": "Vertaile näitä vaihtoehtoja etsimiesi tietojen avulla yhdessä taulukossa ja kerro, minkä valitsisit ja miksi:"
+    }
+  },
   "keeps": {
     "findings": "Tutkimuksen tulokset ja lähteet (research/)"
   },

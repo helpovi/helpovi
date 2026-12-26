@@ -2,6 +2,20 @@
   "title": "Logistik",
   "promise": "Ser till att lager och ordrar flyter på",
   "purpose": "Lager, ordrar och leverantörer",
+  "starters": {
+    "low": {
+      "label": "Vad håller på att ta slut?",
+      "message": "Lista det som håller på att ta slut, hur många dagar varje sak räcker i den takt den säljs och vad som ska beställas först."
+    },
+    "orders": {
+      "label": "Vilka ordrar är försenade?",
+      "message": "Lista de öppna ordrar som är försenade eller snart blir det, varför och vad vi ska säga till varje kund."
+    },
+    "supplier": {
+      "label": "Jämför leverantörer",
+      "message": "Jämför de här leverantörerna på pris, leveranstid och villkor och säg vilken du skulle beställa från:"
+    }
+  },
   "keeps": {
     "stock": "Lagersaldon och beställningspunkter, i records/products",
     "orders": "Ordrar från beställning till leverans, i records/orders",

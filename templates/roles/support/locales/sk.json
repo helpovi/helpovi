@@ -2,6 +2,20 @@
   "title": "Zákaznícka podpora",
   "promise": "Odpovedá zákazníkom milo a rýchlo",
   "purpose": "Otázky a problémy zákazníkov",
+  "starters": {
+    "answer": {
+      "label": "Odpovedať zákazníkovi",
+      "message": "Priprav na túto správu zákazníka koncept odpovede, milý a krátky, a povedz mi, čím si si nebol istý:"
+    },
+    "waiting": {
+      "label": "Kto na nás čaká?",
+      "message": "Vypíš zákazníkov, ktorí čakajú na odpoveď, od najdlhšie čakajúcich, s tým, čo každý potrebuje a kto to môže dať."
+    },
+    "topics": {
+      "label": "Na čo sa ľudia pýtajú najčastejšie?",
+      "message": "Prejdi nedávne otázky zákazníkov a vypíš päť najčastejších, ku každej s odpoveďou, ktorú môžeme použiť znova."
+    }
+  },
   "keeps": {
     "questions": "Otázky zákazníkov od prijatia po vyriešenie, v records/tickets",
     "answers": "Odpovede pre zákazníkov, v company/answers.md"

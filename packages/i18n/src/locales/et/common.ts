@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Proovi uuesti",
+  copyFailed: "Kopeerida ei õnnestunud. Märgista see ja kopeeri ise.",
   loadFailed: "Osa sellest lehest jäi laadimata.",
+  refreshFailed: "Uuesti laadimine ei õnnestunud. Näidatav võib olla aegunud.",
+  ownerOnly: "Selle saab avada ainult omanik. Vajadusel küsi omanikult.",
   loading: "Laadimine…",
   refreshing: "Lehe uuesti laadimine…",
   back: "Tagasi",

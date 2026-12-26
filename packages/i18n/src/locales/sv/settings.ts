@@ -32,6 +32,7 @@ export const settings: Translated = {
     backups: "Säkerhetskopior",
     memory: "Minne",
     server: "Server",
+    deleted: "Raderat",
     about: "Om",
   },
   frame: {
@@ -97,6 +98,9 @@ export const settings: Translated = {
     lookout: "Visa sidoanteckningar medan en Bot jobbar",
     lookoutNote:
       "När en Bot har gjort ett längre jobb åt dig kan en snabb genomgång av chatten lyfta fram en sak som du inte vill missa. Den görs med Botens egen modell.",
+    suggest: "Föreslå mitt nästa meddelande",
+    suggestNote:
+      "Efter ett svar visar den tomma meddelanderutan vad du kan fråga härnäst. Det skickas bara när du skickar det. Varje förslag är ytterligare en kort förfrågan till Botens egen modell, vilket kostar lite.",
   },
   appearance: {
     title: "Utseende",
@@ -112,6 +116,7 @@ export const settings: Translated = {
     larger: "Större text",
     largest: "Största texten",
     note: "Sparas i ditt konto, så det ser likadant ut på alla enheter där du loggar in.",
+    columnsNote: "Bara sidan finns kvar på skärmen. Ta tillbaka dem med {{keys}}",
     companyColour: "Arbetsytans färg",
     companyColourNote:
       "Ikonen högst upp i menyn får den här färgen för alla. Välj en färg som gör det lätt att skilja dina arbetsytor åt.",
@@ -158,9 +163,9 @@ export const settings: Translated = {
     intro:
       "Novogent säkerhetskopierar arbetsytans data, konton, arbetsmapp och minne enligt ditt schema. Botarna, konversationerna och rutinerna på varje ansluten dator kommer också med.",
     unavailable:
-      "Servern körs utan installationsmapp och gör därför inga säkerhetskopior. Säkerhetskopiera datamappen på platsen där den körs.",
+      "Servern körs utan installationsmapp och gör därför inga säkerhetskopior. Stoppa Novogent och kopiera datamappen själv.",
     unavailableRestore:
-      "För att gå tillbaka till ett tidigare läge stoppar du containern, återställer datavolymen från säkerhetskopian hos plattformen som kör den (Docker, Coolify) och startar containern igen.",
+      "Vill du gå tillbaka till ett tidigare läge, stoppa Novogent, lägg tillbaka datamappen från din egen kopia och starta igen.",
     off: {
       title: "Säkerhetskopiera arbetsytan enligt schema",
       body: "Varje säkerhetskopia krypteras med en återställningsnyckel som bara du har. Utan nyckeln kan ingen öppna den, inte ens Novogent.",
@@ -204,6 +209,8 @@ export const settings: Translated = {
       off: "Säkerhetskopiorna har ingen återställningsnyckel än.",
       notInstalled: "Den här servern gör inga säkerhetskopior.",
       busy: "En annan säkerhetskopiering eller återställning pågår. Försök igen när den är klar.",
+      changed:
+        "Botar jobbade medan säkerhetskopian togs, så ingen kopia sparades. Försök igen när de är klara.",
       hermes:
         "Hermes kunde inte säkerhetskopieras. Kontrollera att Hermes är igång och försök igen.",
       database: "Novogents data gick inte att läsa.",
@@ -216,6 +223,18 @@ export const settings: Translated = {
       "Minnets databas finns inte med i den senaste säkerhetskopian, eftersom minnestjänsten inte var igång. Se Inställningar > Minne.",
     missingHermesFiles:
       "Hermes utelämnade några filer ur den senaste säkerhetskopian. Resten finns med.",
+    missingMemoryElsewhere:
+      "Minnet körs som en egen tjänst som Novogent inte kan säkerhetskopiera härifrån, så dess databas finns inte med. Säkerhetskopiera den där den körs. En återställning lämnar den som den är.",
+    sameVolume:
+      "Novogent körs i en container och säkerhetskopiorna ligger i samma volym som arbetsytan. Försvinner volymen försvinner de också. Ställ in Kopiera till S3-lagring nedan, eller ladda ner en säkerhetskopia och förvara den någon annanstans.",
+    leftOut: {
+      title: "Finns inte i en säkerhetskopia",
+      signIns:
+        "Webbplatserna som Botarna är inloggade på i sin webbläsare. Logga in på dem igen efter en återställning.",
+      downloads:
+        "Det Botarnas verktyg kan ladda ner igen, som lokala modeller, program och cache. Första användningen efter en återställning tar längre tid.",
+      memory: "Databasen för en minnestjänst som Novogent inte kör själv.",
+    },
     folderFailed: "Den senaste säkerhetskopian gick inte att kopiera till mappen.",
     s3Failed: "Den senaste säkerhetskopian gick inte att ladda upp till lagringen.",
     kept: {
@@ -303,6 +322,8 @@ export const settings: Translated = {
         "Öppna Novogents datorapp på varje parkopplad dator. Använd datorns eget arkiv från den återställda säkerhetskopian och en ny parkopplingskod från arbetsytan.",
       start: "Återställ en säkerhetskopia",
       startHint: "Från servern, mappen, lagringen eller en fil på den här enheten",
+      container:
+        "Novogent körs i en container här. En återställning stoppar containern och lägger säkerhetskopian på plats när den startar igen. Docker och Coolify startar den av sig själva om inte omstartspolicyn är avstängd. Då startar du den själv.",
       noService: {
         title: "Servern kan inte starta om sig själv",
         body: "Novogent stannar för att lägga in en säkerhetskopia, och här finns ingen bakgrundstjänst som startar det igen. Kör novogent restore med säkerhetskopians fil på serverns dator.",
@@ -333,7 +354,7 @@ export const settings: Translated = {
         "Novogent är igång igen med kontona från säkerhetskopian. Logga in med ett av dem, med uppgifterna som gällde då, för att se hur återställningen gick.",
       signInAction: "Logga in",
       notBack:
-        "Novogent är inte igång igen än. Ladda om sidan om några minuter. Om det inte hjälper startar du Novogent på serverns dator.",
+        "Novogent har inte kommit tillbaka än. Ladda om sidan om några minuter. Uteblir det, starta Novogent, eller containern det körs i, på serverns dator.",
       problems: {
         notInstalled: "Den här servern har ingen installation att återställa.",
         noService:
@@ -346,6 +367,10 @@ export const settings: Translated = {
         wrongKey: "Återställningsnyckeln öppnar inte säkerhetskopian.",
         notABackup:
           "Novogent kunde inte verifiera säkerhetskopian. Välj en annan fullständig säkerhetskopia.",
+        otherVersion:
+          "Säkerhetskopian togs av en annan version av Novogent eller Hermes, så inget ändrades. Återställ den med versionen som tog den och uppdatera efter det.",
+        otherAccess:
+          "Kontona eller rättigheterna här har ändrats sedan säkerhetskopian, eller så kommer den från en annan arbetsyta, så inget ändrades. Återställ den i ett nytt, tomt Novogent innan någon skapar ett konto där.",
         undoPoint:
           "Det som finns här nu gick inte att säkerhetskopiera först, så inget har återställts.",
         hermesRefused:
@@ -393,7 +418,7 @@ export const settings: Translated = {
     moving: {
       title: "Flytta till en annan dator",
       steps:
-        "Gör en fullständig säkerhetskopia och stäng av den gamla servern, så att Botarna bara körs på ett ställe. Installera Novogent på den nya datorn. Öppna Inställningar > Säkerhetskopior och ladda upp filen, eller välj mappen eller lagringen där den finns. Återställ med din återställningsnyckel.",
+        "Gör en fullständig säkerhetskopia och stäng av den gamla servern, så att Botarna bara körs på ett ställe. Installera samma version av Novogent på den nya datorn. Innan någon skapar ett konto där, kör novogent restore med säkerhetskopians fil och din återställningsnyckel.",
     },
   },
   remoteAccess: {
@@ -558,6 +583,44 @@ export const settings: Translated = {
       low: "Låg",
       unknown: "Inte bedömd",
     },
+  },
+  problems: {
+    what: {
+      value: "Inställningen ”{{setting}}” har ett värde som Hermes inte kan använda: {{now}}.",
+      hidden: "Inställningen ”{{setting}}” har ett värde som Hermes inte kan använda.",
+      timezone:
+        "Botens tidszon ”{{now}}” finns inte, så dess klocka och rutiner använder serverns tid.",
+      list: "Inställningen ”{{setting}}” har en lista som vanlig text, så Hermes bortser från den: {{now}}",
+      misplaced: "Inställningen ”{{setting}}” står där Hermes inte läser den.",
+      twice: "Inställningen ”{{setting}}” finns två gånger och Hermes läser bara en av dem.",
+      differs:
+        "Inställningen ”{{setting}}” har två olika värden: {{next}}, som Botens modell använder, och {{now}}, som Hermes inte läser.",
+      servers: "Listan över modellservrar som Boten kan använda har ett fel.",
+      backup:
+        "Botens reservmodell är inte rätt inställd, så den tar kanske inte över när huvudmodellen slutar svara.",
+      unreadable: "Botens inställningar går inte att läsa, så den kanske inte svarar.",
+      other: "Något i Botens inställningar stämmer inte.",
+    },
+    repair: {
+      usual: "Rätta lägger tillbaka Hermes eget värde: {{next}}.",
+      cleared: "Rätta tar bort värdet och Hermes fortsätter utan.",
+      timezone: "Rätta tar bort den och Boten behåller serverns tidszon.",
+      list: "Rätta gör om texten till listan den innehåller, och den gäller sedan: {{next}}",
+      twice: "Rätta tar bort den som Hermes inte läser. Inget annat ändras.",
+    },
+    fix: "Rätta",
+    fixFor: "Rätta inställningen för {{name}}",
+    fixed: "Inställningen för {{name}} har rättats",
+    stays: "Hermes hittar fortfarande problemet i inställningarna för {{name}}",
+    fixFailed: "Det gick inte att rätta. Försök igen.",
+    undoFailed: "Det gick inte att ta tillbaka det gamla värdet. Försök igen.",
+    ask: "Låt en Bot rätta det",
+    askFor: "Låt en Bot rätta inställningen för {{name}}",
+    mainOut:
+      "Din huvudbot {{bot}} går inte att fråga just nu. Reparera serverns anslutning till Hermes och försök igen.",
+    details: "Detaljer",
+    message:
+      "Hermes hittar ett problem i inställningarna för {{name}}. Rätta det: titta först på inställningen, ändra den med inställningsåtgärden så att jag kan ångra, och kontrollera sedan att problemet är borta. Får du inte ändra den, eller om två värden skiljer sig och du inte vet vilket som är rätt, ändra ingenting och säg i klartext vad jag ska göra. Det här säger Hermes:",
   },
   logs: {
     title: "Loggar",
@@ -761,13 +824,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Novogent körs här från en Docker-avbildning. Uppdatera avbildningen där du kör den för att få nya versioner.",
+        "Det här Novogent körs från en Docker-avbildning. Gör en säkerhetskopia innan du uppdaterar och ladda ner den eller kopiera den till S3-lagring. Uppdatera sedan avbildningen där du kör den.",
       noService:
         "Servern har ingen bakgrundstjänst och kan därför inte starta om sig själv. Kör novogent update på servern för att få nya versioner.",
       development: "Det här är en utvecklingskopia. Nya versioner kommer med koden.",
       workspace:
         "Den första arbetsytan på servern sköter uppdateringarna för alla arbetsytor där. Öppna inställningarna i den arbetsytan för att se dem.",
     },
+    backUpFirst: "Gå till Säkerhetskopior",
     notes: "Det här ändras",
     install: "Installera nu",
     postpone: "Skjut upp en dag",
@@ -808,7 +872,7 @@ export const settings: Translated = {
           "Ett annat Novogent på serverns dator använder samma Hermes, så versionen installeras inte av sig själv. Välj ett tillfälle som passar och installera den under Inställningar > Server.",
         off: "Automatisk installation är avstängd. Installera versionen under Inställningar > Server.",
         container:
-          "Novogent körs här från en Docker-avbildning. Uppdatera avbildningen där du kör den.",
+          "Det här Novogent körs från en Docker-avbildning. Gör först en säkerhetskopia under Inställningar, Säkerhetskopior och ladda ner den. Uppdatera sedan avbildningen där du kör den.",
         noService: "Kör novogent update på servern för att installera versionen.",
       },
       doneTitle: "Novogent {{version}} har installerats",
@@ -898,6 +962,62 @@ export const settings: Translated = {
     done: "Jag förstår",
     open: "Öppna",
     notes: {
+      quietTopics: {
+        title: "Tysta ämnen lägger undan sig själva",
+        body: "Ett ämne som ingen har skrivit i på 30 dagar flyttas till arkivet. Fästa ämnen och de med pågående arbete stannar kvar. Skriv i ett arkiverat så är det tillbaka.",
+      },
+      botMail: {
+        title: "Vidarebefordra mejl till en Bot",
+        body: "En ägare kopplar en brevlåda till en Bot på Botens sida. Vidarebefordra sedan det den ska jobba med. Bekräfta en gång adresserna du skriver från.",
+      },
+      meetingNotes: {
+        title: "Låt en Bot anteckna i ett samtal",
+        body: "Skicka en Bot till ett Google Meet-samtal från Botens sida. Efteråt läser du sammanfattningen och besluten och lägger uppgifter på tavlan.",
+      },
+      fileVersions: {
+        title: "Gå tillbaka till en tidigare fil",
+        body: "När en Bot lämnar över en fil igen finns de tidigare versionerna kvar. Öppna filen för att jämföra eller lägga tillbaka en.",
+      },
+      mailStyle: {
+        title: "Botar kan skriva mejl som du gör",
+        body: "Välj mejl du har skickat, så lär sig dina Botar hur du hälsar, svarar och avslutar. Du bestämmer vad de får behålla.",
+      },
+      nameThings: {
+        title: "Peka på ett ämne, en uppgift eller fil med @",
+        body: "Skriv @ i en Bots chatt och välj vad du menar. Boten läser då just det.",
+      },
+      decideAlone: {
+        title: "Välj hur långt Botar bestämmer själva",
+        body: "Ställ in Med vägledning, Standard eller Självständig för hela företaget, ett team eller en Bot. Meddelanden till utomstående från en Bot med vägledning väntar på dig som utkast.",
+      },
+      sendsOutside: {
+        title: "Botar skickar nu till utomstående",
+        body: "När någon i företaget står bakom arbetet går Botens meddelande iväg och registreras under Beslut. Arbete som startats av ett meddelande utifrån väntar fortfarande som utkast. En ägare kan hålla kvar alla meddelanden under Policy.",
+      },
+      peopleRights: {
+        title: "Ge personer exakt det de behöver",
+        body: "Ägare når alla Botar, men inte andras privata konversationer. En medlem kan få skapa Botar, använda arbetsmappen, sätta budgetar eller bjuda in personer, var för sig.",
+      },
+      freshData: {
+        title: "Gammal data går inte längre obemärkt förbi",
+        body: "Lista datan ditt företag förlitar sig på, Boten som sköter den och hur gammal den får bli. När den blir för gammal får den Boten en uppgift att uppdatera den.",
+      },
+      routineChecked: {
+        title: "En Bot kan kontrollera en rutins resultat",
+        body: "Välj en Bot som läser varje resultat från en rutin och ber om rättelser. Efter två rättelser bestämmer en människa. En rutin som misslyckas går till Boten ovanför.",
+      },
+      signInCode: {
+        title: "En kod efter lösenordet",
+        body: "Lägg till en autentiseringsapp under Inloggning och säkerhet. Inloggning med lösenord kräver då också koden.",
+      },
+      ownLayout: {
+        title: "Ordna chatten på ditt sätt",
+        body: "Dölj båda sidofälten, fäst chattar högst upp i listan och välj hur breda meddelandena är. Dina andra enheter följer med.",
+      },
+      menuBarPanel: {
+        title: "Dina Botar i Macens menyrad",
+        body: "Datorappens ikon i menyraden öppnar en panel med dina arbetsytor, deras Botar och en snabbchatt.",
+      },
       makingBot: {
         title: "Se en ny Bot bli till",
         body: "Medan Hermes gör i ordning en ny Bot visar Botens sida varje steg som blir klart. Du kan lämna sidan. Boten skapas ändå.",

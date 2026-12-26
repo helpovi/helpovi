@@ -14,7 +14,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} mangler",
   onboarding: {
     title: "Opsætning med {{main}}",
-    footer: "{{main}} tager ét trin op ad gangen undervejs i arbejdet med dig.",
+    footer: "{{main}} tager hvert trin op, når det bliver relevant, mens I arbejder sammen.",
     steps: {
       preferences: "Sådan skal dine Bots arbejde for dig",
       firstWork: "Den første rigtige opgave",
@@ -30,7 +30,7 @@ export const readiness: Translated = {
     start: "Start opsætningen i chatten",
     again: "Start opsætningen igen",
     startLine:
-      "{{main}} foreslår indstillinger, der passer til dig, og går så videre trin for trin.",
+      "{{main}} begynder med et stykke arbejde for dig og tager resten op, når det bliver relevant.",
     draft: "Lad os fortsætte med at sætte Novogent op.",
     failed: "Opsætningen blev ikke ændret. Prøv igen.",
   },
@@ -78,6 +78,7 @@ export const readiness: Translated = {
     toolsWaiting_one: "{{count}} værktøj er slået til, men mangler at blive sat op.",
     toolsWaiting_other: "{{count}} værktøjer er slået til, men mangler at blive sat op.",
     memoryOn: "Slået til for alle Bots.",
+    memorySilent: "Slået til, men svarer ikke. Botterne fortsætter uden.",
     memoryHere: "Slået fra. Serveren kan køre den i Docker.",
     memoryDocker:
       "Slået fra. Docker kører ikke her, så den skal forbindes til en hukommelsestjeneste et andet sted.",
@@ -95,6 +96,7 @@ export const readiness: Translated = {
     backupsNotYet: "Slået til. Der er ikke taget backup endnu.",
     backupsFailed: "Den seneste backup mislykkedes.",
     backupsOnlyHere: "Alle kopier ligger på denne computer.",
+    backupsSameVolume: "Alle kopier ligger i containerens eget drev og går tabt sammen med det.",
     backupsCopyFailed: "Den seneste kopi uden for denne computer mislykkedes.",
     backupsUnavailable: "Serveren tager ikke backup.",
     phoneReady_one: "En ejer får dem på {{count}} enhed.",
@@ -105,6 +107,8 @@ export const readiness: Translated = {
     hermesCurrent: "Alt er opdateret.",
     hermesUpdate: "Der er en nyere version.",
     hermesUpdating: "Opdaterer nu.",
+    hermesOutlived:
+      "Opdateret, men den ældre version kører stadig. Den genstarter, når ingen Bot arbejder.",
     hermesUpdateElsewhere: "Der er en nyere version. Den opdateres dér, hvor Hermes kører.",
     hermesUntested:
       "Passer til denne version af Novogent. Der er en nyere Hermes, men den er ikke testet endnu.",

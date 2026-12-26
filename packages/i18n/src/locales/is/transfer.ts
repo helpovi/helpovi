@@ -1,8 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Flutningur og afhending",
-  intro: "Flyttu þetta vinnusvæði í aðra uppsetningu af Novogent eða afhentu það öðrum.",
+  title: "Flytja vinnusvæðið",
+  intro: "Flyttu stillingarnar og Bottana í annað Novogent eða sæktu þá þaðan.",
   settings: {
     title: "Stillingar vinnusvæðis",
     explain:
@@ -12,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Ekki tókst að flytja út stillingarnar. Reyndu aftur.",
     import: "Flytja inn stillingar",
     importing: "Flytur inn…",
-    ownerOnly: "Aðeins eigandinn getur flutt inn stillingar.",
+    ownerOnly:
+      "Aðeins eigandi getur flutt stillingar og Botta út úr þessu vinnusvæði eða inn í það.",
     notSettings: "Þetta er ekki stillingaskrá úr Novogent.",
     tooLong: "Starfsstefnan í þessari skrá er of löng til að komast fyrir í fyrirmælum Bottanna.",
     unreachable:
@@ -47,19 +48,6 @@ export const transfer: Translated = {
     export: "Flytja út",
     exportFailed: "Ekki tókst að flytja út Bottann {{name}}. Reyndu aftur.",
     import: "Flytja inn Botta úr skrá",
-  },
-  owner: {
-    title: "Eigendur",
-    you: "Þú ert eigandi þessarar uppsetningar: þú býður fólki, breytir starfsstefnunni og fjárheimildum og svarar því sem Bottar spyrja eigendurna um.",
-    member:
-      "Eigendur bjóða fólki, breyta starfsstefnunni og fjárheimildum og svara því sem Bottar spyrja eigendurna um.",
-    unknown: "Ekki er hægt að sækja eigendurna núna.",
-    nobody: "Bjóddu einhverjum fyrst: aðeins þau sem eru með reikning geta orðið eigendur.",
-    switch: "{{name}} er eigandi",
-    last: "Uppsetningin verður að hafa eiganda.",
-    made: "{{name}} er núna eigandi.",
-    removed: "{{name}} er núna meðlimur.",
-    failed: "Ekki tókst að breyta þessu. Reyndu aftur.",
   },
   webhooks: {
     title: "Vefkrókar sem þarf að endurnýja",

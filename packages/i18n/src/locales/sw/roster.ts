@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Inapakia Bot…",
   unread: "jumbe mpya",
+  markUnread: "Weka kuwa halijasomwa",
+  unreadFailed: "Imeshindwa kuliweka kuwa halijasomwa. Jaribu tena.",
+  markedUnread: "limewekwa kuwa halijasomwa",
   more: "Machaguo ya {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -29,6 +32,8 @@ export const roster: Translated = {
     helpers_other: "Wasaidizi {{count}} wako kazini…",
     empty: "Bado hakuna jumbe",
     unreachable: "Imeshindwa kumfikia Bot huyu",
+    failed: "Jibu la mwisho halikukamilika",
+    carriesOn: "Kikomo kimefikiwa, ataendelea {{time}}",
   },
   doing: {
     web: "Anatafuta mtandaoni…",
@@ -56,6 +61,10 @@ export const roster: Translated = {
     groupNamed: "Anaandika kwenye kikundi “{{title}}”…",
     chat: "Anapiga gumzo kwenye programu nyingine…",
     chatOn: "Anapiga gumzo kwenye {{app}}…",
+    topic: "Anafanya kazi kwenye mada…",
+    topicNamed: "Anafanya kazi kwenye mada “{{title}}”…",
+    topicWaits: "Anakusubiri kwenye mada",
+    topicWaitsNamed: "Anakusubiri kwenye mada “{{title}}”",
     waitingThere: "Anasubiri jibu huko",
   },
   app: {
@@ -108,6 +117,8 @@ export const roster: Translated = {
     failed: "Imeshindwa kuhifadhi chaguo lako. Jaribu tena.",
   },
   menu: {
+    pin: "Bandika juu",
+    unpin: "Bandua",
     home: "Fungua kwenye Mwanzo",
     leaveHome: "Usifungue kwenye Mwanzo",
     edit: "Hariri",
@@ -130,6 +141,8 @@ export const roster: Translated = {
     giveWork: "Chagua Bot upande wa kushoto, au andika kazi hapa na {{name}} ataigawa.",
     yours: "{{name}} afanye nini?",
     writeHere: "Chagua Bot mwingine upande wa kushoto, au mwandikie {{name}} hapa.",
+    giveWorkAlone: "Andika kazi hapa, naye {{name}} ataigawa.",
+    writeAlone: "Mwandikie {{name}} hapa.",
     placeholder: "Mpe {{name}} kazi au uliza…",
     waiting: "Yanayokusubiri",
     openForYou: "Fungua “Kwa ajili yako”",

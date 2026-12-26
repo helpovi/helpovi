@@ -2,6 +2,20 @@
   "title": "Veikla",
   "promise": "Rūpinasi, kad netrūktų atsargų ir nestrigtų užsakymai",
   "purpose": "Atsargos, užsakymai ir tiekėjai",
+  "starters": {
+    "low": {
+      "label": "Kas baigiasi?",
+      "message": "Surašyk, kas baigiasi, kuriam laikui kiekvienos prekės užteks dabartiniu pardavimo tempu ir ką užsakyti pirmiausia."
+    },
+    "orders": {
+      "label": "Kurie užsakymai vėluoja?",
+      "message": "Surašyk atvirus užsakymus, kurie vėluoja ar netrukus vėluos, kodėl ir ką pasakyti kiekvienam klientui."
+    },
+    "supplier": {
+      "label": "Palyginti tiekėjus",
+      "message": "Palygink šiuos tiekėjus pagal kainą, pristatymo laiką ir sąlygas ir pasakyk, iš kurio užsakytum:"
+    }
+  },
   "keeps": {
     "stock": "Prekių likučiai ir papildymo ribos (records/products)",
     "orders": "Užsakymai nuo pateikimo iki pristatymo (records/orders)",

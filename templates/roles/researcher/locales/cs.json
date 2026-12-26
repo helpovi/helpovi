@@ -2,6 +2,20 @@
   "title": "Rešerše",
   "promise": "Hledá a ověřuje, co potřebujete vědět",
   "purpose": "Rešerše a ověřování faktů",
+  "starters": {
+    "find": {
+      "label": "Prozkoumat otázku",
+      "message": "Najdi na tuto otázku spolehlivou odpověď. Nejdřív uveď odpověď, potom zdroje a jak moc si tím jsi jistý:"
+    },
+    "check": {
+      "label": "Ověřit tvrzení",
+      "message": "Ověř, jestli je to pravda. Řekni, co to podporuje, co mluví proti a co nikdo neví:"
+    },
+    "compare": {
+      "label": "Porovnat možnosti",
+      "message": "Porovnej tyto možnosti podle dohledaných faktů v jedné tabulce a řekni, kterou vybrat a proč:"
+    }
+  },
   "keeps": {
     "findings": "Výsledky rešerší a jejich zdroje, v research/"
   },

@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "SEO",
+      "starters": {
+        "audit": {
+          "label": "Periksa halaman untuk pencarian",
+          "message": "Periksa halaman ini seperti yang dilihat mesin pencari dan pembaca, lalu daftar lima perubahan yang paling membantu, yang terbaik lebih dulu. Alamatnya:"
+        },
+        "words": {
+          "label": "Cari yang dicari orang",
+          "message": "Cari yang dicari orang seputar topik ini, kelompokkan menurut keinginan mereka, dan katakan halaman mana yang sebaiknya kita tulis lebih dulu:"
+        },
+        "changes": {
+          "label": "Apa yang bergeser bulan ini?",
+          "message": "Tunjukkan halaman mana yang naik dan turun kunjungan pencariannya bulan ini, mengapa menurutmu begitu, dan apa yang perlu dilakukan untuk masing-masing."
+        }
+      },
       "when": "Tiga klien membayar untuk pekerjaan SEO",
       "keeps": {
         "rankings": "Peringkat pencarian, SEO teknis, dan pengalihan URL setiap klien"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Artikel, halaman, dan email",
+      "starters": {
+        "article": {
+          "label": "Susun draf artikel",
+          "message": "Susun draf artikel untuk klien ini. Topiknya, siapa pembacanya, dan apa yang sebaiknya mereka lakukan setelah membaca:"
+        },
+        "email": {
+          "label": "Tulis buletin",
+          "message": "Tulis buletin dari kabar berikut, dengan tiga pilihan baris subjek:"
+        },
+        "calendar": {
+          "label": "Rencanakan konten sebulan",
+          "message": "Rencanakan konten sebulan untuk klien ini: apa yang terbit, kapan, di mana, dan mengapa. Kliennya dan yang ingin dicapai:"
+        }
+      },
       "when": "Lebih dari sepuluh konten per bulan dijanjikan kepada klien",
       "keeps": {
         "calendar": "Brief, draf, dan kalender konten"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Kampanye iklan",
+      "starters": {
+        "campaign": {
+          "label": "Rencanakan kampanye iklan",
+          "message": "Rencanakan kampanye iklan beserta audiens, pembagian anggaran, dan angka yang menandakan berhasil. Klien, penawaran, dan anggarannya:"
+        },
+        "texts": {
+          "label": "Tulis teks iklan",
+          "message": "Tulis lima teks iklan untuk penawaran ini, masing-masing dengan alasan lain untuk mengeklik, dan patuhi batas platformnya. Penawaran dan platformnya:"
+        },
+        "spend": {
+          "label": "Di mana uang terbuang?",
+          "message": "Telusuri kampanye yang berjalan, tunjukkan di mana uangnya tidak menghasilkan apa-apa, dan katakan apa yang akan kamu hentikan atau pindahkan. Jangan ubah apa pun dulu."
+        }
+      },
       "when": "Lebih dari tiga akun iklan berjalan, atau belanja iklan melewati US$10.000 per bulan",
       "keeps": {
         "campaigns": "Kampanye iklan: anggaran, pengeluaran, dan hasilnya"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Media sosial",
+      "starters": {
+        "week": {
+          "label": "Rencanakan unggahan seminggu",
+          "message": "Rencanakan unggahan seminggu untuk klien ini, beserta teksnya, isi gambarnya, dan waktu terbaik tiap unggahan. Kliennya dan yang baru:"
+        },
+        "reply": {
+          "label": "Jawab komentar",
+          "message": "Tulis dua jawaban untuk komentar ini, satu pendek dan satu lebih hangat, dengan gaya klien. Klien dan komentarnya:"
+        },
+        "best": {
+          "label": "Unggahan mana yang terbaik?",
+          "message": "Lihat unggahan bulan lalu: mana yang paling berhasil, apa kesamaannya, dan apa yang sebaiknya kita coba berikutnya."
+        }
+      },
       "when": "Ada postingan setiap hari untuk dua klien atau lebih",
       "keeps": {
         "posts": "Postingan media sosial, persetujuannya, dan balasan ke komunitas"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Desain layar dan sistem desain",
+      "starters": {
+        "screen": {
+          "label": "Rancang sebuah layar",
+          "message": "Rancang layar ini. Tanya dulu yang perlu kamu tahu, lalu tunjukkan versi pertama. Siapa pemakainya dan apa yang harus mereka selesaikan:"
+        },
+        "review": {
+          "label": "Tinjau sebuah desain",
+          "message": "Tinjau desain yang saya lampirkan: apa yang tidak akan dipahami orang baru, apa yang sulit dipakai, dan apa yang perlu diubah lebih dulu."
+        },
+        "system": {
+          "label": "Mulai sistem desain",
+          "message": "Siapkan awal sistem desain untuk klien ini: warna, tipografi, jarak, dan kontrol pertama. Mereknya dan untuk apa:"
+        }
+      },
       "when": "Setiap proyek baru harus menunggu desain sebelum bisa dimulai",
       "keeps": {
         "screens": "Desain layar, sistem desain, dan persetujuan desain"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Pengujian",
+      "starters": {
+        "test": {
+          "label": "Uji halaman atau aplikasi",
+          "message": "Uji ini seperti orang memakainya, di ponsel dan di komputer. Daftar yang rusak beserta langkah untuk melihatnya, yang terparah lebih dulu. Alamatnya:"
+        },
+        "plan": {
+          "label": "Tulis rencana uji",
+          "message": "Tulis rencana uji singkat untuk perubahan ini: apa yang bisa rusak, cara memeriksa tiap bagian, dan apa yang boleh kita lewati. Perubahannya:"
+        },
+        "ready": {
+          "label": "Sudah siap dirilis?",
+          "message": "Telusuri bug yang masih terbuka dan hasil uji terakhir proyek ini, lalu katakan apakah bisa dirilis, dan apa yang menghalanginya jika belum. Proyeknya:"
+        }
+      },
       "when": "Ada rilis setiap minggu, atau dalam sebulan klien dua kali menemukan bug yang kita lewatkan",
       "keeps": {
         "tests": "Pengujian, pemeriksaan rilis, dan laporan bug"

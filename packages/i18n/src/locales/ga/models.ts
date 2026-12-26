@@ -6,6 +6,26 @@ export const models: Translated = {
   routineDescription:
     "An tsamhail a úsáideann an gnáthamh seo. Go dtí go roghnóidh tú ceann, úsáidfidh sé an tsamhail atá ag {{name}}.",
   botsOwn: "An tsamhail atá ag {{name}}",
+  follow: {
+    same: "Mar an gcéanna: {{name}} ({{model}})",
+    workspace: "an spás oibre",
+    itsTeam: "a fhoireann",
+    line: "An tsamhail chéanna in úsáid: {{name}}",
+    own: "Tá samhail dá chuid féin aige",
+  },
+  team: {
+    title: "Samhail na foirne",
+    hint: "Úsáideann na Botanna san fhoireann nach bhfuil samhail dá gcuid féin acu í.",
+    unread: "Níorbh fhéidir an tsamhail a léamh",
+    saved: "Úsáidfidh an fhoireann atá ag {{name}} {{model}}.",
+    savedInherit: "Leanann an fhoireann atá ag {{name}} an ceann os a cionn arís.",
+    kept_one: "Níl {{names}} in ann an tsamhail sin a úsáid agus coinníonn sé a shamhail féin.",
+    kept_two: "Níl {{names}} in ann an tsamhail sin a úsáid agus coinníonn siad a samhail féin.",
+    kept_few: "Níl {{names}} in ann an tsamhail sin a úsáid agus coinníonn siad a samhail féin.",
+    kept_many: "Níl {{names}} in ann an tsamhail sin a úsáid agus coinníonn siad a samhail féin.",
+    kept_other: "Níl {{names}} in ann an tsamhail sin a úsáid agus coinníonn siad a samhail féin.",
+    nobody: "Níl aon Bhot san fhoireann seo in ann an tsamhail sin a úsáid.",
+  },
   search: "Cuardaigh samhlacha",
   pinned: "Pionnáilte",
   pin: "Pionnáil {{model}}",
@@ -58,5 +78,11 @@ export const models: Translated = {
     note: "Má tá a samhail féin ag na cúntóirí, ní bhogann siad go samhail chúltaca nuair nach bhfuil sí in ann freagairt.",
     saved: "Úsáidfidh cúntóirí nua {{model}}",
     savedOwn: "Úsáidfidh cúntóirí nua samhail an Bhot féin",
+    carryOn: "Leanúint ar aghaidh uathu féin",
+    carryOnHint:
+      "Má stopann teorainn úsáide nó atosú cúntóir, leanann sé ar aghaidh san áit ar stop sé, faoi dhó ar a mhéad agus laistigh de shé huaire an chloig. Úsáideann sé seo níos mó de bhuiséad an Bhot agus gan aon duine ag féachaint. Má stop tú féin cúntóir, fanann sé stoptha.",
+    needsBudget:
+      "Beidh cúntóirí an Bhot {{name}} in ann leanúint ar aghaidh uathu féin nuair a chuirfidh buiséad teorainn lena chaiteachas.",
+    setBudget: "Socraigh buiséad ar dtús",
   },
 };

@@ -2,6 +2,20 @@
   "title": "Mauzo",
   "promise": "Humfuatilia kila mteja mtarajiwa",
   "purpose": "Wateja watarajiwa, ofa na ufuatiliaji",
+  "starters": {
+    "followup": {
+      "label": "Nani anahitaji kufuatiliwa?",
+      "message": "Orodhesha wateja watarajiwa ambao hakuna aliyewaandikia kwa wiki moja au zaidi, uandae rasimu ya ujumbe mfupi kwa kila mmoja. Usitume chochote."
+    },
+    "offer": {
+      "label": "Andika ofa",
+      "message": "Andika ofa kutokana na nitakayokuambia. Mteja, anachohitaji na bei yetu:"
+    },
+    "meeting": {
+      "label": "Andaa mkutano wa mauzo",
+      "message": "Niandae kwa mkutano wa mauzo: ni nani, huenda wanahitaji nini, maswali matano ya kuuliza na pingamizi za kutarajia. Ninakutana na:"
+    }
+  },
   "keeps": {
     "leads": "Wateja watarajiwa na hatua inayofuata ya kila mmoja, kwenye records/leads",
     "offers": "Ofa na ufuatiliaji, hadi mteja mtarajiwa anunue au aghairi"

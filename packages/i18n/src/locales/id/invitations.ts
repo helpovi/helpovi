@@ -2,14 +2,13 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "Undang orang",
-  title: "Undangan",
   intro:
     "Satu tautan undangan dipakai satu orang untuk membuat akun. Setiap tautan hanya berlaku sekali.",
   label: "Untuk siapa?",
   labelHint: "Opsional. Hanya Anda yang melihatnya.",
   bots: "Bot untuk orang ini",
   botsHint:
-    "Dia hanya melihat Bot yang aksesnya Anda buka di sini. Bisa diubah nanti di Struktur tim.",
+    "Mereka hanya melihat Bot yang Anda buka di sini. Setiap orang punya chat sendiri: chat orang lain tidak diperlihatkan kepada mereka. Dengan Chat bersama, mereka juga membaca topik sebuah Bot yang terbuka untuk semua orang, sejak pesan pertama. Anda bisa mengubahnya nanti di Struktur tim.",
   newPerson: "Orang baru",
   first: "Yang pertama dibuka",
   theyChoose: "Dia yang memilih",
@@ -33,5 +32,4 @@ export const invitations: Translated = {
   expired: "Kedaluwarsa",
   revoked: "Dibatalkan",
   revoke: "Batalkan",
-  forbidden: "Hanya orang yang menyiapkan Novogent yang bisa mengundang orang.",
 };

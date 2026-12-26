@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "Kiirus",
     channels: "Sõnumirakendustes",
   },
+  looks: "Vaata dokumendid enne üleandmist üle",
+  looksNote:
+    "Ta vaatab valmis slaidide, Wordi ja PDF-failide iga lehe üle ja parandab, mida leiab. See võtab veidi kauem aega ja kasutab mudelit rohkem.",
+  looksError: "Seda ei õnnestunud salvestada. Kontrolli, kas Hermes töötab, ja proovi uuesti.",
   summaryNote: "Siinsed muudatused kehtivad alates järgmisest sõnumist.",
   helpersNote: "Abilised on Boti koopiad, kes teevad suure ülesande eri osi korraga.",
   known: {

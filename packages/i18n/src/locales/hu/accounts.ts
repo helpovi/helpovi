@@ -13,7 +13,7 @@ export const accounts: Translated = {
   defaultTitle: "Alapértelmezett modell",
   defaultNone: "Még nincs",
   defaultFooter:
-    "{{name}} ezt a modellt használja, és az új Botok is ezzel indulnak ezen a számítógépen. Minden Botnál választhatsz másikat a saját oldalán.",
+    "{{name}} ezt a modellt használja. Ezen a számítógépen az új Botok is ezzel indulnak, és az a Bot is ezt követi, amelynek sem saját, sem csapatszintű modellje nincs. Minden Botnál válthatsz a saját oldalán.",
   pickTitle: "Alapértelmezett modell",
   cancel: "Mégse",
   saved: "Az új alapértelmezett modell: {{model}}",
@@ -38,6 +38,8 @@ export const accounts: Translated = {
     action: "Bejelentkezés újra",
     row: "Lejárt a bejelentkezés: {{account}}",
     rowAnonymous: "Lejárt a bejelentkezés",
+    until: "Bejelentkezve eddig: {{date}}",
+    soon: "Ez a bejelentkezés ekkor jár le: {{date}}. Jelentkezz be újra előtte, hogy egy Botnak se kelljen leállnia.",
     card: "Lejárt a bejelentkezés ide: {{service}}. {{name}} addig nem használhatja, amíg valaki újra be nem jelentkezik.",
     sheet:
       "Lejárt a bejelentkezés: {{name}}, {{account}}. A Botok addig nem használhatják, amíg valaki újra be nem jelentkezik.",

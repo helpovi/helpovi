@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Coba lagi",
+  copyFailed: "Gagal menyalin. Pilih teksnya lalu salin sendiri.",
   loadFailed: "Sebagian halaman ini gagal dimuat.",
+  refreshFailed: "Gagal menyegarkan. Yang Anda lihat mungkin sudah usang.",
+  ownerOnly: "Hanya pemilik yang bisa membuka ini. Minta kepada pemilik jika perlu.",
   loading: "Memuat…",
   refreshing: "Memuat ulang halaman…",
   back: "Kembali",

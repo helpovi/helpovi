@@ -2,6 +2,20 @@
   "title": "Shitje",
   "promise": "Nuk harron asnjë klient të mundshëm",
   "purpose": "Klientë të mundshëm, oferta dhe ndjekje",
+  "starters": {
+    "followup": {
+      "label": "Kujt duhet t’i shkruajmë përsëri?",
+      "message": "Rendit klientët e mundshëm të cilëve nuk u ka shkruar askush prej një jave ose më shumë, dhe shkruaj një draft të shkurtër mesazhi për secilin. Mos dërgo asgjë."
+    },
+    "offer": {
+      "label": "Shkruaj një ofertë",
+      "message": "Shkruaj një ofertë nga ajo që të them. Klienti, çfarë i duhet dhe çmimi ynë:"
+    },
+    "meeting": {
+      "label": "Përgatit një takim shitjeje",
+      "message": "Më përgatit për një takim shitjeje: kush janë, çfarë u duhet me gjasë, pesë pyetje për të bërë dhe kundërshtimet që priten. Do të takoj:"
+    }
+  },
   "keeps": {
     "leads": "Klientët e mundshëm dhe hapi tjetër për secilin, te records/leads",
     "offers": "Ofertat dhe ndjekja e tyre, derisa klienti i mundshëm të fitohet ose të humbasë"

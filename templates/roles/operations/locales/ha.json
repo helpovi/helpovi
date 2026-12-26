@@ -2,6 +2,20 @@
   "title": "Kaya da odoji",
   "promise": "Yana tabbatar da kaya da odoji na tafiya",
   "purpose": "Kaya, odoji da masu kawo kaya",
+  "starters": {
+    "low": {
+      "label": "Me ya kusa ƙarewa?",
+      "message": "Jera abin da ya kusa ƙarewa, kwana nawa kowanne zai yi yadda ake sayar da shi, da abin da za a fara yin odarsa."
+    },
+    "orders": {
+      "label": "Waɗanne odoji suka makara?",
+      "message": "Jera odojin da ba a kammala ba da suka makara ko suka kusa makara, dalili, da abin da za a gaya wa kowane kwastoma."
+    },
+    "supplier": {
+      "label": "Kwatanta masu kawo kaya",
+      "message": "Kwatanta waɗannan masu kawo kaya bisa farashi, lokacin kawowa da sharuɗɗa, ka faɗi wanda za ka yi oda daga gare shi:"
+    }
+  },
   "keeps": {
     "stock": "Yawan kaya da iyakar sake oda, a records/products",
     "orders": "Odoji daga yin su har isarsu, a records/orders",

@@ -127,6 +127,8 @@ export const installer: Translated = {
     root: "Kjører som root. En vanlig brukerkonto er tryggere for Boter.",
     tools: "Fant: {{tools}}",
     hermesNone: "Ingen Hermes på denne datamaskinen",
+    hermesWsl:
+      "En Hermes er installert inne i Linux på denne datamaskinen (WSL): {{path}}. Novogent trenger en på selve Windows. For å hente over agentene, kjør hermes backup i Linux, og når Hermes er installert på Windows, kjør hermes import der med filen det laget.",
     hermesBroken: "kjører ikke: {{error}}",
     hermesMethod: "installert med {{method}} i {{dir}}",
     hermesOld: "eldre enn {{min}}, den eldste Hermes-versjonen Novogent fungerer med",
@@ -156,6 +158,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} er eldre enn {{min}}. Hva vil du gjøre?",
     update: "Oppdater denne Hermes-installasjonen",
     install: "Installer en ny Hermes med det offisielle installasjonsprogrammet",
+    folder: "Den ligger i en annen mappe",
+    folderQuestion: "Hvilken mappe ligger Hermes i?",
+    folderEmpty: "Denne mappen har ingen Hermes. Velg den som har config.yaml fra Hermes.",
+    folderTaken:
+      "Denne mappen tilhører en Novogent installert på denne datamaskinen. Velg en annen mappe.",
+    folderNoProgram:
+      "Denne mappen har agentene til en Hermes, men ikke programmet som kjører dem. Velg en annen mappe. For å beholde agentene, avbryt, begynn på nytt, installer en ny Hermes og oppgi denne mappen når du blir spurt hvor Botene bor.",
     stop: "Stopp her",
     stopHint: "Installer Hermes selv, og kjør dette på nytt",
     missingQuestion:
@@ -171,6 +180,11 @@ export const installer: Translated = {
     updateFailed: "Oppdateringen av Hermes ble avsluttet med kode {{code}}.",
     installing: "Kjører installasjonsprogrammet for Hermes ({{url}})",
     installFailed: "Installasjonsprogrammet for Hermes ble avsluttet med kode {{code}}.",
+    installerChanged:
+      "Nedlastingen av installasjonsprogrammet til Hermes er ikke det Novogent forventer ({{url}}). Ingenting ble kjørt.",
+    installerUnreachable:
+      "Installasjonsprogrammet til Hermes kunne ikke lastes ned ({{url}}). Ingenting ble kjørt. Sjekk internettforbindelsen til datamaskinen.",
+    retry: "Prøv igjen",
     installed: "Hermes er installert",
     notSettled:
       "Etter installasjon og oppdatering finnes det fortsatt ingen Hermes som Novogent kan bruke. Kjør novogent doctor for å finne årsaken.",
@@ -188,6 +202,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}; den ene agenten der blir en Bot",
     existingHint_other: "{{path}}; de {{count}} agentene der blir Boter",
     existingNew: "{{path}}, opprettes nå",
+    folder: "I en Hermes i en annen mappe",
     sharedGateway: "Gatewayen i din egen Hermes kjører, og Novogent bruker den også.",
   },
   workspace: {
@@ -546,6 +561,7 @@ export const installer: Translated = {
       off: "Sikkerhetskopieringen har ingen gjenopprettingsnøkkel ennå.",
       notInstalled: "Novogent er ikke installert her.",
       busy: "En annen sikkerhetskopiering eller gjenoppretting pågår.",
+      changed: "Boter jobbet mens sikkerhetskopien ble laget. Prøv igjen når de er ferdige.",
       hermes: "Hermes kunne ikke sikkerhetskopiere seg selv.",
       database: "Kunne ikke lese Novogents database.",
       archive: "Kunne ikke skrive sikkerhetskopien. Sjekk om det er ledig plass på disken.",
@@ -555,6 +571,10 @@ export const installer: Translated = {
       "Denne sikkerhetskopien mangler data fra én eller flere Hermes-installasjoner. Sjekk tilkoblingene deres i Innstillinger > Server, og sikkerhetskopier på nytt.",
     missingMemory: "Minnedatabasen er ikke med i denne sikkerhetskopien, fordi Honcho ikke kjørte.",
     missingHermesFiles: "Hermes utelot noen filer fra sin del; resten er med i sikkerhetskopien.",
+    missingMemoryElsewhere:
+      "Databasen til minnet er ikke med i denne sikkerhetskopien: tjenesten kjører atskilt fra Novogent. Sikkerhetskopier den der den kjører.",
+    otherUser:
+      "Denne kommandoen må kjøres som brukeren Novogent kjører som, ellers blir det liggende filer Novogent ikke kan lese. I en container legger du til --user hermes rett etter docker exec eller docker compose exec.",
     folderFailed: "Kunne ikke kopiere til mappen for sikkerhetskopier.",
     s3Failed: "Kunne ikke laste opp til lagringen.",
   },
@@ -568,6 +588,14 @@ export const installer: Translated = {
     opened: "Åpnet sikkerhetskopien fra {{date}}",
     wrongKey: "Denne gjenopprettingsnøkkelen åpner ikke sikkerhetskopien.",
     notABackup: "Denne filen er ikke en sikkerhetskopi fra Novogent, eller så er den skadet.",
+    otherVersion:
+      "En annen versjon av Novogent eller Hermes har laget denne sikkerhetskopien, så ingenting ble endret. Gjenopprett den med versjonen som laget den, og oppdater etterpå.",
+    otherAccess:
+      "Denne Novogent har allerede kontoer, og de er forskjellige fra dem i sikkerhetskopien, så ingenting ble endret. Gjenopprett sikkerhetskopien i en ny, tom Novogent før noen oppretter en konto der.",
+    nextStart:
+      "Sikkerhetskopien er sjekket og klar. Novogent stopper nå og legger den på plass når containeren starter igjen. Hvis containeren ikke starter av seg selv innen et minutt, start den. Loggen sier når gjenopprettingen er ferdig.",
+    nextStartUndo:
+      "For å angre etterpå, gjenopprett {{file}} med den samme gjenopprettingsnøkkelen.",
     summaryTitle: "I sikkerhetskopien",
     summary: "Laget {{date}} av Novogent {{novogent}}, med Hermes {{hermes}}.",
     summaryMemory: "Minnedatabasen er med.",
@@ -597,6 +625,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Denne versjonen kan ikke lese Bot-ID-ene i arbeidsområdet. Gjenopprett den tidligere versjonen med sin egen database og sine egne arbeidsmapper.",
+    newerData:
+      "Ingenting ble endret. Versjonen du kjører nå, har endret databasen, så den tidligere versjonen kan ikke åpne den.",
+    savedData:
+      "Databasen slik den var før den oppdateringen, ligger i {{saved}}. For å gå tilbake til den, kjør novogent stop, flytt {{file}} og filene ved siden av som slutter på -wal, -shm og -journal til en annen mappe, kopier den lagrede databasen til {{file}}, og kjør novogent rollback på nytt. Det som er registrert i Novogent siden oppdateringen, mangler da.",
     none: "Det finnes ingen tidligere versjon å gå tilbake til.",
     done: "Tilbake på {{folder}}.",
   },

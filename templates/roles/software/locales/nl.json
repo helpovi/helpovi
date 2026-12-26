@@ -2,6 +2,20 @@
   "title": "Software",
   "promise": "Bouwt, test en repareert je software",
   "purpose": "Code, tests en releases",
+  "starters": {
+    "bug": {
+      "label": "Een bug herstellen",
+      "message": "Zoek uit waarom dit gebeurt, herstel het en toon me de test die het bewijst. Wat ik deed en wat ik zag:"
+    },
+    "feature": {
+      "label": "Iets kleins bouwen",
+      "message": "Bouw dit. Zeg eerst in een paar regels hoe je het gaat doen en wat het raakt. Wat ik wil:"
+    },
+    "review": {
+      "label": "Een wijziging beoordelen",
+      "message": "Beoordeel deze wijziging. Noem wat kan breken, wat geen test dekt en wat je anders zou schrijven:"
+    }
+  },
   "keeps": {
     "projects": "Softwareprojecten en hun mijlpalen, in records/projects en records/milestones",
     "code": "De code in projects/ en de tests ervan"

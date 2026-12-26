@@ -6,6 +6,23 @@ export const models: Translated = {
   routineDescription:
     "Mô hình dùng cho việc định kỳ này. Khi bạn chưa chọn, việc này chạy bằng mô hình của {{name}}.",
   botsOwn: "Giống {{name}}",
+  follow: {
+    same: "Giống {{name}} ({{model}})",
+    workspace: "không gian làm việc",
+    itsTeam: "đội của mình",
+    line: "Dùng cùng mô hình với {{name}}",
+    own: "Có mô hình riêng",
+  },
+  team: {
+    title: "Mô hình của đội",
+    hint: "Các Bot trong đội không có mô hình riêng sẽ dùng.",
+    unread: "Không đọc được mô hình",
+    saved: "Đội của {{name}} sẽ dùng {{model}}.",
+    savedInherit: "Đội của {{name}} lại theo đội cấp trên.",
+    kept_one: "{{names}} không dùng được mô hình đó nên vẫn dùng mô hình riêng.",
+    kept_other: "{{names}} không dùng được mô hình đó nên vẫn dùng mô hình riêng.",
+    nobody: "Không Bot nào trong đội này dùng được mô hình đó.",
+  },
   search: "Tìm mô hình",
   pinned: "Đã ghim",
   pin: "Ghim {{model}}",
@@ -54,5 +71,10 @@ export const models: Translated = {
     note: "Khi có mô hình riêng, phụ tá không chuyển sang mô hình dự phòng nếu mô hình đó không trả lời được.",
     saved: "Phụ tá mới sẽ dùng {{model}}",
     savedOwn: "Phụ tá mới sẽ dùng mô hình của chính Bot",
+    carryOn: "Tự làm tiếp",
+    carryOnHint:
+      "Phụ tá bị giới hạn sử dụng hoặc việc khởi động lại cắt ngang sẽ làm tiếp từ chỗ dừng, tối đa hai lần trong sáu giờ. Việc này dùng thêm ngân sách của Bot khi không ai theo dõi. Phụ tá bạn đã dừng thì vẫn dừng.",
+    needsBudget: "Phụ tá của {{name}} tự làm tiếp được khi có ngân sách giới hạn chi tiêu của Bot.",
+    setBudget: "Đặt ngân sách trước",
   },
 };

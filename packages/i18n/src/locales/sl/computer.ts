@@ -166,7 +166,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Vsebnik Docker",
-        hint: "Ukazi se izvajajo v ločenem vsebniku s trajnim delovnim prostorom. Do strežnika nimajo dostopa.",
+        hint: "Ukazi se izvajajo v lastnem vsebniku s trajnim delovnim prostorom. Koraki v njegovem brskalniku še vedno tečejo na strežniku.",
       },
       modal: {
         label: "Peskovnik v oblaku Modal",

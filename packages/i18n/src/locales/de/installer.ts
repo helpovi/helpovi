@@ -129,6 +129,8 @@ export const installer: Translated = {
     root: "Läuft als root. Für Bots ist ein normales Benutzerkonto sicherer.",
     tools: "Gefunden: {{tools}}",
     hermesNone: "Kein Hermes auf diesem Computer",
+    hermesWsl:
+      "In Linux auf diesem Computer (WSL) ist ein Hermes installiert: {{path}}. Novogent braucht eines auf Windows selbst. Um die Agenten zu übernehmen, führe in Linux hermes backup aus. Sobald Hermes unter Windows installiert ist, führe dort hermes import mit der erzeugten Datei aus.",
     hermesBroken: "läuft nicht: {{error}}",
     hermesMethod: "mit {{method}} in {{dir}} installiert",
     hermesOld: "älter als {{min}}, die älteste Hermes-Version, mit der Novogent läuft",
@@ -158,6 +160,14 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} ist älter als {{min}}. Wie soll es weitergehen?",
     update: "Dieses Hermes aktualisieren",
     install: "Ein neues Hermes mit dem offiziellen Installationsprogramm installieren",
+    folder: "Er ist in einem anderen Ordner",
+    folderQuestion: "In welchem Ordner liegt dein Hermes?",
+    folderEmpty:
+      "In diesem Ordner liegt kein Hermes. Wähle den mit der Datei config.yaml von Hermes.",
+    folderTaken:
+      "Dieser Ordner gehört zu einem Novogent, das auf diesem Computer installiert ist. Wähle einen anderen Ordner.",
+    folderNoProgram:
+      "In diesem Ordner liegen die Agenten eines Hermes, aber nicht das Programm, das sie ausführt. Wähle einen anderen Ordner. Um diese Agenten zu behalten, brich ab, starte neu, installiere ein neues Hermes und nenne diesen Ordner, wenn gefragt wird, wo die Bots liegen.",
     stop: "Hier aufhören",
     stopHint: "Installiere Hermes selbst und starte den Vorgang dann noch einmal",
     missingQuestion:
@@ -174,6 +184,11 @@ export const installer: Translated = {
     updateFailed: "Das Hermes-Update endete mit Code {{code}}.",
     installing: "Installationsprogramm von Hermes läuft ({{url}})",
     installFailed: "Das Installationsprogramm von Hermes endete mit Code {{code}}.",
+    installerChanged:
+      "Der Download des Hermes-Installationsprogramms ist nicht das, was Novogent erwartet ({{url}}). Nichts wurde ausgeführt.",
+    installerUnreachable:
+      "Das Hermes-Installationsprogramm konnte nicht heruntergeladen werden ({{url}}). Nichts wurde ausgeführt. Prüfe die Internetverbindung dieses Computers.",
+    retry: "Erneut versuchen",
     installed: "Hermes installiert",
     notSettled:
       "Auch nach dem Installieren und Aktualisieren gibt es kein Hermes, das Novogent nutzen kann. Mehr dazu zeigt novogent doctor.",
@@ -191,6 +206,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}; der Agent darin wird zum Bot",
     existingHint_other: "{{path}}; die {{count}} Agenten darin werden zu Bots",
     existingNew: "{{path}}, wird jetzt erstellt",
+    folder: "In einem Hermes in einem anderen Ordner",
     sharedGateway: "Das Gateway deines Hermes läuft schon; Novogent nutzt es mit.",
   },
   workspace: {
@@ -557,6 +573,8 @@ export const installer: Translated = {
       off: "Für Backups gibt es noch keinen Wiederherstellungsschlüssel.",
       notInstalled: "Novogent ist hier nicht installiert.",
       busy: "Gerade läuft ein anderes Backup oder eine Wiederherstellung.",
+      changed:
+        "Während des Backups haben Bots gearbeitet. Versuch es noch einmal, wenn sie fertig sind.",
       hermes: "Hermes konnte seine Daten nicht sichern.",
       database: "Die Datenbank von Novogent konnte nicht gelesen werden.",
       archive:
@@ -568,6 +586,10 @@ export const installer: Translated = {
     missingMemory: "Die Datenbank des Gedächtnisses fehlt in diesem Backup: Honcho lief nicht.",
     missingHermesFiles:
       "Hermes hat in seinem Teil einige Dateien ausgelassen; alles andere ist im Backup.",
+    missingMemoryElsewhere:
+      "Die Datenbank des Gedächtnisses ist nicht in diesem Backup: Ihr Dienst läuft getrennt von Novogent. Sichere sie dort, wo er läuft.",
+    otherUser:
+      "Dieser Befehl muss unter dem Benutzerkonto laufen, unter dem Novogent läuft, sonst bleiben Dateien zurück, die Novogent nicht lesen kann. In einem Container füge direkt nach docker exec oder docker compose exec --user hermes hinzu.",
     folderFailed: "Das Backup konnte nicht in den Backup-Ordner kopiert werden.",
     s3Failed: "Das Backup konnte nicht in den S3-Speicher hochgeladen werden.",
   },
@@ -581,6 +603,14 @@ export const installer: Translated = {
     opened: "Backup geöffnet, erstellt: {{date}}",
     wrongKey: "Dieser Wiederherstellungsschlüssel passt nicht zum Backup.",
     notABackup: "Diese Datei ist kein Novogent-Backup oder sie ist beschädigt.",
+    otherVersion:
+      "Eine andere Version von Novogent oder Hermes hat dieses Backup erstellt, deshalb wurde nichts geändert. Stelle es mit der Version wieder her, die es erstellt hat, und aktualisiere danach.",
+    otherAccess:
+      "Dieses Novogent hat schon Konten, und sie unterscheiden sich von denen im Backup, deshalb wurde nichts geändert. Stelle das Backup in ein neues, leeres Novogent wieder her, bevor dort jemand ein Konto erstellt.",
+    nextStart:
+      "Das Backup ist geprüft und bereit. Novogent hält jetzt an und setzt es ein, wenn sein Container wieder startet. Startet der Container nicht binnen einer Minute von selbst, starte ihn. Sein Protokoll zeigt, wann die Wiederherstellung fertig ist.",
+    nextStartUndo:
+      "Um es danach rückgängig zu machen, stelle {{file}} mit demselben Wiederherstellungsschlüssel wieder her.",
     summaryTitle: "Im Backup",
     summary: "Erstellt: {{date}}, mit Novogent {{novogent}} und Hermes {{hermes}}.",
     summaryMemory: "Die Datenbank des Gedächtnisses ist dabei.",
@@ -612,6 +642,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Diese Version kann die Bot-IDs des Workspace nicht lesen. Stelle die frühere Version mit ihrer eigenen Datenbank und ihren Arbeitsordnern wieder her.",
+    newerData:
+      "Nichts wurde geändert. Die Version, die du jetzt nutzt, hat die Datenbank geändert, deshalb kann die frühere Version sie nicht öffnen.",
+    savedData:
+      "Die Datenbank, wie sie vor diesem Update war, liegt unter {{saved}}. Um zu ihr zurückzukehren, führe novogent stop aus, verschiebe {{file}} und die Dateien daneben, die auf -wal, -shm und -journal enden, in einen anderen Ordner, kopiere die gespeicherte Datenbank nach {{file}} und führe novogent rollback noch einmal aus. Was seit dem Update in Novogent erfasst wurde, fehlt dann.",
     none: "Es gibt keine frühere Version, zu der du zurückkehren kannst.",
     done: "Wieder auf Version {{folder}}.",
   },

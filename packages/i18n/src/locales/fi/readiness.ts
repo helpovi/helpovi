@@ -13,7 +13,8 @@ export const readiness: Translated = {
   todo_other: "{{count}} tekemättä",
   onboarding: {
     title: "Käyttöönotto {{main}}-botin kanssa",
-    footer: "{{main}} ottaa esiin yhden vaiheen kerrallaan, kun työskentelette yhdessä.",
+    footer:
+      "{{main}} ottaa kunkin käyttöön, kun sillä on merkitystä, samalla kun työskentelette yhdessä.",
     steps: {
       preferences: "Miten haluat Bottien työskentelevän",
       firstWork: "Ensimmäinen oikea työtehtävä",
@@ -28,7 +29,8 @@ export const readiness: Translated = {
     continue: "Jatka keskustelussa",
     start: "Aloita käyttöönotto keskustelussa",
     again: "Aloita käyttöönotto uudelleen",
-    startLine: "{{main}} ehdottaa sinulle sopivia asetuksia ja etenee sitten vaihe kerrallaan.",
+    startLine:
+      "{{main}} aloittaa sinulle tehtävällä työllä ja ottaa loput käyttöön, kun niillä on merkitystä.",
     draft: "Jatketaan Novogentin käyttöönottoa.",
     failed: "Käyttöönoton tila ei muuttunut. Yritä uudelleen.",
   },
@@ -76,6 +78,7 @@ export const readiness: Translated = {
     toolsWaiting_one: "{{count}} käytössä oleva työkalu on vielä määrittämättä.",
     toolsWaiting_other: "{{count}} käytössä olevaa työkalua on vielä määrittämättä.",
     memoryOn: "Käytössä kaikilla Boteilla.",
+    memorySilent: "Käytössä, mutta ei vastaa. Botit jatkavat ilman sitä.",
     memoryHere: "Pois käytöstä. Muisti voi toimia tällä palvelimella Dockerissa.",
     memoryDocker:
       "Pois käytöstä. Docker ei ole täällä käynnissä, joten muistipalvelu yhdistetään muualta.",
@@ -92,6 +95,7 @@ export const readiness: Translated = {
     backupsNotYet: "Käytössä. Yhtään varmuuskopiota ei ole vielä tehty.",
     backupsFailed: "Viimeisin varmuuskopiointi epäonnistui.",
     backupsOnlyHere: "Kaikki kopiot ovat vain tällä koneella.",
+    backupsSameVolume: "Jokainen kopio on kontin omalla levyllä ja häviää sen mukana.",
     backupsCopyFailed: "Viimeisin kopiointi muualle epäonnistui.",
     backupsUnavailable: "Tämä palvelin ei tee varmuuskopioita.",
     phoneReady_one: "Omistaja saa ilmoitukset {{count}} laitteelle.",
@@ -102,6 +106,8 @@ export const readiness: Translated = {
     hermesCurrent: "Ajan tasalla.",
     hermesUpdate: "Uudempi versio on saatavilla.",
     hermesUpdating: "Päivitetään parhaillaan.",
+    hermesOutlived:
+      "Päivitetty, mutta vanhempi versio toimii yhä. Se käynnistyy uudelleen, kun yksikään Botti ei työskentele.",
     hermesUpdateElsewhere:
       "Uudempi versio on saatavilla. Hermes päivitetään siellä, missä se toimii.",
     hermesUntested:

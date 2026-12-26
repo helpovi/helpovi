@@ -84,6 +84,28 @@ export const passwords: Translated = {
     not_found: "Já tinha sido removido.",
     failed: "Não foi possível salvar. Tente de novo.",
   },
+  signIns: {
+    title: "Sessões abertas em",
+    note: "Os sites em que {{name}} está com login no navegador dele. Sair aqui não encerra logins em outro lugar, e a conta continua. Para encerrá-los também, use as configurações do próprio site.",
+    empty:
+      "Nenhum site ainda. Um aparece aqui quando {{name}} entra com um usuário e senha salvos, ou quando você entra para ele no computador dele.",
+    loadError: "Não foi possível ler onde o Bot está com login.",
+    by: {
+      login: "Desde {{day}}, com um usuário e senha salvos",
+      person: "Desde {{day}}, por uma pessoa no computador dele",
+    },
+    waiting: "Ainda sem sair. Acontece antes que o Bot abra a próxima página.",
+    signOut: "Sair",
+    signOutOf: "Sair de {{site}}",
+    ask: "Sair não pode ser desfeito. O Bot precisa entrar de novo para usar este site.",
+    along: "Estes saem junto: {{sites}}.",
+    alongMore_one: "Estes saem junto: {{sites}} e mais {{count}}.",
+    alongMore_many: "Estes saem junto: {{sites}} e mais {{count}} de sites.",
+    alongMore_other: "Estes saem junto: {{sites}} e mais {{count}}.",
+    ended: "Sessão encerrada: {{site}}.",
+    willEnd: "Ainda sem sair de {{site}}. Acontece antes que o Bot abra a próxima página.",
+    failed: "Não foi possível sair. Tente de novo.",
+  },
   keys: {
     title: "Chaves",
     note: "Aqui ficam as chaves que as conexões e os serviços deram a {{name}}, junto com as que você adiciona para os comandos. O Novogent nunca mostra o valor de uma chave.",

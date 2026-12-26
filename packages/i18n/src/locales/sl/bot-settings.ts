@@ -16,6 +16,10 @@ export const botSettings: Translated = {
     speed: "Hitrost",
     channels: "V aplikacijah za sporočanje",
   },
+  looks: "Preglej dokumente pred predajo",
+  looksNote:
+    "Pregleda vsako stran končanih diapozitivov ter datotek Word in PDF in popravi, kar najde. To traja nekoliko dlje in porabi več modela.",
+  looksError: "Tega ni bilo mogoče shraniti. Preverite, ali Hermes deluje, in poskusite znova.",
   summaryNote: "Te spremembe veljajo od naslednjega sporočila.",
   helpersNote: "Pomočniki so dvojniki Bota, ki hkrati delajo vsak svoj del velike naloge.",
   known: {

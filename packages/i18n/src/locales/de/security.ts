@@ -41,7 +41,57 @@ export const security: Translated = {
     changed: "Passwort geändert. Deine anderen Geräte sind abgemeldet.",
     cancel: "Abbrechen",
   },
+  authenticator: {
+    title: "Authenticator-App",
+    footer:
+      "Nach deinem Passwort fragt Novogent nach dem Code, den eine App auf deinem Handy anzeigt. Ein Passkey braucht keinen Code.",
+    on: "An",
+    off: "Aus",
+    needsPassword: "Lege zuerst ein Passwort fest. Ein Passkey braucht keinen Code.",
+    turnOn: "Einschalten",
+    turnOff: "Ausschalten",
+    newCodes: "Neue Ersatzcodes erstellen",
+    password: "Dein Passwort",
+    continue: "Weiter",
+    cancel: "Abbrechen",
+    codesTitle: "Speichere deine Ersatzcodes",
+    codesBody:
+      "Wenn du dein Handy verlierst, meldet dich jeder davon einmal an. Bewahre sie an einem anderen Ort als auf deinem Handy auf. Sie werden nicht noch einmal angezeigt.",
+    codesReplace: "Die alten Ersatzcodes funktionieren nicht mehr.",
+    copy: "Kopieren",
+    copied: "Kopiert",
+    download: "Herunterladen",
+    share: "Speichern oder teilen",
+    saved: "Ich habe sie gespeichert",
+    fileName: "novogent-ersatzcodes",
+    appTitle: "Novogent zu deiner App hinzufügen",
+    appBody:
+      "Scanne das mit deiner Authenticator-App und gib dann die sechs angezeigten Ziffern ein.",
+    appHere:
+      "Füge Novogent zur Authenticator-App auf diesem Handy hinzu und gib dann die sechs angezeigten Ziffern ein.",
+    openApp: "In der App öffnen",
+    noApp:
+      "Keine App auf diesem Handy nimmt den Schlüssel an. Kopiere ihn und füge ihn von Hand hinzu.",
+    key: "Oder tippe diesen Schlüssel ein",
+    copyKey: "Schlüssel kopieren",
+    qr: "Einrichtungscode für eine Authenticator-App",
+    doneOn: "Die Authenticator-App ist an.",
+    doneOff: "Die Authenticator-App ist aus. Dein Passwort allein meldet dich an.",
+    doneCodes: "Deine neuen Ersatzcodes sind bereit.",
+  },
+  pairing: {
+    title: "Handy-App",
+    body: "Melde dein Handy an, ohne Adresse oder Passwort zu tippen.",
+    show: "Code anzeigen",
+    scan: "Scanne diesen Code mit deinem Handy. Er funktioniert einmal, fünf Minuten lang, und meldet das Handy als dich an, also zeig ihn niemandem.",
+    done: "Dein Handy ist angemeldet.",
+    unreachable:
+      "Ein Handy kann dieses Novogent noch nicht erreichen, weil es nur auf dem eigenen Computer antwortet. Der Admin kann das unter Einstellungen > Fernzugriff ändern.",
+    failed:
+      "Der Code konnte nicht erstellt werden. Prüfe die Verbindung und versuch es noch einmal.",
+  },
   devices: {
+    phoneApp: "Novogent-Handy-App",
     title: "Geräte",
     footer:
       "Wenn du ein Gerät abmeldest, endet die Anmeldung dort. Du kannst dich auf dem Gerät wieder anmelden.",

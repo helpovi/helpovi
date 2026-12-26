@@ -2,6 +2,20 @@
   "title": "Finansije",
   "promise": "Zna ko kome duguje i do kada",
   "purpose": "Fakture, računi i novac",
+  "starters": {
+    "owed": {
+      "label": "Ko nam duguje novac?",
+      "message": "Navedi sve fakture koje još čekamo: klijenta, iznos, rok plaćanja i koliko dana kasni. Zatim mi reci koje tri da prvo jurimo."
+    },
+    "invoice": {
+      "label": "Napravi nacrt fakture",
+      "message": "Napravi nacrt fakture od onoga što ti kažem. Klijent, posao i iznos:"
+    },
+    "cash": {
+      "label": "Proveri novac za narednih 30 dana",
+      "message": "Pokaži šta ulazi i šta izlazi u narednih 30 dana, imenuj nedelje koje deluju tesno i reci šta bi uradio povodom toga."
+    }
+  },
   "keeps": {
     "invoices": "Fakture i dugovanja klijenata, u records/invoices",
     "bills": "Računi i njihovi rokovi za plaćanje, u records/bills",

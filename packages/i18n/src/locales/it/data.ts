@@ -1,0 +1,53 @@
+import type { Translated } from "../../translation";
+
+export const data: Translated = {
+  title: "Dati",
+  intro:
+    "Gli elenchi e i record con cui lavorano i tuoi Bot. Ognuno ha un Bot che lo tiene corretto e, quando diventa troppo vecchio, quel Bot riceve il lavoro da solo.",
+  rowDetail: "Con cosa lavorano i Bot, e chi lo tiene corretto",
+  count_one: "{{count}} serie di dati",
+  count_many: "{{count}} di serie di dati",
+  count_other: "{{count}} serie di dati",
+  countStale_one: "{{count}} non è aggiornata",
+  countStale_many: "{{count}} di serie non sono aggiornate",
+  countStale_other: "{{count}} non sono aggiornate",
+  loadError:
+    "Impossibile caricare i dati al momento. Controlla che il server sia in esecuzione e riprova.",
+  empty: "Ancora nessun dato qui",
+  emptyDetail:
+    "Di’ a un Bot quale elenco ti serve tenere corretto, per esempio i prezzi dei fornitori o le scorte. Crea l’elenco, lo riempie e lo aggiunge qui.",
+  stale: "Non aggiornati",
+  fresh: "Aggiornati",
+  staleFooter: "Il Bot di ognuno, o quello sopra, ha ricevuto il lavoro.",
+  line: "{{bot}} · {{when}}",
+  asked: "Ci stanno lavorando",
+  missing: "Ancora nulla",
+  sheet: {
+    place: "Dove si trova",
+    file: "{{file}} in File",
+    app: "Record dell’app {{app}}",
+    outside: "Fuori da Novogent",
+    source: "Da dove viene",
+    freshAt: "Ultima volta corretto",
+    keeper: "Tenuto da",
+    valid: "Non aggiornato dopo",
+    validHint: "Poi il suo Bot lo rilegge dalla fonte.",
+    never: "Mai",
+    hours_one: "{{count}} ora",
+    hours_many: "{{count}} di ore",
+    hours_other: "{{count}} ore",
+    days_one: "{{count}} giorno",
+    days_many: "{{count}} di giorni",
+    days_other: "{{count}} giorni",
+    wakes: "Avvisa il suo Bot delle nuove voci",
+    wakesHint:
+      "Quando una persona aggiunge o cambia qualcosa, il Bot lo guarda entro pochi minuti.",
+    save: "Salva",
+    remove: "Togli dall’elenco",
+    readOnly: "Chi può assegnare lavoro a {{bot}} può modificarlo.",
+  },
+  saved: "Salvato",
+  removed: "Tolto dall’elenco. I dati ci sono ancora.",
+  gone: "Nel frattempo è cambiato. Chiudi e riapri.",
+  failed: "Impossibile salvare. Riprova.",
+};

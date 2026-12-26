@@ -2,6 +2,20 @@
   "title": "Ventes",
   "promise": "Relance chaque prospect",
   "purpose": "Prospects, offres et relances",
+  "starters": {
+    "followup": {
+      "label": "Qui faut-il relancer ?",
+      "message": "Liste les prospects à qui personne n’a écrit depuis une semaine ou plus, et prépare un court message pour chacun. N’envoie rien."
+    },
+    "offer": {
+      "label": "Écrire une offre",
+      "message": "Écris une offre à partir de ce que je te dis. Le client, son besoin et notre prix :"
+    },
+    "meeting": {
+      "label": "Préparer un rendez-vous commercial",
+      "message": "Prépare-moi à un rendez-vous commercial : qui sont ces personnes, ce dont elles ont sans doute besoin, cinq questions à poser et les objections à prévoir. Je rencontre :"
+    }
+  },
   "keeps": {
     "leads": "Les prospects et la prochaine étape pour chacun, dans records/leads",
     "offers": "Les offres et les relances, jusqu’à ce qu’un prospect soit gagné ou perdu"

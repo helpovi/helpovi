@@ -2,6 +2,20 @@
   "title": "Marketing",
   "promise": "Przyciąga klientów i pokazuje, co zadziałało",
   "purpose": "Kampanie, treści i posty",
+  "starters": {
+    "campaign": {
+      "label": "Zaplanuj kampanię",
+      "message": "Zaplanuj kampanię z tego, co ci powiem, z kanałami, datami i sposobem sprawdzenia, czy zadziałała. Co sprzedajemy, komu i budżet:"
+    },
+    "posts": {
+      "label": "Napisz tydzień postów",
+      "message": "Napisz dla nas posty na tydzień do mediów społecznościowych, każdy z jednym zdaniem o tym, co pokazuje zdjęcie. Co u nas nowego:"
+    },
+    "worked": {
+      "label": "Co zadziałało w zeszłym miesiącu?",
+      "message": "Przejrzyj kampanie i posty z zeszłego miesiąca: co przyciągnęło ludzi, co nie, i czego warto zrobić więcej w przyszłym miesiącu."
+    }
+  },
   "keeps": {
     "campaigns": "Kampanie reklamowe, ich budżety i wyniki, w records/campaigns i records/ads",
     "content": "Kalendarz treści, od pomysłu do publikacji, w records/content",

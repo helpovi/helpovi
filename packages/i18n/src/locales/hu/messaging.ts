@@ -76,6 +76,8 @@ export const messaging: Translated = {
     home: "Alapcsevegés",
     homeNote: "A Hermes ide küldi a rutinok eredményét.",
     guide: "{{platform}} beállítási útmutatója",
+    dropsAllMail:
+      "{{name}} még egyetlen levelet sem kap meg. Amíg nem látott néhányat, nem tudja megállapítani, ki küldött valójában egy levelet. Küldj rá legalább három levelet két különböző e-mail-szolgáltatótól, majd nyomd meg az „Ellenőrzés” gombot. Ha ez az üzenet megmarad, töltsd ki a „{{setting}}” mezőt a Beállítások alatt, a beállítási útmutató szerint.",
     settings: "Beállítások",
     settingsNote:
       "A Hermes ezeket csak ennek a Botnak tárolja. Az elmentett kulcsot többé nem mutatja meg.",
@@ -170,6 +172,8 @@ export const messaging: Translated = {
     listed: "Csatlakoztatva. Csak azok írhatnak {{name}} Botnak, akiknek beállították.",
     paired: "Csatlakoztatva. Azok írhatnak {{name}} Botnak, akiknek engedélyezed.",
     nobody: "Csatlakoztatva, de még senki sem írhat neki. Engedélyezd lent valakinek.",
+    senders_unknown:
+      "Csatlakoztatva, de {{name}} még egyetlen levelet sem kap, mert nem tudja megállapítani, ki küldött valójában egy levelet. Küldj néhányat két különböző e-mail-szolgáltatótól, majd ellenőrizd újra.",
     connected: "Csatlakoztatva.",
     off: "Ki van kapcsolva.",
     incomplete: "A beállítás még nincs kész.",
@@ -333,6 +337,35 @@ export const messaging: Translated = {
       "Ha engedélyezed, {{person}} is beszélgethet {{name}} Bottal. A Bot feljegyzései és a keresés a korábbi csevegésekben ilyenkor mindenkinél kikapcsol.",
     notKeptApart:
       "Senki sem kapott engedélyt. {{name}} számítógépe nem igazolta vissza a csevegéseidet védő beállításokat. Próbáld újra egy perc múlva.",
+  },
+  chats: {
+    title: "Máshol folyó beszélgetések",
+    intro:
+      "Amit emberek üzenetküldőkben {{name}} Botnak írnak. Itt olvashatod, a választ az alkalmazásban írd meg.",
+    empty: "Még senki sem írt {{name}} Botnak üzenetküldőben.",
+    failed:
+      "A beszélgetések nem tölthetők be. Ellenőrizd, hogy {{name}} számítógépe be van-e kapcsolva, majd próbáld újra.",
+    search: "Keresés ezekben a beszélgetésekben",
+    searchFailed:
+      "Nem sikerült keresni a beszélgetésekben. Ellenőrizd, hogy {{name}} számítógépe be van-e kapcsolva, majd próbáld újra.",
+    noMatch: "Egyik beszélgetésben sincsenek meg ezek a szavak.",
+    older: "Régebbi beszélgetések megjelenítése",
+    group: "Csoport itt: {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} magánbeszélgetés itt: {{platform}}",
+    closed_other: "{{count}} magánbeszélgetés itt: {{platform}}",
+    closedWhy: "Az írónak itt fiókja van, ezért csak ő olvashatja.",
+    with: "{{platform}}, vele: {{name}}",
+    messages: "Üzenetek",
+    readFailed:
+      "Ez a beszélgetés nem tölthető be. Ellenőrizd, hogy {{name}} számítógépe be van-e kapcsolva, majd próbáld újra.",
+    gone: "Már nincs eltárolva",
+    goneBody: "Ezt a beszélgetést törölték a Bot számítógépéről.",
+    refused: "Ezt a beszélgetést nem olvashatod.",
+    answerThere: "Ez a beszélgetés itt zajlik: {{platform}}. Ott válaszolj.",
+    onlyRead: "Ez a beszélgetés itt zajlik: {{platform}}. Itt csak olvashatod.",
+    mine: "Itt csak te olvashatod.",
+    open: "{{platform}} megnyitása",
   },
   person: {
     telegram: "Telegram-felhasználó: {{id}}",

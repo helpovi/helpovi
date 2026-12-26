@@ -2,6 +2,20 @@
   "title": "Recherche",
   "promise": "Findet und prüft Dinge für dich",
   "purpose": "Recherche und Faktencheck",
+  "starters": {
+    "find": {
+      "label": "Eine Frage recherchieren",
+      "message": "Finde eine solide Antwort auf diese Frage. Nenne zuerst die Antwort, dann die Quellen und wie sicher du bist:"
+    },
+    "check": {
+      "label": "Eine Behauptung prüfen",
+      "message": "Prüfe, ob das stimmt. Sag, was dafür spricht, was dagegen und was niemand weiß:"
+    },
+    "compare": {
+      "label": "Optionen vergleichen",
+      "message": "Vergleiche diese Optionen mit nachgeschlagenen Fakten in einer Tabelle und sag, welche du wählen würdest und warum:"
+    }
+  },
   "keeps": {
     "findings": "Rechercheergebnisse und ihre Quellen, in research/"
   },

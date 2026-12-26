@@ -2,13 +2,12 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "Pozovi ljude",
-  title: "Pozivnice",
   intro: "Uz link iz pozivnice jedna osoba može da napravi nalog. Svaki link važi jednom.",
   label: "Za koga je?",
   labelHint: "Nije obavezno. Vidite samo vi.",
   bots: "Botovi za ovu osobu",
   botsHint:
-    "Ova osoba vidi samo Botove koje ovde uključite. To kasnije možete da promenite na stranici „Struktura tima“.",
+    "Vidi samo Botove koje ovde otvorite. Svako ima svoja ćaskanja: tuđa mu se ne prikazuju. Sa zajedničkim ćaskanjima čita i teme Bota koje su otvorene svima, od prve poruke. To posle možete da promenite na stranici „Struktura tima“.",
   newPerson: "Nova osoba",
   first: "Prvo se otvara",
   theyChoose: "Po izboru te osobe",
@@ -32,5 +31,4 @@ export const invitations: Translated = {
   expired: "Istekla",
   revoked: "Povučena",
   revoke: "Povuci",
-  forbidden: "Ljude može da pozove samo osoba koja je podesila Novogent.",
 };

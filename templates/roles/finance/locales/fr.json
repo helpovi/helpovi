@@ -2,6 +2,20 @@
   "title": "Finances",
   "promise": "Sait qui doit quoi, et pour quand",
   "purpose": "Factures, dépenses et trésorerie",
+  "starters": {
+    "owed": {
+      "label": "Qui nous doit de l’argent ?",
+      "message": "Liste toutes les factures que nous attendons encore : le client, le montant, l’échéance et le nombre de jours de retard. Puis dis-moi les trois à relancer en premier."
+    },
+    "invoice": {
+      "label": "Préparer une facture",
+      "message": "Prépare un brouillon de facture à partir de ce que je te dis. Le client, le travail et le montant :"
+    },
+    "cash": {
+      "label": "Vérifier la trésorerie à 30 jours",
+      "message": "Montre ce qui entre et ce qui sort sur les 30 prochains jours, nomme les semaines qui semblent tendues et dis ce que tu ferais."
+    }
+  },
   "keeps": {
     "invoices": "Les factures émises et ce que les clients doivent encore, dans records/invoices",
     "bills": "Les factures à payer et leur échéance, dans records/bills",

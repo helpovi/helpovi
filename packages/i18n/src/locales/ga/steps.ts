@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Fuarthas amach conas é a dhéanamh",
     failed: "Níor aimsíodh conas é a dhéanamh",
   },
+  skill: {
+    running: "Ag scríobh síos conas é a dhéanamh",
+    done: "Scríobhadh síos conas é a dhéanamh",
+    failed: "Níorbh fhéidir é a scríobh síos",
+  },
   code: {
     running: "Ag rith cóid",
     done: "Ritheadh cód",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Moladh socruithe",
     failed: "Níorbh fhéidir socruithe a mholadh",
   },
+  share: {
+    running: "Ag fiafraí an bhfuil cead ag daoine eile é a fháil amach",
+    done: "Fiafraíodh an bhfuil cead ag daoine eile é a fháil amach",
+    failed: "Níorbh fhéidir fiafraí an bhfuil cead ag daoine eile é a fháil amach",
+  },
   checkReply: {
     running: "Ag seiceáil cuma an fhreagra",
     done: "Seiceáladh cuma an fhreagra",
     failed: "Níorbh fhéidir cuma an fhreagra a sheiceáil",
+  },
+  workspace: {
+    running: "Ag obair sa spás oibre",
+    done: "Rinneadh obair sa spás oibre",
+    failed: "Níorbh fhéidir é a dhéanamh sa spás oibre",
+  },
+  newBot: {
+    running: "Ag socrú Bot",
+    done: "Socraíodh Bot",
+    failed: "Níorbh fhéidir an Bot a shocrú",
+  },
+  decision: {
+    running: "Ag taifeadadh cinnidh",
+    done: "Taifeadadh cinneadh",
+    failed: "Níorbh fhéidir an cinneadh a thaifeadadh",
+  },
+  bring: {
+    running: "Á thabhairt chugat",
+    done: "Tugadh chugat é",
+    failed: "Níorbh fhéidir é a thabhairt chugat",
+  },
+  precedent: {
+    running: "Ag féachaint ar chinntí níos luaithe",
+    done: "Féachadh ar chinntí níos luaithe",
+    failed: "Níorbh fhéidir féachaint ar chinntí níos luaithe",
+  },
+  goal: {
+    running: "Ag nuashonrú sprice",
+    done: "Nuashonraíodh sprioc",
+    failed: "Níorbh fhéidir an sprioc a nuashonrú",
+  },
+  report: {
+    running: "Ag foilsiú tuairisce",
+    done: "Foilsíodh tuairisc",
+    failed: "Níorbh fhéidir an tuairisc a fhoilsiú",
+  },
+  react: {
+    running: "Ag cur frithghníomh le teachtaireacht",
+    done: "Cuireadh frithghníomh le teachtaireacht",
+    failed: "Níorbh fhéidir frithghníomh a chur leis an teachtaireacht",
+  },
+  video: {
+    running: "Ag déanamh físeáin",
+    done: "Rinneadh físeán",
+    failed: "Níorbh fhéidir an físeán a dhéanamh",
   },
   other: {
     running: "Ag obair",

@@ -2,6 +2,20 @@
   "title": "Ohjelmistokehitys",
   "promise": "Rakentaa, testaa ja korjaa ohjelmistosi",
   "purpose": "Koodi, testit ja julkaisut",
+  "starters": {
+    "bug": {
+      "label": "Korjaa virhe",
+      "message": "Selvitä, miksi näin käy, korjaa se ja näytä testi, joka osoittaa sen. Mitä tein ja mitä näin:"
+    },
+    "feature": {
+      "label": "Rakenna jotain pientä",
+      "message": "Rakenna tämä. Kerro ensin muutamalla rivillä, miten teet sen ja mihin se koskee. Haluan:"
+    },
+    "review": {
+      "label": "Arvioi muutos",
+      "message": "Arvioi tämä muutos. Nimeä, mikä voi hajota, mitä mikään testi ei kata ja mitä kirjoittaisit toisin:"
+    }
+  },
   "keeps": {
     "projects": "Ohjelmistoprojektit ja niiden välitavoitteet (records/projects ja records/milestones)",
     "code": "Koodi ja sen testit (projects/)"

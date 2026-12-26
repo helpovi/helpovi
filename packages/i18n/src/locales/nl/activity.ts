@@ -1,0 +1,53 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "Activiteit",
+  intro: "Wat je Bots deden, en wanneer.",
+  views: "Wat tonen",
+  worked: {
+    title: "Wie wanneer werkte",
+    period: "Periode",
+    day: "24 uur",
+    week: "7 dagen",
+    waits: "Wacht op jou",
+    waiting: "Wachten op jou",
+    busy: "Bezig",
+    busyNote: "“Bezig” is werk dat je niet kunt openen, zoals de chat van iemand anders.",
+    runs: "{{name}}, {{count}} keer",
+    several_one: "Eén klus",
+    several_other: "{{count}} klussen",
+    kinds: {
+      cards: "Taken",
+      routines: "Routines",
+      chats: "Chats",
+      busy: "Bezig",
+    },
+    empty: "In deze periode heeft geen Bot gewerkt.",
+    loadFailed: "Laden wie wanneer werkte lukt nu niet.",
+  },
+  between: {
+    title: "Tussen Bots",
+    intro_one: "Wat je Bots elkaar de afgelopen dag vroegen.",
+    intro_other: "Wat je Bots elkaar de afgelopen {{count}} dagen vroegen.",
+    empty: "De laatste tijd heeft geen Bot een andere iets gevraagd.",
+    loadFailed: "Laden wat je Bots elkaar vroegen lukt nu niet.",
+    unread: "Nu niet leesbaar: {{names}}. Daarom kan er iets ontbreken.",
+    earlier: "Eerdere tonen",
+    forCard: "Voor “{{title}}”",
+    answer: "Antwoord van {{name}}",
+    why: "Waarom er geen antwoord is",
+    line: {
+      answered: "{{from}} vroeg iets aan {{to}}",
+      waiting: "{{from}} wacht op {{to}}",
+      elsewhere: "{{from}} vroeg iets aan {{to}}",
+      failed: "{{from}} kreeg geen antwoord van {{to}}",
+      told: "{{from}} schreef aan {{to}}",
+    },
+    note: {
+      waiting: "Nog geen antwoord.",
+      elsewhere: "Het antwoord kwam later, in de chat van {{to}}.",
+      failed: "De vraag eindigde zonder antwoord.",
+      told: "Er werd geen antwoord gevraagd.",
+    },
+  },
+};

@@ -2,6 +2,20 @@
   "title": "Pagrindinis Botas",
   "promise": "Padeda atlikti kasdienes užduotis ir derina kitų Botų darbą",
   "purpose": "Atlieka jūsų užduotis ir prireikus pasitelkia kitus Botus",
+  "starters": {
+    "plan": {
+      "label": "Suplanuoti savaitę",
+      "message": "Suplanuok mano savaitę iš to, ką papasakosiu. Ką turiu padaryti ir iki kada:"
+    },
+    "compare": {
+      "label": "Palyginti variantus",
+      "message": "Palygink šiuos variantus trumpoje lentelėje ir pasakyk, kurį pasirinktum ir kodėl:"
+    },
+    "file": {
+      "label": "Apibendrinti failą",
+      "message": "Mano prisegtą failą paversk vieno puslapio santrauka: kas jame parašyta, kas man svarbu ir ką turiu padaryti."
+    }
+  },
   "keeps": {
     "open": "Užduotys, kurias skiriate tiesiogiai",
     "plan": "Darbo erdvės planas (company/plan), jei jį turite"

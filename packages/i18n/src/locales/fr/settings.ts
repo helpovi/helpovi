@@ -34,6 +34,7 @@ export const settings: Translated = {
     backups: "Sauvegardes",
     memory: "Mémoire",
     server: "Serveur",
+    deleted: "Éléments supprimés",
     about: "À propos",
   },
   frame: {
@@ -104,6 +105,9 @@ export const settings: Translated = {
     lookout: "Notes en marge pendant qu’un Bot travaille",
     lookoutNote:
       "Quand un Bot termine un long travail pour vous, une brève relecture de la discussion peut vous signaler une chose qu’il serait dommage de manquer. Elle utilise le modèle du Bot.",
+    suggest: "Proposer mon prochain message",
+    suggestNote:
+      "Après une réponse, le champ de message vide montre ce que vous pourriez demander ensuite. Il n’est envoyé que si vous l’envoyez. Chaque proposition est une courte demande de plus au modèle du Bot, qui coûte un peu.",
   },
   appearance: {
     title: "Apparence",
@@ -119,6 +123,7 @@ export const settings: Translated = {
     larger: "Très grand texte",
     largest: "Texte le plus grand",
     note: "Lié à votre compte : tous les appareils où vous vous connectez ont la même apparence.",
+    columnsNote: "Seule la page reste à l’écran. Pour les retrouver : {{keys}}",
     companyColour: "Couleur de l’espace de travail",
     companyColourNote:
       "L’icône en haut du menu prend cette couleur pour tout le monde. Choisissez-en une qui vous aide à distinguer vos espaces de travail.",
@@ -166,9 +171,9 @@ export const settings: Translated = {
     intro:
       "Aux heures que vous choisissez, Novogent sauvegarde les données, les comptes, le dossier de travail et la mémoire de l’espace de travail, ainsi que les Bots, les conversations et les routines de chaque ordinateur connecté.",
     unavailable:
-      "Ce serveur fonctionne sans dossier d’installation et ne fait donc pas de sauvegardes. Sauvegardez le dossier de données là où il est hébergé.",
+      "Ce serveur fonctionne sans dossier d’installation et ne fait donc pas de sauvegardes. Arrêtez Novogent et copiez vous-même son dossier de données.",
     unavailableRestore:
-      "Pour revenir à un état antérieur, arrêtez le conteneur, restaurez son volume de données à partir de la sauvegarde que garde sa plateforme (Docker, Coolify), puis redémarrez-le.",
+      "Pour revenir à un état antérieur, arrêtez Novogent, remettez le dossier de données depuis votre copie, puis redémarrez-le.",
     off: {
       title: "Sauvegarder régulièrement l’espace de travail",
       body: "Chaque sauvegarde est chiffrée avec une clé de récupération que personne d’autre n’a. Sans elle, personne ne peut ouvrir une sauvegarde, pas même Novogent.",
@@ -212,6 +217,8 @@ export const settings: Translated = {
       off: "Les sauvegardes n’ont pas encore de clé de récupération.",
       notInstalled: "Ce serveur ne fait pas de sauvegardes.",
       busy: "Une autre sauvegarde ou restauration est en cours. Réessayez quand elle sera terminée.",
+      changed:
+        "Des Bots travaillaient pendant la sauvegarde, aucune n’a donc été gardée. Réessayez quand ils auront terminé.",
       hermes: "Hermes n’a pas pu se sauvegarder. Vérifiez qu’il fonctionne, puis réessayez.",
       database: "Impossible de lire les données de Novogent.",
       archive:
@@ -223,6 +230,19 @@ export const settings: Translated = {
       "La base de données de la mémoire manque à la dernière sauvegarde, car son service ne fonctionnait pas. Voyez son état dans Paramètres > Mémoire.",
     missingHermesFiles:
       "Hermes a laissé quelques fichiers hors de la dernière sauvegarde ; tout le reste y est.",
+    missingMemoryElsewhere:
+      "La mémoire fonctionne comme un service à part que Novogent ne peut pas sauvegarder d’ici, sa base de données n’est donc pas dans la sauvegarde. Sauvegardez-la là où elle fonctionne. Une restauration la laisse telle quelle.",
+    sameVolume:
+      "Novogent fonctionne dans un conteneur, et ces sauvegardes sont dans le même volume que l’espace de travail. Si ce volume est perdu, elles le sont aussi. Configurez Copier vers un stockage S3 ci-dessous, ou téléchargez une sauvegarde et gardez-la ailleurs.",
+    leftOut: {
+      title: "Absent d’une sauvegarde",
+      signIns:
+        "Les sites où les Bots sont connectés dans leur navigateur. Après une restauration, reconnectez-les.",
+      downloads:
+        "Ce que les outils des Bots peuvent télécharger de nouveau, comme les modèles locaux, les programmes et les caches. La première utilisation après une restauration est plus longue.",
+      memory:
+        "La base de données d’un service de mémoire que Novogent ne fait pas tourner lui-même.",
+    },
     folderFailed: "La dernière sauvegarde n’a pas pu être copiée dans le dossier.",
     s3Failed: "La dernière sauvegarde n’a pas pu être envoyée vers le stockage.",
     kept: {
@@ -314,6 +334,8 @@ export const settings: Translated = {
         "Sur chaque ordinateur associé, ouvrez l’appli de bureau Novogent. Utilisez l’archive de cet ordinateur, tirée de la sauvegarde restaurée, et un nouveau code d’association de l’espace de travail.",
       start: "Restaurer une sauvegarde",
       startHint: "Depuis le serveur, le dossier, le stockage ou un fichier de cet appareil",
+      container:
+        "Novogent fonctionne ici dans un conteneur. Une restauration arrête le conteneur et met la sauvegarde en place à son redémarrage. Docker et Coolify le relancent tout seuls, sauf si sa règle de redémarrage est désactivée. Dans ce cas, démarrez-le vous-même.",
       noService: {
         title: "Ce serveur ne peut pas redémarrer tout seul",
         body: "Novogent s’arrête pour mettre une sauvegarde en place, et aucun service ne le relance ici. Exécutez novogent restore avec le fichier de la sauvegarde sur l’ordinateur du serveur.",
@@ -346,7 +368,7 @@ export const settings: Translated = {
         "Novogent est de retour avec les comptes de la sauvegarde. Connectez-vous avec l’un d’eux, tel qu’il était alors, pour voir comment la restauration s’est terminée.",
       signInAction: "Se connecter",
       notBack:
-        "Novogent n’est pas encore revenu. Rechargez cette page dans quelques minutes. S’il ne revient pas, démarrez-le sur l’ordinateur du serveur.",
+        "Novogent n’est pas encore revenu. Rechargez cette page dans quelques minutes. S’il ne revient pas, démarrez Novogent, ou le conteneur où il fonctionne, sur l’ordinateur du serveur.",
       problems: {
         notInstalled: "Ce serveur n’a aucune installation à restaurer.",
         noService:
@@ -360,6 +382,10 @@ export const settings: Translated = {
         wrongKey: "Cette clé de récupération n’ouvre pas la sauvegarde.",
         notABackup:
           "Novogent n’a pas pu vérifier cette sauvegarde. Choisissez-en une autre, complète.",
+        otherVersion:
+          "Une autre version de Novogent ou d’Hermes a fait cette sauvegarde, rien n’a donc été modifié. Restaurez-la avec la version qui l’a faite, puis mettez à jour.",
+        otherAccess:
+          "Les comptes ou les autorisations d’ici ont changé depuis cette sauvegarde, ou elle vient d’un autre espace de travail, rien n’a donc été modifié. Restaurez-la dans un nouveau Novogent vide, avant qu’un compte y soit créé.",
         undoPoint: "L’état actuel n’a pas pu être sauvegardé au préalable : rien n’a été restauré.",
         hermesRefused:
           "Hermes a refusé la sauvegarde et n’a rien restauré. Votre Novogent n’a pas changé.",
@@ -407,7 +433,7 @@ export const settings: Translated = {
     moving: {
       title: "Changer d’ordinateur",
       steps:
-        "Faites une sauvegarde complète et éteignez l’ancien serveur, pour que les Bots ne fonctionnent qu’à un seul endroit. Installez Novogent sur le nouvel ordinateur. Dans Paramètres, ouvrez Sauvegardes, puis importez le fichier ou choisissez son dossier ou son stockage. Restaurez-le avec votre clé de récupération.",
+        "Faites une sauvegarde complète et éteignez l’ancien serveur, pour que les Bots ne fonctionnent qu’à un seul endroit. Installez la même version de Novogent sur le nouvel ordinateur. Avant qu’un compte y soit créé, exécutez novogent restore avec le fichier de la sauvegarde et votre clé de récupération.",
     },
   },
   remoteAccess: {
@@ -578,6 +604,44 @@ export const settings: Translated = {
       low: "Faible",
       unknown: "Non évaluée",
     },
+  },
+  problems: {
+    what: {
+      value: "Le paramètre « {{setting}} » a une valeur qu’Hermes ne peut pas utiliser : {{now}}.",
+      hidden: "Le paramètre « {{setting}} » a une valeur qu’Hermes ne peut pas utiliser.",
+      timezone:
+        "Le fuseau horaire de ce Bot, « {{now}} », n’existe pas, son horloge et ses routines utilisent donc l’heure du serveur.",
+      list: "Le paramètre « {{setting}} » contient une liste sous forme de texte, Hermes l’ignore donc : {{now}}",
+      misplaced: "Le paramètre « {{setting}} » est à un endroit qu’Hermes ne lit pas.",
+      twice: "Le paramètre « {{setting}} » figure deux fois, et Hermes n’en lit qu’un.",
+      differs:
+        "Le paramètre « {{setting}} » a deux valeurs différentes : {{next}}, utilisée par le modèle de ce Bot, et {{now}}, qu’Hermes ne lit pas.",
+      servers: "La liste des serveurs de modèles que ce Bot peut utiliser contient une erreur.",
+      backup:
+        "Le modèle de secours de ce Bot est mal configuré, il pourrait ne pas prendre le relais quand le modèle principal échoue.",
+      unreadable: "Impossible de lire les paramètres de ce Bot, il pourrait ne pas répondre.",
+      other: "Quelque chose dans les paramètres de ce Bot ne va pas.",
+    },
+    repair: {
+      usual: "Réparer remet la valeur d’Hermes : {{next}}.",
+      cleared: "Réparer retire cette valeur, et Hermes continue sans.",
+      timezone: "Réparer la retire, et le Bot garde le fuseau horaire du serveur.",
+      list: "Réparer transforme le texte en la liste qu’il contient, qui compte dès lors : {{next}}",
+      twice: "Réparer supprime celui qu’Hermes ne lit pas. Rien d’autre ne change.",
+    },
+    fix: "Réparer",
+    fixFor: "Réparer ce paramètre du Bot {{name}}",
+    fixed: "Paramètre réparé pour {{name}}",
+    stays: "Hermes trouve toujours ce problème dans les paramètres du Bot {{name}}",
+    fixFailed: "Impossible de le réparer. Réessayez.",
+    undoFailed: "Impossible de rétablir l’ancienne valeur. Réessayez.",
+    ask: "Laisser un Bot réparer",
+    askFor: "Laisser un Bot réparer ce paramètre du Bot {{name}}",
+    mainOut:
+      "Impossible de solliciter le Bot principal {{bot}} pour le moment. Réparez la connexion du serveur à Hermes, puis réessayez.",
+    details: "Détails",
+    message:
+      "Hermes trouve un problème dans les paramètres du Bot {{name}}. Répare-le, s’il te plaît : regarde d’abord le paramètre, modifie-le avec l’action sur les paramètres pour que je puisse l’annuler, puis vérifie que le problème a disparu. Si tu ne peux pas le modifier, ou si deux valeurs diffèrent et que tu ne sais pas laquelle est la bonne, ne change rien et dis-moi simplement quoi faire. Voici ce que dit Hermes :",
   },
   logs: {
     title: "Journaux",
@@ -785,7 +849,7 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Ce Novogent fonctionne à partir d’une image Docker. Pour obtenir les nouvelles versions, mettez l’image à jour là où vous l’hébergez.",
+        "Ce Novogent fonctionne à partir d’une image Docker. Avant de le mettre à jour, faites une sauvegarde et téléchargez-la ou copiez-la vers un stockage S3. Mettez ensuite l’image à jour là où vous l’hébergez.",
       noService:
         "Ce serveur n’a pas de service en arrière-plan et ne peut donc pas redémarrer tout seul. Pour obtenir les nouvelles versions, exécutez novogent update sur le serveur.",
       development:
@@ -793,6 +857,7 @@ export const settings: Translated = {
       workspace:
         "Le premier espace de travail de ce serveur gère les mises à jour pour tous les autres. Ouvrez ses paramètres pour les voir.",
     },
+    backUpFirst: "Aller aux Sauvegardes",
     notes: "Ce qui change",
     install: "Installer maintenant",
     postpone: "Reporter d’un jour",
@@ -835,7 +900,7 @@ export const settings: Translated = {
           "Un autre Novogent sur cet ordinateur utilise la même installation d’Hermes : cette version ne s’installe donc pas toute seule. Installez-la dans Paramètres > Serveur au moment qui vous convient.",
         off: "L’installation automatique est désactivée. Installez cette version dans Paramètres > Serveur.",
         container:
-          "Ce Novogent fonctionne à partir d’une image Docker. Mettez l’image à jour là où vous l’hébergez.",
+          "Ce Novogent fonctionne à partir d’une image Docker. Faites d’abord une sauvegarde dans Paramètres, Sauvegardes, et téléchargez-la. Mettez ensuite l’image à jour là où vous l’hébergez.",
         noService: "Pour installer cette version, exécutez novogent update sur le serveur.",
       },
       doneTitle: "Novogent {{version}} est installé",
@@ -929,6 +994,62 @@ export const settings: Translated = {
     done: "Compris",
     open: "Ouvrir",
     notes: {
+      quietTopics: {
+        title: "Les sujets calmes se rangent tout seuls",
+        body: "Un sujet où personne n’a écrit depuis 30 jours va dans les archives. Les sujets épinglés et ceux avec un travail en cours restent. Écrivez dans un sujet archivé et il revient.",
+      },
+      botMail: {
+        title: "Transférer des e-mails à un Bot",
+        body: "Un propriétaire connecte une boîte mail à un Bot sur la page du Bot. Transférez-lui ensuite ce sur quoi il doit travailler. Confirmez une fois les adresses depuis lesquelles vous écrivez.",
+      },
+      meetingNotes: {
+        title: "Laisser un Bot prendre les notes d’un appel",
+        body: "Envoyez un Bot à un appel Google Meet depuis sa page. Ensuite, lisez le résumé et les décisions, et mettez des tâches sur le tableau.",
+      },
+      fileVersions: {
+        title: "Revenir à un fichier antérieur",
+        body: "Quand un Bot remet de nouveau un fichier, les versions précédentes restent. Ouvrez le fichier pour les comparer ou en rétablir une.",
+      },
+      mailStyle: {
+        title: "Les Bots peuvent écrire des e-mails comme vous",
+        body: "Choisissez des e-mails que vous avez envoyés, et vos Bots apprennent comment vous saluez, répondez et concluez. Vous décidez ce qu’ils en gardent.",
+      },
+      nameThings: {
+        title: "Désigner un sujet, une tâche ou un fichier avec @",
+        body: "Tapez @ dans la discussion d’un Bot et choisissez ce que vous voulez dire. Le Bot lit alors exactement cet élément.",
+      },
+      decideAlone: {
+        title: "Choisissez jusqu’où les Bots décident seuls",
+        body: "Réglez Guidé, Standard ou Indépendant pour toute l’entreprise, une équipe ou un Bot. Les messages qu’un Bot guidé adresse à l’extérieur vous attendent en brouillons.",
+      },
+      sendsOutside: {
+        title: "Les Bots envoient désormais à l’extérieur",
+        body: "Quand une personne de l’entreprise est derrière le travail, le message d’un Bot part et est consigné dans Décisions. Un travail lancé par un message venu de l’extérieur attend toujours en brouillon. Un propriétaire peut retenir tous les messages dans les règles d’autonomie.",
+      },
+      peopleRights: {
+        title: "Donnez à chacun exactement ce qu’il lui faut",
+        body: "Les propriétaires accèdent à tous les Bots, mais pas aux conversations privées des autres. Un membre peut recevoir, séparément, le droit de créer des Bots, d’utiliser le dossier de travail, de fixer des budgets ou d’inviter des personnes.",
+      },
+      freshData: {
+        title: "Les données anciennes ne passent plus inaperçues",
+        body: "Listez les données dont dépend votre entreprise, le Bot qui les tient à jour et l’âge qu’elles peuvent atteindre. Quand elles deviennent trop anciennes, ce Bot reçoit une tâche pour les actualiser.",
+      },
+      routineChecked: {
+        title: "Un Bot peut vérifier les résultats d’une routine",
+        body: "Choisissez un Bot qui lit chaque résultat d’une routine et demande des corrections. Après deux corrections, une personne décide. Une routine qui échoue est confiée au Bot au-dessus.",
+      },
+      signInCode: {
+        title: "Un code après votre mot de passe",
+        body: "Ajoutez une appli d’authentification dans Connexion et sécurité. La connexion avec votre mot de passe demande ensuite aussi son code.",
+      },
+      ownLayout: {
+        title: "Organisez la discussion à votre façon",
+        body: "Masquez les deux barres latérales, épinglez des discussions en haut de la liste et choisissez la largeur des messages. Vos autres appareils suivent.",
+      },
+      menuBarPanel: {
+        title: "Vos Bots dans la barre des menus du Mac",
+        body: "L’icône de l’appli de bureau dans la barre des menus ouvre un panneau avec vos espaces de travail, leurs Bots et une discussion rapide.",
+      },
       makingBot: {
         title: "Suivez la préparation d’un nouveau Bot",
         body: "Pendant qu’Hermes configure un nouveau Bot, sa page affiche chaque étape une fois terminée. Vous pouvez partir : le Bot sera créé quand même.",

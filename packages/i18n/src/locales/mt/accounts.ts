@@ -11,7 +11,7 @@ export const accounts: Translated = {
   defaultTitle: "Mudell default",
   defaultNone: "Għad m’hemm xejn",
   defaultFooter:
-    "Dan hu l-mudell ta’ {{name}}. Jibdew bih ukoll il-Bots il-ġodda fuq dan il-kompjuter. Il-mudell ta’ kull Bot tista’ tibdlu fil-paġna tiegħu.",
+    "Dan hu l-mudell ta’ {{name}}. Jibdew bih ukoll il-Bots il-ġodda fuq dan il-kompjuter, u jużah kull Bot li m’għandux mudell tiegħu jew tat-tim tiegħu. Il-mudell ta’ kull Bot tista’ tibdlu fil-paġna tiegħu.",
   pickTitle: "Mudell default",
   cancel: "Ikkanċella",
   saved: "Il-mudell default issa hu {{model}}",
@@ -39,6 +39,8 @@ export const accounts: Translated = {
     action: "Erġa’ idħol",
     row: "Id-dħul ta’ {{account}} skada",
     rowAnonymous: "Id-dħul skada",
+    until: "Id-dħul jiskadi: {{date}}",
+    soon: "Dan id-dħul jiskadi: {{date}}. Erġa’ idħol qabel, biex l-ebda Bot ma jkollu jieqaf.",
     card: "Id-dħul f’dan is-servizz skada: {{service}}. Il-Bot {{name}} ma jistax jużah sakemm xi ħadd jerġa’ jidħol.",
     sheet:
       "Id-dħul ta’ {{account}} skada. Il-Bots ma jistgħux jużaw {{name}} sakemm xi ħadd jerġa’ jidħol.",

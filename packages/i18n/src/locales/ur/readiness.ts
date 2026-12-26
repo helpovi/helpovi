@@ -13,7 +13,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} کام باقی ہیں",
   onboarding: {
     title: "{{main}} کے ساتھ سیٹ اپ",
-    footer: "{{main}} کے ساتھ کام کرتے ہوئے مرحلے ایک ایک کر کے سامنے آئیں گے۔",
+    footer: "{{main}} ہر مرحلہ تب سامنے لاتا ہے جب اس کا وقت ہو، آپ کے ساتھ کام کرتے ہوئے۔",
     steps: {
       preferences: "بوٹس آپ کے لیے کیسے کام کریں",
       firstWork: "پہلا اصل کام",
@@ -28,8 +28,7 @@ export const readiness: Translated = {
     continue: "چیٹ میں جاری رکھیں",
     start: "چیٹ میں سیٹ اپ شروع کریں",
     again: "سیٹ اپ دوبارہ شروع کریں",
-    startLine:
-      "پہلے {{main}} سے آپ کے لیے موزوں سیٹنگز کی تجویز ملے گی، پھر باقی مرحلے ایک ایک کر کے ہوں گے۔",
+    startLine: "{{main}} آپ کے لیے ایک کام سے شروع کرتا ہے اور باقی تب لاتا ہے جب ضرورت ہو۔",
     draft: "آئیں، Novogent کا سیٹ اپ آگے بڑھائیں۔",
     failed: "سیٹ اپ میں کوئی تبدیلی نہیں ہوئی۔ دوبارہ کوشش کریں۔",
   },
@@ -77,6 +76,7 @@ export const readiness: Translated = {
     toolsWaiting_one: "{{count}} ٹول آن ہے لیکن اس کا سیٹ اپ باقی ہے۔",
     toolsWaiting_other: "{{count}} ٹولز آن ہیں لیکن ان کا سیٹ اپ باقی ہے۔",
     memoryOn: "ہر بوٹ کے لیے آن ہے۔",
+    memorySilent: "آن ہے، لیکن جواب نہیں دیتی۔ بوٹس اس کے بغیر کام کرتے ہیں۔",
     memoryHere: "آف ہے۔ یہ سرور اسے Docker میں چلا سکتا ہے۔",
     memoryDocker:
       "آف ہے۔ یہاں Docker نہیں چل رہا، اس لیے اسے کسی اور جگہ چلنے والی یادداشت کی سروس سے کنیکٹ کرنا ہو گا۔",
@@ -93,6 +93,7 @@ export const readiness: Translated = {
     backupsNotYet: "آن ہے۔ ابھی کوئی بیک اپ نہیں لیا گیا۔",
     backupsFailed: "پچھلا بیک اپ ناکام رہا۔",
     backupsOnlyHere: "ساری کاپیاں اسی کمپیوٹر پر ہیں۔",
+    backupsSameVolume: "ہر کاپی کنٹینر کے اپنے والیوم میں ہے اور اس کے ساتھ ہی ضائع ہو جاتی ہے۔",
     backupsCopyFailed: "پچھلی بار اس کمپیوٹر سے باہر کاپی نہیں بن سکی۔",
     backupsUnavailable: "اس سرور پر بیک اپ نہیں رکھے جاتے۔",
     phoneReady_one: "ایک مالک کو {{count}} ڈیوائس پر اطلاعات ملتی ہیں۔",
@@ -103,6 +104,8 @@ export const readiness: Translated = {
     hermesCurrent: "سب سے نیا ورژن ہے۔",
     hermesUpdate: "نیا ورژن آ گیا ہے۔",
     hermesUpdating: "ابھی اپ ڈیٹ ہو رہا ہے۔",
+    hermesOutlived:
+      "اپ ڈیٹ ہو گیا، لیکن پرانا ورژن اب بھی چل رہا ہے۔ جب کوئی بوٹ کام نہ کرے گا تو یہ ری اسٹارٹ ہو گا۔",
     hermesUpdateElsewhere: "نیا ورژن آ گیا ہے؛ Hermes جس نظام پر چلتا ہے، اپ ڈیٹ وہی کرتا ہے۔",
     hermesUntested:
       "اس Novogent کے لیے یہی سب سے نیا ورژن ہے۔ اس سے نیا ورژن آ گیا ہے لیکن ابھی آزمایا نہیں گیا۔",

@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Mēģināt vēlreiz",
+  copyFailed: "Neizdevās nokopēt. Atlasiet un nokopējiet paši.",
   loadFailed: "Daļu lapas neizdevās ielādēt.",
+  refreshFailed: "Neizdevās atsvaidzināt. Redzamais var būt novecojis.",
+  ownerOnly: "To var atvērt tikai īpašnieks. Ja vajag, pajautājiet kādam.",
   loading: "Ielādē…",
   refreshing: "Ielādē lapu vēlreiz…",
   back: "Atpakaļ",

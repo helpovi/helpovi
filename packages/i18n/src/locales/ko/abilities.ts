@@ -262,6 +262,7 @@ export const abilities: Translated = {
     loadFailed: "지금은 도구를 불러올 수 없어요.",
     empty: "표시할 도구가 없어요.",
     needsSetup: "먼저 서비스를 설정해야 해요",
+    blocked: "이 봇의 컴퓨터에서는 아직 쓸 수 없어요",
     setUp: "설정하기",
     setUpInModels: "모델 페이지에서 설정하기",
     ownerOnly: "서버에 프로그램을 설치하기 때문에 Novogent를 설치한 사람만 켤 수 있어요.",

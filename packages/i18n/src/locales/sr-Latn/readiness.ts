@@ -15,7 +15,7 @@ export const readiness: Translated = {
   todo_other: "Treba uraditi: {{count}}",
   onboarding: {
     title: "Podešavanje sa Botom {{main}}",
-    footer: "Dok radite zajedno, {{main}} vas vodi korak po korak.",
+    footer: "{{main}} svaki korak pokreće kad za njega dođe vreme, dok radite zajedno.",
     steps: {
       preferences: "Kako Botovi rade za vas",
       firstWork: "Prvi pravi zadatak",
@@ -30,8 +30,7 @@ export const readiness: Translated = {
     continue: "Nastavi u ćaskanju",
     start: "Započni podešavanje u ćaskanju",
     again: "Ponovo započni podešavanje",
-    startLine:
-      "{{main}} prvo predlaže podešavanja koja vam odgovaraju, a zatim nastavlja korak po korak.",
+    startLine: "{{main}} počinje jednim poslom za vas, a ostalo pokreće kad za to dođe vreme.",
     draft: "Hajde da nastavimo sa podešavanjem Novogenta.",
     failed: "Promena nije sačuvana. Pokušajte ponovo.",
   },
@@ -81,6 +80,7 @@ export const readiness: Translated = {
     toolsWaiting_few: "Treba još podesiti {{count}} uključene alatke.",
     toolsWaiting_other: "Treba još podesiti {{count}} uključenih alatki.",
     memoryOn: "Uključena za sve Botove.",
+    memorySilent: "Uključena je, ali ne odgovara. Botovi nastavljaju bez nje.",
     memoryHere: "Isključena. Može da radi na ovom serveru, u Docker-u.",
     memoryDocker:
       "Isključena. Docker ovde ne radi, pa se povezuje sa uslugom za memoriju na drugom mestu.",
@@ -98,6 +98,7 @@ export const readiness: Translated = {
     backupsNotYet: "Uključene. Još nijedna nije napravljena.",
     backupsFailed: "Poslednja rezervna kopija nije uspela.",
     backupsOnlyHere: "Sve kopije ostaju na ovom računaru.",
+    backupsSameVolume: "Sve kopije su u volumenu samog kontejnera i gube se sa njim.",
     backupsCopyFailed: "Poslednja kopija van ovog računara nije uspela.",
     backupsUnavailable: "Ovaj server ne čuva rezervne kopije.",
     phoneReady_one: "Vlasnik ih dobija na {{count}} uređaju.",
@@ -109,6 +110,8 @@ export const readiness: Translated = {
     hermesCurrent: "Ažuran.",
     hermesUpdate: "Izašla je novija verzija.",
     hermesUpdating: "Upravo se ažurira.",
+    hermesOutlived:
+      "Ažuriran je, ali starija verzija još radi. Restartuje se kad nijedan Bot ne radi.",
     hermesUpdateElsewhere: "Izašla je novija verzija; ažurira se tamo gde je Hermes pokrenut.",
     hermesUntested: "Ažuran za ovaj Novogent. Izašla je novija verzija, ali još nije isprobana.",
     hermesAffects: "Zbog instalirane verzije neki delovi Novogenta ne rade.",

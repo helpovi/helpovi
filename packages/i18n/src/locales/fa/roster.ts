@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "در حال بارگذاری ربات‌ها…",
   unread: "پیام‌های جدید",
+  markUnread: "علامت‌گذاری به‌عنوان خوانده‌نشده",
+  unreadFailed: "به‌عنوان خوانده‌نشده علامت نخورد. دوباره امتحان کنید.",
+  markedUnread: "خوانده‌نشده علامت خورده",
   more: "گزینه‌های بیشتر برای {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -29,6 +32,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} دستیار مشغول کارند…",
     empty: "هنوز پیامی نیست",
     unreachable: "این ربات در دسترس نیست",
+    failed: "آخرین پاسخ تمام نشد",
+    carriesOn: "به سقف رسید، ساعت {{time}} ادامه می‌دهد",
   },
   doing: {
     web: "در حال جستجو در وب…",
@@ -56,6 +61,10 @@ export const roster: Translated = {
     groupNamed: "در حال نوشتن در گروه «{{title}}»…",
     chat: "در حال گفتگو در اپی دیگر…",
     chatOn: "در حال گفتگو در {{app}}…",
+    topic: "در حال کار در یک موضوع…",
+    topicNamed: "در حال کار در موضوع «{{title}}»…",
+    topicWaits: "در یک موضوع منتظر شماست",
+    topicWaitsNamed: "در موضوع «{{title}}» منتظر شماست",
     waitingThere: "آنجا منتظر پاسخ است",
   },
   app: {
@@ -108,6 +117,8 @@ export const roster: Translated = {
     failed: "انتخاب شما ذخیره نشد. دوباره امتحان کنید.",
   },
   menu: {
+    pin: "سنجاق کردن",
+    unpin: "برداشتن سنجاق",
     home: "باز شدن در صفحهٔ خانه",
     leaveHome: "باز نشدن در صفحهٔ خانه",
     edit: "ویرایش",
@@ -131,6 +142,8 @@ export const roster: Translated = {
     giveWork: "از سمت راست یک ربات انتخاب کنید یا کار را اینجا بنویسید تا {{name}} تقسیمش کند.",
     yours: "{{name}} چه کاری انجام دهد؟",
     writeHere: "از سمت راست ربات دیگری انتخاب کنید یا همین‌جا به {{name}} پیام بدهید.",
+    giveWorkAlone: "کار را اینجا بنویسید تا {{name}} آن را بسپارد.",
+    writeAlone: "اینجا برای {{name}} بنویسید.",
     placeholder: "کاری به {{name}} بسپارید یا سؤالی بپرسید…",
     waiting: "منتظر شما",
     openForYou: "باز کردن «برای شما»",

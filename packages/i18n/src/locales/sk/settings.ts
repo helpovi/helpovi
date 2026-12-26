@@ -33,6 +33,7 @@ export const settings: Translated = {
     backups: "Zálohy",
     memory: "Pamäť",
     server: "Server",
+    deleted: "Odstránené",
     about: "Informácie",
   },
   frame: {
@@ -103,6 +104,9 @@ export const settings: Translated = {
     lookout: "Poznámky na okraj, keď Bot pracuje",
     lookoutNote:
       "Keď pre vás Bot dokončí dlhšiu prácu, čet sa krátko skontroluje a poznámka vás môže upozorniť na jednu vec, ktorú by bola škoda prehliadnuť. Kontrola beží na modeli daného Bota.",
+    suggest: "Navrhovať moju ďalšiu správu",
+    suggestNote:
+      "Po odpovedi prázdne pole správy ukáže, čo by ste mohli chcieť ďalej. Odošle sa, len keď to odošlete sami. Každý návrh je ďalšia krátka požiadavka na vlastný model Bota a trochu stojí.",
   },
   appearance: {
     title: "Vzhľad",
@@ -118,6 +122,7 @@ export const settings: Translated = {
     larger: "Veľký text",
     largest: "Najväčší text",
     note: "Ukladá sa k účtu, takže to na každom zariadení, kde sa prihlásite, bude vyzerať rovnako.",
+    columnsNote: "Na obrazovke zostane len stránka. Vrátite ich pomocou {{keys}}",
     companyColour: "Farba pracovného priestoru",
     companyColourNote:
       "Touto farbou sa všetkým zobrazuje ikona v hornej časti ponuky. Vyberte takú, podľa ktorej svoje pracovné priestory ľahko rozoznáte.",
@@ -165,9 +170,9 @@ export const settings: Translated = {
     intro:
       "Novogent podľa vášho harmonogramu zálohuje záznamy, účty, pracovný priečinok a pamäť pracovného priestoru. Na každom pripojenom počítači zálohuje aj Boty, konverzácie a rutiny.",
     unavailable:
-      "Tento server beží bez inštalačného priečinka, takže zálohy nevytvára. Zálohujte priečinok s údajmi tam, kde server beží.",
+      "Tento server beží bez inštalačného priečinka, takže nezálohuje. Zastavte Novogent a sami skopírujte jeho dátový priečinok.",
     unavailableRestore:
-      "Ak sa chcete vrátiť k staršiemu stavu, zastavte kontajner, obnovte jeho dátový zväzok zo zálohy platformy, na ktorej beží (Docker, Coolify), a znova ho spustite.",
+      "Ak sa chcete vrátiť k staršiemu stavu, zastavte Novogent, vráťte dátový priečinok z vlastnej kópie a spustite ho znova.",
     off: {
       title: "Zálohujte pracovný priestor pravidelne",
       body: "Každá záloha sa zašifruje kľúčom na obnovenie, ktorý máte iba vy. Bez neho zálohu nikto neotvorí, ani Novogent.",
@@ -211,6 +216,8 @@ export const settings: Translated = {
       off: "Zálohy zatiaľ nemajú kľúč na obnovenie.",
       notInstalled: "Tento server nevytvára zálohy.",
       busy: "Práve prebieha iné zálohovanie alebo obnovenie. Keď skončí, skúste to znova.",
+      changed:
+        "Boty pracovali, kým sa zálohovalo, preto sa záloha neuchovala. Skúste to znova, keď skončia.",
       hermes: "Hermes sa nedokázal zálohovať. Skontrolujte, či beží, a skúste to znova.",
       database: "Záznamy Novogentu sa nepodarilo prečítať.",
       archive: "Zálohu sa nepodarilo zapísať. Skontrolujte voľné miesto na disku servera.",
@@ -221,6 +228,18 @@ export const settings: Translated = {
       "V poslednej zálohe chýba databáza pamäti, lebo jej služba nebežala. Stav nájdete v časti Nastavenia > Pamäť.",
     missingHermesFiles:
       "Hermes do poslednej zálohy nezahrnul niekoľko súborov. Všetko ostatné v nej je.",
+    missingMemoryElsewhere:
+      "Pamäť beží ako samostatná služba, ktorú Novogent odtiaľto nevie zálohovať, preto jej databáza v zálohe nie je. Zálohujte ju tam, kde beží. Obnovenie ju nechá tak.",
+    sameVolume:
+      "Novogent beží v kontajneri a tieto zálohy sú v tom istom zväzku ako pracovný priestor. Ak o zväzok prídete, prídete aj o ne. Nižšie nastavte Kopírovanie do úložiska S3 alebo si zálohu stiahnite a uchovajte inde.",
+    leftOut: {
+      title: "V zálohe nie je",
+      signIns:
+        "Prihlásenia Botov na stránkach v ich prehliadači. Po obnovení ich treba znova prihlásiť.",
+      downloads:
+        "To, čo si nástroje Botov vedia znova stiahnuť, napríklad miestne modely, programy a vyrovnávacie pamäte. Prvé použitie po obnovení trvá dlhšie.",
+      memory: "Databáza pamäťovej služby, ktorú Novogent nespúšťa sám.",
+    },
     folderFailed: "Poslednú zálohu sa nepodarilo skopírovať do priečinka.",
     s3Failed: "Poslednú zálohu sa nepodarilo nahrať do úložiska.",
     kept: {
@@ -313,6 +332,8 @@ export const settings: Translated = {
         "Na každom spárovanom počítači otvorte aplikáciu Novogent pre počítač. Použite archív daného počítača z obnovenej zálohy a nový párovací kód z pracovného priestoru.",
       start: "Obnoviť zo zálohy",
       startHint: "Zo servera, z priečinka, z úložiska alebo zo súboru v tomto zariadení",
+      container:
+        "Novogent tu beží v kontajneri. Obnovenie kontajner zastaví a vloží zálohu na miesto, keď sa znova spustí. Docker a Coolify ho spustia samy, ak nie je vypnutá jeho politika reštartu. Vtedy ho spustite sami.",
       noService: {
         title: "Tento server sa nedokáže sám reštartovať",
         body: "Pri obnovovaní zálohy sa Novogent zastaví a tu ho žiadna služba znova nespustí. Na počítači servera spustite príkaz novogent restore so súborom zálohy.",
@@ -344,7 +365,7 @@ export const settings: Translated = {
         "Novogent znova beží, s účtami zo zálohy. Prihláste sa údajmi, ktoré platili v čase zálohy, a uvidíte, ako obnovenie dopadlo.",
       signInAction: "Prihlásiť sa",
       notBack:
-        "Novogent ešte nenabehol. O pár minút načítajte túto stránku znova. Ak nenabehne ani potom, spustite ho na počítači servera.",
+        "Novogent sa ešte nevrátil. O pár minút načítajte túto stránku znova. Ak sa nevráti, spustite na počítači servera Novogent alebo kontajner, v ktorom beží.",
       problems: {
         notInstalled: "Na tomto serveri nie je inštalácia, ktorá by sa dala obnoviť.",
         noService:
@@ -356,6 +377,10 @@ export const settings: Translated = {
           "Zálohu sa nepodarilo stiahnuť z úložiska. Skontrolujte časť „Kopírovať do úložiska S3“ a skúste to znova.",
         wrongKey: "Tento kľúč na obnovenie zálohu neotvorí.",
         notABackup: "Novogent nedokázal túto zálohu overiť. Vyberte inú úplnú zálohu.",
+        otherVersion:
+          "Túto zálohu vytvorila iná verzia Novogentu alebo Hermesu, preto sa nič nezmenilo. Obnovte ju tou verziou, ktorá ju vytvorila, a až potom aktualizujte.",
+        otherAccess:
+          "Účty alebo oprávnenia sa tu od tejto zálohy zmenili alebo je záloha z iného pracovného priestoru, preto sa nič nezmenilo. Obnovte ju do nového, prázdneho Novogentu skôr, ako tam niekto vytvorí účet.",
         undoPoint: "Súčasný stav sa nepodarilo najprv zálohovať, preto sa nič neobnovilo.",
         hermesRefused: "Hermes zálohu odmietol a nič neobnovil. Tento Novogent sa nezmenil.",
         failed: "Obnovenie sa zastavilo skôr, než skončilo.",
@@ -401,7 +426,7 @@ export const settings: Translated = {
     moving: {
       title: "Presun na iný počítač",
       steps:
-        "Vytvorte úplnú zálohu a starý server vypnite, aby Boty nebežali na dvoch miestach. Na novom počítači nainštalujte Novogent. V nastaveniach otvorte „Zálohy“ a nahrajte súbor alebo vyberte jeho priečinok či úložisko. Zálohu obnovte svojím kľúčom na obnovenie.",
+        "Urobte úplnú zálohu a starý server vypnite, aby Boty bežali len na jednom mieste. Na nový počítač nainštalujte tú istú verziu Novogentu. Skôr ako tam niekto vytvorí účet, spustite novogent restore so súborom zálohy a kľúčom na obnovenie.",
     },
   },
   remoteAccess: {
@@ -572,6 +597,44 @@ export const settings: Translated = {
       low: "Nízka",
       unknown: "Bez hodnotenia",
     },
+  },
+  problems: {
+    what: {
+      value: "Nastavenie „{{setting}}“ má hodnotu, ktorú Hermes nevie použiť: {{now}}.",
+      hidden: "Nastavenie „{{setting}}“ má hodnotu, ktorú Hermes nevie použiť.",
+      timezone:
+        "Časové pásmo tohto Bota, „{{now}}“, neexistuje, preto jeho hodiny a rutiny používajú čas servera.",
+      list: "Nastavenie „{{setting}}“ obsahuje zoznam ako obyčajný text, preto ho Hermes ignoruje: {{now}}",
+      misplaced: "Nastavenie „{{setting}}“ je tam, kde ho Hermes nečíta.",
+      twice: "Nastavenie „{{setting}}“ je tam dvakrát a Hermes číta len jedno z nich.",
+      differs:
+        "Nastavenie „{{setting}}“ má dve rôzne hodnoty: {{next}}, ktorú používa model tohto Bota, a {{now}}, ktorú Hermes nečíta.",
+      servers: "V zozname modelových serverov, ktoré môže tento Bot používať, je chyba.",
+      backup:
+        "Záložný model tohto Bota nie je správne nastavený, preto nemusí zaskočiť, keď zlyhá hlavný model.",
+      unreadable: "Nastavenia tohto Bota sa nedajú prečítať, preto nemusí odpovedať.",
+      other: "V nastaveniach tohto Bota niečo nie je v poriadku.",
+    },
+    repair: {
+      usual: "Opraviť vráti vlastnú hodnotu Hermesu: {{next}}.",
+      cleared: "Opraviť túto hodnotu odstráni a Hermes bude pokračovať bez nej.",
+      timezone: "Opraviť ju odstráni a Bot si nechá časové pásmo servera.",
+      list: "Opraviť zmení text na zoznam, ktorý obsahuje, a odvtedy platí: {{next}}",
+      twice: "Opraviť odstráni to, ktoré Hermes nečíta. Nič iné sa nezmení.",
+    },
+    fix: "Opraviť",
+    fixFor: "Opraviť toto nastavenie Bota {{name}}",
+    fixed: "Nastavenie Bota {{name}} je opravené",
+    stays: "Hermes tento problém v nastaveniach Bota {{name}} stále nachádza",
+    fixFailed: "Nepodarilo sa opraviť. Skúste to znova.",
+    undoFailed: "Starú hodnotu sa nepodarilo vrátiť. Skúste to znova.",
+    ask: "Nechať to opraviť Bota",
+    askFor: "Nechať Bota opraviť toto nastavenie Bota {{name}}",
+    mainOut:
+      "Hlavný Bot {{bot}} sa teraz nedá požiadať. Opravte spojenie servera s Hermesom a skúste to znova.",
+    details: "Podrobnosti",
+    message:
+      "Hermes našiel problém v nastaveniach Bota {{name}}. Oprav ho, prosím: najprv si pozri nastavenie, zmeň ho akciou nastavenia, aby som to mohol vrátiť, a potom skontroluj, že problém zmizol. Ak ho nesmieš zmeniť alebo sa dve hodnoty líšia a nevieš, ktorá je správna, nič nemeň a jednoducho mi povedz, čo mám urobiť. Toto hovorí Hermes:",
   },
   logs: {
     title: "Logy",
@@ -777,13 +840,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Tento Novogent beží z obrazu Dockera. Nové verzie dostanete, keď obraz aktualizujete tam, kde ho prevádzkujete.",
+        "Tento Novogent beží z obrazu Dockera. Pred aktualizáciou urobte zálohu a stiahnite ju alebo ju skopírujte do úložiska S3. Potom aktualizujte obraz tam, kde ho prevádzkujete.",
       noService:
         "Tento server nebeží ako služba na pozadí, preto sa nedokáže sám reštartovať. Nové verzie nainštalujete na serveri príkazom novogent update.",
       development: "Toto je vývojová kópia. Nové verzie dostáva spolu s kódom.",
       workspace:
         "O aktualizácie všetkých pracovných priestorov na tomto serveri sa stará prvý z nich. Nájdete ich v jeho nastaveniach.",
     },
+    backUpFirst: "Prejsť na Zálohy",
     notes: "Čo sa zmení",
     install: "Nainštalovať teraz",
     postpone: "Odložiť o deň",
@@ -825,7 +889,7 @@ export const settings: Translated = {
           "Ten istý Hermes používa na tomto počítači aj iný Novogent, preto sa aktualizácia nenainštaluje sama. Vyberte si vhodný čas a nainštalujte ju v časti Nastavenia > Server.",
         off: "Automatická inštalácia je vypnutá. Aktualizáciu nainštalujte v časti Nastavenia > Server.",
         container:
-          "Tento Novogent beží z obrazu Dockera. Aktualizujte obraz tam, kde ho prevádzkujete.",
+          "Tento Novogent beží z obrazu Dockera. Najprv v Nastavenia > Zálohy urobte zálohu a stiahnite ju. Potom aktualizujte obraz tam, kde ho prevádzkujete.",
         noService: "Nainštalujete ho na serveri príkazom novogent update.",
       },
       doneTitle: "Novogent {{version}} je nainštalovaný",
@@ -918,6 +982,62 @@ export const settings: Translated = {
     done: "Rozumiem",
     open: "Otvoriť",
     notes: {
+      quietTopics: {
+        title: "Tiché témy sa samy odkladajú",
+        body: "Téma, do ktorej 30 dní nikto nepísal, sa presunie do archívu. Pripnuté témy a tie s otvorenou prácou zostávajú. Keď do archivovanej napíšete, vráti sa.",
+      },
+      botMail: {
+        title: "Preposielajte poštu Botovi",
+        body: "Vlastník pripojí Botovi schránku na jeho stránke. Potom mu preposielajte to, s čím má pracovať. Adresy, z ktorých píšete, raz potvrďte.",
+      },
+      meetingNotes: {
+        title: "Nechajte Bota zapisovať v hovore",
+        body: "Pošlite Bota do hovoru v Google Meet z jeho stránky. Potom si prečítate zhrnutie a rozhodnutia a úlohy dáte na nástenku.",
+      },
+      fileVersions: {
+        title: "Vráťte sa k skoršiemu súboru",
+        body: "Keď Bot súbor odovzdá znova, skoršie verzie zostávajú. Otvorte súbor a porovnajte ich alebo niektorú vráťte.",
+      },
+      mailStyle: {
+        title: "Boty vedia písať poštu ako vy",
+        body: "Vyberte e-maily, ktoré ste poslali, a Boty sa naučia, ako zdravíte, odpovedáte a končíte. Vy rozhodnete, čo si z toho ponechajú.",
+      },
+      nameThings: {
+        title: "Ukážte na tému, úlohu alebo súbor cez @",
+        body: "V čete Bota napíšte @ a vyberte, čo myslíte. Bot potom prečíta presne to.",
+      },
+      decideAlone: {
+        title: "Vyberte, ako ďaleko Boty rozhodujú samy",
+        body: "Pre celú firmu, tím alebo jedného Bota nastavte Vedený, Štandardný alebo Samostatný. Správy vedeného Bota ľuďom zvonku čakajú na vás ako koncepty.",
+      },
+      sendsOutside: {
+        title: "Boty teraz posielajú správy ľuďom zvonku",
+        body: "Ak za prácou stojí niekto z firmy, správa Bota odíde a zapíše sa do Rozhodnutí. Práca, ktorú začala správa zvonku, stále čaká ako koncept. Vlastník môže v Zásadách fungovania zadržať všetky správy.",
+      },
+      peopleRights: {
+        title: "Dajte ľuďom presne to, čo potrebujú",
+        body: "Vlastníci sa dostanú ku každému Botovi, ale nie k cudzím súkromným konverzáciám. Členovi možno osobitne povoliť vytvárať Boty, používať pracovný priečinok, nastavovať rozpočty alebo pozývať ľudí.",
+      },
+      freshData: {
+        title: "Staré údaje už neujdú pozornosti",
+        body: "Zapíšte údaje, na ktorých firma stojí, Bota, ktorý ich udržiava, a akého staré môžu byť. Keď zostarnú priveľmi, ten Bot dostane úlohu ich obnoviť.",
+      },
+      routineChecked: {
+        title: "Výsledky rutiny môže kontrolovať Bot",
+        body: "Vyberte Bota, ktorý číta každý výsledok rutiny a žiada opravy. Po dvoch opravách rozhodne človek. Rutina, ktorá zlyhá, prejde na Bota o úroveň vyššie.",
+      },
+      signInCode: {
+        title: "Kód po hesle",
+        body: "V časti Prihlásenie a zabezpečenie pridajte overovaciu aplikáciu. Pri prihlásení heslom si potom vyžiada aj jej kód.",
+      },
+      ownLayout: {
+        title: "Usporiadajte si čet po svojom",
+        body: "Skryte oba bočné panely, pripnite čety navrch zoznamu a vyberte šírku správ. Ostatné zariadenia sa prispôsobia.",
+      },
+      menuBarPanel: {
+        title: "Boty na lište Macu",
+        body: "Ikona aplikácie pre počítač na lište ponúk otvorí panel s vašimi pracovnými priestormi, ich Botmi a rýchlym četom.",
+      },
       makingBot: {
         title: "Sledujte, ako sa nový Bot pripravuje",
         body: "Kým Hermes nastavuje nového Bota, jeho stránka ukazuje každý dokončený krok. Môžete z nej aj odísť, Bot sa vytvorí tak či tak.",

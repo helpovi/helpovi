@@ -6,6 +6,25 @@ export const models: Translated = {
   routineDescription:
     "Modelis, kuriuo vykdoma ši rutina. Kol nepasirinkote, naudojamas tas pats, kurį naudoja {{name}}.",
   botsOwn: "Tas pats, kurį naudoja {{name}}",
+  follow: {
+    same: "Toks pat kaip {{name}} ({{model}})",
+    workspace: "darbo erdvė",
+    itsTeam: "jo komanda",
+    line: "Naudoja tą patį modelį kaip {{name}}",
+    own: "Turi savo modelį",
+  },
+  team: {
+    title: "Komandos modelis",
+    hint: "Jį naudoja savo modelio neturintys komandos Botai.",
+    unread: "Nepavyko perskaityti modelio",
+    saved: "Boto {{name}} komanda naudos {{model}}.",
+    savedInherit: "Boto {{name}} komanda vėl naudoja aukščiau esantį modelį.",
+    kept_one: "{{names}} šio modelio naudoti negali ir lieka prie savo.",
+    kept_few: "{{names}} šio modelio naudoti negali ir lieka prie savo.",
+    kept_many: "{{names}} šio modelio naudoti negali ir lieka prie savo.",
+    kept_other: "{{names}} šio modelio naudoti negali ir lieka prie savo.",
+    nobody: "Nė vienas šios komandos Botas negali naudoti šio modelio.",
+  },
   search: "Ieškoti modelių",
   pinned: "Prisegti modeliai",
   pin: "Prisegti {{model}}",
@@ -57,5 +76,11 @@ export const models: Translated = {
     note: "Jei pagalbininkams parinktas atskiras modelis ir jis negali atsakyti, atsarginis modelis nenaudojamas.",
     saved: "Nauji pagalbininkai naudos {{model}}",
     savedOwn: "Nauji pagalbininkai naudos paties Boto modelį",
+    carryOn: "Tęsti savarankiškai",
+    carryOnHint:
+      "Pagalbininkas, kurį nutraukė naudojimo limitas ar paleidimas iš naujo, tęsia nuo ten, kur sustojo, daugiausia du kartus ir per šešias valandas. Tai naudoja daugiau Boto biudžeto, kai niekas nestebi. Jūsų sustabdytas lieka sustabdytas.",
+    needsBudget:
+      "Boto {{name}} pagalbininkai galės tęsti savarankiškai, kai biudžetas apribos jo išlaidas.",
+    setBudget: "Pirma nustatyti biudžetą",
   },
 };

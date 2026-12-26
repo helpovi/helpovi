@@ -55,6 +55,11 @@ export const apps: Translated = {
     title: "Ẹ̀yà",
     pick: "Ẹ̀yà {{app}}",
     newest: "Tuntun jù lọ, {{when}}",
+    newer:
+      "Ẹ̀yà tuntun ti ṣe tán. Ojú ìwé yìí kò fi nǹkan pamọ́ mọ́, ohun tí o kọ sì máa lọ tí tuntun bá ṣí. Ṣàdàkọ rẹ̀ ná tí o bá nílò rẹ̀.",
+    openNewer: "Ṣí ẹ̀yà tuntun",
+    changed: "{{app}} ní ẹ̀yà tuntun.",
+    undo: "Dá padà",
     earlier: "Ẹ̀yà tó ṣáájú nìyí. Ó ń fi àkọsílẹ̀ òní hàn, kò sì ní yí nǹkan kan padà.",
     restore: "Padà sí ẹ̀yà yìí",
     showNewest: "Fi èyí tó tuntun jù hàn",
@@ -127,6 +132,7 @@ export const apps: Translated = {
     noBackend: "Kò sí",
   },
   problems: {
+    loadError: "Ìṣòro tó wáyé nínú áàpù náà kò ṣeé ṣí.",
     title: "Ìṣòro tó wáyé",
     none: "Kò sí ìṣòro kankan nínú ẹ̀yà yìí.",
     error_other: "Ojú ìwé náà kùnà ní ìgbà {{count}}, ti ìkẹyìn {{when}}",

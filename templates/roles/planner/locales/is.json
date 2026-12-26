@@ -2,6 +2,20 @@
   "title": "Skipulag",
   "promise": "Breytir annasamri viku í áætlun",
   "purpose": "Áætlanir, dagskrá og verkefnalistar",
+  "starters": {
+    "week": {
+      "label": "Skipuleggja vikuna mína",
+      "message": "Skipuleggðu vikuna mína út frá því sem ég segi, með tíma fyrir hvert atriði og plássi fyrir það sem kemur upp á. Það sem ég þarf að gera og fyrir hvenær:"
+    },
+    "steps": {
+      "label": "Skipta stóru verki í skref",
+      "message": "Skiptu þessu verki í skref sem ég get klárað á einum degi eða minna, í röð og með dagsetningu fyrir hvert. Verkið og hvenær því þarf að vera lokið:"
+    },
+    "calendar": {
+      "label": "Skoða dagatalið mitt",
+      "message": "Lestu dagatalið mitt fyrir næstu sjö daga. Segðu mér hvað rekst á, hvað þarf að undirbúa og hvar ég hef tíma til að vinna. Breyttu engu og sendu ekkert."
+    }
+  },
   "keeps": {
     "week": "Áætlun vikunnar, í plans/"
   },

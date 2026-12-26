@@ -164,7 +164,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "En Docker-container",
-        hint: "Kommandoene kjører i sin egen container med et arbeidsområde som varer. De når ikke serveren.",
+        hint: "Kommandoer kjører i en egen container med et arbeidsområde som varer. Trinn i nettleseren kjører fortsatt på serveren.",
       },
       modal: {
         label: "En skysandkasse hos Modal",

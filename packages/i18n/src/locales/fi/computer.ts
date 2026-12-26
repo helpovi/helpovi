@@ -167,7 +167,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Docker-kontti",
-        hint: "Komennot suoritetaan omassa kontissaan, jonka työtila säilyy. Palvelimeen ne eivät pääse käsiksi.",
+        hint: "Komennot suoritetaan omassa kontissaan, jonka työtila säilyy. Sen selaimen vaiheet suoritetaan silti palvelimella.",
       },
       modal: {
         label: "Modal-pilven hiekkalaatikko",

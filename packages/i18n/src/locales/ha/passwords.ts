@@ -82,6 +82,27 @@ export const passwords: Translated = {
     not_found: "An riga an cire shi.",
     failed: "An kasa ajiye shi. Ku sake gwadawa.",
   },
+  signIns: {
+    title: "Inda aka shiga",
+    note: "Shafukan intanet da {{name}} ke ciki a burauzarsa. Fita a nan ba ya ƙare shiga a wani wuri, kuma asusun zai tsaya. Don ƙare waɗannan ma, ku yi amfani da saitunan shafin intanet ɗin.",
+    empty:
+      "Babu shafukan intanet tukuna. Ɗaya zai bayyana a nan idan Bot {{name}} ya shiga da bayanan shiga da aka ajiye, ko idan kuka shiga masa a kwamfutarsa.",
+    loadError: "An kasa karanta inda Bot ya shiga.",
+    by: {
+      login: "Tun {{day}}, da bayanan shiga da aka ajiye",
+      person: "Tun {{day}}, mutum ne ya shiga a kwamfutarsa",
+    },
+    waiting: "Ba a fita ba tukuna. Za a fita kafin Bot ya sake buɗe shafi.",
+    signOut: "Fita",
+    signOutOf: "Fita daga {{site}}",
+    ask: "Ba za a iya warware fita ba. Sai Bot ya sake shiga don amfani da wannan shafin.",
+    along: "Waɗannan za su tafi tare da shi: {{sites}}.",
+    alongMore_one: "Waɗannan za su tafi tare da shi: {{sites}} da ƙarin {{count}}.",
+    alongMore_other: "Waɗannan za su tafi tare da shi: {{sites}} da ƙarin {{count}}.",
+    ended: "An fita daga {{site}}.",
+    willEnd: "Ba a fita daga {{site}} ba tukuna. Za a fita kafin Bot ya sake buɗe shafi.",
+    failed: "An kasa fita. Ku sake gwadawa.",
+  },
   keys: {
     title: "Mabuɗai",
     note: "A nan ake ajiye mabuɗan da haɗe-haɗe da sabis suka ba {{name}}, tare da waɗanda kuka ƙara don umarnansa. Novogent ba ya taɓa nuna abin da ke cikin mabuɗi.",

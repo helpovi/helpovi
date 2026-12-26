@@ -6,6 +6,26 @@ export const models: Translated = {
   routineDescription:
     "Il-mudell li bih taħseb din ir-rutina. Jekk ma tagħżilx wieħed, tuża dak ta’ {{name}}.",
   botsOwn: "L-istess bħal {{name}}",
+  follow: {
+    same: "L-istess bħal {{name}} ({{model}})",
+    workspace: "l-ispazju tax-xogħol",
+    itsTeam: "it-tim tiegħu",
+    line: "Juża l-istess mudell bħal {{name}}",
+    own: "Għandu mudell tiegħu",
+  },
+  team: {
+    title: "Il-mudell tat-tim",
+    hint: "Jużawh il-Bots tiegħu li m’għandhomx mudell tagħhom.",
+    unread: "Il-mudell ma nqarax",
+    saved: "It-tim ta’ {{name}} se juża {{model}}.",
+    savedInherit: "It-tim ta’ {{name}} reġa’ juża l-mudell tat-tim ta’ fuqu.",
+    kept_one: "Ma jistax juża dak il-mudell u jżomm tiegħu: {{names}}.",
+    kept_two: "Ma jistgħux jużaw dak il-mudell u jżommu tagħhom: {{names}}.",
+    kept_few: "Ma jistgħux jużaw dak il-mudell u jżommu tagħhom: {{names}}.",
+    kept_many: "Ma jistgħux jużaw dak il-mudell u jżommu tagħhom: {{names}}.",
+    kept_other: "Ma jistgħux jużaw dak il-mudell u jżommu tagħhom: {{names}}.",
+    nobody: "L-ebda Bot ta’ dan it-tim ma jista’ juża dak il-mudell.",
+  },
   search: "Fittex mudelli",
   pinned: "Ippinnjati",
   pin: "Ippinnja {{model}}",
@@ -58,5 +78,11 @@ export const models: Translated = {
     note: "Meta jkollhom mudell tagħhom, l-ajjutanti ma jaqilbux għal mudell ta’ riżerva jekk dan ma jkunx jista’ jwieġeb.",
     saved: "Ajjutanti ġodda se jużaw {{model}}",
     savedOwn: "Ajjutanti ġodda se jużaw il-mudell tal-Bot stess",
+    carryOn: "Ikomplu waħedhom",
+    carryOnHint:
+      "Ajjutant li waqaf minħabba limitu tal-użu jew irristartjar ikompli minn fejn waqaf, mhux iktar minn darbtejn u fi żmien sitt sigħat. Dan juża iktar mill-baġit tal-Bot waqt li ħadd ma jkun qed jara. Ajjutant li waqqaft int jibqa’ mwaqqaf.",
+    needsBudget:
+      "L-ajjutanti ta’ {{name}} jistgħu jkomplu waħedhom meta baġit jillimita kemm jonfoq il-Bot.",
+    setBudget: "L-ewwel iffissa baġit",
   },
 };

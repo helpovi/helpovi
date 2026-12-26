@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Tìm kiếm",
+      "starters": {
+        "audit": {
+          "label": "Kiểm tra trang cho tìm kiếm",
+          "message": "Kiểm tra trang này theo cách máy tìm kiếm và người đọc nhìn, và liệt kê năm thay đổi giúp ích nhiều nhất, tốt nhất xếp trước. Địa chỉ:"
+        },
+        "words": {
+          "label": "Tìm xem mọi người tìm gì",
+          "message": "Tìm xem mọi người tìm kiếm gì quanh chủ đề này, nhóm theo điều họ muốn và cho biết chúng tôi nên viết trang nào trước:"
+        },
+        "changes": {
+          "label": "Tháng này có gì thay đổi?",
+          "message": "Cho xem trang nào tăng và giảm lượt truy cập từ tìm kiếm tháng này, theo bạn vì sao và nên làm gì với từng trang."
+        }
+      },
       "when": "Khi có ba khách hàng trả phí cho việc tối ưu tìm kiếm",
       "keeps": {
         "rankings": "Thứ hạng tìm kiếm, việc tối ưu kỹ thuật và chuyển hướng của mọi khách hàng"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Bài viết, trang web và email",
+      "starters": {
+        "article": {
+          "label": "Soạn một bài viết",
+          "message": "Soạn một bài viết cho khách hàng này. Chủ đề, ai đọc và đọc xong họ nên làm gì:"
+        },
+        "email": {
+          "label": "Viết bản tin email",
+          "message": "Viết một bản tin từ các tin này, kèm ba tiêu đề để chọn:"
+        },
+        "calendar": {
+          "label": "Lên nội dung một tháng",
+          "message": "Lên kế hoạch nội dung một tháng cho khách hàng này: đăng gì, khi nào, ở đâu và vì sao. Khách hàng và điều họ muốn đạt:"
+        }
+      },
       "when": "Khi đã hứa với khách hàng hơn mười nội dung mỗi tháng",
       "keeps": {
         "calendar": "Đề bài, bản nháp và lịch nội dung"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Chiến dịch quảng cáo",
+      "starters": {
+        "campaign": {
+          "label": "Lên chiến dịch quảng cáo",
+          "message": "Lên kế hoạch chiến dịch quảng cáo với đối tượng, cách chia ngân sách và con số cho biết có hiệu quả. Khách hàng, ưu đãi và ngân sách:"
+        },
+        "texts": {
+          "label": "Viết nội dung quảng cáo",
+          "message": "Viết năm nội dung quảng cáo cho ưu đãi này, mỗi cái một lý do nhấn khác, và tuân theo giới hạn của nền tảng. Ưu đãi và nền tảng:"
+        },
+        "spend": {
+          "label": "Tiền bị phí ở đâu?",
+          "message": "Xem các chiến dịch đang chạy, chỉ ra tiền không mang lại gì ở đâu và cho biết bạn sẽ dừng hoặc chuyển gì. Chưa đổi gì cả."
+        }
+      },
       "when": "Khi chạy hơn ba tài khoản quảng cáo, hoặc chi phí quảng cáo vượt 10.000 US$ mỗi tháng",
       "keeps": {
         "campaigns": "Chiến dịch quảng cáo: ngân sách, chi tiêu và hiệu quả"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Mạng xã hội",
+      "starters": {
+        "week": {
+          "label": "Lên bài đăng một tuần",
+          "message": "Lên kế hoạch bài đăng một tuần cho khách hàng này, gồm nội dung, ảnh thể hiện gì và giờ tốt nhất cho từng bài. Khách hàng và điểm mới:"
+        },
+        "reply": {
+          "label": "Trả lời một bình luận",
+          "message": "Viết hai câu trả lời cho bình luận này, một ngắn và một thân mật hơn, theo giọng của khách hàng. Khách hàng và bình luận:"
+        },
+        "best": {
+          "label": "Bài nào hiệu quả nhất?",
+          "message": "Xem bài đăng một tháng qua: bài nào tốt nhất, chúng có điểm gì chung và nên thử gì tiếp."
+        }
+      },
       "when": "Khi ngày nào cũng đăng bài cho từ hai khách hàng trở lên",
       "keeps": {
         "posts": "Bài đăng mạng xã hội, việc duyệt bài và trả lời cộng đồng"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Màn hình và hệ thống thiết kế",
+      "starters": {
+        "screen": {
+          "label": "Thiết kế một màn hình",
+          "message": "Thiết kế màn hình này. Trước hết hỏi những gì bạn cần biết, rồi đưa bản đầu tiên. Ai dùng và họ cần làm gì:"
+        },
+        "review": {
+          "label": "Xem xét một thiết kế",
+          "message": "Xem xét thiết kế tôi đính kèm: người mới sẽ không hiểu gì, gì khó dùng và nên đổi gì trước."
+        },
+        "system": {
+          "label": "Bắt đầu hệ thống thiết kế",
+          "message": "Thiết lập phần đầu của hệ thống thiết kế cho khách hàng này: màu, chữ, khoảng cách và các điều khiển đầu tiên. Thương hiệu và mục đích:"
+        }
+      },
       "when": "Khi dự án mới nào cũng phải chờ thiết kế mới bắt đầu được",
       "keeps": {
         "screens": "Màn hình, hệ thống thiết kế và việc duyệt thiết kế"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Kiểm thử",
+      "starters": {
+        "test": {
+          "label": "Thử một trang hoặc ứng dụng",
+          "message": "Thử như một người thật đang dùng, trên điện thoại và máy tính. Liệt kê chỗ hỏng kèm các bước để thấy, nghiêm trọng nhất trước. Địa chỉ:"
+        },
+        "plan": {
+          "label": "Viết kế hoạch kiểm thử",
+          "message": "Viết kế hoạch kiểm thử ngắn cho thay đổi này: gì có thể hỏng, kiểm tra từng phần thế nào và phần nào có thể bỏ. Thay đổi:"
+        },
+        "ready": {
+          "label": "Đã sẵn sàng phát hành chưa?",
+          "message": "Xem các lỗi đang mở và lần kiểm thử gần nhất của dự án này, cho biết có phát hành được không, và nếu không thì vướng gì. Dự án:"
+        }
+      },
       "when": "Khi tuần nào cũng có bản phát hành, hoặc trong một tháng khách hàng hai lần thấy lỗi mà chúng tôi bỏ sót",
       "keeps": {
         "tests": "Các lần kiểm thử, kiểm tra trước khi phát hành và báo cáo lỗi"

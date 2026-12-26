@@ -2,6 +2,20 @@
   "title": "Badania",
   "promise": "Znajduje i sprawdza informacje za ciebie",
   "purpose": "Wyszukiwanie i sprawdzanie faktów",
+  "starters": {
+    "find": {
+      "label": "Zbadaj pytanie",
+      "message": "Znajdź solidną odpowiedź na to pytanie. Najpierw podaj odpowiedź, potem źródła i jak bardzo masz pewność:"
+    },
+    "check": {
+      "label": "Sprawdź twierdzenie",
+      "message": "Sprawdź, czy to prawda. Napisz, co to potwierdza, co temu przeczy i czego nikt nie wie:"
+    },
+    "compare": {
+      "label": "Porównaj opcje",
+      "message": "Porównaj te opcje na podstawie znalezionych faktów w jednej tabeli i powiedz, którą wybrać i dlaczego:"
+    }
+  },
   "keeps": {
     "findings": "Wyniki badań i ich źródła, w research/"
   },

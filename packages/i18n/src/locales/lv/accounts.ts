@@ -11,7 +11,7 @@ export const accounts: Translated = {
   defaultTitle: "Noklusējuma modelis",
   defaultNone: "Vēl nav",
   defaultFooter:
-    "To izmanto {{name}}, un ar to sāk arī jauni Boti šajā datorā. Katram Botam modeli var nomainīt tā lapā.",
+    "{{name}} izmanto šo modeli. Ar to sāk arī jauni Boti šajā datorā, un tam seko Bots, kam nav sava vai komandas modeļa. Katrs Bots savā lapā var pāriet uz citu.",
   pickTitle: "Noklusējuma modelis",
   cancel: "Atcelt",
   saved: "Noklusējuma modelis tagad ir {{model}}",
@@ -37,6 +37,8 @@ export const accounts: Translated = {
     action: "Pierakstīties vēlreiz",
     row: "Pierakstīšanās derīgums beidzies: {{account}}",
     rowAnonymous: "Pierakstīšanās derīgums beidzies",
+    until: "Pierakstīšanās derīga līdz {{date}}",
+    soon: "Šīs pierakstīšanās derīguma termiņš: {{date}}. Pierakstieties vēlreiz pirms tam, lai nevienam Botam nebūtu jāapstājas.",
     card: "Pakalpojuma {{service}} pierakstīšanās derīgums ir beidzies. {{name}} to nevar izmantot, līdz kāds pierakstās vēlreiz.",
     sheet:
       "Konta {{account}} pierakstīšanās derīgums ir beidzies. Boti nevar izmantot pakalpojumu {{name}}, līdz kāds pierakstās vēlreiz.",

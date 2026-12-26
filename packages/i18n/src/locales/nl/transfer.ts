@@ -1,9 +1,9 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Verhuizen en overdragen",
+  title: "De werkruimte verhuizen",
   intro:
-    "Verhuis deze werkruimte naar een andere Novogent-installatie of draag die over aan iemand anders.",
+    "Neem de instellingen en Bots mee naar een andere Novogent, of haal ze uit een andere binnen.",
   settings: {
     title: "Instellingen van de werkruimte",
     explain:
@@ -13,7 +13,8 @@ export const transfer: Translated = {
     exportFailed: "De instellingen exporteren is niet gelukt. Probeer het opnieuw.",
     import: "Instellingen importeren",
     importing: "Importeren…",
-    ownerOnly: "Alleen de eigenaar importeert instellingen.",
+    ownerOnly:
+      "Alleen een eigenaar haalt de instellingen en Bots uit deze werkruimte of brengt ze binnen.",
     notSettings: "Dit is geen bestand met Novogent-instellingen.",
     tooLong: "Het beleid in dat bestand is te lang voor de instructies van de Bots.",
     unreachable:
@@ -48,19 +49,6 @@ export const transfer: Translated = {
     export: "Exporteren",
     exportFailed: "{{name}} exporteren is niet gelukt. Probeer het opnieuw.",
     import: "Bot uit bestand importeren",
-  },
-  owner: {
-    title: "Eigenaren",
-    you: "Je bent eigenaar van deze installatie: je nodigt mensen uit, wijzigt het beleid en de budgetten en beantwoordt wat Bots aan de eigenaren vragen.",
-    member:
-      "Eigenaren nodigen mensen uit, wijzigen het beleid en de budgetten en beantwoorden wat Bots aan de eigenaren vragen.",
-    unknown: "De eigenaren laden lukt nu niet.",
-    nobody: "Nodig eerst iemand uit: alleen iemand met een account kan eigenaar worden.",
-    switch: "{{name}} is eigenaar",
-    last: "De installatie heeft minstens één eigenaar nodig.",
-    made: "{{name}} is nu eigenaar.",
-    removed: "{{name}} is nu lid.",
-    failed: "Wijzigen is niet gelukt. Probeer het opnieuw.",
   },
   webhooks: {
     title: "Webhooks om te vernieuwen",

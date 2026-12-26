@@ -2,6 +2,20 @@
   "title": "Poslovanje",
   "promise": "Brine se da sve oko zaliha i narudžbi teče glatko",
   "purpose": "Zalihe, narudžbe i dobavljači",
+  "starters": {
+    "low": {
+      "label": "Čega ponestaje?",
+      "message": "Navedi čega ponestaje, koliko dana svaka stavka traje pri sadašnjoj prodaji i što najprije naručiti."
+    },
+    "orders": {
+      "label": "Koje narudžbe kasne?",
+      "message": "Navedi otvorene narudžbe koje kasne ili će uskoro kasniti, zašto i što reći svakom kupcu."
+    },
+    "supplier": {
+      "label": "Usporedi dobavljače",
+      "message": "Usporedi ove dobavljače po cijeni, roku isporuke i uvjetima i reci od kojeg bi naručio:"
+    }
+  },
   "keeps": {
     "stock": "Stanje zaliha i granice za novu narudžbu, u records/products",
     "orders": "Narudžbe od primitka do dostave, u records/orders",

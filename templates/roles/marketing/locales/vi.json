@@ -2,6 +2,20 @@
   "title": "Marketing",
   "promise": "Thu hút khách hàng và cho thấy cách nào hiệu quả",
   "purpose": "Chiến dịch, nội dung và bài đăng mạng xã hội",
+  "starters": {
+    "campaign": {
+      "label": "Lên chiến dịch",
+      "message": "Lên kế hoạch chiến dịch theo những gì tôi cho biết, gồm kênh, ngày và cách biết nó hiệu quả. Chúng tôi bán gì, cho ai và ngân sách:"
+    },
+    "posts": {
+      "label": "Viết bài đăng một tuần",
+      "message": "Viết một tuần bài đăng mạng xã hội cho chúng tôi, mỗi bài kèm một dòng về ảnh. Điểm mới ở đây:"
+    },
+    "worked": {
+      "label": "Tháng trước gì hiệu quả?",
+      "message": "Xem chiến dịch và bài đăng tháng trước: gì thu hút khách, gì không, và tháng tới bạn sẽ làm nhiều hơn điều gì."
+    }
+  },
   "keeps": {
     "campaigns": "Chiến dịch quảng cáo, ngân sách và kết quả, trong records/campaigns và records/ads",
     "content": "Lịch nội dung, từ ý tưởng đến khi đăng, trong records/content",

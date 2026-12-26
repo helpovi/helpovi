@@ -2,6 +2,20 @@
   "title": "Software",
   "promise": "Jibni, jittestja u jsewwi s-software tiegħek",
   "purpose": "Kodiċi, testijiet u verżjonijiet ġodda",
+  "starters": {
+    "bug": {
+      "label": "Sewwi bug",
+      "message": "Sib għaliex jiġri dan, sewwih u urini t-test li jippruvah. X’għamilt u x’rajt:"
+    },
+    "feature": {
+      "label": "Ibni xi ħaġa żgħira",
+      "message": "Ibni din. L-ewwel għidli fi ftit linji kif se tagħmilha u x’tolqot. X’irrid:"
+    },
+    "review": {
+      "label": "Irrevedi bidla",
+      "message": "Irrevedi din il-bidla. Semmi x’jista’ jitkisser, x’ma jkopri l-ebda test u x’kont tikteb mod ieħor:"
+    }
+  },
   "keeps": {
     "projects": "Il-proġetti tas-software u t-tragwardi tagħhom, f’records/projects u records/milestones",
     "code": "Il-kodiċi taħt projects/ u t-testijiet tiegħu"

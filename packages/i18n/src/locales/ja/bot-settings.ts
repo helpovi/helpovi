@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "速さ",
     channels: "メッセージアプリ",
   },
+  looks: "渡す前に文書を確認",
+  looksNote:
+    "完成したスライド、Word、PDFのすべてのページを確認し、見つけた問題を直します。少し時間がかかり、モデルの使用量も増えます。",
+  looksError: "保存できませんでした。Hermesが起動しているか確認して、もう一度お試しください。",
   summaryNote: "ここでの変更は次のメッセージから反映されます。",
   helpersNote: "ヘルパーはボットの分身です。大きな仕事を分担し、同時に進めます。",
   known: {

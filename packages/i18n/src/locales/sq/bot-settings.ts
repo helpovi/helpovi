@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "Shpejtësia",
     channels: "Në aplikacionet e mesazheve",
   },
+  looks: "Shiko dokumentet para se t’i dorëzosh",
+  looksNote:
+    "Shikon çdo faqe të prezantimeve dhe të skedarëve Word e PDF të mbaruar dhe rregullon ç’gjen. Kjo zgjat pak më shumë dhe e përdor më shumë modelin.",
+  looksError: "Kjo nuk u ruajt. Kontrollo nëse Hermes po punon, pastaj provo përsëri.",
   summaryNote: "Ndryshimet këtu hyjnë në fuqi që nga mesazhi i radhës.",
   helpersNote:
     "Ndihmësit janë kopje të Botit që merren njëkohësisht me pjesë të ndryshme të një pune të madhe.",

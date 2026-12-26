@@ -14,7 +14,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} việc cần làm",
   onboarding: {
     title: "Thiết lập cùng {{main}}",
-    footer: "Trong lúc làm việc cùng bạn, {{main}} sẽ lần lượt gợi ý từng bước.",
+    footer: "{{main}} nêu từng mục khi cần, trong lúc hai bên làm việc cùng nhau.",
     steps: {
       preferences: "Cách Bot làm việc cho bạn",
       firstWork: "Việc thực tế đầu tiên",
@@ -29,7 +29,7 @@ export const readiness: Translated = {
     continue: "Tiếp tục trong đoạn chat",
     start: "Bắt đầu thiết lập trong đoạn chat",
     again: "Bắt đầu thiết lập lại",
-    startLine: "{{main}} đề xuất các cài đặt hợp với bạn, rồi cùng bạn làm tiếp từng bước.",
+    startLine: "{{main}} bắt đầu bằng một việc cho bạn và nêu phần còn lại khi cần.",
     draft: "Tiếp tục thiết lập Novogent cùng tôi.",
     failed: "Không thay đổi được phần thiết lập. Hãy thử lại.",
   },
@@ -77,6 +77,7 @@ export const readiness: Translated = {
     toolsWaiting_one: "{{count}} công cụ đang bật vẫn cần thiết lập.",
     toolsWaiting_other: "{{count}} công cụ đang bật vẫn cần thiết lập.",
     memoryOn: "Đang bật cho mọi Bot.",
+    memorySilent: "Đang bật nhưng không phản hồi. Bot vẫn làm việc mà không có.",
     memoryHere: "Đang tắt. Máy chủ này chạy được bộ nhớ trong Docker.",
     memoryDocker:
       "Đang tắt. Docker không chạy ở đây nên cần kết nối với một dịch vụ bộ nhớ ở nơi khác.",
@@ -93,6 +94,7 @@ export const readiness: Translated = {
     backupsNotYet: "Đang bật. Chưa sao lưu lần nào.",
     backupsFailed: "Lần sao lưu gần nhất thất bại.",
     backupsOnlyHere: "Mọi bản sao lưu đều nằm trên máy này.",
+    backupsSameVolume: "Mọi bản sao đều nằm trong ổ của container và sẽ mất cùng ổ.",
     backupsCopyFailed: "Lần gần nhất không chép được bản sao lưu ra ngoài máy này.",
     backupsUnavailable: "Máy chủ này không lưu bản sao lưu.",
     phoneReady_one: "Có chủ sở hữu nhận thông báo trên {{count}} thiết bị.",
@@ -103,6 +105,8 @@ export const readiness: Translated = {
     hermesCurrent: "Đang dùng bản mới nhất.",
     hermesUpdate: "Đã có phiên bản mới hơn.",
     hermesUpdating: "Đang cập nhật.",
+    hermesOutlived:
+      "Đã cập nhật, nhưng phiên bản cũ vẫn chạy. Hermes khởi động lại khi không còn Bot nào làm việc.",
     hermesUpdateElsewhere: "Đã có phiên bản mới hơn; cập nhật tại nơi đang chạy Hermes.",
     hermesUntested:
       "Đang dùng bản mới nhất mà Novogent này hỗ trợ. Đã có phiên bản mới hơn nhưng chưa được thử.",

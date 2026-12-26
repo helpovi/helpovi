@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Sudah mencari tahu caranya",
     failed: "Gagal mencari tahu caranya",
   },
+  skill: {
+    running: "Mencatat cara melakukannya",
+    done: "Sudah mencatat cara melakukannya",
+    failed: "Gagal mencatatnya",
+  },
   code: {
     running: "Menjalankan kode",
     done: "Sudah menjalankan kode",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Sudah menyarankan pengaturan",
     failed: "Gagal menyarankan pengaturan",
   },
+  share: {
+    running: "Menanyakan apakah orang lain boleh tahu",
+    done: "Sudah menanyakan apakah orang lain boleh tahu",
+    failed: "Gagal menanyakan apakah orang lain boleh tahu",
+  },
   checkReply: {
     running: "Memeriksa kerapian balasan",
     done: "Sudah memeriksa kerapian balasan",
     failed: "Gagal memeriksa kerapian balasan",
+  },
+  workspace: {
+    running: "Bekerja di ruang kerja",
+    done: "Sudah bekerja di ruang kerja",
+    failed: "Gagal melakukannya di ruang kerja",
+  },
+  newBot: {
+    running: "Menyiapkan Bot",
+    done: "Sudah menyiapkan Bot",
+    failed: "Gagal menyiapkan Bot",
+  },
+  decision: {
+    running: "Mencatat keputusan",
+    done: "Sudah mencatat keputusan",
+    failed: "Gagal mencatat keputusan",
+  },
+  bring: {
+    running: "Membawanya kepada Anda",
+    done: "Sudah membawanya kepada Anda",
+    failed: "Gagal membawanya kepada Anda",
+  },
+  precedent: {
+    running: "Melihat keputusan sebelumnya",
+    done: "Sudah melihat keputusan sebelumnya",
+    failed: "Gagal melihat keputusan sebelumnya",
+  },
+  goal: {
+    running: "Memperbarui tujuan",
+    done: "Sudah memperbarui tujuan",
+    failed: "Gagal memperbarui tujuan",
+  },
+  report: {
+    running: "Menerbitkan laporan",
+    done: "Sudah menerbitkan laporan",
+    failed: "Gagal menerbitkan laporan",
+  },
+  react: {
+    running: "Memberi reaksi pada pesan",
+    done: "Sudah memberi reaksi pada pesan",
+    failed: "Gagal memberi reaksi pada pesan",
+  },
+  video: {
+    running: "Membuat video",
+    done: "Sudah membuat video",
+    failed: "Gagal membuat video",
   },
   other: {
     running: "Bekerja",

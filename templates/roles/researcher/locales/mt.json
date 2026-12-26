@@ -2,6 +2,20 @@
   "title": "Riċerka",
   "promise": "Ifittixlek u jivverifika",
   "purpose": "Riċerka u verifika tal-fatti",
+  "starters": {
+    "find": {
+      "label": "Agħmel riċerka fuq mistoqsija",
+      "message": "Sib risposta soda għal din il-mistoqsija. L-ewwel agħti r-risposta, imbagħad is-sorsi u kemm int ċert:"
+    },
+    "check": {
+      "label": "Iċċekkja stqarrija",
+      "message": "Iċċekkja jekk dan hux minnu. Għid x’jappoġġjah, x’imur kontrih u x’ma jaf ħadd:"
+    },
+    "compare": {
+      "label": "Qabbel l-għażliet",
+      "message": "Qabbel dawn l-għażliet b’fatti li tkun fittixt, f’tabella waħda, u għid liema tagħżel int u għaliex:"
+    }
+  },
   "keeps": {
     "findings": "Dak li joħroġ mir-riċerka u s-sorsi tiegħu, f’research/"
   },

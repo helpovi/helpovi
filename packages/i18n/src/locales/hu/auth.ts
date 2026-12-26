@@ -7,6 +7,12 @@ export const auth: Translated = {
   signInHint: "Még nincs fiókod? Kérj meghívólinket attól, aki a Novogentet telepítette.",
   ownerTitle: "A Novogent beállítása",
   ownerIntro: "Te vagy itt az első. Te kezeled ezt a munkaterületet, és másokat is meghívhatsz.",
+  dataMissing:
+    "Ha ebben a Novogentben már volt cég, itt állj meg: az adatai nincsenek ehhez a szerverhez csatlakoztatva.",
+  dataMissingCheck:
+    "Akkor ne hozz itt létre fiókot. Csatlakoztasd újra a /opt/data helyre azt a kötetet vagy mappát, amelyen a cég volt, és indítsd újra a Novogentet. A céged úgy tér vissza, ahogy volt. Ha ez egy új Novogent, folytasd lent.",
+  dataLost:
+    "Ez a szerver nem őrzi meg az adatait. A szerver frissítésekor vagy cseréjekor minden elvész. Mielőtt létrehozod a fiókot, csatlakoztass egy elnevezett kötetet vagy egy mappát a /opt/data helyre.",
   ownerCode: "Beállítási kód",
   ownerCodeHint: "A telepítés végén megjelenő kód, konténerben pedig a NOVOGENT_OWNER_CODE értéke.",
   ownerCodeMissing: "Add meg a beállítási kódot",
@@ -30,6 +36,20 @@ export const auth: Translated = {
   createAccountWithPassword: "Fiók létrehozása jelszóval",
   usePasswordInstead: "Inkább jelszóval",
   usePasskeyInstead: "Inkább azonosítókulccsal",
+  code: {
+    title: "Írd be a kódot",
+    body: "Nyisd meg a hitelesítő alkalmazást, és írd be azt a hat számjegyet, amelyet ehhez a munkaterülethez mutat.",
+    label: "Hatjegyű kód",
+    backupTitle: "Írj be egy tartalék kódot",
+    backupBody:
+      "Használj egyet azok közül a kódok közül, amelyeket az alkalmazás bekapcsolásakor mentettél el. Mindegyik egyszer működik.",
+    backupLabel: "Tartalék kód",
+    useBackup: "Tartalék kód használata",
+    useApp: "Hitelesítő alkalmazás használata",
+    trust: "Ezen a készüléken 30 napig ne kérjen kódot",
+    submit: "Folytatás",
+    checking: "Ellenőrzés…",
+  },
   passkeyNotHere:
     "Az azonosítókulcs ezen a címen nem működik, ezért ehhez a fiókhoz jelszó tartozik.",
 };

@@ -2,6 +2,20 @@
   "title": "Klientu atbalsts",
   "promise": "Klientiem atbild laipni un ātri",
   "purpose": "Klientu jautājumi un problēmas",
+  "starters": {
+    "answer": {
+      "label": "Atbildēt klientam",
+      "message": "Sagatavo laipnu un īsu atbildi uz šo klienta ziņu un pasaki, par ko nav pārliecības:"
+    },
+    "waiting": {
+      "label": "Kurš gaida mūsu atbildi?",
+      "message": "Uzskaiti klientus, kas gaida atbildi, ilgāk gaidošos vispirms, ko katram vajag un kurš to var dot."
+    },
+    "topics": {
+      "label": "Ko cilvēki jautā visbiežāk?",
+      "message": "Izej cauri nesenajiem klientu jautājumiem un uzskaiti piecus biežākos ar atbildi katram, ko var izmantot atkārtoti."
+    }
+  },
   "keeps": {
     "questions": "Klientu jautājumi no saņemšanas līdz atrisināšanai, mapē records/tickets",
     "answers": "Atbildes, ko saņem klienti, failā company/answers.md"

@@ -1,8 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Költöztetés és átadás",
-  intro: "Költöztesd át ezt a munkaterületet egy másik Novogentbe, vagy add át valaki másnak.",
+  title: "Munkaterület átköltöztetése",
+  intro: "Vidd át a beállításokat és a Botokat egy másik Novogentbe, vagy hozd be őket egyből.",
   settings: {
     title: "A munkaterület beállításai",
     explain:
@@ -12,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Nem sikerült exportálni a beállításokat. Próbáld újra.",
     import: "Beállítások importálása",
     importing: "Importálás…",
-    ownerOnly: "Beállításokat csak a tulajdonos importálhat.",
+    ownerOnly:
+      "A beállításokat és a Botokat csak egy tulajdonos viheti ki ebből a munkaterületből, vagy hozhatja be.",
     notSettings: "Ez nem Novogent-beállításfájl.",
     tooLong: "A fájlban lévő működési szabályzat túl hosszú, nem fér bele a Botok utasításaiba.",
     unreachable:
@@ -47,19 +48,6 @@ export const transfer: Translated = {
     export: "Exportálás",
     exportFailed: "Nem sikerült exportálni {{name}} Botot. Próbáld újra.",
     import: "Bot importálása fájlból",
-  },
-  owner: {
-    title: "Tulajdonosok",
-    you: "Ennek a telepítésnek a tulajdonosa vagy: te hívsz meg embereket, te módosítod a szabályzatot és a költségkereteket, és te válaszolsz arra, amit a Botok a tulajdonosoktól kérdeznek.",
-    member:
-      "A tulajdonosok hívnak meg embereket, ők módosítják a szabályzatot és a költségkereteket, és ők válaszolnak arra, amit a Botok a tulajdonosoktól kérdeznek.",
-    unknown: "A tulajdonosok most nem tölthetők be.",
-    nobody: "Előbb hívj meg valakit: csak az lehet tulajdonos, akinek fiókja van.",
-    switch: "{{name}} tulajdonos",
-    last: "Legalább egy tulajdonosnak maradnia kell.",
-    made: "{{name}} mostantól tulajdonos.",
-    removed: "{{name}} mostantól tag.",
-    failed: "Nem sikerült módosítani. Próbáld újra.",
   },
   webhooks: {
     title: "Megújítandó webhookok",

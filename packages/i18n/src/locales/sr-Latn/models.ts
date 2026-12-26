@@ -6,6 +6,24 @@ export const models: Translated = {
   routineDescription:
     "Model koji koristi ova rutina. Dok ne izaberete drugi, to je onaj koji koristi {{name}}.",
   botsOwn: "Isti koji koristi {{name}}",
+  follow: {
+    same: "Isto kao {{name}} ({{model}})",
+    workspace: "radni prostor",
+    itsTeam: "svoj tim",
+    line: "Koristi isti model kao {{name}}",
+    own: "Ima svoj model",
+  },
+  team: {
+    title: "Model tima",
+    hint: "Koriste ga Botovi tima koji nemaju svoj model.",
+    unread: "Model nije pročitan",
+    saved: "Tim koji vodi {{name}} koristiće {{model}}.",
+    savedInherit: "Tim koji vodi {{name}} opet prati onaj iznad sebe.",
+    kept_one: "{{names}} ne može da koristi taj model i ostaje na svom.",
+    kept_few: "{{names}} ne mogu da koriste taj model i ostaju na svom.",
+    kept_other: "{{names}} ne mogu da koriste taj model i ostaju na svom.",
+    nobody: "Nijedan Bot ovog tima ne može da koristi taj model.",
+  },
   search: "Pretraži modele",
   pinned: "Zakačeni",
   pin: "Zakači {{model}}",
@@ -55,5 +73,11 @@ export const models: Translated = {
     note: "Kad pomoćnici imaju svoj model, a on ne može da odgovori, ne prelaze na rezervni.",
     saved: "Novi pomoćnici će koristiti {{model}}",
     savedOwn: "Novi pomoćnici će koristiti isti model kao Bot",
+    carryOn: "Sami nastavljaju",
+    carryOnHint:
+      "Pomoćnik kog je prekinuo limit korišćenja ili restart nastavlja tamo gde je stao, najviše dvaput i u roku od šest sati. Tako se troši više budžeta Bota dok niko ne gleda. Onaj kog ste vi zaustavili ostaje zaustavljen.",
+    needsBudget:
+      "Pomoćnici Bota {{name}} mogu sami da nastave kad budžet ograniči njegovu potrošnju.",
+    setBudget: "Prvo postavi budžet",
   },
 };

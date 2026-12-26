@@ -2,6 +2,20 @@
   "title": "Zákaznická podpora",
   "promise": "Odpovídá zákazníkům mile a rychle",
   "purpose": "Dotazy a potíže zákazníků",
+  "starters": {
+    "answer": {
+      "label": "Odpovědět zákazníkovi",
+      "message": "Napiš koncept odpovědi na tuto zprávu od zákazníka, laskavě a krátce, a řekni mi, čím si nejsi jistý:"
+    },
+    "waiting": {
+      "label": "Kdo čeká na odpověď?",
+      "message": "Vypiš zákazníky, kteří čekají na odpověď, od nejdéle čekajícího, s tím, co každý potřebuje a kdo mu to může dát."
+    },
+    "topics": {
+      "label": "Na co se lidé ptají nejčastěji?",
+      "message": "Projdi nedávné otázky zákazníků a vypiš pět nejčastějších s odpovědí, kterou můžeme použít opakovaně."
+    }
+  },
   "keeps": {
     "questions": "Dotazy zákazníků od přijetí po vyřešení, v records/tickets",
     "answers": "Odpovědi pro zákazníky, v company/answers.md"

@@ -2,6 +2,20 @@
   "title": "Software",
   "promise": "Entwickelt, testet und repariert deine Software",
   "purpose": "Code, Tests und Releases",
+  "starters": {
+    "bug": {
+      "label": "Einen Fehler beheben",
+      "message": "Finde heraus, warum das passiert, behebe es und zeig mir den Test, der das belegt. Was ich getan und gesehen habe:"
+    },
+    "feature": {
+      "label": "Etwas Kleines bauen",
+      "message": "Baue das. Sag mir zuerst in ein paar Zeilen, wie du vorgehst und was es berührt. Was ich will:"
+    },
+    "review": {
+      "label": "Eine Änderung prüfen",
+      "message": "Prüfe diese Änderung. Nenne, was kaputtgehen kann, was kein Test abdeckt und was du anders schreiben würdest:"
+    }
+  },
   "keeps": {
     "projects": "Softwareprojekte und ihre Meilensteine, in records/projects und records/milestones",
     "code": "Der Code unter projects/ und seine Tests"

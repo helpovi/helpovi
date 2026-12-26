@@ -20,6 +20,15 @@ export const botPage: Translated = {
       "Je berichten aan {{name}} per dag, deze week. Drukste dag: {{day}}, {{count}} berichten.",
     mostUsed: "Meest gebruikt",
   },
+  firstTime: {
+    line_one: "{{accepted}} van {{count}} klus is deze maand de eerste keer geaccepteerd",
+    line_other: "{{accepted}} van {{count}} klussen zijn deze maand de eerste keer geaccepteerd",
+    unchecked_one: "Niemand controleerde nog {{count}}, dus die telt niet mee.",
+    unchecked_other: "Niemand controleerde nog {{count}}, dus die tellen niet mee.",
+    returned: "Werk dat terugkwam",
+    unseen_one: "Nog {{count}} kwam terug die je niet kunt openen.",
+    unseen_other: "Nog {{count}} kwamen terug die je niet kunt openen.",
+  },
   kinds: {
     web: "Web",
     browser: "Browser",
@@ -41,6 +50,37 @@ export const botPage: Translated = {
     title: "Uiterlijk en gedrag",
     save: "Wijzigingen opslaan",
     discard: "Weggooien",
+  },
+  initiative: {
+    title: "Wat de Bot zelf aankaart",
+    advice: "Wanneer de Bot uit zichzelf iets zegt",
+    inherit: "Zoals de werkruimte ({{level}})",
+    askedHint: "Geen tips en geen opvolgingen, tenzij iemand erom vraagt.",
+    mattersHint: "Iets wordt één keer aangekaart, als het het resultaat verandert.",
+    alwaysHint: "Iets wordt elke keer aangekaart als er een betere manier is.",
+    wishes: "Wat wel en niet aankaarten",
+    wishesHint: "{{name}} volgt jouw woorden vóór de keuze hierboven.",
+    examplesLabel: "Regels om mee te beginnen",
+    examples: {
+      raise: "Aankaarten: rekeningen die deze week vervallen en klanten die op antwoord wachten",
+      leaveOut: "Weglaten: facturen onder de 100",
+      often: "Hoe vaak: hooguit twee keer per week",
+      tone: "Toon: één korte zin, geen lof",
+    },
+    learned: "Wat de Bot heeft geleerd",
+    learnedHint:
+      "{{name}} schreef dit op uit hoe jij de kaarten beoordeelde. Je kunt het verbeteren of wissen.",
+    learnedNone:
+      "Nog niets. {{name}} schrijft hier een korte samenvatting zodra mensen een paar kaarten hebben beoordeeld.",
+    always:
+      "Niets hiervan houdt fouten, gevaren, vervaldata of vragen tegen die het werk van {{name}} stilleggen.",
+    onlyMe: "Is iets alleen voor jou?",
+    ownRules: "Schrijf een eigen werkregel",
+    save: "Opslaan",
+    clear: "Wissen",
+    cleared: "Gewist.",
+    failed: "Opslaan is niet gelukt. Probeer het opnieuw.",
+    loadError: "Laden wat de Bot aankaart is niet gelukt. Probeer het opnieuw.",
   },
   manage: {
     title: "Beheren",

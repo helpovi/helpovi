@@ -32,6 +32,7 @@ export const settings: Translated = {
     backups: "Rezerves kopijas",
     memory: "Atmiņa",
     server: "Serveris",
+    deleted: "Dzēstie",
     about: "Par Novogent",
   },
   frame: {
@@ -99,6 +100,9 @@ export const settings: Translated = {
     lookout: "Rādīt piebildes, kamēr Bots strādā",
     lookoutNote:
       "Kad Bots pabeidz ilgāku darbu, čatu īsi pārbauda. Piebilde var norādīt uz vienu lietu, ko būtu žēl palaist garām. Pārbaudei izmanto paša Bota modeli.",
+    suggest: "Ieteikt nākamo ziņu",
+    suggestNote:
+      "Pēc atbildes tukšais ziņas lauks rāda, ko varētu jautāt tālāk. Tas tiek nosūtīts tikai tad, kad nosūtāt. Katrs ieteikums ir vēl viens īss pieprasījums Bota modelim, kas mazliet maksā.",
   },
   appearance: {
     title: "Izskats",
@@ -114,6 +118,7 @@ export const settings: Translated = {
     larger: "Lielāks teksts",
     largest: "Vislielākais teksts",
     note: "Glabājas kontā, tāpēc izskats ir vienāds visās ierīcēs, kurās pierakstāties.",
+    columnsNote: "Ekrānā paliek tikai lapa. Atgrieziet tās ar {{keys}}",
     companyColour: "Darbvietas krāsa",
     companyColourNote:
       "Šādā krāsā visi redz ikonu izvēlnes augšā. Izvēlieties krāsu, pēc kuras atšķirt savas darbvietas.",
@@ -160,9 +165,9 @@ export const settings: Translated = {
     intro:
       "Pēc jūsu grafika Novogent veido rezerves kopijas darbvietas ierakstiem, kontiem, darba mapei un atmiņai, kā arī katra savienotā datora Botiem, sarunām un rutīnām.",
     unavailable:
-      "Šis serveris darbojas bez instalācijas mapes, tāpēc rezerves kopijas neveido. Izveidojiet datu mapes rezerves kopiju tur, kur tas darbojas.",
+      "Šis serveris darbojas bez instalācijas mapes, tāpēc rezerves kopijas neveido. Apturiet Novogent un pats nokopējiet tā datu mapi.",
     unavailableRestore:
-      "Lai atgrieztos pie agrāka stāvokļa, apturiet konteineru, atjaunojiet tā datu sējumu no rezerves kopijas, ko glabā platforma, kurā tas darbojas (Docker, Coolify), un palaidiet to vēlreiz.",
+      "Lai atgrieztos pie agrāka stāvokļa, apturiet Novogent, atlieciet datu mapi no savas kopijas un palaidiet to vēlreiz.",
     off: {
       title: "Veidojiet darbvietas rezerves kopijas pēc grafika",
       body: "Katra rezerves kopija ir šifrēta ar atkopšanas atslēgu, kas ir tikai jums. Bez tās kopiju nevar atvērt neviens, arī Novogent ne.",
@@ -206,6 +211,8 @@ export const settings: Translated = {
       off: "Rezerves kopijām vēl nav atkopšanas atslēgas.",
       notInstalled: "Šis serveris rezerves kopijas neveido.",
       busy: "Jau notiek cita kopēšana vai atjaunošana. Mēģiniet vēlreiz, kad tā beigsies.",
+      changed:
+        "Rezerves kopijas veidošanas laikā Boti strādāja, tāpēc kopija netika paturēta. Mēģiniet vēlreiz, kad tie beigs.",
       hermes:
         "Hermes neizdevās izveidot savu rezerves kopiju. Pārbaudiet, vai tas darbojas, un mēģiniet vēlreiz.",
       database: "Neizdevās nolasīt Novogent ierakstus.",
@@ -217,6 +224,18 @@ export const settings: Translated = {
       "Pēdējā rezerves kopijā nav atmiņas datubāzes, jo atmiņas pakalpojums nedarbojās. Tā stāvoklis redzams sadaļā Iestatījumi > Atmiņa.",
     missingHermesFiles:
       "Pēdējā rezerves kopijā Hermes neiekļāva dažus failus. Viss pārējais tajā ir.",
+    missingMemoryElsewhere:
+      "Atmiņa darbojas kā atsevišķs pakalpojums, kura kopiju Novogent no šejienes nevar izveidot, tāpēc tās datubāze kopijā nav. Izveidojiet tās rezerves kopiju tur, kur tā darbojas. Atjaunošana to atstāj, kā ir.",
+    sameVolume:
+      "Novogent darbojas konteinerā, un šīs rezerves kopijas ir tajā pašā sējumā, kur darbvieta. Ja sējums pazudīs, pazudīs arī tās. Iestatiet zemāk kopēšanu uz S3 krātuvi vai lejupielādējiet kopiju un glabājiet to citur.",
+    leftOut: {
+      title: "Kā rezerves kopijā nav",
+      signIns:
+        "Vietnes, kurās Boti ir pierakstījušies pārlūkā. Pēc atjaunošanas pierakstiet tos vēlreiz.",
+      downloads:
+        "Kas Botu rīkiem lejupielādējams vēlreiz, piemēram, lokālie modeļi, programmas un kešatmiņas. Pirmā lietošana pēc atjaunošanas prasa ilgāku laiku.",
+      memory: "Datubāze atmiņas pakalpojumam, ko Novogent pats nedarbina.",
+    },
     folderFailed: "Pēdējo rezerves kopiju neizdevās pārkopēt uz mapi.",
     s3Failed: "Pēdējo rezerves kopiju neizdevās augšupielādēt krātuvē.",
     kept: {
@@ -305,6 +324,8 @@ export const settings: Translated = {
         "Katrā pārī savienotajā datorā atveriet Novogent datora lietotni. Izmantojiet šī datora arhīvu no atjaunotās rezerves kopijas un jaunu savienošanas kodu no darbvietas.",
       start: "Atjaunot no rezerves kopijas",
       startHint: "No servera, mapes, krātuves vai faila šajā ierīcē",
+      container:
+        "Šeit Novogent darbojas konteinerā. Atjaunošana aptur konteineru un ieliek kopiju vietā, kad tas atkal startē. Docker un Coolify startē to paši, ja vien restartēšanas politika nav izslēgta. Tad startējiet to paši.",
       noService: {
         title: "Šis serveris nevar pats restartēties",
         body: "Lai atjaunotu datus no rezerves kopijas, Novogent apstājas, bet šeit nav pakalpojuma, kas to palaistu vēlreiz. Servera datorā palaidiet novogent restore un norādiet rezerves kopijas failu.",
@@ -336,7 +357,7 @@ export const settings: Translated = {
         "Novogent atkal darbojas ar rezerves kopijas kontiem. Lai redzētu, kā atjaunošana beidzās, pierakstieties ar kādu no tiem un tā laika paroli.",
       signInAction: "Pierakstīties",
       notBack:
-        "Novogent vēl nedarbojas. Pēc dažām minūtēm ielādējiet šo lapu vēlreiz. Ja tas nepalīdz, palaidiet Novogent servera datorā.",
+        "Novogent vēl nav atgriezies. Pēc dažām minūtēm ielādējiet šo lapu vēlreiz. Ja tas neatgriežas, palaidiet Novogent vai konteineru, kurā tas darbojas, servera datorā.",
       problems: {
         notInstalled: "Šim serverim nav instalācijas, ko atjaunot.",
         noService:
@@ -349,6 +370,10 @@ export const settings: Translated = {
         wrongKey: "Ar šo atkopšanas atslēgu kopiju atvērt nevar.",
         notABackup:
           "Novogent nevarēja pārbaudīt šo rezerves kopiju. Izvēlieties citu, pilnīgu kopiju.",
+        otherVersion:
+          "Šo rezerves kopiju izveidoja cita Novogent vai Hermes versija, tāpēc nekas netika mainīts. Atjaunojiet to ar versiju, kas to izveidoja, un pēc tam atjauniniet.",
+        otherAccess:
+          "Konti vai atļaujas šeit ir mainījušās kopš šīs rezerves kopijas, vai arī tā ir no citas darbvietas, tāpēc nekas netika mainīts. Atjaunojiet to jaunā, tukšā Novogent, pirms tur kāds izveido kontu.",
         undoPoint: "Neizdevās vispirms nokopēt pašreizējos datus, tāpēc nekas nav atjaunots.",
         hermesRefused:
           "Hermes rezerves kopiju noraidīja un neko neatjaunoja. Šis Novogent nav mainījies.",
@@ -395,7 +420,7 @@ export const settings: Translated = {
     moving: {
       title: "Pārcelšana uz citu datoru",
       steps:
-        "Izveidojiet pilnīgu rezerves kopiju un izslēdziet veco serveri, lai Boti darbotos tikai vienā vietā. Instalējiet Novogent jaunajā datorā. Atveriet Iestatījumi > Rezerves kopijas un augšupielādējiet failu vai izvēlieties tā mapi vai krātuvi. Atjaunojiet kopiju ar savu atkopšanas atslēgu.",
+        "Izveidojiet pilnīgu rezerves kopiju un izslēdziet veco serveri, lai Boti darbotos tikai vienā vietā. Instalējiet jaunajā datorā to pašu Novogent versiju. Pirms tur kāds izveido kontu, palaidiet novogent restore ar kopijas failu un savu atkopšanas atslēgu.",
     },
   },
   remoteAccess: {
@@ -563,6 +588,44 @@ export const settings: Translated = {
       low: "Zema",
       unknown: "Nav novērtēta",
     },
+  },
+  problems: {
+    what: {
+      value: "Iestatījumam „{{setting}}” ir vērtība, ko Hermes nevar izmantot: {{now}}.",
+      hidden: "Iestatījumam „{{setting}}” ir vērtība, ko Hermes nevar izmantot.",
+      timezone:
+        "Šī Bota laika josla „{{now}}” neeksistē, tāpēc tā pulkstenis un rutīnas izmanto servera laiku.",
+      list: "Iestatījumā „{{setting}}” saraksts ir rakstīts kā parasts teksts, tāpēc Hermes to neņem vērā: {{now}}",
+      misplaced: "Iestatījums „{{setting}}” atrodas vietā, kur Hermes to nelasa.",
+      twice: "Iestatījums „{{setting}}” tur ir divreiz, un Hermes lasa tikai vienu.",
+      differs:
+        "Iestatījumam „{{setting}}” ir divas atšķirīgas vērtības: {{next}}, ko izmanto šī Bota modelis, un {{now}}, ko Hermes nelasa.",
+      servers: "Šī Bota izmantojamo modeļu serveru sarakstā ir kļūda.",
+      backup:
+        "Šī Bota rezerves modelis nav pareizi iestatīts, tāpēc tas var neiesaistīties, kad galvenais modelis neatbild.",
+      unreadable: "Šī Bota iestatījumus nevar nolasīt, tāpēc tas var neatbildēt.",
+      other: "Šī Bota iestatījumos kaut kas nav kārtībā.",
+    },
+    repair: {
+      usual: "„Labot” atjauno Hermes vērtību: {{next}}.",
+      cleared: "„Labot” izņem šo vērtību, un Hermes turpina bez tās.",
+      timezone: "„Labot” to izņem, un Bots patur servera laika joslu.",
+      list: "„Labot” pārvērš tekstu sarakstā, kas tajā ir, un turpmāk tas ir spēkā: {{next}}",
+      twice: "„Labot” noņem to, ko Hermes nelasa. Nekas cits nemainās.",
+    },
+    fix: "Labot",
+    fixFor: "Labot šo Bota {{name}} iestatījumu",
+    fixed: "Salabots Bota {{name}} iestatījums",
+    stays: "Hermes joprojām atrod šo problēmu Bota {{name}} iestatījumos",
+    fixFailed: "Neizdevās salabot. Mēģiniet vēlreiz.",
+    undoFailed: "Neizdevās atjaunot veco vērtību. Mēģiniet vēlreiz.",
+    ask: "Lai to salabo Bots",
+    askFor: "Lai Bots salabo šo Bota {{name}} iestatījumu",
+    mainOut:
+      "Galvenajam Botam {{bot}} pašlaik nevar pajautāt. Salabojiet servera savienojumu ar Hermes un mēģiniet vēlreiz.",
+    details: "Sīkāk",
+    message:
+      "Hermes atrod problēmu Bota {{name}} iestatījumos. Salabo to: vispirms apskati iestatījumu, maini to ar iestatījumu darbību, lai es varētu to atsaukt, tad pārbaudi, vai problēma ir pazudusi. Ja tu nedrīksti to mainīt vai divas vērtības atšķiras un nevari noteikt, kura ir pareizā, neko nemaini un vienkāršiem vārdiem pasaki, ko darīt. Lūk, ko saka Hermes:",
   },
   logs: {
     title: "Žurnāls",
@@ -766,13 +829,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Šis Novogent darbojas no Docker attēla. Lai saņemtu jaunas versijas, atjauniniet attēlu tur, kur tas darbojas.",
+        "Šis Novogent darbojas no Docker attēla. Pirms atjaunināšanas izveidojiet rezerves kopiju un lejupielādējiet to vai nokopējiet uz S3 krātuvi. Tad atjauniniet attēlu tur, kur to mitināt.",
       noService:
         "Šim serverim nav fona pakalpojuma, tāpēc tas nevar pats restartēties. Lai saņemtu jaunas versijas, serverī palaidiet komandu novogent update.",
       development: "Šī ir izstrādes kopija. Jaunas versijas tā saņem kopā ar kodu.",
       workspace:
         "Par visu šī servera darbvietu atjauninājumiem gādā pirmā darbvieta. Tie redzami tās iestatījumos.",
     },
+    backUpFirst: "Pāriet uz rezerves kopijām",
     notes: "Kas mainās",
     install: "Instalēt tagad",
     postpone: "Atlikt par dienu",
@@ -813,7 +877,7 @@ export const settings: Translated = {
           "To pašu Hermes izmanto vēl viens Novogent šajā datorā, tāpēc šī versija netiks instalēta automātiski. Izvēlieties piemērotu brīdi un instalējiet to sadaļā Iestatījumi > Serveris.",
         off: "Automātiskā instalēšana ir izslēgta. Instalējiet to sadaļā Iestatījumi > Serveris.",
         container:
-          "Šis Novogent darbojas no Docker attēla. Atjauniniet attēlu tur, kur tas darbojas.",
+          "Šis Novogent darbojas no Docker attēla. Vispirms sadaļā Iestatījumi > Rezerves kopijas izveidojiet kopiju un lejupielādējiet to. Tad atjauniniet attēlu tur, kur to mitināt.",
         noService: "Lai to instalētu, serverī palaidiet komandu novogent update.",
       },
       doneTitle: "Novogent {{version}} ir instalēts",
@@ -903,6 +967,62 @@ export const settings: Translated = {
     done: "Skaidrs",
     open: "Atvērt",
     notes: {
+      quietTopics: {
+        title: "Klusās tēmas pašas noliekas malā",
+        body: "Tēma, kurā 30 dienas neviens nav rakstījis, nonāk arhīvā. Piespraustās un tās, kurās darbs vēl nav pabeigts, paliek. Uzrakstiet arhivētā, un tā atgriežas.",
+      },
+      botMail: {
+        title: "Pārsūtiet e-pastu Botam",
+        body: "Īpašnieks Bota lapā savieno pastkasti ar Botu. Tad pārsūtiet tam to, pie kā jāstrādā. Adreses, no kurām rakstāt, apstipriniet vienu reizi.",
+      },
+      meetingNotes: {
+        title: "Lai Bots veic piezīmes zvanā",
+        body: "Nosūtiet Botu uz Google Meet zvanu no tā lapas. Pēc tam izlasiet kopsavilkumu un lēmumus un ielieciet uzdevumus uz dēļa.",
+      },
+      fileVersions: {
+        title: "Atgriezieties pie agrāka faila",
+        body: "Kad Bots nodod failu vēlreiz, agrākās versijas paliek. Atveriet failu, lai tās salīdzinātu vai kādu atliktu atpakaļ.",
+      },
+      mailStyle: {
+        title: "Boti var rakstīt e-pastu kā jūs",
+        body: "Izvēlieties nosūtītās vēstules, un Boti iemācīsies, kā sveicināties, atbildēt un noslēgt. Jūs izlemjat, ko no tā tie patur.",
+      },
+      nameThings: {
+        title: "Norādiet uz tēmu, uzdevumu vai failu ar @",
+        body: "Bota čatā ierakstiet @ un izvēlieties, ko domājat. Bots izlasīs tieši to.",
+      },
+      decideAlone: {
+        title: "Izvēlieties, cik daudz Boti izlemj paši",
+        body: "Iestatiet „Vadīts”, „Standarta” vai „Patstāvīgs” visam uzņēmumam, komandai vai vienam Botam. Vadīta Bota ziņas ārējiem cilvēkiem gaida jūs kā melnraksti.",
+      },
+      sendsOutside: {
+        title: "Boti tagad sūta ziņas cilvēkiem ārpusē",
+        body: "Kad aiz darba stāv kāds no uzņēmuma, Bota ziņa tiek nosūtīta un ierakstīta lapā „Lēmumi”. Darbs, ko sāka ziņa no ārpuses, joprojām gaida kā melnraksts. Īpašnieks darbības politikā var aizturēt visas ziņas.",
+      },
+      peopleRights: {
+        title: "Dodiet cilvēkiem tieši to, kas vajadzīgs",
+        body: "Īpašnieki piekļūst visiem Botiem, bet ne citu cilvēku privātajām sarunām. Dalībniekam var atsevišķi atļaut veidot Botus, izmantot darba mapi, noteikt budžetus vai aicināt cilvēkus.",
+      },
+      freshData: {
+        title: "Veci dati vairs nepaliek nepamanīti",
+        body: "Uzskaitiet datus, uz kuriem paļaujas uzņēmums, Botu, kas tos uztur, un cik veci tie drīkst kļūt. Kad tie kļūst par veciem, šim Botam uztic tos atjaunot.",
+      },
+      routineChecked: {
+        title: "Bots var pārbaudīt rutīnas rezultātus",
+        body: "Izvēlieties Botu, kas izlasa katru rutīnas rezultātu un prasa labojumus. Pēc diviem labojumiem izlemj cilvēks. Rutīnu, kas neizdodas, saņem augstākais Bots.",
+      },
+      signInCode: {
+        title: "Kods pēc paroles",
+        body: "Sadaļā „Pierakstīšanās un drošība” pievienojiet autentifikatora lietotni. Tad, pierakstoties ar paroli, prasīs arī tās kodu.",
+      },
+      ownLayout: {
+        title: "Iekārtojiet čatu pa savam",
+        body: "Paslēpiet abas sānjoslas, piespraudiet čatus saraksta augšā un izvēlieties, cik platas ir ziņas. Pārējās jūsu ierīces seko.",
+      },
+      menuBarPanel: {
+        title: "Jūsu Boti Mac izvēlņu joslā",
+        body: "Datora lietotnes ikona izvēlņu joslā atver paneli ar jūsu darbvietām, to Botiem un ātro čatu.",
+      },
       makingBot: {
         title: "Vērojiet, kā top jauns Bots",
         body: "Kamēr Hermes iestata jaunu Botu, tā lapā redzams katrs pabeigtais solis. Lapu var arī aizvērt, Bots tik un tā tiks izveidots.",

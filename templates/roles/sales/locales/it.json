@@ -2,6 +2,20 @@
   "title": "Vendite",
   "promise": "Non perde di vista nessun potenziale cliente",
   "purpose": "Potenziali clienti, offerte e follow-up",
+  "starters": {
+    "followup": {
+      "label": "Chi va ricontattato?",
+      "message": "Elenca i potenziali clienti a cui nessuno scrive da una settimana o più, e prepara un breve messaggio per ognuno. Non inviare nulla."
+    },
+    "offer": {
+      "label": "Scrivi un’offerta",
+      "message": "Scrivi un’offerta da ciò che ti dico. Il cliente, cosa gli serve e il nostro prezzo:"
+    },
+    "meeting": {
+      "label": "Prepara un incontro di vendita",
+      "message": "Preparami per un incontro di vendita: chi sono, di cosa hanno probabilmente bisogno, cinque domande da fare e le obiezioni da aspettarsi. Incontro:"
+    }
+  },
   "keeps": {
     "leads": "I potenziali clienti e il prossimo passo con ognuno, in records/leads",
     "offers": "Offerte e follow-up, finché la trattativa non è vinta o persa"

@@ -166,7 +166,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Docker 컨테이너",
-        hint: "명령어가 전용 컨테이너에서 실행되고 작업 공간은 계속 유지돼요. 서버에는 접근할 수 없어요.",
+        hint: "명령어는 계속 유지되는 작업 공간이 있는 전용 컨테이너에서 실행돼요. 브라우저에서 하는 단계는 여전히 서버에서 실행돼요.",
       },
       modal: {
         label: "Modal 클라우드 샌드박스",

@@ -12,7 +12,7 @@ export const readiness: Translated = {
   todo_other: "할 일 {{count}}개",
   onboarding: {
     title: "{{main}}의 초기 설정 안내",
-    footer: "함께 일하면서 {{main}}의 안내에 따라 한 단계씩 진행해요.",
+    footer: "함께 일하는 동안 필요할 때 {{main}}에게서 하나씩 안내를 받아요.",
     steps: {
       preferences: "봇이 일하는 방식",
       firstWork: "첫 번째 실제 작업",
@@ -27,7 +27,7 @@ export const readiness: Translated = {
     continue: "채팅에서 계속하기",
     start: "채팅에서 초기 설정 시작",
     again: "초기 설정 다시 시작",
-    startLine: "{{main}}의 맞춤 설정 추천부터 시작해 한 단계씩 진행해요.",
+    startLine: "{{main}}에게서 나를 위한 일부터 시작하고 나머지는 필요할 때 안내받아요.",
     draft: "Novogent 초기 설정을 계속 진행해 줘.",
     failed: "초기 설정을 변경하지 못했어요. 다시 시도해 주세요.",
   },
@@ -73,6 +73,7 @@ export const readiness: Translated = {
     toolsReady: "켜져 있는 도구가 모두 작동해요.",
     toolsWaiting_other: "켜져 있는 도구 {{count}}개는 아직 설정이 필요해요.",
     memoryOn: "모든 봇에 켜져 있어요.",
+    memorySilent: "켜져 있지만 응답하지 않아요. 봇은 메모리 없이 계속 일해요.",
     memoryHere: "꺼져 있어요. 이 서버의 Docker에서 실행할 수 있어요.",
     memoryDocker:
       "꺼져 있어요. 여기에는 실행 중인 Docker가 없어서 다른 곳의 메모리 서비스에 연결해야 해요.",
@@ -89,6 +90,7 @@ export const readiness: Translated = {
     backupsNotYet: "켜져 있어요. 아직 백업한 적은 없어요.",
     backupsFailed: "마지막 백업에 실패했어요.",
     backupsOnlyHere: "사본이 모두 이 컴퓨터에만 있어요.",
+    backupsSameVolume: "모든 사본이 컨테이너 자체 볼륨에 있어 함께 사라져요.",
     backupsCopyFailed: "마지막 백업을 이 컴퓨터 밖에 복사하지 못했어요.",
     backupsUnavailable: "이 서버는 백업을 보관하지 않아요.",
     phoneReady_other: "소유자가 기기 {{count}}대에서 알림을 받아요.",
@@ -98,6 +100,8 @@ export const readiness: Translated = {
     hermesCurrent: "최신 버전이에요.",
     hermesUpdate: "새 버전이 나왔어요.",
     hermesUpdating: "업데이트하고 있어요.",
+    hermesOutlived:
+      "업데이트했지만 이전 버전이 아직 실행 중이에요. 작업 중인 봇이 없으면 다시 시작해요.",
     hermesUpdateElsewhere: "새 버전이 나왔어요. Hermes를 실행하는 쪽에서 업데이트해요.",
     hermesUntested:
       "지금 Novogent에 맞는 최신 버전이에요. 더 새로운 버전이 나왔지만 아직 테스트하지 않았어요.",

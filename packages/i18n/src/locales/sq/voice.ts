@@ -29,6 +29,7 @@ export const voice: Translated = {
   dictate: "Fol në vend që të shkruash",
   dictation: {
     listening: "Po të dëgjon…",
+    allowMic: "Për të nisur, lejo mikrofonin te shfletuesi.",
     working: "Po kthehet në tekst…",
     done: "Mbarova, ktheje në tekst",
     cancel: "Anulo",
@@ -44,6 +45,11 @@ export const voice: Translated = {
   },
   readAloud: "Lexoje me zë",
   stopReading: "Ndal leximin",
+  replies: {
+    read: "Lexo përgjigjet me zë",
+    costs: "Ky zë kushton para për çdo përgjigje që lexon.",
+    mayCost: "Ky zë mund të kushtojë para për çdo përgjigje.",
+  },
   listen: "Dëgjo",
   listenTo: "Dëgjo si flet {{name}}",
   problems: {

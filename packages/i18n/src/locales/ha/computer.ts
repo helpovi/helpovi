@@ -168,7 +168,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Container na Docker",
-        hint: "Umarnai na gudana a nasu container, da wurin aiki mai ɗorewa. Ba za su iya kaiwa ga server ba.",
+        hint: "Umarnai na gudana a nasu container, da wurin aiki mai ɗorewa. Matakai a burauzarsa na gudana a kan server har yanzu.",
       },
       modal: {
         label: "Sandbox na cloud a Modal",

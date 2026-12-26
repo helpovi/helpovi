@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "Hraði",
     channels: "Í skilaboðaforritum",
   },
+  looks: "Skoða skjöl áður en þau eru afhent",
+  looksNote:
+    "Bottinn skoðar hverja síðu í fullgerðum glærum, Word- og PDF-skrám og lagar það sem hann finnur. Það tekur aðeins lengri tíma og notar líkanið meira.",
+  looksError: "Ekki tókst að vista þetta. Athugaðu hvort Hermes sé í gangi og reyndu aftur.",
   summaryNote: "Breytingar hér taka gildi frá og með næstu skilaboðum.",
   helpersNote: "Hjálparar eru afrit af Bottanum sem vinna samtímis að ólíkum hlutum stórs verks.",
   known: {

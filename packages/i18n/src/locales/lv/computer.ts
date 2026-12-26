@@ -165,7 +165,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Docker konteiners",
-        hint: "Komandas tiek izpildītas atsevišķā konteinerā ar pastāvīgu darba mapi. Serverim tās piekļūt nevar.",
+        hint: "Komandas tiek izpildītas atsevišķā konteinerā ar pastāvīgu darba mapi. Soļi tā pārlūkā joprojām darbojas serverī.",
       },
       modal: {
         label: "Modal mākoņa smilškaste",

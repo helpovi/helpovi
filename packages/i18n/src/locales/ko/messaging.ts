@@ -72,6 +72,8 @@ export const messaging: Translated = {
     home: "기본 채팅",
     homeNote: "Hermes가 루틴 결과를 여기로 보내요.",
     guide: "{{platform}} 설정 안내",
+    dropsAllMail:
+      "아직 {{name}}에게 도착하는 메일이 없어요. 메일을 몇 통 받기 전까지는 실제 보낸 사람을 알 수 없어요. 서로 다른 이메일 제공업체 2곳에서 메일을 3통 이상 보낸 다음 “확인”을 누르세요. 이 메시지가 계속되면 설정 안내에 따라 설정에서 “{{setting}}” 항목을 입력하세요.",
     settings: "설정",
     settingsNote: "Hermes가 이 봇에만 저장해요. 저장한 키는 다시 볼 수 없어요.",
     advanced_other: "설정 {{count}}개 더",
@@ -163,6 +165,8 @@ export const messaging: Translated = {
     listed: "연결됐어요. 설정할 때 지정한 사람만 {{name}}에게 메시지를 보낼 수 있어요.",
     paired: "연결됐어요. 허용한 사람만 {{name}}에게 메시지를 보낼 수 있어요.",
     nobody: "연결됐지만 아직 메시지를 보낼 수 있는 사람이 없어요. 아래에서 허용해 주세요.",
+    senders_unknown:
+      "연결됐지만 아직 {{name}}에게 메일이 도착하지 않아요. 실제 보낸 사람을 알 수 없기 때문이에요. 서로 다른 이메일 제공업체 2곳에서 몇 통 보낸 다음 다시 확인하세요.",
     connected: "연결됐어요.",
     off: "꺼져 있어요.",
     incomplete: "설정이 끝나지 않았어요.",
@@ -319,6 +323,33 @@ export const messaging: Translated = {
       "허용하면 {{person}}님도 {{name}} 봇과 대화할 수 있어요. 그러면 누구와 대화하든 봇이 메모와 지난 채팅 검색을 쓰지 못해요.",
     notKeptApart:
       "아무도 허용하지 않았어요. {{name}} 봇이 실행되는 컴퓨터에서 채팅 보호 설정을 확인하지 못했어요. 1분 후에 다시 시도해 주세요.",
+  },
+  chats: {
+    title: "다른 곳의 대화",
+    intro: "사람들이 메신저에서 {{name}}에게 쓴 내용이에요. 여기에서 읽고 그 앱에서 답하세요.",
+    empty: "아직 메신저에서 {{name}}에게 쓴 사람이 없어요.",
+    failed:
+      "대화를 불러오지 못했어요. {{name}}의 컴퓨터가 켜져 있는지 확인하고 다시 시도해 주세요.",
+    search: "이 대화에서 검색",
+    searchFailed:
+      "대화를 검색하지 못했어요. {{name}}의 컴퓨터가 켜져 있는지 확인하고 다시 시도해 주세요.",
+    noMatch: "이 단어가 있는 대화가 없어요.",
+    older: "이전 대화 보기",
+    group: "{{platform}}의 그룹",
+    botSaid: "{{name}}: {{text}}",
+    closed_other: "{{platform}}의 비공개 대화 {{count}}개",
+    closedWhy: "작성자가 여기에 계정이 있어 본인만 읽을 수 있어요.",
+    with: "{{platform}}, 상대: {{name}}",
+    messages: "메시지",
+    readFailed:
+      "이 대화를 불러오지 못했어요. {{name}}의 컴퓨터가 켜져 있는지 확인하고 다시 시도해 주세요.",
+    gone: "더 이상 저장돼 있지 않음",
+    goneBody: "이 대화는 봇의 컴퓨터에서 삭제됐어요.",
+    refused: "이 대화는 내가 읽을 수 없어요.",
+    answerThere: "이 대화는 {{platform}}에서 진행돼요. 거기에서 답하세요.",
+    onlyRead: "이 대화는 {{platform}}에서 진행돼요. 여기에서는 읽기만 할 수 있어요.",
+    mine: "여기에서는 나만 읽을 수 있어요.",
+    open: "{{platform}} 열기",
   },
   person: {
     telegram: "Telegram 사용자 {{id}}",

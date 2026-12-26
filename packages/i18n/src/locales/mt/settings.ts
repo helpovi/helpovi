@@ -33,6 +33,7 @@ export const settings: Translated = {
     backups: "Backups",
     memory: "Memorja",
     server: "Server",
+    deleted: "Imħassra",
     about: "Dwar",
   },
   frame: {
@@ -105,6 +106,9 @@ export const settings: Translated = {
     lookout: "Noti fil-ġenb waqt li Bot ikun qed jaħdem",
     lookoutNote:
       "Wara xogħol twil li Bot ikun għamel għalik, ħarsa ħafifa lejn iċ-chat tista’ turik xi ħaġa waħda li jkun jisgħobbik titlef. Isir bil-mudell tal-Bot stess.",
+    suggest: "Issuġġerixxi l-messaġġ li jmiss",
+    suggestNote:
+      "Wara risposta, il-kaxxa vojta tal-messaġġ turi x’tista’ tistaqsi wara. Jintbagħat biss meta tibagħtu int. Kull suġġeriment hu talba qasira oħra lill-mudell tal-Bot innifsu, u tiswa ftit.",
   },
   appearance: {
     title: "Dehra",
@@ -120,6 +124,7 @@ export const settings: Translated = {
     larger: "Kitba ikbar",
     largest: "L-ikbar kitba",
     note: "Tinżamm mal-kont tiegħek, għalhekk tidher l-istess fuq kull apparat li tidħol minnu.",
+    columnsNote: "Fuq l-iskrin tibqa’ l-paġna biss. Ġibhom lura b’{{keys}}",
     companyColour: "Kulur tal-ispazju tax-xogħol",
     companyColourNote:
       "L-ikona fuq nett tal-menu tieħu dan il-kulur għal kulħadd. Agħżel kulur li jgħinek tagħraf l-ispazji tax-xogħol tiegħek.",
@@ -167,9 +172,9 @@ export const settings: Translated = {
     intro:
       "Skont l-iskeda tiegħek, Novogent jagħmel backup tar-rekords, il-kontijiet, il-folder tax-xogħol u l-memorja tal-ispazju tax-xogħol. Jagħmel backup ukoll tal-Bots, il-konversazzjonijiet u r-rutini fuq kull kompjuter konness.",
     unavailable:
-      "Dan is-server jaħdem mingħajr folder tal-installazzjoni, għalhekk ma jagħmilx backups. Agħmel backup tal-folder tad-dejta tal-post fejn qed jaħdem.",
+      "Dan is-server jaħdem mingħajr folder tal-installazzjoni, għalhekk ma jagħmilx backups. Waqqaf Novogent u kkopja l-folder tad-dejta tiegħu int.",
     unavailableRestore:
-      "Biex tmur lura għal stat ta’ qabel, waqqaf il-container, erġa’ poġġi l-volum tad-dejta tiegħu mill-backup li żżomm il-pjattaforma li tħaddmu (Docker, Coolify), u erġa’ ibdieh.",
+      "Biex tmur lura għal stat ta’ qabel, waqqaf Novogent, erġa’ poġġi l-folder tad-dejta mill-kopja tiegħek, u erġa’ ibdieh.",
     off: {
       title: "Agħmel backup tal-ispazju tax-xogħol bi skeda",
       body: "Kull backup hu kriptat b’ċavetta tal-irkupru li żżomm int biss. Mingħajrha ħadd ma jiftaħ backup, lanqas Novogent.",
@@ -213,6 +218,8 @@ export const settings: Translated = {
       off: "Il-backups għad m’għandhomx ċavetta tal-irkupru.",
       notInstalled: "Dan is-server ma jagħmilx backups.",
       busy: "Għaddej backup jew irkupru ieħor. Erġa’ pprova meta jispiċċa.",
+      changed:
+        "Kien hemm Bots qed jaħdmu waqt li kien qed isir il-backup, għalhekk ma nżamm l-ebda backup. Erġa’ pprova meta jkunu lesti.",
       hermes: "Hermes ma setax jagħmel backup tiegħu nnifsu. Ara li qed jaħdem u erġa’ pprova.",
       database: "Ir-rekords ta’ Novogent ma nqrawx.",
       archive: "Il-backup ma nkitibx. Ara kemm hemm spazju liberu fuq id-disk tas-server.",
@@ -222,6 +229,17 @@ export const settings: Translated = {
     missingMemory:
       "Id-database tal-memorja mhix fl-aħħar backup, għax is-servizz tal-memorja ma kienx qed jaħdem. Ara Settings > Memorja.",
     missingHermesFiles: "Hermes ħalla xi fajls barra mill-aħħar backup. Il-bqija qiegħed fih.",
+    missingMemoryElsewhere:
+      "Il-memorja taħdem bħala servizz għaliha li Novogent ma jistax jagħmel backup tiegħu minn hawn, għalhekk id-database tagħha mhix fil-backup. Agħmel backup tagħha fejn taħdem. Irkupru jħalliha kif inhi.",
+    sameVolume:
+      "Novogent jaħdem f’container, u dawn il-backups qegħdin fl-istess volum bħall-ispazju tax-xogħol. Jekk jintilef dak il-volum, jintilfu huma wkoll. Issettja “Ikkopja f’ħażna S3” hawn taħt, jew niżżel backup u żommu x’imkien ieħor.",
+    leftOut: {
+      title: "Mhux fil-backup",
+      signIns: "Is-siti li l-Bots daħlu fihom fil-browser tagħhom. Wara irkupru, erġa’ daħħalhom.",
+      downloads:
+        "Dak li l-għodod tal-Bots jistgħu jerġgħu jniżżlu, bħal mudelli lokali, programmi u caches. L-ewwel użu wara irkupru jdum iktar.",
+      memory: "Id-database ta’ servizz tal-memorja li Novogent ma jħaddimx hu.",
+    },
     folderFailed: "L-aħħar backup ma ġiex ikkupjat fil-folder.",
     s3Failed: "L-aħħar backup ma ttellax fil-ħażna.",
     kept: {
@@ -315,6 +333,8 @@ export const settings: Translated = {
         "Fuq kull kompjuter imqabbad, iftaħ l-app tad-desktop ta’ Novogent. Uża l-arkivju ta’ dak il-kompjuter mill-backup irkuprat u kodiċi tat-tqabbid ġdid mill-ispazju tax-xogħol.",
       start: "Irkupra backup",
       startHint: "Mis-server, mill-folder, mill-ħażna jew minn fajl fuq dan l-apparat",
+      container:
+        "Hawn Novogent jaħdem f’container. Irkupru jwaqqaf il-container u jpoġġi l-backup f’postu meta jerġa’ jibda. Docker u Coolify jibdewh waħedhom, sakemm ir-restart policy tiegħu ma tkunx mitfija. F’dak il-każ ibdih int.",
       noService: {
         title: "Dan is-server ma jistax jirristartja waħdu",
         body: "Novogent jieqaf biex ipoġġi backup f’postu, u hawn m’hemmx servizz li jerġa’ jibdieh. Ħaddem novogent restore bil-fajl tal-backup fuq il-kompjuter tas-server.",
@@ -347,7 +367,7 @@ export const settings: Translated = {
         "Novogent reġa’ beda, bil-kontijiet tal-backup. Idħol b’wieħed minnhom kif kien dak iż-żmien biex tara kif spiċċa l-irkupru.",
       signInAction: "Idħol",
       notBack:
-        "Novogent għadu ma reġax beda. Erġa’ llowdja din il-paġna fi ftit minuti. Jekk jibqa’ ma jibdiex, ibdieh mill-kompjuter tas-server.",
+        "Novogent għadu ma reġax beda. Erġa’ llowdja din il-paġna fi ftit minuti. Jekk jibqa’ ma jibdiex, ibda Novogent, jew il-container li jaħdem fih, fuq il-kompjuter tas-server.",
       problems: {
         notInstalled: "Dan is-server m’għandux installazzjoni x’tirkupra.",
         noService:
@@ -358,6 +378,10 @@ export const settings: Translated = {
         fetch: "Il-backup ma tniżżilx mill-ħażna. Iċċekkja “Ikkopja f’ħażna S3” u erġa’ pprova.",
         wrongKey: "Din iċ-ċavetta tal-irkupru ma tiftaħx il-backup.",
         notABackup: "Novogent ma setax jivverifika dan il-backup. Agħżel ieħor li jkun komplut.",
+        otherVersion:
+          "Dan il-backup sar b’verżjoni oħra ta’ Novogent jew ta’ Hermes, għalhekk ma nbidel xejn. Irkuprah bil-verżjoni li għamlitu, u aġġorna wara.",
+        otherAccess:
+          "Il-kontijiet jew il-permessi hawn inbidlu wara dan il-backup, jew hu minn spazju tax-xogħol ieħor, għalhekk ma nbidel xejn. Irkuprah f’Novogent ġdid u vojt qabel ma xi ħadd joħloq kont hemm.",
         undoPoint: "Ma sarx backup ta’ dak li hemm issa, għalhekk ma ġie rkuprat xejn.",
         hermesRefused: "Hermes irrifjuta l-backup u ma rkupra xejn. Novogent baqa’ kif kien.",
         failed: "L-irkupru waqaf qabel ma tlesta.",
@@ -403,7 +427,7 @@ export const settings: Translated = {
     moving: {
       title: "Kif taqleb għal kompjuter ieħor",
       steps:
-        "Agħmel backup komplut u itfi s-server il-qadim, biex il-Bots jaħdmu f’post wieħed biss. Installa Novogent fuq il-kompjuter il-ġdid. Fis-Settings, iftaħ Backups u tella’ l-fajl jew agħżel il-folder jew il-ħażna tiegħu. Irkuprah biċ-ċavetta tal-irkupru.",
+        "Agħmel backup komplut u itfi s-server il-qadim, biex il-Bots jaħdmu f’post wieħed biss. Installa l-istess verżjoni ta’ Novogent fuq il-kompjuter il-ġdid. Qabel ma xi ħadd joħloq kont hemm, ħaddem novogent restore bil-fajl tal-backup u ċ-ċavetta tal-irkupru tiegħek.",
     },
   },
   remoteAccess: {
@@ -578,6 +602,45 @@ export const settings: Translated = {
       low: "Baxxa",
       unknown: "Bla grad",
     },
+  },
+  problems: {
+    what: {
+      value: "Is-setting “{{setting}}” għandu valur li Hermes ma jistax juża: {{now}}.",
+      hidden: "Is-setting “{{setting}}” għandu valur li Hermes ma jistax juża.",
+      timezone:
+        "Iż-żona tal-ħin ta’ dan il-Bot, “{{now}}”, ma teżistix, għalhekk l-arloġġ u r-rutini tiegħu jużaw il-ħin tas-server.",
+      list: "Is-setting “{{setting}}” fih lista miktuba bħala test, għalhekk Hermes jinjoraha: {{now}}",
+      misplaced: "Is-setting “{{setting}}” qiegħed fejn Hermes ma jaqrahx.",
+      twice: "Is-setting “{{setting}}” hemm darbtejn, u Hermes jaqra wieħed biss minnhom.",
+      differs:
+        "Is-setting “{{setting}}” għandu żewġ valuri differenti: {{next}}, li juża l-mudell ta’ dan il-Bot, u {{now}}, li Hermes ma jaqrax.",
+      servers: "Hemm żball fil-lista ta’ servers tal-mudelli li jista’ juża dan il-Bot.",
+      backup:
+        "Il-mudell ta’ riżerva ta’ dan il-Bot mhux issettjat sew, għalhekk jista’ ma jidħolx minflok meta jfalli l-mudell prinċipali.",
+      unreadable:
+        "Is-settings ta’ dan il-Bot ma jistgħux jinqraw, għalhekk jista’ jkun li ma jirrispondix.",
+      other: "Hemm xi ħaġa ħażina fis-settings ta’ dan il-Bot.",
+    },
+    repair: {
+      usual: "“Sewwi” jerġa’ jpoġġi l-valur ta’ Hermes stess: {{next}}.",
+      cleared: "“Sewwi” jneħħi dan il-valur, u Hermes ikompli mingħajru.",
+      timezone: "“Sewwi” jneħħiha, u l-Bot iżomm iż-żona tal-ħin tas-server.",
+      list: "“Sewwi” jibdel it-test fil-lista li fih, u minn hemm ’il quddiem tgħodd: {{next}}",
+      twice: "“Sewwi” jneħħi dak li Hermes ma jaqrax. Ma jinbidel xejn iktar.",
+    },
+    fix: "Sewwi",
+    fixFor: "Sewwi dan is-setting ta’ {{name}}",
+    fixed: "Is-setting ta’ {{name}} issewwa",
+    stays: "Hermes għadu jsib din il-problema fis-settings ta’ {{name}}",
+    fixFailed: "Ma ssewwiex. Erġa’ pprova.",
+    undoFailed: "Il-valur l-antik ma reġax lura. Erġa’ pprova.",
+    ask: "Ħalli Bot isewwi dan",
+    askFor: "Ħalli Bot isewwi dan is-setting ta’ {{name}}",
+    mainOut:
+      "Bħalissa l-Bot prinċipali tiegħek, {{bot}}, ma jistax jiġi mistoqsi. Sewwi l-konnessjoni tas-server ma’ Hermes, imbagħad erġa’ pprova.",
+    details: "Dettalji",
+    message:
+      "Hermes isib problema fis-settings ta’ {{name}}. Sewwiha: l-ewwel ara s-setting, ibdlu bl-azzjoni tas-settings biex inkun nista’ nreġġgħu lura, imbagħad iċċekkja li l-problema m’għadhiex hemm. Jekk ma tistax tibdlu, jew żewġ valuri huma differenti u ma tistax tgħid liema hu t-tajjeb, tibdel xejn u għidli bi kliem sempliċi x’għandi nagħmel. Dan jgħid Hermes:",
   },
   logs: {
     title: "Logs",
@@ -783,13 +846,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Dan Novogent jaħdem minn image ta’ Docker. Biex tikseb verżjonijiet ġodda, aġġorna l-image fejn qed tħaddimha.",
+        "Dan Novogent jaħdem minn image ta’ Docker. Qabel ma taġġornah, agħmel backup u niżżlu jew ikkopjah f’ħażna S3. Imbagħad aġġorna l-image fejn qed tħaddimha.",
       noService:
         "Dan is-server m’għandux servizz fl-isfond, għalhekk ma jistax jirristartja waħdu. Biex tikseb verżjonijiet ġodda, ħaddem novogent update fuq is-server.",
       development: "Din hija kopja tal-iżvilupp. Il-verżjonijiet ġodda jaslu mal-kodiċi tagħha.",
       workspace:
         "L-ewwel spazju tax-xogħol fuq dan is-server jieħu ħsieb l-aġġornamenti għall-ispazji kollha. Biex tarahom, iftaħ is-settings tiegħu.",
     },
+    backUpFirst: "Mur f’Backups",
     notes: "X’jinbidel",
     install: "Installa issa",
     postpone: "Ipposponi b’ġurnata",
@@ -830,7 +894,8 @@ export const settings: Translated = {
         shared:
           "Novogent ieħor fuq dan il-kompjuter juża l-istess Hermes, għalhekk l-aġġornament ma jinstallax ruħu. Agħżel ħin tajjeb u installah minn Settings > Server.",
         off: "L-installazzjoni awtomatika mitfija. Installah minn Settings > Server.",
-        container: "Dan Novogent jaħdem minn image ta’ Docker. Aġġorna l-image fejn qed tħaddimha.",
+        container:
+          "Dan Novogent jaħdem minn image ta’ Docker. L-ewwel agħmel backup f’Settings > Backups u niżżlu. Imbagħad aġġorna l-image fejn qed tħaddimha.",
         noService: "Biex tinstallah, ħaddem novogent update fuq is-server.",
       },
       doneTitle: "Novogent {{version}} installat",
@@ -925,6 +990,62 @@ export const settings: Translated = {
     done: "Fhimt",
     open: "Iftaħ",
     notes: {
+      quietTopics: {
+        title: "Is-suġġetti kwieti jmorru waħedhom fl-arkivju",
+        body: "Suġġett li ħadd ma kiteb fih għal 30 ġurnata jmur fl-arkivju. Is-suġġetti ppinnjati u dawk b’xogħol miftuħ jibqgħu. Ikteb f’wieħed arkivjat u jerġa’ lura.",
+      },
+      botMail: {
+        title: "Għaddi emails lil Bot",
+        body: "Wieħed mis-sidien jikkonnettja kaxxa tal-email ma’ Bot fil-paġna tal-Bot. Imbagħad għaddilu dak li għandu jaħdem fuqu. Ikkonferma darba l-indirizzi li tikteb minnhom.",
+      },
+      meetingNotes: {
+        title: "Ħalli Bot jieħu n-noti f’telefonata",
+        body: "Ibgħat Bot f’telefonata fuq Google Meet mill-paġna tiegħu. Wara taqra s-sommarju u d-deċiżjonijiet, u tpoġġi l-kompiti fuq it-tabellun.",
+      },
+      fileVersions: {
+        title: "Erġa’ lura għal verżjoni ta’ qabel ta’ fajl",
+        body: "Meta Bot jerġa’ jgħaddi fajl, il-verżjonijiet ta’ qabel jibqgħu. Iftaħ il-fajl biex tqabbilhom jew iġġib waħda lura.",
+      },
+      mailStyle: {
+        title: "Il-Bots jistgħu jiktbu emails bħalek",
+        body: "Agħżel emails li bgħatt, u l-Bots tiegħek jitgħallmu kif issellem, twieġeb u tagħlaq. Tiddeċiedi int x’iżommu.",
+      },
+      nameThings: {
+        title: "Semmi suġġett, kompitu jew fajl b’@",
+        body: "Ikteb @ fiċ-chat ta’ Bot u agħżel dak li trid tgħid. Il-Bot imbagħad jaqra dak eżatt.",
+      },
+      decideAlone: {
+        title: "Agħżel kemm jiddeċiedu waħedhom il-Bots",
+        body: "Iffissa Iggwidat, Standard jew Indipendenti għall-kumpanija kollha, għal tim jew għal Bot wieħed. Il-messaġġi ta’ Bot Iggwidat lil nies minn barra jistennewk bħala abbozzi.",
+      },
+      sendsOutside: {
+        title: "Issa l-Bots jibagħtu lil nies minn barra",
+        body: "Meta wara x-xogħol ikun hemm xi ħadd tal-kumpanija, il-messaġġ ta’ Bot joħroġ u jitniżżel f’Deċiżjonijiet. Xogħol li beda b’messaġġ minn barra għadu jistenna bħala abbozz. Wieħed mis-sidien jista’ jżomm kull messaġġ f’Politika operattiva.",
+      },
+      peopleRights: {
+        title: "Agħti lin-nies eżatt dak li għandhom bżonn",
+        body: "Is-sidien jaslu għand kull Bot, imma mhux għall-konversazzjonijiet privati ta’ nies oħra. Membru jista’ jingħata permess joħloq Bots, juża l-folder tax-xogħol, jiffissa baġits jew jistieden nies, kull wieħed għalih.",
+      },
+      freshData: {
+        title: "Dejta antika ma tibqax tgħaddi inosservata",
+        body: "Niżżel id-dejta li tiddependi fuqha l-kumpanija tiegħek, il-Bot li jżommha u kemm tista’ tiqdiem. Meta tiqdiem wisq, dak il-Bot jingħata kompitu biex jaġġornaha.",
+      },
+      routineChecked: {
+        title: "Bot jista’ jiċċekkja r-riżultati ta’ rutina",
+        body: "Agħżel Bot li jaqra kull riżultat ta’ rutina u jitlob il-korrezzjonijiet. Wara żewġ korrezzjonijiet tiddeċiedi persuna. Rutina li tfalli tingħata lill-Bot ta’ fuq.",
+      },
+      signInCode: {
+        title: "Kodiċi wara l-password",
+        body: "Żid authenticator app f’Dħul u sigurtà. Imbagħad, meta tidħol bil-password, tintalab ukoll il-kodiċi tagħha.",
+      },
+      ownLayout: {
+        title: "Irranġa ċ-chat kif trid int",
+        body: "Aħbi ż-żewġ pannelli tal-ġenb, ippinnja chats fuq nett tal-lista u agħżel kemm ikunu wiesgħa l-messaġġi. L-apparati l-oħra tiegħek jagħmlu l-istess.",
+      },
+      menuBarPanel: {
+        title: "Il-Bots tiegħek fil-menu bar tal-Mac",
+        body: "L-ikona tal-app tad-desktop fil-menu bar tiftaħ pannell bl-ispazji tax-xogħol tiegħek, il-Bots tagħhom u chat malajr.",
+      },
       makingBot: {
         title: "Ara Bot ġdid jitlesta",
         body: "Waqt li Hermes jissettja Bot ġdid, il-paġna tiegħu turi kull pass kif jitlesta. Tista’ titlaq, u l-Bot xorta jinħoloq.",

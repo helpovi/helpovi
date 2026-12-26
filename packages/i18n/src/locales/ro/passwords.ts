@@ -83,6 +83,29 @@ export const passwords: Translated = {
     not_found: "Eliminat deja.",
     failed: "Datele nu s-au putut salva. Încearcă din nou.",
   },
+  signIns: {
+    title: "Conectat la",
+    note: "Site-urile la care {{name}} este conectat în browserul lui. Deconectarea de aici nu închide conectările din alte locuri, iar contul rămâne. Ca să le închei și pe acelea, folosește setările site-ului.",
+    empty:
+      "Niciun site încă. Apare aici unul când {{name}} se conectează cu date salvate sau când te conectezi tu pentru el pe computerul lui.",
+    loadError: "Nu s-a putut citi unde este conectat Botul.",
+    by: {
+      login: "Din {{day}}, cu date de conectare salvate",
+      person: "Din {{day}}, de o persoană pe computerul lui",
+    },
+    waiting: "Nu este încă deconectat. Se întâmplă înainte ca Botul să mai deschidă o pagină.",
+    signOut: "Deconectează",
+    signOutOf: "Deconectează de la {{site}}",
+    ask: "Deconectarea nu poate fi anulată. Botul trebuie să se conecteze din nou ca să folosească site-ul.",
+    along: "Se deconectează și: {{sites}}.",
+    alongMore_one: "Se deconectează și: {{sites}} și încă {{count}}.",
+    alongMore_few: "Se deconectează și: {{sites}} și încă {{count}}.",
+    alongMore_other: "Se deconectează și: {{sites}} și încă {{count}}.",
+    ended: "Deconectat de la {{site}}.",
+    willEnd:
+      "Nu este încă deconectat de la {{site}}. Se întâmplă înainte ca Botul să mai deschidă o pagină.",
+    failed: "Nu s-a putut deconecta. Încearcă din nou.",
+  },
   keys: {
     title: "Chei",
     note: "Aici stau cheile date de conexiuni și servicii pentru {{name}}, alături de cheile pe care le adaugi pentru comenzi. Novogent nu afișează niciodată valoarea unei chei.",

@@ -55,6 +55,11 @@ export const apps: Translated = {
     title: "Versi",
     pick: "Versi {{app}}",
     newest: "Terbaru, {{when}}",
+    newer:
+      "Versi baru sudah siap. Halaman ini tidak lagi menyimpan apa pun, dan yang Anda ketik akan hilang saat versi baru dibuka. Salin dulu jika perlu.",
+    openNewer: "Buka versi baru",
+    changed: "Ada versi baru aplikasi {{app}}.",
+    undo: "Urungkan",
     earlier: "Versi sebelumnya. Menampilkan data hari ini tanpa mengubah apa pun.",
     restore: "Kembali ke versi ini",
     showNewest: "Tampilkan yang terbaru",
@@ -129,6 +134,7 @@ export const apps: Translated = {
     noBackend: "Tidak ada",
   },
   problems: {
+    loadError: "Gagal memuat rincian masalah di aplikasi.",
     title: "Masalah yang terjadi",
     none: "Tidak ada masalah di versi ini.",
     error_other: "Halaman gagal {{count}} kali, terakhir {{when}}",

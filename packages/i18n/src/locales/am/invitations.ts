@@ -2,12 +2,12 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "ሰዎችን ጋብዝ",
-  title: "ግብዣዎች",
   intro: "አንድ የግብዣ ሊንክ አንድ ሰው መለያ እንዲፈጥር ያስችላል። እያንዳንዱ ሊንክ የሚሠራው አንዴ ብቻ ነው።",
   label: "ለማን ነው?",
   labelHint: "ግዴታ አይደለም። የሚያዩት እርስዎ ብቻ ነዎት።",
   bots: "ለዚህ ሰው የሚከፈቱ ቦቶች",
-  botsHint: "የሚያዩት እዚህ የከፈቱላቸውን ቦቶች ብቻ ነው። ይህን በኋላ በ«የቡድን መዋቅር» ገጽ መቀየር ይችላሉ።",
+  botsHint:
+    "የሚያዩት እዚህ የከፈቱላቸውን ቦቶች ብቻ ነው። እያንዳንዱ ሰው የራሱ ውይይቶች አሉት፤ የሌላ ሰው አይታዩትም። «የጋራ ውይይቶች» ካለ ለሁሉም ሰው ክፍት የሆኑ የቦቱን ርዕሶችም ከመጀመሪያው መልዕክት ጀምሮ ያነባሉ። ይህን በኋላ በ«የቡድን መዋቅር» ገጽ መቀየር ይችላሉ።",
   newPerson: "አዲሱ ሰው",
   first: "መጀመሪያ የሚከፈተው",
   theyChoose: "ራሳቸው ይምረጡ",
@@ -31,5 +31,4 @@ export const invitations: Translated = {
   expired: "ጊዜው አልፎበታል",
   revoked: "ተሰርዟል",
   revoke: "ሰርዝ",
-  forbidden: "ሰዎችን መጋበዝ የሚችሉት Novogentን ያዋቀሩት ሰው ብቻ ናቸው።",
 };

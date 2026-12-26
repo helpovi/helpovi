@@ -2,6 +2,20 @@
   "title": "Botul principal",
   "promise": "Ajută la treburile de zi cu zi și îi coordonează pe ceilalți Boți",
   "purpose": "Se ocupă de sarcinile tale și cere ajutorul altor Boți când este nevoie",
+  "starters": {
+    "plan": {
+      "label": "Planifică-mi săptămâna",
+      "message": "Planifică-mi săptămâna din ce îți spun. Ce am de făcut și până când:"
+    },
+    "compare": {
+      "label": "Compară opțiuni pentru mine",
+      "message": "Compară aceste opțiuni pentru mine într-un tabel scurt și spune pe care ai alege-o și de ce:"
+    },
+    "file": {
+      "label": "Rezumă un fișier",
+      "message": "Transformă fișierul atașat într-un rezumat de o pagină: ce spune, ce contează pentru mine și ce am de făcut."
+    }
+  },
   "keeps": {
     "open": "Sarcinile pe care mi le dai direct",
     "plan": "Planul spațiului de lucru din company/plan, dacă ai unul"

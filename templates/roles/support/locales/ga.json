@@ -2,6 +2,20 @@
   "title": "Tacaíocht",
   "promise": "Freagraíonn sé custaiméirí go cineálta agus go tapa",
   "purpose": "Ceisteanna agus fadhbanna custaiméirí",
+  "starters": {
+    "answer": {
+      "label": "Freagair custaiméir",
+      "message": "Dréachtaigh freagra ar an teachtaireacht seo ó chustaiméir, cineálta agus gearr, agus inis dom cad nach raibh tú cinnte faoi:"
+    },
+    "waiting": {
+      "label": "Cé atá ag fanacht linn?",
+      "message": "Liostaigh na custaiméirí atá ag fanacht le freagra, an té is faide ag fanacht ar dtús, le cad atá de dhíth ar gach duine agus cé atá in ann é a thabhairt."
+    },
+    "topics": {
+      "label": "Cad is minice a fhiafraíonn daoine?",
+      "message": "Téigh trí cheisteanna na gcustaiméirí le déanaí agus liostaigh na cúig cinn is minice a thagann aníos, le freagra is féidir linn a athúsáid do gach ceann."
+    }
+  },
   "keeps": {
     "questions": "Ceisteanna custaiméirí, ón uair a thagann siad go dtí go réitítear iad, i records/tickets",
     "answers": "Na freagraí a fhaigheann custaiméirí, i company/answers.md"

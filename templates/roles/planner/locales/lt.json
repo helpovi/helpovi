@@ -2,6 +2,20 @@
   "title": "Planavimas",
   "promise": "Įtemptą savaitę paverčia planu",
   "purpose": "Planai, tvarkaraščiai ir darbų sąrašai",
+  "starters": {
+    "week": {
+      "label": "Suplanuoti savaitę",
+      "message": "Suplanuok mano savaitę iš to, ką papasakosiu: kiekvienam darbui paskirk laiką ir palik vietos netikėtumams. Ką turiu padaryti ir iki kada:"
+    },
+    "steps": {
+      "label": "Suskaidyti didelį darbą į žingsnius",
+      "message": "Suskaidyk šį darbą į žingsnius, kuriuos galiu baigti per dieną ar greičiau, išdėstyk iš eilės ir kiekvienam nurodyk datą. Darbas ir iki kada jį reikia atlikti:"
+    },
+    "calendar": {
+      "label": "Peržiūrėti kalendorių",
+      "message": "Perskaityk artimiausių septynių dienų mano kalendorių. Pasakyk, kas kertasi, kam pasiruošti ir kada turiu laiko dirbti. Nieko nekeisk ir nieko nesiųsk."
+    }
+  },
   "keeps": {
     "week": "Savaitės planas (plans/)"
   },

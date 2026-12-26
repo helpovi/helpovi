@@ -125,6 +125,8 @@ export const installer: Translated = {
     root: "Deluje kot root. Za Bote je varnejši navaden uporabniški račun.",
     tools: "Najdeno: {{tools}}",
     hermesNone: "Na tem računalniku ni Hermesa",
+    hermesWsl:
+      "Na tem računalniku je Hermes nameščen znotraj Linuxa (WSL): {{path}}. Novogent ga potrebuje v samem sistemu Windows. Njegove agente prenesete tako, da v Linuxu zaženete hermes backup, in ko je Hermes nameščen v Windowsu, tam z ustvarjeno datoteko zaženete hermes import.",
     hermesBroken: "ne deluje: {{error}}",
     hermesMethod: "način namestitve: {{method}}, mapa: {{dir}}",
     hermesOld: "starejši od {{min}}, najstarejše različice Hermesa, s katero deluje Novogent",
@@ -158,6 +160,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} je starejši od {{min}}. Kako želite nadaljevati?",
     update: "Posodobi ta Hermes",
     install: "Namesti nov Hermes z uradnim namestitvenim programom",
+    folder: "Je v drugi mapi",
+    folderQuestion: "V kateri mapi je vaš Hermes?",
+    folderEmpty:
+      "V tej mapi ni Hermesa. Izberite tisto, v kateri je Hermesova datoteka config.yaml.",
+    folderTaken: "Ta mapa pripada Novogentu, nameščenemu na tem računalniku. Izberite drugo mapo.",
+    folderNoProgram:
+      "V tej mapi so Hermesovi agenti, ni pa programa, ki jih poganja. Izberite drugo mapo. Če želite te agente obdržati, prekličite, začnite znova, namestite nov Hermes in ob vprašanju, kje živijo Boti, navedite to mapo.",
     stop: "Ustavi tukaj",
     stopHint: "Namestite Hermes sami in nato to zaženite znova",
     missingQuestion:
@@ -173,6 +182,11 @@ export const installer: Translated = {
     updateFailed: "Posodobitev Hermesa se je končala s kodo {{code}}.",
     installing: "Izvajanje Hermesovega namestitvenega programa ({{url}})",
     installFailed: "Hermesov namestitveni program se je končal s kodo {{code}}.",
+    installerChanged:
+      "Preneseni namestitveni program za Hermes ni tak, kot ga Novogent pričakuje ({{url}}). Nič se ni zagnalo.",
+    installerUnreachable:
+      "Namestitvenega programa za Hermes ni bilo mogoče prenesti ({{url}}). Nič se ni zagnalo. Preverite internetno povezavo tega računalnika.",
+    retry: "Poskusi znova",
     installed: "Hermes je nameščen",
     notSettled:
       "Tudi po namestitvi in posodobitvi ni Hermesa, ki bi ga Novogent lahko uporabljal. Zaženite novogent doctor.",
@@ -192,6 +206,7 @@ export const installer: Translated = {
     existingHint_few: "{{path}}; iz {{count}} agentov v njej nastanejo Boti",
     existingHint_other: "{{path}}; iz {{count}} agentov v njej nastanejo Boti",
     existingNew: "{{path}}, ustvari se zdaj",
+    folder: "V Hermesu v drugi mapi",
     sharedGateway: "Prehod vašega Hermesa deluje; uporablja ga tudi Novogent.",
   },
   workspace: {
@@ -559,6 +574,7 @@ export const installer: Translated = {
       off: "Varnostne kopije še nimajo obnovitvenega ključa.",
       notInstalled: "Novogent tukaj ni nameščen.",
       busy: "Že poteka drugo varnostno kopiranje ali obnovitev.",
+      changed: "Med ustvarjanjem varnostne kopije so Boti delali. Poskusite znova, ko končajo.",
       hermes: "Hermes ni mogel ustvariti svoje varnostne kopije.",
       database: "Novogentove podatkovne zbirke ni bilo mogoče prebrati.",
       archive: "Datoteke z varnostno kopijo ni bilo mogoče zapisati. Preverite prostor na disku.",
@@ -569,6 +585,10 @@ export const installer: Translated = {
     missingMemory: "Podatkovne zbirke spomina ni v tej varnostni kopiji, ker Honcho ni deloval.",
     missingHermesFiles:
       "Hermes je v svojem delu izpustil nekaj datotek; vse drugo je v varnostni kopiji.",
+    missingMemoryElsewhere:
+      "Zbirke spomina ni v tej varnostni kopiji: njena storitev teče ločeno od Novogenta. Varnostno kopijo zanjo ustvarite tam, kjer teče.",
+    otherUser:
+      "Ta ukaz mora zagnati uporabniški račun, pod katerim teče Novogent, sicer pusti datoteke, ki jih Novogent ne more prebrati. V vsebniku takoj za docker exec ali docker compose exec dodajte --user hermes.",
     folderFailed: "Kopiranje v mapo za varnostne kopije ni uspelo.",
     s3Failed: "Nalaganje v shrambo ni uspelo.",
   },
@@ -582,6 +602,14 @@ export const installer: Translated = {
     opened: "Varnostna kopija je odprta, ustvarjena: {{date}}",
     wrongKey: "Ta obnovitveni ključ ne odpre varnostne kopije.",
     notABackup: "Ta datoteka ni varnostna kopija Novogenta ali pa je poškodovana.",
+    otherVersion:
+      "To varnostno kopijo je ustvarila druga različica Novogenta ali Hermesa, zato ni bilo nič spremenjeno. Obnovite jo z različico, ki jo je ustvarila, in posodobite pozneje.",
+    otherAccess:
+      "Ta Novogent že ima račune, ki se razlikujejo od tistih v varnostni kopiji, zato ni bilo nič spremenjeno. Kopijo obnovite v nov, prazen Novogent, preden tam kdo ustvari račun.",
+    nextStart:
+      "Varnostna kopija je preverjena in pripravljena. Novogent se zdaj ustavi in jo postavi na mesto, ko se njegov vsebnik znova zažene. Če se vsebnik v eni minuti ne zažene sam, ga zaženite. Njegov dnevnik pove, kdaj je obnovitev končana.",
+    nextStartUndo:
+      "Če to pozneje želite razveljaviti, obnovite {{file}} z istim obnovitvenim ključem.",
     summaryTitle: "V varnostni kopiji",
     summary: "Ustvarjena: {{date}}. Novogent {{novogent}}, Hermes {{hermes}}.",
     summaryMemory: "Vsebuje podatkovno zbirko spomina.",
@@ -610,6 +638,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Ta različica ne zna brati ID-jev Botov delovnega prostora. Prejšnjo različico obnovite skupaj z njeno podatkovno zbirko in delovnimi mapami.",
+    newerData:
+      "Nič ni bilo spremenjeno. Različica, ki zdaj teče, je spremenila podatkovno zbirko, zato je prejšnja različica ne more odpreti.",
+    savedData:
+      "Podatkovna zbirka, kakršna je bila pred to posodobitvijo, je na {{saved}}. Če se želite vrniti nanjo, zaženite novogent stop, datoteko {{file}} in datoteke ob njej, ki se končajo na -wal, -shm in -journal, premaknite v drugo mapo, shranjeno zbirko kopirajte v {{file}} in znova zaženite novogent rollback. Kar je bilo v Novogentu zabeleženo po posodobitvi, potem manjka.",
     none: "Ni prejšnje različice, na katero bi se lahko vrnili.",
     done: "Znova v uporabi: {{folder}}.",
   },

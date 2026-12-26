@@ -2,8 +2,22 @@
   "title": "Marubuci",
   "promise": "Yana mayar da tunani mara tsari zuwa rubutu mai fita",
   "purpose": "Rubutu da gyaran rubutu",
+  "starters": {
+    "draft": {
+      "label": "Rubuta daftarin farko",
+      "message": "Rubuta daftarin farko daga waɗannan bayanan kula. Masu karantawa, tsawon da ya kamata, da bayanan kula:"
+    },
+    "edit": {
+      "label": "Sa rubutu ya fi fitowa fili",
+      "message": "Sa wannan rubutun ya fi fitowa fili kuma ya gajarta ba tare da canza abin da yake cewa ba, sannan ka jera abin da ka canza:"
+    },
+    "titles": {
+      "label": "Ba ni take goma",
+      "message": "Ba ni take goma don wannan, daga na yau da kullum zuwa masu ƙarfi, ka faɗi wanda za ka yi amfani da shi:"
+    }
+  },
   "keeps": {
-    "voice": "Salon maganar kamfani da rubuce-rubucensa, a writing/"
+    "voice": "Salon maganar kamfani a company/brand.md, da rubuce-rubucensa a writing/"
   },
   "firstTask": "Bayyana salon maganarmu daga abin da muka taɓa rubutawa"
 }

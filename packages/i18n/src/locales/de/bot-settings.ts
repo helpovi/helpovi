@@ -16,6 +16,11 @@ export const botSettings: Translated = {
     speed: "Tempo",
     channels: "In Messengern",
   },
+  looks: "Dokumente vor der Übergabe ansehen",
+  looksNote:
+    "Der Bot sieht sich jede Seite fertiger Folien, Word- und PDF-Dateien an und behebt, was er findet. Das dauert etwas länger und nutzt das Modell stärker.",
+  looksError:
+    "Das konnte nicht gespeichert werden. Prüfe, ob Hermes läuft, und versuch es noch einmal.",
   summaryNote: "Änderungen hier gelten ab der nächsten Nachricht.",
   helpersNote:
     "Helfer sind Kopien des Bots, die gleichzeitig an Teilen einer großen Aufgabe arbeiten.",

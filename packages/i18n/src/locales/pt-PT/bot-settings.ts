@@ -16,6 +16,10 @@ export const botSettings: Translated = {
     speed: "Rapidez",
     channels: "Nas apps de mensagens",
   },
+  looks: "Ver os documentos antes de os entregar",
+  looksNote:
+    "Vê todas as páginas dos diapositivos e dos ficheiros Word e PDF concluídos e corrige o que encontrar. Demora um pouco mais e usa mais o modelo.",
+  looksError: "Não foi possível guardar. Confirma que o Hermes está a funcionar e tenta novamente.",
   summaryNote: "Aqui, as alterações aplicam-se a partir da próxima mensagem.",
   helpersNote:
     "Os ajudantes são cópias do Bot que tratam ao mesmo tempo de partes de uma tarefa grande.",

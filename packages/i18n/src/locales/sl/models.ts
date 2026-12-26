@@ -6,6 +6,25 @@ export const models: Translated = {
   routineDescription:
     "S čim razmišlja ta rutina. Dokler ne izberete, uporablja isti model kot {{name}}.",
   botsOwn: "Enako kot {{name}}",
+  follow: {
+    same: "Enako kot {{name}} ({{model}})",
+    workspace: "delovni prostor",
+    itsTeam: "njegova ekipa",
+    line: "Uporablja isti model kot {{name}}",
+    own: "Ima svoj model",
+  },
+  team: {
+    title: "Model ekipe",
+    hint: "Uporabljajo ga njeni Boti brez lastnega modela.",
+    unread: "Modela ni bilo mogoče prebrati",
+    saved: "Ekipa, ki jo vodi {{name}}, bo uporabljala {{model}}.",
+    savedInherit: "Ekipa, ki jo vodi {{name}}, spet sledi tisti nad njo.",
+    kept_one: "{{names}} tega modela ne more uporabljati in ostane pri svojem.",
+    kept_two: "Tega modela ne moreta uporabljati in ostaneta pri svojem: {{names}}.",
+    kept_few: "Tega modela ne morejo uporabljati in ostanejo pri svojem: {{names}}.",
+    kept_other: "Tega modela ne morejo uporabljati in ostanejo pri svojem: {{names}}.",
+    nobody: "Noben Bot te ekipe ne more uporabljati tega modela.",
+  },
   search: "Iskanje modelov",
   pinned: "Pripeti",
   pin: "Pripni {{model}}",
@@ -56,5 +75,11 @@ export const models: Translated = {
     note: "Pomočniki s svojim modelom ne preklopijo na rezervnega, ko njihov ne more odgovoriti.",
     saved: "Novi pomočniki bodo uporabljali {{model}}",
     savedOwn: "Novi pomočniki bodo uporabljali model svojega Bota",
+    carryOn: "Nadaljujejo sami",
+    carryOnHint:
+      "Pomočnik, ki ga je prekinila omejitev uporabe ali vnovični zagon, nadaljuje tam, kjer se je ustavil, največ dvakrat in v šestih urah. To porabi več Botovega proračuna, ko nihče ne gleda. Tisti, ki ste ga ustavili, ostane ustavljen.",
+    needsBudget:
+      "Pomočniki Bota {{name}} lahko nadaljujejo sami, ko proračun omejuje njegovo porabo.",
+    setBudget: "Najprej določite proračun",
   },
 };

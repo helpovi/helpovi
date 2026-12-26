@@ -1,0 +1,53 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "Shughuli",
+  intro: "Walichofanya Bot wako, na lini.",
+  views: "Cha kuonyesha",
+  worked: {
+    title: "Nani alifanya kazi lini",
+    period: "Kipindi",
+    day: "Saa 24",
+    week: "Siku 7",
+    waits: "Anakusubiri",
+    waiting: "Yanayokusubiri",
+    busy: "Ana shughuli",
+    busyNote: "“Ana shughuli” ni kazi usiyoweza kuifungua, kama gumzo la mtu mwingine.",
+    runs: "{{name}}, mara {{count}}",
+    several_one: "Kazi moja",
+    several_other: "Kazi {{count}}",
+    kinds: {
+      cards: "Kazi",
+      routines: "Taratibu",
+      chats: "Magumzo",
+      busy: "Ana shughuli",
+    },
+    empty: "Hakuna Bot aliyefanya kazi katika kipindi hiki.",
+    loadFailed: "Imeshindwa kupakia nani alifanya kazi lini kwa sasa.",
+  },
+  between: {
+    title: "Kati ya Bot",
+    intro_one: "Walichoulizana Bot wako katika siku moja iliyopita.",
+    intro_other: "Walichoulizana Bot wako katika siku {{count}} zilizopita.",
+    empty: "Hakuna Bot aliyemuuliza mwingine chochote siku za karibuni.",
+    loadFailed: "Imeshindwa kupakia walichoulizana Bot wako kwa sasa.",
+    unread: "Imeshindwa kusoma ya {{names}} kwa sasa, kwa hiyo huenda kuna kitu kinakosekana.",
+    earlier: "Onyesha ya awali",
+    forCard: "Kwa ajili ya “{{title}}”",
+    answer: "Jibu kutoka kwa {{name}}",
+    why: "Kwa nini hakuna jibu",
+    line: {
+      answered: "{{from}} alimuuliza {{to}}",
+      waiting: "{{from}} anamsubiri {{to}}",
+      elsewhere: "{{from}} alimuuliza {{to}}",
+      failed: "{{from}} hakupata jibu kutoka kwa {{to}}",
+      told: "{{from}} alimwandikia {{to}}",
+    },
+    note: {
+      waiting: "Bado hakuna jibu.",
+      elsewhere: "Jibu lilikuja baadaye, kwenye gumzo la {{to}}.",
+      failed: "Swali liliisha bila jibu.",
+      told: "Jibu halikuombwa.",
+    },
+  },
+};

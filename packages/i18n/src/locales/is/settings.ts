@@ -33,6 +33,7 @@ export const settings: Translated = {
     backups: "Öryggisafrit",
     memory: "Minni",
     server: "Netþjónn",
+    deleted: "Eytt",
     about: "Um Novogent",
   },
   frame: {
@@ -99,6 +100,9 @@ export const settings: Translated = {
     lookout: "Ábendingar meðan Botti vinnur",
     lookoutNote:
       "Þegar Botti hefur unnið lengi fyrir þig er rennt stuttlega yfir spjallið og þér bent á eitt atriði ef það má ekki fara fram hjá þér. Til þess er notað líkan Bottans sjálfs.",
+    suggest: "Stinga upp á næstu skilaboðum mínum",
+    suggestNote:
+      "Eftir svar sýnir tómi skilaboðareiturinn hvað þú gætir spurt um næst. Ekkert er sent fyrr en þú sendir það. Hver tillaga er ein stutt beiðni til viðbótar til líkans Bottans og kostar svolítið.",
   },
   appearance: {
     title: "Útlit",
@@ -114,6 +118,7 @@ export const settings: Translated = {
     larger: "Stærra letur",
     largest: "Stærsta letur",
     note: "Fylgir reikningnum þínum og er því eins á öllum tækjum þar sem þú skráir þig inn.",
+    columnsNote: "Aðeins síðan verður á skjánum. Náðu þeim til baka með {{keys}}",
     companyColour: "Litur vinnusvæðis",
     companyColourNote:
       "Táknið efst í valmyndinni er í þessum lit hjá öllum. Veldu lit sem hjálpar þér að þekkja vinnusvæðin þín í sundur.",
@@ -160,9 +165,9 @@ export const settings: Translated = {
     intro:
       "Novogent tekur afrit af gögnum, reikningum, vinnumöppu og minni vinnusvæðisins eftir tímaáætluninni sem þú velur. Bottar, samtöl og rútínur á hverri tengdri tölvu fylgja með.",
     unavailable:
-      "Þessi netþjónn keyrir án uppsetningarmöppu og tekur því engin öryggisafrit. Taktu afrit af gagnamöppunni þar sem hann keyrir.",
+      "Þessi netþjónn keyrir án uppsetningarmöppu og tekur því engin öryggisafrit. Stöðvaðu Novogent og afritaðu gagnamöppuna.",
     unavailableRestore:
-      "Til að fara aftur í fyrra ástand skaltu stöðva gáminn, setja gagnageymslu hans aftur inn úr öryggisafriti kerfisins sem keyrir hann (Docker, Coolify) og ræsa hann á ný.",
+      "Til að fara aftur í fyrra ástand skaltu stöðva Novogent, setja gagnamöppuna aftur inn úr eigin afriti og ræsa það aftur.",
     off: {
       title: "Regluleg öryggisafrit af vinnusvæðinu",
       body: "Hvert afrit er dulkóðað með endurheimtarlykli sem aðeins þú geymir. Án lykilsins getur enginn opnað afritið, ekki einu sinni Novogent.",
@@ -206,6 +211,8 @@ export const settings: Translated = {
       off: "Enginn endurheimtarlykill er til fyrir öryggisafrit enn.",
       notInstalled: "Þessi netþjónn tekur engin öryggisafrit.",
       busy: "Önnur afritun eða endurheimt er í gangi. Reyndu aftur þegar henni lýkur.",
+      changed:
+        "Bottar voru að vinna meðan öryggisafritið var tekið, svo ekkert afrit var geymt. Reyndu aftur þegar þeir eru búnir.",
       hermes:
         "Hermes gat ekki tekið afrit af sínum gögnum. Athugaðu hvort Hermes sé í gangi og reyndu aftur.",
       database: "Ekki tókst að lesa gögn Novogent.",
@@ -216,6 +223,18 @@ export const settings: Translated = {
     missingMemory:
       "Gagnagrunnur minnisins er ekki í síðasta afriti því að minnisþjónustan var ekki í gangi. Sjá Stillingar > Minni.",
     missingHermesFiles: "Hermes sleppti nokkrum skrám í síðasta afriti. Allt annað er þar.",
+    missingMemoryElsewhere:
+      "Minnið keyrir sem sérstök þjónusta sem Novogent getur ekki tekið afrit af héðan, svo gagnagrunnur þess er ekki í afritinu. Taktu afrit af honum þar sem hann keyrir. Endurheimt lætur hann óhreyfðan.",
+    sameVolume:
+      "Novogent keyrir í gámi og þessi afrit eru á sama gagnasvæði og vinnusvæðið. Ef það svæði glatast glatast þau líka. Settu upp „Afrita í S3 geymslu“ hér fyrir neðan eða sæktu afrit og geymdu það annars staðar.",
+    leftOut: {
+      title: "Ekki í öryggisafriti",
+      signIns:
+        "Vefsvæðin sem Bottar eru innskráðir á í vafranum sínum. Skráðu þá inn aftur eftir endurheimt.",
+      downloads:
+        "Það sem verkfæri Bottanna geta sótt aftur, til dæmis staðbundin líkön, forrit og skyndiminni. Fyrsta notkun eftir endurheimt tekur lengri tíma.",
+      memory: "Gagnagrunnur minnisþjónustu sem Novogent keyrir ekki sjálft.",
+    },
     folderFailed: "Ekki tókst að afrita síðasta öryggisafrit í möppuna.",
     s3Failed: "Ekki tókst að hlaða síðasta öryggisafriti upp í geymsluna.",
     kept: {
@@ -302,6 +321,8 @@ export const settings: Translated = {
         "Opnaðu Novogent-tölvuforritið á hverri paraðri tölvu. Notaðu safnskrá þeirrar tölvu úr endurheimta afritinu og nýjan pörunarkóða frá vinnusvæðinu.",
       start: "Endurheimta öryggisafrit",
       startHint: "Af netþjóninum, úr möppunni, úr geymslunni eða úr skrá á þessu tæki",
+      container:
+        "Novogent keyrir hér í gámi. Endurheimt stöðvar gáminn og setur afritið á sinn stað þegar hann ræsist aftur. Docker og Coolify ræsa hann sjálfkrafa nema slökkt sé á endurræsingu. Þá þarftu að ræsa hann.",
       noService: {
         title: "Þessi netþjónn getur ekki endurræst sig",
         body: "Novogent þarf að stöðvast til að setja afrit inn og hér ræsir engin þjónusta það aftur. Keyrðu novogent restore með skrá öryggisafritsins á tölvu netþjónsins.",
@@ -332,7 +353,7 @@ export const settings: Translated = {
         "Novogent er komið aftur með reikningunum úr afritinu. Skráðu þig inn með einum þeirra eins og hann var þá til að sjá hvernig endurheimtin fór.",
       signInAction: "Skrá inn",
       notBack:
-        "Novogent er ekki komið aftur. Endurhladdu síðuna eftir nokkrar mínútur. Ef ekkert gerist skaltu ræsa Novogent á tölvu netþjónsins.",
+        "Novogent er ekki komið aftur. Endurhladdu síðuna eftir nokkrar mínútur. Ef það kemur ekki skaltu ræsa Novogent eða gáminn sem það keyrir í á tölvu netþjónsins.",
       problems: {
         notInstalled: "Á þessum netþjóni er engin uppsetning til að endurheimta.",
         noService:
@@ -344,6 +365,10 @@ export const settings: Translated = {
           "Ekki tókst að sækja afritið úr geymslunni. Athugaðu „Afrita í S3-geymslu“ og reyndu aftur.",
         wrongKey: "Þessi endurheimtarlykill opnar ekki afritið.",
         notABackup: "Novogent gat ekki staðfest þetta afrit. Veldu annað heilt afrit.",
+        otherVersion:
+          "Önnur útgáfa af Novogent eða Hermes tók þetta afrit, svo engu var breytt. Endurheimtu það með útgáfunni sem tók það og uppfærðu svo.",
+        otherAccess:
+          "Reikningar eða heimildir hér hafa breyst frá þessu afriti eða það er úr öðru vinnusvæði, svo engu var breytt. Endurheimtu það inn í nýtt og tómt Novogent áður en nokkur stofnar þar reikning.",
         undoPoint: "Ekki tókst að taka afrit af núverandi stöðu og því var ekkert endurheimt.",
         hermesRefused: "Hermes hafnaði afritinu og endurheimti ekkert. Hér er allt óbreytt.",
         failed: "Endurheimtin stöðvaðist áður en henni lauk.",
@@ -388,7 +413,7 @@ export const settings: Translated = {
     moving: {
       title: "Flutningur á aðra tölvu",
       steps:
-        "Taktu heilt öryggisafrit og slökktu á gamla netþjóninum svo að Bottarnir vinni aðeins á einum stað. Settu Novogent upp á nýju tölvunni. Opnaðu Stillingar > Öryggisafrit og hladdu upp skránni eða veldu möppuna eða geymsluna. Endurheimtu afritið með endurheimtarlyklinum.",
+        "Taktu heilt öryggisafrit og slökktu á gamla netþjóninum svo Bottarnir keyri aðeins á einum stað. Settu sömu útgáfu af Novogent upp á nýju tölvunni. Áður en nokkur stofnar þar reikning skaltu keyra novogent restore með skrá afritsins og endurheimtarlyklinum þínum.",
     },
   },
   remoteAccess: {
@@ -552,6 +577,44 @@ export const settings: Translated = {
       low: "Minni háttar",
       unknown: "Ómetið",
     },
+  },
+  problems: {
+    what: {
+      value: "Stillingin „{{setting}}“ hefur gildi sem Hermes getur ekki notað: {{now}}.",
+      hidden: "Stillingin „{{setting}}“ hefur gildi sem Hermes getur ekki notað.",
+      timezone:
+        "Tímabelti þessa Botta, „{{now}}“, er ekki til, svo klukkan hans og rútínur nota tíma netþjónsins.",
+      list: "Stillingin „{{setting}}“ geymir lista sem venjulegan texta, svo Hermes hunsar hana: {{now}}",
+      misplaced: "Stillingin „{{setting}}“ er á stað þar sem Hermes les hana ekki.",
+      twice: "Stillingin „{{setting}}“ er þar tvisvar og Hermes les aðeins aðra þeirra.",
+      differs:
+        "Stillingin „{{setting}}“ hefur tvö ólík gildi: {{next}} sem líkan þessa Botta notar og {{now}} sem Hermes les ekki.",
+      servers: "Villa er í listanum yfir líkanaþjóna sem þessi Botti getur notað.",
+      backup:
+        "Varalíkan þessa Botta er ekki rétt sett upp og tekur ef til vill ekki við þegar aðallíkanið bregst.",
+      unreadable: "Ekki er hægt að lesa stillingar þessa Botta, svo hann svarar ef til vill ekki.",
+      other: "Eitthvað í stillingum þessa Botta er ekki rétt.",
+    },
+    repair: {
+      usual: "„Laga“ setur eigið gildi Hermes aftur inn: {{next}}.",
+      cleared: "„Laga“ tekur þetta gildi út og Hermes heldur áfram án þess.",
+      timezone: "„Laga“ tekur þetta út og Bottinn heldur tímabelti netþjónsins.",
+      list: "„Laga“ breytir textanum í listann sem hann geymir og listinn gildir þaðan í frá: {{next}}",
+      twice: "„Laga“ fjarlægir þá sem Hermes les ekki. Annað breytist ekki.",
+    },
+    fix: "Laga",
+    fixFor: "Laga þessa stillingu: {{name}}",
+    fixed: "Stillingin var löguð: {{name}}",
+    stays: "Hermes finnur þetta vandamál enn í stillingunum: {{name}}",
+    fixFailed: "Ekki tókst að laga þetta. Reyndu aftur.",
+    undoFailed: "Ekki tókst að fá gamla gildið til baka. Reyndu aftur.",
+    ask: "Láta Botta laga þetta",
+    askFor: "Láta Botta laga þessa stillingu: {{name}}",
+    mainOut:
+      "Ekki er hægt að biðja aðalbottann {{bot}} núna. Lagaðu tengingu netþjónsins við Hermes og reyndu aftur.",
+    details: "Nánar",
+    message:
+      "Hermes finnur vandamál í stillingum Bottans {{name}}. Lagaðu það: skoðaðu fyrst stillinguna, breyttu henni með stillingaaðgerðinni svo ég geti afturkallað breytinguna og athugaðu svo að vandamálið sé horfið. Ef þú mátt ekki breyta henni eða tvö gildi stangast á og þú veist ekki hvort er rétt, skaltu engu breyta og segja mér á mannamáli hvað þarf að gera. Þetta segir Hermes:",
   },
   logs: {
     title: "Atburðaskrár",
@@ -754,13 +817,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Þetta Novogent keyrir úr Docker-gámamynd. Uppfærðu gámamyndina þar sem þú hýsir hana til að fá nýjar útgáfur.",
+        "Þetta Novogent keyrir úr Docker gámamynd. Taktu öryggisafrit áður en þú uppfærir og sæktu það eða afritaðu í S3 geymslu. Uppfærðu svo gámamyndina þar sem þú hýsir hana.",
       noService:
         "Þessi netþjónn er ekki með bakgrunnsþjónustu og getur því ekki endurræst sig. Keyrðu novogent update á netþjóninum til að fá nýjar útgáfur.",
       development: "Þetta er þróunareintak. Nýjar útgáfur koma með kóðanum.",
       workspace:
         "Fyrsta vinnusvæðið á þessum netþjóni sér um uppfærslur fyrir þau öll. Þú sérð uppfærslurnar í stillingum þess.",
     },
+    backUpFirst: "Fara í öryggisafrit",
     notes: "Hvað breytist",
     install: "Setja upp núna",
     postpone: "Fresta um dag",
@@ -801,7 +865,7 @@ export const settings: Translated = {
           "Annað Novogent á þessari tölvu notar sama Hermes og því er uppfærslan ekki sett upp sjálfkrafa. Veldu hentugan tíma og settu hana upp undir Stillingar > Netþjónn.",
         off: "Slökkt er á sjálfvirkri uppsetningu. Settu uppfærsluna upp undir Stillingar > Netþjónn.",
         container:
-          "Þetta Novogent keyrir úr Docker-gámamynd. Uppfærðu gámamyndina þar sem þú hýsir hana.",
+          "Þetta Novogent keyrir úr Docker gámamynd. Taktu fyrst öryggisafrit undir Stillingar > Öryggisafrit og sæktu það. Uppfærðu svo gámamyndina þar sem þú hýsir hana.",
         noService: "Keyrðu novogent update á netþjóninum til að setja uppfærsluna upp.",
       },
       doneTitle: "Novogent {{version}} hefur verið sett upp",
@@ -889,6 +953,62 @@ export const settings: Translated = {
     done: "Ég skil",
     open: "Opna",
     notes: {
+      quietTopics: {
+        title: "Hljóðir þræðir fara sjálfir í geymslu",
+        body: "Þráður sem enginn hefur skrifað í 30 daga fer í geymslu. Festir þræðir og þræðir með opinni vinnu verða áfram. Skrifaðu í þráð í geymslu og hann kemur aftur.",
+      },
+      botMail: {
+        title: "Áframsendu póst til Botta",
+        body: "Eigandi tengir pósthólf við Botta á síðu hans. Áframsendu svo það sem hann á að vinna með. Staðfestu einu sinni netföngin sem þú skrifar frá.",
+      },
+      meetingNotes: {
+        title: "Láttu Botta skrifa punkta í símtali",
+        body: "Sendu Botta í Google Meet símtal af síðu hans. Eftir á lest þú samantektina og ákvarðanirnar og setur verkefni á töfluna.",
+      },
+      fileVersions: {
+        title: "Farðu aftur í eldri skrá",
+        body: "Þegar Botti afhendir skrá aftur eru eldri útgáfurnar geymdar. Opnaðu skrána til að bera þær saman eða setja eina aftur inn.",
+      },
+      mailStyle: {
+        title: "Bottar geta skrifað póst eins og þú",
+        body: "Veldu póst sem þú hefur sent og Bottarnir þínir læra hvernig þú heilsar, svarar og kveður. Þú ræður hverju þeir halda.",
+      },
+      nameThings: {
+        title: "Bentu á þráð, verkefni eða skrá með @",
+        body: "Skrifaðu @ í spjalli Botta og veldu það sem þú átt við. Bottinn les þá nákvæmlega það.",
+      },
+      decideAlone: {
+        title: "Veldu hve langt Bottar ganga sjálfir",
+        body: "Veldu „Með samráði“, „Venjulegt“ eða „Sjálfstætt“ fyrir allt fyrirtækið, teymi eða einn Botta. Skilaboð Botta með samráði til fólks utan fyrirtækisins bíða þín sem drög.",
+      },
+      sendsOutside: {
+        title: "Bottar senda nú fólki utan fyrirtækisins",
+        body: "Þegar einhver í fyrirtækinu stendur á bak við vinnuna fara skilaboð Botta af stað og eru skráð undir „Ákvarðanir“. Vinna sem skilaboð utan frá komu af stað bíður enn sem drög. Eigandi getur haldið öllum skilaboðum eftir undir „Starfsstefna“.",
+      },
+      peopleRights: {
+        title: "Veittu fólki nákvæmlega það sem það þarf",
+        body: "Eigendur ná til allra Botta en ekki einkasamtala annarra. Leyfa má meðlim að búa til Botta, nota vinnumöppuna, setja fjárheimildir eða bjóða fólki, hvert fyrir sig.",
+      },
+      freshData: {
+        title: "Gömul gögn fara ekki lengur fram hjá þér",
+        body: "Skráðu gögnin sem fyrirtækið treystir á, Bottann sem heldur utan um þau og hve gömul þau mega verða. Þegar þau verða of gömul fær sá Botti verkefni um að endurnýja þau.",
+      },
+      routineChecked: {
+        title: "Botti getur farið yfir niðurstöður rútínu",
+        body: "Veldu Botta sem les hverja niðurstöðu rútínu og biður um leiðréttingar. Eftir tvær leiðréttingar ákveður manneskja. Rútína sem mistekst fer til Bottans fyrir ofan.",
+      },
+      signInCode: {
+        title: "Kóði á eftir lykilorðinu",
+        body: "Bættu við auðkenningarforriti undir „Innskráning og öryggi“. Þá er líka beðið um kóða þess þegar þú skráir þig inn með lykilorði.",
+      },
+      ownLayout: {
+        title: "Raðaðu spjallinu eftir þínu höfði",
+        body: "Feldu báðar hliðarstikurnar, festu samtöl efst í listanum og veldu hve breið skilaboðin eru. Hin tækin þín fylgja með.",
+      },
+      menuBarPanel: {
+        title: "Bottarnir þínir í valmyndastikunni á Mac",
+        body: "Tákn borðtölvuforritsins í valmyndastikunni opnar spjald með vinnusvæðunum þínum, Bottum þeirra og flýtispjalli.",
+      },
       makingBot: {
         title: "Fylgstu með nýjum Botta verða til",
         body: "Meðan Hermes setur upp nýjan Botta sýnir síða hans hvert skref um leið og því lýkur. Þér er óhætt að fara, Bottinn verður samt til.",

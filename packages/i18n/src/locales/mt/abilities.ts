@@ -288,6 +288,7 @@ export const abilities: Translated = {
     loadFailed: "L-għodod ma llowdjawx.",
     empty: "M’hemmx għodod x’jintwerew.",
     needsSetup: "L-ewwel irid jiġi ssettjat servizz",
+    blocked: "Għadha ma taħdimx fuq il-kompjuter ta’ dan il-Bot",
     setUp: "Issettjaha",
     setUpInModels: "Issettjaha minn Mudelli",
     ownerOnly:

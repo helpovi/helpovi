@@ -19,6 +19,7 @@ export const rules: Translated = {
   readWhen: "읽는 시점: {{when}}",
   writtenBy: "{{name}}, {{when}}",
   writtenVia: "{{name}}, {{bot}} 봇을 통해, {{when}}",
+  learnedBy: "{{bot}} 봇이 일하면서 배움, {{when}}",
   someone: "다른 멤버",
   scope: {
     label: "적용 대상",

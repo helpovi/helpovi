@@ -2,6 +2,20 @@
   "title": "Vendas",
   "promise": "Não deixa nenhum lead sem retorno",
   "purpose": "Leads, propostas e retornos",
+  "starters": {
+    "followup": {
+      "label": "Quem precisa de retorno?",
+      "message": "Liste os contatos interessados para quem ninguém escreve há uma semana ou mais e redija uma mensagem curta para cada um. Não envie nada."
+    },
+    "offer": {
+      "label": "Escrever uma proposta",
+      "message": "Escreva uma proposta com o que eu contar. O cliente, o que ele precisa e nosso preço:"
+    },
+    "meeting": {
+      "label": "Preparar uma reunião de vendas",
+      "message": "Me prepare para uma reunião de vendas: quem são, o que provavelmente precisam, cinco perguntas a fazer e as objeções a esperar. Vou me reunir com:"
+    }
+  },
   "keeps": {
     "leads": "Leads e a próxima etapa de cada um, em records/leads",
     "offers": "Propostas e retornos, até o lead ser ganho ou perdido"

@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "Veloċità",
     channels: "Fl-apps tal-messaġġi",
   },
+  looks: "Ara d-dokumenti qabel ma tgħaddihom",
+  looksNote:
+    "Jara kull paġna ta’ slides, fajls tal-Word u PDFs lesti u jsewwi dak li jsib. Dan idum ftit iktar u juża iktar mill-mudell.",
+  looksError: "Il-bidla ma ġietx issejvjata. Ara li Hermes qed jaħdem u erġa’ pprova.",
   summaryNote: "Il-bidliet hawn jgħoddu mill-messaġġ li jmiss.",
   helpersNote:
     "L-ajjutanti huma kopji tal-Bot li jaħdmu fl-istess ħin fuq partijiet differenti ta’ xogħol kbir.",

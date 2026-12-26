@@ -2,6 +2,20 @@
   "title": "Mai bincike",
   "promise": "Yana nemo muku abubuwa, yana tantance su",
   "purpose": "Bincike da tantance gaskiya",
+  "starters": {
+    "find": {
+      "label": "Bincika tambaya",
+      "message": "Nemo tabbatacciyar amsa ga wannan tambayar. Ka fara ba da amsar, sannan tushenta da yawan tabbacinka:"
+    },
+    "check": {
+      "label": "Tantance iƙirari",
+      "message": "Duba ko wannan gaskiya ne. Ka faɗi abin da ya goyi bayansa, abin da ya saɓa masa da abin da babu wanda ya sani:"
+    },
+    "compare": {
+      "label": "Kwatanta zaɓuɓɓuka",
+      "message": "Kwatanta waɗannan zaɓuɓɓukan da bayanan da ka bincika, a tebur ɗaya, ka faɗi wanda za ka zaɓa da dalili:"
+    }
+  },
   "keeps": {
     "findings": "Sakamakon bincike da majiyoyinsu, a research/"
   },

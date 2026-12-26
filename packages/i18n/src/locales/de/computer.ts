@@ -170,7 +170,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Docker-Container",
-        hint: "Befehle laufen in einem eigenen Container, dessen Dateien erhalten bleiben. Der Server selbst bleibt außer Reichweite.",
+        hint: "Befehle laufen in einem eigenen Container mit einem dauerhaften Arbeitsordner. Schritte im Browser des Bots laufen weiter auf dem Server.",
       },
       modal: {
         label: "Cloud-Sandbox bei Modal",

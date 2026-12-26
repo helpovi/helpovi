@@ -6,6 +6,23 @@ export const models: Translated = {
   routineDescription:
     "Amivel ez a rutin gondolkodik. Amíg nem választasz, azt használja, amit {{name}}.",
   botsOwn: "Ugyanaz, mint {{name}} modellje",
+  follow: {
+    same: "Ugyanaz, mint {{name}} modellje ({{model}})",
+    workspace: "a munkaterület",
+    itsTeam: "a saját csapata",
+    line: "Ugyanazt a modellt használja, mint {{name}}",
+    own: "Saját modellje van",
+  },
+  team: {
+    title: "A csapat modellje",
+    hint: "A saját modellel nem rendelkező Botjai ezt használják.",
+    unread: "A modell nem olvasható",
+    saved: "{{name}} csapata mostantól ezt használja: {{model}}.",
+    savedInherit: "{{name}} csapata újra a fölötte lévő modellt követi.",
+    kept_one: "{{names}} nem tudja használni ezt a modellt, ezért a sajátján marad.",
+    kept_other: "{{names}} nem tudják használni ezt a modellt, ezért a sajátjukon maradnak.",
+    nobody: "A csapat egyetlen Botja sem tudja használni azt a modellt.",
+  },
   search: "Keresés a modellek között",
   pinned: "Kitűzött",
   pin: "Kitűzés: {{model}}",
@@ -56,5 +73,11 @@ export const models: Translated = {
     note: "Ha a segítőknek saját modelljük van, és az nem tud válaszolni, nem váltanak tartalék modellre.",
     saved: "Az új segítők modellje: {{model}}",
     savedOwn: "Az új segítők a Bot saját modelljét használják",
+    carryOn: "Folytassák maguktól",
+    carryOnHint:
+      "A használati limit vagy egy újraindítás miatt félbeszakadt segítő ott folytatja, ahol abbahagyta: legfeljebb kétszer és hat órán belül. Ez több pénzt használ el a Bot költségkeretéből, miközben senki sem figyeli. Amit te állítottál le, az leállítva marad.",
+    needsBudget:
+      "{{name}} segítői akkor folytathatják maguktól, ha költségkeret korlátozza, mennyit költ.",
+    setBudget: "Előbb állíts be költségkeretet",
   },
 };

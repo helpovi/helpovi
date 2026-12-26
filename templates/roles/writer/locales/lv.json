@@ -2,8 +2,22 @@
   "title": "Teksti",
   "promise": "Neskaidras idejas pārvērš skaidros vārdos",
   "purpose": "Rakstīšana un rediģēšana",
+  "starters": {
+    "draft": {
+      "label": "Uzrakstīt pirmo melnrakstu",
+      "message": "Uzraksti pirmo melnrakstu no šīm piezīmēm. Kas to lasa, cik garam tam būt, un piezīmes:"
+    },
+    "edit": {
+      "label": "Padarīt tekstu skaidrāku",
+      "message": "Padari šo tekstu skaidrāku un īsāku, nemainot jēgu, un uzskaiti, ko mainīji:"
+    },
+    "titles": {
+      "label": "Dot desmit virsrakstus",
+      "message": "Dod man desmit virsrakstus, no vienkāršiem līdz drosmīgiem, un pasaki, kuru tu izmantotu:"
+    }
+  },
   "keeps": {
-    "voice": "Uzņēmuma valodas stils un teksti, mapē writing/"
+    "voice": "Uzņēmuma balss failā company/brand.md un tā teksti mapē writing/"
   },
   "firstTask": "Apraksti mūsu valodas stilu pēc tā, ko jau esam uzrakstījuši"
 }

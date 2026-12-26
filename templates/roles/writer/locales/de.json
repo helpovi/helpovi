@@ -2,8 +2,22 @@
   "title": "Texte",
   "promise": "Macht aus groben Ideen klare Worte",
   "purpose": "Schreiben und Überarbeiten",
+  "starters": {
+    "draft": {
+      "label": "Einen ersten Entwurf schreiben",
+      "message": "Schreib einen ersten Entwurf aus diesen Notizen. Wer ihn liest, wie lang er sein soll und die Notizen:"
+    },
+    "edit": {
+      "label": "Einen Text klarer machen",
+      "message": "Mach diesen Text klarer und kürzer, ohne den Inhalt zu ändern, und liste dann auf, was du geändert hast:"
+    },
+    "titles": {
+      "label": "Zehn Titel vorschlagen",
+      "message": "Nenn mir zehn Titel dafür, von schlicht bis gewagt, und sag, welchen du nehmen würdest:"
+    }
+  },
   "keeps": {
-    "voice": "Der Ton des Unternehmens und seine Texte, in writing/"
+    "voice": "Der Ton des Unternehmens in company/brand.md und seine Texte in writing/"
   },
   "firstTask": "Beschreib unseren Ton anhand unserer bisherigen Texte"
 }

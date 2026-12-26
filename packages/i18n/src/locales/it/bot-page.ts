@@ -19,6 +19,18 @@ export const botPage: Translated = {
       "I tuoi messaggi a {{name}} giorno per giorno questa settimana. Giorno più intenso: {{day}}, {{count}}.",
     mostUsed: "Più usati",
   },
+  firstTime: {
+    line_one: "{{accepted}} di {{count}} lavoro accettato al primo colpo questo mese",
+    line_many: "{{accepted}} di {{count}} di lavori accettati al primo colpo questo mese",
+    line_other: "{{accepted}} di {{count}} lavori accettati al primo colpo questo mese",
+    unchecked_one: "Nessuno ne ha controllato un altro ({{count}}), quindi non è contato.",
+    unchecked_many: "Nessuno ne ha controllati altri {{count}} di lavori, quindi non sono contati.",
+    unchecked_other: "Nessuno ne ha controllati altri {{count}}, quindi non sono contati.",
+    returned: "Lavori tornati indietro",
+    unseen_one: "Ne è tornato un altro ({{count}}) che non puoi aprire.",
+    unseen_many: "Ne sono tornati altri {{count}} di lavori che non puoi aprire.",
+    unseen_other: "Ne sono tornati altri {{count}} che non puoi aprire.",
+  },
   kinds: {
     web: "Web",
     browser: "Browser",
@@ -40,6 +52,38 @@ export const botPage: Translated = {
     title: "Aspetto e comportamento",
     save: "Salva modifiche",
     discard: "Scarta",
+  },
+  initiative: {
+    title: "Cosa fa presente",
+    advice: "Quando interviene di sua iniziativa",
+    inherit: "Come lo spazio di lavoro ({{level}})",
+    askedHint: "Non aggiunge consigli né propone follow-up se nessuno lo chiede.",
+    mattersHint: "Fa presente una cosa una volta, quando cambia il risultato.",
+    alwaysHint: "Fa presente qualcosa ogni volta che vede un modo migliore.",
+    wishes: "Cosa segnalare e cosa tralasciare",
+    wishesHint: "{{name}} segue le tue parole prima della scelta qui sopra.",
+    examplesLabel: "Righe da cui partire",
+    examples: {
+      raise:
+        "Segnala: le fatture in scadenza questa settimana e i clienti che aspettano una risposta",
+      leaveOut: "Tralascia: le fatture sotto 100",
+      often: "Frequenza: al massimo due volte a settimana",
+      tone: "Tono: una frase breve, senza elogi",
+    },
+    learned: "Cosa ha imparato",
+    learnedHint:
+      "{{name}} lo ha scritto in base a come hai valutato le sue schede. Puoi correggerlo o svuotarlo.",
+    learnedNone:
+      "Ancora niente. {{name}} scrive qui un breve riassunto quando le persone hanno valutato qualche sua scheda.",
+    always:
+      "Nessuna di queste scelte trattiene errori, pericoli, date in scadenza o domande che bloccano il lavoro di {{name}}.",
+    onlyMe: "C’è qualcosa solo per te?",
+    ownRules: "Scrivi una tua regola di lavoro",
+    save: "Salva",
+    clear: "Svuota",
+    cleared: "Svuotato.",
+    failed: "Impossibile salvare. Riprova.",
+    loadError: "Impossibile caricare cosa fa presente. Riprova.",
   },
   manage: {
     title: "Gestisci",

@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Qed jillowdjaw il-Bots…",
   unread: "messaġġi ġodda",
+  markUnread: "Immarka mhux moqrija",
+  unreadFailed: "Ma ġietx immarkata mhux moqrija. Erġa’ pprova.",
+  markedUnread: "immarkata mhux moqrija",
   more: "Iktar għażliet għal {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -32,6 +35,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} ajjutant qed jaħdmu…",
     empty: "Għad m’hemmx messaġġi",
     unreachable: "Dan il-Bot mhux qed jirrispondi",
+    failed: "L-aħħar risposta ma tlestietx",
+    carriesOn: "Intlaħaq il-limitu, ikompli: {{time}}",
   },
   doing: {
     web: "Qed ifittex fuq il-web…",
@@ -59,6 +64,10 @@ export const roster: Translated = {
     groupNamed: "Qed jikteb fil-grupp “{{title}}”…",
     chat: "Qed jitkellem f’app oħra…",
     chatOn: "Qed jitkellem fuq {{app}}…",
+    topic: "Qed jaħdem f’suġġett…",
+    topicNamed: "Qed jaħdem fis-suġġett “{{title}}”…",
+    topicWaits: "Qed jistenniek f’suġġett",
+    topicWaitsNamed: "Qed jistenniek fis-suġġett “{{title}}”",
     waitingThere: "Qed jistenna risposta hemmhekk",
   },
   app: {
@@ -114,6 +123,8 @@ export const roster: Translated = {
     failed: "L-għażla ma ġietx issejvjata. Erġa’ pprova.",
   },
   menu: {
+    pin: "Ippinnja",
+    unpin: "Neħħi l-pin",
     home: "Iftaħ fil-paġna ewlenija",
     leaveHome: "Tiftħux fil-paġna ewlenija",
     edit: "Editja",
@@ -137,6 +148,8 @@ export const roster: Translated = {
     giveWork: "Agħżel Bot fuq ix-xellug, jew ikteb ix-xogħol hawn u l-Bot {{name}} iqassmu.",
     yours: "X’xogħol trid tagħti lil {{name}}?",
     writeHere: "Agħżel Bot ieħor fuq ix-xellug, jew ikteb lil {{name}} hawn.",
+    giveWorkAlone: "Ikteb ix-xogħol hawn u l-Bot {{name}} iqassmu.",
+    writeAlone: "Ikteb lil {{name}} hawn.",
     placeholder: "Agħti kompitu lil {{name}} jew staqsi…",
     waiting: "Qed jistennewk",
     openForYou: "Iftaħ Għalik",

@@ -2,6 +2,20 @@
   "title": "Markkinointi",
   "promise": "Tuo asiakkaita ja näyttää, mikä toimi",
   "purpose": "Kampanjat, sisältö ja somejulkaisut",
+  "starters": {
+    "campaign": {
+      "label": "Suunnittele kampanja",
+      "message": "Suunnittele kampanja kertomani perusteella: kanavat, päivämäärät ja mistä tiedämme, että se toimi. Mitä myymme, kenelle ja budjetti:"
+    },
+    "posts": {
+      "label": "Kirjoita viikon julkaisut",
+      "message": "Kirjoita meille viikon sosiaalisen median julkaisut, jokaiseen rivi siitä, mitä kuvassa näkyy. Mitä meillä on uutta:"
+    },
+    "worked": {
+      "label": "Mikä toimi viime kuussa?",
+      "message": "Katso viime kuun kampanjat ja julkaisut: mikä toi asiakkaita, mikä ei ja mitä tekisit ensi kuussa enemmän."
+    }
+  },
   "keeps": {
     "campaigns": "Mainoskampanjat, niiden budjetit ja tulokset (records/campaigns ja records/ads)",
     "content": "Sisältökalenteri ideasta julkaisuun (records/content)",

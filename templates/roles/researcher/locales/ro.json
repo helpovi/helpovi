@@ -2,6 +2,20 @@
   "title": "Cercetare",
   "promise": "Caută și verifică informații pentru tine",
   "purpose": "Cercetare și verificarea informațiilor",
+  "starters": {
+    "find": {
+      "label": "Cercetează o întrebare",
+      "message": "Găsește un răspuns solid la această întrebare. Dă mai întâi răspunsul, apoi sursele și cât de sigur ești:"
+    },
+    "check": {
+      "label": "Verifică o afirmație",
+      "message": "Verifică dacă este adevărat. Spune ce o susține, ce o contrazice și ce nu știe nimeni:"
+    },
+    "compare": {
+      "label": "Compară opțiuni",
+      "message": "Compară aceste opțiuni cu informații pe care le-ai căutat, într-un singur tabel, și spune pe care ai alege-o și de ce:"
+    }
+  },
   "keeps": {
     "findings": "Rezultatele cercetării și sursele lor, în research/"
   },

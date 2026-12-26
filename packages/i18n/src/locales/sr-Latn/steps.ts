@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Uputstvo pronađeno",
     failed: "Uputstvo nije pronađeno",
   },
+  skill: {
+    running: "Zapisuje kako se to radi",
+    done: "Postupak zapisan",
+    failed: "Postupak nije zapisan",
+  },
   code: {
     running: "Izvršava kôd",
     done: "Kôd izvršen",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Podešavanja predložena",
     failed: "Podešavanja nisu predložena",
   },
+  share: {
+    running: "Pita da li i drugi smeju da znaju",
+    done: "Pitanje o deljenju postavljeno",
+    failed: "Pitanje o deljenju nije postavljeno",
+  },
   checkReply: {
     running: "Proverava izgled odgovora",
     done: "Izgled odgovora proveren",
     failed: "Izgled odgovora nije proveren",
+  },
+  workspace: {
+    running: "Radi u radnom prostoru",
+    done: "Radnja u radnom prostoru izvršena",
+    failed: "Radnja u radnom prostoru nije izvršena",
+  },
+  newBot: {
+    running: "Podešava Bota",
+    done: "Bot podešen",
+    failed: "Bot nije podešen",
+  },
+  decision: {
+    running: "Beleži odluku",
+    done: "Odluka zabeležena",
+    failed: "Odluka nije zabeležena",
+  },
+  bring: {
+    running: "Donosi vam",
+    done: "Doneto vam",
+    failed: "Nije doneto",
+  },
+  precedent: {
+    running: "Gleda ranije odluke",
+    done: "Ranije odluke pregledane",
+    failed: "Ranije odluke nisu pregledane",
+  },
+  goal: {
+    running: "Ažurira cilj",
+    done: "Cilj ažuriran",
+    failed: "Cilj nije ažuriran",
+  },
+  report: {
+    running: "Objavljuje izveštaj",
+    done: "Izveštaj objavljen",
+    failed: "Izveštaj nije objavljen",
+  },
+  react: {
+    running: "Reaguje na poruku",
+    done: "Reakcija na poruku dodata",
+    failed: "Reakcija na poruku nije dodata",
+  },
+  video: {
+    running: "Pravi video",
+    done: "Video napravljen",
+    failed: "Video nije napravljen",
   },
   other: {
     running: "Radi",

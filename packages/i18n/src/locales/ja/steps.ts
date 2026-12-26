@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "やり方を確認しました",
     failed: "やり方を確認できませんでした",
   },
+  skill: {
+    running: "やり方を書き留めています",
+    done: "やり方を書き留めました",
+    failed: "書き留められませんでした",
+  },
   code: {
     running: "コードを実行中",
     done: "コードを実行しました",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "設定を提案しました",
     failed: "設定を提案できませんでした",
   },
+  share: {
+    running: "ほかの人に知らせてよいか確認中",
+    done: "ほかの人に知らせてよいか確認しました",
+    failed: "ほかの人に知らせてよいか確認できませんでした",
+  },
   checkReply: {
     running: "返信の見え方を確認中",
     done: "返信の見え方を確認しました",
     failed: "返信の見え方を確認できませんでした",
+  },
+  workspace: {
+    running: "ワークスペースで作業中",
+    done: "ワークスペースで作業しました",
+    failed: "ワークスペースで実行できませんでした",
+  },
+  newBot: {
+    running: "ボットをセットアップ中",
+    done: "ボットをセットアップしました",
+    failed: "ボットをセットアップできませんでした",
+  },
+  decision: {
+    running: "決定を記録中",
+    done: "決定を記録しました",
+    failed: "決定を記録できませんでした",
+  },
+  bring: {
+    running: "お届け中",
+    done: "お届けしました",
+    failed: "お届けできませんでした",
+  },
+  precedent: {
+    running: "以前の決定を確認中",
+    done: "以前の決定を確認しました",
+    failed: "以前の決定を確認できませんでした",
+  },
+  goal: {
+    running: "目標を更新中",
+    done: "目標を更新しました",
+    failed: "目標を更新できませんでした",
+  },
+  report: {
+    running: "レポートを公開中",
+    done: "レポートを公開しました",
+    failed: "レポートを公開できませんでした",
+  },
+  react: {
+    running: "メッセージにリアクション中",
+    done: "メッセージにリアクションしました",
+    failed: "メッセージにリアクションできませんでした",
+  },
+  video: {
+    running: "動画を作成中",
+    done: "動画を作成しました",
+    failed: "動画を作成できませんでした",
   },
   other: {
     running: "作業中",

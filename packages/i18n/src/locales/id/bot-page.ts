@@ -16,6 +16,12 @@ export const botPage: Translated = {
     chart: "Pesan Anda ke {{name}} tiap hari minggu ini. Paling ramai: {{day}}, {{count}}.",
     mostUsed: "Paling sering dipakai",
   },
+  firstTime: {
+    line_other: "{{accepted}} dari {{count}} pekerjaan diterima pada percobaan pertama bulan ini",
+    unchecked_other: "{{count}} lagi tidak diperiksa siapa pun, jadi tidak dihitung.",
+    returned: "Pekerjaan yang dikembalikan",
+    unseen_other: "{{count}} lagi dikembalikan dan tidak bisa Anda buka.",
+  },
   kinds: {
     web: "Web",
     browser: "Browser",
@@ -37,6 +43,37 @@ export const botPage: Translated = {
     title: "Penampilan dan perilaku",
     save: "Simpan perubahan",
     discard: "Buang",
+  },
+  initiative: {
+    title: "Yang diangkatnya",
+    advice: "Kapan Bot angkat bicara sendiri",
+    inherit: "Seperti ruang kerja ({{level}})",
+    askedHint: "Tidak menambah saran dan tidak mengangkat tindak lanjut kecuali diminta.",
+    mattersHint: "Mengangkat sesuatu sekali, jika itu mengubah hasil.",
+    alwaysHint: "Mengangkat sesuatu setiap kali melihat cara yang lebih baik.",
+    wishes: "Yang perlu diangkat dan yang dilewati",
+    wishesHint: "{{name}} mengikuti kata-kata Anda lebih dulu daripada pilihan di atas.",
+    examplesLabel: "Contoh baris untuk memulai",
+    examples: {
+      raise: "Angkat: tagihan yang jatuh tempo minggu ini dan pelanggan yang menunggu jawaban",
+      leaveOut: "Lewati: invoice di bawah 100",
+      often: "Seberapa sering: maksimal dua kali seminggu",
+      tone: "Gaya: satu kalimat pendek, tanpa pujian",
+    },
+    learned: "Yang sudah dipelajari",
+    learnedHint:
+      "{{name}} menulis ini dari cara Anda menilai kartunya. Anda bisa memperbaiki atau mengosongkannya.",
+    learnedNone:
+      "Belum ada. {{name}} menulis ringkasan singkat di sini setelah beberapa kartunya dinilai.",
+    always:
+      "Semua ini tidak menahan kesalahan, bahaya, tanggal yang jatuh tempo, atau pertanyaan yang menghentikan pekerjaan {{name}}.",
+    onlyMe: "Ada yang hanya untuk Anda?",
+    ownRules: "Tulis aturan kerja sendiri",
+    save: "Simpan",
+    clear: "Kosongkan",
+    cleared: "Dikosongkan.",
+    failed: "Gagal menyimpan. Coba lagi.",
+    loadError: "Gagal memuat yang diangkatnya. Coba lagi.",
   },
   manage: {
     title: "Kelola",

@@ -2,6 +2,20 @@
   "title": "Financiën",
   "promise": "Weet wat er openstaat en wanneer het betaald moet zijn",
   "purpose": "Facturen, rekeningen en geld",
+  "starters": {
+    "owed": {
+      "label": "Wie is ons geld schuldig?",
+      "message": "Zet elke factuur op een rij waarop we nog wachten: de klant, het bedrag, de vervaldatum en hoeveel dagen te laat. Zeg daarna welke drie we eerst moeten navragen."
+    },
+    "invoice": {
+      "label": "Factuur opstellen",
+      "message": "Stel een factuur op uit wat ik je vertel. De klant, het werk en het bedrag:"
+    },
+    "cash": {
+      "label": "Kas van de komende 30 dagen",
+      "message": "Toon wat er de komende 30 dagen binnenkomt en uitgaat, noem de weken die krap lijken en zeg wat je ermee zou doen."
+    }
+  },
   "keeps": {
     "invoices": "Facturen en wat klanten nog moeten betalen, in records/invoices",
     "bills": "Rekeningen en hun vervaldatum, in records/bills",

@@ -1,0 +1,51 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "Aktivitas",
+  intro: "Apa yang dikerjakan Bot Anda, dan kapan.",
+  views: "Yang ditampilkan",
+  worked: {
+    title: "Siapa bekerja kapan",
+    period: "Periode",
+    day: "24 jam",
+    week: "7 hari",
+    waits: "Menunggu Anda",
+    waiting: "Menunggu Anda",
+    busy: "Sibuk",
+    busyNote: "“Sibuk” adalah pekerjaan yang tidak bisa Anda buka, misalnya chat orang lain.",
+    runs: "{{name}}, {{count}} kali",
+    several_other: "{{count}} pekerjaan",
+    kinds: {
+      cards: "Tugas",
+      routines: "Rutinitas",
+      chats: "Chat",
+      busy: "Sibuk",
+    },
+    empty: "Tidak ada Bot yang bekerja pada rentang waktu ini.",
+    loadFailed: "Saat ini tidak bisa memuat siapa bekerja kapan.",
+  },
+  between: {
+    title: "Antar-Bot",
+    intro_other: "Yang saling ditanyakan Bot Anda dalam {{count}} hari terakhir.",
+    empty: "Belakangan ini tidak ada Bot yang bertanya kepada Bot lain.",
+    loadFailed: "Saat ini tidak bisa memuat pertanyaan antar-Bot.",
+    unread: "Data {{names}} saat ini tidak bisa dibaca, jadi mungkin ada yang belum tampil.",
+    earlier: "Tampilkan yang sebelumnya",
+    forCard: "Untuk “{{title}}”",
+    answer: "Jawaban dari {{name}}",
+    why: "Mengapa tidak ada jawaban",
+    line: {
+      answered: "{{from}} bertanya kepada {{to}}",
+      waiting: "{{from}} menunggu {{to}}",
+      elsewhere: "{{from}} bertanya kepada {{to}}",
+      failed: "{{from}} tidak mendapat jawaban dari {{to}}",
+      told: "{{from}} menulis kepada {{to}}",
+    },
+    note: {
+      waiting: "Belum ada jawaban.",
+      elsewhere: "Jawabannya datang belakangan, di chat {{to}}.",
+      failed: "Pertanyaan berakhir tanpa jawaban.",
+      told: "Tidak diminta jawaban.",
+    },
+  },
+};

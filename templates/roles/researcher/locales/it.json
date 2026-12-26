@@ -2,6 +2,20 @@
   "title": "Ricerca",
   "promise": "Cerca informazioni e le verifica per te",
   "purpose": "Ricerche e verifica dei fatti",
+  "starters": {
+    "find": {
+      "label": "Ricerca una domanda",
+      "message": "Trova una risposta solida a questa domanda. Prima la risposta, poi le fonti e quanto ne hai certezza:"
+    },
+    "check": {
+      "label": "Controlla un’affermazione",
+      "message": "Controlla se è vero. Di’ cosa lo sostiene, cosa lo smentisce e cosa nessuno sa:"
+    },
+    "compare": {
+      "label": "Confronta delle opzioni",
+      "message": "Confronta queste opzioni con fatti che hai cercato, in un’unica tabella, e di’ quale sceglieresti e perché:"
+    }
+  },
   "keeps": {
     "findings": "I risultati delle ricerche e le loro fonti, in research/"
   },

@@ -2,6 +2,20 @@
   "title": "Research",
   "promise": "Tar reda på saker åt dig och kontrollerar dem",
   "purpose": "Research och faktakoll",
+  "starters": {
+    "find": {
+      "label": "Ta reda på en sak",
+      "message": "Hitta ett pålitligt svar på den här frågan. Ge svaret först, sedan källorna och hur säker du är:"
+    },
+    "check": {
+      "label": "Kontrollera ett påstående",
+      "message": "Kontrollera om det här stämmer. Säg vad som stöder det, vad som talar emot och vad ingen vet:"
+    },
+    "compare": {
+      "label": "Jämför alternativ",
+      "message": "Jämför de här alternativen med fakta du har tagit reda på, i en tabell, och säg vilket du skulle välja och varför:"
+    }
+  },
   "keeps": {
     "findings": "Resultat av research med källor, i research/"
   },

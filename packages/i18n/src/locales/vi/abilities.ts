@@ -267,6 +267,7 @@ export const abilities: Translated = {
     loadFailed: "Hiện không tải được các công cụ.",
     empty: "Không có công cụ nào để hiện.",
     needsSetup: "Cần thiết lập một dịch vụ trước",
+    blocked: "Chưa dùng được trên máy tính của Bot này",
     setUp: "Thiết lập",
     setUpInModels: "Thiết lập trong Mô hình",
     ownerOnly:

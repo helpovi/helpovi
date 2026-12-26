@@ -2,6 +2,20 @@
   "title": "Müük",
   "promise": "Ei jäta ühtegi müügivihjet unarusse",
   "purpose": "Müügivihjed, pakkumised ja järeltegevused",
+  "starters": {
+    "followup": {
+      "label": "Kellega tuleb ühendust võtta?",
+      "message": "Loetle müügivihjed, kellele pole nädal aega või kauem keegi kirjutanud, ja koosta igaühele lühike sõnum. Ära saada midagi."
+    },
+    "offer": {
+      "label": "Kirjuta pakkumine",
+      "message": "Kirjuta pakkumine selle järgi, mis ma ütlen. Klient, mida ta vajab, ja meie hind:"
+    },
+    "meeting": {
+      "label": "Valmista müügikohtumine ette",
+      "message": "Valmista mind müügikohtumiseks ette: kes nad on, mida nad tõenäoliselt vajavad, viis küsimust, mida küsida, ja vastuväited, mida oodata. Kohtun:"
+    }
+  },
   "keeps": {
     "leads": "Müügivihjed ja igaühe järgmine samm, kaustas records/leads",
     "offers": "Pakkumised ja järeltegevused, kuni müügivihjest saab klient või see langeb ära"

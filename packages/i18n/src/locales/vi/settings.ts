@@ -34,6 +34,7 @@ export const settings: Translated = {
     backups: "Sao lưu",
     memory: "Bộ nhớ",
     server: "Máy chủ",
+    deleted: "Đã xóa",
     about: "Giới thiệu",
   },
   frame: {
@@ -100,6 +101,9 @@ export const settings: Translated = {
     lookout: "Ghi chú bên lề khi Bot làm việc",
     lookoutNote:
       "Sau khi Bot làm xong một việc dài cho bạn, đoạn chat được rà lại nhanh để chỉ ra một điều bạn sẽ tiếc nếu bỏ lỡ, nếu có. Phần này chạy bằng mô hình của chính Bot đó.",
+    suggest: "Gợi ý tin nhắn tiếp theo",
+    suggestNote:
+      "Sau một câu trả lời, ô nhập trống hiện điều bạn có thể hỏi tiếp. Tin chỉ được gửi khi bạn gửi. Mỗi gợi ý là thêm một yêu cầu ngắn đến mô hình riêng của Bot, tốn một ít.",
   },
   appearance: {
     title: "Giao diện",
@@ -115,6 +119,7 @@ export const settings: Translated = {
     larger: "Chữ lớn hơn",
     largest: "Chữ lớn nhất",
     note: "Được lưu theo tài khoản, nên mọi thiết bị bạn đăng nhập đều hiển thị giống nhau.",
+    columnsNote: "Chỉ còn trang trên màn hình. Đưa lại bằng {{keys}}",
     companyColour: "Màu không gian làm việc",
     companyColourNote:
       "Biểu tượng ở đầu menu của mọi người dùng màu này. Chọn màu giúp bạn dễ phân biệt các không gian làm việc.",
@@ -162,9 +167,9 @@ export const settings: Translated = {
     intro:
       "Theo lịch bạn đặt, Novogent sao lưu bản ghi, tài khoản, thư mục làm việc và bộ nhớ của không gian làm việc, cùng với Bot, cuộc trò chuyện và việc định kỳ trên từng máy tính đã kết nối.",
     unavailable:
-      "Máy chủ này chạy không có thư mục cài đặt nên không tạo bản sao lưu. Hãy sao lưu thư mục dữ liệu ở nơi máy chủ đang chạy.",
+      "Máy chủ này chạy không có thư mục cài đặt nên không sao lưu. Dừng Novogent rồi tự sao chép thư mục dữ liệu.",
     unavailableRestore:
-      "Để quay về trạng thái trước, dừng container, khôi phục volume dữ liệu từ bản sao lưu của nền tảng đang chạy container (Docker, Coolify) rồi khởi động lại.",
+      "Để quay về trạng thái trước, dừng Novogent, đặt lại thư mục dữ liệu từ bản sao của bạn rồi khởi động lại.",
     off: {
       title: "Sao lưu không gian làm việc theo lịch",
       body: "Mỗi bản sao lưu được mã hóa bằng một khóa khôi phục chỉ bạn giữ. Không có khóa thì không ai mở được bản sao lưu, kể cả Novogent.",
@@ -208,6 +213,8 @@ export const settings: Translated = {
       off: "Chưa có khóa khôi phục cho bản sao lưu.",
       notInstalled: "Máy chủ này không tạo bản sao lưu.",
       busy: "Đang có một lần sao lưu hoặc khôi phục khác. Hãy thử lại khi xong.",
+      changed:
+        "Bot đang làm việc khi sao lưu nên không giữ bản sao lưu nào. Hãy thử lại khi Bot xong.",
       hermes: "Hermes không tự sao lưu được. Kiểm tra xem Hermes có đang chạy không rồi thử lại.",
       database: "Không đọc được bản ghi của Novogent.",
       archive: "Không ghi được bản sao lưu. Hãy kiểm tra dung lượng ổ đĩa còn trống trên máy chủ.",
@@ -217,6 +224,18 @@ export const settings: Translated = {
     missingMemory:
       "Bản sao lưu gần nhất không có cơ sở dữ liệu của bộ nhớ vì dịch vụ bộ nhớ không chạy. Xem trong Cài đặt > Bộ nhớ.",
     missingHermesFiles: "Hermes bỏ sót vài tệp trong bản sao lưu gần nhất, phần còn lại đều có.",
+    missingMemoryElsewhere:
+      "Bộ nhớ chạy như một dịch vụ riêng mà Novogent không sao lưu được từ đây nên cơ sở dữ liệu của dịch vụ không có trong bản sao lưu. Hãy sao lưu ở nơi dịch vụ chạy. Khôi phục giữ nguyên bộ nhớ.",
+    sameVolume:
+      "Novogent chạy trong container, và các bản sao lưu nằm cùng ổ với không gian làm việc. Mất ổ đó thì mất cả chúng. Thiết lập “Sao chép lên kho lưu trữ S3” bên dưới, hoặc tải bản sao lưu về cất ở nơi khác.",
+    leftOut: {
+      title: "Không có trong bản sao lưu",
+      signIns:
+        "Các trang Bot đã đăng nhập trong trình duyệt. Sau khi khôi phục, hãy đăng nhập lại.",
+      downloads:
+        "Những gì công cụ của Bot tải lại được, như mô hình cục bộ, chương trình và bộ nhớ đệm. Lần dùng đầu sau khi khôi phục sẽ lâu hơn.",
+      memory: "Cơ sở dữ liệu của dịch vụ bộ nhớ mà Novogent không tự chạy.",
+    },
     folderFailed: "Không sao chép được bản sao lưu gần nhất vào thư mục.",
     s3Failed: "Không tải được bản sao lưu gần nhất lên kho lưu trữ.",
     kept: {
@@ -302,6 +321,8 @@ export const settings: Translated = {
         "Trên từng máy tính đã ghép nối, mở ứng dụng Novogent. Dùng tệp lưu trữ của chính máy đó trong bản sao lưu vừa khôi phục và một mã ghép nối mới từ không gian làm việc.",
       start: "Khôi phục bản sao lưu",
       startHint: "Từ máy chủ, thư mục, kho lưu trữ hoặc một tệp trên thiết bị này",
+      container:
+        "Ở đây Novogent chạy trong container. Khôi phục sẽ dừng container và đưa bản sao lưu vào khi khởi động lại. Docker và Coolify tự khởi động, trừ khi đã tắt chính sách khởi động lại. Khi đó hãy tự khởi động.",
       noService: {
         title: "Máy chủ này không tự khởi động lại được",
         body: "Novogent phải dừng để đưa bản sao lưu vào, nhưng ở đây không có dịch vụ nào khởi động lại. Chạy lệnh novogent restore với tệp sao lưu trên máy tính chạy máy chủ.",
@@ -332,7 +353,7 @@ export const settings: Translated = {
         "Novogent đã chạy lại với các tài khoản trong bản sao lưu. Đăng nhập bằng một tài khoản như ở thời điểm đó để xem kết quả khôi phục.",
       signInAction: "Đăng nhập",
       notBack:
-        "Novogent chưa chạy lại. Tải lại trang này sau vài phút. Nếu vẫn chưa được, hãy khởi động Novogent trên máy tính chạy máy chủ.",
+        "Novogent chưa trở lại. Tải lại trang này sau vài phút. Nếu vẫn chưa có, khởi động Novogent hoặc container chạy Novogent trên máy chủ.",
       problems: {
         notInstalled: "Máy chủ này không có bản cài đặt nào để khôi phục.",
         noService:
@@ -344,6 +365,10 @@ export const settings: Translated = {
           "Không tải được bản sao lưu từ kho lưu trữ. Hãy kiểm tra phần “Sao chép vào kho S3” rồi thử lại.",
         wrongKey: "Khóa khôi phục này không mở được bản sao lưu.",
         notABackup: "Novogent không xác minh được bản sao lưu này. Hãy chọn một bản đầy đủ khác.",
+        otherVersion:
+          "Bản sao lưu này do phiên bản Novogent hoặc Hermes khác tạo nên không thay đổi gì. Khôi phục bằng phiên bản đã tạo bản sao lưu, rồi cập nhật sau.",
+        otherAccess:
+          "Tài khoản hoặc quyền ở đây đã đổi từ khi sao lưu, hoặc bản sao lưu từ không gian làm việc khác, nên không thay đổi gì. Khôi phục vào Novogent mới, trống trước khi có người tạo tài khoản ở đó.",
         undoPoint: "Không sao lưu trước được dữ liệu hiện tại nên chưa khôi phục gì.",
         hermesRefused: "Hermes từ chối bản sao lưu và không khôi phục gì. Novogent này vẫn như cũ.",
         failed: "Quá trình khôi phục bị dừng giữa chừng.",
@@ -388,7 +413,7 @@ export const settings: Translated = {
     moving: {
       title: "Chuyển sang máy tính khác",
       steps:
-        "Tạo một bản sao lưu đầy đủ rồi tắt máy chủ cũ để Bot chỉ chạy ở một nơi. Cài đặt Novogent trên máy tính mới. Vào Cài đặt > Sao lưu, tải tệp lên hoặc chọn thư mục hay kho lưu trữ chứa bản sao lưu. Khôi phục bằng khóa khôi phục.",
+        "Tạo một bản sao lưu đầy đủ và tắt máy chủ cũ để Bot chỉ chạy ở một nơi. Cài cùng phiên bản Novogent trên máy tính mới. Trước khi có người tạo tài khoản ở đó, chạy novogent restore với tệp sao lưu và khóa khôi phục.",
     },
   },
   remoteAccess: {
@@ -553,6 +578,44 @@ export const settings: Translated = {
       low: "Thấp",
       unknown: "Chưa đánh giá",
     },
+  },
+  problems: {
+    what: {
+      value: "Cài đặt “{{setting}}” có giá trị Hermes không dùng được: {{now}}.",
+      hidden: "Cài đặt “{{setting}}” có giá trị Hermes không dùng được.",
+      timezone:
+        "Múi giờ của Bot này, “{{now}}”, không tồn tại nên đồng hồ và việc định kỳ của Bot dùng giờ máy chủ.",
+      list: "Cài đặt “{{setting}}” chứa danh sách dưới dạng chữ thường nên Hermes bỏ qua: {{now}}",
+      misplaced: "Cài đặt “{{setting}}” nằm ở chỗ Hermes không đọc.",
+      twice: "Cài đặt “{{setting}}” xuất hiện hai lần và Hermes chỉ đọc một.",
+      differs:
+        "Cài đặt “{{setting}}” có hai giá trị khác nhau: {{next}}, mà mô hình của Bot này dùng, và {{now}}, mà Hermes không đọc.",
+      servers: "Danh sách máy chủ mô hình Bot này dùng được có lỗi.",
+      backup:
+        "Mô hình dự phòng của Bot này chưa thiết lập đúng nên có thể không vào thay khi mô hình chính lỗi.",
+      unreadable: "Không đọc được cài đặt của Bot này nên Bot có thể không trả lời.",
+      other: "Trong cài đặt của Bot này có điều không ổn.",
+    },
+    repair: {
+      usual: "“Khắc phục” đặt lại giá trị của chính Hermes: {{next}}.",
+      cleared: "“Khắc phục” bỏ giá trị này, và Hermes chạy mà không cần giá trị đó.",
+      timezone: "“Khắc phục” bỏ giá trị này, và Bot dùng múi giờ của máy chủ.",
+      list: "“Khắc phục” chuyển chữ thành danh sách bên trong, và từ đó được tính: {{next}}",
+      twice: "“Khắc phục” xóa mục Hermes không đọc. Không đổi gì khác.",
+    },
+    fix: "Khắc phục",
+    fixFor: "Khắc phục cài đặt này của {{name}}",
+    fixed: "Đã khắc phục cài đặt của {{name}}",
+    stays: "Hermes vẫn thấy lỗi này trong cài đặt của {{name}}",
+    fixFailed: "Không khắc phục được. Hãy thử lại.",
+    undoFailed: "Không đưa lại được giá trị cũ. Hãy thử lại.",
+    ask: "Để Bot khắc phục",
+    askFor: "Để Bot khắc phục cài đặt này của {{name}}",
+    mainOut:
+      "Hiện không hỏi được Bot chính {{bot}}. Khắc phục kết nối của máy chủ với Hermes rồi thử lại.",
+    details: "Chi tiết",
+    message:
+      "Hermes phát hiện một lỗi trong cài đặt của {{name}}. Hãy khắc phục: xem cài đặt trước, đổi bằng thao tác cài đặt để tôi hoàn tác được, rồi kiểm tra lỗi đã hết. Nếu bạn không được đổi, hoặc hai giá trị khác nhau mà bạn không biết cái nào đúng, đừng đổi gì và nói cho tôi bằng lời dễ hiểu cần làm gì. Hermes nói:",
   },
   logs: {
     title: "Nhật ký",
@@ -754,13 +817,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Novogent này chạy từ một image Docker. Để có phiên bản mới, hãy cập nhật image ở nơi bạn đang chạy Novogent.",
+        "Novogent này chạy từ image Docker. Trước khi cập nhật, hãy sao lưu rồi tải về hoặc sao chép lên kho lưu trữ S3. Sau đó cập nhật image ở nơi bạn lưu trữ.",
       noService:
         "Máy chủ này không có dịch vụ nền nên không tự khởi động lại được. Để có phiên bản mới, hãy chạy lệnh novogent update trên máy chủ.",
       development: "Đây là bản dành cho phát triển. Phiên bản mới đi kèm với mã nguồn.",
       workspace:
         "Không gian làm việc đầu tiên trên máy chủ này phụ trách cập nhật cho tất cả. Mở phần cài đặt của không gian đó để xem.",
     },
+    backUpFirst: "Đến Sao lưu",
     notes: "Có gì thay đổi",
     install: "Cài đặt ngay",
     postpone: "Hoãn một ngày",
@@ -801,7 +865,7 @@ export const settings: Translated = {
           "Một Novogent khác trên máy tính này dùng chung Hermes nên bản này không tự cài đặt. Hãy chọn lúc thuận tiện rồi vào Cài đặt > Máy chủ để cài đặt.",
         off: "Tính năng tự động cài đặt đang tắt. Hãy vào Cài đặt > Máy chủ để cài đặt bản này.",
         container:
-          "Novogent này chạy từ một image Docker. Hãy cập nhật image ở nơi bạn đang chạy Novogent.",
+          "Novogent này chạy từ image Docker. Trước hết hãy sao lưu trong Cài đặt > Sao lưu và tải về. Sau đó cập nhật image ở nơi bạn lưu trữ.",
         noService: "Để cài đặt, hãy chạy lệnh novogent update trên máy chủ.",
       },
       doneTitle: "Đã cài đặt Novogent {{version}}",
@@ -890,6 +954,62 @@ export const settings: Translated = {
     done: "Đã hiểu",
     open: "Mở",
     notes: {
+      quietTopics: {
+        title: "Chủ đề im ắng tự cất đi",
+        body: "Chủ đề không ai viết trong 30 ngày được chuyển vào kho lưu trữ. Chủ đề đã ghim và chủ đề còn việc đang mở thì giữ lại. Viết vào chủ đề đã lưu trữ là chủ đề trở lại.",
+      },
+      botMail: {
+        title: "Chuyển tiếp email cho Bot",
+        body: "Chủ sở hữu kết nối hộp thư với Bot trên trang của Bot. Sau đó chuyển tiếp những gì Bot cần làm. Xác nhận một lần các địa chỉ bạn dùng để gửi.",
+      },
+      meetingNotes: {
+        title: "Để Bot ghi chú cuộc gọi",
+        body: "Cử Bot vào cuộc gọi Google Meet từ trang của Bot. Sau đó bạn đọc tóm tắt, các quyết định và đưa công việc lên bảng.",
+      },
+      fileVersions: {
+        title: "Quay về tệp trước đó",
+        body: "Khi Bot giao lại một tệp, các phiên bản trước vẫn còn. Mở tệp để so sánh hoặc khôi phục một bản.",
+      },
+      mailStyle: {
+        title: "Bot viết email theo cách của bạn",
+        body: "Chọn email bạn đã gửi, Bot sẽ học cách bạn chào, trả lời và kết thư. Bạn quyết định phần nào được giữ.",
+      },
+      nameThings: {
+        title: "Chỉ đến chủ đề, công việc hay tệp bằng @",
+        body: "Nhập @ trong đoạn chat của Bot và chọn điều bạn muốn nói. Bot sẽ đọc đúng mục đó.",
+      },
+      decideAlone: {
+        title: "Chọn mức Bot tự quyết",
+        body: "Đặt Có hướng dẫn, Tiêu chuẩn hoặc Độc lập cho cả công ty, một đội hoặc một Bot. Tin của Bot ở chế độ Có hướng dẫn gửi người bên ngoài sẽ chờ bạn dạng bản nháp.",
+      },
+      sendsOutside: {
+        title: "Bot giờ gửi cho người bên ngoài",
+        body: "Khi có người trong công ty đứng sau công việc, tin của Bot được gửi đi và ghi trong Quyết định. Công việc do tin nhắn từ bên ngoài khởi động vẫn chờ dạng bản nháp. Chủ sở hữu có thể giữ lại mọi tin trong Chính sách vận hành.",
+      },
+      peopleRights: {
+        title: "Cấp cho mọi người đúng những gì họ cần",
+        body: "Chủ sở hữu vào được mọi Bot nhưng không vào cuộc trò chuyện riêng của người khác. Thành viên có thể được cho phép tạo Bot, dùng thư mục làm việc, đặt ngân sách hoặc mời người, từng quyền một.",
+      },
+      freshData: {
+        title: "Dữ liệu cũ không còn bị bỏ sót",
+        body: "Liệt kê dữ liệu công ty dựa vào, Bot giữ dữ liệu và được cũ đến mức nào. Khi quá cũ, Bot đó được giao việc làm mới.",
+      },
+      routineChecked: {
+        title: "Bot kiểm tra được kết quả việc định kỳ",
+        body: "Chọn một Bot đọc mọi kết quả của việc định kỳ và yêu cầu sửa. Sau hai lần sửa, con người quyết định. Việc định kỳ thất bại được giao cho Bot cấp trên.",
+      },
+      signInCode: {
+        title: "Thêm mã sau mật khẩu",
+        body: "Thêm ứng dụng xác thực trong Đăng nhập và bảo mật. Khi đó đăng nhập bằng mật khẩu cũng hỏi mã.",
+      },
+      ownLayout: {
+        title: "Sắp xếp đoạn chat theo ý bạn",
+        body: "Ẩn hai thanh bên, ghim đoạn chat lên đầu danh sách và chọn độ rộng tin nhắn. Các thiết bị khác cũng theo.",
+      },
+      menuBarPanel: {
+        title: "Bot trên thanh menu của Mac",
+        body: "Biểu tượng ứng dụng máy tính trên thanh menu mở một khung với các không gian làm việc, Bot và đoạn chat nhanh.",
+      },
       makingBot: {
         title: "Theo dõi Bot mới được chuẩn bị",
         body: "Khi Hermes thiết lập một Bot mới, trang của Bot hiện từng bước vừa hoàn tất. Bạn cứ rời đi, Bot vẫn được tạo.",

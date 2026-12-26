@@ -41,7 +41,56 @@ export const security: Translated = {
     changed: "Slaptažodis pakeistas. Kiti jūsų įrenginiai atjungti.",
     cancel: "Atšaukti",
   },
+  authenticator: {
+    title: "Autentifikavimo programėlė",
+    footer:
+      "Po slaptažodžio „Novogent“ paprašo kodo, kurį rodo programėlė jūsų telefone. Prieigos raktui kodo nereikia.",
+    on: "Įjungta",
+    off: "Išjungta",
+    needsPassword: "Pirma nustatykite slaptažodį. Prieigos raktui kodo nereikia.",
+    turnOn: "Įjungti",
+    turnOff: "Išjungti",
+    newCodes: "Sukurti naujus atsarginius kodus",
+    password: "Jūsų slaptažodis",
+    continue: "Tęsti",
+    cancel: "Atšaukti",
+    codesTitle: "Išsaugokite atsarginius kodus",
+    codesBody:
+      "Jei prarasite telefoną, kiekvienas iš jų leidžia prisijungti vieną kartą. Laikykite juos ne telefone. Daugiau jie nerodomi.",
+    codesReplace: "Senieji atsarginiai kodai nebeveikia.",
+    copy: "Kopijuoti",
+    copied: "Nukopijuota",
+    download: "Atsisiųsti",
+    share: "Išsaugoti ar bendrinti",
+    saved: "Išsaugojau",
+    fileName: "novogent-atsarginiai-kodai",
+    appTitle: "Pridėkite „Novogent“ į programėlę",
+    appBody:
+      "Nuskaitykite tai autentifikavimo programėle ir įveskite šešis jos rodomus skaitmenis.",
+    appHere:
+      "Pridėkite „Novogent“ į šiame telefone esančią autentifikavimo programėlę ir įveskite šešis jos rodomus skaitmenis.",
+    openApp: "Atidaryti programėlėje",
+    noApp:
+      "Šiame telefone nėra programėlės, priimančios raktą. Nukopijuokite jį ir pridėkite ranka.",
+    key: "Arba įveskite šį raktą",
+    copyKey: "Kopijuoti raktą",
+    qr: "Autentifikavimo programėlės sąrankos kodas",
+    doneOn: "Autentifikavimo programėlė įjungta.",
+    doneOff: "Autentifikavimo programėlė išjungta. Prisijungti pakanka slaptažodžio.",
+    doneCodes: "Nauji atsarginiai kodai paruošti.",
+  },
+  pairing: {
+    title: "Telefono programėlė",
+    body: "Prijunkite telefoną nevesdami adreso ar slaptažodžio.",
+    show: "Rodyti kodą",
+    scan: "Nuskaitykite šį kodą telefonu. Jis veikia vieną kartą, penkias minutes, ir prijungia telefoną jūsų vardu, todėl niekam jo nerodykite.",
+    done: "Telefonas prijungtas.",
+    unreachable:
+      "Telefonas dar negali pasiekti šio „Novogent“, nes jis atsako tik savo kompiuteryje. Savininkas tai gali pakeisti: Nustatymai, Nuotolinė prieiga.",
+    failed: "Kodo sukurti nepavyko. Patikrinkite ryšį ir bandykite dar kartą.",
+  },
   devices: {
+    phoneApp: "„Novogent“ telefono programėlė",
     title: "Įrenginiai",
     footer:
       "Atjungus įrenginį, jame nebebūsite prisijungę. Vėliau jame galėsite prisijungti iš naujo.",

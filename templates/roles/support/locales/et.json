@@ -2,6 +2,20 @@
   "title": "Klienditugi",
   "promise": "Vastab klientidele lahkelt ja kiiresti",
   "purpose": "Klientide küsimused ja mured",
+  "starters": {
+    "answer": {
+      "label": "Vasta kliendile",
+      "message": "Koosta sellele kliendi sõnumile vastus, lahke ja lühike, ning ütle, milles sa kindel polnud:"
+    },
+    "waiting": {
+      "label": "Kes meid ootab?",
+      "message": "Loetle kliendid, kes ootavad vastust, kauem oodanud enne, koos sellega, mida igaüks vajab ja kes saab seda anda."
+    },
+    "topics": {
+      "label": "Mida küsitakse kõige rohkem?",
+      "message": "Vaata hiljutised kliendiküsimused läbi ja loetle viis kõige sagedamat, igaühele vastus, mida saame uuesti kasutada."
+    }
+  },
   "keeps": {
     "questions": "Klientide küsimused saabumisest lahenduseni, kaustas records/tickets",
     "answers": "Vastused, mida kliendid saavad, failis company/answers.md"

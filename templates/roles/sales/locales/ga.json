@@ -2,6 +2,20 @@
   "title": "Díolacháin",
   "promise": "Ní ligeann sé aon chliant féideartha i ndearmad",
   "purpose": "Cliaint fhéideartha, tairiscintí agus an teagmháil ina ndiaidh",
+  "starters": {
+    "followup": {
+      "label": "Cé atá le leanúint suas?",
+      "message": "Liostaigh na custaiméirí ionchasacha nár scríobh aon duine chucu le seachtain nó níos mó, agus dréachtaigh teachtaireacht ghearr do gach ceann. Ná seol aon rud."
+    },
+    "offer": {
+      "label": "Scríobh tairiscint",
+      "message": "Scríobh tairiscint ón méid a insím duit. An cliant, cad atá de dhíth air agus ár bpraghas:"
+    },
+    "meeting": {
+      "label": "Ullmhaigh cruinniú díolacháin",
+      "message": "Ullmhaigh mé do chruinniú díolacháin: cé hiad féin, cad atá uathu de réir dealraimh, cúig cheist le cur agus na hagóidí ar cheart a bheith ag súil leo. Tá mé ag bualadh le:"
+    }
+  },
   "keeps": {
     "leads": "Cliaint fhéideartha agus an chéad chéim eile le gach cliant, i records/leads",
     "offers": "Tairiscintí agus an teagmháil ina ndiaidh, go dtí go mbuaitear nó go gcailltear an cliant"

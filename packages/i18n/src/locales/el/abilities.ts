@@ -274,6 +274,7 @@ export const abilities: Translated = {
     loadFailed: "Τα εργαλεία δεν φορτώνουν αυτή τη στιγμή.",
     empty: "Δεν υπάρχουν εργαλεία.",
     needsSetup: "Χρειάζεται πρώτα ρύθμιση υπηρεσίας",
+    blocked: "Δεν λειτουργεί ακόμα στον υπολογιστή αυτού του Bot",
     setUp: "Ρύθμιση",
     setUpInModels: "Ρύθμιση στα «Μοντέλα»",
     ownerOnly:

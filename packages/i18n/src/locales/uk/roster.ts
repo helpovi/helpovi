@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Завантаження Ботів…",
   unread: "нові повідомлення",
+  markUnread: "Позначити непрочитаним",
+  unreadFailed: "Не вдалося позначити. Спробуйте ще раз.",
+  markedUnread: "позначено непрочитаним",
   more: "Інші дії: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -31,6 +34,8 @@ export const roster: Translated = {
     helpers_other: "Працює {{count}} помічника…",
     empty: "Повідомлень ще немає",
     unreachable: "Цей Бот не відповідає",
+    failed: "Остання відповідь не завершилася",
+    carriesOn: "Досягнуто ліміту, продовжить: {{time}}",
   },
   doing: {
     web: "Шукає в інтернеті…",
@@ -58,6 +63,10 @@ export const roster: Translated = {
     groupNamed: "Пише в групі «{{title}}»…",
     chat: "Спілкується в іншому застосунку…",
     chatOn: "Спілкується через {{app}}…",
+    topic: "Працює в темі…",
+    topicNamed: "Працює в темі «{{title}}»…",
+    topicWaits: "Чекає на вас у темі",
+    topicWaitsNamed: "Чекає на вас у темі «{{title}}»",
     waitingThere: "Чекає там на відповідь",
   },
   app: {
@@ -112,6 +121,8 @@ export const roster: Translated = {
     failed: "Не вдалося зберегти вибір. Спробуйте ще раз.",
   },
   menu: {
+    pin: "Закріпити",
+    unpin: "Відкріпити",
     home: "Відкривати на головній",
     leaveHome: "Не відкривати на головній",
     edit: "Змінити",
@@ -134,6 +145,8 @@ export const roster: Translated = {
     giveWork: "Виберіть Бота ліворуч або опишіть роботу тут, а {{name}} її розподілить.",
     yours: "Що доручити Боту {{name}}?",
     writeHere: "Виберіть іншого Бота ліворуч або напишіть тут Боту {{name}}.",
+    giveWorkAlone: "Напишіть тут роботу, і {{name}} її роздасть.",
+    writeAlone: "Напишіть Боту {{name}} тут.",
     placeholder: "Завдання чи запитання для Бота {{name}}…",
     waiting: "Чекають на вас",
     openForYou: "Відкрити «Для вас»",

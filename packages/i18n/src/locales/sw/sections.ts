@@ -2,6 +2,7 @@ import type { Translated } from "../../translation";
 
 export const sections: Translated = {
   name: "Jina la sehemu",
+  pinned: "Zilizobandikwa juu",
   loose: "Magumzo mengine",
   placeholder: "Wateja, Nyumbani…",
   save: "Hifadhi",

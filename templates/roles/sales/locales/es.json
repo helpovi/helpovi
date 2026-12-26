@@ -2,6 +2,20 @@
   "title": "Ventas",
   "promise": "Da seguimiento a cada cliente potencial",
   "purpose": "Clientes potenciales, ofertas y seguimiento",
+  "starters": {
+    "followup": {
+      "label": "¿A quién dar seguimiento?",
+      "message": "Haz una lista de los contactos interesados a los que nadie ha escrito en una semana o más y redacta un mensaje corto para cada uno. No envíes nada."
+    },
+    "offer": {
+      "label": "Escribir una oferta",
+      "message": "Escribe una oferta con lo que te diga. El cliente, lo que necesita y nuestro precio:"
+    },
+    "meeting": {
+      "label": "Preparar una reunión de venta",
+      "message": "Prepárame para una reunión de venta: quiénes son, qué necesitan probablemente, cinco preguntas que hacer y las objeciones que esperar. Me reúno con:"
+    }
+  },
   "keeps": {
     "leads": "Los clientes potenciales y el siguiente paso con cada uno, en records/leads",
     "offers": "Ofertas y seguimiento, hasta ganar o perder cada venta"

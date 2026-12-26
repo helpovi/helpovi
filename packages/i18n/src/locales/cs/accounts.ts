@@ -11,7 +11,7 @@ export const accounts: Translated = {
   defaultTitle: "Výchozí model",
   defaultNone: "Zatím žádný",
   defaultFooter:
-    "{{name}} používá tento model. Začínají s ním i noví Boti na tomto počítači. Každému Botovi ho můžete změnit na jeho stránce.",
+    "{{name}} používá tento model. Začínají s ním i noví Boti na tomto počítači a řídí se jím Bot bez vlastního modelu i bez modelu týmu. Každému Botovi ho můžete změnit na jeho stránce.",
   pickTitle: "Výchozí model",
   cancel: "Zrušit",
   saved: "Výchozí model je teď {{model}}",
@@ -38,6 +38,8 @@ export const accounts: Translated = {
     action: "Znovu se přihlásit",
     row: "Přihlášení vypršelo: {{account}}",
     rowAnonymous: "Přihlášení vypršelo",
+    until: "Přihlášení platí do {{date}}",
+    soon: "Toto přihlášení skončí {{date}}. Přihlaste se do té doby znovu, aby se žádný Bot nemusel zastavit.",
     card: "Přihlášení ke službě {{service}} vypršelo. Dokud se někdo znovu nepřihlásí, {{name}} ji nemůže používat.",
     sheet:
       "Přihlášení k účtu {{account}} vypršelo. Dokud se někdo znovu nepřihlásí, Boti nemůžou službu {{name}} používat.",

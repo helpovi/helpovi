@@ -7,6 +7,12 @@ export const auth: Translated = {
   signInHint: "Ṣé ẹni tuntun ni ọ́? Gba líǹkì ìwé ìpè lọ́wọ́ ẹni tó ṣètò Novogent.",
   ownerTitle: "Ṣètò Novogent",
   ownerIntro: "Ìwọ lẹni àkọ́kọ́ níbí. O lè ṣàkóso ibi iṣẹ́ yìí, kí o sì pe àwọn mìíràn wá.",
+  dataMissing:
+    "Tí Novogent yìí bá ti ní ilé-iṣẹ́ tẹ́lẹ̀, dúró níbí: dátà rẹ̀ kò sí ní ìsopọ̀ mọ́ sáfà yìí.",
+  dataMissingCheck:
+    "Nígbà náà, má ṣẹ̀dá àkáǹtì níbí. Tún so volume tàbí fódà tí ilé-iṣẹ́ náà wà nínú rẹ̀ mọ́ /opt/data, kí o sì tún Novogent bẹ̀rẹ̀. Ilé-iṣẹ́ rẹ á padà bó ṣe wà. Tí Novogent tuntun bá nìyí, tẹ̀síwájú nísàlẹ̀.",
+  dataLost:
+    "Sáfà yìí kì í tọ́jú dátà rẹ̀. Gbogbo ohun tó wà nínú rẹ̀ máa sọnù tí sáfà náà bá gba ẹ̀yà tuntun tàbí tí òmíràn bá gba ipò rẹ̀. So volume tó ní orúkọ tàbí fódà kan mọ́ /opt/data kí o tó ṣẹ̀dá àkáǹtì.",
   ownerCode: "Kóòdù ìṣètò",
   ownerCodeHint:
     "Kóòdù tó hàn nígbà tí ìfisórí-ẹ̀rọ parí, tàbí NOVOGENT_OWNER_CODE tó bá jẹ́ container.",
@@ -31,5 +37,18 @@ export const auth: Translated = {
   createAccountWithPassword: "Fi ọ̀rọ̀ aṣínà ṣẹ̀dá àkáǹtì",
   usePasswordInstead: "Lo ọ̀rọ̀ aṣínà dípò rẹ̀",
   usePasskeyInstead: "Lo kọ́kọ́rọ́ ìwọlé dípò rẹ̀",
+  code: {
+    title: "Kọ kóòdù rẹ",
+    body: "Ṣí áàpù ìjẹ́rìísí rẹ, kí o sì kọ nọ́ńbà 6 tó fi hàn fún ibi iṣẹ́ yìí.",
+    label: "Kóòdù oní nọ́ńbà 6",
+    backupTitle: "Kọ kóòdù àfirọ́pò",
+    backupBody: "Lo ọ̀kan nínú kóòdù tí o fi pamọ́ nígbà tí o tan áàpù náà. Ẹ̀ẹ̀kan ni ọ̀kọ̀ọ̀kan ń ṣiṣẹ́.",
+    backupLabel: "Kóòdù àfirọ́pò",
+    useBackup: "Lo kóòdù àfirọ́pò",
+    useApp: "Lo áàpù ìjẹ́rìísí",
+    trust: "Má béèrè kóòdù lórí ẹ̀rọ yìí fún ọjọ́ 30",
+    submit: "Tẹ̀síwájú",
+    checking: "Ń yẹ̀ ẹ́ wò…",
+  },
   passkeyNotHere: "Kọ́kọ́rọ́ ìwọlé kì í ṣiṣẹ́ ní àdírẹ́sì yìí, nítorí náà ọ̀rọ̀ aṣínà ni àkáǹtì yìí ń lò.",
 };

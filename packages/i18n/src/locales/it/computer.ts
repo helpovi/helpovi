@@ -168,7 +168,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Un container Docker",
-        hint: "I comandi vengono eseguiti in un container dedicato, con una cartella di lavoro permanente. Il server resta fuori portata.",
+        hint: "I comandi si eseguono in un container proprio, con un’area di lavoro che resta. I passaggi nel browser continuano a svolgersi sul server.",
       },
       modal: {
         label: "Una sandbox cloud Modal",

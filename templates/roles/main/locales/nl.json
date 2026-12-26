@@ -2,6 +2,20 @@
   "title": "Hoofdbot",
   "promise": "Helpt met dagelijkse taken en stuurt andere Bots aan",
   "purpose": "Doet je taken en schakelt andere Bots in als dat nodig is",
+  "starters": {
+    "plan": {
+      "label": "Plan mijn week",
+      "message": "Plan mijn week uit wat ik je vertel. Wat ik moet doen, en wanneer:"
+    },
+    "compare": {
+      "label": "Opties voor me vergelijken",
+      "message": "Vergelijk deze opties voor me in een korte tabel en zeg welke je zou kiezen en waarom:"
+    },
+    "file": {
+      "label": "Bestand samenvatten",
+      "message": "Maak van het bestand dat ik bijvoeg een samenvatting van één pagina: wat het zegt, wat voor mij telt en wat ik moet doen."
+    }
+  },
   "keeps": {
     "open": "Taken die je mij rechtstreeks geeft",
     "plan": "Het werkruimteplan in company/plan, als je er een hebt"

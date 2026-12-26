@@ -64,6 +64,11 @@ export const apps: Translated = {
     title: "Versions",
     pick: "Versions de l’appli {{app}}",
     newest: "La plus récente, {{when}}",
+    newer:
+      "Une nouvelle version est prête. Cette page n’enregistre plus rien, et votre saisie disparaîtra à l’ouverture de la nouvelle. Copiez-la d’abord si vous en avez besoin.",
+    openNewer: "Ouvrir la nouvelle version",
+    changed: "L’appli {{app}} a une nouvelle version.",
+    undo: "Annuler",
     earlier: "Une version antérieure. Elle affiche les enregistrements actuels et ne modifie rien.",
     restore: "Revenir à cette version",
     showNewest: "Afficher la plus récente",
@@ -144,6 +149,7 @@ export const apps: Translated = {
     noBackend: "Aucune",
   },
   problems: {
+    loadError: "Impossible de charger ce qui n’a pas marché dans l’appli.",
     title: "Problèmes rencontrés",
     none: "Aucun problème dans cette version.",
     error_one: "La page a rencontré une erreur : {{when}}",

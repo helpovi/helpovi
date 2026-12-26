@@ -1,0 +1,58 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "Veikla",
+  intro: "Ką ir kada darė jūsų Botai.",
+  views: "Ką rodyti",
+  worked: {
+    title: "Kas kada dirbo",
+    period: "Laikotarpis",
+    day: "24 valandos",
+    week: "7 dienos",
+    waits: "Laukia jūsų",
+    waiting: "Laukia jūsų",
+    busy: "Užimtas",
+    busyNote:
+      "„Užimtas“ reiškia darbą, kurio negalite atidaryti, pavyzdžiui, kito žmogaus pokalbį.",
+    runs: "{{name}}, kartų: {{count}}",
+    several_one: "{{count}} darbas",
+    several_few: "{{count}} darbai",
+    several_many: "{{count}} darbo",
+    several_other: "{{count}} darbų",
+    kinds: {
+      cards: "Užduotys",
+      routines: "Rutinos",
+      chats: "Pokalbiai",
+      busy: "Užimtas",
+    },
+    empty: "Per šį laiką nė vienas Botas nedirbo.",
+    loadFailed: "Šiuo metu nepavyksta įkelti, kas kada dirbo.",
+  },
+  between: {
+    title: "Tarp Botų",
+    intro_one: "Ko jūsų Botai vienas kito klausė per paskutinę {{count}} dieną.",
+    intro_few: "Ko jūsų Botai vienas kito klausė per paskutines {{count}} dienas.",
+    intro_many: "Ko jūsų Botai vienas kito klausė per paskutinę {{count}} dienos.",
+    intro_other: "Ko jūsų Botai vienas kito klausė per paskutinių {{count}} dienų.",
+    empty: "Pastaruoju metu nė vienas Botas nieko neklausė kito.",
+    loadFailed: "Šiuo metu nepavyksta įkelti, ko jūsų Botai vienas kito klausė.",
+    unread: "Šiuo metu nepavyksta perskaityti: {{names}}. Todėl kažko gali trūkti.",
+    earlier: "Rodyti ankstesnius",
+    forCard: "Užduočiai „{{title}}“",
+    answer: "Atsakė {{name}}",
+    why: "Kodėl nėra atsakymo",
+    line: {
+      answered: "{{from}} klausė, {{to}} atsakė",
+      waiting: "{{from}} klausė, {{to}} dar neatsakė",
+      elsewhere: "{{from}} klausė, {{to}} atsakė vėliau",
+      failed: "{{from}} klausė, {{to}} neatsakė",
+      told: "{{from}} parašė, gavėjas: {{to}}",
+    },
+    note: {
+      waiting: "Atsakymo dar nėra.",
+      elsewhere: "Atsakymas atėjo vėliau, Boto {{to}} pokalbyje.",
+      failed: "Klausimas liko be atsakymo.",
+      told: "Atsakymo neprašyta.",
+    },
+  },
+};

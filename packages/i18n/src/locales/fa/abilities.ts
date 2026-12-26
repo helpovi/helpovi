@@ -269,6 +269,7 @@ export const abilities: Translated = {
     loadFailed: "ابزارها فعلاً بارگذاری نمی‌شود.",
     empty: "ابزاری برای نمایش نیست.",
     needsSetup: "اول باید یک سرویس راه‌اندازی شود",
+    blocked: "هنوز روی کامپیوتر این ربات کار نمی‌کند",
     setUp: "راه‌اندازی",
     setUpInModels: "راه‌اندازی در مدل‌ها",
     ownerOnly:

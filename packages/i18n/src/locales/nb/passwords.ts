@@ -81,6 +81,27 @@ export const passwords: Translated = {
     not_found: "Det er allerede fjernet.",
     failed: "Kunne ikke lagre. Prøv igjen.",
   },
+  signIns: {
+    title: "Logget inn på",
+    note: "Nettstedene {{name}} er logget inn på i nettleseren sin. Å logge ut her avslutter ikke innlogginger andre steder, og kontoen blir. Vil du avslutte dem også, bruk innstillingene på nettstedet.",
+    empty:
+      "Ingen nettsteder ennå. Ett vises her når {{name}} logger inn med en lagret innlogging, eller når du logger inn for Boten på datamaskinen dens.",
+    loadError: "Kunne ikke lese hvor Boten er logget inn.",
+    by: {
+      login: "Siden {{day}}, med en lagret innlogging",
+      person: "Siden {{day}}, av en person på datamaskinen til Boten",
+    },
+    waiting: "Ikke logget ut ennå. Det skjer før Boten åpner en side neste gang.",
+    signOut: "Logg ut",
+    signOutOf: "Logg ut av {{site}}",
+    ask: "Utlogging kan ikke angres. Boten må logge inn på nytt for å bruke dette nettstedet.",
+    along: "Disse følger med: {{sites}}.",
+    alongMore_one: "Disse følger med: {{sites}} og {{count}} til.",
+    alongMore_other: "Disse følger med: {{sites}} og {{count}} til.",
+    ended: "Logget ut av {{site}}.",
+    willEnd: "Ikke logget ut av {{site}} ennå. Det skjer før Boten åpner en side neste gang.",
+    failed: "Kunne ikke logge ut. Prøv igjen.",
+  },
   keys: {
     title: "Nøkler",
     note: "Her ligger nøklene {{name}} har fått fra tilkoblinger og tjenester, sammen med dem du legger til for kommandoer. Novogent viser aldri verdien av en nøkkel.",

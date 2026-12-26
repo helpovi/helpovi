@@ -2,6 +2,20 @@
   "title": "Planlægning",
   "promise": "Får styr på en travl uge med en plan",
   "purpose": "Planer, kalender og gøremål",
+  "starters": {
+    "week": {
+      "label": "Planlæg min uge",
+      "message": "Planlæg min uge ud fra det, jeg fortæller dig, med et tidspunkt til hver ting og plads til det, der dukker op. Det, jeg skal nå, og hvornår:"
+    },
+    "steps": {
+      "label": "Del en stor opgave op i trin",
+      "message": "Del opgaven op i trin, jeg kan klare på en dag eller mindre, i rækkefølge og med en dato for hvert. Opgaven og hvornår den skal være færdig:"
+    },
+    "calendar": {
+      "label": "Se på min kalender",
+      "message": "Læs min kalender for de næste syv dage. Sig, hvad der støder sammen, hvad jeg skal forberede, og hvornår jeg har tid til at arbejde. Ændr intet, og send intet."
+    }
+  },
   "keeps": {
     "week": "Ugens plan, i plans/"
   },

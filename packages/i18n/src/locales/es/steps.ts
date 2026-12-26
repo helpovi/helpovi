@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Consultó cómo hacerlo",
     failed: "No pudo consultarlo",
   },
+  skill: {
+    running: "Anotando cómo hacerlo",
+    done: "Anotó cómo hacerlo",
+    failed: "No pudo anotarlo",
+  },
   code: {
     running: "Ejecutando código",
     done: "Ejecutó código",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Sugirió ajustes",
     failed: "No pudo sugerir los ajustes",
   },
+  share: {
+    running: "Preguntando si otros pueden saberlo",
+    done: "Preguntó si otros pueden saberlo",
+    failed: "No pudo preguntar si otros pueden saberlo",
+  },
   checkReply: {
     running: "Revisando cómo se ve la respuesta",
     done: "Revisó cómo se ve la respuesta",
     failed: "No pudo revisar cómo se ve la respuesta",
+  },
+  workspace: {
+    running: "Trabajando en el espacio de trabajo",
+    done: "Trabajó en el espacio de trabajo",
+    failed: "No pudo hacerlo en el espacio de trabajo",
+  },
+  newBot: {
+    running: "Configurando un Bot",
+    done: "Configuró un Bot",
+    failed: "No pudo configurar el Bot",
+  },
+  decision: {
+    running: "Registrando una decisión",
+    done: "Registró una decisión",
+    failed: "No pudo registrar la decisión",
+  },
+  bring: {
+    running: "Trayéndotelo",
+    done: "Te lo trajo",
+    failed: "No pudo traértelo",
+  },
+  precedent: {
+    running: "Revisando decisiones anteriores",
+    done: "Revisó decisiones anteriores",
+    failed: "No pudo revisar decisiones anteriores",
+  },
+  goal: {
+    running: "Actualizando un objetivo",
+    done: "Actualizó un objetivo",
+    failed: "No pudo actualizar el objetivo",
+  },
+  report: {
+    running: "Publicando un informe",
+    done: "Publicó un informe",
+    failed: "No pudo publicar el informe",
+  },
+  react: {
+    running: "Reaccionando a un mensaje",
+    done: "Reaccionó a un mensaje",
+    failed: "No pudo reaccionar al mensaje",
+  },
+  video: {
+    running: "Creando un video",
+    done: "Creó un video",
+    failed: "No pudo crear el video",
   },
   other: {
     running: "Trabajando",

@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "An duba yadda ake yi",
     failed: "An kasa duba yadda ake yi",
   },
+  skill: {
+    running: "Ana rubuta yadda ake yin sa",
+    done: "An rubuta yadda ake yin sa",
+    failed: "An kasa rubuta shi",
+  },
   code: {
     running: "Ana gudanar da code",
     done: "An gudanar da code",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "An gabatar da saituna",
     failed: "An kasa gabatar da saituna",
   },
+  share: {
+    running: "Ana tambaya ko wasu za su iya sani",
+    done: "An tambaya ko wasu za su iya sani",
+    failed: "An kasa tambaya ko wasu za su iya sani",
+  },
   checkReply: {
     running: "Ana duba yadda amsar ta fito",
     done: "An duba yadda amsar ta fito",
     failed: "An kasa duba yadda amsar ta fito",
+  },
+  workspace: {
+    running: "Ana aiki a wurin aiki",
+    done: "An yi aiki a wurin aiki",
+    failed: "An kasa yin sa a wurin aiki",
+  },
+  newBot: {
+    running: "Ana kafa Bot",
+    done: "An kafa Bot",
+    failed: "An kasa kafa Bot ɗin",
+  },
+  decision: {
+    running: "Ana rubuta shawarar da aka yanke",
+    done: "An rubuta shawarar da aka yanke",
+    failed: "An kasa rubuta shawarar da aka yanke",
+  },
+  bring: {
+    running: "Ana kawo muku shi",
+    done: "An kawo muku shi",
+    failed: "An kasa kawo muku shi",
+  },
+  precedent: {
+    running: "Ana duba shawarwarin baya",
+    done: "An duba shawarwarin baya",
+    failed: "An kasa duba shawarwarin baya",
+  },
+  goal: {
+    running: "Ana sabunta buri",
+    done: "An sabunta buri",
+    failed: "An kasa sabunta burin",
+  },
+  report: {
+    running: "Ana wallafa rahoto",
+    done: "An wallafa rahoto",
+    failed: "An kasa wallafa rahoton",
+  },
+  react: {
+    running: "Ana yin martani ga saƙo",
+    done: "An yi martani ga saƙo",
+    failed: "An kasa yin martani ga saƙon",
+  },
+  video: {
+    running: "Ana yin bidiyo",
+    done: "An yi bidiyo",
+    failed: "An kasa yin bidiyon",
   },
   other: {
     running: "Ana aiki",

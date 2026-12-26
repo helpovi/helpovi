@@ -29,6 +29,7 @@ export const voice: Translated = {
   dictate: "Nói thay vì nhập",
   dictation: {
     listening: "Đang nghe…",
+    allowMic: "Cho phép mic trong trình duyệt để bắt đầu.",
     working: "Đang chuyển thành văn bản…",
     done: "Xong, chuyển thành văn bản",
     cancel: "Hủy",
@@ -44,6 +45,11 @@ export const voice: Translated = {
   },
   readAloud: "Đọc thành tiếng",
   stopReading: "Dừng đọc",
+  replies: {
+    read: "Đọc to câu trả lời",
+    costs: "Giọng này tốn tiền cho mỗi câu trả lời được đọc.",
+    mayCost: "Giọng này có thể tốn tiền cho mỗi câu trả lời.",
+  },
   listen: "Nghe",
   listenTo: "Nghe {{name}}",
   problems: {

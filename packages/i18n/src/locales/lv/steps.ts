@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Noskaidroja, kā to darīt",
     failed: "Neizdevās noskaidrot, kā to darīt",
   },
+  skill: {
+    running: "Pieraksta, kā to darīt",
+    done: "Pierakstīja, kā to darīt",
+    failed: "Neizdevās pierakstīt",
+  },
   code: {
     running: "Izpilda kodu",
     done: "Izpildīja kodu",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Ieteica iestatījumus",
     failed: "Neizdevās ieteikt iestatījumus",
   },
+  share: {
+    running: "Jautā, vai arī citi drīkst zināt",
+    done: "Pajautāja, vai arī citi drīkst zināt",
+    failed: "Neizdevās pajautāt, vai arī citi drīkst zināt",
+  },
   checkReply: {
     running: "Pārbauda, kā izskatās atbilde",
     done: "Pārbaudīja, kā izskatās atbilde",
     failed: "Neizdevās pārbaudīt, kā izskatās atbilde",
+  },
+  workspace: {
+    running: "Strādā darbvietā",
+    done: "Strādāja darbvietā",
+    failed: "Neizdevās to izdarīt darbvietā",
+  },
+  newBot: {
+    running: "Iestata Botu",
+    done: "Iestatīja Botu",
+    failed: "Neizdevās iestatīt Botu",
+  },
+  decision: {
+    running: "Pieraksta lēmumu",
+    done: "Pierakstīja lēmumu",
+    failed: "Neizdevās pierakstīt lēmumu",
+  },
+  bring: {
+    running: "Nes to jums",
+    done: "Atnesa to jums",
+    failed: "Neizdevās to atnest jums",
+  },
+  precedent: {
+    running: "Apskata agrākus lēmumus",
+    done: "Apskatīja agrākus lēmumus",
+    failed: "Neizdevās apskatīt agrākus lēmumus",
+  },
+  goal: {
+    running: "Atjaunina mērķi",
+    done: "Atjaunināja mērķi",
+    failed: "Neizdevās atjaunināt mērķi",
+  },
+  report: {
+    running: "Publicē pārskatu",
+    done: "Publicēja pārskatu",
+    failed: "Neizdevās publicēt pārskatu",
+  },
+  react: {
+    running: "Reaģē uz ziņu",
+    done: "Reaģēja uz ziņu",
+    failed: "Neizdevās reaģēt uz ziņu",
+  },
+  video: {
+    running: "Veido video",
+    done: "Izveidoja video",
+    failed: "Neizdevās izveidot video",
   },
   other: {
     running: "Strādā",

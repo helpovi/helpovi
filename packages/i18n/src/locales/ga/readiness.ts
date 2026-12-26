@@ -18,7 +18,7 @@ export const readiness: Translated = {
   onboarding: {
     title: "Socrú leis an mBot {{main}}",
     footer:
-      "Tarraingíonn {{main}} na céimeanna anuas ceann ar cheann agus sibh ag obair le chéile.",
+      "Tarraingíonn {{main}} gach ceann anuas nuair atá tábhacht leis, agus sibh ag obair le chéile.",
     steps: {
       preferences: "An chaoi a n-oibreoidh na Botanna duit",
       firstWork: "An chéad phíosa fíoroibre",
@@ -34,7 +34,7 @@ export const readiness: Translated = {
     start: "Tosaigh an socrú sa chomhrá",
     again: "Tosaigh an socrú arís",
     startLine:
-      "Molfaidh {{main}} socruithe a oireann duit, agus rachaidh sibh ar aghaidh céim ar chéim ansin.",
+      "Tosaíonn {{main}} le píosa oibre duit agus tarraingíonn sé an chuid eile anuas nuair atá tábhacht leis.",
     draft: "Leanaimis ar aghaidh le socrú Novogent.",
     failed: "Níor athraíodh an socrú. Bain triail eile as.",
   },
@@ -89,6 +89,7 @@ export const readiness: Translated = {
     toolsWaiting_many: "Tá {{count}} n-uirlis ar siúl nár socraíodh fós.",
     toolsWaiting_other: "Tá {{count}} uirlis ar siúl nár socraíodh fós.",
     memoryOn: "Ar siúl do gach Bot.",
+    memorySilent: "Ar siúl, ach gan freagairt. Leanann na Botanna ar aghaidh gan í.",
     memoryHere: "Múchta. Is féidir leis an bhfreastalaí seo í a rith in Docker.",
     memoryDocker:
       "Múchta. Níl Docker ag rith anseo, mar sin ceanglaítear í le seirbhís chuimhne in áit eile.",
@@ -106,6 +107,7 @@ export const readiness: Translated = {
     backupsNotYet: "Ar siúl. Ní dhearnadh aon chúltaca fós.",
     backupsFailed: "Theip ar an gcúltaca deireanach.",
     backupsOnlyHere: "Fanann gach cóip ar an ríomhaire seo.",
+    backupsSameVolume: "Tá gach cóip in imleabhar an choimeádáin féin agus cailltear leis iad.",
     backupsCopyFailed: "Theip ar an gcóip dheireanach lasmuigh den ríomhaire seo.",
     backupsUnavailable: "Ní choinníonn an freastalaí seo cúltacaí.",
     phoneReady_one: "Faigheann úinéir iad ar ghléas amháin.",
@@ -119,6 +121,8 @@ export const readiness: Translated = {
     hermesCurrent: "Cothrom le dáta.",
     hermesUpdate: "Tá leagan níos nuaí ar fáil.",
     hermesUpdating: "Á nuashonrú anois.",
+    hermesOutlived:
+      "Nuashonraithe, ach tá an leagan níos sine ag rith fós. Atosóidh sé nuair nach mbeidh aon Bhot ag obair.",
     hermesUpdateElsewhere:
       "Tá leagan níos nuaí ar fáil; nuashonraítear Hermes san áit a bhfuil sé á rith.",
     hermesUntested:

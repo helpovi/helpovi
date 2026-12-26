@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} chce zmeniť súbory v priečinku",
     site: "{{name}} sa chce pripojiť na {{host}}",
     screen: "{{name}} chce použiť svoj počítač",
+    schedule: "{{name}} chce nastaviť rutinu",
+    scheduleEdit: "{{name}} chce zmeniť rutinu",
     reason: "Prečo sa pýta: {{reason}}",
     once: "Povoliť",
     session: "Povoliť pre tento čet",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Pridá Botovi pripojenie podľa adresy",
+      },
+      mail: {
+        setUp: "Dá Botovi vlastnú e-mailovú adresu",
       },
       memory: {
         addLinkedSpace: "Prepojí priestor pamäti z iného počítača",
@@ -129,6 +134,34 @@ export const asks: Translated = {
       "Mení sa nimi to, ako tu Boty pracujú. Požiadajte vlastníka, aby otvoril tento čet.",
     failed: "Niektoré nastavenia sa nepodarilo uložiť. Skúste to znova.",
   },
+  share: {
+    title: "Majú to vedieť všetci?",
+    titleTeam: "Má to vedieť tím, ktorý vedie {{name}}?",
+    readers:
+      "Po súhlase môže každý Bot použiť presne túto vetu a všetci tu si ju môžu prečítať v spoločnej pamäti s vaším menom.",
+    readersTeam:
+      "Po súhlase môžu Boty tímu, ktorý vedie {{name}}, použiť presne túto vetu a kto smie otvoriť pamäť tohto tímu, prečíta si ju s vaším menom.",
+    rest: "Nič iné z tohto četu sa nezdieľa. Bez odpovede to zostane len vaše.",
+    replaces: "Nahrádza „{{text}}“.",
+    contradicts: "Odporuje tvrdeniu „{{text}}“. To platí, kým si vlastník nevyberie.",
+    yes: "Áno, zdieľať",
+    no: "Iba ja",
+    outcome: {
+      shared: "Zdieľané",
+      waiting: "Čaká na vlastníka",
+      private: "Zostalo len vám",
+      refused: "Platí skoršie tvrdenie",
+      removed: "Už sa nezdieľa",
+    },
+    outcomeLine: {
+      shared: "Ostatné Boty môžu túto vetu použiť od svojej ďalšej odpovede.",
+      waiting: "Odporuje niečomu, čo sa zdieľalo skôr. To platí, kým si vlastník nevyberie.",
+      private: "Nikomu inému sa to nepovedalo.",
+      refused: "Vlastník porovnal obe a ponechal to skoršie.",
+      removed: "Vzalo sa to späť, preto to ostatné Boty nepoužívajú.",
+    },
+    failed: "Odpoveď sa neuložila. Skúste to znova.",
+  },
   sudo: {
     title: "{{name}} potrebuje heslo počítača",
     field: "Heslo",
@@ -180,6 +213,24 @@ export const asks: Translated = {
     forgot: "{{name}} sa nabudúce spýta znova.",
     failed: "Nepodarilo sa to odvolať. Skúste to znova.",
     gone: "Táto odpoveď sa už nedá odvolať.",
+  },
+  files: {
+    attach: "Pridať obrázok alebo súbor",
+    failed: "Súbor sa nenahral. Skúste to znova alebo pošlite svoje slová bez neho.",
+    retry: "Skúsiť znova: {{name}}",
+  },
+  settled: {
+    region: "Neodoslané odpovede",
+    title: "Toto sa uzavrelo, kým ste písali",
+    copy: "Kopírovať",
+    copied: "Skopírované",
+    send: "Poslať do četu s Botom {{name}}",
+    message: "K téme „{{title}}“, ktorá sa uzavrela, kým som písal odpoveď:\n\n{{text}}",
+    sent: "Odoslané Botovi {{name}}.",
+    sendFailed: "Neprišlo to k Botovi {{name}}. Vaše slová sú stále tu.",
+    letGo: "Zahodiť túto odpoveď",
+    gone: "Odpoveď zahodená.",
+    undo: "Vrátiť",
   },
   stopAsking: {
     action: "V tomto čete sa už nepýtať",

@@ -56,6 +56,11 @@ export const apps: Translated = {
     title: "バージョン",
     pick: "{{app}}のバージョン",
     newest: "最新、{{when}}",
+    newer:
+      "新しいバージョンがあります。このページではもう何も保存されず、新しいバージョンを開くと入力した内容は消えます。必要な場合は先にコピーしてください。",
+    openNewer: "新しいバージョンを開く",
+    changed: "{{app}}の新しいバージョンがあります。",
+    undo: "元に戻す",
     earlier: "以前のバージョンです。今のデータを表示しますが、変更はしません。",
     restore: "このバージョンに戻す",
     showNewest: "最新を表示",
@@ -128,6 +133,7 @@ export const apps: Translated = {
     noBackend: "なし",
   },
   problems: {
+    loadError: "アプリで起きた問題を読み込めませんでした。",
     title: "発生した問題",
     none: "このバージョンで問題は発生していません。",
     error_other: "ページのエラー: {{count}}回、最終: {{when}}",

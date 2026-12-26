@@ -16,6 +16,10 @@ export const botSettings: Translated = {
     speed: "Ātrums",
     channels: "Saziņas lietotnēs",
   },
+  looks: "Apskatīt dokumentus pirms nodošanas",
+  looksNote:
+    "Bots apskata katru gatavo slaidu, Word un PDF failu lapu un salabo atrasto. Tas aizņem nedaudz ilgāk un vairāk izmanto modeli.",
+  looksError: "Neizdevās saglabāt. Pārbaudiet, vai Hermes darbojas, un mēģiniet vēlreiz.",
   summaryNote: "Šeit veiktās izmaiņas ir spēkā, sākot ar nākamo ziņu.",
   helpersNote: "Palīgi ir Bota kopijas, kas vienlaikus strādā pie dažādām liela uzdevuma daļām.",
   known: {

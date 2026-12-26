@@ -2,6 +2,20 @@
   "title": "Sprzedaż",
   "promise": "Pilnuje kontaktu z każdym leadem",
   "purpose": "Leady, oferty i dalszy kontakt",
+  "starters": {
+    "followup": {
+      "label": "Do kogo warto wrócić?",
+      "message": "Wypisz leady, do których od tygodnia lub dłużej nikt nie pisał, i przygotuj dla każdego krótką wiadomość. Niczego nie wysyłaj."
+    },
+    "offer": {
+      "label": "Napisz ofertę",
+      "message": "Napisz ofertę z tego, co ci podam. Klient, czego potrzebuje i nasza cena:"
+    },
+    "meeting": {
+      "label": "Przygotuj spotkanie sprzedażowe",
+      "message": "Przygotuj mnie na spotkanie sprzedażowe: kim są, czego prawdopodobnie potrzebują, pięć pytań do zadania i spodziewane obiekcje. Spotykam się z:"
+    }
+  },
   "keeps": {
     "leads": "Leady i następny krok każdego z nich, w records/leads",
     "offers": "Oferty i dalszy kontakt, aż lead zostanie klientem albo zrezygnuje"

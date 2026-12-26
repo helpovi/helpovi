@@ -258,6 +258,7 @@ export const abilities: Translated = {
     loadFailed: "Irinṣẹ́ kò ṣí báyìí.",
     empty: "Kò sí irinṣẹ́ láti fi hàn.",
     needsSetup: "O gbọ́dọ̀ kọ́kọ́ ṣètò olùpèsè kan",
+    blocked: "Kò tíì ṣiṣẹ́ lórí kọ̀ǹpútà Bot yìí",
     setUp: "Ṣètò rẹ̀",
     setUpInModels: "Ṣètò rẹ̀ nínú Módẹ́lì",
     ownerOnly: "Ẹni tó ṣètò Novogent nìkan ló lè tan èyí, nítorí ó ń fi áàpù kan sórí sáfà.",

@@ -123,6 +123,8 @@ export const installer: Translated = {
     root: "Běží pod účtem root. Pro Boty je bezpečnější běžný účet.",
     tools: "Nalezeno: {{tools}}",
     hermesNone: "Na tomto počítači není Hermes",
+    hermesWsl:
+      "Uvnitř Linuxu na tomto počítači (WSL) je nainstalovaný Hermes: {{path}}. Novogent potřebuje Hermes přímo ve Windows. Chcete-li přenést jeho agenty, spusťte v Linuxu hermes backup, a až bude Hermes nainstalovaný ve Windows, spusťte tam hermes import se souborem, který vznikl.",
     hermesBroken: "nejde spustit: {{error}}",
     hermesMethod: "instalace přes {{method}} ve složce {{dir}}",
     hermesOld: "starší než {{min}}, nejstarší verze, se kterou Novogent funguje",
@@ -156,6 +158,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} je starší než {{min}}. Co s ním?",
     update: "Aktualizovat tento Hermes",
     install: "Nainstalovat nový Hermes oficiálním instalátorem",
+    folder: "Je v jiné složce",
+    folderQuestion: "Ve které složce je váš Hermes?",
+    folderEmpty: "V této složce žádný Hermes není. Vyberte tu, kde je soubor config.yaml Hermesu.",
+    folderTaken:
+      "Tato složka patří Novogentu nainstalovanému na tomto počítači. Vyberte jinou složku.",
+    folderNoProgram:
+      "V této složce jsou agenti Hermesu, ale ne program, který je spouští. Vyberte jinou složku. Chcete-li tyto agenty zachovat, zrušte to, začněte znovu, nainstalujte nový Hermes a na otázku, kde Boti bydlí, uveďte tuto složku.",
     stop: "Tady skončit",
     stopHint: "Nainstalujte Hermes ručně a pak spusťte příkaz znovu",
     missingQuestion:
@@ -171,6 +180,11 @@ export const installer: Translated = {
     updateFailed: "Aktualizace Hermesu skončila s kódem {{code}}.",
     installing: "Běží instalátor Hermesu ({{url}})",
     installFailed: "Instalátor Hermesu skončil s kódem {{code}}.",
+    installerChanged:
+      "Stažený instalátor Hermesu není takový, jaký Novogent čeká ({{url}}). Nic se nespustilo.",
+    installerUnreachable:
+      "Instalátor Hermesu se nepodařilo stáhnout ({{url}}). Nic se nespustilo. Zkontrolujte připojení tohoto počítače k internetu.",
+    retry: "Zkusit znovu",
     installed: "Hermes nainstalován",
     notSettled:
       "Ani po instalaci a aktualizaci tu není Hermes, který by Novogent mohl použít. Víc zjistí novogent doctor.",
@@ -190,6 +204,7 @@ export const installer: Translated = {
     existingHint_many: "{{path}}; z {{count}} agenta se stanou Boti",
     existingHint_other: "{{path}}; z {{count}} agentů se stanou Boti",
     existingNew: "{{path}}, vytvoří se teď",
+    folder: "V Hermesu v jiné složce",
     sharedGateway: "Brána vašeho Hermesu běží; Novogent ji bude používat taky.",
   },
   workspace: {
@@ -554,6 +569,7 @@ export const installer: Translated = {
       off: "Zálohy zatím nemají obnovovací klíč.",
       notInstalled: "Novogent tu není nainstalovaný.",
       busy: "Už probíhá jiné zálohování nebo obnovení.",
+      changed: "Během zálohování Boti pracovali. Zkuste to znovu, až skončí.",
       hermes: "Hermes se nepodařilo zálohovat.",
       database: "Databázi Novogentu se nepodařilo přečíst.",
       archive: "Soubor se zálohou se nepodařilo zapsat. Zkontrolujte volné místo na disku.",
@@ -563,6 +579,10 @@ export const installer: Translated = {
       "V této záloze chybí data z jedné nebo více instalací Hermesu. Zkontrolujte jejich propojení v Nastavení > Server a zálohujte znovu.",
     missingMemory: "Databáze paměti v této záloze není: služba Honcho neběžela.",
     missingHermesFiles: "Hermes ze své části některé soubory vynechal; zbytek v záloze je.",
+    missingMemoryElsewhere:
+      "Databáze paměti v této záloze není: její služba běží odděleně od Novogentu. Zálohujte ji tam, kde běží.",
+    otherUser:
+      "Tento příkaz se musí spouštět pod uživatelem, pod kterým běží Novogent, jinak po sobě nechá soubory, které Novogent nepřečte. V kontejneru přidejte --user hermes hned za docker exec nebo docker compose exec.",
     folderFailed: "Kopírování do složky pro zálohy selhalo.",
     s3Failed: "Nahrání do úložiště selhalo.",
   },
@@ -576,6 +596,14 @@ export const installer: Translated = {
     opened: "Otevřena záloha: {{date}}",
     wrongKey: "Tento obnovovací klíč zálohu neotevře.",
     notABackup: "Tento soubor není záloha Novogentu, nebo je poškozený.",
+    otherVersion:
+      "Tuto zálohu vytvořila jiná verze Novogentu nebo Hermesu, proto se nic nezměnilo. Obnovte ji verzí, která ji vytvořila, a potom aktualizujte.",
+    otherAccess:
+      "Tento Novogent už má účty a liší se od těch v záloze, proto se nic nezměnilo. Obnovte zálohu do nového, prázdného Novogentu dřív, než tam někdo vytvoří účet.",
+    nextStart:
+      "Záloha je zkontrolovaná a připravená. Novogent se teď zastaví a při příštím startu kontejneru ji nasadí. Pokud se kontejner do minuty nespustí sám, spusťte ho. V jeho logu uvidíte, až bude obnovení hotové.",
+    nextStartUndo:
+      "Chcete-li to potom vrátit zpět, obnovte soubor {{file}} se stejným obnovovacím klíčem.",
     summaryTitle: "Co je v záloze",
     summary: "Vytvořeno: {{date}}, Novogent {{novogent}}, Hermes {{hermes}}.",
     summaryMemory: "Obsahuje databázi paměti.",
@@ -603,6 +631,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Tato verze neumí číst ID Botů v pracovním prostoru. Obnovte starší verzi i s její databází a pracovními složkami.",
+    newerData:
+      "Nic se nezměnilo. Verze, kterou teď používáte, změnila databázi, takže ji dřívější verze nedokáže otevřít.",
+    savedData:
+      "Databáze, jak vypadala před tou aktualizací, je na {{saved}}. Chcete-li se k ní vrátit, spusťte novogent stop, přesuňte {{file}} a soubory vedle něj s koncovkami -wal, -shm a -journal do jiné složky, zkopírujte uloženou databázi na {{file}} a znovu spusťte novogent rollback. Co se v Novogentu zaznamenalo od aktualizace, pak bude chybět.",
     none: "Není žádná starší verze, ke které by se šlo vrátit.",
     done: "Znovu běží {{folder}}.",
   },

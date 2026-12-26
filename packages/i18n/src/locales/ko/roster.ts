@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "봇 불러오는 중…",
   unread: "새 메시지",
+  markUnread: "읽지 않음으로 표시",
+  unreadFailed: "읽지 않음으로 표시하지 못했어요. 다시 시도해 주세요.",
+  markedUnread: "읽지 않음으로 표시됨",
   more: "{{name}} 옵션",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -28,6 +31,8 @@ export const roster: Translated = {
     helpers_other: "도우미 {{count}}개가 일하는 중…",
     empty: "아직 메시지가 없어요",
     unreachable: "이 봇에 연결할 수 없어요",
+    failed: "마지막 답장이 끝나지 않음",
+    carriesOn: "한도 도달, {{time}}에 계속",
   },
   doing: {
     web: "웹 검색 중…",
@@ -55,6 +60,10 @@ export const roster: Translated = {
     groupNamed: "“{{title}}” 그룹에 글 쓰는 중…",
     chat: "다른 앱에서 대화 중…",
     chatOn: "{{app}}에서 대화 중…",
+    topic: "주제에서 작업 중…",
+    topicNamed: "“{{title}}” 주제에서 작업 중…",
+    topicWaits: "주제에서 확인 필요",
+    topicWaitsNamed: "“{{title}}” 주제에서 확인 필요",
     waitingThere: "그곳에서 답변을 기다리는 중",
   },
   app: {
@@ -106,6 +115,8 @@ export const roster: Translated = {
     failed: "선택을 저장하지 못했어요. 다시 시도해 주세요.",
   },
   menu: {
+    pin: "고정",
+    unpin: "고정 해제",
     home: "내 홈에서 열기",
     leaveHome: "내 홈에서 열지 않기",
     edit: "수정",
@@ -128,6 +139,8 @@ export const roster: Translated = {
     giveWork: "왼쪽에서 봇을 고르거나 여기에 할 일을 쓰면 {{name}} 봇이 알맞은 봇에게 맡겨요.",
     yours: "{{name}}에게 무엇을 맡길까요?",
     writeHere: "왼쪽에서 다른 봇을 고르거나 여기서 {{name}}에게 메시지를 보내세요.",
+    giveWorkAlone: "여기에 일을 적으면 {{name}} 봇이 나눠 맡겨요.",
+    writeAlone: "여기에서 {{name}}에게 쓰세요.",
     placeholder: "{{name}}에게 일을 맡기거나 물어보세요…",
     waiting: "확인 필요",
     openForYou: "확인할 일 열기",

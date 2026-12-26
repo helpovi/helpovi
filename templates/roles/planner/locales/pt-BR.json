@@ -2,6 +2,20 @@
   "title": "Planejamento",
   "promise": "Transforma uma semana cheia em um plano",
   "purpose": "Planos, agenda e tarefas",
+  "starters": {
+    "week": {
+      "label": "Planejar minha semana",
+      "message": "Planeje minha semana com o que eu contar, com um horário para cada coisa e folga para o que surgir. O que tenho para fazer e até quando:"
+    },
+    "steps": {
+      "label": "Dividir um trabalho grande em etapas",
+      "message": "Divida este trabalho em etapas que eu consiga terminar em um dia ou menos, em ordem, com uma data para cada uma. O trabalho e até quando precisa estar pronto:"
+    },
+    "calendar": {
+      "label": "Olhar minha agenda",
+      "message": "Leia minha agenda dos próximos sete dias. Diga o que se sobrepõe, para o que me preparar e quando tenho tempo para trabalhar. Não altere nada e não envie nada."
+    }
+  },
   "keeps": {
     "week": "O plano da semana, em plans/"
   },

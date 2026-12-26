@@ -5,6 +5,22 @@ export const models: Translated = {
   description: "{{name}} 思考时使用的模型。",
   routineDescription: "这个定时任务使用的模型。如果不选，就和 {{name}} 用同一个。",
   botsOwn: "和 {{name}} 相同",
+  follow: {
+    same: "和 {{name}} 一样（{{model}}）",
+    workspace: "工作区",
+    itsTeam: "所在团队",
+    line: "使用和 {{name}} 相同的模型",
+    own: "有自己的模型",
+  },
+  team: {
+    title: "团队的模型",
+    hint: "团队中没有指定模型的 Bot 使用它。",
+    unread: "无法读取模型",
+    saved: "{{name}} 的团队将使用 {{model}}。",
+    savedInherit: "{{name}} 的团队重新跟随上级。",
+    kept_other: "{{names}} 无法使用那个模型，继续使用自己的模型。",
+    nobody: "这个团队里没有 Bot 能使用那个模型。",
+  },
   search: "搜索模型",
   pinned: "已置顶",
   pin: "置顶 {{model}}",
@@ -52,5 +68,10 @@ export const models: Translated = {
     note: "为帮手单独选择模型后，如果这个模型无法回答，帮手不会改用备用模型。",
     saved: "新的帮手将使用 {{model}}",
     savedOwn: "新的帮手将使用 Bot 自己的模型",
+    carryOn: "自动继续",
+    carryOnHint:
+      "因用量上限或重启而中断的帮手会从停下的地方继续，最多两次且限六小时内。这会在无人查看时消耗更多 Bot 预算。你手动停止的帮手保持停止。",
+    needsBudget: "设置预算限制 {{name}} 的支出后，它的帮手才能自动继续。",
+    setBudget: "先设置预算",
   },
 };

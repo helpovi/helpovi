@@ -2,14 +2,13 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "Inviter des personnes",
-  title: "Invitations",
   intro:
     "Un lien d’invitation permet à une personne de créer un compte. Chaque lien ne sert qu’une fois.",
   label: "Pour qui est-ce ?",
   labelHint: "Facultatif. Visible uniquement par vous.",
   bots: "Bots pour cette personne",
   botsHint:
-    "Elle ne voit que les Bots que vous ouvrez ici. Vous pourrez changer cela plus tard dans Organigramme.",
+    "Cette personne ne voit que les Bots que vous ouvrez ici. Chacun a ses propres discussions : celles des autres ne lui sont pas montrées. Avec les discussions partagées, elle lit aussi les sujets d’un Bot ouverts à tout le monde, depuis le premier message. Vous pourrez changer cela plus tard dans Organigramme.",
   newPerson: "La nouvelle personne",
   first: "S’ouvre en premier",
   theyChoose: "À son choix",
@@ -33,5 +32,4 @@ export const invitations: Translated = {
   expired: "Expirée",
   revoked: "Annulée",
   revoke: "Annuler",
-  forbidden: "Seule la personne qui a installé Novogent peut inviter des personnes.",
 };

@@ -2,6 +2,20 @@
   "title": "Prodaja",
   "promise": "Spremlja vsako potencialno stranko",
   "purpose": "Potencialne stranke, ponudbe in nadaljnji stiki",
+  "starters": {
+    "followup": {
+      "label": "Komu se je treba spet javiti?",
+      "message": "Naštej potencialne stranke, ki jim že teden dni ali več ni nihče pisal, in za vsako pripravi kratko sporočilo. Ničesar ne pošlji."
+    },
+    "offer": {
+      "label": "Napiši ponudbo",
+      "message": "Napiši ponudbo iz tega, kar ti povem. Stranka, kaj potrebuje in naša cena:"
+    },
+    "meeting": {
+      "label": "Pripravi prodajni sestanek",
+      "message": "Pripravi me na prodajni sestanek: kdo so, kaj verjetno potrebujejo, pet vprašanj in ugovori, ki jih lahko pričakujem. Sestajam se z:"
+    }
+  },
   "keeps": {
     "leads": "Potencialne stranke in naslednji korak pri vsaki, v records/leads",
     "offers": "Ponudbe in nadaljnji stiki, dokler posel ni sklenjen ali izgubljen"

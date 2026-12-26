@@ -20,6 +20,7 @@ export const rules: Translated = {
   readWhen: "Husomwa kwa kazi hii: {{when}}",
   writtenBy: "{{name}}, {{when}}",
   writtenVia: "{{name}} kupitia {{bot}}, {{when}}",
+  learnedBy: "{{bot}} alijifunza hili kutokana na kazi yake, {{when}}",
   someone: "Mtu fulani",
   scope: {
     label: "Inamhusu nani",

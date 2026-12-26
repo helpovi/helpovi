@@ -2,6 +2,20 @@
   "title": "Uundaji wa programu",
   "promise": "Huunda, hujaribu na hurekebisha programu zako",
   "purpose": "Msimbo, majaribio na matoleo",
+  "starters": {
+    "bug": {
+      "label": "Rekebisha hitilafu",
+      "message": "Tafuta kwa nini hili linatokea, lirekebishe na unionyeshe jaribio linalothibitisha. Nilichofanya na nilichoona:"
+    },
+    "feature": {
+      "label": "Tengeneza kitu kidogo",
+      "message": "Tengeneza hii. Kwanza niambie kwa mistari michache utaifanyaje na itagusa nini. Ninachotaka:"
+    },
+    "review": {
+      "label": "Kagua badiliko",
+      "message": "Kagua badiliko hili. Taja nini kinaweza kuharibika, nini hakijaribiwi na jaribio lolote na nini ungeandika tofauti:"
+    }
+  },
   "keeps": {
     "projects": "Miradi ya programu na hatua zake muhimu, kwenye records/projects na records/milestones",
     "code": "Msimbo ulio kwenye projects/ na majaribio yake"

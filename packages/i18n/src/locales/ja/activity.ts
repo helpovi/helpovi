@@ -1,0 +1,51 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "アクティビティ",
+  intro: "ボットが何をいつしたかがわかります。",
+  views: "表示する内容",
+  worked: {
+    title: "誰がいつ働いたか",
+    period: "期間",
+    day: "24時間",
+    week: "7日間",
+    waits: "対応待ち",
+    waiting: "対応待ち",
+    busy: "使用中",
+    busyNote: "「使用中」は、ほかの人のチャットのように開けない仕事です。",
+    runs: "{{name}}、{{count}}回",
+    several_other: "{{count}}件の仕事",
+    kinds: {
+      cards: "タスク",
+      routines: "ルーティン",
+      chats: "チャット",
+      busy: "使用中",
+    },
+    empty: "この期間に働いたボットはいません。",
+    loadFailed: "現在、誰がいつ働いたかを読み込めません。",
+  },
+  between: {
+    title: "ボット同士",
+    intro_other: "直近{{count}}日間にボット同士で聞き合ったことです。",
+    empty: "最近、ほかのボットに何か聞いたボットはいません。",
+    loadFailed: "現在、ボット同士で聞き合ったことを読み込めません。",
+    unread: "現在、{{names}}を読み取れないため、抜けがあるかもしれません。",
+    earlier: "以前の分を表示",
+    forCard: "「{{title}}」の件",
+    answer: "{{name}}からの回答",
+    why: "回答がない理由",
+    line: {
+      answered: "{{from}}が{{to}}に質問",
+      waiting: "{{from}}が{{to}}の回答待ち",
+      elsewhere: "{{from}}が{{to}}に質問",
+      failed: "{{from}}は{{to}}から回答を得られず",
+      told: "{{from}}が{{to}}に連絡",
+    },
+    note: {
+      waiting: "まだ回答はありません。",
+      elsewhere: "回答はあとで{{to}}のチャットに届きました。",
+      failed: "質問は回答がないまま終わりました。",
+      told: "回答は求めていません。",
+    },
+  },
+};

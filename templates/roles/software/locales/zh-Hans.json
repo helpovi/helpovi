@@ -2,6 +2,20 @@
   "title": "软件",
   "promise": "开发、测试并修复你的软件",
   "purpose": "代码、测试和发布",
+  "starters": {
+    "bug": {
+      "label": "修复一个问题",
+      "message": "找出为什么会这样，修好它，并给我看证明已修复的测试。我做了什么、看到了什么："
+    },
+    "feature": {
+      "label": "做个小功能",
+      "message": "做出这个功能。先用几行告诉我你打算怎么做、会动到哪些部分。我想要的是："
+    },
+    "review": {
+      "label": "审阅改动",
+      "message": "审阅这处改动。指出可能出问题的地方、没有测试覆盖的部分，以及你会换种写法的地方："
+    }
+  },
   "keeps": {
     "projects": "软件项目及其里程碑，存放在 records/projects 和 records/milestones",
     "code": "projects/ 中的代码及其测试"

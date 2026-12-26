@@ -30,6 +30,7 @@ export const voice: Translated = {
   dictate: "הכתבה במקום הקלדה",
   dictation: {
     listening: "מקשיב…",
+    allowMic: "אשרו את המיקרופון בדפדפן כדי להתחיל.",
     working: "ממיר לטקסט…",
     done: "סיום והמרה לטקסט",
     cancel: "ביטול",
@@ -45,6 +46,11 @@ export const voice: Translated = {
   },
   readAloud: "הקראה",
   stopReading: "הפסקת ההקראה",
+  replies: {
+    read: "הקראת התשובות",
+    costs: "הקול הזה עולה כסף על כל תשובה שהוא מקריא.",
+    mayCost: "ייתכן שהקול הזה עולה כסף על כל תשובה.",
+  },
   listen: "האזנה",
   listenTo: "האזנה לבוט {{name}}",
   problems: {

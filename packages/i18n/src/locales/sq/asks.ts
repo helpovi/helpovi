@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} kërkon të ndryshojë skedarë në një dosje",
     site: "{{name}} kërkon të hyjë te {{host}}",
     screen: "{{name}} kërkon të përdorë kompjuterin e vet",
+    schedule: "{{name}} do të konfigurojë një rutinë",
+    scheduleEdit: "{{name}} do të ndryshojë një rutinë",
     reason: "Pse pyet: {{reason}}",
     once: "Lejo",
     session: "Lejo në këtë bisedë",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "I shton një Boti një lidhje me anë të adresës",
+      },
+      mail: {
+        setUp: "I jep një Boti një adresë emaili të vetën",
       },
       memory: {
         addLinkedSpace: "Lidh një hapësirë kujtese nga një kompjuter tjetër",
@@ -129,6 +134,35 @@ export const asks: Translated = {
       "Ndryshojnë mënyrën si punojnë Botët këtu. Kërkoji një pronari ta hapë këtë bisedë.",
     failed: "Nuk u ruajtën të gjitha cilësimet. Provo përsëri.",
   },
+  share: {
+    title: "Ta dinë këtë të gjithë këtu?",
+    titleTeam: "Ta dijë këtë ekipi që drejton {{name}}?",
+    readers:
+      "Nëse thua po, çdo Bot mund ta përdorë pikërisht këtë fjali, dhe të gjithë këtu e lexojnë me emrin tënd te kujtesa e përbashkët.",
+    readersTeam:
+      "Nëse thua po, Botët e ekipit që drejton {{name}} mund ta përdorin pikërisht këtë fjali, dhe kush ka leje ta hapë kujtesën e atij ekipi e lexon me emrin tënd.",
+    rest: "Nga kjo bisedë nuk ndahet asgjë tjetër. Pa përgjigje, mbetet vetëm për ty.",
+    replaces: "Zë vendin e: “{{text}}”.",
+    contradicts: "Bie në kundërshtim me: “{{text}}”. Vlen ajo e para derisa të zgjedhë një pronar.",
+    yes: "Po, ndaje",
+    no: "Vetëm për mua",
+    outcome: {
+      shared: "U nda",
+      waiting: "Në pritje për një pronar",
+      private: "Mbeti vetëm për ty",
+      refused: "Mbetet fakti i mëparshëm",
+      removed: "Nuk ndahet më",
+    },
+    outcomeLine: {
+      shared: "Botët e tjerë mund ta përdorin këtë fjali që nga përgjigjja e tyre e ardhshme.",
+      waiting:
+        "Bie në kundërshtim me diçka të ndarë më parë. Vlen ajo e para derisa të zgjedhë një pronar.",
+      private: "Nuk iu tha askujt tjetër.",
+      refused: "Një pronar i pa të dyja dhe la atë që ishte më parë.",
+      removed: "U tërhoq, prandaj Botët e tjerë nuk e përdorin.",
+    },
+    failed: "Përgjigjja jote nuk u ruajt. Provo përsëri.",
+  },
   sudo: {
     title: "{{name}} ka nevojë për fjalëkalimin e kompjuterit",
     field: "Fjalëkalimi",
@@ -180,6 +214,24 @@ export const asks: Translated = {
     forgot: "{{name}} do të pyesë përsëri herën tjetër.",
     failed: "Nuk u tërhoq. Provo përsëri.",
     gone: "Kjo përgjigje nuk tërhiqet më.",
+  },
+  files: {
+    attach: "Shto një imazh a skedar",
+    failed: "Një skedar nuk u ngarkua. Provoje përsëri ose dërgo vetëm fjalët.",
+    retry: "Provo përsëri skedarin {{name}}",
+  },
+  settled: {
+    region: "Përgjigje të padërguara",
+    title: "Kjo u mbyll ndërsa po shkruaje",
+    copy: "Kopjo",
+    copied: "U kopjua",
+    send: "Dërgoje në bisedën me {{name}}",
+    message: "Rreth “{{title}}”, që u mbyll ndërsa po shkruaja përgjigjen:\n\n{{text}}",
+    sent: "U dërgua te {{name}}.",
+    sendFailed: "Nuk mbërriti te {{name}}. Fjalët e tua janë ende këtu.",
+    letGo: "Lëre këtë përgjigje",
+    gone: "Përgjigjja u la.",
+    undo: "Zhbëj",
   },
   stopAsking: {
     action: "Mos pyet më në këtë bisedë",

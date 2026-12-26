@@ -2,6 +2,20 @@
   "title": "Økonomi",
   "promise": "Vet hvem som skylder hva, og når det forfaller",
   "purpose": "Fakturaer, regninger og likviditet",
+  "starters": {
+    "owed": {
+      "label": "Hvem skylder oss penger?",
+      "message": "List opp alle fakturaer vi fortsatt venter på: kunden, beløpet, forfallsdatoen og hvor mange dager den er forsinket. Si så hvilke tre vi bør purre først."
+    },
+    "invoice": {
+      "label": "Lag et fakturautkast",
+      "message": "Lag et fakturautkast ut fra det jeg sier. Kunden, arbeidet og beløpet:"
+    },
+    "cash": {
+      "label": "Sjekk likviditeten de neste 30 dagene",
+      "message": "Vis hva som kommer inn og hva som går ut de neste 30 dagene, nevn ukene som ser stramme ut, og si hva du ville gjort med dem."
+    }
+  },
   "keeps": {
     "invoices": "Fakturaer og det kundene fortsatt skylder, i records/invoices",
     "bills": "Regninger og når de forfaller, i records/bills",

@@ -73,6 +73,8 @@ export const messaging: Translated = {
     home: "Đoạn chat chính",
     homeNote: "Hermes gửi kết quả của việc định kỳ vào đây.",
     guide: "Hướng dẫn thiết lập {{platform}}",
+    dropsAllMail:
+      "Chưa email nào đến được {{name}}. Bot chưa biết email thực sự từ ai cho đến khi đã xem vài cái. Gửi ít nhất ba email từ hai nhà cung cấp thư khác nhau rồi nhấn “Kiểm tra”. Nếu thông báo này vẫn còn, điền “{{setting}}” trong Cài đặt theo hướng dẫn thiết lập.",
     settings: "Cài đặt",
     settingsNote:
       "Hermes chỉ giữ các cài đặt này cho Bot này. Khóa đã lưu sẽ không bao giờ hiện lại.",
@@ -167,6 +169,8 @@ export const messaging: Translated = {
       "Đã kết nối. Chỉ những người được chỉ định khi thiết lập mới nhắn tin được cho {{name}}.",
     paired: "Đã kết nối. Những người bạn cho phép có thể nhắn tin cho {{name}}.",
     nobody: "Đã kết nối nhưng chưa ai nhắn tin được. Hãy cho phép một người ở bên dưới.",
+    senders_unknown:
+      "Đã kết nối, nhưng chưa email nào đến được {{name}} vì Bot chưa biết email thực sự từ ai. Gửi vài cái từ hai nhà cung cấp thư khác nhau rồi kiểm tra lại.",
     connected: "Đã kết nối.",
     off: "Đang tắt.",
     incomplete: "Chưa thiết lập xong.",
@@ -325,6 +329,35 @@ export const messaging: Translated = {
       "Nếu bạn cho phép, {{person}} cũng trò chuyện được với {{name}}. Khi đó, ghi chú của Bot và tính năng tìm trong các đoạn chat cũ sẽ tắt với mọi người.",
     notKeptApart:
       "Chưa ai được cho phép. Máy tính chạy {{name}} chưa xác nhận các cài đặt bảo vệ đoạn chat của bạn. Hãy thử lại sau một phút.",
+  },
+  chats: {
+    title: "Trò chuyện ở nơi khác",
+    intro:
+      "Những gì mọi người viết cho {{name}} trong ứng dụng nhắn tin. Đọc ở đây, trả lời trong ứng dụng đó.",
+    empty: "Chưa ai viết cho {{name}} trong ứng dụng nhắn tin.",
+    failed:
+      "Không tải được các cuộc trò chuyện. Kiểm tra máy tính của {{name}} có bật không rồi thử lại.",
+    search: "Tìm trong các cuộc trò chuyện này",
+    searchFailed:
+      "Không tìm được trong các cuộc trò chuyện. Kiểm tra máy tính của {{name}} có bật không rồi thử lại.",
+    noMatch: "Không có cuộc trò chuyện nào chứa những từ này.",
+    older: "Hiện các cuộc trò chuyện cũ hơn",
+    group: "Một nhóm trên {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} cuộc trò chuyện riêng trên {{platform}}",
+    closed_other: "{{count}} cuộc trò chuyện riêng trên {{platform}}",
+    closedWhy: "Người viết có tài khoản ở đây nên chỉ người đó đọc được.",
+    with: "{{platform}}, với {{name}}",
+    messages: "Tin nhắn",
+    readFailed:
+      "Không tải được cuộc trò chuyện này. Kiểm tra máy tính của {{name}} có bật không rồi thử lại.",
+    gone: "Không còn được lưu",
+    goneBody: "Cuộc trò chuyện này đã bị xóa trên máy tính của Bot.",
+    refused: "Bạn không được đọc cuộc trò chuyện này.",
+    answerThere: "Cuộc trò chuyện này diễn ra trên {{platform}}. Trả lời ở đó.",
+    onlyRead: "Cuộc trò chuyện này diễn ra trên {{platform}}. Ở đây bạn chỉ đọc được.",
+    mine: "Chỉ bạn đọc được ở đây.",
+    open: "Mở {{platform}}",
   },
   person: {
     telegram: "Tài khoản Telegram {{id}}",

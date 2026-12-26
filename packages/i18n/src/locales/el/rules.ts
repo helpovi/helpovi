@@ -21,6 +21,7 @@ export const rules: Translated = {
   readWhen: "Πότε διαβάζεται: {{when}}",
   writtenBy: "{{name}}, {{when}}",
   writtenVia: "{{name}} μέσω του Bot {{bot}}, {{when}}",
+  learnedBy: "{{bot}} το έμαθε από τη δουλειά του, {{when}}",
   someone: "Κάποιος",
   scope: {
     label: "Για ποιον είναι",

@@ -126,6 +126,8 @@ export const installer: Translated = {
     root: "A funcionar como root. Para os Bots, uma conta de utilizador normal é mais segura.",
     tools: "Encontrado: {{tools}}",
     hermesNone: "Este computador não tem o Hermes",
+    hermesWsl:
+      "Há um Hermes instalado dentro do Linux neste computador (WSL): {{path}}. O Novogent precisa de um no próprio Windows. Para trazeres os seus agentes, executa hermes backup no Linux e, depois de o Hermes estar instalado no Windows, executa lá hermes import com o ficheiro criado.",
     hermesBroken: "não funciona: {{error}}",
     hermesMethod: "instalado com {{method}} em {{dir}}",
     hermesOld: "anterior à versão {{min}}, a mais antiga do Hermes com que o Novogent funciona",
@@ -157,6 +159,13 @@ export const installer: Translated = {
     oldQuestion: "O Hermes {{version}} é anterior à versão {{min}}. O que queres fazer?",
     update: "Atualizar este Hermes",
     install: "Instalar um novo Hermes com o instalador oficial",
+    folder: "Está noutra pasta",
+    folderQuestion: "Em que pasta está o teu Hermes?",
+    folderEmpty: "Esta pasta não tem nenhum Hermes. Escolhe a que contém o config.yaml do Hermes.",
+    folderTaken:
+      "Esta pasta pertence a um Novogent instalado neste computador. Escolhe outra pasta.",
+    folderNoProgram:
+      "Esta pasta tem os agentes de um Hermes, mas não o programa que os executa. Escolhe outra pasta. Para manteres estes agentes, cancela, recomeça, instala um Hermes novo e indica esta pasta quando te perguntarem onde vivem os Bots.",
     stop: "Parar aqui",
     stopHint: "Instala tu o Hermes e depois volta a executar isto",
     missingQuestion:
@@ -173,6 +182,11 @@ export const installer: Translated = {
     updateFailed: "A atualização do Hermes terminou com o código {{code}}.",
     installing: "A executar o instalador do Hermes ({{url}})",
     installFailed: "O instalador do Hermes terminou com o código {{code}}.",
+    installerChanged:
+      "A transferência do instalador do Hermes não é o que o Novogent espera ({{url}}). Nada foi executado.",
+    installerUnreachable:
+      "Não foi possível transferir o instalador do Hermes ({{url}}). Nada foi executado. Verifica a ligação à Internet deste computador.",
+    retry: "Tentar novamente",
     installed: "Hermes instalado",
     notSettled:
       "Mesmo depois de instalar e atualizar, não há nenhum Hermes que o Novogent possa usar. Executa novogent doctor para saberes mais.",
@@ -191,6 +205,7 @@ export const installer: Translated = {
     existingHint_many: "{{path}}; os {{count}} de agentes que lá estão passam a ser Bots",
     existingHint_other: "{{path}}; os {{count}} agentes que lá estão passam a ser Bots",
     existingNew: "{{path}}, criada agora",
+    folder: "Num Hermes noutra pasta",
     sharedGateway: "O gateway do teu Hermes está a funcionar; o Novogent também o usa.",
   },
   workspace: {
@@ -560,6 +575,8 @@ export const installer: Translated = {
       off: "As cópias de segurança ainda não têm chave de recuperação.",
       notInstalled: "O Novogent não está instalado aqui.",
       busy: "Está em curso outra cópia de segurança ou um restauro.",
+      changed:
+        "Os Bots estavam a trabalhar durante a cópia de segurança. Tenta novamente quando terminarem.",
       hermes: "O Hermes não conseguiu fazer a sua cópia de segurança.",
       database: "Não foi possível ler a base de dados do Novogent.",
       archive:
@@ -572,6 +589,10 @@ export const installer: Translated = {
       "Esta cópia de segurança não inclui a base de dados da memória: o seu Honcho estava parado.",
     missingHermesFiles:
       "O Hermes deixou alguns ficheiros de fora; o resto está na cópia de segurança.",
+    missingMemoryElsewhere:
+      "A base de dados da memória não está nesta cópia: o seu serviço corre à parte do Novogent. Faz a cópia onde ele corre.",
+    otherUser:
+      "Este comando tem de ser executado com o utilizador com que o Novogent corre, ou deixa ficheiros que o Novogent não consegue ler. Num container, adiciona --user hermes logo a seguir a docker exec ou docker compose exec.",
     folderFailed: "Não foi possível guardar na pasta das cópias de segurança.",
     s3Failed: "Não foi possível carregar para o armazenamento.",
   },
@@ -585,6 +606,13 @@ export const installer: Translated = {
     opened: "Cópia de segurança aberta, com data de {{date}}",
     wrongKey: "Esta chave de recuperação não abre a cópia de segurança.",
     notABackup: "Este ficheiro não é uma cópia de segurança do Novogent ou está danificado.",
+    otherVersion:
+      "Esta cópia foi feita por outra versão do Novogent ou do Hermes, por isso nada foi alterado. Restaura-a com a versão que a fez e atualiza depois.",
+    otherAccess:
+      "Este Novogent já tem contas diferentes das que estão na cópia, por isso nada foi alterado. Restaura a cópia num Novogent novo e vazio, antes de alguém criar lá uma conta.",
+    nextStart:
+      "A cópia está verificada e pronta. O Novogent para agora e coloca-a no lugar quando o seu container arrancar de novo. Se o container não arrancar por conta própria num minuto, arranca-o. O registo dele indica quando o restauro terminou.",
+    nextStartUndo: "Para anular depois, restaura {{file}} com a mesma chave de recuperação.",
     summaryTitle: "Na cópia de segurança",
     summary: "Data: {{date}}. Feita pelo Novogent {{novogent}}, com o Hermes {{hermes}}.",
     summaryMemory: "Inclui a base de dados da memória.",
@@ -614,6 +642,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Esta versão não consegue ler os ID dos Bots do espaço de trabalho. Restaura a versão anterior com a sua própria base de dados e as suas pastas de trabalho.",
+    newerData:
+      "Nada foi alterado. A versão atual alterou a base de dados, por isso a versão anterior não a consegue abrir.",
+    savedData:
+      "A base de dados tal como estava antes dessa atualização está em {{saved}}. Para voltares a ela, executa novogent stop, move {{file}} e os ficheiros ao lado que terminam em -wal, -shm e -journal para outra pasta, copia a base de dados guardada para {{file}} e executa novamente novogent rollback. O que foi registado no Novogent desde a atualização fica então em falta.",
     none: "Não há nenhuma versão anterior a que voltar.",
     done: "Novogent novamente na versão {{folder}}.",
   },

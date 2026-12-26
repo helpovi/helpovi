@@ -74,6 +74,8 @@ export const messaging: Translated = {
     home: "Główny czat",
     homeNote: "Tu Hermes wysyła wyniki rutyn.",
     guide: "Instrukcja konfiguracji: {{platform}}",
+    dropsAllMail:
+      "Żaden e-mail nie dociera jeszcze do Bota {{name}}. Bot nie potrafi ustalić, od kogo naprawdę jest poczta, dopóki nie zobaczy kilku wiadomości. Wyślij co najmniej trzy e-maile od dwóch różnych dostawców poczty, a potem naciśnij „Sprawdź”. Jeśli ten komunikat zostaje, wypełnij „{{setting}}” w Ustawieniach tak, jak opisuje przewodnik konfiguracji.",
     settings: "Ustawienia",
     settingsNote:
       "Hermes przechowuje je tylko dla tego Bota. Zapisany klucz nie zostanie już pokazany.",
@@ -169,6 +171,8 @@ export const messaging: Translated = {
     listed: "Połączono. Do Bota {{name}} mogą pisać tylko osoby wskazane przy konfiguracji.",
     paired: "Połączono. Do Bota {{name}} mogą pisać osoby, którym na to zezwolisz.",
     nobody: "Połączono, ale nikt nie może jeszcze pisać. Zezwól komuś poniżej.",
+    senders_unknown:
+      "Połączono, ale żaden e-mail nie dociera jeszcze do Bota {{name}}, bo nie da się ustalić, od kogo naprawdę jest poczta. Wyślij kilka od dwóch różnych dostawców poczty i sprawdź ponownie.",
     connected: "Połączono.",
     off: "Wyłączony.",
     incomplete: "Konfiguracja nie jest dokończona.",
@@ -330,6 +334,37 @@ export const messaging: Translated = {
       "Jeśli zezwolisz, z Botem {{name}} będzie rozmawiać też {{person}}. Notatki Bota i przeszukiwanie wcześniejszych czatów wyłączą się wtedy dla wszystkich.",
     notKeptApart:
       "Nikomu nie dano dostępu. Komputer, na którym działa {{name}}, nie potwierdził ustawień chroniących twoje czaty. Spróbuj ponownie za minutę.",
+  },
+  chats: {
+    title: "Rozmowy gdzie indziej",
+    intro:
+      "To, co ludzie piszą do Bota {{name}} w komunikatorach. Czytasz tutaj, odpowiadasz w aplikacji.",
+    empty: "Nikt jeszcze nie pisze do Bota {{name}} w żadnym komunikatorze.",
+    failed:
+      "Nie udało się wczytać rozmów. Sprawdź, czy komputer Bota {{name}} jest włączony, i spróbuj ponownie.",
+    search: "Szukaj w tych rozmowach",
+    searchFailed:
+      "Nie udało się przeszukać rozmów. Sprawdź, czy komputer Bota {{name}} jest włączony, i spróbuj ponownie.",
+    noMatch: "Żadna rozmowa nie zawiera tych słów.",
+    older: "Pokaż starsze rozmowy",
+    group: "Grupa w {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} prywatna rozmowa przez {{platform}}",
+    closed_few: "{{count}} prywatne rozmowy przez {{platform}}",
+    closed_many: "{{count}} prywatnych rozmów przez {{platform}}",
+    closed_other: "{{count}} prywatnej rozmowy przez {{platform}}",
+    closedWhy: "Piszący ma tu konto, więc tylko ta osoba może to czytać.",
+    with: "{{platform}}, rozmówca: {{name}}",
+    messages: "Wiadomości",
+    readFailed:
+      "Nie udało się wczytać tej rozmowy. Sprawdź, czy komputer Bota {{name}} jest włączony, i spróbuj ponownie.",
+    gone: "Nie jest już przechowywana",
+    goneBody: "Tę rozmowę usunięto na komputerze Bota.",
+    refused: "Nie możesz czytać tej rozmowy.",
+    answerThere: "Ta rozmowa toczy się przez {{platform}}. Odpowiadaj tam.",
+    onlyRead: "Ta rozmowa toczy się przez {{platform}}. Tutaj można ją tylko czytać.",
+    mine: "Tylko ty możesz ją tu czytać.",
+    open: "Otwórz {{platform}}",
   },
   person: {
     telegram: "Konto Telegram {{id}}",

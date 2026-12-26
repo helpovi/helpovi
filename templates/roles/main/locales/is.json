@@ -2,6 +2,20 @@
   "title": "Aðalbotti",
   "promise": "Hjálpar við dagleg verkefni og samhæfir aðra Botta",
   "purpose": "Sinnir verkefnum þínum og kallar til aðra Botta eftir þörfum",
+  "starters": {
+    "plan": {
+      "label": "Skipuleggja vikuna mína",
+      "message": "Skipuleggðu vikuna mína út frá því sem ég segi. Það sem ég þarf að gera og fyrir hvenær:"
+    },
+    "compare": {
+      "label": "Bera saman kosti fyrir mig",
+      "message": "Berðu þessa kosti saman fyrir mig í stuttri töflu og segðu hvern þú myndir velja og hvers vegna:"
+    },
+    "file": {
+      "label": "Taka saman skrá",
+      "message": "Gerðu einnar síðu samantekt úr skránni sem ég hengi við: hvað hún segir, hvað skiptir mig máli og hvað ég þarf að gera."
+    }
+  },
   "keeps": {
     "open": "Verkefni sem þú felur mér beint",
     "plan": "Áætlun vinnusvæðisins í company/plan, ef hún er til"

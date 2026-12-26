@@ -2,6 +2,20 @@
   "title": "Planificare",
   "promise": "Face un plan dintr-o săptămână plină",
   "purpose": "Planuri, program și lucruri de făcut",
+  "starters": {
+    "week": {
+      "label": "Planifică-mi săptămâna",
+      "message": "Planifică-mi săptămâna din ce îți spun, cu o oră pentru fiecare lucru și loc pentru ce apare pe parcurs. Ce am de făcut și până când:"
+    },
+    "steps": {
+      "label": "Împarte o treabă mare în pași",
+      "message": "Împarte această treabă în pași pe care îi pot termina într-o zi sau mai puțin, în ordine, cu o dată pentru fiecare. Treaba și până când trebuie făcută:"
+    },
+    "calendar": {
+      "label": "Uită-te în calendarul meu",
+      "message": "Citește calendarul meu pentru următoarele șapte zile. Spune-mi ce se suprapune, la ce să mă pregătesc și când am timp să lucrez. Nu schimba nimic și nu trimite nimic."
+    }
+  },
   "keeps": {
     "week": "Planul săptămânii, în plans/"
   },

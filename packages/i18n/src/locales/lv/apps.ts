@@ -62,6 +62,11 @@ export const apps: Translated = {
     title: "Versijas",
     pick: "Lietotnes {{app}} versijas",
     newest: "Jaunākā, {{when}}",
+    newer:
+      "Jauna versija ir gatava. Šī lapa vairs neko nesaglabā, un ierakstītais pazudīs, kad atvērsies jaunā. Ja vajag, vispirms to nokopējiet.",
+    openNewer: "Atvērt jauno versiju",
+    changed: "Lietotnei {{app}} ir jauna versija.",
+    undo: "Atsaukt",
     earlier: "Vecāka versija. Tā rāda pašreizējos ierakstus un neko nemaina.",
     restore: "Atgriezties pie šīs versijas",
     showNewest: "Rādīt jaunāko",
@@ -141,6 +146,7 @@ export const apps: Translated = {
     noBackend: "Nav",
   },
   problems: {
+    loadError: "Neizdevās ielādēt, kas lietotnē nogāja greizi.",
     title: "Kas nogāja greizi",
     none: "Šajā versijā kļūdu nebija.",
     error_zero: "Kļūdas lapā: {{count}}, pēdējā: {{when}}",

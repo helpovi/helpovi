@@ -12,7 +12,7 @@ export const accounts: Translated = {
   defaultTitle: "Oletusmalli",
   defaultNone: "Ei vielä mallia",
   defaultFooter:
-    "{{name}} käyttää tätä mallia, ja myös tämän tietokoneen uudet Botit aloittavat sillä. Kunkin Botin mallin voi vaihtaa sen omalla sivulla.",
+    "{{name}} käyttää tätä mallia. Myös tämän tietokoneen uudet Botit aloittavat sillä, ja sitä seuraavat Botit, joilla ei ole omaa eikä tiiminsä mallia. Kukin Botti voi vaihtaa mallia omalla sivullaan.",
   pickTitle: "Oletusmalli",
   cancel: "Peruuta",
   saved: "Oletusmalli on nyt {{model}}",
@@ -37,6 +37,8 @@ export const accounts: Translated = {
     action: "Kirjaudu uudelleen",
     row: "Kirjautuminen on vanhentunut: {{account}}",
     rowAnonymous: "Kirjautuminen on vanhentunut",
+    until: "Kirjautuminen voimassa: {{date}} asti",
+    soon: "Tämä kirjautuminen päättyy: {{date}}. Kirjaudu uudelleen sitä ennen, ettei yhdenkään Botin tarvitse pysähtyä.",
     card: "Kirjautuminen palveluun {{service}} on vanhentunut. {{name}} ei voi käyttää sitä, ennen kuin joku kirjautuu uudelleen.",
     sheet:
       "Tilin {{account}} kirjautuminen on vanhentunut. Botit eivät voi käyttää palvelua {{name}}, ennen kuin joku kirjautuu uudelleen.",

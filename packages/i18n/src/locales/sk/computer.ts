@@ -168,7 +168,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Kontajner Dockera",
-        hint: "Príkazy bežia vo vlastnom kontajneri, v ktorom súbory zostávajú uložené. Na server sa nedostanú.",
+        hint: "Príkazy bežia vo vlastnom kontajneri s pracovným priestorom, ktorý zostáva. Kroky v jeho prehliadači však bežia na serveri.",
       },
       modal: {
         label: "Cloudový sandbox Modal",

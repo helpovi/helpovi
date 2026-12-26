@@ -1,9 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Mudança e transferência",
-  intro:
-    "Leve este espaço de trabalho para outra instalação do Novogent ou transfira para outra pessoa.",
+  title: "Mover o espaço de trabalho",
+  intro: "Leve as configurações e os Bots para outro Novogent, ou traga de um.",
   settings: {
     title: "Configurações do espaço de trabalho",
     explain:
@@ -13,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Não foi possível exportar as configurações. Tente de novo.",
     import: "Importar configurações",
     importing: "Importando…",
-    ownerOnly: "Só um proprietário pode importar configurações.",
+    ownerOnly:
+      "Só um proprietário tira as configurações e os Bots deste espaço de trabalho ou os traz.",
     notSettings: "Este não é um arquivo de configurações do Novogent.",
     tooLong: "A política operacional desse arquivo é longa demais para as instruções dos Bots.",
     unreachable:
@@ -52,19 +52,6 @@ export const transfer: Translated = {
     export: "Exportar",
     exportFailed: "Não foi possível exportar {{name}}. Tente de novo.",
     import: "Importar arquivo de Bot",
-  },
-  owner: {
-    title: "Proprietários",
-    you: "Você tem o papel de proprietário nesta instalação: convida pessoas, altera a política e os orçamentos e responde ao que os Bots perguntam aos proprietários.",
-    member:
-      "Os proprietários convidam pessoas, alteram a política e os orçamentos e respondem ao que os Bots perguntam a eles.",
-    unknown: "Não é possível ver os proprietários agora.",
-    nobody: "Convide alguém primeiro: só quem tem conta pode ter o papel de proprietário.",
-    switch: "{{name}} tem o papel de proprietário",
-    last: "A instalação precisa de pelo menos um proprietário.",
-    made: "{{name}} agora tem o papel de proprietário.",
-    removed: "{{name}} agora é membro.",
-    failed: "Não foi possível alterar. Tente de novo.",
   },
   webhooks: {
     title: "Webhooks a renovar",

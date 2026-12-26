@@ -85,6 +85,28 @@ export const passwords: Translated = {
     not_found: "Cet élément avait déjà été supprimé.",
     failed: "Impossible d’enregistrer. Réessayez.",
   },
+  signIns: {
+    title: "Sessions ouvertes",
+    note: "Les sites web où {{name}} a une session ouverte dans son navigateur. Se déconnecter ici ne ferme aucune session ailleurs, et le compte reste. Pour les fermer aussi, utilisez les paramètres du site.",
+    empty:
+      "Aucun site pour le moment. Un site apparaît ici quand {{name}} se connecte avec des identifiants enregistrés, ou quand vous le connectez sur son ordinateur.",
+    loadError: "Impossible de lire où le Bot est connecté.",
+    by: {
+      login: "Depuis le {{day}}, avec des identifiants enregistrés",
+      person: "Depuis le {{day}}, par une personne sur son ordinateur",
+    },
+    waiting: "Pas encore déconnecté. Ce sera fait avant que le Bot n’ouvre une page.",
+    signOut: "Se déconnecter",
+    signOutOf: "Se déconnecter de {{site}}",
+    ask: "La déconnexion est irréversible. Le Bot devra se reconnecter pour utiliser ce site.",
+    along: "Ceux-ci sont aussi déconnectés : {{sites}}.",
+    alongMore_one: "Aussi déconnectés : {{sites}} et {{count}} de plus.",
+    alongMore_many: "Aussi déconnectés : {{sites}} et {{count}} d’autres.",
+    alongMore_other: "Aussi déconnectés : {{sites}} et {{count}} de plus.",
+    ended: "Déconnecté de {{site}}.",
+    willEnd: "Pas encore déconnecté de {{site}}. Ce sera fait avant que le Bot n’ouvre une page.",
+    failed: "Impossible de se déconnecter. Réessayez.",
+  },
   keys: {
     title: "Clés",
     note: "Les connecteurs et les services gardent ici les clés qu’ils ont données à {{name}}, à côté de celles que vous ajoutez pour ses commandes. Novogent n’affiche jamais la valeur d’une clé.",

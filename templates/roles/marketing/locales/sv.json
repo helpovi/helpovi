@@ -2,6 +2,20 @@
   "title": "Marknadsföring",
   "promise": "Lockar kunder och visar vad som fungerade",
   "purpose": "Kampanjer, innehåll och inlägg i sociala medier",
+  "starters": {
+    "campaign": {
+      "label": "Planera en kampanj",
+      "message": "Planera en kampanj utifrån det jag berättar, med kanaler, datum och hur vi vet att den fungerade. Vad vi säljer, till vem och budgeten:"
+    },
+    "posts": {
+      "label": "Skriv en veckas inlägg",
+      "message": "Skriv en veckas inlägg i sociala medier för oss, var och en med en rad om vad bilden visar. Det här är nytt hos oss:"
+    },
+    "worked": {
+      "label": "Vad fungerade förra månaden?",
+      "message": "Titta på förra månadens kampanjer och inlägg: vad som lockade folk, vad som inte gjorde det och vad du skulle göra mer av nästa månad."
+    }
+  },
   "keeps": {
     "campaigns": "Annonskampanjer med budgetar och resultat, i records/campaigns och records/ads",
     "content": "Innehållskalendern, från idé till publicering, i records/content",

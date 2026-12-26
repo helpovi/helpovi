@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Opgezocht hoe het moet",
     failed: "Opzoeken niet gelukt",
   },
+  skill: {
+    running: "Schrijft op hoe het moet",
+    done: "Opgeschreven hoe het moet",
+    failed: "Opschrijven is niet gelukt",
+  },
   code: {
     running: "Voert code uit",
     done: "Code uitgevoerd",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Instellingen voorgesteld",
     failed: "Instellingen voorstellen niet gelukt",
   },
+  share: {
+    running: "Vraagt of anderen het mogen weten",
+    done: "Gevraagd of anderen het mogen weten",
+    failed: "Vragen of anderen het mogen weten is niet gelukt",
+  },
   checkReply: {
     running: "Controleert hoe het antwoord eruitziet",
     done: "Gecontroleerd hoe het antwoord eruitziet",
     failed: "Antwoord controleren niet gelukt",
+  },
+  workspace: {
+    running: "Werkt in de werkruimte",
+    done: "In de werkruimte gewerkt",
+    failed: "Niet gelukt in de werkruimte",
+  },
+  newBot: {
+    running: "Stelt een Bot in",
+    done: "Een Bot ingesteld",
+    failed: "De Bot instellen is niet gelukt",
+  },
+  decision: {
+    running: "Legt een beslissing vast",
+    done: "Een beslissing vastgelegd",
+    failed: "De beslissing vastleggen is niet gelukt",
+  },
+  bring: {
+    running: "Brengt het naar je toe",
+    done: "Naar je toe gebracht",
+    failed: "Naar je toe brengen is niet gelukt",
+  },
+  precedent: {
+    running: "Bekijkt eerdere beslissingen",
+    done: "Eerdere beslissingen bekeken",
+    failed: "Eerdere beslissingen bekijken is niet gelukt",
+  },
+  goal: {
+    running: "Werkt een doel bij",
+    done: "Een doel bijgewerkt",
+    failed: "Het doel bijwerken is niet gelukt",
+  },
+  report: {
+    running: "Publiceert een rapport",
+    done: "Een rapport gepubliceerd",
+    failed: "Het rapport publiceren is niet gelukt",
+  },
+  react: {
+    running: "Reageert op een bericht",
+    done: "Op een bericht gereageerd",
+    failed: "Op het bericht reageren is niet gelukt",
+  },
+  video: {
+    running: "Maakt een video",
+    done: "Een video gemaakt",
+    failed: "De video maken is niet gelukt",
   },
   other: {
     running: "Bezig",

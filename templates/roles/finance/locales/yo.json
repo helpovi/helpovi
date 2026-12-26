@@ -2,6 +2,20 @@
   "title": "Owó",
   "promise": "Ó mọ gbèsè tó wà nílẹ̀ àti ìgbà tó yẹ ní sísan",
   "purpose": "Ìwé owó, gbèsè àti owó ọwọ́",
+  "starters": {
+    "owed": {
+      "label": "Ta ló jẹ wá lówó?",
+      "message": "Kọ gbogbo ìwé owó tí a ṣì ń dúró de owó rẹ̀: oníbàárà, iye owó, gbèdéke àti iye ọjọ́ tó ti pẹ́. Lẹ́yìn náà, sọ àwọn 3 tó yẹ ká kọ́kọ́ béèrè lọ́wọ́ wọn fún mi."
+    },
+    "invoice": {
+      "label": "Kọ àkọpamọ́ ìwé owó",
+      "message": "Kọ àkọpamọ́ ìwé owó láti inú ohun tí mo bá sọ fún ọ. Oníbàárà, iṣẹ́ náà àti iye owó:"
+    },
+    "cash": {
+      "label": "Wo owó ọjọ́ 30 tó ń bọ̀",
+      "message": "Fi owó tó máa wọlé àti èyí tó máa jáde ní ọjọ́ 30 tó ń bọ̀ hàn, dárúkọ ọ̀sẹ̀ tí owó lè há, kí o sì sọ ohun tí ìwọ ì bá ṣe sí i."
+    }
+  },
   "keeps": {
     "invoices": "Ìwé owó àti ohun tí oníbàárà ṣì jẹ, nínú records/invoices",
     "bills": "Ìwé owó tí a máa san àti ọjọ́ tó yẹ ní sísan, nínú records/bills",

@@ -2,6 +2,20 @@
   "title": "Bot principal",
   "promise": "Aide au quotidien et coordonne les autres Bots",
   "purpose": "S’occupe de vos tâches et fait appel à d’autres Bots au besoin",
+  "starters": {
+    "plan": {
+      "label": "Planifier ma semaine",
+      "message": "Planifie ma semaine à partir de ce que je te dis. Ce que j’ai à faire, et pour quand :"
+    },
+    "compare": {
+      "label": "Comparer des options pour moi",
+      "message": "Compare ces options pour moi dans un court tableau et dis laquelle tu choisirais et pourquoi :"
+    },
+    "file": {
+      "label": "Résumer un fichier",
+      "message": "Fais du fichier que je joins un résumé d’une page : ce qu’il dit, ce qui compte pour moi et ce que je dois faire."
+    }
+  },
   "keeps": {
     "open": "Les tâches que vous me confiez directement",
     "plan": "Le plan de l’espace de travail, dans company/plan, s’il existe"

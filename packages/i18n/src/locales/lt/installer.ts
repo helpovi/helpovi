@@ -121,6 +121,8 @@ export const installer: Translated = {
     root: "Veikia root teisėmis. Botams saugesnė įprasta kompiuterio paskyra.",
     tools: "Rasta: {{tools}}",
     hermesNone: "Šiame kompiuteryje „Hermes“ nėra",
+    hermesWsl:
+      "Šiame kompiuteryje „Linux“ viduje (WSL) įdiegtas „Hermes“: {{path}}. „Novogent“ reikia „Hermes“, įdiegto pačioje „Windows“. Norėdami perkelti agentus, „Linux“ paleiskite hermes backup, o įdiegę „Hermes“ sistemoje „Windows“, ten paleiskite hermes import su sukurtu failu.",
     hermesBroken: "neveikia: {{error}}",
     hermesMethod: "įdiegta naudojant {{method}}, aplankas {{dir}}",
     hermesOld: "senesnė už {{min}}, seniausią „Hermes“ versiją, su kuria veikia „Novogent“",
@@ -154,6 +156,13 @@ export const installer: Translated = {
     oldQuestion: "„Hermes“ {{version}} senesnis už {{min}}. Ką daryti?",
     update: "Atnaujinti šį „Hermes“",
     install: "Įdiegti naują „Hermes“ oficialia jo diegimo programa",
+    folder: "Jis kitame aplanke",
+    folderQuestion: "Kuriame aplanke yra jūsų „Hermes“?",
+    folderEmpty: "Šiame aplanke „Hermes“ nėra. Pasirinkite tą, kuriame yra „Hermes“ config.yaml.",
+    folderTaken:
+      "Šis aplankas priklauso šiame kompiuteryje įdiegtam „Novogent“. Pasirinkite kitą aplanką.",
+    folderNoProgram:
+      "Šiame aplanke yra „Hermes“ agentai, bet nėra juos vykdančios programos. Pasirinkite kitą aplanką. Jei norite palikti šiuos agentus, atšaukite, pradėkite iš naujo, įdiekite naują „Hermes“ ir, kai paklaus, kur gyvena Botai, nurodykite šį aplanką.",
     stop: "Čia ir baigti",
     stopHint: "Įdiekite „Hermes“ patys ir paleiskite tai dar kartą",
     missingQuestion:
@@ -169,6 +178,11 @@ export const installer: Translated = {
     updateFailed: "„Hermes“ atnaujinimas baigėsi kodu {{code}}.",
     installing: "Paleista „Hermes“ diegimo programa ({{url}})",
     installFailed: "„Hermes“ diegimo programa baigė darbą kodu {{code}}.",
+    installerChanged:
+      "Atsisiųstas „Hermes“ diegiklis nėra toks, kokio „Novogent“ tikisi ({{url}}). Niekas nebuvo paleista.",
+    installerUnreachable:
+      "Nepavyko atsisiųsti „Hermes“ diegiklio ({{url}}). Niekas nebuvo paleista. Patikrinkite šio kompiuterio interneto ryšį.",
+    retry: "Bandyti dar kartą",
     installed: "„Hermes“ įdiegtas",
     notSettled:
       "Net įdiegus ir atnaujinus nėra „Hermes“, su kuriuo veiktų „Novogent“. Paleiskite novogent doctor.",
@@ -188,6 +202,7 @@ export const installer: Translated = {
     existingHint_many: "{{path}}; jo {{count}} agento taps Botais",
     existingHint_other: "{{path}}; jo {{count}} agentų taps Botais",
     existingNew: "{{path}}, bus sukurtas dabar",
+    folder: "Kitame aplanke esančiame „Hermes“",
     sharedGateway: "Jūsų „Hermes“ šliuzas veikia; juo naudosis ir „Novogent“.",
   },
   workspace: {
@@ -553,6 +568,8 @@ export const installer: Translated = {
       off: "Atsarginės kopijos dar neturi atkūrimo rakto.",
       notInstalled: "„Novogent“ čia neįdiegtas.",
       busy: "Jau kuriama arba atkuriama kita atsarginė kopija.",
+      changed:
+        "Kol buvo kuriama atsarginė kopija, Botai dirbo. Bandykite dar kartą, kai jie baigs.",
       hermes: "„Hermes“ nepavyko sukurti savo atsarginės kopijos.",
       database: "Nepavyko perskaityti „Novogent“ duomenų bazės.",
       archive: "Nepavyko įrašyti atsarginės kopijos failo. Patikrinkite, ar diske yra vietos.",
@@ -562,6 +579,10 @@ export const installer: Translated = {
       "Šioje kopijoje trūksta vieno ar kelių „Hermes“ duomenų. Patikrinkite jų ryšį puslapyje Nustatymai > Serveris ir sukurkite kopiją dar kartą.",
     missingMemory: "Atminties duomenų bazės šioje kopijoje nėra: „Honcho“ neveikė.",
     missingHermesFiles: "Kai kurių savo failų „Hermes“ neįtraukė; visa kita kopijoje yra.",
+    missingMemoryElsewhere:
+      "Atminties duomenų bazės šioje kopijoje nėra: jos paslauga veikia atskirai nuo „Novogent“. Sukurkite jos atsarginę kopiją ten, kur ji veikia.",
+    otherUser:
+      "Šią komandą reikia paleisti ta pačia sistemos paskyra, kuria veikia „Novogent“, kitaip liks failų, kurių „Novogent“ negalės perskaityti. Konteineryje iškart po docker exec arba docker compose exec pridėkite --user hermes.",
     folderFailed: "Nepavyko nukopijuoti į atsarginių kopijų aplanką.",
     s3Failed: "Nepavyko įkelti į saugyklą.",
   },
@@ -575,6 +596,13 @@ export const installer: Translated = {
     opened: "Atverta kopija, sukurta {{date}}",
     wrongKey: "Šis atkūrimo raktas kopijos neatveria.",
     notABackup: "Šis failas nėra „Novogent“ atsarginė kopija arba yra sugadintas.",
+    otherVersion:
+      "Šią kopiją sukūrė kita „Novogent“ ar „Hermes“ versija, todėl niekas nepakeista. Atkurkite ją su ją sukūrusia versija, o tada atnaujinkite.",
+    otherAccess:
+      "Šiame „Novogent“ jau yra paskyrų, ir jos skiriasi nuo esančių kopijoje, todėl niekas nepakeista. Atkurkite kopiją į naują, tuščią „Novogent“, kol ten niekas nesusikūrė paskyros.",
+    nextStart:
+      "Kopija patikrinta ir paruošta. „Novogent“ dabar sustoja ir įdiegs ją, kai jo konteineris vėl pasileis. Jei konteineris per minutę nepasileidžia pats, paleiskite jį. Jo žurnale parašyta, kada atkūrimas baigtas.",
+    nextStartUndo: "Vėliau anuliuoti galite atkūrę {{file}} tuo pačiu atkūrimo raktu.",
     summaryTitle: "Kas yra kopijoje",
     summary: "Sukurta {{date}}, „Novogent“ {{novogent}}, „Hermes“ {{hermes}}.",
     summaryMemory: "Atminties duomenų bazė įtraukta.",
@@ -603,6 +631,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "Ši versija negali perskaityti darbo erdvės Botų ID. Atkurkite ankstesnę versiją kartu su jos duomenų baze ir darbo aplankais.",
+    newerData:
+      "Niekas nepakeista. Dabar veikianti versija pakeitė duomenų bazę, todėl ankstesnė versija jos atidaryti negali.",
+    savedData:
+      "Duomenų bazė, kokia buvo prieš tą atnaujinimą, yra {{saved}}. Norėdami prie jos grįžti, paleiskite novogent stop, perkelkite {{file}} ir greta esančius failus su galūnėmis -wal, -shm ir -journal į kitą aplanką, nukopijuokite išsaugotą duomenų bazę į {{file}} ir vėl paleiskite novogent rollback. Tai, kas „Novogent“ įrašyta po atnaujinimo, tada bus prarasta.",
     none: "Ankstesnės versijos, prie kurios būtų galima grįžti, nėra.",
     done: "Grįžta prie {{folder}}.",
   },

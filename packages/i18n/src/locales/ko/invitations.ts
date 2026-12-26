@@ -2,12 +2,12 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "사람 초대",
-  title: "초대",
   intro: "초대 링크 하나로 한 사람이 계정을 만들 수 있어요. 링크는 한 번만 쓸 수 있어요.",
   label: "누구를 초대하나요?",
   labelHint: "선택 사항. 나만 볼 수 있어요.",
   bots: "이 사람이 쓸 봇",
-  botsHint: "여기서 켠 봇만 볼 수 있어요. 나중에 조직도에서 바꿀 수 있어요.",
+  botsHint:
+    "여기에서 연 봇만 보여요. 각 사람은 자기 채팅을 갖고, 다른 사람의 채팅은 보이지 않아요. 공유 채팅에서는 모두에게 열린 봇 주제를 첫 메시지부터 읽을 수 있어요. 나중에 조직도에서 바꿀 수 있어요.",
   newPerson: "새 멤버",
   first: "처음 열리는 봇",
   theyChoose: "초대받은 사람이 선택",
@@ -31,5 +31,4 @@ export const invitations: Translated = {
   expired: "만료됨",
   revoked: "취소됨",
   revoke: "초대 취소",
-  forbidden: "Novogent를 설치한 사람만 초대할 수 있어요.",
 };

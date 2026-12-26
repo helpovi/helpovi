@@ -14,7 +14,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} de făcut",
   onboarding: {
     title: "Configurarea cu {{main}}",
-    footer: "{{main}} îți propune pașii pe rând, în timp ce lucrați împreună.",
+    footer: "{{main}} aduce fiecare pas în discuție când contează, în timp ce lucrați împreună.",
     steps: {
       preferences: "Cum lucrează Boții pentru tine",
       firstWork: "Prima sarcină reală",
@@ -29,7 +29,8 @@ export const readiness: Translated = {
     continue: "Continuă în conversație",
     start: "Începe configurarea în conversație",
     again: "Începe din nou configurarea",
-    startLine: "{{main}} îți recomandă setări potrivite, apoi continuă pas cu pas.",
+    startLine:
+      "{{main}} începe cu o lucrare pentru tine și aduce restul în discuție când contează.",
     draft: "Hai să continuăm configurarea Novogent.",
     failed: "Configurarea nu s-a schimbat. Încearcă din nou.",
   },
@@ -80,6 +81,7 @@ export const readiness: Translated = {
     toolsWaiting_few: "{{count}} instrumente activate mai trebuie configurate.",
     toolsWaiting_other: "{{count}} de instrumente activate mai trebuie configurate.",
     memoryOn: "Activată pentru toți Boții.",
+    memorySilent: "Activată, dar nu răspunde. Boții continuă fără ea.",
     memoryHere: "Dezactivată. Acest server o poate rula în Docker.",
     memoryDocker:
       "Dezactivată. Docker nu rulează aici, așa că se conectează la un serviciu de memorie din altă parte.",
@@ -97,6 +99,7 @@ export const readiness: Translated = {
     backupsNotYet: "Activate. Încă nu s-a făcut niciunul.",
     backupsFailed: "Ultimul backup nu a reușit.",
     backupsOnlyHere: "Toate copiile rămân pe acest computer.",
+    backupsSameVolume: "Toate copiile sunt în volumul containerului și se pierd odată cu el.",
     backupsCopyFailed: "Ultima copie în afara acestui computer nu a reușit.",
     backupsUnavailable: "Acest server nu păstrează backupuri.",
     phoneReady_one: "Un proprietar le primește pe un dispozitiv.",
@@ -108,6 +111,8 @@ export const readiness: Translated = {
     hermesCurrent: "La zi.",
     hermesUpdate: "A apărut o versiune mai nouă.",
     hermesUpdating: "Se actualizează acum.",
+    hermesOutlived:
+      "Actualizat, dar versiunea veche încă rulează. Repornește după ce niciun Bot nu mai lucrează.",
     hermesUpdateElsewhere:
       "A apărut o versiune mai nouă. Actualizarea se face acolo unde rulează Hermes.",
     hermesUntested:

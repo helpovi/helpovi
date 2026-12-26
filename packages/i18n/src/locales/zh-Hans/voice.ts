@@ -28,6 +28,7 @@ export const voice: Translated = {
   dictate: "语音输入",
   dictation: {
     listening: "正在听…",
+    allowMic: "请在浏览器中允许使用麦克风。",
     working: "正在转成文字…",
     done: "说完了，转成文字",
     cancel: "取消",
@@ -43,6 +44,11 @@ export const voice: Translated = {
   },
   readAloud: "朗读",
   stopReading: "停止朗读",
+  replies: {
+    read: "朗读回复",
+    costs: "这个声音每朗读一条回复都会产生费用。",
+    mayCost: "这个声音每朗读一条回复可能产生费用。",
+  },
   listen: "收听",
   listenTo: "听 {{name}} 朗读",
   problems: {

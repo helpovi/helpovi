@@ -116,6 +116,8 @@ export const installer: Translated = {
     root: "root کے طور پر چل رہا ہے۔ بوٹس کے لیے عام صارف کا اکاؤنٹ زیادہ محفوظ ہے۔",
     tools: "موجود ہیں: {{tools}}",
     hermesNone: "اس کمپیوٹر پر Hermes نہیں ہے",
+    hermesWsl:
+      "اس کمپیوٹر کے Linux (WSL) کے اندر ایک Hermes انسٹال ہے: {{path}}۔ Novogent کو خود Windows پر والا Hermes چاہیے۔ اس کے ایجنٹ لانے کے لیے Linux میں hermes backup چلائیں، اور Windows پر Hermes انسٹال ہونے کے بعد بنی ہوئی فائل کے ساتھ وہاں hermes import چلائیں۔",
     hermesBroken: "نہیں چل رہا: {{error}}",
     hermesMethod: "{{method}} سے {{dir}} میں انسٹال ہوا",
     hermesOld: "ورژن {{min}} سے پرانا ہے، جبکہ Novogent کو کم از کم یہی چاہیے",
@@ -145,6 +147,13 @@ export const installer: Translated = {
     oldQuestion: "Hermes کا ورژن {{version}} ہے، جو {{min}} سے پرانا ہے۔ اب کیا کریں؟",
     update: "یہی Hermes اپ ڈیٹ کریں",
     install: "سرکاری انسٹالر سے نیا Hermes انسٹال کریں",
+    folder: "یہ کسی دوسرے فولڈر میں ہے",
+    folderQuestion: "آپ کا Hermes کس فولڈر میں ہے؟",
+    folderEmpty:
+      "اس فولڈر میں کوئی Hermes نہیں۔ وہ فولڈر چنیں جس میں Hermes کی config.yaml فائل ہو۔",
+    folderTaken: "یہ فولڈر اسی کمپیوٹر پر انسٹال شدہ Novogent کا ہے۔ کوئی اور فولڈر چنیں۔",
+    folderNoProgram:
+      "اس فولڈر میں Hermes کے ایجنٹ ہیں، لیکن انہیں چلانے والا پروگرام نہیں۔ کوئی اور فولڈر چنیں۔ ان ایجنٹ کو رکھنے کے لیے منسوخ کریں، دوبارہ شروع کریں، نیا Hermes انسٹال کریں، اور جب پوچھا جائے کہ بوٹس کہاں رہیں تو اس فولڈر کا نام دیں۔",
     stop: "یہیں رک جائیں",
     stopHint: "Hermes خود انسٹال کریں، پھر اسے دوبارہ چلائیں",
     missingQuestion:
@@ -160,6 +169,11 @@ export const installer: Translated = {
     updateFailed: "Hermes کی اپ ڈیٹ کوڈ {{code}} پر ختم ہو گئی۔",
     installing: "Hermes کا انسٹالر چل رہا ہے ({{url}})",
     installFailed: "Hermes کا انسٹالر کوڈ {{code}} پر ختم ہو گیا۔",
+    installerChanged:
+      "Hermes کے انسٹالر کا ڈاؤن لوڈ وہ نہیں جس کی Novogent کو توقع تھی ({{url}})۔ کچھ نہیں چلایا گیا۔",
+    installerUnreachable:
+      "Hermes کا انسٹالر ڈاؤن لوڈ نہیں ہو سکا ({{url}})۔ کچھ نہیں چلایا گیا۔ اس کمپیوٹر کا انٹرنیٹ کنکشن دیکھیں۔",
+    retry: "دوبارہ کوشش کریں",
     installed: "Hermes انسٹال ہو گیا",
     notSettled:
       "انسٹال اور اپ ڈیٹ کے بعد بھی ایسا کوئی Hermes نہیں ملا جسے Novogent استعمال کر سکے۔ وجہ دیکھنے کے لیے novogent doctor چلائیں۔",
@@ -177,6 +191,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}؛ اس کا {{count}} ایجنٹ بوٹ بن جائے گا",
     existingHint_other: "{{path}}؛ اس کے {{count}} ایجنٹس بوٹس بن جائیں گے",
     existingNew: "{{path}}، ابھی بنایا جائے گا",
+    folder: "کسی دوسرے فولڈر والے Hermes میں",
     sharedGateway: "آپ کے Hermes کا گیٹ وے چل رہا ہے؛ Novogent بھی یہی استعمال کرتا ہے۔",
   },
   workspace: {
@@ -533,6 +548,7 @@ export const installer: Translated = {
       off: "بیک اپ کی ریکوری کلید ابھی نہیں بنی۔",
       notInstalled: "Novogent یہاں انسٹال نہیں ہے۔",
       busy: "بیک اپ لینے یا بحال کرنے کا ایک اور کام جاری ہے۔",
+      changed: "بیک اپ بنتے وقت بوٹس کام کر رہے تھے۔ ان کے فارغ ہونے پر دوبارہ کوشش کریں۔",
       hermes: "Hermes کا بیک اپ نہیں لیا جا سکا۔",
       database: "Novogent کا ڈیٹا بیس نہیں پڑھا جا سکا۔",
       archive: "بیک اپ کی فائل نہیں لکھی جا سکی۔ ڈسک پر خالی جگہ چیک کریں۔",
@@ -542,6 +558,10 @@ export const installer: Translated = {
       "اس بیک اپ میں ایک یا زیادہ Hermes انسٹالیشنز کا ڈیٹا نہیں ہے۔ سیٹنگز > سرور میں ان کے کنکشنز چیک کریں اور دوبارہ بیک اپ لیں۔",
     missingMemory: "یادداشت کا ڈیٹا بیس اس بیک اپ میں نہیں ہے، کیونکہ اس کی Honcho سروس بند تھی۔",
     missingHermesFiles: "Hermes نے اپنے حصے کی کچھ فائلیں چھوڑ دیں؛ باقی سب بیک اپ میں ہے۔",
+    missingMemoryElsewhere:
+      "یادداشت کا ڈیٹا بیس اس بیک اپ میں نہیں: اس کی سروس Novogent سے الگ چلتی ہے۔ جہاں چلتی ہے وہیں اس کا بیک اپ لیں۔",
+    otherUser:
+      "یہ کمانڈ اسی صارف سے چلنی چاہیے جس سے Novogent چلتا ہے، ورنہ ایسی فائلیں رہ جاتی ہیں جنہیں Novogent پڑھ نہیں سکتا۔ کنٹینر میں docker exec یا docker compose exec کے فوراً بعد --user hermes لگائیں۔",
     folderFailed: "بیک اپ والے فولڈر میں کاپی نہیں ہو سکی۔",
     s3Failed: "اسٹوریج پر اپ لوڈ نہیں ہو سکا۔",
   },
@@ -555,6 +575,13 @@ export const installer: Translated = {
     opened: "بیک اپ کھل گیا، بننے کا وقت: {{date}}",
     wrongKey: "اس ریکوری کلید سے یہ بیک اپ نہیں کھلتا۔",
     notABackup: "یہ فائل Novogent کا بیک اپ نہیں ہے یا خراب ہو چکی ہے۔",
+    otherVersion:
+      "یہ بیک اپ Novogent یا Hermes کے کسی اور ورژن نے بنایا تھا، اس لیے کچھ نہیں بدلا گیا۔ اسے اسی ورژن سے بحال کریں جس نے بنایا تھا، اور اس کے بعد اپ ڈیٹ کریں۔",
+    otherAccess:
+      "اس Novogent میں پہلے سے اکاؤنٹس ہیں جو بیک اپ والوں سے مختلف ہیں، اس لیے کچھ نہیں بدلا گیا۔ بیک اپ کو کسی نئے، خالی Novogent میں بحال کریں، اس سے پہلے کہ وہاں کوئی اکاؤنٹ بنائے۔",
+    nextStart:
+      "بیک اپ چیک ہو کر تیار ہے۔ Novogent ابھی رکتا ہے اور اس کا کنٹینر دوبارہ شروع ہونے پر بیک اپ جگہ پر رکھتا ہے۔ اگر کنٹینر ایک منٹ میں خود شروع نہ ہو تو اسے خود چلائیں۔ بحالی مکمل ہونے کی خبر اس کے لاگ میں آتی ہے۔",
+    nextStartUndo: "بعد میں اسے پہلے جیسا کرنے کے لیے {{file}} کو اسی ریکوری کلید سے بحال کریں۔",
     summaryTitle: "بیک اپ میں کیا ہے",
     summary: "بننے کا وقت: {{date}}۔ Novogent کا ورژن {{novogent}} اور Hermes کا ورژن {{hermes}}۔",
     summaryMemory: "یادداشت کا ڈیٹا بیس اس میں ہے۔",
@@ -583,6 +610,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "یہ ورژن ورک اسپیس کے بوٹس کی ID نہیں پڑھ سکتا۔ پرانے ورژن کو اس کے اپنے ڈیٹا بیس اور ورک اسپیس فولڈرز کے ساتھ بحال کریں۔",
+    newerData:
+      "کچھ نہیں بدلا گیا۔ آپ اب جو ورژن چلا رہے ہیں اس نے ڈیٹا بیس بدل دیا ہے، اس لیے پرانا ورژن اسے نہیں کھول سکتا۔",
+    savedData:
+      "اس اپ ڈیٹ سے پہلے والا ڈیٹا بیس {{saved}} پر ہے۔ اس پر واپس جانے کے لیے novogent stop چلائیں، {{file}} اور اس کے ساتھ والی -wal، -shm اور -journal پر ختم ہونے والی فائلیں کسی اور فولڈر میں منتقل کریں، محفوظ ڈیٹا بیس کو {{file}} پر کاپی کریں، اور novogent rollback دوبارہ چلائیں۔ اپ ڈیٹ کے بعد Novogent میں جو درج ہوا وہ پھر موجود نہیں ہو گا۔",
     none: "واپس جانے کے لیے کوئی پرانا ورژن نہیں ہے۔",
     done: "ورژن {{folder}} پر واپسی ہو گئی۔",
   },

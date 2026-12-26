@@ -2,6 +2,20 @@
   "title": "Plánovanie",
   "promise": "Z nabitého týždňa urobí plán",
   "purpose": "Plány, harmonogramy a zoznamy úloh",
+  "starters": {
+    "week": {
+      "label": "Naplánovať môj týždeň",
+      "message": "Naplánuj mi týždeň z toho, čo ti poviem, s časom pre každú vec a miestom na to, čo príde. Čo mám urobiť a dokedy:"
+    },
+    "steps": {
+      "label": "Rozdeliť veľkú prácu na kroky",
+      "message": "Rozdeľ túto prácu na kroky, ktoré zvládnem za deň alebo menej, v poradí, s dátumom pri každom. Práca a kedy musí byť hotová:"
+    },
+    "calendar": {
+      "label": "Pozrieť sa do kalendára",
+      "message": "Prečítaj môj kalendár na najbližších sedem dní. Povedz, čo sa prekrýva, na čo sa pripraviť a kedy mám čas pracovať. Nič nemeň a nič neposielaj."
+    }
+  },
   "keeps": {
     "week": "Plán týždňa, v plans/"
   },

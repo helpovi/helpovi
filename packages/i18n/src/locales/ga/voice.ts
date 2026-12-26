@@ -32,6 +32,7 @@ export const voice: Translated = {
   dictate: "Labhair in ionad scríobh",
   dictation: {
     listening: "Ag éisteacht…",
+    allowMic: "Ceadaigh an micreafón i do bhrabhsálaí chun tosú.",
     working: "Téacs á dhéanamh de…",
     done: "Déanta, déan téacs de",
     cancel: "Cealaigh",
@@ -47,6 +48,11 @@ export const voice: Translated = {
   },
   readAloud: "Léigh os ard",
   stopReading: "Stop den léamh",
+  replies: {
+    read: "Léigh freagraí os ard",
+    costs: "Cosnaíonn an guth seo airgead do gach freagra a léann sé.",
+    mayCost: "D’fhéadfadh an guth seo airgead a chosaint do gach freagra.",
+  },
   listen: "Éist",
   listenTo: "Éist leis an mBot {{name}}",
   problems: {

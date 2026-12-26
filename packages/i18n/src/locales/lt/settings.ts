@@ -35,6 +35,7 @@ export const settings: Translated = {
     backups: "Atsarginės kopijos",
     memory: "Atmintis",
     server: "Serveris",
+    deleted: "Ištrinta",
     about: "Apie",
   },
   frame: {
@@ -104,6 +105,9 @@ export const settings: Translated = {
     lookout: "Rodyti pastabas paraštėje, kol Botas dirba",
     lookoutNote:
       "Kai Botas jums baigia ilgesnį darbą, pokalbis trumpai peržvelgiamas ir gali būti parodytas vienas dalykas, kurį būtų gaila praleisti. Tam naudojamas paties Boto modelis.",
+    suggest: "Siūlyti kitą mano žinutę",
+    suggestNote:
+      "Po atsakymo tuščiame žinutės laukelyje matyti, ko galėtumėte paprašyti toliau. Siunčiama tik tada, kai išsiunčiate. Kiekvienas pasiūlymas yra dar viena trumpa užklausa paties Boto modeliui, ir ji šiek tiek kainuoja.",
   },
   appearance: {
     title: "Išvaizda",
@@ -119,6 +123,7 @@ export const settings: Translated = {
     larger: "Didesnis tekstas",
     largest: "Didžiausias tekstas",
     note: "Saugoma paskyroje, todėl visuose jūsų įrenginiuose atrodo vienodai.",
+    columnsNote: "Ekrane lieka tik puslapis. Grąžinti: {{keys}}",
     companyColour: "Darbo erdvės spalva",
     companyColourNote:
       "Šia spalva visiems rodoma piktograma meniu viršuje. Pasirinkite tokią, kad lengvai atskirtumėte savo darbo erdves.",
@@ -166,9 +171,9 @@ export const settings: Translated = {
     intro:
       "Pagal jūsų tvarkaraštį „Novogent“ kopijuoja darbo erdvės įrašus, paskyras, darbo aplanką ir atmintį. Taip pat į kopiją įtraukiami visų prijungtų kompiuterių Botai, pokalbiai ir rutinos.",
     unavailable:
-      "Šis serveris veikia be diegimo aplanko, todėl atsarginių kopijų nekuria. Kopijuokite duomenų aplanką ten, kur serveris veikia.",
+      "Šis serveris veikia be diegimo aplanko, todėl atsarginių kopijų nekuria. Sustabdykite „Novogent“ ir patys nukopijuokite jo duomenų aplanką.",
     unavailableRestore:
-      "Jei reikia grįžti į ankstesnę būseną, sustabdykite konteinerį, atkurkite jo duomenų tomą iš kopijos, kurią saugo jį vykdanti platforma („Docker“, „Coolify“), ir vėl jį paleiskite.",
+      "Jei reikia grįžti į ankstesnę būseną, sustabdykite „Novogent“, atkurkite duomenų aplanką iš savo kopijos ir vėl jį paleiskite.",
     off: {
       title: "Kopijuokite darbo erdvę pagal tvarkaraštį",
       body: "Kiekviena kopija užšifruojama atkūrimo raktu, kurį turite tik jūs. Be rakto kopijos neatvers niekas, net „Novogent“.",
@@ -212,6 +217,8 @@ export const settings: Translated = {
       off: "Atsarginės kopijos dar neturi atkūrimo rakto.",
       notInstalled: "Šis serveris atsarginių kopijų nekuria.",
       busy: "Šiuo metu kuriama kita kopija arba vyksta atkūrimas. Bandykite, kai baigsis.",
+      changed:
+        "Kol buvo kuriama atsarginė kopija, Botai dirbo, todėl kopija neišsaugota. Bandykite dar kartą, kai jie baigs.",
       hermes:
         "„Hermes“ nepavyko sukurti savo kopijos. Patikrinkite, ar jis veikia, ir bandykite dar kartą.",
       database: "Nepavyko nuskaityti „Novogent“ įrašų.",
@@ -222,6 +229,18 @@ export const settings: Translated = {
     missingMemory:
       "Paskutinėje kopijoje nėra atminties duomenų bazės, nes neveikė atminties paslauga. Jos būseną rasite puslapyje Nustatymai > Atmintis.",
     missingHermesFiles: "Kelių failų „Hermes“ į paskutinę kopiją neįtraukė, visa kita joje yra.",
+    missingMemoryElsewhere:
+      "Atmintis veikia kaip atskira paslauga, kurios „Novogent“ iš čia nukopijuoti negali, todėl jos duomenų bazės kopijoje nėra. Sukurkite jos atsarginę kopiją ten, kur ji veikia. Atkūrimas jos nepaliečia.",
+    sameVolume:
+      "„Novogent“ veikia konteineryje, ir šios kopijos yra tame pačiame tome kaip darbo erdvė. Jei tas tomas dings, dings ir jos. Žemiau nustatykite kopijavimą į S3 saugyklą arba atsisiųskite kopiją ir laikykite ją kitur.",
+    leftOut: {
+      title: "Ko nėra atsarginėje kopijoje",
+      signIns:
+        "Svetainės, prie kurių Botai prisijungę savo naršyklėje. Po atkūrimo prisijunkite iš naujo.",
+      downloads:
+        "Tai, ką Botų įrankiai gali atsisiųsti iš naujo, pvz., vietiniai modeliai, programos ir podėliai. Pirmą kartą po atkūrimo tai trunka ilgiau.",
+      memory: "Atminties paslaugos, kurios „Novogent“ pats nepaleidžia, duomenų bazė.",
+    },
     folderFailed: "Nepavyko įrašyti paskutinės kopijos į aplanką.",
     s3Failed: "Nepavyko įkelti paskutinės kopijos į saugyklą.",
     kept: {
@@ -315,6 +334,8 @@ export const settings: Translated = {
         "Kiekviename susietame kompiuteryje atidarykite „Novogent“ darbalaukio programą. Naudokite to kompiuterio archyvą iš atkurtos kopijos ir naują susiejimo kodą iš darbo erdvės.",
       start: "Atkurti iš kopijos",
       startHint: "Iš serverio, aplanko, saugyklos arba failo šiame įrenginyje",
+      container:
+        "„Novogent“ čia veikia konteineryje. Atkūrimas sustabdo konteinerį ir įdiegia kopiją, kai jis vėl pasileidžia. „Docker“ ir „Coolify“ jį paleidžia patys, nebent paleidimo iš naujo taisyklė išjungta. Tada paleiskite patys.",
       noService: {
         title: "Šis serveris negali pats pasileisti iš naujo",
         body: "Atkurdamas kopiją „Novogent“ sustoja, o čia nėra paslaugos, kuri jį vėl paleistų. Serverio kompiuteryje įvykdykite novogent restore su kopijos failu.",
@@ -346,7 +367,7 @@ export const settings: Translated = {
         "„Novogent“ vėl veikia su paskyromis iš kopijos. Prisijunkite prie bet kurios iš jų su tuometiniais duomenimis ir pamatysite, kaip baigėsi atkūrimas.",
       signInAction: "Prisijungti",
       notBack:
-        "„Novogent“ dar neveikia. Po kelių minučių įkelkite šį puslapį iš naujo. Jei nepadės, paleiskite „Novogent“ serverio kompiuteryje.",
+        "„Novogent“ dar neveikia. Po kelių minučių įkelkite šį puslapį iš naujo. Jei nepasirodys, serverio kompiuteryje paleiskite „Novogent“ arba konteinerį, kuriame jis veikia.",
       problems: {
         notInstalled: "Šiame serveryje nėra diegimo, kurį būtų galima atkurti.",
         noService:
@@ -358,6 +379,10 @@ export const settings: Translated = {
           "Nepavyko atsisiųsti kopijos iš saugyklos. Patikrinkite nustatymus dalyje „Kopijuoti į S3 saugyklą“ ir bandykite dar kartą.",
         wrongKey: "Šis atkūrimo raktas kopijos neatveria.",
         notABackup: "„Novogent“ nepavyko patikrinti šios kopijos. Pasirinkite kitą pilną kopiją.",
+        otherVersion:
+          "Šią kopiją sukūrė kita „Novogent“ ar „Hermes“ versija, todėl niekas nepakeista. Atkurkite ją su ją sukūrusia versija, o tada atnaujinkite.",
+        otherAccess:
+          "Po šios kopijos sukūrimo čia pasikeitė paskyros ar leidimai arba kopija yra iš kitos darbo erdvės, todėl niekas nepakeista. Atkurkite ją į naują, tuščią „Novogent“, kol ten niekas nesusikūrė paskyros.",
         undoPoint:
           "Nepavyko pirmiausia nukopijuoti dabartinių duomenų, todėl niekas nebuvo atkurta.",
         hermesRefused: "„Hermes“ kopijos nepriėmė ir nieko neatkūrė. „Novogent“ liko toks pat.",
@@ -403,7 +428,7 @@ export const settings: Translated = {
     moving: {
       title: "Perkėlimas į kitą kompiuterį",
       steps:
-        "Sukurkite pilną kopiją ir išjunkite senąjį serverį, kad Botai veiktų tik vienoje vietoje. Įdiekite „Novogent“ naujame kompiuteryje. Atidarykite puslapį Nustatymai > Atsarginės kopijos ir įkelkite failą arba pasirinkite jo aplanką ar saugyklą. Atkurkite naudodami savo atkūrimo raktą.",
+        "Sukurkite pilną kopiją ir išjunkite senąjį serverį, kad Botai veiktų tik vienoje vietoje. Naujame kompiuteryje įdiekite tą pačią „Novogent“ versiją. Kol ten niekas nesusikūrė paskyros, paleiskite novogent restore su kopijos failu ir savo atkūrimo raktu.",
     },
   },
   remoteAccess: {
@@ -575,6 +600,44 @@ export const settings: Translated = {
       low: "Mažas",
       unknown: "Neįvertintas",
     },
+  },
+  problems: {
+    what: {
+      value: "Nustatymas „{{setting}}“ turi reikšmę, kurios „Hermes“ negali naudoti: {{now}}.",
+      hidden: "Nustatymas „{{setting}}“ turi reikšmę, kurios „Hermes“ negali naudoti.",
+      timezone:
+        "Šio Boto laiko juostos „{{now}}“ nėra, todėl jo laikrodis ir rutinos naudoja serverio laiką.",
+      list: "Nustatyme „{{setting}}“ sąrašas įrašytas kaip paprastas tekstas, todėl „Hermes“ jo nepaiso: {{now}}",
+      misplaced: "Nustatymas „{{setting}}“ yra ten, kur „Hermes“ jo neskaito.",
+      twice: "Nustatymas „{{setting}}“ įrašytas du kartus, o „Hermes“ skaito tik vieną.",
+      differs:
+        "Nustatymas „{{setting}}“ turi dvi skirtingas reikšmes: {{next}}, kurią naudoja šio Boto modelis, ir {{now}}, kurios „Hermes“ neskaito.",
+      servers: "Modelių serverių, kuriuos šis Botas gali naudoti, sąraše yra klaida.",
+      backup:
+        "Šio Boto atsarginis modelis nustatytas neteisingai, todėl jis gali neįsijungti, kai pagrindinis modelis neveikia.",
+      unreadable: "Šio Boto nustatymų perskaityti nepavyksta, todėl jis gali neatsakyti.",
+      other: "Kažkas šio Boto nustatymuose netvarkoje.",
+    },
+    repair: {
+      usual: "„Taisyti“ grąžina pačią „Hermes“ reikšmę: {{next}}.",
+      cleared: "„Taisyti“ pašalina šią reikšmę, ir „Hermes“ toliau veikia be jos.",
+      timezone: "„Taisyti“ ją pašalina, ir Botas lieka serverio laiko juostoje.",
+      list: "„Taisyti“ tekstą paverčia jame esančiu sąrašu, ir nuo tada jis galioja: {{next}}",
+      twice: "„Taisyti“ pašalina tą, kurios „Hermes“ neskaito. Niekas kita nesikeičia.",
+    },
+    fix: "Taisyti",
+    fixFor: "Taisyti šį Boto {{name}} nustatymą",
+    fixed: "Boto {{name}} nustatymas pataisytas",
+    stays: "„Hermes“ vis dar randa šią bėdą Boto {{name}} nustatymuose",
+    fixFailed: "Pataisyti nepavyko. Bandykite dar kartą.",
+    undoFailed: "Senos reikšmės grąžinti nepavyko. Bandykite dar kartą.",
+    ask: "Tegul pataiso Botas",
+    askFor: "Tegul šį Boto {{name}} nustatymą pataiso Botas",
+    mainOut:
+      "Jūsų pagrindinio Boto {{bot}} dabar paklausti negalima. Pataisykite serverio ryšį su „Hermes“ ir bandykite dar kartą.",
+    details: "Išsamiau",
+    message:
+      "„Hermes“ randa bėdą Boto {{name}} nustatymuose. Pataisyk ją: pirma peržiūrėk nustatymą, pakeisk jį nustatymų veiksmu, kad galėčiau anuliuoti, tada patikrink, ar bėdos nebėra. Jei keisti negali arba dvi reikšmės skiriasi ir negali pasakyti, kuri teisinga, nieko nekeisk ir paprastais žodžiais pasakyk, ką man daryti. Štai ką sako „Hermes“:",
   },
   logs: {
     title: "Žurnalai",
@@ -780,13 +843,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Šis „Novogent“ veikia iš „Docker“ atvaizdo. Kad gautumėte naujas versijas, atnaujinkite atvaizdą ten, kur jį laikote.",
+        "Šis „Novogent“ veikia iš „Docker“ atvaizdo. Prieš atnaujindami sukurkite atsarginę kopiją ir atsisiųskite ją arba nukopijuokite į S3 saugyklą. Tada atnaujinkite atvaizdą ten, kur jį laikote.",
       noService:
         "Šis serveris neveikia kaip foninė paslauga, todėl pats iš naujo pasileisti negali. Kad gautumėte naujas versijas, serveryje įvykdykite novogent update.",
       development: "Tai kūrimo kopija. Naujas versijas ji gauna kartu su kodu.",
       workspace:
         "Visų šio serverio darbo erdvių naujiniais rūpinasi pirmoji. Juos rasite jos nustatymuose.",
     },
+    backUpFirst: "Eiti į atsargines kopijas",
     notes: "Kas keičiasi",
     install: "Įdiegti dabar",
     postpone: "Atidėti dienai",
@@ -826,7 +890,7 @@ export const settings: Translated = {
           "Tą patį „Hermes“ naudoja ir kitas šio kompiuterio „Novogent“, todėl automatiškai nediegiama. Pasirinkite tinkamą laiką ir įdiekite puslapyje Nustatymai > Serveris.",
         off: "Automatinis diegimas išjungtas. Įdiekite puslapyje Nustatymai > Serveris.",
         container:
-          "Šis „Novogent“ veikia iš „Docker“ atvaizdo. Atnaujinkite atvaizdą ten, kur jį laikote.",
+          "Šis „Novogent“ veikia iš „Docker“ atvaizdo. Pirma sukurkite atsarginę kopiją (Nustatymai, Atsarginės kopijos) ir ją atsisiųskite. Tada atnaujinkite atvaizdą ten, kur jį laikote.",
         noService: "Kad įdiegtumėte, serveryje įvykdykite novogent update.",
       },
       doneTitle: "„Novogent {{version}}“ įdiegtas",
@@ -920,6 +984,62 @@ export const settings: Translated = {
     done: "Supratau",
     open: "Atidaryti",
     notes: {
+      quietTopics: {
+        title: "Tylios temos pačios pasitraukia",
+        body: "Tema, kurioje 30 dienų niekas nerašė, keliauja į archyvą. Prisegtos ir turinčios atvirų darbų lieka. Parašykite archyvuotoje, ir ji grįš.",
+      },
+      botMail: {
+        title: "Persiųskite laiškus Botui",
+        body: "Savininkas Boto puslapyje prijungia prie jo pašto dėžutę. Tada persiųskite jam tai, su kuo jis turi dirbti. Kartą patvirtinkite adresus, iš kurių rašote.",
+      },
+      meetingNotes: {
+        title: "Tegul Botas užsirašinėja skambutyje",
+        body: "Iš Boto puslapio nusiųskite jį į „Google Meet“ skambutį. Po to skaitykite santrauką bei sprendimus ir įtraukite užduotis į lentą.",
+      },
+      fileVersions: {
+        title: "Grįžkite prie ankstesnio failo",
+        body: "Kai Botas perduoda failą iš naujo, ankstesnės versijos lieka. Atidarykite failą, kad jas palygintumėte ar kurią grąžintumėte.",
+      },
+      mailStyle: {
+        title: "Botai gali rašyti laiškus kaip jūs",
+        body: "Pasirinkite savo išsiųstus laiškus, ir jūsų Botai išmoks, kaip sveikinatės, atsakote ir baigiate. Ką iš to pasilikti, sprendžiate jūs.",
+      },
+      nameThings: {
+        title: "Nurodykite temą, užduotį ar failą su @",
+        body: "Boto pokalbyje įveskite @ ir pasirinkite, ką turite omenyje. Tada Botas perskaito būtent tai.",
+      },
+      decideAlone: {
+        title: "Pasirinkite, kiek Botai sprendžia patys",
+        body: "Visai įmonei, komandai ar vienam Botui nustatykite lygį „Tariantis“, „Įprastas“ arba „Savarankiškas“. Tariančio Boto žinutės išorės žmonėms laukia jūsų kaip juodraščiai.",
+      },
+      sendsOutside: {
+        title: "Botai dabar siunčia išorės žmonėms",
+        body: "Kai už darbo stovi kas nors iš įmonės, Boto žinutė išsiunčiama ir įrašoma skiltyje „Sprendimai“. Darbas, kurį pradėjo žinutė iš išorės, vis tiek laukia kaip juodraštis. Savininkas skiltyje „Veiklos politika“ gali sulaikyti visas žinutes.",
+      },
+      peopleRights: {
+        title: "Duokite žmonėms būtent tai, ko reikia",
+        body: "Savininkai pasiekia kiekvieną Botą, bet ne kitų žmonių asmeninius pokalbius. Nariui atskirai galima leisti kurti Botus, naudotis darbo aplanku, nustatyti biudžetus ar kviesti žmones.",
+      },
+      freshData: {
+        title: "Pasenę duomenys nebelieka nepastebėti",
+        body: "Surašykite duomenis, kuriais remiasi jūsų įmonė, juos tvarkantį Botą ir kiek jie gali pasenti. Kai jie per daug pasensta, tam Botui skiriama užduotis juos atnaujinti.",
+      },
+      routineChecked: {
+        title: "Botas gali tikrinti rutinos rezultatus",
+        body: "Pasirinkite Botą, kuris skaito kiekvieną rutinos rezultatą ir prašo pataisyti. Po dviejų pataisymų sprendžia žmogus. Nepavykusi rutina perduodama aukštesniam Botui.",
+      },
+      signInCode: {
+        title: "Kodas po slaptažodžio",
+        body: "Skiltyje „Prisijungimas ir saugumas“ pridėkite autentifikavimo programėlę. Jungiantis slaptažodžiu bus paprašyta ir jos kodo.",
+      },
+      ownLayout: {
+        title: "Susitvarkykite pokalbį savaip",
+        body: "Paslėpkite abi šonines juostas, prisekite pokalbius sąrašo viršuje ir pasirinkite, kokio pločio bus žinutės. Kiti jūsų įrenginiai tai perima.",
+      },
+      menuBarPanel: {
+        title: "Jūsų Botai „Mac“ meniu juostoje",
+        body: "Darbalaukio programos piktograma meniu juostoje atveria skydelį su jūsų darbo erdvėmis, jų Botais ir greituoju pokalbiu.",
+      },
       makingBot: {
         title: "Stebėkite, kaip ruošiamas naujas Botas",
         body: "Kol „Hermes“ nustato naują Botą, jo puslapyje matyti kiekvienas baigtas žingsnis. Puslapį galite palikti, Botas vis tiek bus sukurtas.",

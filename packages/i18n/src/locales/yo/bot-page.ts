@@ -16,6 +16,12 @@ export const botPage: Translated = {
     chart: "Àtẹ̀jíṣẹ́ tí o kọ sí {{name}} lójoojúmọ́ ní ọ̀sẹ̀ yìí. Ọjọ́ tó pọ̀ jù: {{day}}, {{count}}.",
     mostUsed: "Èyí tó lò jù",
   },
+  firstTime: {
+    line_other: "{{accepted}} nínú iṣẹ́ {{count}} ló gba ìfọwọ́sí lẹ́ẹ̀kan ṣoṣo ní oṣù yìí",
+    unchecked_other: "Kò sí ẹni tó yẹ {{count}} mìíràn wò, nítorí náà kò sí nínú iye yìí.",
+    returned: "Iṣẹ́ tó padà wá",
+    unseen_other: "{{count}} mìíràn tí o kò lè ṣí náà padà wá.",
+  },
   kinds: {
     web: "Ayélujára",
     browser: "Aṣàwákiri",
@@ -37,6 +43,37 @@ export const botPage: Translated = {
     title: "Ìrísí àti ìwà",
     save: "Fi àyípadà pamọ́",
     discard: "Dà á nù",
+  },
+  initiative: {
+    title: "Ohun tó ń mẹ́nu kàn",
+    advice: "Ìgbà tó máa ń sọ̀rọ̀ fúnra rẹ̀",
+    inherit: "Bíi ti ibi iṣẹ́ ({{level}})",
+    askedHint:
+      "Kì í fi ìmọ̀ràn kún un, kì í sì í gbé ohun tó yẹ ní títẹ̀lé dìde àyàfi tí ẹnì kan bá béèrè.",
+    mattersHint: "Ó máa ń mẹ́nu kan nǹkan lẹ́ẹ̀kan, tí ó bá máa yí àbájáde padà.",
+    alwaysHint: "Ó máa ń mẹ́nu kan nǹkan nígbàkígbà tó bá rí ọ̀nà tó sàn jù.",
+    wishes: "Ohun tó yẹ kó gbé dìde àti ohun tó yẹ kó fi sílẹ̀",
+    wishesHint: "{{name}} máa tẹ̀lé ọ̀rọ̀ rẹ ṣáájú àṣàyàn tó wà lókè.",
+    examplesLabel: "Ìlà tí o lè fi bẹ̀rẹ̀",
+    examples: {
+      raise: "Gbé dìde: owó tó yẹ ní sísan ní ọ̀sẹ̀ yìí àti àwọn oníbàárà tó ń dúró de ìdáhùn",
+      leaveOut: "Fi sílẹ̀: ìwé owó tó kéré sí 100",
+      often: "Iye ìgbà: ìgbà 2 lọ́sẹ̀ ló pọ̀ jù",
+      tone: "Ohùn: gbólóhùn kúkúrú kan, láìsí ìyìn",
+    },
+    learned: "Ohun tó ti kọ́",
+    learnedHint: "{{name}} kọ èyí láti inú bí o ṣe díwọ̀n káàdì rẹ̀. O lè tún un ṣe tàbí pa á rẹ́.",
+    learnedNone:
+      "Kò tíì sí nǹkan. {{name}} máa kọ àkópọ̀ kúkúrú síbí tí àwọn èèyàn bá ti díwọ̀n mélòó kan nínú káàdì rẹ̀.",
+    always:
+      "Kò sí ọ̀kankan nínú ìwọ̀nyí tó ń dènà àṣìṣe, ewu, ọjọ́ gbèdéke tó ń bọ̀ tàbí ìbéèrè tó dá iṣẹ́ {{name}} dúró.",
+    onlyMe: "Ṣé ìwọ nìkan ni nǹkan kan wà fún?",
+    ownRules: "Kọ òfin iṣẹ́ tìrẹ",
+    save: "Fi pamọ́",
+    clear: "Pa á rẹ́",
+    cleared: "Ó ti parẹ́.",
+    failed: "Èyí kò ṣeé fi pamọ́. Tún gbìyànjú.",
+    loadError: "Ohun tó ń mẹ́nu kàn kò ṣeé ṣí. Tún gbìyànjú.",
   },
   manage: {
     title: "Ìṣàkóso",

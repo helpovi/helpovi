@@ -2,6 +2,20 @@
   "title": "Mipango",
   "promise": "Hugeuza wiki yenye shughuli nyingi kuwa mpango",
   "purpose": "Mipango, ratiba na mambo ya kufanya",
+  "starters": {
+    "week": {
+      "label": "Panga wiki yangu",
+      "message": "Panga wiki yangu kutokana na nitakayokuambia, pamoja na wakati wa kila jambo na nafasi ya yatakayojitokeza. Ninachopaswa kufanya, na kufikia lini:"
+    },
+    "steps": {
+      "label": "Gawa kazi kubwa kwa hatua",
+      "message": "Gawa kazi hii kwa hatua ninazoweza kuzimaliza ndani ya siku moja au chini ya hapo, kwa mfuatano, kila moja na tarehe yake. Kazi na inapaswa kukamilika lini:"
+    },
+    "calendar": {
+      "label": "Angalia kalenda yangu",
+      "message": "Soma kalenda yangu ya siku saba zijazo. Niambie nini kinagongana, nijiandae kwa nini na wapi nina muda wa kufanya kazi. Usibadilishe chochote wala kutuma chochote."
+    }
+  },
   "keeps": {
     "week": "Mpango wa wiki, kwenye plans/"
   },

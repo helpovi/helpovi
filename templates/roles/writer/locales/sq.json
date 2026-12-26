@@ -2,8 +2,22 @@
   "title": "Shkrim",
   "promise": "I kthen idetë e papërpunuara në fjalë të qarta",
   "purpose": "Shkrim dhe redaktim",
+  "starters": {
+    "draft": {
+      "label": "Shkruaj një draft të parë",
+      "message": "Shkruaj një draft të parë nga këto shënime. Kush e lexon, sa i gjatë duhet të jetë, dhe shënimet:"
+    },
+    "edit": {
+      "label": "Bëje një tekst më të qartë",
+      "message": "Bëje këtë tekst më të qartë dhe më të shkurtër pa ndryshuar çfarë thotë, pastaj rendit çfarë ndryshove:"
+    },
+    "titles": {
+      "label": "Më jep dhjetë tituj",
+      "message": "Më jep dhjetë tituj për këtë, nga i thjeshti te më i guximshmi, dhe thuaj cilin do të përdorje:"
+    }
+  },
   "keeps": {
-    "voice": "Stili i të shkruarit i kompanisë dhe tekstet e saj, te writing/"
+    "voice": "Stili i të shkruarit i kompanisë te company/brand.md, dhe tekstet e saj te writing/"
   },
   "firstTask": "Përshkruaj stilin tonë nga tekstet që kemi shkruar"
 }

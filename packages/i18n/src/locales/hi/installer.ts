@@ -112,6 +112,8 @@ export const installer: Translated = {
     root: "root के तौर पर चल रहा है। बॉट के लिए सामान्य यूज़र अकाउंट ज़्यादा सुरक्षित है।",
     tools: "मिले: {{tools}}",
     hermesNone: "इस कंप्यूटर पर Hermes नहीं है",
+    hermesWsl:
+      "इस कंप्यूटर के Linux (WSL) के अंदर एक Hermes इंस्टॉल है: {{path}}। Novogent को Windows पर ही इंस्टॉल Hermes चाहिए। उसके एजेंट लाने के लिए Linux में hermes backup चलाएँ, और Windows पर Hermes इंस्टॉल होने के बाद वहाँ बनी फ़ाइल के साथ hermes import चलाएँ।",
     hermesBroken: "नहीं चल रहा: {{error}}",
     hermesMethod: "{{method}} से {{dir}} में इंस्टॉल किया गया",
     hermesOld: "पुराना है; Novogent के लिए Hermes {{min}} या उससे नया वर्शन चाहिए",
@@ -141,6 +143,12 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}}, {{min}} से पुराना है। क्या किया जाए?",
     update: "इसी Hermes को अपडेट करें",
     install: "आधिकारिक इंस्टॉलर से नया Hermes इंस्टॉल करें",
+    folder: "यह किसी और फ़ोल्डर में है",
+    folderQuestion: "आपका Hermes किस फ़ोल्डर में है?",
+    folderEmpty: "इस फ़ोल्डर में कोई Hermes नहीं है। वह फ़ोल्डर चुनें जिसमें Hermes की config.yaml हो।",
+    folderTaken: "यह फ़ोल्डर इसी कंप्यूटर पर इंस्टॉल Novogent का है। दूसरा फ़ोल्डर चुनें।",
+    folderNoProgram:
+      "इस फ़ोल्डर में Hermes के एजेंट हैं, पर उन्हें चलाने वाला प्रोग्राम नहीं। दूसरा फ़ोल्डर चुनें। इन एजेंट को रखने के लिए रद्द करें, फिर से शुरू करें, नया Hermes इंस्टॉल करें, और जब पूछा जाए कि बॉट कहाँ रहें, तो यही फ़ोल्डर बताएँ।",
     stop: "यहीं रुकें",
     stopHint: "Hermes खुद इंस्टॉल करें, फिर इसे दोबारा चलाएँ",
     missingQuestion: "इस कंप्यूटर पर ऐसा Hermes नहीं है जिसे Novogent इस्तेमाल कर सके। अभी इंस्टॉल करें?",
@@ -155,6 +163,11 @@ export const installer: Translated = {
     updateFailed: "Hermes का अपडेट कोड {{code}} के साथ रुक गया।",
     installing: "Hermes का इंस्टॉलर चल रहा है ({{url}})",
     installFailed: "Hermes का इंस्टॉलर कोड {{code}} के साथ रुक गया।",
+    installerChanged:
+      "Hermes के इंस्टॉलर का डाउनलोड वह नहीं है जो Novogent को चाहिए ({{url}})। कुछ भी नहीं चला।",
+    installerUnreachable:
+      "Hermes का इंस्टॉलर डाउनलोड नहीं हो पाया ({{url}})। कुछ भी नहीं चला। इस कंप्यूटर का इंटरनेट कनेक्शन देखें।",
+    retry: "फिर से कोशिश करें",
     installed: "Hermes इंस्टॉल हो गया",
     notSettled:
       "इंस्टॉल और अपडेट करने के बाद भी ऐसा Hermes नहीं मिला जिसे Novogent इस्तेमाल कर सके। novogent doctor चलाकर देखें।",
@@ -172,6 +185,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}; इसका {{count}} एजेंट बॉट बन जाएगा",
     existingHint_other: "{{path}}; इसके {{count}} एजेंट बॉट बन जाएँगे",
     existingNew: "{{path}}, अभी बनाया जाएगा",
+    folder: "किसी और फ़ोल्डर के Hermes में",
     sharedGateway: "आपके Hermes का गेटवे चल रहा है; Novogent भी उसी का इस्तेमाल करेगा।",
   },
   workspace: {
@@ -512,6 +526,7 @@ export const installer: Translated = {
       off: "बैकअप की रिकवरी कुंजी अभी नहीं बनी है।",
       notInstalled: "Novogent यहाँ इंस्टॉल नहीं है।",
       busy: "कोई दूसरा बैकअप या रीस्टोर चल रहा है।",
+      changed: "बैकअप बनते समय बॉट काम कर रहे थे। उनका काम पूरा होने पर फिर से कोशिश करें।",
       hermes: "Hermes अपना बैकअप नहीं ले पाया।",
       database: "Novogent का डेटाबेस पढ़ा नहीं जा सका।",
       archive: "बैकअप फ़ाइल नहीं बन पाई। डिस्क की खाली जगह जाँचें।",
@@ -521,6 +536,10 @@ export const installer: Translated = {
       "इस बैकअप में एक या ज़्यादा Hermes इंस्टॉलेशन का डेटा नहीं है। सेटिंग > सर्वर में उनके कनेक्शन जाँचें और फिर से बैकअप लें।",
     missingMemory: "इस बैकअप में मेमोरी का डेटाबेस नहीं है: उसका Honcho नहीं चल रहा था।",
     missingHermesFiles: "Hermes ने अपने हिस्से की कुछ फ़ाइलें छोड़ दीं; बाकी सब बैकअप में है।",
+    missingMemoryElsewhere:
+      "मेमोरी का डेटाबेस इस बैकअप में नहीं है: उसकी सेवा Novogent से अलग चलती है। जहाँ वह चलती है, वहीं उसका बैकअप लें।",
+    otherUser:
+      "यह कमांड उसी यूज़र से चलनी चाहिए जिससे Novogent चलता है, वरना यह ऐसी फ़ाइलें छोड़ती है जिन्हें Novogent पढ़ नहीं सकता। कंटेनर में docker exec या docker compose exec के ठीक बाद --user hermes जोड़ें।",
     folderFailed: "बैकअप फ़ोल्डर में कॉपी नहीं हो पाई।",
     s3Failed: "स्टोरेज पर अपलोड नहीं हो पाया।",
   },
@@ -534,6 +553,13 @@ export const installer: Translated = {
     opened: "बैकअप खुल गया, तारीख: {{date}}",
     wrongKey: "इस रिकवरी कुंजी से यह बैकअप नहीं खुलता।",
     notABackup: "यह Novogent की बैकअप फ़ाइल नहीं है या खराब हो गई है।",
+    otherVersion:
+      "यह बैकअप Novogent या Hermes के किसी और वर्शन ने बनाया था, इसलिए कुछ नहीं बदला गया। इसे उसी वर्शन से रीस्टोर करें जिसने बनाया था, और अपडेट उसके बाद करें।",
+    otherAccess:
+      "इस Novogent में पहले से अकाउंट हैं, जो बैकअप वालों से अलग हैं, इसलिए कुछ नहीं बदला गया। बैकअप को किसी नए, खाली Novogent में रीस्टोर करें, इससे पहले कि वहाँ कोई अकाउंट बनाए।",
+    nextStart:
+      "बैकअप जाँच लिया गया है और तैयार है। Novogent अब रुकता है और कंटेनर के दोबारा शुरू होने पर इसे जगह पर रखता है। अगर कंटेनर एक मिनट में खुद शुरू न हो, तो उसे शुरू करें। रीस्टोर पूरा होने की बात उसके लॉग में लिखी होती है।",
+    nextStartUndo: "बाद में इसे पलटने के लिए {{file}} को उसी रिकवरी कुंजी से रीस्टोर करें।",
     summaryTitle: "बैकअप में क्या है",
     summary: "तारीख: {{date}}। Novogent {{novogent}} और Hermes {{hermes}} से बनाया गया।",
     summaryMemory: "इसमें मेमोरी का डेटाबेस है।",
@@ -561,6 +587,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "यह वर्शन वर्कस्पेस के बॉट की ID नहीं पढ़ सकता। पिछले वर्शन को उसके अपने डेटाबेस और वर्कस्पेस फ़ोल्डर के साथ रीस्टोर करें।",
+    newerData:
+      "कुछ नहीं बदला गया। अभी चल रहे वर्शन ने डेटाबेस बदल दिया है, इसलिए पिछला वर्शन उसे नहीं खोल सकता।",
+    savedData:
+      "उस अपडेट से पहले का डेटाबेस {{saved}} पर है। उस पर लौटने के लिए novogent stop चलाएँ, {{file}} और उसके साथ की -wal, -shm और -journal से खत्म होने वाली फ़ाइलें किसी दूसरे फ़ोल्डर में ले जाएँ, सेव किए डेटाबेस को {{file}} पर कॉपी करें, और novogent rollback फिर से चलाएँ। अपडेट के बाद Novogent में जो दर्ज हुआ, वह तब नहीं रहेगा।",
     none: "वापस जाने के लिए कोई पिछला वर्शन नहीं है।",
     done: "अब फिर से {{folder}} चल रहा है।",
   },

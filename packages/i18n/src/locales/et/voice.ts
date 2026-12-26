@@ -29,6 +29,7 @@ export const voice: Translated = {
   dictate: "Räägi kirjutamise asemel",
   dictation: {
     listening: "Kuulamine…",
+    allowMic: "Alustamiseks luba brauseris mikrofon.",
     working: "Tekstiks muutmine…",
     done: "Valmis, muuda tekstiks",
     cancel: "Loobu",
@@ -44,6 +45,11 @@ export const voice: Translated = {
   },
   readAloud: "Loe ette",
   stopReading: "Lõpeta ettelugemine",
+  replies: {
+    read: "Loe vastused ette",
+    costs: "See hääl maksab iga ette loetud vastuse eest.",
+    mayCost: "See hääl võib iga vastuse eest maksta.",
+  },
   listen: "Kuula",
   listenTo: "Kuula: {{name}}",
   problems: {

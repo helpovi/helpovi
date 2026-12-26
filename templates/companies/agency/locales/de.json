@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Suchmaschinen",
+      "starters": {
+        "audit": {
+          "label": "Seite für die Suche prüfen",
+          "message": "Prüfe diese Seite so, wie eine Suchmaschine und ein Leser sie sehen, und liste die fünf Änderungen auf, die am meisten bringen, die beste zuerst. Die Adresse:"
+        },
+        "words": {
+          "label": "Herausfinden, was gesucht wird",
+          "message": "Finde heraus, was Menschen zu diesem Thema suchen, ordne es nach ihrem Ziel und sag, welche Seiten wir zuerst schreiben sollten:"
+        },
+        "changes": {
+          "label": "Was hat sich diesen Monat bewegt?",
+          "message": "Zeig, welche Seiten diesen Monat Besuche aus der Suche gewonnen und verloren haben, warum du das denkst und was bei jeder zu tun ist."
+        }
+      },
       "when": "Sobald drei Kunden für SEO bezahlen",
       "keeps": {
         "rankings": "Suchpositionen, technisches SEO und Weiterleitungen aller Kunden"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Artikel, Seiten und E-Mails",
+      "starters": {
+        "article": {
+          "label": "Artikel entwerfen",
+          "message": "Entwirf einen Artikel für diesen Kunden. Das Thema, wer ihn liest und was die Leser danach tun sollen:"
+        },
+        "email": {
+          "label": "Newsletter schreiben",
+          "message": "Schreib aus diesen Neuigkeiten einen Newsletter mit drei Betreffzeilen zur Auswahl:"
+        },
+        "calendar": {
+          "label": "Einen Monat Inhalte planen",
+          "message": "Plane einen Monat Inhalte für diesen Kunden: was wann wo erscheint und warum. Der Kunde und was er erreichen will:"
+        }
+      },
       "when": "Sobald Kunden mehr als zehn Texte im Monat zugesagt sind",
       "keeps": {
         "calendar": "Briefings, Entwürfe und der Redaktionsplan"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Werbekampagnen",
+      "starters": {
+        "campaign": {
+          "label": "Werbekampagne planen",
+          "message": "Plane eine Werbekampagne mit Zielgruppen, Budgetverteilung und der Zahl, die zeigt, dass sie wirkt. Der Kunde, das Angebot und das Budget:"
+        },
+        "texts": {
+          "label": "Anzeigentexte schreiben",
+          "message": "Schreib fünf Anzeigentexte für dieses Angebot, jeden mit einem anderen Grund zum Klicken, und halte die Grenzen der Plattform ein. Das Angebot und die Plattform:"
+        },
+        "spend": {
+          "label": "Wo wird Geld verschwendet?",
+          "message": "Geh die laufenden Kampagnen durch, zeig, wo das Geld nichts bringt, und sag, was du stoppen oder verschieben würdest. Ändere noch nichts."
+        }
+      },
       "when": "Sobald mehr als drei Werbekonten laufen oder die Werbeausgaben 10.000 US-Dollar im Monat übersteigen",
       "keeps": {
         "campaigns": "Werbekampagnen: Budgets, Ausgaben und Ertrag"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Social Media",
+      "starters": {
+        "week": {
+          "label": "Eine Woche Beiträge planen",
+          "message": "Plane eine Woche Beiträge für diesen Kunden, je mit Text, Bildinhalt und bester Zeit. Der Kunde und was neu ist:"
+        },
+        "reply": {
+          "label": "Kommentar beantworten",
+          "message": "Schreib zwei Antworten auf diesen Kommentar, eine kurze und eine herzlichere, im Ton des Kunden. Der Kunde und der Kommentar:"
+        },
+        "best": {
+          "label": "Welche Beiträge liefen am besten?",
+          "message": "Sieh dir die Beiträge des letzten Monats an: welche am besten liefen, was sie gemeinsam haben und was wir als Nächstes probieren sollten."
+        }
+      },
       "when": "Sobald für mindestens zwei Kunden täglich Beiträge erscheinen",
       "keeps": {
         "posts": "Social-Media-Beiträge, ihre Freigabe und Antworten an die Community"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Screens und Designsysteme",
+      "starters": {
+        "screen": {
+          "label": "Bildschirm gestalten",
+          "message": "Gestalte diesen Bildschirm. Frag zuerst, was du wissen musst, und zeig dann eine erste Fassung. Wer ihn nutzt und was die Person erledigen muss:"
+        },
+        "review": {
+          "label": "Design prüfen",
+          "message": "Prüfe das angehängte Design: was eine neue Person nicht verstehen würde, was schwer zu bedienen ist und was zuerst geändert werden sollte."
+        },
+        "system": {
+          "label": "Designsystem beginnen",
+          "message": "Lege den Anfang eines Designsystems für diesen Kunden an: Farben, Schrift, Abstände und die ersten Bedienelemente. Die Marke und wofür sie steht:"
+        }
+      },
       "when": "Sobald jedes neue Projekt erst auf ein Design warten muss",
       "keeps": {
         "screens": "Screens, Designsysteme und Design-Abnahmen"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Tests",
+      "starters": {
+        "test": {
+          "label": "Seite oder App testen",
+          "message": "Teste das wie ein Mensch, auf dem Handy und am Computer. Liste auf, was kaputtgeht, mit den Schritten dorthin, das Schlimmste zuerst. Die Adresse:"
+        },
+        "plan": {
+          "label": "Testplan schreiben",
+          "message": "Schreib einen kurzen Testplan für diese Änderung: was kaputtgehen kann, wie man jeden Teil prüft und was wir auslassen dürfen. Die Änderung:"
+        },
+        "ready": {
+          "label": "Kann das raus?",
+          "message": "Geh die offenen Fehler und die letzten Testläufe dieses Projekts durch und sag, ob es raus kann und was sonst dagegen spricht. Das Projekt:"
+        }
+      },
       "when": "Sobald jede Woche etwas veröffentlicht wird oder ein Kunde zweimal im Monat einen Fehler findet, den wir übersehen haben",
       "keeps": {
         "tests": "Testläufe, Prüfungen vor Releases und Fehlerberichte"

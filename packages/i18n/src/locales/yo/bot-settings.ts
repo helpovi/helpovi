@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "Ìyára",
     channels: "Nínú áàpù ìfọ̀rọ̀ránṣẹ́",
   },
+  looks: "Wo ìwé kó tó fi lé ẹnikẹ́ni lọ́wọ́",
+  looksNote:
+    "Ó máa ń wo gbogbo ojú ìwé fáìlì sláìdì, Word àti PDF tó ti parí, á sì tún ohun tó bá rí ṣe. Èyí máa ń pẹ́ díẹ̀ sí i, ó sì máa ń lo módẹ́lì náà púpọ̀ sí i.",
+  looksError: "Èyí kò ṣeé fi pamọ́. Rí i dájú pé Hermes ń ṣiṣẹ́, kí o sì tún gbìyànjú.",
   summaryNote: "Àyípadà níbí máa bẹ̀rẹ̀ láti àtẹ̀jíṣẹ́ tó kàn.",
   helpersNote: "Olùrànlọ́wọ́ jẹ́ àdàkọ Bot náà. Wọ́n máa ń pín iṣẹ́ ńlá ṣe lẹ́ẹ̀kan náà.",
   known: {

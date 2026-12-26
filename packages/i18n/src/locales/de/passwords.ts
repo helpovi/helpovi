@@ -84,6 +84,29 @@ export const passwords: Translated = {
     not_found: "Der Eintrag war schon entfernt.",
     failed: "Das konnte nicht gespeichert werden. Versuch es noch einmal.",
   },
+  signIns: {
+    title: "Angemeldet bei",
+    note: "Die Websites, bei denen {{name}} im Browser angemeldet ist. Hier abzumelden beendet keine Anmeldungen anderswo, und das Konto bleibt. Um auch diese zu beenden, nutze die Einstellungen der Website.",
+    empty:
+      "Noch keine Websites. Eine erscheint hier, wenn {{name}} sich mit gespeicherten Zugangsdaten anmeldet oder wenn du dich auf dem Computer des Bots anmeldest.",
+    loadError: "Wo der Bot angemeldet ist, konnte nicht gelesen werden.",
+    by: {
+      login: "Seit {{day}}, mit gespeicherten Zugangsdaten",
+      person: "Seit {{day}}, durch eine Person am Computer des Bots",
+    },
+    waiting:
+      "Noch nicht abgemeldet. Das passiert, bevor der Bot das nächste Mal eine Seite öffnet.",
+    signOut: "Abmelden",
+    signOutOf: "Von {{site}} abmelden",
+    ask: "Abmelden lässt sich nicht rückgängig machen. Der Bot muss sich neu anmelden, um diese Seite zu nutzen.",
+    along: "Damit verbunden: {{sites}}.",
+    alongMore_one: "Damit verbunden: {{sites}} und {{count}} weitere.",
+    alongMore_other: "Damit verbunden: {{sites}} und {{count}} weitere.",
+    ended: "Von {{site}} abgemeldet.",
+    willEnd:
+      "Von {{site}} noch nicht abgemeldet. Das passiert, bevor der Bot das nächste Mal eine Seite öffnet.",
+    failed: "Abmelden hat nicht geklappt. Versuch es noch einmal.",
+  },
   keys: {
     title: "Schlüssel",
     note: "Hier liegen die Schlüssel, die {{name}} von Verbindungen und Diensten bekommen hat, und die, die du für Befehle hinzufügst. Novogent zeigt nie den Wert eines Schlüssels.",

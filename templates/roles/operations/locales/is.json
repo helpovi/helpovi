@@ -2,6 +2,20 @@
   "title": "Rekstur",
   "promise": "Heldur birgðum og pöntunum á hreyfingu",
   "purpose": "Birgðir, pantanir og birgjar",
+  "starters": {
+    "low": {
+      "label": "Hvað er að klárast?",
+      "message": "Teldu upp það sem er að klárast, hve marga daga hvert endist á þeim hraða sem það selst og hvað á að panta fyrst."
+    },
+    "orders": {
+      "label": "Hvaða pantanir eru seinar?",
+      "message": "Teldu upp opnar pantanir sem eru seinar eða að verða það, hvers vegna og hvað á að segja hverjum viðskiptavini."
+    },
+    "supplier": {
+      "label": "Bera saman birgja",
+      "message": "Berðu þessa birgja saman eftir verði, afhendingartíma og skilmálum og segðu frá hverjum þú myndir panta:"
+    }
+  },
   "keeps": {
     "stock": "Birgðatölur og pöntunarmörk, í records/products",
     "orders": "Pantanir frá kaupum til afhendingar, í records/orders",

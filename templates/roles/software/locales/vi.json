@@ -2,6 +2,20 @@
   "title": "Phần mềm",
   "promise": "Phát triển, kiểm thử và sửa lỗi phần mềm cho bạn",
   "purpose": "Mã nguồn, kiểm thử và phát hành",
+  "starters": {
+    "bug": {
+      "label": "Sửa một lỗi",
+      "message": "Tìm vì sao xảy ra, sửa và cho tôi xem bài kiểm thử chứng minh. Tôi đã làm gì và thấy gì:"
+    },
+    "feature": {
+      "label": "Làm một tính năng nhỏ",
+      "message": "Làm tính năng này. Trước hết nói vài dòng cách bạn sẽ làm và đụng đến đâu. Tôi muốn:"
+    },
+    "review": {
+      "label": "Xem xét một thay đổi",
+      "message": "Xem xét thay đổi này. Nêu gì có thể hỏng, phần nào chưa có kiểm thử và bạn sẽ viết khác đi chỗ nào:"
+    }
+  },
   "keeps": {
     "projects": "Dự án phần mềm và các cột mốc, trong records/projects và records/milestones",
     "code": "Mã nguồn trong projects/ và các bài kiểm thử"

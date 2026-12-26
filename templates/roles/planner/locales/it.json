@@ -2,6 +2,20 @@
   "title": "Pianificazione",
   "promise": "Trasforma una settimana piena in un piano",
   "purpose": "Piani, calendario e cose da fare",
+  "starters": {
+    "week": {
+      "label": "Pianifica la mia settimana",
+      "message": "Pianifica la mia settimana da ciò che ti dico, con un orario per ogni cosa e spazio per gli imprevisti. Cosa devo fare ed entro quando:"
+    },
+    "steps": {
+      "label": "Dividi un lavoro grande in passaggi",
+      "message": "Dividi questo lavoro in passaggi che posso finire in un giorno o meno, in ordine, con una data per ognuno. Il lavoro e quando deve essere finito:"
+    },
+    "calendar": {
+      "label": "Guarda il mio calendario",
+      "message": "Leggi il mio calendario per i prossimi sette giorni. Dimmi cosa si sovrappone, per cosa prepararmi e dove ho tempo per lavorare. Non cambiare e non inviare nulla."
+    }
+  },
   "keeps": {
     "week": "Il piano della settimana, in plans/"
   },

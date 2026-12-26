@@ -60,6 +60,11 @@ export const apps: Translated = {
     title: "Sigogi",
     pick: "Sigogin {{app}}",
     newest: "Sabuwa, {{when}}",
+    newer:
+      "Sabuwar siga ta shirya. Wannan shafin ba ya ajiye komai yanzu, kuma abin da kuka rubuta zai ɓace idan sabuwar ta buɗe. Ku fara kwafa shi idan kuna buƙata.",
+    openNewer: "Buɗe sabuwar siga",
+    changed: "Manhajar {{app}} na da sabuwar siga.",
+    undo: "Warware",
     earlier: "Tsohuwar siga ce. Tana nuna bayanan yau, ba ta canza komai.",
     restore: "Koma wannan sigar",
     showNewest: "Nuna sabuwar siga",
@@ -137,6 +142,7 @@ export const apps: Translated = {
     noBackend: "Babu",
   },
   problems: {
+    loadError: "An kasa loda matsalolin da aka samu a manhajar.",
     title: "Matsalolin da aka samu",
     none: "Ba a sami matsala a wannan sigar ba.",
     error_one: "Shafin ya sami matsala sau ɗaya, {{when}}",

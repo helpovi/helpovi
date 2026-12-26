@@ -20,6 +20,15 @@ export const botPage: Translated = {
       "Mesazhet e tua për {{name}} në çdo ditë të kësaj jave. Dita më e ngarkuar: {{day}}, {{count}}.",
     mostUsed: "Më të përdorurat",
   },
+  firstTime: {
+    line_one: "{{accepted}} nga {{count}} punë u pranua që herën e parë këtë muaj",
+    line_other: "{{accepted}} nga {{count}} punë u pranuan që herën e parë këtë muaj",
+    unchecked_one: "Edhe {{count}} nuk e kontrolloi askush, prandaj nuk numërohet.",
+    unchecked_other: "Edhe {{count}} nuk i kontrolloi askush, prandaj nuk numërohen.",
+    returned: "Punët e kthyera pas",
+    unseen_one: "U kthye pas edhe {{count}} që nuk e hap dot.",
+    unseen_other: "U kthyen pas edhe {{count}} që nuk i hap dot.",
+  },
   kinds: {
     web: "Interneti",
     browser: "Shfletuesi",
@@ -41,6 +50,37 @@ export const botPage: Translated = {
     title: "Dukja dhe sjellja",
     save: "Ruaj ndryshimet",
     discard: "Mos i ruaj",
+  },
+  initiative: {
+    title: "Çfarë ngre vetë",
+    advice: "Kur flet vetë",
+    inherit: "Si hapësira e punës ({{level}})",
+    askedHint: "Nuk jep këshilla dhe nuk ngre çështje për ndjekje, përveç kur e pyet dikush.",
+    mattersHint: "E përmend diçka një herë, kur ajo ndryshon rezultatin.",
+    alwaysHint: "E përmend sa herë që sheh një mënyrë më të mirë.",
+    wishes: "Çfarë të ngrejë dhe çfarë të lërë",
+    wishesHint: "{{name}} i ndjek fjalët e tua para zgjedhjes më sipër.",
+    examplesLabel: "Rreshta për të nisur",
+    examples: {
+      raise: "Ngri: faturat që skadojnë këtë javë dhe klientët që presin përgjigje",
+      leaveOut: "Lër: faturat nën 100",
+      often: "Sa shpesh: e shumta dy herë në javë",
+      tone: "Toni: një fjali e shkurtër, pa lavdërime",
+    },
+    learned: "Çfarë ka mësuar",
+    learnedHint:
+      "{{name}} e shkroi këtë nga mënyra si i vlerësove kartat e veta. Mund ta korrigjosh a ta pastrosh.",
+    learnedNone:
+      "Ende asgjë. {{name}} shkruan këtu një përmbledhje të shkurtër pasi njerëzit të kenë vlerësuar disa karta.",
+    always:
+      "Asgjë nga këto nuk i fsheh gabimet, rreziqet, afatet që vijnë a pyetjet që ndalin punën e Botit {{name}}.",
+    onlyMe: "Ka diçka vetëm për ty?",
+    ownRules: "Shkruaj një rregull pune tëndin",
+    save: "Ruaj",
+    clear: "Pastro",
+    cleared: "U pastrua.",
+    failed: "Kjo nuk u ruajt. Provo përsëri.",
+    loadError: "Nuk u ngarkua se çfarë ngre vetë. Provo përsëri.",
   },
   manage: {
     title: "Menaxhimi",

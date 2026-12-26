@@ -1,9 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Kuhamisha na kukabidhi",
-  intro:
-    "Hamishia eneo hili la kazi kwenye usakinishaji mwingine wa Novogent, au likabidhi kwa mtu mwingine.",
+  title: "Hamisha eneo la kazi",
+  intro: "Hamishia mipangilio na Bot kwenye Novogent nyingine, au uwalete kutoka huko.",
   settings: {
     title: "Mipangilio ya eneo la kazi",
     explain:
@@ -13,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Imeshindwa kuhamishia mipangilio nje. Jaribu tena.",
     import: "Leta mipangilio",
     importing: "Inaleta…",
-    ownerOnly: "Ni mmiliki pekee anayeweza kuleta mipangilio.",
+    ownerOnly:
+      "Ni mmiliki tu anayeweza kuhamishia nje mipangilio na Bot wa eneo hili la kazi au kuwaleta.",
     notSettings: "Hiyo si faili ya mipangilio ya Novogent.",
     tooLong:
       "Sera ya uendeshaji iliyo kwenye faili hiyo ni ndefu mno kuingia kwenye maelekezo ya Bot.",
@@ -49,19 +49,6 @@ export const transfer: Translated = {
     export: "Hamishia nje",
     exportFailed: "Imeshindwa kumhamishia {{name}} nje. Jaribu tena.",
     import: "Leta faili ya Bot",
-  },
-  owner: {
-    title: "Wamiliki",
-    you: "Wewe ni mmoja wa wamiliki wa usakinishaji huu: unaalika watu, unabadilisha sera na bajeti, na unajibu maswali ambayo Bot huwauliza wamiliki.",
-    member:
-      "Wamiliki hualika watu, hubadilisha sera na bajeti, na hujibu maswali ambayo Bot huwauliza.",
-    unknown: "Imeshindwa kupakia wamiliki kwa sasa.",
-    nobody: "Alika mtu kwanza: ni mtu mwenye akaunti pekee anayeweza kuwa mmiliki.",
-    switch: "{{name}} ni mmiliki",
-    last: "Usakinishaji unahitaji angalau mmiliki mmoja.",
-    made: "{{name}} sasa ni mmiliki.",
-    removed: "{{name}} sasa ni mwanachama.",
-    failed: "Imeshindwa kubadilisha hilo. Jaribu tena.",
   },
   webhooks: {
     title: "Webhook za kubadilishiwa siri",

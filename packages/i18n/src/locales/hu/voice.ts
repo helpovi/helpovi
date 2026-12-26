@@ -29,6 +29,7 @@ export const voice: Translated = {
   dictate: "Diktálás gépelés helyett",
   dictation: {
     listening: "Figyel…",
+    allowMic: "Az indításhoz engedélyezd a mikrofont a böngészőben.",
     working: "Átírás szöveggé…",
     done: "Kész, átírás szöveggé",
     cancel: "Mégse",
@@ -44,6 +45,11 @@ export const voice: Translated = {
   },
   readAloud: "Felolvasás",
   stopReading: "Felolvasás leállítása",
+  replies: {
+    read: "Válaszok felolvasása",
+    costs: "Ez a hang minden felolvasott válaszért pénzbe kerül.",
+    mayCost: "Ez a hang lehet, hogy minden felolvasott válaszért pénzbe kerül.",
+  },
   listen: "Meghallgatás",
   listenTo: "{{name}} meghallgatása",
   problems: {

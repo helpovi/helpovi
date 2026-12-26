@@ -81,6 +81,27 @@ export const passwords: Translated = {
     not_found: "Mục này đã được xóa trước đó.",
     failed: "Không lưu được. Hãy thử lại.",
   },
+  signIns: {
+    title: "Đã đăng nhập",
+    note: "Các trang web {{name}} đã đăng nhập trong trình duyệt của mình. Đăng xuất ở đây không kết thúc đăng nhập ở nơi khác, và tài khoản vẫn còn. Để kết thúc cả những phiên đó, dùng cài đặt của trang web.",
+    empty:
+      "Chưa có trang web nào. Trang sẽ hiện ở đây khi {{name}} đăng nhập bằng thông tin đã lưu, hoặc khi bạn đăng nhập giúp Bot trên máy tính của Bot.",
+    loadError: "Không đọc được Bot đã đăng nhập ở đâu.",
+    by: {
+      login: "Từ {{day}}, bằng thông tin đăng nhập đã lưu",
+      person: "Từ {{day}}, do một người trên máy tính của Bot",
+    },
+    waiting: "Chưa đăng xuất. Việc này xảy ra trước khi Bot mở trang tiếp theo.",
+    signOut: "Đăng xuất",
+    signOutOf: "Đăng xuất khỏi {{site}}",
+    ask: "Đăng xuất không hoàn tác được. Bot phải đăng nhập lại để dùng trang này.",
+    along: "Đi kèm: {{sites}}.",
+    alongMore_one: "Đi kèm: {{sites}} và {{count}} trang khác.",
+    alongMore_other: "Đi kèm: {{sites}} và {{count}} trang khác.",
+    ended: "Đã đăng xuất khỏi {{site}}.",
+    willEnd: "Chưa đăng xuất khỏi {{site}}. Việc này xảy ra trước khi Bot mở trang tiếp theo.",
+    failed: "Không đăng xuất được. Hãy thử lại.",
+  },
   keys: {
     title: "Khóa",
     note: "Khóa mà các kết nối và dịch vụ cấp cho {{name}} nằm ở đây, cạnh những khóa bạn thêm để Bot chạy lệnh. Novogent không bao giờ hiện giá trị của khóa.",

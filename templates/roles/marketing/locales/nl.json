@@ -2,6 +2,20 @@
   "title": "Marketing",
   "promise": "Trekt mensen aan en laat zien wat werkte",
   "purpose": "Campagnes, content en posts op social media",
+  "starters": {
+    "campaign": {
+      "label": "Campagne plannen",
+      "message": "Plan een campagne uit wat ik je vertel, met de kanalen, de data en hoe we weten dat het werkte. Wat we verkopen, aan wie, en het budget:"
+    },
+    "posts": {
+      "label": "Een week posts schrijven",
+      "message": "Schrijf een week socialmediaposts voor ons, elk met een regel over wat de afbeelding toont. Wat er nieuw is:"
+    },
+    "worked": {
+      "label": "Wat werkte vorige maand?",
+      "message": "Kijk naar de campagnes en posts van vorige maand: wat bracht mensen binnen, wat niet, en waarvan je volgende maand meer zou doen."
+    }
+  },
   "keeps": {
     "campaigns": "Advertentiecampagnes met hun budgetten en resultaten, in records/campaigns en records/ads",
     "content": "De contentkalender, van idee tot publicatie, in records/content",

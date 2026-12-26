@@ -270,6 +270,7 @@ export const abilities: Translated = {
     loadFailed: "Tööriistu ei saa praegu laadida.",
     empty: "Tööriistu pole.",
     needsSetup: "Enne on vaja seadistada teenus",
+    blocked: "Selle Boti arvutis see veel ei tööta",
     setUp: "Seadista",
     setUpInModels: "Seadista mudelite lehel",
     ownerOnly:

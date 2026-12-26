@@ -2,6 +2,20 @@
   "title": "Drift",
   "promise": "Holder lager og ordrer i flyt",
   "purpose": "Lager, ordrer og leverandører",
+  "starters": {
+    "low": {
+      "label": "Hva begynner vi å få lite av?",
+      "message": "List opp det vi begynner å få lite av, hvor mange dager hver ting varer i det tempoet den selges, og hva som bør bestilles først."
+    },
+    "orders": {
+      "label": "Hvilke ordrer er forsinket?",
+      "message": "List opp de åpne ordrene som er forsinket eller snart blir det, hvorfor, og hva vi bør si til hver kunde."
+    },
+    "supplier": {
+      "label": "Sammenlign leverandører",
+      "message": "Sammenlign disse leverandørene på pris, leveringstid og vilkår, og si hvem du ville bestilt fra:"
+    }
+  },
   "keeps": {
     "stock": "Lagertall og bestillingsgrenser, i records/products",
     "orders": "Ordrer fra bestilling til levering, i records/orders",

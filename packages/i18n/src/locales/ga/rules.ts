@@ -24,6 +24,7 @@ export const rules: Translated = {
   readWhen: "Le léamh: {{when}}",
   writtenBy: "{{name}}, {{when}}",
   writtenVia: "{{name}} tríd an mBot {{bot}}, {{when}}",
+  learnedBy: "D’fhoghlaim {{bot}} é seo óna chuid oibre, {{when}}",
   someone: "Duine éigin",
   scope: {
     label: "Cé dó",

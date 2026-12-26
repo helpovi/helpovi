@@ -2,6 +2,20 @@
   "title": "Softver",
   "promise": "Pravi, testira i popravlja vaš softver",
   "purpose": "Kôd, testovi i nove verzije",
+  "starters": {
+    "bug": {
+      "label": "Ispravi grešku",
+      "message": "Otkrij zašto se ovo dešava, ispravi i pokaži mi test koji to dokazuje. Šta sam uradio i šta sam video:"
+    },
+    "feature": {
+      "label": "Napravi nešto malo",
+      "message": "Napravi ovo. Prvo mi u nekoliko redova reci kako ćeš to uraditi i šta dira. Šta želim:"
+    },
+    "review": {
+      "label": "Pregledaj izmenu",
+      "message": "Pregledaj ovu izmenu. Navedi šta može da se pokvari, šta nijedan test ne pokriva i šta bi napisao drugačije:"
+    }
+  },
   "keeps": {
     "projects": "Softverski projekti i njihove prekretnice, u records/projects i records/milestones",
     "code": "Kôd u projects/ i njegovi testovi"

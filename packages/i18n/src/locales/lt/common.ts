@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Bandyti dar kartą",
+  copyFailed: "Nepavyko nukopijuoti. Pažymėkite ir nukopijuokite patys.",
   loadFailed: "Dalies šio puslapio įkelti nepavyko.",
+  refreshFailed: "Nepavyko atnaujinti. Tai, ką matote, gali būti pasenę.",
+  ownerOnly: "Tai gali atidaryti tik savininkas. Jei reikia, kreipkitės į jį.",
   loading: "Įkeliama…",
   refreshing: "Puslapis įkeliamas iš naujo…",
   back: "Atgal",

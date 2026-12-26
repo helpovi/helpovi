@@ -282,6 +282,7 @@ export const abilities: Translated = {
     loadFailed: "Šiuo metu nepavyksta įkelti įrankių.",
     empty: "Įrankių nėra.",
     needsSetup: "Pirma reikia nustatyti paslaugą",
+    blocked: "Šio Boto kompiuteryje dar neveikia",
     setUp: "Nustatyti",
     setUpInModels: "Nustatyti puslapyje „Modeliai“",
     ownerOnly: "Tai įjungti gali tik „Novogent“ įdiegęs žmogus, nes serveryje įdiegiama programa.",

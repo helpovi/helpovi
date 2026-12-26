@@ -1,0 +1,48 @@
+import type { Translated } from "../../translation";
+
+export const data: Translated = {
+  title: "Bayanai",
+  intro:
+    "Jerin abubuwa da bayanan da Bots ɗinku ke aiki da su. Kowanne na da Bot da ke tabbatar da daidaitonsa, kuma idan ya tsufa ana ba wannan Bot aikin kai tsaye.",
+  rowDetail: "Abin da Bots ɗinku ke aiki da shi, da wanda ke tabbatar da daidaitonsa",
+  count_one: "Tarin bayanai {{count}}",
+  count_other: "Tarin bayanai {{count}}",
+  countStale_one: "{{count}} ya tsufa",
+  countStale_other: "{{count}} sun tsufa",
+  loadError:
+    "Yanzu ba za a iya loda bayanan ba. Ku tabbatar server na aiki, sannan ku sake gwadawa.",
+  empty: "Babu bayanai a nan tukuna",
+  emptyDetail:
+    "Ku gaya wa Bot jerin da kuke so ya riƙa zama daidai, kamar farashin masu kawo kaya ko kayan da ke hannu. Zai kafa jerin, ya cika shi, ya ƙara shi a nan.",
+  stale: "Ya tsufa",
+  fresh: "Na yanzu ne",
+  staleFooter: "An ba Bot na kowanne, ko Bot da ke samansa, aikin.",
+  line: "{{bot}} · {{when}}",
+  asked: "Ana kan aikinsa",
+  missing: "Babu komai a can tukuna",
+  sheet: {
+    place: "Inda yake",
+    file: "{{file}} a cikin Fayiloli",
+    app: "Bayanan manhajar {{app}}",
+    outside: "A wajen Novogent",
+    source: "Inda ya fito",
+    freshAt: "Daidaito na ƙarshe",
+    keeper: "Mai kula",
+    valid: "Yana tsufa bayan",
+    validHint: "Sai Bot ɗinsa ya sake karanta shi daga tushensa.",
+    never: "Ba ya tsufa",
+    hours_one: "awa {{count}}",
+    hours_other: "awa {{count}}",
+    days_one: "kwana {{count}}",
+    days_other: "kwana {{count}}",
+    wakes: "Gaya wa Bot ɗinsa sababbin bayanai",
+    wakesHint: "Idan wani ya ƙara ko ya canza wani abu, Bot ɗin zai duba shi cikin ’yan mintuna.",
+    save: "Ajiye",
+    remove: "Cire daga jerin",
+    readOnly: "Duk wanda ke iya ba {{bot}} aiki na iya canza wannan.",
+  },
+  saved: "An ajiye",
+  removed: "An cire daga jerin. Bayanan kansu suna nan har yanzu.",
+  gone: "Wannan ya canza a tsakanin nan. Ku rufe shi ku sake buɗewa.",
+  failed: "An kasa ajiyewa. Ku sake gwadawa.",
+};

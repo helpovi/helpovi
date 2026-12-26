@@ -6,6 +6,22 @@ export const models: Translated = {
   routineDescription:
     "このルーティンで使うモデルです。選ばない場合は、{{name}}と同じモデルを使います。",
   botsOwn: "{{name}}と同じ",
+  follow: {
+    same: "{{name}}と同じ（{{model}}）",
+    workspace: "ワークスペース",
+    itsTeam: "所属チーム",
+    line: "{{name}}と同じモデルを使います",
+    own: "独自のモデルを使います",
+  },
+  team: {
+    title: "チームのモデル",
+    hint: "独自のモデルがないボットがこれを使います。",
+    unread: "モデルを読み取れませんでした",
+    saved: "{{name}}のチームは{{model}}を使います。",
+    savedInherit: "{{name}}のチームは上位と同じモデルに戻りました。",
+    kept_other: "{{names}}はそのモデルを使えないため、独自のモデルのままです。",
+    nobody: "このチームにそのモデルを使えるボットはいません。",
+  },
   search: "モデルを検索",
   pinned: "ピン留め",
   pin: "{{model}}をピン留め",
@@ -53,5 +69,10 @@ export const models: Translated = {
     note: "ヘルパー専用のモデルを設定すると、そのモデルが答えられないときも予備のモデルには切り替わりません。",
     saved: "新しいヘルパーは{{model}}を使います",
     savedOwn: "新しいヘルパーはボットと同じモデルを使います",
+    carryOn: "自分で続ける",
+    carryOnHint:
+      "使用量の上限や再起動で中断されたヘルパーは、中断したところから、最大2回、6時間以内に再開します。誰も見ていない間に、ボットの予算を多く使います。自分で停止したものは停止したままです。",
+    needsBudget: "予算で支出を制限すると、{{name}}のヘルパーは自分で続けられます。",
+    setBudget: "先に予算を設定",
   },
 };

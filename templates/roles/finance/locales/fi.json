@@ -2,6 +2,20 @@
   "title": "Talous",
   "promise": "Tietää, mitä on maksamatta ja milloin se erääntyy",
   "purpose": "Laskut, maksut ja kassa",
+  "starters": {
+    "owed": {
+      "label": "Kuka on meille velkaa?",
+      "message": "Luettele kaikki laskut, joiden maksua odotamme: asiakas, summa, eräpäivä ja montako päivää myöhässä. Kerro sitten, mitkä kolme pitäisi periä ensin."
+    },
+    "invoice": {
+      "label": "Luonnostele lasku",
+      "message": "Luonnostele lasku kertomieni tietojen pohjalta. Asiakas, työ ja summa:"
+    },
+    "cash": {
+      "label": "Tarkista seuraavan 30 päivän kassa",
+      "message": "Näytä, mitä rahaa tulee ja menee seuraavien 30 päivän aikana, nimeä tiukilta näyttävät viikot ja kerro, mitä tekisit niille."
+    }
+  },
   "keeps": {
     "invoices": "Myyntilaskut ja asiakkaiden avoimet saldot (records/invoices)",
     "bills": "Ostolaskut ja niiden eräpäivät (records/bills)",

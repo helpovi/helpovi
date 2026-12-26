@@ -59,6 +59,11 @@ export const apps: Translated = {
     title: "Versionet",
     pick: "Versionet e aplikacionit {{app}}",
     newest: "Më i riu, {{when}}",
+    newer:
+      "Ka gati një version të ri. Kjo faqe nuk ruan më asgjë, dhe ajo që ke shkruar humbet kur hapet versioni i ri. Kopjoje më parë, nëse të duhet.",
+    openNewer: "Hap versionin e ri",
+    changed: "{{app}} ka një version të ri.",
+    undo: "Zhbëj",
     earlier: "Një version i mëparshëm. Shfaq regjistrimet e sotme dhe nuk ndryshon asgjë.",
     restore: "Kthehu te ky version",
     showNewest: "Shfaq më të riun",
@@ -135,6 +140,7 @@ export const apps: Translated = {
     noBackend: "Asnjë",
   },
   problems: {
+    loadError: "Nuk u ngarkua se çfarë shkoi keq në aplikacion.",
     title: "Çfarë shkoi keq",
     none: "Në këtë version nuk shkoi keq asgjë.",
     error_one: "Faqja dështoi një herë, {{when}}",

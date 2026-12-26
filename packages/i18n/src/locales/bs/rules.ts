@@ -21,6 +21,7 @@ export const rules: Translated = {
   readWhen: "Čita se: {{when}}",
   writtenBy: "{{name}}, {{when}}",
   writtenVia: "{{name}} preko Bota {{bot}}, {{when}}",
+  learnedBy: "Ovo je iz svog posla naučio Bot {{bot}}, {{when}}",
   someone: "Neko",
   scope: {
     label: "Za koga važi",

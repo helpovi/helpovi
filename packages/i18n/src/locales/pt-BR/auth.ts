@@ -8,6 +8,12 @@ export const auth: Translated = {
   ownerTitle: "Configure o Novogent",
   ownerIntro:
     "Você é a primeira pessoa aqui. Pode gerenciar este espaço de trabalho e convidar outras pessoas.",
+  dataMissing:
+    "Se este Novogent já tinha uma empresa, pare aqui: os dados dela não estão conectados a este servidor.",
+  dataMissingCheck:
+    "Então não crie uma conta aqui. Conecte de novo em /opt/data o volume ou a pasta que guardava a empresa e reinicie o Novogent. Sua empresa volta como estava. Se este é um Novogent novo, continue abaixo.",
+  dataLost:
+    "Este servidor não guarda os próprios dados. Tudo nele se perde quando o servidor é atualizado ou substituído. Conecte um volume nomeado ou uma pasta em /opt/data antes de criar a conta.",
   ownerCode: "Código de configuração",
   ownerCodeHint:
     "O código que aparece no fim da instalação ou, em um contêiner, NOVOGENT_OWNER_CODE.",
@@ -32,5 +38,18 @@ export const auth: Translated = {
   createAccountWithPassword: "Criar conta com senha",
   usePasswordInstead: "Usar uma senha",
   usePasskeyInstead: "Usar uma chave de acesso",
+  code: {
+    title: "Digite seu código",
+    body: "Abra seu app autenticador e digite os seis dígitos que ele mostra para este espaço de trabalho.",
+    label: "Código de seis dígitos",
+    backupTitle: "Digite um código de backup",
+    backupBody: "Use um dos códigos que você salvou quando ativou o app. Cada um funciona uma vez.",
+    backupLabel: "Código de backup",
+    useBackup: "Usar um código de backup",
+    useApp: "Usar o app autenticador",
+    trust: "Não pedir código neste dispositivo por 30 dias",
+    submit: "Continuar",
+    checking: "Verificando…",
+  },
   passkeyNotHere: "Chaves de acesso não funcionam neste endereço, então esta conta usa senha.",
 };

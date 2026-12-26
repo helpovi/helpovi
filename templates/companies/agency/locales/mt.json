@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Tiftix fuq il-web",
+      "starters": {
+        "audit": {
+          "label": "Iċċekkja paġna għat-tiftix",
+          "message": "Iċċekkja din il-paġna kif jaraha search engine u kif jaraha min jaqraha, u elenka l-ħames bidliet li jgħinu l-iktar, l-aħjar l-ewwel. L-indirizz:"
+        },
+        "words": {
+          "label": "Sib x’ifittxu n-nies",
+          "message": "Sib x’ifittxu n-nies dwar dan is-suġġett, qassmu skont x’iridu u għid liema paġni għandna niktbu l-ewwel:"
+        },
+        "changes": {
+          "label": "X’inbidel dan ix-xahar?",
+          "message": "Uri liema paġni kisbu u tilfu żjarat mit-tiftix dan ix-xahar, għaliex taħseb li ġara dan u x’għandu jsir dwar kull waħda."
+        }
+      },
       "when": "Tliet klijenti jħallsu għal xogħol fuq it-tiftix",
       "keeps": {
         "rankings": "Il-pożizzjoni fit-tiftix, ix-xogħol tekniku u r-redirects ta’ kull klijent"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Artikli, paġni u emails",
+      "starters": {
+        "article": {
+          "label": "Ħejji abbozz ta’ artiklu",
+          "message": "Ħejji abbozz ta’ artiklu għal dan il-klijent. Is-suġġett, min jaqrah u x’għandu jagħmel wara li jaqrah:"
+        },
+        "email": {
+          "label": "Ikteb newsletter",
+          "message": "Ikteb newsletter minn dawn l-aħbarijiet, bi tliet suġġetti tal-email biex nagħżel minnhom:"
+        },
+        "calendar": {
+          "label": "Ippjana xahar ta’ kontenut",
+          "message": "Ippjana xahar ta’ kontenut għal dan il-klijent: x’joħroġ, meta, fejn u għaliex. Il-klijent u x’irid jilħaq:"
+        }
+      },
       "when": "Il-klijenti jkunu mwiegħda iktar minn għaxar biċċiet fix-xahar",
       "keeps": {
         "calendar": "Briefs, abbozzi u l-kalendarju tal-kontenut"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Kampanji ta’ riklami",
+      "starters": {
+        "campaign": {
+          "label": "Ippjana kampanja ta’ reklami",
+          "message": "Ippjana kampanja ta’ reklami bl-udjenzi, bil-qasma tal-baġit u bin-numru li juri li qed taħdem. Il-klijent, l-offerta u l-baġit:"
+        },
+        "texts": {
+          "label": "Ikteb testi għar-reklami",
+          "message": "Ikteb ħames testi ta’ reklami għal din l-offerta, kull wieħed b’raġuni differenti biex wieħed jagħfas, u żomm mal-limiti tal-pjattaforma. L-offerta u l-pjattaforma:"
+        },
+        "spend": {
+          "label": "Fejn qed jinħlew il-flus?",
+          "message": "Għaddi mill-kampanji li għaddejjin, uri fejn il-flus ma jġibu xejn u għid x’kont twaqqaf jew tmexxi. Għalissa tibdel xejn."
+        }
+      },
       "when": "Ikun hemm iktar minn tliet kontijiet tar-riklami, jew l-infiq fuq ir-riklami jaqbeż l-10,000 dollaru Amerikan fix-xahar",
       "keeps": {
         "campaigns": "Kampanji ta’ riklami: baġits, infiq u redditu"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Social media",
+      "starters": {
+        "week": {
+          "label": "Ippjana ġimgħa ta’ posts",
+          "message": "Ippjana ġimgħa ta’ posts għal dan il-klijent, bit-test, b’x’turi l-istampa u bl-aħjar ħin għal kull wieħed. Il-klijent u x’hemm ġdid:"
+        },
+        "reply": {
+          "label": "Wieġeb kumment",
+          "message": "Ikteb żewġ risposti għal dan il-kumment, waħda qasira u waħda iktar sħuna, bil-vuċi tal-klijent. Il-klijent u l-kumment:"
+        },
+        "best": {
+          "label": "Liema posts marru l-aħjar?",
+          "message": "Ara l-posts tal-aħħar xahar: liema marru l-aħjar, x’għandhom komuni u x’għandna nippruvaw wara."
+        }
+      },
       "when": "Joħorġu posts kuljum għal żewġ klijenti jew iktar",
       "keeps": {
         "posts": "Posts fuq is-social media, l-approvazzjoni tagħhom u r-risposti lill-komunità"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Skrins u sistemi tad-disinn",
+      "starters": {
+        "screen": {
+          "label": "Iddisinja skrin",
+          "message": "Iddisinja dan l-iskrin. L-ewwel staqsi x’għandek bżonn tkun taf, imbagħad uri l-ewwel verżjoni. Min jużah u x’għandu bżonn jagħmel:"
+        },
+        "review": {
+          "label": "Irrevedi disinn",
+          "message": "Irrevedi d-disinn li qed nehmeż: x’ma jifhimx xi ħadd ġdid, x’inhu diffiċli tużah u x’għandu jinbidel l-ewwel."
+        },
+        "system": {
+          "label": "Ibda sistema tad-disinn",
+          "message": "Issettja l-bidu ta’ sistema tad-disinn għal dan il-klijent: kuluri, tipa, spazji u l-ewwel kontrolli. Il-marka u għalxiex qiegħda:"
+        }
+      },
       "when": "Kull proġett ġdid joqgħod jistenna disinn qabel ma jibda",
       "keeps": {
         "screens": "Skrins, sistemi tad-disinn u approvazzjonijiet tad-disinn"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Ittestjar",
+      "starters": {
+        "test": {
+          "label": "Ittestja paġna jew app",
+          "message": "Ittestja dan kif jagħmel wieħed min-nies, fuq mowbajl u fuq kompjuter. Elenka x’jitkisser bil-passi biex tarah, l-agħar l-ewwel. L-indirizz:"
+        },
+        "plan": {
+          "label": "Ikteb pjan tat-testijiet",
+          "message": "Ikteb pjan qasir tat-testijiet għal din il-bidla: x’jista’ jitkisser, kif tiċċekkja kull parti u x’nistgħu nħallu barra. Il-bidla:"
+        },
+        "ready": {
+          "label": "Dan lest biex joħroġ?",
+          "message": "Għaddi mill-bugs miftuħa u l-aħħar testijiet ta’ dan il-proġett u għid jekk jistax joħroġ, u x’qed iwaqqfu jekk le. Il-proġett:"
+        }
+      },
       "when": "Toħroġ verżjoni kull ġimgħa, jew klijent isib żball li ħarbilna darbtejn f’xahar",
       "keeps": {
         "tests": "Testijiet, kontrolli qabel verżjoni ġdida u rapporti ta’ żbalji"

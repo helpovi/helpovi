@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} vill ändra filer i en mapp",
     site: "{{name}} vill ansluta till {{host}}",
     screen: "{{name}} vill använda sin dator",
+    schedule: "{{name}} vill ställa in en rutin",
+    scheduleEdit: "{{name}} vill ändra en rutin",
     reason: "Varför du får frågan: {{reason}}",
     once: "Tillåt",
     session: "Tillåt i den här chatten",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Lägger till en anslutning för en Bot via adressen",
+      },
+      mail: {
+        setUp: "Ger en Bot en egen mejladress",
       },
       memory: {
         addLinkedSpace: "Kopplar ett minne från en annan dator",
@@ -127,6 +132,34 @@ export const asks: Translated = {
     forbiddenLine: "De styr hur Botarna jobbar här. Be en ägare öppna den här chatten.",
     failed: "Det gick inte att spara alla inställningar. Försök igen.",
   },
+  share: {
+    title: "Ska alla här få veta det här?",
+    titleTeam: "Ska teamet som {{name}} leder få veta det här?",
+    readers:
+      "Säger du ja kan alla Botar använda exakt den här meningen, och alla här kan läsa den i det gemensamma minnet med ditt namn.",
+    readersTeam:
+      "Säger du ja kan Botarna i teamet som {{name}} leder använda exakt den här meningen, och alla som får öppna teamets minne läser den med ditt namn.",
+    rest: "Inget annat från chatten följer med. Utan svar stannar det hos dig.",
+    replaces: "Den ersätter ”{{text}}”.",
+    contradicts: "Den säger emot ”{{text}}”. Den gäller tills en ägare väljer.",
+    yes: "Ja, dela",
+    no: "Bara jag",
+    outcome: {
+      shared: "Delat",
+      waiting: "Väntar på en ägare",
+      private: "Sparat bara för dig",
+      refused: "Den tidigare uppgiften gäller",
+      removed: "Delas inte längre",
+    },
+    outcomeLine: {
+      shared: "Andra Botar kan använda meningen från och med sitt nästa svar.",
+      waiting: "Den säger emot något som delats tidigare. Det gäller tills en ägare väljer.",
+      private: "Ingen annan fick veta det.",
+      refused: "En ägare tittade på båda och behöll det som fanns innan.",
+      removed: "Den har tagits tillbaka, så andra Botar använder den inte.",
+    },
+    failed: "Ditt svar sparades inte. Försök igen.",
+  },
   sudo: {
     title: "{{name}} behöver datorns lösenord",
     field: "Lösenord",
@@ -178,6 +211,24 @@ export const asks: Translated = {
     forgot: "{{name}} frågar igen nästa gång.",
     failed: "Det gick inte att ta tillbaka. Försök igen.",
     gone: "Det här svaret går inte längre att ta tillbaka.",
+  },
+  files: {
+    attach: "Lägg till en bild eller fil",
+    failed: "En fil laddades inte upp. Försök igen eller skicka dina ord utan den.",
+    retry: "Försök med {{name}} igen",
+  },
+  settled: {
+    region: "Svar som inte skickades",
+    title: "Det här avgjordes medan du skrev",
+    copy: "Kopiera",
+    copied: "Kopierat",
+    send: "Skicka till chatten med {{name}}",
+    message: "Om ”{{title}}”, som avgjordes medan jag skrev mitt svar:\n\n{{text}}",
+    sent: "Skickat till {{name}}.",
+    sendFailed: "Det nådde inte {{name}}. Dina ord finns kvar här.",
+    letGo: "Släpp svaret",
+    gone: "Svaret har släppts.",
+    undo: "Ångra",
   },
   stopAsking: {
     action: "Sluta fråga i den här chatten",

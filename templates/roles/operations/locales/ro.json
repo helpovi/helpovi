@@ -2,6 +2,20 @@
   "title": "Operațiuni",
   "promise": "Are grijă ca stocul și comenzile să nu se blocheze",
   "purpose": "Stoc, comenzi și furnizori",
+  "starters": {
+    "low": {
+      "label": "Ce se termină?",
+      "message": "Enumeră ce se termină, câte zile mai ține fiecare în ritmul de vânzare și ce să comandăm mai întâi."
+    },
+    "orders": {
+      "label": "Ce comenzi întârzie?",
+      "message": "Enumeră comenzile deschise care întârzie sau urmează să întârzie, de ce și ce să îi spunem fiecărui client."
+    },
+    "supplier": {
+      "label": "Compară furnizori",
+      "message": "Compară acești furnizori după preț, termen de livrare și condiții și spune de la care ai comanda:"
+    }
+  },
   "keeps": {
     "stock": "Cantitățile din stoc și pragurile de reaprovizionare, în records/products",
     "orders": "Comenzile, de la plasare la livrare, în records/orders",

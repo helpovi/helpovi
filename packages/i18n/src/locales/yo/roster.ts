@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Ń ṣí àwọn Bot…",
   unread: "àtẹ̀jíṣẹ́ tuntun",
+  markUnread: "Sàmì sí i pé o kò tíì kà á",
+  unreadFailed: "Kò ṣeé sàmì sí pé o kò tíì kà á. Tún gbìyànjú.",
+  markedUnread: "o sàmì sí i pé o kò tíì kà á",
   more: "Àṣàyàn fún {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -28,6 +31,8 @@ export const roster: Translated = {
     helpers_other: "Olùrànlọ́wọ́ {{count}} ń ṣiṣẹ́…",
     empty: "Kò tíì sí àtẹ̀jíṣẹ́",
     unreachable: "Bot yìí kò ṣeé kàn sí",
+    failed: "Èsì tó kẹ́yìn kò parí",
+    carriesOn: "Ó ti dé ààlà, á tẹ̀síwájú ní {{time}}",
   },
   doing: {
     web: "Ń ṣàwárí lórí ayélujára…",
@@ -55,6 +60,10 @@ export const roster: Translated = {
     groupNamed: "Ń kọ̀wé nínú ẹgbẹ́ “{{title}}”…",
     chat: "Ń sọ̀rọ̀ nínú áàpù mìíràn…",
     chatOn: "Ń sọ̀rọ̀ lórí {{app}}…",
+    topic: "Ó ń ṣiṣẹ́ nínú àkòrí kan…",
+    topicNamed: "Ó ń ṣiṣẹ́ nínú àkòrí “{{title}}”…",
+    topicWaits: "Ń dúró dè ọ́ nínú àkòrí kan",
+    topicWaitsNamed: "Ń dúró dè ọ́ nínú àkòrí “{{title}}”",
     waitingThere: "Ń dúró de ìdáhùn níbẹ̀",
   },
   app: {
@@ -106,6 +115,8 @@ export const roster: Translated = {
     failed: "Ohun tí o yàn kò wọ ìpamọ́. Tún gbìyànjú.",
   },
   menu: {
+    pin: "Kàn án mọ́ òkè",
+    unpin: "Yọ kúrò lókè",
     home: "Máa ṣí i ní Ilé mi",
     leaveHome: "Má ṣí i ní Ilé mi mọ́",
     edit: "Ṣàtúnṣe",
@@ -128,6 +139,8 @@ export const roster: Translated = {
     giveWork: "Yan Bot kan ní apá òsì, tàbí kọ iṣẹ́ náà síbí kí {{name}} pín in.",
     yours: "Kí ni kí {{name}} ṣe?",
     writeHere: "Yan Bot mìíràn ní apá òsì, tàbí kọ̀wé sí {{name}} níbí.",
+    giveWorkAlone: "Kọ iṣẹ́ náà síbí, {{name}} á sì pín in fún àwọn yòókù.",
+    writeAlone: "Kọ̀wé sí {{name}} níbí.",
     placeholder: "Fún {{name}} ní iṣẹ́ tàbí béèrè nǹkan…",
     waiting: "Ń dúró dè ọ́",
     openForYou: "Ṣí “Fún ọ”",

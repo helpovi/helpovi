@@ -1,8 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Pindahkan dan serahkan",
-  intro: "Pindahkan ruang kerja ini ke instalasi Novogent lain, atau serahkan kepada orang lain.",
+  title: "Pindahkan ruang kerja",
+  intro: "Bawa pengaturan dan Bot ke Novogent lain, atau masukkan dari sana.",
   settings: {
     title: "Pengaturan ruang kerja",
     explain:
@@ -12,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Gagal mengekspor pengaturan. Coba lagi.",
     import: "Impor pengaturan",
     importing: "Mengimpor…",
-    ownerOnly: "Hanya pemilik yang bisa mengimpor pengaturan.",
+    ownerOnly:
+      "Hanya pemilik yang bisa mengeluarkan pengaturan dan Bot dari ruang kerja ini atau memasukkannya.",
     notSettings: "Itu bukan file pengaturan Novogent.",
     tooLong: "Kebijakan operasional di file itu terlalu panjang untuk instruksi Bot.",
     unreachable:
@@ -42,19 +43,6 @@ export const transfer: Translated = {
     export: "Ekspor",
     exportFailed: "Gagal mengekspor {{name}}. Coba lagi.",
     import: "Impor file Bot",
-  },
-  owner: {
-    title: "Pemilik",
-    you: "Anda salah satu pemilik instalasi ini: mengundang orang, mengubah kebijakan dan anggaran, serta menjawab pertanyaan Bot untuk pemilik.",
-    member:
-      "Pemilik mengundang orang, mengubah kebijakan dan anggaran, serta menjawab pertanyaan Bot untuk pemilik.",
-    unknown: "Saat ini daftar pemilik tidak bisa dibaca.",
-    nobody: "Undang seseorang dulu: hanya orang yang punya akun yang bisa menjadi pemilik.",
-    switch: "{{name}} adalah pemilik",
-    last: "Instalasi ini harus punya setidaknya satu pemilik.",
-    made: "{{name}} kini menjadi pemilik.",
-    removed: "{{name}} kini menjadi anggota.",
-    failed: "Gagal mengubahnya. Coba lagi.",
   },
   webhooks: {
     title: "Webhook yang perlu secret baru",

@@ -88,6 +88,31 @@ export const passwords: Translated = {
     not_found: "Scriosadh cheana é.",
     failed: "Níorbh fhéidir é a shábháil. Bain triail eile as.",
   },
+  signIns: {
+    title: "Logáilte isteach ar",
+    note: "Na suíomhanna gréasáin a bhfuil {{name}} logáilte isteach orthu ina bhrabhsálaí. Má logálann tú amach anseo, ní chuireann sé deireadh le logáil isteach in aon áit eile, agus fanann an cuntas. Chun deireadh a chur leo sin freisin, úsáid socruithe an tsuímh féin.",
+    empty:
+      "Níl aon suíomh gréasáin ann fós. Feicfidh tú ceann anseo nuair a logálann {{name}} isteach le sonraí logála isteach sábháilte, nó nuair a logálann tú isteach dó ar a ríomhaire.",
+    loadError: "Níorbh fhéidir a léamh cá bhfuil an Bot logáilte isteach.",
+    by: {
+      login: "Tús: {{day}}, le sonraí logála isteach sábháilte",
+      person: "Tús: {{day}}, ag duine ar a ríomhaire",
+    },
+    waiting: "Níl sé logáilte amach fós. Déanfar é sula n-osclóidh an Bot leathanach arís.",
+    signOut: "Logáil amach",
+    signOutOf: "Logáil amach: {{site}}",
+    ask: "Ní féidir logáil amach a chur ar ceal. Caithfidh an Bot logáil isteach arís chun an suíomh seo a úsáid.",
+    along: "Imíonn siad seo leis: {{sites}}.",
+    alongMore_one: "Imíonn siad seo leis: {{sites}} agus ceann amháin eile.",
+    alongMore_two: "Imíonn siad seo leis: {{sites}} agus {{count}} cheann eile.",
+    alongMore_few: "Imíonn siad seo leis: {{sites}} agus {{count}} cinn eile.",
+    alongMore_many: "Imíonn siad seo leis: {{sites}} agus {{count}} gcinn eile.",
+    alongMore_other: "Imíonn siad seo leis: {{sites}} agus {{count}} ceann eile.",
+    ended: "Logáilte amach: {{site}}.",
+    willEnd:
+      "Níl sé logáilte amach fós: {{site}}. Déanfar é sula n-osclóidh an Bot leathanach arís.",
+    failed: "Níorbh fhéidir logáil amach. Bain triail eile as.",
+  },
   keys: {
     title: "Eochracha",
     note: "Anseo a choinnítear na heochracha a thug ceangail agus seirbhísí don Bhot {{name}}, in éineacht leis na cinn a chuireann tú féin leis dá chuid orduithe. Ní thaispeánann Novogent luach eochrach riamh.",

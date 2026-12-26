@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Ti wo bí a ṣe ń ṣe é",
     failed: "Kò rí bí a ṣe ń ṣe é",
   },
+  skill: {
+    running: "Ń kọ bí a ṣe ń ṣe é sílẹ̀",
+    done: "Ti kọ bí a ṣe ń ṣe é sílẹ̀",
+    failed: "Kò lè kọ ọ́ sílẹ̀",
+  },
   code: {
     running: "Ń mú kóòdù ṣiṣẹ́",
     done: "Ti mú kóòdù ṣiṣẹ́",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Ti dábàá ààtò",
     failed: "Kò lè dábàá ààtò náà",
   },
+  share: {
+    running: "Ń béèrè bóyá àwọn ẹlòmíràn lè mọ̀",
+    done: "Ti béèrè bóyá àwọn ẹlòmíràn lè mọ̀",
+    failed: "Kò lè béèrè bóyá àwọn ẹlòmíràn lè mọ̀",
+  },
   checkReply: {
     running: "Ń wo bí èsì ṣe rí",
     done: "Ti wo bí èsì ṣe rí",
     failed: "Kò lè wo bí èsì ṣe rí",
+  },
+  workspace: {
+    running: "Ń ṣiṣẹ́ ní ibi iṣẹ́ yìí",
+    done: "Ti ṣiṣẹ́ ní ibi iṣẹ́ yìí",
+    failed: "Kò lè ṣe é ní ibi iṣẹ́ yìí",
+  },
+  newBot: {
+    running: "Ń ṣètò Bot kan",
+    done: "Ti ṣètò Bot kan",
+    failed: "Kò lè ṣètò Bot náà",
+  },
+  decision: {
+    running: "Ń kọ ìpinnu kan sílẹ̀",
+    done: "Ti kọ ìpinnu kan sílẹ̀",
+    failed: "Kò lè kọ ìpinnu náà sílẹ̀",
+  },
+  bring: {
+    running: "Ń mú un wá bá ọ",
+    done: "Ti mú un wá bá ọ",
+    failed: "Kò lè mú un wá bá ọ",
+  },
+  precedent: {
+    running: "Ń wo ìpinnu tó wà tẹ́lẹ̀",
+    done: "Ti wo ìpinnu tó wà tẹ́lẹ̀",
+    failed: "Kò lè wo ìpinnu tó wà tẹ́lẹ̀",
+  },
+  goal: {
+    running: "Ń mú àfojúsùn kan dójú ìwọ̀n",
+    done: "Ti mú àfojúsùn kan dójú ìwọ̀n",
+    failed: "Kò lè mú àfojúsùn náà dójú ìwọ̀n",
+  },
+  report: {
+    running: "Ń gbé ìjábọ̀ kan jáde",
+    done: "Ti gbé ìjábọ̀ kan jáde",
+    failed: "Kò lè gbé ìjábọ̀ náà jáde",
+  },
+  react: {
+    running: "Ń fi emoji sí àtẹ̀jíṣẹ́ kan",
+    done: "Ti fi emoji sí àtẹ̀jíṣẹ́ kan",
+    failed: "Kò lè fi emoji sí àtẹ̀jíṣẹ́ náà",
+  },
+  video: {
+    running: "Ń ṣe fídíò kan",
+    done: "Ti ṣe fídíò kan",
+    failed: "Kò lè ṣe fídíò náà",
   },
   other: {
     running: "Ń ṣiṣẹ́",

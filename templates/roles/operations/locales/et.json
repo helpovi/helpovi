@@ -2,6 +2,20 @@
   "title": "Töökorraldus",
   "promise": "Hoiab kauba ja tellimused liikumas",
   "purpose": "Laoseis, tellimused ja tarnijad",
+  "starters": {
+    "low": {
+      "label": "Mis hakkab lõppema?",
+      "message": "Loetle, mis hakkab lõppema, mitmeks päevaks igaüht praeguse müügitempo juures jätkub ja mida tellida esimesena."
+    },
+    "orders": {
+      "label": "Millised tellimused hilinevad?",
+      "message": "Loetle avatud tellimused, mis hilinevad või kohe hakkavad hilinema, miks, ja mida igale kliendile öelda."
+    },
+    "supplier": {
+      "label": "Võrdle tarnijaid",
+      "message": "Võrdle neid tarnijaid hinna, tarneaja ja tingimuste poolest ning ütle, kellelt sina telliksid:"
+    }
+  },
   "keeps": {
     "stock": "Laoseis ja tellimispiirid, kaustas records/products",
     "orders": "Tellimused esitamisest kättetoimetamiseni, kaustas records/orders",

@@ -6,6 +6,23 @@ export const models: Translated = {
   routineDescription:
     "Me çfarë mendon kjo rutinë. Derisa të zgjedhësh, përdor atë që përdor {{name}}.",
   botsOwn: "Njësoj si {{name}}",
+  follow: {
+    same: "Si {{name}} ({{model}})",
+    workspace: "hapësira e punës",
+    itsTeam: "ekipi i vet",
+    line: "Përdor të njëjtin model si {{name}}",
+    own: "Ka model të vetin",
+  },
+  team: {
+    title: "Modeli i ekipit",
+    hint: "E përdorin Botët e tij që nuk kanë model të vetin.",
+    unread: "Modeli nuk u lexua",
+    saved: "Ekipi që drejton {{name}} do të përdorë {{model}}.",
+    savedInherit: "Ekipi që drejton {{name}} ndjek përsëri atë mbi të.",
+    kept_one: "{{names}} nuk e përdor dot atë model dhe mbetet me të vetin.",
+    kept_other: "{{names}} nuk e përdorin dot atë model dhe mbeten me të vetin.",
+    nobody: "Asnjë Bot i këtij ekipi nuk e përdor dot atë model.",
+  },
   search: "Kërko modele",
   pinned: "Të fiksuara",
   pin: "Fikso modelin {{model}}",
@@ -55,5 +72,11 @@ export const models: Translated = {
     note: "Kur kanë një model të vetin, ndihmësit nuk kalojnë te një model rezervë nëse ai nuk përgjigjet dot.",
     saved: "Ndihmësit e rinj do të përdorin {{model}}",
     savedOwn: "Ndihmësit e rinj do të përdorin modelin e vetë Botit",
+    carryOn: "Le të vazhdojnë vetë",
+    carryOnHint:
+      "Një ndihmës që e ndërpreu një kufi përdorimi a një rinisje vazhdon aty ku mbeti, e shumta dy herë dhe brenda gjashtë orësh. Kjo përdor më shumë nga buxheti i Botit kur nuk po e shikon askush. Ai që e ndale ti mbetet i ndalur.",
+    needsBudget:
+      "Ndihmësit e Botit {{name}} mund të vazhdojnë vetë sapo një buxhet të kufizojë shpenzimet.",
+    setBudget: "Më parë vendos një buxhet",
   },
 };

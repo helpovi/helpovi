@@ -274,6 +274,7 @@ export const abilities: Translated = {
     loadFailed: "Pašlaik nevar ielādēt rīkus.",
     empty: "Rīku nav.",
     needsSetup: "Vispirms jāiestata pakalpojums",
+    blocked: "Šī Bota datorā vēl nedarbojas",
     setUp: "Iestatīt",
     setUpInModels: "Iestatīt lapā „Modeļi”",
     ownerOnly:

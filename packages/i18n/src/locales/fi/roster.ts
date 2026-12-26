@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Ladataan Botteja…",
   unread: "uusia viestejä",
+  markUnread: "Merkitse lukemattomaksi",
+  unreadFailed: "Lukemattomaksi merkintä ei onnistunut. Yritä uudelleen.",
+  markedUnread: "merkitty lukemattomaksi",
   more: "{{name}}: lisää toimintoja",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -29,6 +32,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} apuria työskentelee…",
     empty: "Ei vielä viestejä",
     unreachable: "Bottiin ei saada yhteyttä",
+    failed: "Viime vastaus jäi kesken",
+    carriesOn: "Raja saavutettu, jatkuu klo {{time}}",
   },
   doing: {
     web: "Hakee verkosta…",
@@ -56,6 +61,10 @@ export const roster: Translated = {
     groupNamed: "Kirjoittaa ryhmään ”{{title}}”…",
     chat: "Keskustelee toisessa sovelluksessa…",
     chatOn: "Keskustelee sovelluksessa {{app}}…",
+    topic: "Työskentelee aiheessa…",
+    topicNamed: "Työskentelee aiheessa ”{{title}}”…",
+    topicWaits: "Odottaa sinua eräässä aiheessa",
+    topicWaitsNamed: "Odottaa sinua aiheessa ”{{title}}”",
     waitingThere: "Odottaa siellä vastausta",
   },
   app: {
@@ -108,6 +117,8 @@ export const roster: Translated = {
     failed: "Valintaasi ei voitu tallentaa. Yritä uudelleen.",
   },
   menu: {
+    pin: "Kiinnitä",
+    unpin: "Irrota",
     home: "Avaa aloitusnäkymässä",
     leaveHome: "Älä avaa aloitusnäkymässä",
     edit: "Muokkaa",
@@ -131,6 +142,8 @@ export const roster: Translated = {
     giveWork: "Valitse Botti vasemmalta tai kirjoita työ tähän, niin {{name}} jakaa sen eteenpäin.",
     yours: "Mitä haluat, että {{name}} tekee?",
     writeHere: "Valitse toinen Botti vasemmalta tai kirjoita {{name}}-botille tässä.",
+    giveWorkAlone: "Kirjoita työ tähän, niin {{name}} jakaa sen.",
+    writeAlone: "Kirjoita tähän, vastaanottaja {{name}}.",
     placeholder: "Anna {{name}}-botille tehtävä tai kysy…",
     waiting: "Odottaa sinua",
     openForYou: "Avaa ”Sinulle”",

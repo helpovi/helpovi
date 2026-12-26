@@ -68,6 +68,11 @@ export const apps: Translated = {
     title: "Wersje",
     pick: "Wersje aplikacji {{app}}",
     newest: "Najnowsza, {{when}}",
+    newer:
+      "Jest nowa wersja. Ta strona już niczego nie zapisuje, a wpisany tekst zniknie po otwarciu nowej. Jeśli jest potrzebny, najpierw go skopiuj.",
+    openNewer: "Otwórz nową wersję",
+    changed: "Aplikacja {{app}} ma nową wersję.",
+    undo: "Cofnij",
     earlier: "Wcześniejsza wersja. Pokazuje dzisiejsze rekordy i niczego nie zmienia.",
     restore: "Wróć do tej wersji",
     showNewest: "Pokaż najnowszą",
@@ -150,6 +155,7 @@ export const apps: Translated = {
     noBackend: "Brak",
   },
   problems: {
+    loadError: "Nie udało się wczytać informacji o błędach w aplikacji.",
     title: "Co poszło nie tak",
     none: "W tej wersji wszystko działało prawidłowo.",
     error_one: "Jeden błąd strony, {{when}}",

@@ -5,6 +5,22 @@ export const models: Translated = {
   description: "{{name}} 봇이 생각할 때 쓰는 모델이에요.",
   routineDescription: "이 루틴에서 쓰는 모델이에요. 따로 고르지 않으면 {{name}} 봇의 모델을 써요.",
   botsOwn: "{{name}} 봇과 같은 모델",
+  follow: {
+    same: "{{name}} 모델과 같게 ({{model}})",
+    workspace: "워크스페이스",
+    itsTeam: "소속 팀",
+    line: "{{name}} 모델과 같은 모델 사용",
+    own: "자체 모델 있음",
+  },
+  team: {
+    title: "팀 모델",
+    hint: "자체 모델이 없는 팀 봇이 사용해요.",
+    unread: "모델을 읽지 못함",
+    saved: "{{name}} 팀이 {{model}} 모델을 사용해요.",
+    savedInherit: "{{name}} 팀이 다시 상위 설정을 따라요.",
+    kept_other: "{{names}} 봇은 그 모델을 쓸 수 없어 자체 모델을 유지해요.",
+    nobody: "이 팀의 어떤 봇도 그 모델을 쓸 수 없어요.",
+  },
   search: "모델 검색",
   pinned: "고정됨",
   pin: "{{model}} 고정",
@@ -52,5 +68,10 @@ export const models: Translated = {
     note: "도우미에 모델을 따로 정하면, 그 모델이 답하지 못해도 예비 모델로 바뀌지 않아요.",
     saved: "새 도우미는 {{model}} 모델을 써요",
     savedOwn: "새 도우미는 봇과 같은 모델을 써요",
+    carryOn: "자동으로 이어서 하기",
+    carryOnHint:
+      "사용량 한도나 다시 시작으로 끊긴 도우미가 멈춘 곳부터 이어서 해요. 6시간 안에 최대 2번이에요. 지켜보는 사람 없이 봇의 예산을 더 쓰게 돼요. 직접 중지한 도우미는 멈춘 채로 있어요.",
+    needsBudget: "예산으로 지출을 제한하면 {{name}}의 도우미가 자동으로 이어서 할 수 있어요.",
+    setBudget: "먼저 예산 설정",
   },
 };

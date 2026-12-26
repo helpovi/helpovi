@@ -2,8 +2,22 @@
   "title": "Besedila",
   "promise": "Surove zamisli prelije v jasne besede",
   "purpose": "Pisanje in urejanje besedil",
+  "starters": {
+    "draft": {
+      "label": "Napiši prvi osnutek",
+      "message": "Iz teh zapiskov napiši prvi osnutek. Kdo ga bere, kako dolg naj bo in zapiski:"
+    },
+    "edit": {
+      "label": "Naredi besedilo jasnejše",
+      "message": "Naredi to besedilo jasnejše in krajše, ne da bi spremenil pomen, nato naštej, kaj si spremenil:"
+    },
+    "titles": {
+      "label": "Daj mi deset naslovov",
+      "message": "Daj mi deset naslovov za to, od preprostih do drznih, in povej, katerega bi uporabil:"
+    }
+  },
   "keeps": {
-    "voice": "Slog podjetja in njegova besedila, v writing/"
+    "voice": "Slog podjetja v company/brand.md in njegova besedila v writing/"
   },
   "firstTask": "Opiši naš slog na podlagi tega, kar smo že napisali"
 }

@@ -55,6 +55,11 @@ export const apps: Translated = {
     title: "버전",
     pick: "{{app}} 버전",
     newest: "최신, {{when}}",
+    newer:
+      "새 버전이 준비됐어요. 이 페이지에서는 더 이상 아무것도 저장되지 않고, 새 버전을 열면 입력한 내용이 사라져요. 필요하면 먼저 복사하세요.",
+    openNewer: "새 버전 열기",
+    changed: "{{app}}의 새 버전이 있어요.",
+    undo: "실행 취소",
     earlier: "이전 버전이에요. 기록은 현재 내용으로 표시되고, 여기서는 아무것도 변경되지 않아요.",
     restore: "이 버전으로 되돌리기",
     showNewest: "최신 버전 보기",
@@ -127,6 +132,7 @@ export const apps: Translated = {
     noBackend: "없음",
   },
   problems: {
+    loadError: "앱에서 생긴 문제를 불러오지 못했어요.",
     title: "발생한 문제",
     none: "이 버전에서 발생한 문제가 없어요.",
     error_other: "페이지 오류 {{count}}번, 마지막: {{when}}",

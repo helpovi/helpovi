@@ -14,7 +14,7 @@ export const readiness: Translated = {
   todo_other: "Treba urobiť: {{count}}",
   onboarding: {
     title: "Nastavenie s Botom {{main}}",
-    footer: "{{main}} vám pri spoločnej práci predstaví vždy iba jeden krok.",
+    footer: "{{main}} predstaví každý krok vo chvíli, keď na ňom záleží, počas spoločnej práce.",
     steps: {
       preferences: "Ako majú Boty pre vás pracovať",
       firstWork: "Prvá skutočná úloha",
@@ -29,8 +29,7 @@ export const readiness: Translated = {
     continue: "Pokračovať v čete",
     start: "Spustiť nastavenie v čete",
     again: "Spustiť nastavenie znova",
-    startLine:
-      "{{main}} navrhne nastavenia, ktoré sa k vám hodia, a potom vás prevedie ďalšími krokmi.",
+    startLine: "{{main}} začne prácou pre vás a ostatné predstaví, keď na tom záleží.",
     draft: "Pokračujme v nastavovaní Novogentu.",
     failed: "Nastavenie sa nezmenilo. Skúste to znova.",
   },
@@ -82,6 +81,7 @@ export const readiness: Translated = {
     toolsWaiting_many: "{{count}} zapnutého nástroja ešte treba nastaviť.",
     toolsWaiting_other: "{{count}} zapnutých nástrojov ešte treba nastaviť.",
     memoryOn: "Zapnutá pre všetky Boty.",
+    memorySilent: "Zapnutá, ale neodpovedá. Boty pokračujú bez nej.",
     memoryHere: "Vypnutá. Môže bežať na tomto serveri v Dockeri.",
     memoryDocker: "Vypnutá. Docker tu nebeží, preto sa pripája k službe pre pamäť inde.",
     memoryOutside: "Vypnutá. Tento server sa pripája k službe pre pamäť, ktorá beží inde.",
@@ -97,6 +97,7 @@ export const readiness: Translated = {
     backupsNotYet: "Zapnuté. Zatiaľ žiadna záloha.",
     backupsFailed: "Posledná záloha zlyhala.",
     backupsOnlyHere: "Všetky kópie sú iba na tomto počítači.",
+    backupsSameVolume: "Všetky kópie sú vo vlastnom zväzku kontajnera a stratia sa s ním.",
     backupsCopyFailed: "Posledná kópia mimo tohto počítača zlyhala.",
     backupsUnavailable: "Tento server nerobí zálohy.",
     phoneReady_one: "Vlastníkovi chodia na {{count}} zariadenie.",
@@ -109,6 +110,8 @@ export const readiness: Translated = {
     hermesCurrent: "Aktuálna verzia.",
     hermesUpdate: "Vyšla novšia verzia.",
     hermesUpdating: "Práve sa aktualizuje.",
+    hermesOutlived:
+      "Aktualizované, ale stále beží staršia verzia. Reštartuje sa, keď nebude pracovať žiaden Bot.",
     hermesUpdateElsewhere: "Vyšla novšia verzia; Hermes sa aktualizuje tam, odkiaľ sa spúšťa.",
     hermesUntested: "Pre tento Novogent aktuálna verzia. Vyšla novšia, ale ešte nie je vyskúšaná.",
     hermesAffects: "S nainštalovanou verziou nefungujú niektoré časti Novogentu.",

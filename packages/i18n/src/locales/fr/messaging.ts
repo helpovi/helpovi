@@ -74,6 +74,8 @@ export const messaging: Translated = {
     home: "Discussion principale",
     homeNote: "Hermes y envoie les résultats des routines.",
     guide: "Guide de configuration : {{platform}}",
+    dropsAllMail:
+      "Aucun e-mail n’atteint encore {{name}}. Ce Bot ne peut pas savoir de qui vient vraiment un e-mail avant d’en avoir vu quelques-uns. Envoyez-lui au moins trois e-mails depuis deux fournisseurs différents, puis appuyez sur Vérifier. Si ce message reste, remplissez « {{setting}} » dans Paramètres, comme le décrit le guide de configuration.",
     settings: "Paramètres",
     settingsNote:
       "Hermes les conserve uniquement pour ce Bot. Une clé enregistrée ne s’affiche plus jamais.",
@@ -168,6 +170,8 @@ export const messaging: Translated = {
     listed: "Connecté. Seules les personnes prévues à la configuration peuvent écrire à {{name}}.",
     paired: "Connecté. Les personnes que vous autorisez peuvent écrire à {{name}}.",
     nobody: "Connecté, mais personne ne peut encore écrire. Autorisez quelqu’un ci-dessous.",
+    senders_unknown:
+      "Connecté, mais aucun e-mail n’atteint encore {{name}}, qui ne peut pas savoir de qui vient vraiment un e-mail. Envoyez-lui quelques e-mails depuis deux fournisseurs différents, puis vérifiez de nouveau.",
     connected: "Connecté.",
     off: "Désactivé.",
     incomplete: "La configuration n’est pas terminée.",
@@ -338,6 +342,36 @@ export const messaging: Translated = {
       "Si vous acceptez, {{person}} discutera aussi avec {{name}}. Les notes du Bot et sa recherche dans les anciennes discussions seront alors désactivées pour tout le monde.",
     notKeptApart:
       "Aucun accès n’a été donné. L’ordinateur sur lequel fonctionne {{name}} n’a pas confirmé les paramètres qui protègent vos discussions. Réessayez dans une minute.",
+  },
+  chats: {
+    title: "Conversations ailleurs",
+    intro:
+      "Ce que les gens écrivent à {{name}} dans les applis de messagerie. Lisez ici, répondez dans l’appli.",
+    empty: "Personne n’a encore écrit à {{name}} dans une appli de messagerie.",
+    failed:
+      "Impossible de charger les conversations. Vérifiez que l’ordinateur du Bot {{name}} est allumé, puis réessayez.",
+    search: "Rechercher dans ces conversations",
+    searchFailed:
+      "Impossible de rechercher dans les conversations. Vérifiez que l’ordinateur du Bot {{name}} est allumé, puis réessayez.",
+    noMatch: "Aucune conversation ne contient ces mots.",
+    older: "Afficher les conversations plus anciennes",
+    group: "Un groupe sur {{platform}}",
+    botSaid: "{{name}} : {{text}}",
+    closed_one: "{{count}} conversation privée sur {{platform}}",
+    closed_many: "{{count}} de conversations privées sur {{platform}}",
+    closed_other: "{{count}} conversations privées sur {{platform}}",
+    closedWhy: "La personne qui écrit a un compte ici, elle seule peut donc la lire.",
+    with: "{{platform}}, avec {{name}}",
+    messages: "Messages",
+    readFailed:
+      "Impossible de charger cette conversation. Vérifiez que l’ordinateur du Bot {{name}} est allumé, puis réessayez.",
+    gone: "N’est plus conservée",
+    goneBody: "Cette conversation a été supprimée sur l’ordinateur du Bot.",
+    refused: "Vous ne pouvez pas lire cette conversation.",
+    answerThere: "Cette conversation se passe sur {{platform}}. Répondez là-bas.",
+    onlyRead: "Cette conversation se passe sur {{platform}}. Ici, vous pouvez seulement la lire.",
+    mine: "Vous êtes la seule personne à pouvoir la lire ici.",
+    open: "Ouvrir {{platform}}",
   },
   person: {
     telegram: "Compte Telegram {{id}}",

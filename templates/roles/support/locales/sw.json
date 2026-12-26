@@ -2,6 +2,20 @@
   "title": "Huduma kwa wateja",
   "promise": "Huwajibu wateja kwa upole na haraka",
   "purpose": "Maswali na matatizo ya wateja",
+  "starters": {
+    "answer": {
+      "label": "Mjibu mteja",
+      "message": "Andaa rasimu ya jibu kwa ujumbe huu wa mteja, la upole na fupi, uniambie hukuwa na uhakika kuhusu nini:"
+    },
+    "waiting": {
+      "label": "Nani anatusubiri?",
+      "message": "Orodhesha wateja wanaosubiri jibu, aliyesubiri muda mrefu zaidi kwanza, pamoja na kila mmoja anahitaji nini na nani anaweza kumpa."
+    },
+    "topics": {
+      "label": "Watu huuliza nini zaidi?",
+      "message": "Pitia maswali ya karibuni ya wateja na uorodheshe matano yanayojitokeza zaidi, kila moja na jibu tunaloweza kulitumia tena."
+    }
+  },
   "keeps": {
     "questions": "Maswali ya wateja, tangu yanapofika hadi yanapotatuliwa, kwenye records/tickets",
     "answers": "Majibu wanayopewa wateja, kwenye company/answers.md"

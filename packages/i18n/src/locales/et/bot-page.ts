@@ -20,6 +20,15 @@ export const botPage: Translated = {
       "Sinu sõnumid Botile {{name}} selle nädala päevade kaupa. Kõige rohkem: {{day}}, {{count}} sõnumit.",
     mostUsed: "Enim kasutatud",
   },
+  firstTime: {
+    line_one: "Sel kuul võeti kohe vastu {{accepted}} tööd {{count}} tööst",
+    line_other: "Sel kuul võeti kohe vastu {{accepted}} tööd {{count}} tööst",
+    unchecked_one: "Veel {{count}} tööd ei kontrollinud keegi, seega seda ei arvestata.",
+    unchecked_other: "Veel {{count}} tööd ei kontrollinud keegi, seega neid ei arvestata.",
+    returned: "Tagasi tulnud töö",
+    unseen_one: "Veel {{count}} töö tuli tagasi, mida sa avada ei saa.",
+    unseen_other: "Veel {{count}} tööd tuli tagasi, mida sa avada ei saa.",
+  },
   kinds: {
     web: "Veeb",
     browser: "Brauser",
@@ -41,6 +50,37 @@ export const botPage: Translated = {
     title: "Välimus ja käitumine",
     save: "Salvesta muudatused",
     discard: "Loobu",
+  },
+  initiative: {
+    title: "Mida ta ise esile toob",
+    advice: "Millal ta ise sõna võtab",
+    inherit: "Nagu tööruumis ({{level}})",
+    askedHint: "Ta ei lisa nõuandeid ega tõstata järeltegevusi, kui keegi ei küsi.",
+    mattersHint: "Ta toob midagi esile ühe korra, kui see muudab tulemust.",
+    alwaysHint: "Ta toob midagi esile iga kord, kui näeb paremat viisi.",
+    wishes: "Mida esile tuua ja mida välja jätta",
+    wishesHint: "{{name}} järgib sinu sõnu enne ülaltoodud valikut.",
+    examplesLabel: "Näidisread alustamiseks",
+    examples: {
+      raise: "Too esile: sel nädalal tasumisele kuuluvad arved ja vastust ootavad kliendid",
+      leaveOut: "Jäta välja: arved alla 100",
+      often: "Kui sageli: kõige rohkem kaks korda nädalas",
+      tone: "Toon: üks lühike lause, ilma kiitmata",
+    },
+    learned: "Mida ta on õppinud",
+    learnedHint:
+      "{{name}} kirjutas selle selle põhjal, kuidas sa tema kaarte hindasid. Saad seda parandada või tühjendada.",
+    learnedNone:
+      "Veel midagi pole. {{name}} kirjutab siia lühikese kokkuvõtte, kui mõnda tema kaarti on hinnatud.",
+    always:
+      "Ükski neist ei pea kinni vigu, ohte, saabuvaid tähtaegu ega küsimusi, mille taga {{name}} töö seisab.",
+    onlyMe: "Kas midagi on ainult sinu jaoks?",
+    ownRules: "Kirjuta oma tööreegel",
+    save: "Salvesta",
+    clear: "Tühjenda",
+    cleared: "Tühjendatud.",
+    failed: "Seda ei õnnestunud salvestada. Proovi uuesti.",
+    loadError: "Seda, mida ta esile toob, ei õnnestunud laadida. Proovi uuesti.",
   },
   manage: {
     title: "Haldamine",

@@ -2,6 +2,20 @@
   "title": "Software",
   "promise": "Bygger, tester og retter din software",
   "purpose": "Kode, tests og udgivelser",
+  "starters": {
+    "bug": {
+      "label": "Ret en fejl",
+      "message": "Find ud af, hvorfor det sker, ret det, og vis mig den test, der beviser det. Hvad jeg gjorde, og hvad jeg så:"
+    },
+    "feature": {
+      "label": "Byg noget lille",
+      "message": "Byg dette. Fortæl mig først i få linjer, hvordan du vil gøre det, og hvad det berører. Det, jeg vil have:"
+    },
+    "review": {
+      "label": "Gennemgå en ændring",
+      "message": "Gennemgå denne ændring. Nævn, hvad der kan gå galt, hvad ingen test dækker, og hvad du ville skrive anderledes:"
+    }
+  },
   "keeps": {
     "projects": "Softwareprojekter og deres milepæle, i records/projects og records/milestones",
     "code": "Koden under projects/ og dens tests"

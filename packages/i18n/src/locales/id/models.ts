@@ -6,6 +6,22 @@ export const models: Translated = {
   routineDescription:
     "Model yang dipakai rutinitas ini untuk berpikir. Selama belum dipilih, modelnya mengikuti {{name}}.",
   botsOwn: "Sama dengan {{name}}",
+  follow: {
+    same: "Sama dengan {{name}} ({{model}})",
+    workspace: "ruang kerja",
+    itsTeam: "timnya",
+    line: "Memakai model yang sama dengan {{name}}",
+    own: "Punya model sendiri",
+  },
+  team: {
+    title: "Model tim",
+    hint: "Bot di tim ini yang tidak punya model sendiri memakainya.",
+    unread: "Gagal membaca model",
+    saved: "Tim {{name}} akan memakai {{model}}.",
+    savedInherit: "Tim {{name}} kembali mengikuti yang di atasnya.",
+    kept_other: "{{names}} tidak bisa memakai model itu dan tetap memakai modelnya sendiri.",
+    nobody: "Tidak ada Bot di tim ini yang bisa memakai model itu.",
+  },
   search: "Cari model",
   pinned: "Disematkan",
   pin: "Sematkan {{model}}",
@@ -54,5 +70,11 @@ export const models: Translated = {
     note: "Jika punya model sendiri, asisten tidak beralih ke model cadangan saat model itu tidak bisa menjawab.",
     saved: "Asisten baru akan memakai {{model}}",
     savedOwn: "Asisten baru akan memakai model yang sama dengan Bot",
+    carryOn: "Lanjut sendiri",
+    carryOnHint:
+      "Asisten yang terhenti karena batas penggunaan atau mulai ulang melanjutkan dari tempatnya berhenti, maksimal dua kali dan dalam enam jam. Ini memakai lebih banyak anggaran Bot saat tidak ada yang mengawasi. Yang Anda hentikan tetap berhenti.",
+    needsBudget:
+      "Asisten {{name}} bisa lanjut sendiri setelah ada anggaran yang membatasi pengeluarannya.",
+    setBudget: "Atur anggaran dulu",
   },
 };

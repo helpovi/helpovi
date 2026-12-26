@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} vrea să modifice fișiere dintr-un folder",
     site: "{{name}} vrea acces la {{host}}",
     screen: "{{name}} vrea să își folosească computerul",
+    schedule: "{{name}} vrea să configureze o rutină",
+    scheduleEdit: "{{name}} vrea să modifice o rutină",
     reason: "De ce întreabă: {{reason}}",
     once: "Permite",
     session: "Permite în această conversație",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Adaugă unui Bot o conexiune după adresă",
+      },
+      mail: {
+        setUp: "Dă unui Bot o adresă de e-mail proprie",
       },
       memory: {
         addLinkedSpace: "Conectează un spațiu de memorie de pe alt computer",
@@ -129,6 +134,35 @@ export const asks: Translated = {
       "Setările schimbă felul în care lucrează Boții aici. Cere-i unui proprietar să deschidă această conversație.",
     failed: "Nu s-au salvat toate setările. Încearcă din nou.",
   },
+  share: {
+    title: "Ar trebui să știe toți de aici?",
+    titleTeam: "Ar trebui să știe echipa condusă de {{name}}?",
+    readers:
+      "Dacă accepți, orice Bot poate folosi exact această propoziție, iar toți cei de aici o pot citi în memoria comună, cu numele tău.",
+    readersTeam:
+      "Dacă accepți, Boții din echipa condusă de {{name}} pot folosi exact această propoziție, iar cine poate deschide memoria acelei echipe o citește cu numele tău.",
+    rest: "Nimic altceva din această conversație nu o însoțește. Fără răspuns rămâne doar a ta.",
+    replaces: "Înlocuiește „{{text}}”.",
+    contradicts: "Contrazice „{{text}}”. Aceea rămâne valabilă până alege un proprietar.",
+    yes: "Da, distribuie",
+    no: "Doar eu",
+    outcome: {
+      shared: "Distribuită",
+      waiting: "Așteaptă un proprietar",
+      private: "Păstrată doar pentru tine",
+      refused: "Rămâne informația veche",
+      removed: "Nu mai este distribuită",
+    },
+    outcomeLine: {
+      shared: "Ceilalți Boți pot folosi această propoziție de la următorul lor răspuns.",
+      waiting:
+        "Contrazice ceva distribuit mai demult. Acela rămâne valabil până alege un proprietar.",
+      private: "Nimeni altcineva nu a aflat.",
+      refused: "Un proprietar s-a uitat la amândouă și a păstrat ce era înainte.",
+      removed: "A fost retrasă, așa că ceilalți Boți nu o folosesc.",
+    },
+    failed: "Răspunsul tău nu s-a salvat. Încearcă din nou.",
+  },
   sudo: {
     title: "{{name}} are nevoie de parola computerului",
     field: "Parolă",
@@ -180,6 +214,24 @@ export const asks: Translated = {
     forgot: "{{name}} te va întreba din nou data viitoare.",
     failed: "Răspunsul nu s-a putut retrage. Încearcă din nou.",
     gone: "Acest răspuns nu mai poate fi retras.",
+  },
+  files: {
+    attach: "Adaugă o imagine sau un fișier",
+    failed: "Un fișier nu s-a încărcat. Încearcă din nou sau trimite mesajul fără el.",
+    retry: "Reîncearcă {{name}}",
+  },
+  settled: {
+    region: "Răspunsuri netrimise",
+    title: "S-a rezolvat cât timp scriai",
+    copy: "Copiază",
+    copied: "Copiat",
+    send: "Trimite în conversația cu {{name}}",
+    message: "Despre „{{title}}”, care s-a rezolvat cât timp îmi scriam răspunsul:\n\n{{text}}",
+    sent: "Trimis în conversația cu {{name}}.",
+    sendFailed: "Mesajul nu a ajuns la {{name}}. Textul tău este încă aici.",
+    letGo: "Renunță la răspuns",
+    gone: "Ai renunțat la răspuns.",
+    undo: "Anulează",
   },
   stopAsking: {
     action: "Nu mai întreba în această conversație",

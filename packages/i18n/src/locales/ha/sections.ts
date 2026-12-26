@@ -2,6 +2,7 @@ import type { Translated } from "../../translation";
 
 export const sections: Translated = {
   name: "Sunan sashe",
+  pinned: "Waɗanda aka liƙa",
   loose: "Sauran hirarraki",
   placeholder: "Abokan hulɗa, Gida…",
   save: "Ajiye",

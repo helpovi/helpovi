@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Hakukonenäkyvyys",
+      "starters": {
+        "audit": {
+          "label": "Tarkista sivu hakua varten",
+          "message": "Tarkista tämä sivu hakukoneen ja lukijan näkökulmasta ja luettele viisi muutosta, joista olisi eniten hyötyä, paras ensin. Osoite:"
+        },
+        "words": {
+          "label": "Selvitä, mitä ihmiset hakevat",
+          "message": "Selvitä, mitä ihmiset hakevat tästä aiheesta, ryhmittele haut sen mukaan, mitä he haluavat, ja kerro, mitkä sivut meidän pitäisi kirjoittaa ensin:"
+        },
+        "changes": {
+          "label": "Mikä muuttui tässä kuussa?",
+          "message": "Näytä, mitkä sivut saivat ja menettivät hakukäyntejä tässä kuussa, miksi arvelet niin käyneen ja mitä kullekin kannattaa tehdä."
+        }
+      },
       "when": "Kolme asiakasta maksaa hakukoneoptimoinnista",
       "keeps": {
         "rankings": "Jokaisen asiakkaan hakusijoitukset, tekninen hakukoneoptimointi ja uudelleenohjaukset"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Artikkelit, sivut ja sähköpostit",
+      "starters": {
+        "article": {
+          "label": "Luonnostele artikkeli",
+          "message": "Luonnostele artikkeli tälle asiakkaalle. Aihe, lukijat ja mitä heidän pitäisi tehdä lukemisen jälkeen:"
+        },
+        "email": {
+          "label": "Kirjoita uutiskirje",
+          "message": "Kirjoita näistä uutisista uutiskirje ja ehdota kolme otsikkoriviä, joista valita:"
+        },
+        "calendar": {
+          "label": "Suunnittele kuukauden sisältö",
+          "message": "Suunnittele tälle asiakkaalle kuukauden sisältö: mitä julkaistaan, milloin, missä ja miksi. Asiakas ja mitä he haluavat saavuttaa:"
+        }
+      },
       "when": "Asiakkaille on luvattu yli kymmenen sisältöä kuukaudessa",
       "keeps": {
         "calendar": "Toimeksiannot, luonnokset ja sisältökalenteri"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Mainoskampanjat",
+      "starters": {
+        "campaign": {
+          "label": "Suunnittele mainoskampanja",
+          "message": "Suunnittele mainoskampanja, jossa on kohderyhmät, budjetin jako ja luku, joka kertoo sen toimivan. Asiakas, tarjous ja budjetti:"
+        },
+        "texts": {
+          "label": "Kirjoita mainostekstit",
+          "message": "Kirjoita tälle tarjoukselle viisi mainostekstiä, joissa jokaisessa on eri syy klikata, ja pysy alustan rajoissa. Tarjous ja alusta:"
+        },
+        "spend": {
+          "label": "Minne rahaa valuu hukkaan?",
+          "message": "Käy läpi käynnissä olevat kampanjat, näytä, missä raha ei tuo mitään, ja kerro, mitä lopettaisit tai siirtäisit. Älä muuta vielä mitään."
+        }
+      },
       "when": "Mainostilejä on käytössä yli kolme tai mainontaan kuluu yli 10 000 USD kuukaudessa",
       "keeps": {
         "campaigns": "Mainoskampanjat: budjetit, kulut ja tuotto"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Sosiaalinen media",
+      "starters": {
+        "week": {
+          "label": "Suunnittele viikon julkaisut",
+          "message": "Suunnittele tälle asiakkaalle viikon julkaisut: teksti, mitä kuvassa näkyy ja paras aika kullekin. Asiakas ja mitä uutta:"
+        },
+        "reply": {
+          "label": "Vastaa kommenttiin",
+          "message": "Kirjoita tähän kommenttiin kaksi vastausta, lyhyt ja lämpimämpi, asiakkaan äänellä. Asiakas ja kommentti:"
+        },
+        "best": {
+          "label": "Mitkä julkaisut menestyivät?",
+          "message": "Katso viime kuukauden julkaisut: mitkä menestyivät parhaiten, mitä yhteistä niillä on ja mitä meidän pitäisi kokeilla seuraavaksi."
+        }
+      },
       "when": "Julkaisuja lähtee joka päivä vähintään kahdelle asiakkaalle",
       "keeps": {
         "posts": "Somejulkaisut, niiden hyväksyntä ja vastaukset yhteisölle"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Käyttöliittymät ja design-järjestelmät",
+      "starters": {
+        "screen": {
+          "label": "Suunnittele näkymä",
+          "message": "Suunnittele tämä näkymä. Kysy ensin, mitä sinun täytyy tietää, ja näytä sitten ensimmäinen versio. Kuka sitä käyttää ja mitä hänen täytyy saada tehtyä:"
+        },
+        "review": {
+          "label": "Arvioi suunnitelma",
+          "message": "Arvioi liittämäni suunnitelma: mitä uusi käyttäjä ei ymmärtäisi, mitä on vaikea käyttää ja mitä kannattaa muuttaa ensin."
+        },
+        "system": {
+          "label": "Aloita suunnittelujärjestelmä",
+          "message": "Luo tälle asiakkaalle suunnittelujärjestelmän pohja: värit, typografia, välit ja ensimmäiset säätimet. Brändi ja mihin sitä käytetään:"
+        }
+      },
       "when": "Jokainen uusi projekti joutuu odottamaan suunnittelua, ennen kuin se voi alkaa",
       "keeps": {
         "screens": "Käyttöliittymät, design-järjestelmät ja designien hyväksynnät"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Testaus",
+      "starters": {
+        "test": {
+          "label": "Testaa sivu tai sovellus",
+          "message": "Testaa tämä kuin käyttäjä, puhelimella ja tietokoneella. Luettele, mikä hajoaa ja miten sen näkee, pahin ensin. Osoite:"
+        },
+        "plan": {
+          "label": "Kirjoita testaussuunnitelma",
+          "message": "Kirjoita tälle muutokselle lyhyt testaussuunnitelma: mikä voi hajota, miten kukin osa tarkistetaan ja mitä voi jättää pois. Muutos:"
+        },
+        "ready": {
+          "label": "Voiko tämän julkaista?",
+          "message": "Käy läpi tämän projektin avoimet virheet ja viime testiajot ja kerro, voiko sen julkaista, ja jos ei, mikä estää. Projekti:"
+        }
+      },
       "when": "Jotain julkaistaan joka viikko tai asiakas on löytänyt kuukauden aikana kahdesti vian, jota emme huomanneet",
       "keeps": {
         "tests": "Testiajot, julkaisujen tarkistukset ja vikailmoitukset"

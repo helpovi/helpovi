@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "טוען בוטים…",
   unread: "הודעות חדשות",
+  markUnread: "סימון כלא נקרא",
+  unreadFailed: "הסימון כלא נקרא נכשל. נסו שוב.",
+  markedUnread: "מסומן כלא נקרא",
   more: "עוד אפשרויות עבור {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -30,6 +33,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} עוזרים עובדים…",
     empty: "אין עדיין הודעות",
     unreachable: "אין חיבור לבוט הזה",
+    failed: "התשובה האחרונה לא הסתיימה",
+    carriesOn: "הגעה למגבלה, ממשיך ב-{{time}}",
   },
   doing: {
     web: "מחפש באינטרנט…",
@@ -57,6 +62,10 @@ export const roster: Translated = {
     groupNamed: "כותב בקבוצה ״{{title}}״…",
     chat: "מתכתב באפליקציה אחרת…",
     chatOn: "מתכתב באפליקציית {{app}}…",
+    topic: "עובד בנושא…",
+    topicNamed: "עובד בנושא ״{{title}}״…",
+    topicWaits: "ממתין לכם בנושא",
+    topicWaitsNamed: "ממתין לכם בנושא ״{{title}}״",
     waitingThere: "ממתין שם לתשובה",
   },
   app: {
@@ -110,6 +119,8 @@ export const roster: Translated = {
     failed: "הבחירה לא נשמרה. נסו שוב.",
   },
   menu: {
+    pin: "הצמדה",
+    unpin: "ביטול ההצמדה",
     home: "פתיחה בדף הבית שלי",
     leaveHome: "לא לפתוח בדף הבית שלי",
     edit: "עריכה",
@@ -132,6 +143,8 @@ export const roster: Translated = {
     giveWork: "בחרו בוט מימין, או כתבו כאן מה צריך לעשות והבוט {{name}} יחלק את העבודה.",
     yours: "מה הבוט {{name}} יעשה?",
     writeHere: "בחרו בוט אחר מימין, או כתבו כאן אל {{name}}.",
+    giveWorkAlone: "כתבו כאן את העבודה, והבוט {{name}} יחלק אותה.",
+    writeAlone: "כתבו אל {{name}} כאן.",
     placeholder: "משימה או שאלה עבור {{name}}…",
     waiting: "ממתין לכם",
     openForYou: "לדף ״בשבילכם״",

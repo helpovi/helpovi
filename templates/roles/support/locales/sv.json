@@ -2,6 +2,20 @@
   "title": "Kundtjänst",
   "promise": "Svarar kunderna vänligt och snabbt",
   "purpose": "Kundernas frågor och problem",
+  "starters": {
+    "answer": {
+      "label": "Svara en kund",
+      "message": "Skriv ett utkast till svar på det här kundmeddelandet, vänligt och kort, och säg vad du var osäker på:"
+    },
+    "waiting": {
+      "label": "Vem väntar på oss?",
+      "message": "Lista kunderna som väntar på svar, den som väntat längst först, med vad var och en behöver och vem som kan ge det."
+    },
+    "topics": {
+      "label": "Vad frågar folk mest om?",
+      "message": "Gå igenom de senaste kundfrågorna och lista de fem vanligaste, med ett svar vi kan återanvända för varje."
+    }
+  },
   "keeps": {
     "questions": "Kundfrågor, från första meddelandet till löst, i records/tickets",
     "answers": "Svaren som kunderna får, i company/answers.md"

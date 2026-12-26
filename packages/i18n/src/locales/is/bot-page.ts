@@ -20,6 +20,15 @@ export const botPage: Translated = {
       "Skilaboð sem {{name}} fékk frá þér á hverjum degi í þessari viku. Mest: {{day}}, {{count}}.",
     mostUsed: "Mest notað",
   },
+  firstTime: {
+    line_one: "Samþykkt í fyrstu tilraun í þessum mánuði: {{accepted}} af {{count}} verki",
+    line_other: "Samþykkt í fyrstu tilraun í þessum mánuði: {{accepted}} af {{count}} verkum",
+    unchecked_one: "Enginn fór yfir {{count}} verk í viðbót, svo það er ekki talið með.",
+    unchecked_other: "Enginn fór yfir {{count}} verk í viðbót, svo þau eru ekki talin með.",
+    returned: "Vinna sem kom til baka",
+    unseen_one: "{{count}} verk í viðbót kom til baka sem þú getur ekki opnað.",
+    unseen_other: "{{count}} verk í viðbót komu til baka sem þú getur ekki opnað.",
+  },
   kinds: {
     web: "Vefur",
     browser: "Vafri",
@@ -41,6 +50,37 @@ export const botPage: Translated = {
     title: "Útlit og hegðun",
     save: "Vista breytingar",
     discard: "Fleygja",
+  },
+  initiative: {
+    title: "Það sem Bottinn bendir á",
+    advice: "Hvenær Bottinn tekur til máls að eigin frumkvæði",
+    inherit: "Eins og vinnusvæðið ({{level}})",
+    askedHint: "Bottinn bætir ekki við ábendingum og fylgir engu eftir nema einhver biðji um það.",
+    mattersHint: "Bottinn nefnir eitthvað einu sinni þegar það breytir niðurstöðunni.",
+    alwaysHint: "Bottinn nefnir eitthvað í hvert sinn sem hann sér betri leið.",
+    wishes: "Hvað á að nefna og hverju á að sleppa",
+    wishesHint: "{{name}} tekur orð þín fram yfir valið hér að ofan.",
+    examplesLabel: "Línur til að byrja á",
+    examples: {
+      raise: "Nefndu: reikninga sem falla í gjalddaga í vikunni og viðskiptavini sem bíða svars",
+      leaveOut: "Slepptu: sölureikningum undir 100",
+      often: "Hversu oft: mest tvisvar í viku",
+      tone: "Tónn: ein stutt setning, ekkert hrós",
+    },
+    learned: "Það sem Bottinn hefur lært",
+    learnedHint:
+      "{{name}} skrifaði þetta út frá því hvernig þið metið kortin. Þú getur leiðrétt það eða hreinsað.",
+    learnedNone:
+      "Ekkert enn. {{name}} skrifar hér stutta samantekt þegar fólk hefur metið nokkur kort.",
+    always:
+      "Ekkert af þessu heldur aftur af villum, hættum, frestum sem renna út eða spurningum sem stöðva vinnuna. {{name}} nefnir það alltaf.",
+    onlyMe: "Er þetta bara fyrir þig?",
+    ownRules: "Skrifaðu eigin vinnureglu",
+    save: "Vista",
+    clear: "Hreinsa",
+    cleared: "Hreinsað.",
+    failed: "Ekki tókst að vista þetta. Reyndu aftur.",
+    loadError: "Ekki tókst að sækja það sem Bottinn bendir á. Reyndu aftur.",
   },
   manage: {
     title: "Umsjón",

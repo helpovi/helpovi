@@ -2,6 +2,20 @@
   "title": "Vývoj softwaru",
   "promise": "Vyvíjí, testuje a opravuje váš software",
   "purpose": "Kód, testy a vydání",
+  "starters": {
+    "bug": {
+      "label": "Opravit chybu",
+      "message": "Zjisti, proč se to děje, oprav to a ukaž mi test, který to dokazuje. Můj postup a co se stalo:"
+    },
+    "feature": {
+      "label": "Vytvořit něco malého",
+      "message": "Vytvoř tohle. Nejdřív mi v pár řádcích řekni, jak to uděláš a čeho se to dotkne. Co chci:"
+    },
+    "review": {
+      "label": "Posoudit změnu",
+      "message": "Posuď tuto změnu. Pojmenuj, co se může rozbít, co nepokrývá žádný test a co by šlo napsat jinak:"
+    }
+  },
   "keeps": {
     "projects": "Softwarové projekty a jejich milníky, v records/projects a records/milestones",
     "code": "Kód v projects/ a jeho testy"

@@ -19,6 +19,7 @@ export const rules: Translated = {
   readWhen: "Ìgbà tí wọ́n ń kà á: {{when}}",
   writtenBy: "{{name}}, {{when}}",
   writtenVia: "{{name}} nípasẹ̀ {{bot}}, {{when}}",
+  learnedBy: "{{bot}} kọ́ èyí láti inú iṣẹ́ rẹ̀, {{when}}",
   someone: "Ẹnì kan",
   scope: {
     label: "Ẹni tó wà fún",

@@ -2,6 +2,20 @@
   "title": "소프트웨어",
   "promise": "소프트웨어를 개발하고, 테스트하고, 고쳐요",
   "purpose": "코드, 테스트, 릴리스",
+  "starters": {
+    "bug": {
+      "label": "버그 고치기",
+      "message": "왜 이런 일이 생기는지 찾아 고치고 그것을 증명하는 테스트를 보여 줘. 내가 한 것과 본 것:"
+    },
+    "feature": {
+      "label": "작은 것 만들기",
+      "message": "이걸 만들어 줘. 먼저 어떻게 할지와 무엇이 영향을 받는지 몇 줄로 알려 줘. 원하는 것:"
+    },
+    "review": {
+      "label": "변경 검토",
+      "message": "이 변경을 검토해 줘. 고장 날 수 있는 것, 테스트가 다루지 않는 것, 다르게 쓸 부분을 알려 줘:"
+    }
+  },
   "keeps": {
     "projects": "소프트웨어 프로젝트와 마일스톤 (records/projects, records/milestones)",
     "code": "projects/ 폴더의 코드와 테스트"

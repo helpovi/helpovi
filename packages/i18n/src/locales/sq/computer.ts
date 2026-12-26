@@ -167,7 +167,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Një kontejner Docker",
-        hint: "Komandat ekzekutohen në një kontejner të tyrin, me një hapësirë pune që ruhet. Serverin nuk e arrijnë dot.",
+        hint: "Komandat ekzekutohen në një kontejner të tyrin, me një hapësirë pune që ruhet. Hapat në shfletuesin e tij kryhen ende në server.",
       },
       modal: {
         label: "Një mjedis i izoluar në Modal",

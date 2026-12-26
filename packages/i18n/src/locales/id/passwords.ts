@@ -82,6 +82,26 @@ export const passwords: Translated = {
     not_found: "Sudah dihapus sebelumnya.",
     failed: "Gagal menyimpan. Coba lagi.",
   },
+  signIns: {
+    title: "Masuk ke",
+    note: "Situs web tempat {{name}} masuk di browsernya. Keluar di sini tidak mengakhiri login di tempat lain, dan akunnya tetap ada. Untuk mengakhiri itu juga, pakai pengaturan situsnya sendiri.",
+    empty:
+      "Belum ada situs web. Situs muncul di sini saat {{name}} masuk dengan info login tersimpan, atau saat Anda masuk untuknya di komputernya.",
+    loadError: "Gagal membaca tempat Bot masuk.",
+    by: {
+      login: "Sejak {{day}}, dengan info login tersimpan",
+      person: "Sejak {{day}}, oleh orang di komputernya",
+    },
+    waiting: "Belum keluar. Ini terjadi sebelum Bot membuka halaman berikutnya.",
+    signOut: "Keluar",
+    signOutOf: "Keluar dari {{site}}",
+    ask: "Keluar tidak bisa diurungkan. Bot harus masuk lagi untuk memakai situs ini.",
+    along: "Ikut keluar: {{sites}}.",
+    alongMore_other: "Ikut keluar: {{sites}} dan {{count}} lainnya.",
+    ended: "Sudah keluar dari {{site}}.",
+    willEnd: "Belum keluar dari {{site}}. Ini terjadi sebelum Bot membuka halaman berikutnya.",
+    failed: "Gagal keluar. Coba lagi.",
+  },
   keys: {
     title: "Kunci",
     note: "Kunci yang diberikan koneksi dan layanan kepada {{name}} disimpan di sini, bersama kunci yang Anda tambahkan untuk perintahnya. Novogent tidak pernah menampilkan isi kunci.",

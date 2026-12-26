@@ -2,8 +2,22 @@
   "title": "Textagerð",
   "promise": "Breytir hráum hugmyndum í skýran texta",
   "purpose": "Skrif og ritstjórn",
+  "starters": {
+    "draft": {
+      "label": "Skrifa fyrstu drög",
+      "message": "Skrifaðu fyrstu drög upp úr þessum punktum. Hver les textann, hve langur hann á að vera og punktarnir:"
+    },
+    "edit": {
+      "label": "Gera texta skýrari",
+      "message": "Gerðu þennan texta skýrari og styttri án þess að breyta merkingunni og teldu svo upp hverju þú breyttir:"
+    },
+    "titles": {
+      "label": "Tíu fyrirsagnir",
+      "message": "Gefðu mér tíu fyrirsagnir fyrir þetta, frá látlausum til djarfra og segðu hverja þú myndir nota:"
+    }
+  },
   "keeps": {
-    "voice": "Rödd fyrirtækisins og textar þess, í writing/"
+    "voice": "Rödd fyrirtækisins í company/brand.md og textar þess í writing/"
   },
   "firstTask": "Lýsa rödd okkar út frá því sem við höfum þegar skrifað"
 }

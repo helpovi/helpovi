@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "Sauri",
     channels: "A manhajojin saƙo",
   },
+  looks: "Duba takardu kafin miƙa su",
+  looksNote:
+    "Yana duba kowane shafi na gabatarwa, fayilolin Word da PDF da ya gama, ya gyara abin da ya samu. Wannan na ɗaukar ɗan ƙarin lokaci kuma yana ƙara amfani da model.",
+  looksError: "An kasa ajiye wannan. Ku tabbatar Hermes yana aiki, sannan ku sake gwadawa.",
   summaryNote: "Canjin da kuka yi a nan zai fara aiki daga saƙo na gaba.",
   helpersNote: "Mataimaka kwafin Bot ɗin ne da ke yin ɓangarorin babban aiki a lokaci guda.",
   known: {

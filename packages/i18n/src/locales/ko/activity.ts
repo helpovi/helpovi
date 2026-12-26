@@ -1,0 +1,51 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "활동",
+  intro: "봇이 무엇을 언제 했는지 보여 줘요.",
+  views: "표시할 항목",
+  worked: {
+    title: "누가 언제 일했는지",
+    period: "기간",
+    day: "24시간",
+    week: "7일",
+    waits: "확인 필요",
+    waiting: "확인 필요",
+    busy: "사용 중",
+    busyNote: "“사용 중”은 다른 사람의 채팅처럼 열 수 없는 일이에요.",
+    runs: "{{name}}, {{count}}번",
+    several_other: "일 {{count}}건",
+    kinds: {
+      cards: "작업",
+      routines: "루틴",
+      chats: "채팅",
+      busy: "사용 중",
+    },
+    empty: "이 기간에 일한 봇이 없어요.",
+    loadFailed: "지금은 누가 언제 일했는지 불러올 수 없어요.",
+  },
+  between: {
+    title: "봇끼리",
+    intro_other: "최근 {{count}}일 동안 봇끼리 서로 물어본 내용이에요.",
+    empty: "최근에 다른 봇에게 물어본 봇이 없어요.",
+    loadFailed: "지금은 봇끼리 물어본 내용을 불러올 수 없어요.",
+    unread: "지금은 {{names}} 내용을 읽을 수 없어서 빠진 것이 있을 수 있어요.",
+    earlier: "이전 내용 보기",
+    forCard: "“{{title}}” 관련",
+    answer: "{{name}}의 답변",
+    why: "답변이 없는 이유",
+    line: {
+      answered: "{{from}}, {{to}}에게 질문",
+      waiting: "{{from}}, {{to}}의 답변을 기다리는 중",
+      elsewhere: "{{from}}, {{to}}에게 질문",
+      failed: "{{from}}, {{to}}의 답변을 받지 못함",
+      told: "{{from}}, {{to}}에게 전달",
+    },
+    note: {
+      waiting: "아직 답변이 없어요.",
+      elsewhere: "답변은 나중에 {{to}}의 채팅에 왔어요.",
+      failed: "질문이 답변 없이 끝났어요.",
+      told: "답변을 요청하지 않았어요.",
+    },
+  },
+};

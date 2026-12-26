@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} želi da menja fajlove u folderu",
     site: "{{name}} želi da pristupi adresi {{host}}",
     screen: "{{name}} želi da koristi svoj računar",
+    schedule: "{{name}} želi da napravi rutinu",
+    scheduleEdit: "{{name}} želi da izmeni rutinu",
     reason: "Razlog: {{reason}}",
     once: "Dozvoli",
     session: "Dozvoli za ovo ćaskanje",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Dodaje Botu integraciju preko adrese",
+      },
+      mail: {
+        setUp: "Daje Botu njegovu imejl adresu",
       },
       memory: {
         addLinkedSpace: "Povezuje prostor memorije sa drugog računara",
@@ -128,6 +133,35 @@ export const asks: Translated = {
       "Menja način na koji Botovi ovde rade. Zamolite vlasnika da otvori ovo ćaskanje.",
     failed: "Nisu sva podešavanja sačuvana. Pokušajte ponovo.",
   },
+  share: {
+    title: "Treba li da svi ovde ovo znaju?",
+    titleTeam: "Treba li da ovo zna i tim koji vodi {{name}}?",
+    readers:
+      "Ako pristanete, svaki Bot može da koristi tačno ovu rečenicu, a svi ovde mogu da je čitaju u zajedničkoj memoriji uz vaše ime.",
+    readersTeam:
+      "Ako pristanete, Botovi iz tima koji vodi {{name}} mogu da koriste tačno ovu rečenicu, a ko sme da otvori memoriju tog tima, čita je uz vaše ime.",
+    rest: "Ništa drugo iz ovog ćaskanja ne ide uz nju. Bez odgovora ostaje samo vaša.",
+    replaces: "Zamenjuje „{{text}}“.",
+    contradicts: "U suprotnosti je sa „{{text}}“. To važi dok neki vlasnik ne odluči.",
+    yes: "Da, podeli",
+    no: "Samo ja",
+    outcome: {
+      shared: "Podeljeno",
+      waiting: "Čeka vlasnika",
+      private: "Ostaje samo vaše",
+      refused: "Ostaje raniji podatak",
+      removed: "Više nije podeljeno",
+    },
+    outcomeLine: {
+      shared: "Drugi Botovi mogu da koriste ovu rečenicu od svog sledećeg odgovora.",
+      waiting:
+        "U suprotnosti je sa nečim što je ranije podeljeno. To važi dok neki vlasnik ne odluči.",
+      private: "Nikome drugom nije rečeno.",
+      refused: "Vlasnik je pogledao oba i zadržao ono od ranije.",
+      removed: "Povučeno je, pa ga drugi Botovi ne koriste.",
+    },
+    failed: "Vaš odgovor nije sačuvan. Pokušajte ponovo.",
+  },
   sudo: {
     title: "{{name}} traži lozinku računara",
     field: "Lozinka",
@@ -179,6 +213,24 @@ export const asks: Translated = {
     forgot: "{{name}} će sledeći put ponovo pitati.",
     failed: "Odgovor nije povučen. Pokušajte ponovo.",
     gone: "Ovaj odgovor više ne može da se povuče.",
+  },
+  files: {
+    attach: "Dodaj sliku ili fajl",
+    failed: "Jedan fajl nije otpremljen. Pokušajte ponovo ili pošaljite poruku bez njega.",
+    retry: "Pokušaj ponovo: {{name}}",
+  },
+  settled: {
+    region: "Odgovori koji nisu poslati",
+    title: "Ovo je rešeno dok ste pisali",
+    copy: "Kopiraj",
+    copied: "Kopirano",
+    send: "Pošalji Botu {{name}}",
+    message: "O „{{title}}“, što je rešeno dok sam pisao odgovor:\n\n{{text}}",
+    sent: "Poslato Botu {{name}}.",
+    sendFailed: "Nije stiglo do Bota {{name}}. Vaše reči su i dalje ovde.",
+    letGo: "Odustani od odgovora",
+    gone: "Odgovor je odbačen.",
+    undo: "Opozovi",
   },
   stopAsking: {
     action: "Ne pitaj me više u ovom ćaskanju",

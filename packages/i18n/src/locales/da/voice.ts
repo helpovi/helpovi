@@ -29,6 +29,7 @@ export const voice: Translated = {
   dictate: "Tal i stedet for at skrive",
   dictation: {
     listening: "Lytter…",
+    allowMic: "Tillad mikrofonen i din browser for at begynde.",
     working: "Laver det om til tekst…",
     done: "Færdig, lav det om til tekst",
     cancel: "Annuller",
@@ -44,6 +45,11 @@ export const voice: Translated = {
   },
   readAloud: "Læs højt",
   stopReading: "Stop oplæsning",
+  replies: {
+    read: "Læs svar højt",
+    costs: "Denne stemme koster penge for hvert svar, den læser.",
+    mayCost: "Denne stemme koster måske penge for hvert svar.",
+  },
   listen: "Lyt",
   listenTo: "Lyt til {{name}}",
   problems: {

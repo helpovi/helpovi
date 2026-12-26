@@ -2,6 +2,20 @@
   "title": "Organisation",
   "promise": "Transforme une semaine chargée en plan clair",
   "purpose": "Plans, agenda et choses à faire",
+  "starters": {
+    "week": {
+      "label": "Planifier ma semaine",
+      "message": "Planifie ma semaine à partir de ce que je te dis, avec une heure pour chaque chose et de la place pour les imprévus. Ce que j’ai à faire, et pour quand :"
+    },
+    "steps": {
+      "label": "Découper un gros travail en étapes",
+      "message": "Découpe ce travail en étapes que je peux finir en un jour ou moins, dans l’ordre, avec une date pour chacune. Le travail et pour quand il doit être fait :"
+    },
+    "calendar": {
+      "label": "Regarder mon agenda",
+      "message": "Lis mon agenda des sept prochains jours. Dis-moi ce qui se chevauche, ce qu’il faut préparer et où j’ai du temps pour travailler. Ne change rien et n’envoie rien."
+    }
+  },
   "keeps": {
     "week": "Le plan de la semaine, dans plans/"
   },

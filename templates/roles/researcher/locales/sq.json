@@ -2,6 +2,20 @@
   "title": "Kërkime",
   "promise": "Gjen dhe verifikon gjëra për ty",
   "purpose": "Kërkime dhe verifikim faktesh",
+  "starters": {
+    "find": {
+      "label": "Hulumto një pyetje",
+      "message": "Gjej një përgjigje të sigurt për këtë pyetje. Jep më parë përgjigjen, pastaj burimet dhe sa e sigurt është:"
+    },
+    "check": {
+      "label": "Verifiko një pohim",
+      "message": "Verifiko nëse kjo është e vërtetë. Thuaj çfarë e mbështet, çfarë flet kundër saj dhe çfarë nuk e di askush:"
+    },
+    "compare": {
+      "label": "Krahaso opsionet",
+      "message": "Krahasoji këto opsione me fakte që i ke kërkuar, në një tabelë, dhe thuaj cilin do të zgjidhje dhe pse:"
+    }
+  },
   "keeps": {
     "findings": "Gjetjet e kërkimeve dhe burimet e tyre, te research/"
   },

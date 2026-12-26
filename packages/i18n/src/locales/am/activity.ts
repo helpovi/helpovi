@@ -1,0 +1,53 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "እንቅስቃሴ",
+  intro: "ቦቶችዎ የሠሩት ሥራ እና የሠሩበት ጊዜ።",
+  views: "የሚታየው",
+  worked: {
+    title: "ማን መቼ ሠራ",
+    period: "ጊዜ",
+    day: "24 ሰዓት",
+    week: "7 ቀን",
+    waits: "እርስዎን ይጠብቃል",
+    waiting: "እርስዎን በመጠበቅ ላይ",
+    busy: "ሥራ ላይ",
+    busyNote: "«ሥራ ላይ» ማለት እርስዎ መክፈት የማይችሉት ሥራ ነው፤ ለምሳሌ የሌላ ሰው ውይይት።",
+    runs: "{{name}}፣ {{count}} ጊዜ",
+    several_one: "{{count}} ሥራ",
+    several_other: "{{count}} ሥራዎች",
+    kinds: {
+      cards: "ተግባራት",
+      routines: "ሩቲኖች",
+      chats: "ውይይቶች",
+      busy: "ሥራ ላይ",
+    },
+    empty: "በዚህ ጊዜ ውስጥ ምንም ቦት አልሠራም።",
+    loadFailed: "ማን መቼ እንደሠራ አሁን መጫን አልተቻለም።",
+  },
+  between: {
+    title: "በቦቶች መካከል",
+    intro_one: "ቦቶችዎ ባለፈው {{count}} ቀን ውስጥ እርስ በርስ የተጠያየቁት።",
+    intro_other: "ቦቶችዎ ባለፉት {{count}} ቀናት ውስጥ እርስ በርስ የተጠያየቁት።",
+    empty: "በቅርቡ አንድም ቦት ሌላውን ምንም አልጠየቀም።",
+    loadFailed: "ቦቶችዎ እርስ በርስ የተጠያየቁትን አሁን መጫን አልተቻለም።",
+    unread: "አሁን ማንበብ ያልተቻለው፦ {{names}}። ስለዚህ የሚጎድል ነገር ሊኖር ይችላል።",
+    earlier: "የቀደሙትን አሳይ",
+    forCard: "ለ«{{title}}»",
+    answer: "መልስ ከ{{name}}",
+    why: "መልስ የሌለበት ምክንያት",
+    line: {
+      answered: "{{from}} {{to}}ን ጠየቀ",
+      waiting: "{{from}} የ{{to}}ን መልስ እየጠበቀ ነው",
+      elsewhere: "{{from}} {{to}}ን ጠየቀ",
+      failed: "{{from}} ከ{{to}} መልስ አላገኘም",
+      told: "{{from}} ለ{{to}} ጻፈ",
+    },
+    note: {
+      waiting: "እስካሁን መልስ የለም።",
+      elsewhere: "መልሱ በኋላ በ{{to}} ውይይት ውስጥ መጥቷል።",
+      failed: "ጥያቄው ያለ መልስ ተዘግቷል።",
+      told: "መልስ አልተጠየቀም።",
+    },
+  },
+};

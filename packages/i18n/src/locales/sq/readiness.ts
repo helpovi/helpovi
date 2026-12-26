@@ -13,7 +13,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} për t’u bërë",
   onboarding: {
     title: "Konfigurimi me {{main}}",
-    footer: "Hapat vijnë një nga një, ndërsa punon me {{main}}.",
+    footer: "{{main}} e sjell secilin kur ka rëndësi, ndërsa punoni bashkë.",
     steps: {
       preferences: "Si punojnë Botët për ty",
       firstWork: "Puna e parë e vërtetë",
@@ -28,7 +28,7 @@ export const readiness: Translated = {
     continue: "Vazhdo në bisedë",
     start: "Nis konfigurimin në bisedë",
     again: "Nis përsëri konfigurimin",
-    startLine: "{{main}} të propozon cilësimet që të përshtaten, pastaj vazhdon hap pas hapi.",
+    startLine: "{{main}} nis me një punë për ty dhe të tjerat i sjell kur kanë rëndësi.",
     draft: "Le ta vazhdojmë konfigurimin e Novogent.",
     failed: "Konfigurimi nuk ndryshoi. Provo përsëri.",
   },
@@ -76,6 +76,7 @@ export const readiness: Translated = {
     toolsWaiting_one: "{{count}} mjet aktiv pret ende të konfigurohet.",
     toolsWaiting_other: "{{count}} mjete aktive presin ende të konfigurohen.",
     memoryOn: "Aktive për çdo Bot.",
+    memorySilent: "Aktive, por nuk përgjigjet. Botët vazhdojnë pa të.",
     memoryHere: "Joaktive. Ky server mund ta mbajë në Docker.",
     memoryDocker:
       "Joaktive. Docker nuk po punon këtu, prandaj kujtesa lidhet me një shërbim diku tjetër.",
@@ -92,6 +93,7 @@ export const readiness: Translated = {
     backupsNotYet: "Aktive. Ende nuk është bërë asnjë.",
     backupsFailed: "Kopja e fundit rezervë dështoi.",
     backupsOnlyHere: "Të gjitha kopjet mbeten në këtë kompjuter.",
+    backupsSameVolume: "Çdo kopje është në vëllimin e vetë kontejnerit dhe humbet bashkë me të.",
     backupsCopyFailed: "Kopja e fundit jashtë këtij kompjuteri dështoi.",
     backupsUnavailable: "Ky server nuk mban kopje rezervë.",
     phoneReady_one: "Një pronar i merr në {{count}} pajisje.",
@@ -102,6 +104,8 @@ export const readiness: Translated = {
     hermesCurrent: "I përditësuar.",
     hermesUpdate: "Ka dalë një version më i ri.",
     hermesUpdating: "Po përditësohet.",
+    hermesOutlived:
+      "I përditësuar, por punon ende versioni i vjetër. Riniset sapo të mos punojë asnjë Bot.",
     hermesUpdateElsewhere: "Ka dalë një version më i ri; përditësohet aty ku punon Hermes.",
     hermesUntested:
       "I përditësuar për këtë Novogent. Ka dalë një version më i ri, por nuk është provuar ende.",

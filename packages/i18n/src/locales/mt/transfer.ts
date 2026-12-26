@@ -1,9 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Mexxi u għaddi",
-  intro:
-    "Mexxi dan l-ispazju tax-xogħol għal installazzjoni oħra ta’ Novogent jew għaddih lil xi ħadd ieħor.",
+  title: "Mexxi l-ispazju tax-xogħol",
+  intro: "Ħu s-settings u l-Bots f’Novogent ieħor, jew ġibhom hawn minn wieħed.",
   settings: {
     title: "Settings tal-ispazju tax-xogħol",
     explain:
@@ -13,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Is-settings ma ġewx esportati. Erġa’ pprova.",
     import: "Importa s-settings",
     importing: "Qed jimporta…",
-    ownerOnly: "Is-sid biss jista’ jimporta s-settings.",
+    ownerOnly:
+      "Is-settings u l-Bots joħroġhom minn dan l-ispazju tax-xogħol jew idaħħalhom biss wieħed mis-sidien.",
     notSettings: "Dan mhux fajl tas-settings ta’ Novogent.",
     tooLong: "Il-politika operattiva f’dak il-fajl twila wisq għall-istruzzjonijiet tal-Bots.",
     unreachable:
@@ -60,19 +60,6 @@ export const transfer: Translated = {
     export: "Esporta",
     exportFailed: "Il-fajl ta’ {{name}} ma ġiex esportat. Erġa’ pprova.",
     import: "Importa fajl ta’ Bot",
-  },
-  owner: {
-    title: "Sidien",
-    you: "Int wieħed mis-sidien ta’ din l-installazzjoni: tistieden in-nies, tibdel il-politika operattiva u l-baġits, u twieġeb dak li jistaqsu l-Bots lis-sidien.",
-    member:
-      "Is-sidien jistiednu n-nies, jibdlu l-politika operattiva u l-baġits, u jwieġbu dak li jistaqsuhom il-Bots.",
-    unknown: "Il-lista tas-sidien mhix qed tillowdja bħalissa.",
-    nobody: "L-ewwel stieden lil xi ħadd: persuna bla kont ma tistax issir sid.",
-    switch: "{{name}}: sid",
-    last: "L-installazzjoni trid ikollha mill-inqas sid wieħed.",
-    made: "{{name}}: issa sid.",
-    removed: "{{name}}: issa membru.",
-    failed: "Il-bidla ma saritx. Erġa’ pprova.",
   },
   webhooks: {
     title: "Webhooks x’iġġedded",

@@ -74,6 +74,8 @@ export const messaging: Translated = {
     home: "Glavni klepet",
     homeNote: "Hermes sem pošilja rezultate rutin.",
     guide: "Navodila za nastavitev: {{platform}}",
+    dropsAllMail:
+      "Do Bota {{name}} še ne pride nobena pošta. Ne more ugotoviti, od koga je sporočilo v resnici, dokler jih ne vidi nekaj. Pošljite mu vsaj tri sporočila z dveh različnih e-poštnih ponudnikov in pritisnite »Preveri«. Če to sporočilo ostane, v nastavitvah izpolnite »{{setting}}«, kot opisuje vodnik za nastavitev.",
     settings: "Nastavitve",
     settingsNote: "Hermes jih hrani samo za tega Bota. Shranjeni ključ se ne prikaže nikoli več.",
     advanced_one: "Še {{count}} nastavitev",
@@ -167,6 +169,8 @@ export const messaging: Translated = {
     listed: "Povezano. Botu {{name}} lahko pišejo samo ljudje, za katere je nastavljen.",
     paired: "Povezano. Botu {{name}} lahko pišejo ljudje, ki jim to dovolite.",
     nobody: "Povezano, vendar Botu še nihče ne more pisati. Spodaj nekomu dovolite dostop.",
+    senders_unknown:
+      "Povezano, vendar do Bota {{name}} še ne pride pošta, ker ne more ugotoviti, od koga je sporočilo v resnici. Pošljite mu nekaj sporočil z dveh različnih e-poštnih ponudnikov in znova preverite.",
     connected: "Povezano.",
     off: "Izklopljeno.",
     incomplete: "Nastavitev ni dokončana.",
@@ -325,6 +329,37 @@ export const messaging: Translated = {
       "Če dovolite, se z Botom {{name}} pogovarja tudi {{person}}. Zapiski Bota in iskanje po preteklih klepetih se nato izklopijo za vse.",
     notKeptApart:
       "Dostop ni bil dovoljen nikomur. Računalnik, na katerem deluje {{name}}, ni potrdil nastavitev, ki varujejo vaše klepete. Poskusite znova čez minuto.",
+  },
+  chats: {
+    title: "Pogovori drugje",
+    intro:
+      "Kaj ljudje pišejo Botu {{name}} v aplikacijah za sporočanje. Tukaj preberite, v aplikaciji odgovorite.",
+    empty: "Botu {{name}} v aplikaciji za sporočanje še nihče ni pisal.",
+    failed:
+      "Pogovorov ni bilo mogoče naložiti. Preverite, ali je računalnik Bota {{name}} vklopljen, in poskusite znova.",
+    search: "Išči po teh pogovorih",
+    searchFailed:
+      "Po pogovorih ni bilo mogoče iskati. Preverite, ali je računalnik Bota {{name}} vklopljen, in poskusite znova.",
+    noMatch: "Teh besed ni v nobenem pogovoru.",
+    older: "Pokaži starejše pogovore",
+    group: "Skupina v aplikaciji {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} zaseben pogovor v aplikaciji {{platform}}",
+    closed_two: "{{count}} zasebna pogovora v aplikaciji {{platform}}",
+    closed_few: "{{count}} zasebni pogovori v aplikaciji {{platform}}",
+    closed_other: "{{count}} zasebnih pogovorov v aplikaciji {{platform}}",
+    closedWhy: "Pisec ima tukaj račun, zato ga lahko bere le on.",
+    with: "{{platform}}, z osebo {{name}}",
+    messages: "Sporočila",
+    readFailed:
+      "Tega pogovora ni bilo mogoče naložiti. Preverite, ali je računalnik Bota {{name}} vklopljen, in poskusite znova.",
+    gone: "Ni več shranjeno",
+    goneBody: "Ta pogovor je bil izbrisan na računalniku Bota.",
+    refused: "Tega pogovora ne smete brati.",
+    answerThere: "Ta pogovor teče v aplikaciji {{platform}}. Odgovorite tam.",
+    onlyRead: "Ta pogovor teče v aplikaciji {{platform}}. Tukaj ga lahko samo berete.",
+    mine: "Tukaj ga lahko berete samo vi.",
+    open: "Odpri aplikacijo {{platform}}",
   },
   person: {
     telegram: "Oseba v Telegramu, ID {{id}}",

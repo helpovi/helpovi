@@ -16,6 +16,10 @@ export const botSettings: Translated = {
     speed: "Snelheid",
     channels: "In berichtenapps",
   },
+  looks: "Documenten bekijken voor het opleveren",
+  looksNote:
+    "De Bot bekijkt elke pagina van voltooide dia’s, Word- en pdf-bestanden en herstelt wat hij vindt. Dat duurt iets langer en gebruikt meer van het model.",
+  looksError: "Opslaan is niet gelukt. Controleer of Hermes draait en probeer het opnieuw.",
   summaryNote: "Wijzigingen hier gaan in vanaf het volgende bericht.",
   helpersNote:
     "Helpers zijn kopieën van de Bot die tegelijk aan onderdelen van een grote taak werken.",

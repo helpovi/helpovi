@@ -2,6 +2,20 @@
   "title": "Oibríochtaí",
   "promise": "Coinníonn sé stoc agus orduithe ag gluaiseacht",
   "purpose": "Stoc, orduithe agus soláthraithe",
+  "starters": {
+    "low": {
+      "label": "Cad atá ag éirí gann?",
+      "message": "Liostaigh cad atá ag éirí gann, cé mhéad lá a mhairfidh gach ceann ag an ráta díola atá air, agus cad ba cheart a ordú ar dtús."
+    },
+    "orders": {
+      "label": "Cé na horduithe atá déanach?",
+      "message": "Liostaigh na horduithe oscailte atá déanach nó a bheidh go luath, cén fáth, agus cad ba cheart a rá le gach custaiméir."
+    },
+    "supplier": {
+      "label": "Cuir soláthraithe i gcomparáid",
+      "message": "Cuir na soláthraithe seo i gcomparáid de réir praghais, ama seachadta agus téarmaí, agus abair cé acu óna n-ordófá:"
+    }
+  },
   "keeps": {
     "stock": "Líon an stoic agus teorainneacha athordaithe, i records/products",
     "orders": "Orduithe ón uair a chuirtear isteach iad go dtí go seachadtar iad, i records/orders",

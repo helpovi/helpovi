@@ -2,8 +2,22 @@
   "title": "Szövegírás",
   "promise": "Nyers ötletekből világos szöveget ír",
   "purpose": "Írás és szerkesztés",
+  "starters": {
+    "draft": {
+      "label": "Első vázlat írása",
+      "message": "Írj első vázlatot ezekből a jegyzetekből. Ki olvassa, milyen hosszú legyen, és a jegyzetek:"
+    },
+    "edit": {
+      "label": "Szöveg érthetőbbé tétele",
+      "message": "Tedd ezt a szöveget érthetőbbé és rövidebbé úgy, hogy a mondanivalója ne változzon, aztán sorold fel, mit módosítottál:"
+    },
+    "titles": {
+      "label": "Adj tíz címet",
+      "message": "Adj ehhez tíz címet az egyszerűtől a merészig, és mondd meg, melyiket használnád:"
+    }
+  },
   "keeps": {
-    "voice": "A cég hangneme és szövegei, itt: writing/"
+    "voice": "A cég hangneme (company/brand.md) és szövegei (writing/)"
   },
   "firstTask": "Írd le a hangnemünket az eddigi szövegeink alapján"
 }

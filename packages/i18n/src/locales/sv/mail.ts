@@ -1,0 +1,177 @@
+import type { Translated } from "../../translation";
+
+export const mail: Translated = {
+  title: "Mejladress",
+  open: "Mejladress för {{name}}",
+  none: "Ingen än",
+  intro:
+    "Vidarebefordra ett mejl till {{name}}, skriv ovanför vad du vill, så kommer svaret i samma mejltråd, bara till dig. Du hittar arbetet här i appen också.",
+  loadError: "Det gick inte att ladda mejladressen.",
+  notSetUp: {
+    title: "{{name}} har ingen mejladress än",
+    body: "En ägare kan ställa in en med en brevlåda du redan har.",
+  },
+  address: {
+    copy: "Kopiera adressen",
+    copied: "Kopierat",
+    contact: "Spara som kontakt",
+    looked: "Kontrollerad {{when}}",
+    soon: "Brevlådan kontrolleras inom en minut.",
+    behind: "Brevlåda: {{mailbox}}",
+  },
+  mine: {
+    counts: "Mejl du skickar från {{addresses}} startar arbete",
+    none: "Inga av dina mejl startar arbete än. Bekräfta först adressen du skriver från.",
+    open: "Dina mejladresser",
+  },
+  trouble: {
+    signIn: "Brevlådan tar inte längre emot lösenordet. Mejlen väntar där tills du anger ett nytt.",
+    unreachable: "Brevlådan går inte att nå just nu. Mejlen väntar där.",
+    channel:
+      "Den här Boten svarar nu på mejl som meddelandeapp. Stäng av E-post där eller ta bort adressen.",
+    missing: "Inloggningen till brevlådan är borta. Ställ in adressen igen.",
+  },
+  setUp: {
+    title: "Använd en brevlåda du har",
+    change: "Byt brevlåda",
+    note: "Välj en som tillhör den här Boten, till exempel en ny brevlåda du öppnat åt den. {{name}} läser bara nya mejl till sin adress och rör inte resten.",
+    mailbox: "Brevlåda",
+    mailboxHint: "Adressen du loggar in på den med",
+    invalid: "Skriv hela adressen, till exempel ada@företaget.se.",
+    password: "Lösenordet",
+    passwordHint:
+      "Gmail, iCloud, Yahoo och de flesta tjänster med tvåstegsinloggning vill ha ett applösenord här. Du skapar det i brevlådans säkerhetsinställningar.",
+    imap: "Server för inkommande e-post (IMAP)",
+    smtp: "Server för utgående e-post (SMTP)",
+    serverHint: "Din e-posttjänst anger båda på sina hjälpsidor.",
+    other: "Folk skriver till en annan adress",
+    otherHint:
+      "Bara när mejl till den adressen hamnar i den här brevlådan, till exempel en vidarebefordringsadress på din egen domän. Lämna annars tomt.",
+    submit: "Ställ in",
+    working: "Loggar in på brevlådan. Det kan ta en minut.",
+    done: "{{name}} har nu en mejladress.",
+    failed: "Det gick inte att ställa in. Försök igen.",
+  },
+  refused: {
+    signIn: "Brevlådan godtog inte den här adressen och det lösenordet.",
+    unreachable: "E-postservern svarade inte. Kontrollera namnen på de två servrarna.",
+    channel:
+      "En Bot svarar redan på den här brevlådan som meddelandeapp. Stäng av E-post där först.",
+    missing: "Det gick inte att spara inloggningen. Försök igen.",
+    receiver:
+      "Brevlådan visar inte än vem som faktiskt skickade ett mejl, så en bedragare kunde ge Boten uppgifter. Skicka minst tre mejl till den från två olika e-posttjänster och försök sedan igen. Om det förblir så, välj en brevlåda hos en annan tjänst.",
+    taken: "En annan Bot får redan de här mejlen. Välj en annan adress.",
+  },
+  turnOff: {
+    action: "Ta bort adressen",
+    title: "Ta bort adressen?",
+    body: "{{name}} läser och besvarar inte längre mejl, och brevlådans lösenord tas bort här. Brevlådan behåller mejlen.",
+    confirm: "Ta bort",
+    done: "Adressen har tagits bort.",
+    failed: "Det gick inte att ta bort den. Försök igen.",
+  },
+  others: {
+    title: "Mejl från andra",
+    note: "Dessa mejl startade inget och ingen fick svar. De listas i 30 dagar.",
+    empty: "Inga andra mejl har kommit in.",
+    loadError: "Det gick inte att ladda de andra mejlen.",
+    noSubject: "Inget ämne",
+    reason: {
+      unknown: "Ingen här har bekräftat adressen",
+      automated: "Skickat av en maskin, till exempel ett frånvarosvar",
+      unproven: "Avsändaren kunde inte verifieras",
+      rights: "Personen får inte ge Boten uppgifter",
+      large: "Större än {{size}} MB",
+      many: "Fler än {{count}} mejl från den här personen på en timme",
+    },
+    add: "Lägg till avsändaren",
+    addTitle: "Vems adress är det?",
+    addNote:
+      "{{address}} får ett mejl med en länk. När personen har öppnat den här, inloggad, startar mejl därifrån arbete. Det här mejlet behandlas inte, så be dem skicka det igen.",
+    person: "Person",
+    choose: "Välj en person",
+    send: "Skicka länken",
+    sent: "Länken är på väg till {{address}}.",
+    delete: "Radera",
+    deleteLabel: "Radera mejlet ”{{subject}}”",
+    deleted: "Flyttat till brevlådans papperskorg.",
+    onlyHere: "Borttaget från listan. Själva mejlet ligger kvar i brevlådan.",
+    deleteFailed: "Det gick inte att radera. Försök igen.",
+  },
+  my: {
+    title: "Dina mejladresser",
+    row: "Mejl du skickar till en Bot från en av dessa startar arbete",
+    intro:
+      "En Bot med en mejladress jobbar med det du vidarebefordrar till den. Den räknar bara ett mejl som ditt när det kommer från en adress du har bekräftat här. Innehållet stannar i din chatt, och avsändaren och ämnet sparas i 90 dagar så att ditt nästa mejl i samma tråd fortsätter där.",
+    loadError: "Det gick inte att ladda dina adresser.",
+    empty: "Du har inte bekräftat någon adress än.",
+    confirmed: "Bekräftad",
+    waiting: "Väntar på att du öppnar länken",
+    remove: "Ta bort",
+    removeLabel: "Ta bort {{address}}",
+    removed: "{{address}} startar inte längre arbete.",
+    removeFailed: "Det gick inte att ta bort den. Försök igen.",
+    label: "Lägg till en adress",
+    hint: "Du får ett mejl med en länk som gäller i ett dygn.",
+    add: "Skicka länken",
+    sent: "Länken är på väg till {{address}}.",
+    again: "Skicka igen",
+    confirmTitle: "Bekräfta din adress",
+    confirmBody:
+      "Mejl från adressen som länken skickades till startar arbete i ditt namn. Bekräfta bara om du bad om länken eller om en ägare skickade den åt dig.",
+    confirm: "Bekräfta",
+    done: "Mejl från {{address}} startar nu arbete.",
+    expired:
+      "Länken är för gammal, har redan använts eller skickades till någon annans konto. Be om en ny nedan.",
+    confirmFailed: "Det gick inte att bekräfta. Försök igen.",
+  },
+  link: {
+    noMailbox: "Ingen Bot som du kan skriva till har en mejladress än, så inget kan skicka länken.",
+    tooMany:
+      "Det är för många adresser eller länkar just nu. Försök igen om en timme eller ta bort en.",
+    taken: "Adressen är redan bekräftad för ett konto.",
+    unsent: "Mejlet kunde inte skickas. Kontrollera adressen och försök igen.",
+    failed: "Det gick inte att skicka länken. Försök igen.",
+  },
+  notice: {
+    list: "Mejl i ditt namn",
+    title: {
+      unproven: "Ett mejl i ditt namn kom in och kunde inte verifieras",
+      unknown: "Ett mejl i ditt namn startade inget",
+      automated: "Ett automatiskt mejl i ditt namn startade inget",
+      rights: "Du kan inte ge {{name}} uppgifter via mejl",
+      large: "Ditt mejl var för stort för {{name}}",
+      many: "Du har skickat många mejl till {{name}} på en timme",
+      read: "{{name}} kunde inte läsa ditt mejl",
+      work: "{{name}} blev inte klar med uppgiften i ditt mejl",
+      unsent: "Svaret från {{name}} på ditt mejl kom kanske inte fram",
+    },
+    body: {
+      unproven:
+        "Inget startade och ingen fick svar. Om du skickade det, skriv adressen för {{name}} under Till och skicka igen. Stod den redan där gav din e-posttjänst inget bevis på att det var du, så skriv från en annan av dina adresser. Om du inte skickade det har någon använt din adress.",
+      unknown: "Skicka det igen från en adress du har bekräftat.",
+      automated: "Inget att göra, om du inte skrev det själv. Skicka i så fall ett nytt mejl.",
+      rights: "Be en ägare om rätten att ge den här Boten uppgifter och skicka igen.",
+      large:
+        "Mejl upp till {{size}} MB tas emot. Skicka med mindre filer eller lägg till dem i chatten.",
+      many: "Det här mejlet var över gränsen på {{count}} i timmen och behandlades inte. Skicka det igen senare.",
+      read: "Det finns inte längre i brevlådan, eller så gick avsändaren inte att verifiera igen. Skicka det en gång till.",
+      work: "Öppna chatten för att se hur långt den kom, eller skicka mejlet igen.",
+      unsent: "Det skickades inte en andra gång. Du kan läsa svaret i chatten.",
+    },
+    line: "”{{subject}}” till {{address}}, {{when}}",
+    seen: "Klar",
+    seenFailed: "Det gick inte att lägga undan den. Försök igen.",
+  },
+  chat: {
+    line: "Mejl från {{name}}: {{subject}}",
+    noSubject: "Mejl från {{name}}",
+    files: "Bifogat: {{files}}",
+  },
+  letter: {
+    answer: "{{name}} har svarat på det här i Novogent. Hela konversationen: {{url}}",
+    confirmSubject: "Bekräfta din mejladress för Novogent",
+    confirm:
+      "Hej,\n\nom du bekräftar {{address}} kan du vidarebefordra mejl till {{name}} därifrån och få svaret här.\n\nÖppna länken medan du är inloggad på ditt eget Novogent-konto. Den gäller i ett dygn:\n{{url}}\n\nOm du inte vet vad det här gäller, gör ingenting.",
+  },
+};

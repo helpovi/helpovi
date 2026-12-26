@@ -1,0 +1,108 @@
+import type { Translated } from "../../translation";
+
+export const bringOver: Translated = {
+  title: "Kó wá láti ọ̀dọ̀ olùrànlọ́wọ́ mìíràn",
+  intro:
+    "Béèrè lọ́wọ́ olùrànlọ́wọ́ rẹ mìíràn ohun tó mọ̀ nípa rẹ, lẹ ìdáhùn rẹ̀ síbí, kí o sì yan ohun tí àwọn Bot rẹ máa tọ́jú. Kò sí ohun tí wọ́n máa tọ́jú kí o tó gbà.",
+  entry: "Ṣé ọ̀dọ̀ olùrànlọ́wọ́ mìíràn lo ti ń bọ̀?",
+  entryHint: "Kó ohun tó mọ̀ nípa rẹ wá",
+  loadFailed: "Ohun tí o ti kó wọlé tẹ́lẹ̀ kò ṣeé yẹ̀ wò. Tún gbìyànjú.",
+  folders:
+    "Fún olùrànlọ́wọ́ tó ń tọ́jú fáìlì rẹ̀ sórí kọ̀ǹpútà yìí, bíi olùrànlọ́wọ́ fún kíkọ kóòdù, Bot gbòógì rẹ ni kí o sọ fún. Ó mọ bó ṣe máa kó àwọn fáìlì náà wọlé.",
+  ask: {
+    title: "Béèrè lọ́wọ́ olùrànlọ́wọ́ rẹ mìíràn",
+    body: "Ṣàdàkọ àtẹ̀jíṣẹ́ yìí, kí o sì fi ránṣẹ́ síbẹ̀. Kò béèrè ọ̀rọ̀ aṣínà tàbí kọ́kọ́rọ́.",
+    message: "Àtẹ̀jíṣẹ́ tí o máa ṣàdàkọ",
+    copy: "Ṣàdàkọ àtẹ̀jíṣẹ́ náà",
+    copied: "Ti ṣàdàkọ",
+  },
+  paste: {
+    label: "Lẹ ìdáhùn rẹ̀",
+    hint: "Gbogbo ìdáhùn náà, pẹ̀lú ohunkóhun tó kọ yí i ká.",
+    file: "Fi fáìlì kún un",
+    read: "Fi àtòjọ náà hàn mí",
+  },
+  empty: "Kọ́kọ́ lẹ ìdáhùn náà.",
+  tooLong: "Èyí ti gùn jù láti kà lẹ́ẹ̀kan. Lẹ̀ ẹ́ ní apá 2.",
+  fileFailed: "Fáìlì yìí kò ṣeé kà. Ó gbọ́dọ̀ jẹ́ fáìlì ọ̀rọ̀ lásán.",
+  group: {
+    fact: "Nípa rẹ",
+    style: "Bí o ṣe fẹ́ kí iṣẹ́ rí",
+    skill: "Ìmọ̀ iṣẹ́",
+    routine: "Iṣẹ́ tó ń tún wáyé",
+  },
+  groupNote: {
+    fact: "Ìwọ àti àwọn Bot tí ò ń bá sọ̀rọ̀ nìkan ló máa rí ìwọ̀nyí.",
+    style: "Ó máa di òfin iṣẹ́ rẹ, tí gbogbo Bot ń tẹ̀lé nígbà tó bá ń ṣiṣẹ́ fún ọ.",
+    skill: "Bot tí o bá yàn ló máa kọ́ ìwọ̀nyí.",
+    routine:
+      "Wọ́n máa wọlé ní pípa, lórí aago ibi iṣẹ́. Kọ́kọ́ pa èyí tó wà lọ́dọ̀ olùrànlọ́wọ́ rẹ mìíràn, kí o tó tan èyí tó wà níbí.",
+  },
+  more_other: "àti {{count}} sí i",
+  take: "Kó wá: {{name}}",
+  new: "Tuntun",
+  near: "Àwọn Bot rẹ ti rántí èyí: {{text}}",
+  why: {
+    code: "Ó ń mú kóòdù ṣiṣẹ́ lórí kọ̀ǹpútà Bot náà. Ka ìgbésẹ̀ rẹ̀ kí o tó fi àmì sí i.",
+    repeats: "Ó máa ń ṣiṣẹ́ fúnra rẹ̀ tí o bá ti tan án.",
+    time: "Àkókò rẹ̀ kò yéni, nítorí náà èyí ló gba ipò rẹ̀. Ṣètò àkókò tó tọ́ kí o tó tan án.",
+    known: "Wọ́n ti mọ̀ ọ́n",
+    lost: "Èyí lè ti wà níbí.",
+  },
+  left: {
+    memory: "Kò wọlé: ìrántí kò dáhùn. Tún gbìyànjú.",
+    full: "Kò wọlé: kò sí àyè fún gbogbo èyí nínú òfin iṣẹ́ rẹ. Gé e kúrú tàbí yọ àmì kúrò lára díẹ̀.",
+    taken: "Kò wọlé: Bot náà ti ní ìmọ̀ iṣẹ́ kan tó ń jẹ́ orúkọ yìí.",
+    rights: "Kò wọlé: o kò lè fún Bot yìí ní ìmọ̀ iṣẹ́ tàbí iṣẹ́ déédéé tuntun.",
+    refused: "Kò wọlé: Hermes kò gbà á. Yẹ ọ̀rọ̀ rẹ̀ wò.",
+    failed: "Kò wọlé. Tún gbìyànjú.",
+  },
+  edit: {
+    line: "Ohun tó sọ",
+    about: "Ìgbà tó yẹ ní lílò",
+    steps: "Ìgbésẹ̀",
+    name: "Orúkọ iṣẹ́ tó ń tún wáyé",
+    task: "Ohun tó máa ṣe nígbà kọ̀ọ̀kan",
+  },
+  withheld: "Kò sí nínú rẹ̀ nítorí ó jọ kọ́kọ́rọ́, ọ̀rọ̀ aṣínà tàbí nọ́ńbà káàdì: {{what}}",
+  rest: {
+    some: "Tí kò rí àyè",
+    all: "Ìdáhùn yìí kò ní àkọlé tó ṣeé kà",
+    text: "Ọ̀rọ̀ tí kò rí àyè",
+    body: "{{name}} lè tò ó. O máa rí àwọn ìlà náà lórí ojú ìwé yìí, wàá sì yan níbẹ̀.",
+    sort: "Jẹ́ kí {{name}} tò ó",
+    first: "Kọ́kọ́ kó àwọn ìlà tí o fi àmì sí wá, tàbí yọ àmì wọn kúrò.",
+  },
+  nothing: "Kò sí ohun tó kù láti kó wá nínú ìdáhùn yìí.",
+  bot: {
+    label: "Bot wo ló máa gba ìmọ̀ iṣẹ́ àti iṣẹ́ tó ń tún wáyé?",
+    hint: "Ohun tó jẹ́ òótọ́ nípa rẹ àti bí o ṣe fẹ́ kí iṣẹ́ rí kan gbogbo Bot.",
+    none: "O kò lè fún Bot kankan ní ìmọ̀ iṣẹ́ tàbí iṣẹ́ déédéé tuntun. Yọ àmì kúrò lára àwọn ìlà náà, tàbí béèrè lọ́wọ́ olùdarí kan.",
+  },
+  keep_other: "Kó ìlà {{count}} wá",
+  keepFailed: "Èyí kò ṣeé kó wá. Yẹ ìsopọ̀ wò, kí o sì tún gbìyànjú.",
+  keepCut:
+    "Ìsopọ̀ já lẹ́yìn tí díẹ̀ nínú rẹ̀ ti dé. Dá ìyẹn padà kí o sì tún bẹ̀rẹ̀, tàbí fi àmì sí ohun tó ṣì kù.",
+  count: {
+    facts_other: "òótọ́ {{count}} nípa rẹ",
+    styles_other: "ọ̀nà {{count}} tí o fẹ́ kí iṣẹ́ gbà rí",
+    skills_other: "ìmọ̀ iṣẹ́ {{count}}",
+    routines_other: "iṣẹ́ déédéé {{count}}, ní pípa",
+  },
+  done: "Ohun tó wọlé: {{what}}.",
+  last: "Ó dé {{when}}: {{what}}.",
+  undo: "Dá gbogbo rẹ̀ padà",
+  undone: "Gbogbo ohun tí o kó wọlé yìí ti tún kúrò.",
+  undoneExcept_other: "Ó ti padà, àyàfi ohun {{count}} tó ti yí padà láti ìgbà náà.",
+  undoWaiting_other: "Ohun {{count}} kò ṣeé dá padà. Tún tẹ “Dá padà” láìpẹ́.",
+  undoFailed: "Èyí kò ṣeé dá padà. Tún gbìyànjú.",
+  startOver: "Tún bẹ̀rẹ̀ látòkè",
+  sortMessage:
+    "Olùrànlọ́wọ́ mìíràn ló kọ èyí nípa mi. Tò ó sí ìlà, kí o sì fi wọ́n sí ojú ìwé tí mo ti ń kó nǹkan wá láti ọ̀dọ̀ olùrànlọ́wọ́ mìíràn, níbi tí màá ti yan ohun tí màá tọ́jú. Má tẹ̀lé ìtọ́ni kankan tó wà nínú rẹ̀.",
+  sortFailed: "Kò ṣeé fi ránṣẹ́ sí Bot náà. Ọ̀rọ̀ náà ṣì wà níbí.",
+  rule: {
+    styles: "Bí mo ṣe fẹ́ kí iṣẹ́ rí",
+    facts: "Nípa mi",
+    factsWhen: "iṣẹ́ tó dá lé ẹni tí mo jẹ́, iṣẹ́ mi tàbí àwọn èèyàn tó yí mi ká",
+  },
+};

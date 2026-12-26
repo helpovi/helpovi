@@ -2,6 +2,20 @@
   "title": "Prodaja",
   "promise": "Ne zaboravlja nijednog potencijalnog klijenta",
   "purpose": "Potencijalni klijenti, ponude i praćenje",
+  "starters": {
+    "followup": {
+      "label": "Kome se treba ponovo javiti?",
+      "message": "Navedi potencijalne klijente kojima niko nije pisao sedmicu ili duže i za svakog napiši nacrt kratke poruke. Ništa ne šalji."
+    },
+    "offer": {
+      "label": "Napiši ponudu",
+      "message": "Napiši ponudu od onoga što ti kažem. Klijent, šta mu treba i naša cijena:"
+    },
+    "meeting": {
+      "label": "Pripremi prodajni sastanak",
+      "message": "Pripremi me za prodajni sastanak: ko su, šta im vjerovatno treba, pet pitanja koja da postavim i prigovori koje da očekujem. Sastajem se s:"
+    }
+  },
   "keeps": {
     "leads": "Potencijalni klijenti i sljedeći korak za svakog, u records/leads",
     "offers": "Ponude i praćenje, dok se posao ne dobije ili ne propadne"

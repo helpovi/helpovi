@@ -113,6 +113,8 @@ export const installer: Translated = {
     root: "פועל כ-root. חשבון משתמש רגיל בטוח יותר לבוטים.",
     tools: "נמצאו: {{tools}}",
     hermesNone: "אין Hermes במחשב הזה",
+    hermesWsl:
+      "מצאנו Hermes מותקן בתוך Linux במחשב הזה (WSL): {{path}}. לצורך Novogent צריך Hermes ב-Windows עצמו. כדי להעביר את הסוכנים שלו, הריצו ב-Linux את hermes backup, ואחרי ש-Hermes מותקן ב-Windows הריצו שם את hermes import עם הקובץ שנוצר.",
     hermesBroken: "לא פועל: {{error}}",
     hermesMethod: "הותקן באמצעות {{method}} בתיקייה {{dir}}",
     hermesOld: "ישן יותר מ-{{min}}, הגרסה המוקדמת ביותר של Hermes שמתאימה ל-Novogent",
@@ -144,6 +146,12 @@ export const installer: Translated = {
     oldQuestion: "הגרסה של Hermes היא {{version}}, ונדרשת לפחות {{min}}. מה לעשות?",
     update: "עדכון ההתקנה הקיימת של Hermes",
     install: "התקנת Hermes חדש עם תוכנת ההתקנה הרשמית שלו",
+    folder: "הוא בתיקייה אחרת",
+    folderQuestion: "באיזו תיקייה נמצא Hermes שלכם?",
+    folderEmpty: "בתיקייה הזאת אין Hermes. בחרו את זו שיש בה את הקובץ config.yaml של Hermes.",
+    folderTaken: "התיקייה הזאת שייכת ל-Novogent שמותקן במחשב הזה. בחרו תיקייה אחרת.",
+    folderNoProgram:
+      "בתיקייה הזאת יש סוכנים של Hermes, אבל לא התוכנה שמריצה אותם. בחרו תיקייה אחרת. כדי לשמור את הסוכנים האלה, בטלו, התחילו שוב, התקינו Hermes חדש, וכתבו את התיקייה הזאת כשתישאלו איפה הבוטים גרים.",
     stop: "עצירה כאן",
     stopHint: "התקינו את Hermes בעצמכם והריצו את זה שוב",
     missingQuestion: "אין במחשב הזה Hermes שמתאים ל-Novogent. להתקין אותו עכשיו?",
@@ -157,6 +165,11 @@ export const installer: Translated = {
     updateFailed: "העדכון של Hermes הסתיים עם קוד {{code}}.",
     installing: "מריץ את תוכנת ההתקנה של Hermes ({{url}})",
     installFailed: "ההתקנה של Hermes הסתיימה עם קוד {{code}}.",
+    installerChanged:
+      "ההורדה של המתקין של Hermes שונה ממה ש-Novogent מצפה לו ({{url}}). שום דבר לא הורץ.",
+    installerUnreachable:
+      "המתקין של Hermes לא ירד ({{url}}). שום דבר לא הורץ. בדקו את חיבור האינטרנט של המחשב.",
+    retry: "ניסיון נוסף",
     installed: "התקנת Hermes הושלמה",
     notSettled: "גם אחרי התקנה ועדכון אין Hermes שמתאים ל-Novogent. לבדיקה הריצו: novogent doctor",
     notSettled_app:
@@ -174,6 +187,7 @@ export const installer: Translated = {
     existingHint_two: "בתיקייה {{path}}. שני הסוכנים שבה יהפכו לבוטים",
     existingHint_other: "בתיקייה {{path}}. {{count}} הסוכנים שבה יהפכו לבוטים",
     existingNew: "בתיקייה {{path}}, שתיווצר עכשיו",
+    folder: "בתוך Hermes בתיקייה אחרת",
     sharedGateway: "השער של ה-Hermes שלכם פועל, וגם Novogent ישתמש בו.",
   },
   workspace: {
@@ -518,6 +532,7 @@ export const installer: Translated = {
       off: "לגיבויים עדיין אין מפתח שחזור.",
       notInstalled: "לא מותקן כאן Novogent.",
       busy: "גיבוי או שחזור אחר פועל עכשיו.",
+      changed: "הבוטים עבדו בזמן יצירת הגיבוי. נסו שוב כשיסיימו.",
       hermes: "הגיבוי של Hermes נכשל.",
       database: "אי אפשר לקרוא את מסד הנתונים של Novogent.",
       archive: "קובץ הגיבוי לא נכתב. בדקו כמה מקום פנוי יש בדיסק.",
@@ -527,6 +542,10 @@ export const installer: Translated = {
       "בגיבוי הזה חסרים נתונים של התקנת Hermes אחת או יותר. בדקו את החיבורים תחת הגדרות > שרת וגבו שוב.",
     missingMemory: "מסד הנתונים של הזיכרון לא נכלל בגיבוי הזה, כי Honcho לא פעל.",
     missingHermesFiles: "חלק מהקבצים לא נכללו בגיבוי של Hermes. כל השאר בגיבוי.",
+    missingMemoryElsewhere:
+      "מסד הנתונים של הזיכרון לא נמצא בגיבוי הזה: השירות שלו רץ בנפרד מ-Novogent. גבו אותו במקום שבו הוא רץ.",
+    otherUser:
+      "הפקודה הזאת חייבת לרוץ בתור המשתמש ש-Novogent רץ בתורו, אחרת היא משאירה קבצים ש-Novogent לא יכול לקרוא. בקונטיינר, הוסיפו מיד אחרי docker exec או docker compose exec את --user hermes",
     folderFailed: "ההעתקה לתיקיית הגיבויים נכשלה.",
     s3Failed: "ההעלאה לאחסון נכשלה.",
   },
@@ -540,6 +559,13 @@ export const installer: Translated = {
     opened: "הגיבוי נפתח. תאריך הגיבוי: {{date}}",
     wrongKey: "מפתח השחזור הזה לא פותח את הגיבוי.",
     notABackup: "הקובץ הזה הוא לא גיבוי של Novogent, או שהוא פגום.",
+    otherVersion:
+      "גרסה אחרת של Novogent או Hermes יצרה את הגיבוי הזה, ולכן שום דבר לא שונה. שחזרו אותו בגרסה שיצרה אותו, ואז עדכנו.",
+    otherAccess:
+      "ב-Novogent הזה כבר יש חשבונות, והם שונים מאלה שבגיבוי, ולכן שום דבר לא שונה. שחזרו את הגיבוי ל-Novogent חדש וריק לפני שמישהו יוצר שם חשבון.",
+    nextStart:
+      "הגיבוי נבדק ומוכן. Novogent נעצר עכשיו ומציב אותו כשהקונטיינר שלו עולה שוב. אם הקונטיינר לא עולה מעצמו תוך דקה, הפעילו אותו. הלוג שלו מראה מתי השחזור הסתיים.",
+    nextStartUndo: "כדי לבטל את זה אחר כך, שחזרו עם אותו מפתח שחזור את {{file}}",
     summaryTitle: "מה יש בגיבוי",
     summary: "תאריך הגיבוי: {{date}}. נוצר ב-Novogent {{novogent}}, עם Hermes {{hermes}}.",
     summaryMemory: "מסד הנתונים של הזיכרון כלול בו.",
@@ -567,6 +593,10 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "הגרסה הזאת לא יכולה לקרוא את מזהי הבוטים של סביבת העבודה. שחזרו את הגרסה הקודמת יחד עם מסד הנתונים ותיקיות העבודה שלה.",
+    newerData:
+      "שום דבר לא שונה. הגרסה שאתם מריצים עכשיו שינתה את מסד הנתונים, ולכן הגרסה הקודמת לא יכולה לפתוח אותו.",
+    savedData:
+      "מסד הנתונים כפי שהיה לפני העדכון נמצא כאן: {{saved}}. כדי לחזור אליו, הריצו novogent stop, העבירו את {{file}} ואת הקבצים שלידו עם הסיומות -wal, -shm, -journal לתיקייה אחרת, העתיקו את מסד הנתונים השמור אל {{file}}, והריצו שוב novogent rollback. מה שנרשם ב-Novogent מאז העדכון יחסר אז.",
     none: "אין גרסה קודמת לחזור אליה.",
     done: "חזרתם לגרסה {{folder}}.",
   },

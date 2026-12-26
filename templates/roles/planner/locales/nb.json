@@ -2,6 +2,20 @@
   "title": "Planlegging",
   "promise": "Gjør en travel uke om til en plan",
   "purpose": "Planer, tidsplaner og gjøremål",
+  "starters": {
+    "week": {
+      "label": "Planlegg uken min",
+      "message": "Planlegg uken min ut fra det jeg sier, med et tidspunkt for hver ting og rom for det som dukker opp. Det jeg må gjøre, og innen når:"
+    },
+    "steps": {
+      "label": "Del en stor jobb opp i trinn",
+      "message": "Del denne jobben opp i trinn jeg kan gjøre ferdig på en dag eller mindre, i rekkefølge, med en dato for hvert. Jobben og når den må være ferdig:"
+    },
+    "calendar": {
+      "label": "Se på kalenderen min",
+      "message": "Les kalenderen min for de neste sju dagene. Si hva som kolliderer, hva jeg bør forberede og hvor jeg har tid til å jobbe. Ikke endre noe og ikke send noe."
+    }
+  },
   "keeps": {
     "week": "Ukeplanen, i plans/"
   },

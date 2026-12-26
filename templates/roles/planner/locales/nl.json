@@ -2,6 +2,20 @@
   "title": "Planning",
   "promise": "Maakt van een drukke week een plan",
   "purpose": "Plannen, agenda en to-do’s",
+  "starters": {
+    "week": {
+      "label": "Plan mijn week",
+      "message": "Plan mijn week uit wat ik je vertel, met een tijd voor alles en ruimte voor wat er opkomt. Wat ik moet doen, en wanneer:"
+    },
+    "steps": {
+      "label": "Grote klus in stappen delen",
+      "message": "Deel deze klus op in stappen die ik in een dag of minder afkrijg, op volgorde, met een datum voor elk. De klus en wanneer die af moet:"
+    },
+    "calendar": {
+      "label": "In mijn agenda kijken",
+      "message": "Lees mijn agenda voor de komende zeven dagen. Zeg wat botst, wat ik moet voorbereiden en waar ik tijd heb om te werken. Wijzig niets en verstuur niets."
+    }
+  },
   "keeps": {
     "week": "Het plan voor de week, in plans/"
   },

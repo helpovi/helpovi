@@ -2,8 +2,22 @@
   "title": "Scrittura",
   "promise": "Trasforma idee abbozzate in parole chiare",
   "purpose": "Scrittura e revisione dei testi",
+  "starters": {
+    "draft": {
+      "label": "Scrivi una prima bozza",
+      "message": "Scrivi una prima bozza da queste note. Chi la legge, quanto deve essere lunga e le note:"
+    },
+    "edit": {
+      "label": "Rendi più chiaro un testo",
+      "message": "Rendi questo testo più chiaro e più breve senza cambiare ciò che dice, poi elenca cosa hai cambiato:"
+    },
+    "titles": {
+      "label": "Dammi dieci titoli",
+      "message": "Dammi dieci titoli per questo, dal semplice all’audace, e di’ quale useresti:"
+    }
+  },
   "keeps": {
-    "voice": "Il tono di voce dell’azienda e i suoi testi, in writing/"
+    "voice": "La voce dell’azienda in company/brand.md e i suoi testi in writing/"
   },
   "firstTask": "Descrivi il nostro tono di voce a partire dai testi che abbiamo già"
 }

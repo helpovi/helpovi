@@ -2,6 +2,20 @@
   "title": "Načrtovanje",
   "promise": "Natrpan teden spremeni v načrt",
   "purpose": "Načrti, urniki in seznami nalog",
+  "starters": {
+    "week": {
+      "label": "Načrtuj moj teden",
+      "message": "Načrtuj moj teden iz tega, kar ti povem, z uro za vsako stvar in prostorom za nepredvideno. Kaj moram narediti in do kdaj:"
+    },
+    "steps": {
+      "label": "Razdeli veliko delo na korake",
+      "message": "Razdeli to delo na korake, ki jih lahko dokončam v enem dnevu ali manj, po vrsti in z datumom za vsakega. Delo in kdaj mora biti narejeno:"
+    },
+    "calendar": {
+      "label": "Poglej moj koledar",
+      "message": "Preberi moj koledar za naslednjih sedem dni. Povej mi, kaj se prekriva, na kaj se pripraviti in kdaj imam čas za delo. Ničesar ne spremeni in ničesar ne pošlji."
+    }
+  },
   "keeps": {
     "week": "Načrt tedna, v plans/"
   },

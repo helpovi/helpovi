@@ -1,9 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Chuyển và bàn giao",
-  intro:
-    "Chuyển không gian làm việc này sang một bản cài đặt Novogent khác hoặc bàn giao cho người khác.",
+  title: "Chuyển không gian làm việc",
+  intro: "Đưa cài đặt và Bot sang Novogent khác, hoặc đưa vào từ một Novogent khác.",
   settings: {
     title: "Cài đặt không gian làm việc",
     explain:
@@ -13,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Không xuất được cài đặt. Hãy thử lại.",
     import: "Nhập cài đặt",
     importing: "Đang nhập…",
-    ownerOnly: "Chỉ chủ sở hữu mới nhập được cài đặt.",
+    ownerOnly:
+      "Chỉ chủ sở hữu mới đưa cài đặt và Bot ra khỏi không gian làm việc này hoặc đưa vào.",
     notSettings: "Đây không phải là tệp cài đặt của Novogent.",
     tooLong: "Chính sách vận hành trong tệp đó quá dài so với hướng dẫn của Bot.",
     unreachable:
@@ -47,19 +47,6 @@ export const transfer: Translated = {
     export: "Xuất",
     exportFailed: "Không xuất được {{name}}. Hãy thử lại.",
     import: "Nhập tệp Bot",
-  },
-  owner: {
-    title: "Chủ sở hữu",
-    you: "Bạn là một chủ sở hữu của bản cài đặt này: bạn mời người, thay đổi chính sách và ngân sách, và trả lời những gì Bot hỏi chủ sở hữu.",
-    member:
-      "Chủ sở hữu mời người, thay đổi chính sách và ngân sách, và trả lời những gì Bot hỏi chủ sở hữu.",
-    unknown: "Hiện không đọc được danh sách chủ sở hữu.",
-    nobody: "Hãy mời ai đó trước: chỉ người đã có tài khoản mới trở thành chủ sở hữu được.",
-    switch: "{{name}} là chủ sở hữu",
-    last: "Bản cài đặt cần có ít nhất một chủ sở hữu.",
-    made: "{{name}} giờ là chủ sở hữu.",
-    removed: "{{name}} giờ là thành viên.",
-    failed: "Không thay đổi được. Hãy thử lại.",
   },
   webhooks: {
     title: "Webhook cần đổi khóa",

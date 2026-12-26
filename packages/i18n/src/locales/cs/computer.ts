@@ -166,7 +166,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Kontejner Dockeru",
-        hint: "Příkazy běží ve vlastním kontejneru s trvalým pracovním prostorem. Na server se nedostanou.",
+        hint: "Příkazy běží ve vlastním kontejneru s trvalým pracovním prostorem. Kroky v jeho prohlížeči dál běží na serveru.",
       },
       modal: {
         label: "Cloudový sandbox Modal",

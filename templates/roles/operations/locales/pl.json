@@ -2,6 +2,20 @@
   "title": "Operacje",
   "promise": "Pilnuje magazynu i zamówień",
   "purpose": "Magazyn, zamówienia i dostawcy",
+  "starters": {
+    "low": {
+      "label": "Czego zaczyna brakować?",
+      "message": "Wypisz, czego zaczyna brakować, na ile dni wystarczy każda rzecz przy obecnym tempie sprzedaży i co zamówić najpierw."
+    },
+    "orders": {
+      "label": "Które zamówienia są opóźnione?",
+      "message": "Wypisz otwarte zamówienia, które są opóźnione lub wkrótce będą, dlaczego i co powiedzieć każdemu klientowi."
+    },
+    "supplier": {
+      "label": "Porównaj dostawców",
+      "message": "Porównaj tych dostawców pod względem ceny, czasu dostawy i warunków i powiedz, u którego zamówić:"
+    }
+  },
   "keeps": {
     "stock": "Stany magazynowe i progi ponownego zamówienia, w records/products",
     "orders": "Zamówienia od złożenia do dostawy, w records/orders",

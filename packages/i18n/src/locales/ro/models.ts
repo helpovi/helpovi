@@ -6,6 +6,24 @@ export const models: Translated = {
   routineDescription:
     "Modelul cu care gândește această rutină. Până alegi unul, îl folosește pe cel cu care lucrează {{name}}.",
   botsOwn: "La fel ca {{name}}",
+  follow: {
+    same: "La fel ca {{name}} ({{model}})",
+    workspace: "spațiul de lucru",
+    itsTeam: "echipa lui",
+    line: "Folosește același model ca {{name}}",
+    own: "Are propriul model",
+  },
+  team: {
+    title: "Modelul echipei",
+    hint: "Îl folosesc Boții ei fără model propriu.",
+    unread: "Nu s-a putut citi modelul",
+    saved: "Echipa condusă de {{name}} va folosi {{model}}.",
+    savedInherit: "Echipa condusă de {{name}} urmează din nou modelul de deasupra ei.",
+    kept_one: "{{names}} nu poate folosi modelul și rămâne cu al lui.",
+    kept_few: "{{names}} nu pot folosi modelul și rămân cu ale lor.",
+    kept_other: "{{names}} nu pot folosi modelul și rămân cu ale lor.",
+    nobody: "Niciun Bot din echipă nu poate folosi modelul.",
+  },
   search: "Caută modele",
   pinned: "Fixate",
   pin: "Fixează {{model}}",
@@ -56,5 +74,11 @@ export const models: Translated = {
     note: "Ajutoarele care au un model propriu nu trec la un model de rezervă când acesta nu poate răspunde.",
     saved: "Ajutoarele noi vor folosi {{model}}",
     savedOwn: "Ajutoarele noi vor folosi modelul Botului",
+    carryOn: "Continuă pe cont propriu",
+    carryOnHint:
+      "Un ajutor oprit de o limită de utilizare sau de o repornire continuă de unde a rămas, de cel mult două ori și în cel mult șase ore. Asta consumă mai mult din bugetul Botului cât timp nu se uită nimeni. Unul oprit de tine rămâne oprit.",
+    needsBudget:
+      "Ajutoarele Botului {{name}} pot continua pe cont propriu după ce un buget limitează cât cheltuie.",
+    setBudget: "Stabilește mai întâi un buget",
   },
 };

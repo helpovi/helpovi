@@ -2,6 +2,20 @@
   "title": "Onderzoek",
   "promise": "Zoekt dingen voor je uit en controleert ze",
   "purpose": "Onderzoek en feiten controleren",
+  "starters": {
+    "find": {
+      "label": "Vraag uitzoeken",
+      "message": "Zoek een goed onderbouwd antwoord op deze vraag. Geef eerst het antwoord, daarna de bronnen en hoe zeker je bent:"
+    },
+    "check": {
+      "label": "Bewering controleren",
+      "message": "Controleer of dit waar is. Zeg wat het ondersteunt, wat ertegen pleit en wat niemand weet:"
+    },
+    "compare": {
+      "label": "Opties vergelijken",
+      "message": "Vergelijk deze opties met feiten die je hebt opgezocht, in één tabel, en zeg welke je zou kiezen en waarom:"
+    }
+  },
   "keeps": {
     "findings": "Onderzoeksresultaten en hun bronnen, in research/"
   },

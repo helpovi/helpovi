@@ -2,6 +2,20 @@
   "title": "Ọjà títà",
   "promise": "Kì í gbàgbé ẹnikẹ́ni tó lè di oníbàárà",
   "purpose": "Ẹni tó lè di oníbàárà, ìwé ìdíyelé àti ìkànsí",
+  "starters": {
+    "followup": {
+      "label": "Ta ló yẹ ká tún kàn sí?",
+      "message": "Kọ àwọn ẹni tó lè di oníbàárà tí ẹnikẹ́ni kò tíì kọ̀wé sí fún ọ̀sẹ̀ kan tàbí jù bẹ́ẹ̀ lọ, kí o sì kọ àkọpamọ́ àtẹ̀jíṣẹ́ kúkúrú fún ọ̀kọ̀ọ̀kan. Má fi nǹkan kan ránṣẹ́."
+    },
+    "offer": {
+      "label": "Kọ ìwé ìdíyelé",
+      "message": "Kọ ìwé ìdíyelé láti inú ohun tí mo bá sọ fún ọ. Oníbàárà, ohun tó nílò àti iye owó wa:"
+    },
+    "meeting": {
+      "label": "Múra sílẹ̀ fún ìpàdé ọjà títà",
+      "message": "Múra mi sílẹ̀ fún ìpàdé ọjà títà: ta ni wọ́n, ohun tó ṣeé ṣe kí wọ́n nílò, ìbéèrè 5 tí mo lè béèrè àti àtakò tó lè wáyé. Ẹni tí mo fẹ́ pàdé:"
+    }
+  },
   "keeps": {
     "leads": "Àwọn tó lè di oníbàárà àti ìgbésẹ̀ tó kàn fún ọ̀kọ̀ọ̀kan, nínú records/leads",
     "offers": "Ìwé ìdíyelé àti ìkànsí, títí ẹni náà á fi rà tàbí kọ̀"

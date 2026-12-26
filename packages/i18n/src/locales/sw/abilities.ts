@@ -269,6 +269,7 @@ export const abilities: Translated = {
     loadFailed: "Imeshindwa kupakia zana.",
     empty: "Hakuna zana za kuonyesha.",
     needsSetup: "Inahitaji huduma iwekwe kwanza",
+    blocked: "Bado haifanyi kazi kwenye kompyuta ya Bot huyu",
     setUp: "Iweke",
     setUpInModels: "Iweke kwenye Modeli",
     ownerOnly:

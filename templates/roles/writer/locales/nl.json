@@ -2,8 +2,22 @@
   "title": "Schrijven",
   "promise": "Maakt van losse ideeën heldere tekst",
   "purpose": "Schrijven en redigeren",
+  "starters": {
+    "draft": {
+      "label": "Eerste versie schrijven",
+      "message": "Schrijf een eerste versie uit deze aantekeningen. Wie het leest, hoe lang het moet zijn en de aantekeningen:"
+    },
+    "edit": {
+      "label": "Tekst duidelijker maken",
+      "message": "Maak deze tekst duidelijker en korter zonder te veranderen wat erin staat, en noem daarna wat je hebt gewijzigd:"
+    },
+    "titles": {
+      "label": "Geef me tien titels",
+      "message": "Geef me hiervoor tien titels, van sober tot gewaagd, en zeg welke je zou gebruiken:"
+    }
+  },
   "keeps": {
-    "voice": "De schrijfstijl en de teksten van het bedrijf, in writing/"
+    "voice": "De stem van het bedrijf in company/brand.md, en de teksten ervan in writing/"
   },
   "firstTask": "Beschrijf onze schrijfstijl aan de hand van wat we al hebben geschreven"
 }

@@ -7,6 +7,12 @@ export const auth: Translated = {
   signInHint: "Oletko uusi täällä? Pyydä kutsulinkki Novogentin asentajalta.",
   ownerTitle: "Ota Novogent käyttöön",
   ownerIntro: "Olet täällä ensimmäinen. Voit hallita tätä työtilaa ja kutsua muita.",
+  dataMissing:
+    "Jos tässä Novogentissa oli jo yritys, lopeta tähän: sen tietoja ei ole yhdistetty tähän palvelimeen.",
+  dataMissingCheck:
+    "Älä siinä tapauksessa luo tiliä täällä. Yhdistä yrityksen tietoja säilyttänyt levy tai kansio uudelleen polkuun /opt/data ja käynnistä Novogent uudelleen. Yrityksesi palaa ennalleen. Jos tämä on uusi Novogent, jatka alla.",
+  dataLost:
+    "Tämä palvelin ei säilytä tietojaan. Kaikki häviää, kun palvelin päivitetään tai vaihdetaan. Yhdistä nimetty levy tai kansio polkuun /opt/data ennen kuin luot tilin.",
   ownerCode: "Käyttöönottokoodi",
   ownerCodeHint: "Asennuksen lopussa näkyvä koodi tai kontissa NOVOGENT_OWNER_CODE.",
   ownerCodeMissing: "Anna käyttöönottokoodi",
@@ -30,6 +36,20 @@ export const auth: Translated = {
   createAccountWithPassword: "Luo tili salasanalla",
   usePasswordInstead: "Käytä salasanaa",
   usePasskeyInstead: "Käytä pääsyavainta",
+  code: {
+    title: "Anna koodi",
+    body: "Avaa todennussovellus ja anna kuusi numeroa, jotka se näyttää tälle työtilalle.",
+    label: "Kuusinumeroinen koodi",
+    backupTitle: "Anna varakoodi",
+    backupBody:
+      "Käytä yhtä koodeista, jotka tallensit, kun otit sovelluksen käyttöön. Kukin toimii kerran.",
+    backupLabel: "Varakoodi",
+    useBackup: "Käytä varakoodia",
+    useApp: "Käytä todennussovellusta",
+    trust: "Älä kysy koodia tällä laitteella 30 päivään",
+    submit: "Jatka",
+    checking: "Tarkistetaan…",
+  },
   passkeyNotHere:
     "Pääsyavaimet eivät toimi tässä osoitteessa, joten tällä tilillä käytetään salasanaa.",
 };

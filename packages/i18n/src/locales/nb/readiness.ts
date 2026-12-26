@@ -13,7 +13,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} å gjøre",
   onboarding: {
     title: "Oppsett med {{main}}",
-    footer: "{{main}} tar opp ett trinn om gangen underveis i arbeidet.",
+    footer: "{{main}} tar opp hvert trinn når det trengs, mens du og Boten jobber sammen.",
     steps: {
       preferences: "Slik skal Botene jobbe for deg",
       firstWork: "Den første ordentlige jobben",
@@ -28,7 +28,7 @@ export const readiness: Translated = {
     continue: "Fortsett i chatten",
     start: "Start oppsettet i chatten",
     again: "Start oppsettet på nytt",
-    startLine: "{{main}} foreslår innstillinger som passer deg, og tar resten trinn for trinn.",
+    startLine: "{{main}} begynner med et stykke arbeid for deg og tar opp resten når det trengs.",
     draft: "La oss fortsette oppsettet av Novogent.",
     failed: "Oppsettet ble ikke endret. Prøv igjen.",
   },
@@ -76,6 +76,7 @@ export const readiness: Translated = {
     toolsWaiting_one: "{{count}} verktøy som er på, må fortsatt settes opp.",
     toolsWaiting_other: "{{count}} verktøy som er på, må fortsatt settes opp.",
     memoryOn: "På for alle Boter.",
+    memorySilent: "På, men svarer ikke. Botene fortsetter uten.",
     memoryHere: "Av. Denne serveren kan kjøre det i Docker.",
     memoryDocker:
       "Av. Docker kjører ikke her, så serveren kobler seg til en minnetjeneste et annet sted.",
@@ -92,6 +93,7 @@ export const readiness: Translated = {
     backupsNotYet: "På. Ingen er kjørt ennå.",
     backupsFailed: "Den siste sikkerhetskopieringen mislyktes.",
     backupsOnlyHere: "Alle kopiene ligger på denne datamaskinen.",
+    backupsSameVolume: "Alle kopiene ligger i containerens eget volum og går tapt med det.",
     backupsCopyFailed: "Kunne ikke lagre den siste kopien utenfor denne datamaskinen.",
     backupsUnavailable: "Denne serveren tar ikke sikkerhetskopier.",
     phoneReady_one: "En eier får dem på {{count}} enhet.",
@@ -102,6 +104,8 @@ export const readiness: Translated = {
     hermesCurrent: "Oppdatert.",
     hermesUpdate: "En nyere versjon er ute.",
     hermesUpdating: "Oppdaterer nå.",
+    hermesOutlived:
+      "Oppdatert, men den eldre versjonen kjører fortsatt. Den starter på nytt når ingen Bot jobber.",
     hermesUpdateElsewhere: "En nyere versjon er ute. Den må installeres der Hermes kjører.",
     hermesUntested:
       "Oppdatert for denne versjonen av Novogent. En nyere er ute, men ikke testet ennå.",

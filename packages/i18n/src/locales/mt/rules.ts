@@ -23,6 +23,7 @@ export const rules: Translated = {
   readWhen: "Tinqara għal: {{when}}",
   writtenBy: "{{name}}, {{when}}",
   writtenVia: "{{name}} permezz ta’ {{bot}}, {{when}}",
+  learnedBy: "Il-Bot {{bot}} tgħallem dan minn xogħlu, {{when}}",
   someone: "Xi ħadd",
   scope: {
     label: "Għal min hi",

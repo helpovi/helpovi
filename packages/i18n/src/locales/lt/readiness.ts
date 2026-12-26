@@ -14,7 +14,7 @@ export const readiness: Translated = {
   todo_other: "Liko atlikti: {{count}}",
   onboarding: {
     title: "Sąranka su Botu {{main}}",
-    footer: "Kol dirbate kartu, {{main}} vis pasiūlo po vieną žingsnį.",
+    footer: "Kol dirbate kartu, {{main}} kiekvieną žingsnį pasiūlo, kai jis tampa aktualus.",
     steps: {
       preferences: "Kaip jums dirbs Botai",
       firstWork: "Pirmas tikras darbas",
@@ -29,7 +29,7 @@ export const readiness: Translated = {
     continue: "Tęsti pokalbyje",
     start: "Pradėti sąranką pokalbyje",
     again: "Pradėti sąranką iš naujo",
-    startLine: "{{main}} pasiūlys jums tinkamus nustatymus, tada tęs žingsnis po žingsnio.",
+    startLine: "{{main}} pradeda nuo jums skirto darbo, o kitus pasiūlo, kai tampa aktualu.",
     draft: "Tęskime „Novogent“ sąranką.",
     failed: "Nepavyko pakeisti sąrankos. Bandykite dar kartą.",
   },
@@ -81,6 +81,7 @@ export const readiness: Translated = {
     toolsWaiting_many: "{{count}} įjungto įrankio dar reikia nustatyti.",
     toolsWaiting_other: "{{count}} įjungtų įrankių dar reikia nustatyti.",
     memoryOn: "Įjungta visiems Botams.",
+    memorySilent: "Įjungta, bet neatsako. Botai dirba be jos.",
     memoryHere: "Išjungta. Šis serveris gali ją paleisti per „Docker“.",
     memoryDocker:
       "Išjungta. „Docker“ čia neveikia, todėl reikia prijungti kitur veikiančią atminties paslaugą.",
@@ -97,6 +98,7 @@ export const readiness: Translated = {
     backupsNotYet: "Įjungta. Dar nė viena nesukurta.",
     backupsFailed: "Paskutinės kopijos sukurti nepavyko.",
     backupsOnlyHere: "Visos kopijos laikomos tik šiame kompiuteryje.",
+    backupsSameVolume: "Visos kopijos yra paties konteinerio tome ir dingsta kartu su juo.",
     backupsCopyFailed: "Paskutinės kopijos nepavyko išsaugoti kitur.",
     backupsUnavailable: "Šis serveris atsarginių kopijų nekuria.",
     phoneReady_one: "Juos gauna {{count}} savininko įrenginys.",
@@ -109,6 +111,8 @@ export const readiness: Translated = {
     hermesCurrent: "Naujausia versija.",
     hermesUpdate: "Išleista naujesnė versija.",
     hermesUpdating: "Atnaujinama dabar.",
+    hermesOutlived:
+      "Atnaujinta, bet vis dar veikia senesnė versija. Ji pasileis iš naujo, kai nedirbs nė vienas Botas.",
     hermesUpdateElsewhere:
       "Išleista naujesnė versija. „Hermes“ atnaujina programa, kuri jį paleidžia.",
     hermesUntested:

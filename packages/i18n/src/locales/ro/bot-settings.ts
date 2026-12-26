@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "Viteză",
     channels: "În aplicațiile de mesagerie",
   },
+  looks: "Verifică documentele înainte de livrare",
+  looksNote:
+    "Se uită la fiecare pagină din prezentările, documentele Word și fișierele PDF terminate și repară ce găsește. Durează puțin mai mult și folosește mai mult modelul.",
+  looksError: "Nu s-a putut salva. Verifică dacă Hermes rulează, apoi încearcă din nou.",
   summaryNote: "Modificările de aici se aplică de la următorul mesaj.",
   helpersNote:
     "Un ajutor este o copie a Botului. Mai multe pot lucra în același timp la părțile unei sarcini mari.",

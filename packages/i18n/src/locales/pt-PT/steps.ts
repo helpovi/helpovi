@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Viu como se faz",
     failed: "Não conseguiu ver como se faz",
   },
+  skill: {
+    running: "A anotar como fazer",
+    done: "Anotou como fazer",
+    failed: "Não conseguiu anotar",
+  },
   code: {
     running: "A executar código…",
     done: "Executou código",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Sugeriu definições",
     failed: "Não conseguiu sugerir as definições",
   },
+  share: {
+    running: "A perguntar se outros podem saber",
+    done: "Perguntou se outros podem saber",
+    failed: "Não conseguiu perguntar se outros podem saber",
+  },
   checkReply: {
     running: "A ver como fica a resposta…",
     done: "Viu como fica a resposta",
     failed: "Não conseguiu ver como fica a resposta",
+  },
+  workspace: {
+    running: "A trabalhar no espaço de trabalho",
+    done: "Trabalhou no espaço de trabalho",
+    failed: "Não o conseguiu fazer no espaço de trabalho",
+  },
+  newBot: {
+    running: "A configurar um Bot",
+    done: "Configurou um Bot",
+    failed: "Não conseguiu configurar o Bot",
+  },
+  decision: {
+    running: "A registar uma decisão",
+    done: "Registou uma decisão",
+    failed: "Não conseguiu registar a decisão",
+  },
+  bring: {
+    running: "A trazer para ti",
+    done: "Trouxe para ti",
+    failed: "Não conseguiu trazer para ti",
+  },
+  precedent: {
+    running: "A ver decisões anteriores",
+    done: "Viu decisões anteriores",
+    failed: "Não conseguiu ver decisões anteriores",
+  },
+  goal: {
+    running: "A atualizar um objetivo",
+    done: "Atualizou um objetivo",
+    failed: "Não conseguiu atualizar o objetivo",
+  },
+  report: {
+    running: "A publicar um relatório",
+    done: "Publicou um relatório",
+    failed: "Não conseguiu publicar o relatório",
+  },
+  react: {
+    running: "A reagir a uma mensagem",
+    done: "Reagiu a uma mensagem",
+    failed: "Não conseguiu reagir à mensagem",
+  },
+  video: {
+    running: "A fazer um vídeo",
+    done: "Fez um vídeo",
+    failed: "Não conseguiu fazer o vídeo",
   },
   other: {
     running: "A trabalhar…",

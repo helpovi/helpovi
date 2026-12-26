@@ -6,6 +6,23 @@ export const models: Translated = {
   routineDescription:
     "Het model voor deze routine. Kies je niets, dan is het hetzelfde als bij {{name}}.",
   botsOwn: "Hetzelfde als {{name}}",
+  follow: {
+    same: "Hetzelfde als {{name}} ({{model}})",
+    workspace: "de werkruimte",
+    itsTeam: "het eigen team",
+    line: "Gebruikt hetzelfde model als {{name}}",
+    own: "Heeft een eigen model",
+  },
+  team: {
+    title: "Het model van het team",
+    hint: "Bots zonder eigen model gebruiken het.",
+    unread: "Het model kon niet worden gelezen",
+    saved: "Team van {{name}} gebruikt {{model}}.",
+    savedInherit: "Team van {{name}} volgt weer het team erboven.",
+    kept_one: "{{names}} kan dat model niet gebruiken en houdt het eigen model.",
+    kept_other: "{{names}} kunnen dat model niet gebruiken en houden hun eigen model.",
+    nobody: "Geen Bot van dit team kan dat model gebruiken.",
+  },
   search: "Modellen zoeken",
   pinned: "Vastgemaakt",
   pin: "{{model}} vastmaken",
@@ -56,5 +73,11 @@ export const models: Translated = {
     note: "Hebben helpers een eigen model, dan schakelen ze niet over op een reservemodel als dat model niet kan antwoorden.",
     saved: "Nieuwe helpers gebruiken {{model}}",
     savedOwn: "Nieuwe helpers gebruiken het model van de Bot zelf",
+    carryOn: "Vanzelf doorgaan",
+    carryOnHint:
+      "Een helper die door een gebruikslimiet of herstart is afgebroken, gaat verder waar die stopte, hooguit twee keer en binnen zes uur. Dit gebruikt meer van het budget van de Bot terwijl niemand kijkt. Een helper die jij stopte, blijft gestopt.",
+    needsBudget:
+      "Helpers van {{name}} kunnen vanzelf doorgaan zodra een budget de uitgaven begrenst.",
+    setBudget: "Eerst een budget instellen",
   },
 };

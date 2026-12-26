@@ -29,6 +29,7 @@ export const voice: Translated = {
   dictate: "لکھنے کے بجائے بولیں",
   dictation: {
     listening: "آپ کو سنا جا رہا ہے…",
+    allowMic: "شروع کرنے کے لیے اپنے براؤزر میں مائیکروفون کی اجازت دیں۔",
     working: "متن میں بدلا جا رہا ہے…",
     done: "بات مکمل، متن میں بدلیں",
     cancel: "منسوخ کریں",
@@ -44,6 +45,11 @@ export const voice: Translated = {
   },
   readAloud: "بول کر سنائیں",
   stopReading: "سنانا بند کریں",
+  replies: {
+    read: "جواب آواز سے پڑھیں",
+    costs: "یہ آواز ہر پڑھے ہوئے جواب پر پیسے لیتی ہے۔",
+    mayCost: "یہ آواز ہر جواب پر پیسے لے سکتی ہے۔",
+  },
   listen: "سنیں",
   listenTo: "{{name}} کی آواز سنیں",
   problems: {

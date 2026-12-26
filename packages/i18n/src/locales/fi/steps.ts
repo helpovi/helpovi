@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Tarkisti, miten se tehdään",
     failed: "Ohjeen tarkistaminen ei onnistunut",
   },
+  skill: {
+    running: "Kirjaa, miten se tehdään",
+    done: "Kirjasi, miten se tehdään",
+    failed: "Ei voinut kirjata sitä",
+  },
   code: {
     running: "Suorittaa koodia",
     done: "Suoritti koodin",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Ehdotti asetuksia",
     failed: "Asetuksia ei voitu ehdottaa",
   },
+  share: {
+    running: "Kysyy, saavatko muut tietää",
+    done: "Kysyi, saavatko muut tietää",
+    failed: "Ei voinut kysyä, saavatko muut tietää",
+  },
   checkReply: {
     running: "Tarkistaa, miltä vastaus näyttää",
     done: "Tarkisti, miltä vastaus näyttää",
     failed: "Vastauksen ulkoasun tarkistus ei onnistunut",
+  },
+  workspace: {
+    running: "Työskentelee työtilassa",
+    done: "Työskenteli työtilassa",
+    failed: "Ei voinut tehdä sitä työtilassa",
+  },
+  newBot: {
+    running: "Perustaa Bottia",
+    done: "Perusti Botin",
+    failed: "Ei voinut perustaa Bottia",
+  },
+  decision: {
+    running: "Kirjaa päätöstä",
+    done: "Kirjasi päätöksen",
+    failed: "Ei voinut kirjata päätöstä",
+  },
+  bring: {
+    running: "Tuo sen sinulle",
+    done: "Toi sen sinulle",
+    failed: "Ei voinut tuoda sitä sinulle",
+  },
+  precedent: {
+    running: "Katsoo aiempia päätöksiä",
+    done: "Katsoi aiempia päätöksiä",
+    failed: "Ei voinut katsoa aiempia päätöksiä",
+  },
+  goal: {
+    running: "Päivittää tavoitetta",
+    done: "Päivitti tavoitteen",
+    failed: "Ei voinut päivittää tavoitetta",
+  },
+  report: {
+    running: "Julkaisee raporttia",
+    done: "Julkaisi raportin",
+    failed: "Ei voinut julkaista raporttia",
+  },
+  react: {
+    running: "Reagoi viestiin",
+    done: "Reagoi viestiin",
+    failed: "Ei voinut reagoida viestiin",
+  },
+  video: {
+    running: "Tekee videota",
+    done: "Teki videon",
+    failed: "Ei voinut tehdä videota",
   },
   other: {
     running: "Työskentelee",

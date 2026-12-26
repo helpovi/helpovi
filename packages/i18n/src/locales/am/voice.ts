@@ -29,6 +29,7 @@ export const voice: Translated = {
   dictate: "ከመተየብ ይልቅ ተናገር",
   dictation: {
     listening: "በማዳመጥ ላይ…",
+    allowMic: "ለመጀመር በአሳሽዎ ውስጥ ማይኩን ይፍቀዱ።",
     working: "ወደ ጽሑፍ በመቀየር ላይ…",
     done: "ጨርስና ወደ ጽሑፍ ቀይር",
     cancel: "ይቅር",
@@ -44,6 +45,11 @@ export const voice: Translated = {
   },
   readAloud: "ጮክ ብለህ አንብብ",
   stopReading: "ማንበብ አቁም",
+  replies: {
+    read: "ምላሾችን ጮክ ብለህ አንብብ",
+    costs: "ይህ ድምፅ ለሚያነበው እያንዳንዱ ምላሽ ገንዘብ ያስከፍላል።",
+    mayCost: "ይህ ድምፅ ለእያንዳንዱ ምላሽ ገንዘብ ሊያስከፍል ይችላል።",
+  },
   listen: "አዳምጥ",
   listenTo: "{{name}}ን አዳምጥ",
   problems: {

@@ -72,6 +72,8 @@ export const messaging: Translated = {
     home: "Chat ewlenija",
     homeNote: "Hermes jibgħat ir-riżultati tar-rutini hawn.",
     guide: "Gwida biex tissettja {{platform}}",
+    dropsAllMail:
+      "Għad ma tasal l-ebda email għand {{name}}. Il-Bot ma jistax jgħid minn min tkun verament email qabel ma jkun ra ftit. Ibagħtlu mill-inqas tliet emails minn żewġ servizzi tal-email differenti, imbagħad agħfas “Iċċekkja”. Jekk dan il-messaġġ jibqa’, imla “{{setting}}” f’Settings kif tiddeskrivi l-gwida tal-issettjar.",
     settings: "Settings",
     settingsNote: "Hermes iżommhom għal dan il-Bot biss. Ċavetta ssejvjata ma terġax tintwera.",
     advanced_one: "Iktar settings: {{count}}",
@@ -167,6 +169,8 @@ export const messaging: Translated = {
     listed: "Konnessa. Jistgħu jiktbu lil {{name}} biss in-nies li ġiet issettjata għalihom.",
     paired: "Konnessa. In-nies li tħalli int jistgħu jiktbu lil {{name}}.",
     nobody: "Konnessa, imma għad ma jista’ jidħol ħadd. Agħti permess lil xi ħadd hawn taħt.",
+    senders_unknown:
+      "Konness, imma għad ma tasal l-ebda email għand {{name}}, għax il-Bot ma jistax jgħid minn min tkun verament email. Ibagħtlu ftit minn żewġ servizzi tal-email differenti, imbagħad erġa’ iċċekkja.",
     connected: "Konnessa.",
     off: "Mitfija.",
     incomplete: "L-issettjar għadu mhux lest.",
@@ -330,6 +334,37 @@ export const messaging: Translated = {
       "Jekk tħalli, iċ-chat ma’ {{name}} tinfetaħ ukoll għal {{person}}. In-noti tal-Bot u t-tiftix tiegħu fiċ-chats ta’ qabel imbagħad jintfew għal kulħadd.",
     notKeptApart:
       "Ma ngħata permess lil ħadd. Il-kompjuter li jaħdem fuqu l-Bot {{name}} ma kkonfermax is-settings li jipproteġu ċ-chats tiegħek. Erġa’ pprova wara minuta.",
+  },
+  chats: {
+    title: "Konversazzjonijiet x’imkien ieħor",
+    intro: "X’jiktbu n-nies lil {{name}} fl-apps tal-messaġġi. Aqrahom hawn, wieġeb fl-app.",
+    empty: "Għad ħadd ma kiteb lil {{name}} f’app tal-messaġġi.",
+    failed:
+      "Il-konversazzjonijiet ma llowdjawx. Ara li l-kompjuter ta’ {{name}} hu mixgħul u erġa’ pprova.",
+    search: "Fittex f’dawn il-konversazzjonijiet",
+    searchFailed:
+      "It-tiftixa fil-konversazzjonijiet ma tlestietx. Ara li l-kompjuter ta’ {{name}} hu mixgħul u erġa’ pprova.",
+    noMatch: "L-ebda konversazzjoni ma fiha dan il-kliem.",
+    older: "Uri konversazzjonijiet eqdem",
+    group: "Grupp fuq {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "Konversazzjoni privata fuq {{platform}}",
+    closed_two: "Żewġ konversazzjonijiet privati fuq {{platform}}",
+    closed_few: "{{count}} konversazzjonijiet privati fuq {{platform}}",
+    closed_many: "{{count}}-il konversazzjoni privati fuq {{platform}}",
+    closed_other: "{{count}} konversazzjoni privati fuq {{platform}}",
+    closedWhy: "Min kitibha għandu kont hawn, għalhekk jista’ jaqraha biss hu.",
+    with: "{{platform}}, ma’ {{name}}",
+    messages: "Messaġġi",
+    readFailed:
+      "Din il-konversazzjoni ma llowdjatx. Ara li l-kompjuter ta’ {{name}} hu mixgħul u erġa’ pprova.",
+    gone: "M’għadhiex miżmuma",
+    goneBody: "Din il-konversazzjoni tħassret fuq il-kompjuter tal-Bot.",
+    refused: "M’għandekx permess taqra din il-konversazzjoni.",
+    answerThere: "Din il-konversazzjoni qiegħda fuq {{platform}}. Wieġeb hemm.",
+    onlyRead: "Din il-konversazzjoni qiegħda fuq {{platform}}. Hawn tista’ taqraha biss.",
+    mine: "Hawn tista’ taqraha int biss.",
+    open: "Iftaħ {{platform}}",
   },
   person: {
     telegram: "Utent ta’ Telegram {{id}}",

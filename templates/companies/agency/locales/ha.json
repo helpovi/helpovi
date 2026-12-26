@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Binciken intanet",
+      "starters": {
+        "audit": {
+          "label": "Duba shafi don bincike",
+          "message": "Duba wannan shafin kamar yadda injin bincike da mai karatu ke ganinsa, ka jera canje-canje biyar da za su fi taimakawa, mafi kyau a farko. Adireshin:"
+        },
+        "words": {
+          "label": "Nemo abin da mutane ke bincikawa",
+          "message": "Nemo abin da mutane ke bincikawa game da wannan batun, ka haɗa su bisa ga abin da suke so, ka faɗi shafukan da za mu fara rubutawa:"
+        },
+        "changes": {
+          "label": "Me ya canza a wannan watan?",
+          "message": "Nuna shafukan da suka sami ko suka rasa masu zuwa daga bincike a wannan watan, dalilin da kake tsammani da abin da za a yi a kan kowanne."
+        }
+      },
       "when": "Abokan hulɗa uku na biyan kuɗin aikin binciken intanet",
       "keeps": {
         "rankings": "Matsayin kowane abokin hulɗa a bincike, gyaran fasaha da tura adireshi"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Maƙaloli, shafuka da imel",
+      "starters": {
+        "article": {
+          "label": "Shirya daftarin maƙala",
+          "message": "Shirya daftarin maƙala ga wannan abokin hulɗa. Batun, masu karantawa da abin da ya kamata su yi bayan karantawa:"
+        },
+        "email": {
+          "label": "Rubuta wasiƙar labarai",
+          "message": "Rubuta wasiƙar labarai daga waɗannan labaran, da jigo uku da za a zaɓa daga ciki:"
+        },
+        "calendar": {
+          "label": "Tsara abubuwan wallafawa na wata",
+          "message": "Tsara abubuwan wallafawa na wata ɗaya ga wannan abokin hulɗa: abin da zai fita, yaushe, a ina da dalili. Abokin hulɗa da abin da yake son cimmawa:"
+        }
+      },
       "when": "An yi wa abokan hulɗa alƙawarin rubutu fiye da goma a wata",
       "keeps": {
         "calendar": "Bayanan aiki, daftarai da jadawalin wallafa"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Kamfen ɗin talla",
+      "starters": {
+        "campaign": {
+          "label": "Tsara kamfen na talla",
+          "message": "Tsara kamfen na talla tare da masu sauraro, rabon kasafin kuɗi da lambar da za ta nuna cewa yana aiki. Abokin hulɗa, tayin da kasafin kuɗi:"
+        },
+        "texts": {
+          "label": "Rubuta rubutun talla",
+          "message": "Rubuta rubutun talla biyar don wannan tayin, kowanne da wani dalilin dannawa dabam, ka tsaya cikin iyakokin dandalin. Tayin da dandalin:"
+        },
+        "spend": {
+          "label": "A ina ake ɓata kuɗi?",
+          "message": "Bi kamfen da ke gudana, ka nuna inda kuɗi ba ya kawo komai, ka faɗi abin da za ka tsayar ko ka matsar. Kada ka canza komai tukuna."
+        }
+      },
       "when": "Asusan talla da ke aiki sun wuce uku, ko kuɗin talla ya wuce $10,000 a wata",
       "keeps": {
         "campaigns": "Kamfen ɗin talla: kasafin kuɗi, kashe kuɗi da ribar da aka samu"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Kafofin sada zumunta",
+      "starters": {
+        "week": {
+          "label": "Tsara rubuce-rubucen mako",
+          "message": "Tsara rubuce-rubucen mako ɗaya ga wannan abokin hulɗa, da rubutun, abin da hoton ke nunawa da lokaci mafi kyau ga kowanne. Abokin hulɗa da abin da yake sabo:"
+        },
+        "reply": {
+          "label": "Amsa sharhi",
+          "message": "Rubuta amsoshi biyu ga wannan sharhin, ɗaya gajeriya, ɗaya mai ƙarin fara’a, da salon abokin hulɗa. Abokin hulɗa da sharhin:"
+        },
+        "best": {
+          "label": "Waɗanne rubuce-rubuce suka fi yin kyau?",
+          "message": "Duba rubuce-rubucen watan da ya gabata: waɗanda suka fi yin kyau, abin da suka yi tarayya a kai da abin da za mu gwada a gaba."
+        }
+      },
       "when": "Ana wallafa saƙonni kowace rana ga abokan hulɗa biyu ko fiye",
       "keeps": {
         "posts": "Saƙonnin sada zumunta, amincewa da su da amsoshi ga mabiya"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Zanen shafuka da tsare-tsarensu",
+      "starters": {
+        "screen": {
+          "label": "Tsara sikirin",
+          "message": "Tsara wannan sikirin ɗin. Ka fara tambayar abin da kake buƙatar sani, sannan ka nuna sigar farko. Masu amfani da shi da abin da suke buƙatar yi:"
+        },
+        "review": {
+          "label": "Yi bitar zane",
+          "message": "Yi bitar zanen da na haɗa: abin da sabon mutum ba zai fahimta ba, abin da ke da wahalar amfani da abin da za a fara canzawa."
+        },
+        "system": {
+          "label": "Fara tsarin zane",
+          "message": "Kafa farkon tsarin zane ga wannan abokin hulɗa: launuka, haruffa, tazara da maɓallan farko. Alamar kamfanin da amfaninta:"
+        }
+      },
       "when": "Kowane sabon shiri na jiran zane kafin a fara shi",
       "keeps": {
         "screens": "Zanen shafuka, tsare-tsaren zane da amincewa da su"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Gwaji",
+      "starters": {
+        "test": {
+          "label": "Gwada shafi ko manhaja",
+          "message": "Gwada wannan kamar yadda mutum zai yi, a waya da kwamfuta. Ka jera abin da ya lalace da matakan ganinsa, mafi muni a farko. Adireshin:"
+        },
+        "plan": {
+          "label": "Rubuta tsarin gwaji",
+          "message": "Rubuta gajeren tsarin gwaji don wannan canjin: abin da zai iya lalacewa, yadda za a duba kowane ɓangare da abin da za mu iya bari. Canjin:"
+        },
+        "ready": {
+          "label": "Wannan ya shirya fita?",
+          "message": "Bi kurakuran da ba a gyara ba da gwaje-gwajen ƙarshe na wannan shirin, ka faɗi ko zai iya fita, da abin da ya hana shi idan ba zai iya ba. Shirin:"
+        }
+      },
       "when": "Ana fitar da sabon abu kowane mako, ko abokin hulɗa ya gano matsalar da ta kuɓuce mana sau biyu a wata",
       "keeps": {
         "tests": "Gwaje-gwaje, dubawa kafin fitarwa da rahotannin matsaloli"

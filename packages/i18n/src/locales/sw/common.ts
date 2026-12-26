@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Jaribu tena",
+  copyFailed: "Imeshindwa kunakili. Chagua maandishi, kisha uyanakili mwenyewe.",
   loadFailed: "Imeshindwa kupakia sehemu ya ukurasa huu.",
+  refreshFailed: "Imeshindwa kupakia upya. Huenda unachoona kimepitwa na wakati.",
+  ownerOnly: "Ni mmiliki tu anayeweza kufungua hii. Mwombe mmoja ukiihitaji.",
   loading: "Inapakia…",
   refreshing: "Inapakia ukurasa upya…",
   back: "Rudi",

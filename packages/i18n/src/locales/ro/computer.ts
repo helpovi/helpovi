@@ -167,7 +167,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Un container Docker",
-        hint: "Comenzile rulează într-un container propriu, cu un spațiu de lucru care se păstrează. Nu ajung la server.",
+        hint: "Comenzile rulează într-un container propriu, cu un spațiu de lucru care se păstrează. Pașii din browserul lui rulează tot pe server.",
       },
       modal: {
         label: "Un sandbox în cloud, la Modal",

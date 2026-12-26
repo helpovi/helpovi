@@ -275,6 +275,7 @@ export const abilities: Translated = {
     loadFailed: "Instrumentele nu pot fi încărcate momentan.",
     empty: "Niciun instrument de afișat.",
     needsSetup: "Are nevoie întâi de un serviciu configurat",
+    blocked: "Nu funcționează încă pe computerul acestui Bot",
     setUp: "Configurează",
     setUpInModels: "Configurează în Modele",
     ownerOnly:

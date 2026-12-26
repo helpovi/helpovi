@@ -2,6 +2,20 @@
   "title": "Tarkvaraarendus",
   "promise": "Arendab, testib ja parandab sinu tarkvara",
   "purpose": "Kood, testid ja väljalasked",
+  "starters": {
+    "bug": {
+      "label": "Paranda viga",
+      "message": "Uuri välja, miks see juhtub, paranda see ja näita mulle testi, mis seda tõestab. Mida tegin ja mida nägin:"
+    },
+    "feature": {
+      "label": "Ehita midagi väikest",
+      "message": "Ehita see. Ütle enne paari reaga, kuidas seda teed ja mida see puudutab. Mida ma tahan:"
+    },
+    "review": {
+      "label": "Vaata muudatus üle",
+      "message": "Vaata see muudatus üle. Nimeta, mis võib katki minna, mida ükski test ei kata ja mida kirjutaksid teisiti:"
+    }
+  },
   "keeps": {
     "projects": "Tarkvaraprojektid ja nende vahe-eesmärgid, kaustades records/projects ja records/milestones",
     "code": "Kood kaustas projects/ ja selle testid"

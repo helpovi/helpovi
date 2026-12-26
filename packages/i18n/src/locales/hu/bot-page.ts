@@ -17,6 +17,15 @@ export const botPage: Translated = {
     chart: "Üzeneteid {{name}} részére naponta, ezen a héten. A legtöbb: {{day}}, {{count}}.",
     mostUsed: "Legtöbbet használt",
   },
+  firstTime: {
+    line_one: "Ebben a hónapban {{count}} munkából {{accepted}} lett elsőre elfogadva",
+    line_other: "Ebben a hónapban {{count}} munkából {{accepted}} lett elsőre elfogadva",
+    unchecked_one: "Még {{count}} munkát senki sem ellenőrzött, ezért nem számít bele.",
+    unchecked_other: "Még {{count}} munkát senki sem ellenőrzött, ezért nem számít bele.",
+    returned: "Visszakerült munkák",
+    unseen_one: "Még {{count}} munka került vissza, amelyet nem nyithatsz meg.",
+    unseen_other: "Még {{count}} munka került vissza, amelyet nem nyithatsz meg.",
+  },
   kinds: {
     web: "Web",
     browser: "Böngésző",
@@ -38,6 +47,37 @@ export const botPage: Translated = {
     title: "Külső és viselkedés",
     save: "Módosítások mentése",
     discard: "Elvetés",
+  },
+  initiative: {
+    title: "Amit magától felhoz",
+    advice: "Mikor szól magától",
+    inherit: "Mint a munkaterületen ({{level}})",
+    askedHint: "Nem ad tippeket, és nem nyit utánkövetést, hacsak valaki nem kéri.",
+    mattersHint: "Egyszer szóvá teszi, ha ez változtat az eredményen.",
+    alwaysHint: "Minden alkalommal szóvá teszi, ha jobb megoldást lát.",
+    wishes: "Mit hozzon fel, és mit hagyjon ki",
+    wishesHint: "{{name}} a te szavaidat követi a fenti választás előtt.",
+    examplesLabel: "Kiinduló sorok",
+    examples: {
+      raise: "Hozd fel: az ezen a héten esedékes számlák és a válaszra váró ügyfelek",
+      leaveOut: "Hagyd ki: a 100 alatti számlák",
+      often: "Milyen gyakran: hetente legfeljebb kétszer",
+      tone: "Hangnem: egy rövid mondat, dicséret nélkül",
+    },
+    learned: "Amit megtanult",
+    learnedHint:
+      "{{name}} azt írta le, amit a kártyái értékeléséből megtanult. Javíthatod vagy törölheted.",
+    learnedNone:
+      "Még semmi. {{name}} ide ír rövid összefoglalót, amint néhány kártyáját értékelték.",
+    always:
+      "Mindez nem tartja vissza a hibákat, a veszélyeket, az esedékes dátumokat vagy azokat a kérdéseket, amelyek megállítják {{name}} munkáját.",
+    onlyMe: "Van valami, ami csak rád vonatkozik?",
+    ownRules: "Saját munkaszabály írása",
+    save: "Mentés",
+    clear: "Törlés",
+    cleared: "Törölve.",
+    failed: "Ezt nem sikerült menteni. Próbáld újra.",
+    loadError: "Nem sikerült betölteni, miket hoz fel magától. Próbáld újra.",
   },
   manage: {
     title: "Kezelés",

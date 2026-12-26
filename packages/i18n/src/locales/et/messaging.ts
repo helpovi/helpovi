@@ -74,6 +74,8 @@ export const messaging: Translated = {
     home: "Põhivestlus",
     homeNote: "Hermes saadab rutiinide tulemused siia.",
     guide: "Rakenduse {{platform}} seadistamise juhend",
+    dropsAllMail:
+      "Ükski kiri ei jõua veel Botini {{name}}. Ta ei suuda öelda, kellelt kiri tegelikult on, enne kui on mõnda näinud. Saada talle vähemalt kolm kirja kahelt eri e-posti pakkujalt ja vajuta „Kontrolli“. Kui see teade jääb, täida seadetes „{{setting}}“, nagu seadistusjuhend kirjeldab.",
     settings: "Seaded",
     settingsNote: "Hermes hoiab neid ainult selle Boti jaoks. Salvestatud võtit uuesti ei näidata.",
     advanced_one: "Veel {{count}} seade",
@@ -166,6 +168,8 @@ export const messaging: Translated = {
     listed: "Ühendatud. Botile {{name}} saavad kirjutada ainult need, kelle jaoks see seadistati.",
     paired: "Ühendatud. Botile {{name}} saavad kirjutada need, kellele annad loa.",
     nobody: "Ühendatud, aga keegi ei saa veel kirjutada. Anna allpool kellelegi luba.",
+    senders_unknown:
+      "Ühendatud, kuid ükski kiri ei jõua veel Botini {{name}}, sest ta ei suuda öelda, kellelt kiri tegelikult on. Saada talle mõni kahelt eri e-posti pakkujalt ja kontrolli uuesti.",
     connected: "Ühendatud.",
     off: "See on väljas.",
     incomplete: "Seadistamine on pooleli.",
@@ -324,6 +328,35 @@ export const messaging: Translated = {
       "Kui lubad, räägib Botiga {{name}} ka {{person}}. Siis lülituvad Boti märkmed ja varasemate vestluste otsing kõigi jaoks välja.",
     notKeptApart:
       "Luba ei antud kellelegi. Arvuti, kus {{name}} töötab, ei kinnitanud seadeid, mis sinu vestlusi kaitsevad. Proovi minuti pärast uuesti.",
+  },
+  chats: {
+    title: "Vestlused mujal",
+    intro:
+      "Mida inimesed kirjutavad Botile {{name}} sõnumirakendustes. Loe siin, vasta rakenduses.",
+    empty: "Keegi pole veel Botile {{name}} sõnumirakenduses kirjutanud.",
+    failed:
+      "Vestlusi ei õnnestunud laadida. Kontrolli, kas Boti {{name}} arvuti on sees, ja proovi uuesti.",
+    search: "Otsi neist vestlustest",
+    searchFailed:
+      "Vestlustest ei õnnestunud otsida. Kontrolli, kas Boti {{name}} arvuti on sees, ja proovi uuesti.",
+    noMatch: "Ühestki vestlusest neid sõnu ei leidu.",
+    older: "Näita vanemaid vestlusi",
+    group: "Grupp rakenduses {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} privaatne vestlus rakenduses {{platform}}",
+    closed_other: "{{count}} privaatset vestlust rakenduses {{platform}}",
+    closedWhy: "Kirjutajal on siin konto, seega saab seda lugeda ainult tema.",
+    with: "{{platform}}, vestluskaaslane: {{name}}",
+    messages: "Sõnumid",
+    readFailed:
+      "Vestlust ei õnnestunud laadida. Kontrolli, kas Boti {{name}} arvuti on sees, ja proovi uuesti.",
+    gone: "Enam ei säilitata",
+    goneBody: "See vestlus kustutati Boti arvutis.",
+    refused: "Sina seda vestlust lugeda ei tohi.",
+    answerThere: "See vestlus käib rakenduses {{platform}}. Vasta seal.",
+    onlyRead: "See vestlus käib rakenduses {{platform}}. Siin saad seda ainult lugeda.",
+    mine: "Siin saad seda lugeda ainult sina.",
+    open: "Ava {{platform}}",
   },
   person: {
     telegram: "Telegrami kasutaja {{id}}",

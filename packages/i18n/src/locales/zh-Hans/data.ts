@@ -1,0 +1,43 @@
+import type { Translated } from "../../translation";
+
+export const data: Translated = {
+  title: "数据",
+  intro:
+    "Bot 使用的清单和记录。每一份都有一个负责保持准确的 Bot，数据太旧时，这个 Bot 会自动接到更新任务。",
+  rowDetail: "Bot 使用的数据，以及谁负责保持准确",
+  count_other: "{{count}} 份数据",
+  countStale_other: "{{count}} 份数据已过期",
+  loadError: "暂时无法加载数据。请确认服务器正在运行，然后重试。",
+  empty: "还没有数据",
+  emptyDetail:
+    "告诉 Bot 你需要保持准确的清单，例如供应商价格或库存。它会建好清单、填入内容并添加到这里。",
+  stale: "已过期",
+  fresh: "最新",
+  staleFooter: "更新任务已交给负责该数据的 Bot 或它上级的 Bot。",
+  line: "{{bot}} · {{when}}",
+  asked: "正在处理",
+  missing: "还没有内容",
+  sheet: {
+    place: "存放位置",
+    file: "“文件”中的 {{file}}",
+    app: "应用 {{app}} 的记录",
+    outside: "Novogent 之外",
+    source: "来源",
+    freshAt: "最后确认准确",
+    keeper: "负责的 Bot",
+    valid: "多久后过期",
+    validHint: "过期后，负责的 Bot 会从来源重新读取。",
+    never: "永不过期",
+    hours_other: "{{count}} 小时",
+    days_other: "{{count}} 天",
+    wakes: "有新条目时告诉负责的 Bot",
+    wakesHint: "有人添加或修改内容时，Bot 会在几分钟内查看。",
+    save: "保存",
+    remove: "移出列表",
+    readOnly: "能给 {{bot}} 布置任务的人可以修改这项。",
+  },
+  saved: "已保存",
+  removed: "已移出列表。数据本身还在。",
+  gone: "这期间内容有变化，请关闭后重新打开。",
+  failed: "保存失败，请重试。",
+};

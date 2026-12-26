@@ -7,6 +7,12 @@ export const auth: Translated = {
   signInHint: "初めての場合は、Novogentをセットアップした人に招待リンクを送ってもらってください。",
   ownerTitle: "Novogentをセットアップ",
   ownerIntro: "最初のメンバーとして、このワークスペースの管理や、ほかの人の招待ができます。",
+  dataMissing:
+    "このNovogentにすでに会社があった場合は、ここで中止してください。そのデータはこのサーバーに接続されていません。",
+  dataMissingCheck:
+    "その場合は、ここでアカウントを作成しないでください。会社のデータがあったボリュームまたはフォルダをもう一度/opt/dataに接続して、Novogentを再起動してください。会社は元の状態で戻ります。新しいNovogentの場合は、下に進んでください。",
+  dataLost:
+    "このサーバーはデータを保持しません。サーバーをアップデートまたは入れ替えると、中のデータはすべて失われます。アカウントを作成する前に、名前付きボリュームまたはフォルダを/opt/dataに接続してください。",
   ownerCode: "セットアップコード",
   ownerCodeHint:
     "インストールの最後に表示されたコードです。コンテナの場合はNOVOGENT_OWNER_CODEの値です。",
@@ -31,6 +37,20 @@ export const auth: Translated = {
   createAccountWithPassword: "パスワードでアカウントを作成",
   usePasswordInstead: "パスワードを使う",
   usePasskeyInstead: "パスキーを使う",
+  code: {
+    title: "コードを入力",
+    body: "認証アプリを開き、このワークスペースに表示される6桁の数字を入力してください。",
+    label: "6桁のコード",
+    backupTitle: "バックアップコードを入力",
+    backupBody:
+      "アプリを有効にしたときに保存したコードを1つ使ってください。各コードは1回だけ使えます。",
+    backupLabel: "バックアップコード",
+    useBackup: "バックアップコードを使う",
+    useApp: "認証アプリを使う",
+    trust: "このデバイスでは30日間コードを求めない",
+    submit: "続ける",
+    checking: "確認中…",
+  },
   passkeyNotHere:
     "このアドレスではパスキーを使えないため、このアカウントではパスワードを使います。",
 };

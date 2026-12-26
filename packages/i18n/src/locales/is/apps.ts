@@ -59,6 +59,11 @@ export const apps: Translated = {
     title: "Útgáfur",
     pick: "Útgáfur af forritinu „{{app}}“",
     newest: "Nýjasta, {{when}}",
+    newer:
+      "Ný útgáfa er tilbúin. Þessi síða vistar ekkert lengur og það sem þú skrifaðir hverfur þegar sú nýja opnast. Afritaðu það fyrst ef þú þarft á því að halda.",
+    openNewer: "Opna nýju útgáfuna",
+    changed: "Ný útgáfa er komin af forritinu „{{app}}“.",
+    undo: "Afturkalla",
     earlier: "Eldri útgáfa. Hún sýnir gögnin eins og þau eru í dag og breytir engu.",
     restore: "Fara aftur í þessa útgáfu",
     showNewest: "Sýna þá nýjustu",
@@ -135,6 +140,7 @@ export const apps: Translated = {
     noBackend: "Enginn",
   },
   problems: {
+    loadError: "Ekki tókst að sækja það sem fór úrskeiðis í forritinu.",
     title: "Það sem fór úrskeiðis",
     none: "Ekkert fór úrskeiðis í þessari útgáfu.",
     error_one: "Villa kom upp á síðunni {{count}} sinni, síðast {{when}}",

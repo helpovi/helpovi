@@ -7,6 +7,12 @@ export const auth: Translated = {
   signInHint: "Ste tukaj prvič? Povezavo z vabilom vam da oseba, ki je namestila Novogent.",
   ownerTitle: "Nastavite Novogent",
   ownerIntro: "Tukaj ste prvi. Ta delovni prostor lahko upravljate in vanj povabite druge.",
+  dataMissing:
+    "Če je ta Novogent že imel podjetje, se ustavite tukaj: njegovi podatki niso povezani s tem strežnikom.",
+  dataMissingCheck:
+    "Potem tukaj ne ustvarite računa. Na /opt/data znova povežite nosilec ali mapo, kjer je bilo podjetje, in znova zaženite Novogent. Podjetje se vrne takšno, kot je bilo. Če je to nov Novogent, nadaljujte spodaj.",
+  dataLost:
+    "Ta strežnik ne ohrani svojih podatkov. Vse na njem se izgubi, ko strežnik posodobite ali zamenjate. Preden ustvarite račun, na /opt/data povežite poimenovan nosilec ali mapo.",
   ownerCode: "Koda za nastavitev",
   ownerCodeHint: "Koda, prikazana ob koncu namestitve, v vsebniku pa NOVOGENT_OWNER_CODE.",
   ownerCodeMissing: "Vnesite kodo za nastavitev",
@@ -30,5 +36,19 @@ export const auth: Translated = {
   createAccountWithPassword: "Ustvari račun z geslom",
   usePasswordInstead: "Raje uporabi geslo",
   usePasskeyInstead: "Raje uporabi ključ za dostop",
+  code: {
+    title: "Vnesite kodo",
+    body: "Odprite aplikacijo za preverjanje pristnosti in vnesite šest števk, ki jih pokaže za ta delovni prostor.",
+    label: "Šestmestna koda",
+    backupTitle: "Vnesite rezervno kodo",
+    backupBody:
+      "Uporabite eno od kod, ki ste jih shranili ob vklopu aplikacije. Vsaka deluje enkrat.",
+    backupLabel: "Rezervna koda",
+    useBackup: "Uporabi rezervno kodo",
+    useApp: "Uporabi aplikacijo za preverjanje",
+    trust: "V tej napravi 30 dni ne zahtevaj kode",
+    submit: "Nadaljuj",
+    checking: "Preverjanje…",
+  },
   passkeyNotHere: "Ključi za dostop na tem naslovu ne delujejo, zato ima ta račun geslo.",
 };

@@ -13,7 +13,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} perlu dikerjakan",
   onboarding: {
     title: "Penyiapan bersama {{main}}",
-    footer: "{{main}} membahas langkahnya satu per satu sambil bekerja bersama Anda.",
+    footer: "{{main}} mengangkatnya satu per satu saat diperlukan, sambil bekerja bersama Anda.",
     steps: {
       preferences: "Cara Bot bekerja untuk Anda",
       firstWork: "Pekerjaan nyata pertama",
@@ -29,7 +29,7 @@ export const readiness: Translated = {
     start: "Mulai penyiapan di chat",
     again: "Mulai penyiapan lagi",
     startLine:
-      "{{main}} menyarankan pengaturan yang cocok untuk Anda, lalu melanjutkan langkah demi langkah.",
+      "{{main}} mulai dengan sebuah pekerjaan untuk Anda dan mengangkat sisanya saat diperlukan.",
     draft: "Ayo lanjutkan penyiapan Novogent.",
     failed: "Penyiapan tidak berubah. Coba lagi.",
   },
@@ -75,6 +75,7 @@ export const readiness: Translated = {
     toolsReady: "Semua alat yang aktif berfungsi.",
     toolsWaiting_other: "{{count}} alat yang aktif masih perlu disiapkan.",
     memoryOn: "Aktif untuk setiap Bot.",
+    memorySilent: "Aktif, tetapi tidak menjawab. Bot tetap bekerja tanpanya.",
     memoryHere: "Nonaktif. Server ini bisa menjalankannya di Docker.",
     memoryDocker:
       "Nonaktif. Docker tidak berjalan di sini, jadi memori perlu dihubungkan ke layanan di tempat lain.",
@@ -92,6 +93,7 @@ export const readiness: Translated = {
     backupsNotYet: "Aktif. Belum pernah berjalan.",
     backupsFailed: "Pencadangan terakhir gagal.",
     backupsOnlyHere: "Semua salinan hanya ada di komputer ini.",
+    backupsSameVolume: "Semua salinan ada di volume container itu sendiri dan hilang bersamanya.",
     backupsCopyFailed: "Salinan terakhir ke luar komputer ini gagal.",
     backupsUnavailable: "Server ini tidak menyimpan cadangan.",
     phoneReady_other: "Pemilik menerimanya di {{count}} perangkat.",
@@ -101,6 +103,8 @@ export const readiness: Translated = {
     hermesCurrent: "Sudah versi terbaru.",
     hermesUpdate: "Ada versi yang lebih baru.",
     hermesUpdating: "Sedang diperbarui.",
+    hermesOutlived:
+      "Sudah diperbarui, tetapi versi lama masih berjalan. Ia mulai ulang setelah tidak ada Bot yang bekerja.",
     hermesUpdateElsewhere:
       "Ada versi yang lebih baru; pembaruannya dilakukan di tempat Hermes dijalankan.",
     hermesUntested:

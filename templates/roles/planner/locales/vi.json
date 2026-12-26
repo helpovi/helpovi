@@ -2,6 +2,20 @@
   "title": "Kế hoạch",
   "promise": "Biến một tuần bận rộn thành kế hoạch rõ ràng",
   "purpose": "Kế hoạch, lịch và việc cần làm",
+  "starters": {
+    "week": {
+      "label": "Lên kế hoạch tuần",
+      "message": "Lên kế hoạch tuần cho tôi theo những gì tôi cho biết, có giờ cho từng việc và chừa chỗ cho việc phát sinh. Những việc tôi phải làm, và thời hạn:"
+    },
+    "steps": {
+      "label": "Chia việc lớn thành các bước",
+      "message": "Chia việc này thành các bước tôi làm xong trong một ngày hoặc ít hơn, theo thứ tự, mỗi bước có ngày. Việc và hạn phải xong:"
+    },
+    "calendar": {
+      "label": "Xem lịch của tôi",
+      "message": "Đọc lịch bảy ngày tới của tôi. Cho biết chỗ nào trùng, cần chuẩn bị gì và tôi có thời gian làm việc khi nào. Đừng thay đổi và đừng gửi gì."
+    }
+  },
   "keeps": {
     "week": "Kế hoạch tuần, trong plans/"
   },

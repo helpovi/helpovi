@@ -104,6 +104,8 @@ export const installer: Translated = {
     root: "በroot እየሠራ ነው። ለቦቶች መደበኛ የተጠቃሚ መለያ ይበልጥ ደህንነቱ የተጠበቀ ነው።",
     tools: "የተገኙ፦ {{tools}}",
     hermesNone: "በዚህ ኮምፒውተር ላይ Hermes የለም",
+    hermesWsl:
+      "በዚህ ኮምፒውተር ላይ ባለው Linux (WSL) ውስጥ Hermes ተጭኗል፦ {{path}}። Novogent ግን በራሱ በWindows ላይ የተጫነ ያስፈልገዋል። ኤጀንቶቹን ለማምጣት በLinux ውስጥ hermes backup ያስጀምሩ፤ Hermes በWindows ላይ ከተጫነ በኋላ በተፈጠረው ፋይል እዚያ hermes import ያስጀምሩ።",
     hermesBroken: "አይሠራም፦ {{error}}",
     hermesMethod: "በ{{method}} በ{{dir}} ውስጥ ተጭኗል",
     hermesOld: "ከ{{min}} የቆየ ነው፤ Novogent የሚሠራው ከዚያ ስሪት ጀምሮ ነው",
@@ -133,6 +135,12 @@ export const installer: Translated = {
     oldQuestion: "Hermes {{version}} ከ{{min}} የቆየ ነው። ምን ይደረግ?",
     update: "ይህን Hermes አዘምን",
     install: "አዲስ Hermes በይፋዊ መጫኛው ጫን",
+    folder: "በሌላ አቃፊ ውስጥ ነው",
+    folderQuestion: "Hermes የሚገኘው በየትኛው አቃፊ ውስጥ ነው?",
+    folderEmpty: "በዚህ አቃፊ ውስጥ Hermes የለም። የHermes config.yaml ያለበትን አቃፊ ይምረጡ።",
+    folderTaken: "ይህ አቃፊ በዚህ ኮምፒውተር ላይ የተጫነ የሌላ Novogent ነው። ሌላ አቃፊ ይምረጡ።",
+    folderNoProgram:
+      "ይህ አቃፊ የHermes ኤጀንቶችን ይዟል፤ የሚያስኬዳቸውን ፕሮግራም ግን አልያዘም። ሌላ አቃፊ ይምረጡ። እነዚህን ኤጀንቶች ለማቆየት ይሰርዙትና እንደገና ይጀምሩ፣ አዲስ Hermes ይጫኑ፤ ቦቶቹ የሚኖሩበት ቦታ ሲጠየቁ ይህን አቃፊ ይጥቀሱ።",
     stop: "እዚህ አቁም",
     stopHint: "Hermesን ራስዎ ይጫኑና ይህን እንደገና ያስጀምሩ",
     missingQuestion: "በዚህ ኮምፒውተር ላይ Novogent ሊጠቀምበት የሚችል Hermes የለም። አሁን ይጫን?",
@@ -146,6 +154,10 @@ export const installer: Translated = {
     updateFailed: "የHermes ዝማኔ በኮድ {{code}} አብቅቷል።",
     installing: "የHermesን መጫኛ በማስኬድ ላይ ({{url}})",
     installFailed: "የHermes መጫኛ በኮድ {{code}} አብቅቷል።",
+    installerChanged: "የወረደው የHermes መጫኛ Novogent የሚጠብቀው አይደለም ({{url}})። ምንም አልተጀመረም።",
+    installerUnreachable:
+      "የHermesን መጫኛ ማውረድ አልተቻለም ({{url}})። ምንም አልተጀመረም። የዚህን ኮምፒውተር የኢንተርኔት ግንኙነት ይፈትሹ።",
+    retry: "እንደገና ሞክር",
     installed: "Hermes ተጭኗል",
     notSettled: "ከተጫነና ከተዘመነ በኋላም Novogent ሊጠቀምበት የሚችል Hermes የለም። በnovogent doctor ይመልከቱ።",
     notSettled_app:
@@ -162,6 +174,7 @@ export const installer: Translated = {
     existingHint_one: "{{path}}፤ በውስጡ ያለው {{count}} ኤጀንት ቦት ይሆናል",
     existingHint_other: "{{path}}፤ በውስጡ ያሉት {{count}} ኤጀንቶች ቦቶች ይሆናሉ",
     existingNew: "{{path}}፣ አሁን ይፈጠራል",
+    folder: "በሌላ አቃፊ ባለ Hermes ውስጥ",
     sharedGateway: "የራስዎ Hermes ጌትዌይ እየሠራ ነው፤ Novogentም ይጠቀምበታል።",
   },
   workspace: {
@@ -495,6 +508,7 @@ export const installer: Translated = {
       off: "ምትኬዎች እስካሁን የመልሶ ማግኛ ቁልፍ የላቸውም።",
       notInstalled: "Novogent እዚህ አልተጫነም።",
       busy: "ሌላ ምትኬ እየተቀመጠ ወይም እየተመለሰ ነው።",
+      changed: "ምትኬው ሲቀመጥ ቦቶች እየሠሩ ነበር። ሲጨርሱ እንደገና ይሞክሩ።",
       hermes: "Hermes የራሱን ምትኬ ማስቀመጥ አልቻለም።",
       database: "የNovogentን ዳታቤዝ ማንበብ አልተቻለም።",
       archive: "የምትኬ ፋይሉን መጻፍ አልተቻለም። ዲስኩ ላይ ያለውን ነፃ ቦታ ይፈትሹ።",
@@ -504,6 +518,10 @@ export const installer: Translated = {
       "በዚህ ምትኬ ውስጥ የአንድ ወይም ከዚያ በላይ የHermes ጭነቶች መረጃ ይጎድላል። ግንኙነታቸውን በቅንብሮች > ሰርቨር ላይ ይፈትሹና እንደገና ምትኬ ያስቀምጡ።",
     missingMemory: "የትውስታ ዳታቤዝ በዚህ ምትኬ ውስጥ የለም፦ Honcho እየሠራ አልነበረም።",
     missingHermesFiles: "Hermes ከራሱ ክፍል አንዳንድ ፋይሎችን አላካተተም፤ የቀረው በምትኬው ውስጥ አለ።",
+    missingMemoryElsewhere:
+      "የትውስታ ዳታቤዝ በዚህ ምትኬ ውስጥ የለም፦ አገልግሎቱ ከNovogent ተለይቶ ይሠራል። በሚሠራበት ቦታ ምትኬውን ያስቀምጡ።",
+    otherUser:
+      "ይህ ትዕዛዝ Novogentን በሚያስኬደው ተጠቃሚ መጀመር አለበት፤ አለበለዚያ Novogent ሊያነባቸው የማይችላቸውን ፋይሎች ይተዋል። በኮንቴይነር ውስጥ ከdocker exec ወይም ከdocker compose exec ቀጥሎ --user hermes ያክሉ።",
     folderFailed: "ወደ ምትኬ አቃፊው መቅዳት አልተሳካም።",
     s3Failed: "ወደ ማከማቻው መስቀል አልተሳካም።",
   },
@@ -517,6 +535,13 @@ export const installer: Translated = {
     opened: "ምትኬው ተከፍቷል፤ የተቀመጠበት ቀን፦ {{date}}",
     wrongKey: "ይህ የመልሶ ማግኛ ቁልፍ ምትኬውን አይከፍትም።",
     notABackup: "ይህ ፋይል የNovogent ምትኬ አይደለም ወይም ተበላሽቷል።",
+    otherVersion:
+      "ይህን ምትኬ የሠራው ሌላ የNovogent ወይም የHermes ስሪት ስለሆነ ምንም አልተቀየረም። በሠራው ስሪት ወደነበረበት ይመልሱት፤ ከዚያ በኋላ ያዘምኑ።",
+    otherAccess:
+      "ይህ Novogent አስቀድሞ መለያዎች አሉት፤ በምትኬው ውስጥ ካሉትም ስለሚለያዩ ምንም አልተቀየረም። ምትኬውን አዲስ ባዶ Novogent ውስጥ፣ ማንም እዚያ መለያ ከመፍጠሩ በፊት ይመልሱት።",
+    nextStart:
+      "ምትኬው ተፈትሾ ዝግጁ ነው። Novogent አሁን ይቆማል፤ ኮንቴይነሩ እንደገና ሲጀምር ምትኬውን በቦታው ያስቀምጣል። ኮንቴይነሩ በአንድ ደቂቃ ውስጥ በራሱ ካልጀመረ ያስጀምሩት። መመለሱ ሲጠናቀቅ መዝገቡ ላይ ይታያል።",
+    nextStartUndo: "በኋላ ለመቀልበስ {{file}} የተባለውን በዚያው የመልሶ ማግኛ ቁልፍ ወደነበረበት ይመልሱ።",
     summaryTitle: "በምትኬው ውስጥ ያለው",
     summary: "የተቀመጠበት ቀን፦ {{date}}። በNovogent {{novogent}} እና በHermes {{hermes}}።",
     summaryMemory: "የትውስታን ዳታቤዝ ይዟል።",
@@ -542,6 +567,9 @@ export const installer: Translated = {
   },
   rollback: {
     incompatible: "ይህ ስሪት የሥራ ቦታውን ቦቶች ID ማንበብ አይችልም። የቀደመውን ስሪት ከራሱ ዳታቤዝ እና የሥራ ቦታ አቃፊዎች ጋር ይመልሱ።",
+    newerData: "ምንም አልተቀየረም። አሁን የሚሠራው ስሪት ዳታቤዙን ስለቀየረ የቀድሞው ስሪት ሊከፍተው አይችልም።",
+    savedData:
+      "ዳታቤዙ ከዚያ ዝማኔ በፊት እንደነበረ በ{{saved}} ይገኛል። ወደ እሱ ለመመለስ novogent stop ያስጀምሩ፣ {{file}} የተባለውን ፋይል እና ከጎኑ ያሉትን በ-wal፣ በ-shm እና በ-journal የሚያበቁ ፋይሎች ወደ ሌላ አቃፊ ያዛውሩ፣ የተቀመጠውን ዳታቤዝ ወደ {{file}} ይቅዱና novogent rollback እንደገና ያስጀምሩ። ከዝማኔው ወዲህ በNovogent የተመዘገበው ከዚያ ይጎድላል።",
     none: "የሚመለሱበት የቀደመ ስሪት የለም።",
     done: "ወደ {{folder}} ተመልሷል።",
   },

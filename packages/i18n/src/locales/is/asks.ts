@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} vill breyta skrám í möppu",
     site: "{{name}} vill tengjast {{host}}",
     screen: "{{name}} vill nota tölvuna sína",
+    schedule: "{{name}} vill setja upp rútínu",
+    scheduleEdit: "{{name}} vill breyta rútínu",
     reason: "Ástæða: {{reason}}",
     once: "Leyfa",
     session: "Leyfa í þessu spjalli",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Bætir tengingu við Botta eftir veffangi",
+      },
+      mail: {
+        setUp: "Gefur Botta eigið netfang",
       },
       memory: {
         addLinkedSpace: "Tengir minnissvæði af annarri tölvu",
@@ -128,6 +133,35 @@ export const asks: Translated = {
       "Þær breyta því hvernig Bottar vinna hér. Biddu eiganda um að opna þetta spjall.",
     failed: "Ekki tókst að vista allar stillingarnar. Reyndu aftur.",
   },
+  share: {
+    title: "Eiga allir hér að vita þetta?",
+    titleTeam: "Á teymið sem {{name}} leiðir að vita þetta?",
+    readers:
+      "Ef þú segir já getur hver Botti notað nákvæmlega þessa setningu og allir hér lesið hana í sameiginlega minninu undir þínu nafni.",
+    readersTeam:
+      "Ef þú segir já geta Bottarnir í teyminu sem {{name}} leiðir notað nákvæmlega þessa setningu og allir sem mega opna minni teymisins lesa hana undir þínu nafni.",
+    rest: "Ekkert annað úr þessu spjalli fylgir með. Ef þú svarar ekki er þetta áfram aðeins þitt.",
+    replaces: "Kemur í staðinn fyrir „{{text}}“.",
+    contradicts: "Stangast á við „{{text}}“. Það gildir þar til eigandi velur.",
+    yes: "Já, deila",
+    no: "Aðeins ég",
+    outcome: {
+      shared: "Deilt",
+      waiting: "Bíður eiganda",
+      private: "Geymt aðeins fyrir þig",
+      refused: "Eldra minnisatriðið gildir",
+      removed: "Ekki lengur deilt",
+    },
+    outcomeLine: {
+      shared: "Aðrir Bottar geta notað þessa setningu frá næsta svari.",
+      waiting:
+        "Þetta stangast á við eitthvað sem var deilt áður. Það gildir þar til eigandi velur.",
+      private: "Engum öðrum var sagt frá þessu.",
+      refused: "Eigandi skoðaði bæði og hélt því sem var fyrir.",
+      removed: "Þetta var tekið til baka, svo aðrir Bottar nota það ekki.",
+    },
+    failed: "Svarið var ekki vistað. Reyndu aftur.",
+  },
   sudo: {
     title: "{{name}} þarf lykilorð tölvunnar",
     field: "Lykilorð",
@@ -179,6 +213,24 @@ export const asks: Translated = {
     forgot: "{{name}} spyr aftur næst.",
     failed: "Ekki tókst að taka svarið til baka. Reyndu aftur.",
     gone: "Ekki er lengur hægt að taka þetta svar til baka.",
+  },
+  files: {
+    attach: "Bæta við mynd eða skrá",
+    failed: "Skrá náði ekki að hlaðast upp. Reyndu aftur eða sendu textann án hennar.",
+    retry: "Reyna aftur: {{name}}",
+  },
+  settled: {
+    region: "Svör sem voru ekki send",
+    title: "Málinu var lokið meðan þú varst að skrifa",
+    copy: "Afrita",
+    copied: "Afritað",
+    send: "Senda í spjallið: {{name}}",
+    message: "Um „{{title}}“ sem var lokið meðan ég var að skrifa svarið:\n\n{{text}}",
+    sent: "Sent í spjallið: {{name}}.",
+    sendFailed: "Þetta komst ekki í spjallið: {{name}}. Textinn þinn er enn hér.",
+    letGo: "Sleppa þessu svari",
+    gone: "Svarinu var sleppt.",
+    undo: "Afturkalla",
   },
   stopAsking: {
     action: "Hætta að spyrja í þessu spjalli",

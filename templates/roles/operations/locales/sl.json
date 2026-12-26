@@ -2,6 +2,20 @@
   "title": "Poslovanje",
   "promise": "Skrbi za zalogo in nemoten potek naročil",
   "purpose": "Zaloga, naročila in dobavitelji",
+  "starters": {
+    "low": {
+      "label": "Česa zmanjkuje?",
+      "message": "Naštej, česa zmanjkuje, koliko dni bo vsako trajalo pri sedanji prodaji in kaj naročiti najprej."
+    },
+    "orders": {
+      "label": "Katera naročila zamujajo?",
+      "message": "Naštej odprta naročila, ki zamujajo ali kmalu bodo, zakaj in kaj povedati vsaki stranki."
+    },
+    "supplier": {
+      "label": "Primerjaj dobavitelje",
+      "message": "Primerjaj te dobavitelje po ceni, dobavnem roku in pogojih in povej, pri katerem bi naročil:"
+    }
+  },
   "keeps": {
     "stock": "Stanje zaloge in meje za naročanje, v records/products",
     "orders": "Naročila od oddaje do dostave, v records/orders",

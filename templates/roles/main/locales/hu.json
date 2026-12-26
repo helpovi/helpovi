@@ -2,6 +2,20 @@
   "title": "Fő Bot",
   "promise": "Segít a napi feladatokban, és összehangolja a többi Bot munkáját",
   "purpose": "Elvégzi a feladataidat, és ha kell, bevon más Botokat",
+  "starters": {
+    "plan": {
+      "label": "Tervezd meg a hetemet",
+      "message": "Tervezd meg a hetemet abból, amit mondok. Amit el kell végeznem, és meddig:"
+    },
+    "compare": {
+      "label": "Lehetőségek összehasonlítása",
+      "message": "Hasonlítsd össze ezeket a lehetőségeket egy rövid táblázatban, és mondd meg, melyiket választanád és miért:"
+    },
+    "file": {
+      "label": "Fájl összefoglalása",
+      "message": "Készíts egyoldalas összefoglalót a csatolt fájlból: mi van benne, mi fontos nekem, és mit kell tennem."
+    }
+  },
   "keeps": {
     "open": "Feladatok, amelyeket közvetlenül nekem adsz",
     "plan": "A munkaterület terve, ha van, itt: company/plan"

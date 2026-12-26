@@ -164,7 +164,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Dockeri konteiner",
-        hint: "Käsud töötavad omaette konteineris, mille tööruum säilib. Serverile need ligi ei pääse.",
+        hint: "Käsud töötavad omaette konteineris, mille tööruum säilib. Sammud selle brauseris töötavad ikka serveris.",
       },
       modal: {
         label: "Modali pilveliivakast",

@@ -2,6 +2,20 @@
   "title": "Finanças",
   "promise": "Sabe o que há a pagar e a receber, e quando",
   "purpose": "Faturas, contas e caixa",
+  "starters": {
+    "owed": {
+      "label": "Quem nos deve dinheiro?",
+      "message": "Liste todas as faturas que ainda esperamos receber: o cliente, o valor, o vencimento e quantos dias de atraso. Depois diga as três que devo cobrar primeiro."
+    },
+    "invoice": {
+      "label": "Redigir uma fatura",
+      "message": "Redija uma fatura com o que eu contar. O cliente, o trabalho e o valor:"
+    },
+    "cash": {
+      "label": "Ver o caixa dos próximos 30 dias",
+      "message": "Mostre o que entra e o que sai nos próximos 30 dias, aponte as semanas que parecem apertadas e diga o que você faria."
+    }
+  },
   "keeps": {
     "invoices": "Faturas e o que os clientes ainda devem, em records/invoices",
     "bills": "Contas a pagar e seus vencimentos, em records/bills",

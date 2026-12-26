@@ -34,6 +34,7 @@ export const settings: Translated = {
     backups: "Cúltacaí",
     memory: "Cuimhne",
     server: "Freastalaí",
+    deleted: "Scriosta",
     about: "Maidir leis",
   },
   frame: {
@@ -107,6 +108,9 @@ export const settings: Translated = {
     lookout: "Nótaí taoibh fad atá Bot ag obair",
     lookoutNote:
       "Tar éis do Bhot píosa oibre níos faide a dhéanamh duit, tugtar súil ghasta ar an gcomhrá agus luaitear rud amháin nár mhaith leat a chailleadh, má tá a leithéid ann. Úsáidtear samhail an Bhot féin chuige sin.",
+    suggest: "Mol mo chéad teachtaireacht eile",
+    suggestNote:
+      "Tar éis freagra, taispeánann an bosca teachtaireachta folamh cad a d’fhéadfá a iarraidh ansin. Ní sheoltar é ach nuair a sheolann tú féin é. Is iarratas gearr breise ar shamhail an Bhot gach moladh, agus cosnaíonn sé beagán.",
   },
   appearance: {
     title: "Cuma",
@@ -122,6 +126,7 @@ export const settings: Translated = {
     larger: "Téacs níos mó",
     largest: "An téacs is mó",
     note: "Coinnítear é seo le do chuntas, mar sin bíonn an chuma chéanna ar gach gléas a logálann tú isteach air.",
+    columnsNote: "Ní fhanann ach an leathanach ar an scáileán. Tabhair ar ais iad le {{keys}}",
     companyColour: "Dath an spáis oibre",
     companyColourNote:
       "Bíonn an dath seo ar an deilbhín ag barr an roghchláir do gach duine. Roghnaigh dath a chabhróidh leat do chuid spásanna oibre a aithint óna chéile.",
@@ -170,9 +175,9 @@ export const settings: Translated = {
     intro:
       "De réir an sceidil a shocraíonn tú, déanann Novogent cúltaca de thaifid, de chuntais, d’fhillteán oibre agus de chuimhne an spáis oibre. Déanann sé cúltaca freisin de na Botanna, na comhráite agus na gnáthaimh ar gach ríomhaire ceangailte.",
     unavailable:
-      "Níl aon fhillteán suiteála ag an bhfreastalaí seo, mar sin ní dhéanann sé cúltacaí. Déan cúltaca d’fhillteán na sonraí san áit a bhfuil sé ag rith.",
+      "Tá an freastalaí seo ag rith gan fillteán suiteála, mar sin ní dhéanann sé cúltacaí. Stop Novogent agus cóipeáil fillteán na sonraí tú féin.",
     unavailableRestore:
-      "Chun filleadh ar staid níos luaithe, stop an coimeádán, cuir a imleabhar sonraí ar ais ón gcúltaca atá ag an ardán a ritheann é (Docker, Coolify), agus tosaigh arís é.",
+      "Chun filleadh ar staid níos luaithe, stop Novogent, cuir fillteán na sonraí ar ais ó do chóip féin, agus tosaigh arís é.",
     off: {
       title: "Déan cúltaca den spás oibre de réir sceidil",
       body: "Criptítear gach cúltaca le heochair athshlánaithe nach bhfuil ag aon duine ach tusa. Gan an eochair, ní féidir le haon duine cúltaca a oscailt, Novogent san áireamh.",
@@ -216,6 +221,8 @@ export const settings: Translated = {
       off: "Níl aon eochair athshlánaithe ag na cúltacaí fós.",
       notInstalled: "Ní dhéanann an freastalaí seo cúltacaí.",
       busy: "Tá cúltaca nó athchóiriú eile idir lámha. Bain triail eile as nuair a bheidh sé críochnaithe.",
+      changed:
+        "Bhí Botanna ag obair fad a bhí an cúltaca á dhéanamh, mar sin níor coinníodh aon chúltaca. Bain triail eile as nuair a bheidh siad críochnaithe.",
       hermes:
         "Níorbh fhéidir le Hermes cúltaca de féin a dhéanamh. Féach an bhfuil sé ag rith agus bain triail eile as.",
       database: "Níorbh fhéidir taifid Novogent a léamh.",
@@ -228,6 +235,18 @@ export const settings: Translated = {
       "Níl bunachar sonraí na cuimhne sa chúltaca deireanach, mar ní raibh seirbhís na cuimhne ag rith. Tá a stádas le feiceáil in Socruithe > Cuimhne.",
     missingHermesFiles:
       "D’fhág Hermes cúpla comhad as an gcúltaca deireanach. Tá an chuid eile ann.",
+    missingMemoryElsewhere:
+      "Ritheann an chuimhne mar sheirbhís ar leith nach féidir le Novogent cúltaca a dhéanamh di anseo, mar sin níl a bunachar sonraí sa chúltaca. Déan cúltaca di san áit a bhfuil sí ag rith. Fágann athchóiriú mar atá sí í.",
+    sameVolume:
+      "Tá Novogent ag rith i gcoimeádán, agus tá na cúltacaí seo san imleabhar céanna leis an spás oibre. Má chailltear an t-imleabhar sin, cailltear iad freisin. Socraigh “Cóipeáil go stóras S3” thíos, nó íoslódáil cúltaca agus coinnigh in áit eile é.",
+    leftOut: {
+      title: "Ní bhíonn siad seo i gcúltaca",
+      signIns:
+        "Na suíomhanna a bhfuil Botanna logáilte isteach orthu ina mbrabhsálaí. Tar éis athchóirithe, logáil isteach arís iad.",
+      downloads:
+        "An méid is féidir le huirlisí na mBotanna a íoslódáil arís, mar shampla samhlacha logánta, ríomhchláir agus taisceadáin. Tógann an chéad úsáid tar éis athchóirithe níos mó ama.",
+      memory: "Bunachar sonraí seirbhíse cuimhne nach ritheann Novogent féin.",
+    },
     folderFailed: "Níorbh fhéidir an cúltaca deireanach a chóipeáil go dtí an fillteán.",
     s3Failed: "Níorbh fhéidir an cúltaca deireanach a uaslódáil go dtí an stóras.",
     kept: {
@@ -323,6 +342,8 @@ export const settings: Translated = {
         "Oscail aip deisce Novogent ar gach ríomhaire péireáilte. Úsáid cartlann an ríomhaire sin féin ón gcúltaca athchóirithe agus cód péireála nua ón spás oibre.",
       start: "Athchóirigh cúltaca",
       startHint: "Ón bhfreastalaí, ón bhfillteán, ón stóras nó ó chomhad ar an ngléas seo",
+      container:
+        "Tá Novogent ag rith i gcoimeádán anseo. Stopann athchóiriú an coimeádán agus cuireann sé an cúltaca ina áit nuair a thosaíonn sé arís. Tosaíonn Docker agus Coolify uathu féin é, mura bhfuil a pholasaí atosaithe múchta. Sa chás sin, tosaigh tú féin é.",
       noService: {
         title: "Ní féidir leis an bhfreastalaí seo é féin a atosú",
         body: "Stopann Novogent chun cúltaca a chur ina áit, agus níl aon seirbhís anseo a thosódh arís é. Rith novogent restore le comhad an chúltaca ar ríomhaire an fhreastalaí.",
@@ -356,7 +377,7 @@ export const settings: Translated = {
         "Tá Novogent ar ais leis na cuntais a bhí sa chúltaca. Logáil isteach le ceann acu, mar a bhí sé an uair sin, chun toradh an athchóirithe a fheiceáil.",
       signInAction: "Logáil isteach",
       notBack:
-        "Níl Novogent ar ais fós. Athlódáil an leathanach seo i gceann cúpla nóiméad. Mura bhfuil sé ar ais faoin am sin, tosaigh Novogent ar ríomhaire an fhreastalaí.",
+        "Níl Novogent ar ais fós. Athlódáil an leathanach seo i gceann cúpla nóiméad. Mura bhfuil sé ar ais faoin am sin, tosaigh Novogent, nó an coimeádán ina ritheann sé, ar ríomhaire an fhreastalaí.",
       problems: {
         notInstalled: "Níl aon suiteáil le hathchóiriú ar an bhfreastalaí seo.",
         noService:
@@ -370,6 +391,10 @@ export const settings: Translated = {
         wrongKey: "Ní osclaíonn an eochair athshlánaithe seo an cúltaca.",
         notABackup:
           "Níorbh fhéidir le Novogent an cúltaca seo a fhíorú. Roghnaigh cúltaca iomlán eile.",
+        otherVersion:
+          "Is le leagan eile de Novogent nó de Hermes a rinneadh an cúltaca seo, mar sin níor athraíodh aon rud. Athchóirigh é leis an leagan a rinne é, agus nuashonraigh ina dhiaidh sin.",
+        otherAccess:
+          "Tá athrú ar na cuntais nó ar na ceadanna anseo ó rinneadh an cúltaca seo, nó is ó spás oibre eile é, mar sin níor athraíodh aon rud. Athchóirigh i Novogent nua folamh é sula gcruthaíonn aon duine cuntas ann.",
         undoPoint:
           "Níorbh fhéidir cúltaca a dhéanamh ar dtús dá bhfuil anseo anois, mar sin níor athchóiríodh aon rud.",
         hermesRefused:
@@ -418,7 +443,7 @@ export const settings: Translated = {
     moving: {
       title: "Bogadh go ríomhaire eile",
       steps:
-        "Déan cúltaca iomlán agus múch an seanfhreastalaí, ionas nach mbeidh na Botanna ag rith ach in áit amháin. Suiteáil Novogent ar an ríomhaire nua. Oscail Socruithe > Cúltacaí agus uaslódáil an comhad, nó roghnaigh an fillteán nó an stóras ina bhfuil sé. Athchóirigh é le d’eochair athshlánaithe.",
+        "Déan cúltaca iomlán agus múch an seanfhreastalaí, ionas nach mbeidh na Botanna ag rith ach in áit amháin. Suiteáil an leagan céanna de Novogent ar an ríomhaire nua. Sula gcruthaíonn aon duine cuntas ansin, rith novogent restore le comhad an chúltaca agus d’eochair athshlánaithe.",
     },
   },
   remoteAccess: {
@@ -595,6 +620,45 @@ export const settings: Translated = {
       low: "Íseal",
       unknown: "Gan rátáil",
     },
+  },
+  problems: {
+    what: {
+      value: "Tá luach sa socrú “{{setting}}” nach féidir le Hermes a úsáid: {{now}}.",
+      hidden: "Tá luach sa socrú “{{setting}}” nach féidir le Hermes a úsáid.",
+      timezone:
+        "Níl crios ama an Bhot seo, “{{now}}”, ann, mar sin úsáideann a chlog agus a ghnáthaimh am an fhreastalaí.",
+      list: "Tá liosta mar ghnáth-théacs sa socrú “{{setting}}”, mar sin déanann Hermes neamhaird de: {{now}}",
+      misplaced: "Tá an socrú “{{setting}}” in áit nach léann Hermes é.",
+      twice: "Tá an socrú “{{setting}}” ann faoi dhó, agus ní léann Hermes ach ceann amháin díobh.",
+      differs:
+        "Tá dhá luach éagsúla ag an socrú “{{setting}}”: {{next}}, a úsáideann samhail an Bhot seo, agus {{now}}, nach léann Hermes.",
+      servers: "Tá botún sa liosta freastalaithe samhlacha is féidir leis an mBot seo a úsáid.",
+      backup:
+        "Níl samhail chúltaca an Bhot seo socraithe i gceart, mar sin b’fhéidir nach dtiocfaidh sí i gcabhair nuair a theipeann ar an bpríomhshamhail.",
+      unreadable:
+        "Ní féidir socruithe an Bhot seo a léamh, mar sin b’fhéidir nach bhfreagróidh sé.",
+      other: "Tá rud éigin i socruithe an Bhot seo mícheart.",
+    },
+    repair: {
+      usual: "Cuireann “Deisigh” luach Hermes féin ar ais: {{next}}.",
+      cleared: "Baineann “Deisigh” an luach seo amach, agus leanann Hermes ar aghaidh gan ceann.",
+      timezone: "Baineann “Deisigh” amach é, agus coinníonn an Bot crios ama an fhreastalaí.",
+      list: "Déanann “Deisigh” liosta den téacs, agus tá sé i bhfeidhm as sin amach: {{next}}",
+      twice: "Baineann “Deisigh” an ceann nach léann Hermes. Ní athraíonn aon rud eile.",
+    },
+    fix: "Deisigh",
+    fixFor: "Deisigh an socrú seo den Bhot {{name}}",
+    fixed: "Deisíodh socrú an Bhot {{name}}",
+    stays: "Aimsíonn Hermes an fhadhb seo fós i socruithe an Bhot {{name}}",
+    fixFailed: "Níorbh fhéidir é a dheisiú. Bain triail eile as.",
+    undoFailed: "Níorbh fhéidir an seanluach a thabhairt ar ais. Bain triail eile as.",
+    ask: "Lig do Bhot é seo a dheisiú",
+    askFor: "Lig do Bhot an socrú seo den Bhot {{name}} a dheisiú",
+    mainOut:
+      "Ní féidir ceist a chur ar do phríomh-Bhot {{bot}} faoi láthair. Deisigh ceangal an fhreastalaí le Hermes, ansin bain triail eile as.",
+    details: "Mionsonraí",
+    message:
+      "Aimsíonn Hermes fadhb i socruithe an Bhot {{name}}. Deisigh í, le do thoil: féach ar an socrú ar dtús, athraigh é le gníomh na socruithe ionas gur féidir liom é a chur ar ceal, ansin seiceáil go bhfuil an fhadhb imithe. Mura bhfuil cead agat é a athrú, nó má tá dhá luach éagsúla ann agus nach léir duit cé acu atá ceart, ná hathraigh aon rud agus inis dom i bhfocail shimplí cad ba cheart a dhéanamh. Seo a deir Hermes:",
   },
   logs: {
     title: "Logaí",
@@ -807,13 +871,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Tá an Novogent seo ag rith ó íomhá Docker. Chun leaganacha nua a fháil, nuashonraigh an íomhá san áit a bhfuil sí á hóstáil agat.",
+        "Tá an Novogent seo ag rith ó íomhá Docker. Sula nuashonraíonn tú é, déan cúltaca agus íoslódáil é nó cóipeáil go stóras S3 é. Ansin nuashonraigh an íomhá san áit a bhfuil sí á hóstáil agat.",
       noService:
         "Níl seirbhís chúlra ag an bhfreastalaí seo, agus mar sin ní féidir leis atosú uaidh féin. Rith novogent update ar an bhfreastalaí chun leaganacha nua a fháil.",
       development: "Cóip forbartha í seo. Tagann leaganacha nua in éineacht lena cód.",
       workspace:
         "Is sa chéad spás oibre ar an bhfreastalaí seo a dhéantar na nuashonruithe do na spásanna oibre ar fad. Oscail na socruithe ansin chun iad a fheiceáil.",
     },
+    backUpFirst: "Téigh go dtí Cúltacaí",
     notes: "Cad a athróidh",
     install: "Suiteáil anois",
     postpone: "Cuir siar lá amháin",
@@ -856,7 +921,7 @@ export const settings: Translated = {
           "Tá Novogent eile ar an ríomhaire seo ag úsáid an Hermes chéanna, agus mar sin ní shuiteálfar é seo go huathoibríoch. Roghnaigh am a oireann duit agus suiteáil é in Socruithe > Freastalaí.",
         off: "Tá an tsuiteáil uathoibríoch múchta. Suiteáil é in Socruithe > Freastalaí.",
         container:
-          "Tá an Novogent seo ag rith ó íomhá Docker. Nuashonraigh an íomhá san áit a bhfuil sí á hóstáil agat.",
+          "Tá an Novogent seo ag rith ó íomhá Docker. Déan cúltaca faoi Socruithe > Cúltacaí ar dtús agus íoslódáil é. Ansin nuashonraigh an íomhá san áit a bhfuil sí á hóstáil agat.",
         noService: "Rith novogent update ar an bhfreastalaí chun é a shuiteáil.",
       },
       doneTitle: "Tá Novogent {{version}} suiteáilte",
@@ -954,6 +1019,62 @@ export const settings: Translated = {
     done: "Tuigim",
     open: "Oscail",
     notes: {
+      quietTopics: {
+        title: "Téann ábhair chiúine sa chartlann uathu féin",
+        body: "Bogann ábhar nár scríobh aon duine ann le 30 lá go dtí an chartlann. Fanann ábhair phionnáilte agus iad siúd a bhfuil obair oscailte iontu. Scríobh i gceann cartlainne agus beidh sé ar ais.",
+      },
+      botMail: {
+        title: "Cuir ríomhphost ar aghaidh chuig Bot",
+        body: "Ceanglaíonn úinéir bosca poist le Bot ar leathanach an Bhot. Ansin cuir ar aghaidh chuige an rud ba cheart dó oibriú air. Deimhnigh uair amháin na seoltaí óna scríobhann tú.",
+      },
+      meetingNotes: {
+        title: "Lig do Bhot nótaí a ghlacadh ar ghlao",
+        body: "Seol Bot chuig glao Google Meet óna leathanach. Ina dhiaidh sin léann tú an achoimre agus na cinntí, agus cuireann tú tascanna ar an gclár.",
+      },
+      fileVersions: {
+        title: "Fill ar leagan níos luaithe de chomhad",
+        body: "Nuair a thugann Bot comhad ar láimh arís, fanann na leaganacha níos luaithe. Oscail an comhad chun iad a chur i gcomparáid nó ceann a chur ar ais.",
+      },
+      mailStyle: {
+        title: "Tá Botanna in ann ríomhphost a scríobh mar a scríobhann tusa",
+        body: "Roghnaigh ríomhphoist a sheol tú, agus foghlaimeoidh do chuid Botanna conas a bheannaíonn, a fhreagraíonn agus a chríochnaíonn tú. Socraíonn tú cad a choinníonn siad de.",
+      },
+      nameThings: {
+        title: "Luaigh ábhar, tasc nó comhad le @",
+        body: "Scríobh @ i gcomhrá Bot agus roghnaigh an rud atá i gceist agat. Léann an Bot an ceann sin go beacht.",
+      },
+      decideAlone: {
+        title: "Roghnaigh na cinntí a dhéanann Botanna gan cheist",
+        body: "Socraigh Treoraithe, Caighdeánach nó Neamhspleách don chomhlacht ar fad, d’fhoireann nó do Bhot amháin. Fanann teachtaireachtaí Bot Threoraithe chuig daoine lasmuigh leat mar dhréachtaí.",
+      },
+      sendsOutside: {
+        title: "Seolann Botanna chuig daoine lasmuigh anois",
+        body: "Nuair atá duine sa chomhlacht taobh thiar den obair, seoltar teachtaireacht an Bhot agus taifeadtar í faoi Cinntí. Fanann obair a thosaigh teachtaireacht ón taobh amuigh mar dhréacht fós. Tá úinéir in ann gach teachtaireacht a choinneáil siar faoin bPolasaí oibriúcháin.",
+      },
+      peopleRights: {
+        title: "Tabhair do dhaoine go díreach a bhfuil de dhíth orthu",
+        body: "Tá rochtain ag úinéirí ar gach Bot, ach níl rochtain acu ar chomhráite príobháideacha daoine eile. Is féidir cead a thabhairt do bhall Botanna a chruthú, an fillteán oibre a úsáid, buiséid a shocrú nó cuireadh a thabhairt do dhaoine, gach ceann leis féin.",
+      },
+      freshData: {
+        title: "Tugtar seansonraí faoi deara anois",
+        body: "Liostaigh na sonraí a bhfuil do chomhlacht ag brath orthu, an Bot atá i mbun na sonraí agus cén aois a cheadaítear. Nuair a éiríonn siad róshean, tugtar tasc don Bhot sin iad a athnuachan.",
+      },
+      routineChecked: {
+        title: "Tá Bot in ann torthaí gnáthaimh a sheiceáil",
+        body: "Roghnaigh Bot a léann gach toradh ó ghnáthamh agus a iarrann ceartúcháin. Tar éis dhá cheartúchán, déanann duine an cinneadh. Tugtar gnáthamh a theipeann don Bhot os a chionn.",
+      },
+      signInCode: {
+        title: "Cód tar éis do phasfhocail",
+        body: "Cuir aip fíordheimhnithe leis faoi “Logáil isteach agus slándáil”. Iarrtar a cód freisin ansin nuair a logálann tú isteach le do phasfhocal.",
+      },
+      ownLayout: {
+        title: "Leag amach an comhrá mar is mian leat",
+        body: "Folaigh an dá bharra taoibh, pionnáil comhráite ag barr an liosta agus roghnaigh cé chomh leathan is a bhíonn teachtaireachtaí. Leanann do ghléasanna eile é.",
+      },
+      menuBarPanel: {
+        title: "Do chuid Botanna i mbarra roghchláir an Mac",
+        body: "Osclaíonn deilbhín na haipe deisce sa bharra roghchláir painéal le do spásanna oibre, a mBotanna agus comhrá tapa.",
+      },
       makingBot: {
         title: "Féach ar Bhot nua á ullmhú",
         body: "Fad atá Hermes ag socrú Bot nua, taispeánann a leathanach gach céim de réir mar a chríochnaítear í. Is féidir leat imeacht, agus cruthófar an Bot mar sin féin.",

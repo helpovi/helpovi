@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "Hastighed",
     channels: "I beskedapps",
   },
+  looks: "Se dokumenter igennem før aflevering",
+  looksNote:
+    "Den ser på hver side i færdige slides, Word- og PDF-filer og reparerer det, den finder. Det tager lidt længere tid og bruger mere af modellen.",
+  looksError: "Det kunne ikke gemmes. Tjek, at Hermes kører, og prøv igen.",
   summaryNote: "Ændringer her gælder fra næste besked.",
   helpersNote:
     "Hjælpere er kopier af Botten, der arbejder på hver sin del af en stor opgave på samme tid.",

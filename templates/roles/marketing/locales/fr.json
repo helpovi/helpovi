@@ -2,6 +2,20 @@
   "title": "Marketing",
   "promise": "Attire du monde et montre ce qui a marché",
   "purpose": "Campagnes, contenus et publications",
+  "starters": {
+    "campaign": {
+      "label": "Planifier une campagne",
+      "message": "Planifie une campagne à partir de ce que je te dis, avec les canaux, les dates et comment nous saurons qu’elle a marché. Ce que nous vendons, à qui, et le budget :"
+    },
+    "posts": {
+      "label": "Écrire une semaine de publications",
+      "message": "Écris-nous une semaine de publications pour les réseaux sociaux, chacune avec une ligne sur ce que montre l’image. Ce qui est nouveau chez nous :"
+    },
+    "worked": {
+      "label": "Qu’est-ce qui a marché le mois dernier ?",
+      "message": "Regarde les campagnes et publications du mois dernier : ce qui a amené du monde, ce qui n’en a pas amené, et ce que tu ferais davantage le mois prochain."
+    }
+  },
   "keeps": {
     "campaigns": "Les campagnes publicitaires, leurs budgets et leurs résultats, dans records/campaigns et records/ads",
     "content": "Le calendrier éditorial, de l’idée à la publication, dans records/content",

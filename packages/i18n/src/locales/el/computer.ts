@@ -170,7 +170,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Container του Docker",
-        hint: "Οι εντολές εκτελούνται σε δικό τους container, με χώρο εργασίας που διατηρείται. Στον διακομιστή δεν έχουν πρόσβαση.",
+        hint: "Οι εντολές εκτελούνται σε δικό τους container, με χώρο εργασίας που διατηρείται. Τα βήματα στον browser του εκτελούνται ακόμα στον διακομιστή.",
       },
       modal: {
         label: "Sandbox στο cloud του Modal",

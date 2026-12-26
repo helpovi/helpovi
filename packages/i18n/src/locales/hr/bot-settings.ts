@@ -15,6 +15,10 @@ export const botSettings: Translated = {
     speed: "Brzina",
     channels: "U aplikacijama za poruke",
   },
+  looks: "Pregledaj dokumente prije predaje",
+  looksNote:
+    "Bot pregleda svaku stranicu gotovih slajdova, Wordovih i PDF datoteka i popravi što pronađe. To traje malo dulje i više koristi model.",
+  looksError: "Nije spremljeno. Provjerite radi li Hermes pa pokušajte ponovno.",
   summaryNote: "Ove promjene vrijede od sljedeće poruke.",
   helpersNote: "Pomoćnici su kopije Bota koje istodobno rade na dijelovima velikog zadatka.",
   known: {

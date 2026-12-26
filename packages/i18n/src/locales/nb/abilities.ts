@@ -269,6 +269,7 @@ export const abilities: Translated = {
     loadFailed: "Kan ikke laste inn verktøyene akkurat nå.",
     empty: "Ingen verktøy å vise.",
     needsSetup: "En tjeneste må settes opp først",
+    blocked: "Virker ikke på datamaskinen til denne Boten ennå",
     setUp: "Sett opp",
     setUpInModels: "Sett opp under Modeller",
     ownerOnly:

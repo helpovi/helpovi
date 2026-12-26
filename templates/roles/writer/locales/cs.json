@@ -2,8 +2,22 @@
   "title": "Texty",
   "promise": "Promění hrubé nápady ve srozumitelný text",
   "purpose": "Psaní a úpravy textů",
+  "starters": {
+    "draft": {
+      "label": "Napsat první verzi",
+      "message": "Napiš první verzi z těchto poznámek. Kdo to čte, jak dlouhé to má být a poznámky:"
+    },
+    "edit": {
+      "label": "Zpřehlednit text",
+      "message": "Udělej tento text jasnější a kratší, aniž by se změnil jeho smysl, a potom vypiš, co se změnilo:"
+    },
+    "titles": {
+      "label": "Dát mi deset titulků",
+      "message": "Dej mi k tomuhle deset titulků, od střízlivých po odvážné, a řekni, který použít:"
+    }
+  },
   "keeps": {
-    "voice": "Firemní tón a texty, ve writing/"
+    "voice": "Firemní tón v company/brand.md a firemní texty ve writing/"
   },
   "firstTask": "Popiš náš tón podle toho, co už jsme napsali"
 }

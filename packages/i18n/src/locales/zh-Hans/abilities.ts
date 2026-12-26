@@ -250,6 +250,7 @@ export const abilities: Translated = {
     loadFailed: "暂时无法加载工具。",
     empty: "没有可显示的工具。",
     needsSetup: "需要先设置服务",
+    blocked: "暂时还不能在这个 Bot 的电脑上使用",
     setUp: "去设置",
     setUpInModels: "在“模型”中设置",
     ownerOnly: "只有安装 Novogent 的人可以开启，因为这会在服务器上安装程序。",

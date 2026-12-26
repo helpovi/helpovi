@@ -1,0 +1,48 @@
+import type { Translated } from "../../translation";
+
+export const data: Translated = {
+  title: "Data",
+  intro:
+    "Listorna och posterna som dina Botar jobbar med. Var och en har en Bot som håller den rätt, och när den blir för gammal får den Boten uppgiften av sig själv.",
+  rowDetail: "Vad dina Botar jobbar med och vem som håller det rätt",
+  count_one: "{{count}} datamängd",
+  count_other: "{{count}} datamängder",
+  countStale_one: "{{count}} är inaktuell",
+  countStale_other: "{{count}} är inaktuella",
+  loadError:
+    "Det går inte att ladda datan just nu. Kontrollera att servern är igång och försök igen.",
+  empty: "Ingen data här än",
+  emptyDetail:
+    "Berätta för en Bot vilken lista du behöver hålla rätt, till exempel leverantörspriser eller lager. Boten lägger upp listan, fyller den och lägger till den här.",
+  stale: "Inaktuell",
+  fresh: "Aktuell",
+  staleFooter: "Boten som håller varje lista, eller Boten ovanför, har fått uppgiften.",
+  line: "{{bot}} · {{when}}",
+  asked: "Jobbas på",
+  missing: "Inget där än",
+  sheet: {
+    place: "Var den finns",
+    file: "{{file}} i Filer",
+    app: "Poster i appen {{app}}",
+    outside: "Utanför Novogent",
+    source: "Var den kommer ifrån",
+    freshAt: "Senast rätt",
+    keeper: "Sköts av",
+    valid: "Inaktuell efter",
+    validHint: "Då läser Boten om den från källan.",
+    never: "Aldrig",
+    hours_one: "{{count}} timme",
+    hours_other: "{{count}} timmar",
+    days_one: "{{count}} dag",
+    days_other: "{{count}} dagar",
+    wakes: "Säg till Boten om nya poster",
+    wakesHint: "När någon lägger till eller ändrar något tittar Boten på det inom några minuter.",
+    save: "Spara",
+    remove: "Ta bort från listan",
+    readOnly: "Den som får ge {{bot}} uppgifter kan ändra det här.",
+  },
+  saved: "Sparat",
+  removed: "Borttagen från listan. Själva datan finns kvar.",
+  gone: "Det här har ändrats under tiden. Stäng och öppna igen.",
+  failed: "Det gick inte att spara. Försök igen.",
+};

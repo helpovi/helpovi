@@ -6,6 +6,24 @@ export const models: Translated = {
   routineDescription:
     "Le modèle qu’utilise cette routine. Tant que vous n’en choisissez pas, c’est le même que pour {{name}}.",
   botsOwn: "Comme {{name}}",
+  follow: {
+    same: "Le même que celui du Bot {{name}} ({{model}})",
+    workspace: "l’espace de travail",
+    itsTeam: "son équipe",
+    line: "Modèle identique : {{name}}",
+    own: "A son propre modèle",
+  },
+  team: {
+    title: "Modèle de l’équipe",
+    hint: "Les Bots de l’équipe sans modèle propre l’utilisent.",
+    unread: "Impossible de lire le modèle",
+    saved: "L’équipe que dirige {{name}} utilisera {{model}}.",
+    savedInherit: "L’équipe que dirige {{name}} suit de nouveau le modèle au-dessus.",
+    kept_one: "{{names}} ne peut pas utiliser ce modèle et garde le sien.",
+    kept_many: "{{names}} ne peuvent pas utiliser ce modèle et gardent le leur.",
+    kept_other: "{{names}} ne peuvent pas utiliser ce modèle et gardent le leur.",
+    nobody: "Aucun Bot de cette équipe ne peut utiliser ce modèle.",
+  },
   search: "Rechercher un modèle",
   pinned: "Épinglés",
   pin: "Épingler {{model}}",
@@ -57,5 +75,11 @@ export const models: Translated = {
     note: "Quand ils ont leur propre modèle, les assistants ne passent pas à un modèle de secours si celui-ci ne peut pas répondre.",
     saved: "Les nouveaux assistants utiliseront {{model}}",
     savedOwn: "Les nouveaux assistants utiliseront le modèle du Bot",
+    carryOn: "Reprise automatique",
+    carryOnHint:
+      "Un assistant interrompu par une limite d’utilisation ou un redémarrage reprend là où il s’est arrêté, deux fois au maximum et dans les six heures. Cela consomme davantage du budget du Bot sans que personne surveille. Un assistant que vous avez arrêté reste arrêté.",
+    needsBudget:
+      "Les assistants du Bot {{name}} pourront reprendre seuls dès qu’un budget limitera ses dépenses.",
+    setBudget: "Définir d’abord un budget",
   },
 };

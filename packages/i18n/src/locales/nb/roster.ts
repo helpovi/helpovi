@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Laster inn Boter…",
   unread: "nye meldinger",
+  markUnread: "Merk som ulest",
+  unreadFailed: "Kunne ikke merke den som ulest. Prøv igjen.",
+  markedUnread: "merket som ulest",
   more: "Flere valg for {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -29,6 +32,8 @@ export const roster: Translated = {
     helpers_other: "{{count}} hjelpere jobber…",
     empty: "Ingen meldinger ennå",
     unreachable: "Får ikke kontakt med denne Boten",
+    failed: "Det siste svaret ble ikke ferdig",
+    carriesOn: "Grensen er nådd, fortsetter kl. {{time}}",
   },
   doing: {
     web: "Søker på nettet…",
@@ -56,6 +61,10 @@ export const roster: Translated = {
     groupNamed: "Skriver i gruppen «{{title}}»…",
     chat: "Chatter i en annen app…",
     chatOn: "Chatter på {{app}}…",
+    topic: "Jobber i et emne…",
+    topicNamed: "Jobber i emnet «{{title}}»…",
+    topicWaits: "Venter på deg i et emne",
+    topicWaitsNamed: "Venter på deg i emnet «{{title}}»",
     waitingThere: "Venter på svar der",
   },
   app: {
@@ -108,6 +117,8 @@ export const roster: Translated = {
     failed: "Kunne ikke lagre valget ditt. Prøv igjen.",
   },
   menu: {
+    pin: "Fest",
+    unpin: "Løsne",
     home: "Åpne på startsiden min",
     leaveHome: "Ikke åpne på startsiden min",
     edit: "Rediger",
@@ -130,6 +141,8 @@ export const roster: Translated = {
     giveWork: "Velg en Bot til venstre, eller skriv oppgaven her, så fordeler {{name}} den.",
     yours: "Hva skal {{name}} gjøre?",
     writeHere: "Velg en annen Bot til venstre, eller skriv til {{name}} her.",
+    giveWorkAlone: "Skriv arbeidet her, så gir {{name}} det videre.",
+    writeAlone: "Skriv til {{name}} her.",
     placeholder: "Gi {{name}} en oppgave, eller spør…",
     waiting: "Venter på deg",
     openForYou: "Åpne Til deg",

@@ -75,6 +75,8 @@ export const messaging: Translated = {
     home: "Hoofdchat",
     homeNote: "Hier stuurt Hermes de resultaten van routines naartoe.",
     guide: "Handleiding voor {{platform}}",
+    dropsAllMail:
+      "Nog geen e-mail bereikt {{name}}. De Bot kan pas zien van wie een e-mail echt komt nadat die er een paar heeft gezien. Stuur minstens drie e-mails vanaf twee verschillende e-mailaanbieders en druk op Controleren. Blijft dit bericht staan, vul dan “{{setting}}” in onder Instellingen, zoals de installatiehandleiding beschrijft.",
     settings: "Instellingen",
     settingsNote:
       "Hermes bewaart deze alleen voor deze Bot. Een opgeslagen sleutel wordt niet meer getoond.",
@@ -169,6 +171,8 @@ export const messaging: Translated = {
       "Verbonden. Alleen de mensen voor wie dit is ingesteld, kunnen {{name}} berichten sturen.",
     paired: "Verbonden. Mensen die je toestaat, kunnen {{name}} berichten sturen.",
     nobody: "Verbonden, maar nog niemand kan berichten sturen. Sta hieronder iemand toe.",
+    senders_unknown:
+      "Verbonden, maar nog geen e-mail bereikt {{name}}, omdat de Bot niet kan zien van wie een e-mail echt komt. Stuur er een paar vanaf twee verschillende e-mailaanbieders en controleer opnieuw.",
     connected: "Verbonden.",
     off: "Staat uit.",
     incomplete: "Het instellen is nog niet klaar.",
@@ -331,6 +335,34 @@ export const messaging: Translated = {
       "Als je dit toestaat, praat {{person}} ook met {{name}}. De notities van de Bot en het zoeken in eerdere chats staan dan voor iedereen uit.",
     notKeptApart:
       "Er is niemand toegelaten. De computer waarop {{name}} draait, heeft de instellingen die je chats beschermen niet bevestigd. Probeer het over een minuut opnieuw.",
+  },
+  chats: {
+    title: "Gesprekken elders",
+    intro: "Wat mensen aan {{name}} schrijven in berichtenapps. Lees het hier, antwoord in de app.",
+    empty: "Nog niemand heeft {{name}} in een berichtenapp geschreven.",
+    failed:
+      "De gesprekken laden is niet gelukt. Controleer of de computer van {{name}} aan staat en probeer het opnieuw.",
+    search: "In deze gesprekken zoeken",
+    searchFailed:
+      "In de gesprekken zoeken is niet gelukt. Controleer of de computer van {{name}} aan staat en probeer het opnieuw.",
+    noMatch: "Geen gesprek bevat deze woorden.",
+    older: "Oudere gesprekken tonen",
+    group: "Een groep op {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} privégesprek op {{platform}}",
+    closed_other: "{{count}} privégesprekken op {{platform}}",
+    closedWhy: "De schrijver heeft hier een account, dus alleen die persoon kan het lezen.",
+    with: "{{platform}}, met {{name}}",
+    messages: "Berichten",
+    readFailed:
+      "Dit gesprek laden is niet gelukt. Controleer of de computer van {{name}} aan staat en probeer het opnieuw.",
+    gone: "Niet meer opgeslagen",
+    goneBody: "Dit gesprek is verwijderd op de computer van de Bot.",
+    refused: "Dit gesprek mag je niet lezen.",
+    answerThere: "Dit gesprek loopt in {{platform}}. Antwoord daar.",
+    onlyRead: "Dit gesprek loopt in {{platform}}. Je kunt het hier alleen lezen.",
+    mine: "Alleen jij kunt het hier lezen.",
+    open: "{{platform}} openen",
   },
   person: {
     telegram: "Telegram-gebruiker {{id}}",

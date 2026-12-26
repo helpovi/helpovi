@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Bain triail eile as",
+  copyFailed: "Níorbh fhéidir é a chóipeáil. Roghnaigh é agus cóipeáil féin é.",
   loadFailed: "Níor lódáladh cuid den leathanach seo.",
+  refreshFailed: "Níorbh fhéidir athnuachan. D’fhéadfadh a bhfeiceann tú a bheith as dáta.",
+  ownerOnly: "Ní féidir ach le húinéir é seo a oscailt. Iarr ar úinéir é má theastaíonn sé uait.",
   loading: "Á lódáil…",
   refreshing: "An leathanach á lódáil arís…",
   back: "Siar",

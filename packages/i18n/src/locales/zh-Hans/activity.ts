@@ -1,0 +1,51 @@
+import type { Translated } from "../../translation";
+
+export const activity: Translated = {
+  title: "动态",
+  intro: "看看 Bot 做了什么、什么时候做的。",
+  views: "显示内容",
+  worked: {
+    title: "谁在什么时候工作",
+    period: "时间范围",
+    day: "24 小时",
+    week: "7 天",
+    waits: "等你处理",
+    waiting: "正在等你处理",
+    busy: "忙碌",
+    busyNote: "“忙碌”指你无法打开的工作，比如别人的聊天。",
+    runs: "{{name}}，{{count}} 次",
+    several_other: "{{count}} 项工作",
+    kinds: {
+      cards: "任务",
+      routines: "定时任务",
+      chats: "聊天",
+      busy: "忙碌",
+    },
+    empty: "这段时间没有 Bot 工作。",
+    loadFailed: "暂时无法加载工作时间记录。",
+  },
+  between: {
+    title: "Bot 之间",
+    intro_other: "最近 {{count}} 天里 Bot 互相问了什么。",
+    empty: "最近没有 Bot 向别的 Bot 提问。",
+    loadFailed: "暂时无法加载 Bot 之间的提问。",
+    unread: "暂时读不到 {{names}} 的内容，所以可能有遗漏。",
+    earlier: "查看更早的",
+    forCard: "用于任务“{{title}}”",
+    answer: "{{name}} 的回答",
+    why: "没有回答的原因",
+    line: {
+      answered: "{{from}} 问 {{to}}",
+      waiting: "{{from}} 在等 {{to}} 回答",
+      elsewhere: "{{from}} 问 {{to}}",
+      failed: "{{from}} 没有得到 {{to}} 的回答",
+      told: "{{from}} 发消息给 {{to}}",
+    },
+    note: {
+      waiting: "还没有回答。",
+      elsewhere: "回答后来给出，在 {{to}} 的聊天里。",
+      failed: "这个问题最终没有得到回答。",
+      told: "不需要回答。",
+    },
+  },
+};

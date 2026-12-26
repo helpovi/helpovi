@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Bots laden…",
   unread: "nieuwe berichten",
+  markUnread: "Als ongelezen markeren",
+  unreadFailed: "Als ongelezen markeren is niet gelukt. Probeer het opnieuw.",
+  markedUnread: "als ongelezen gemarkeerd",
   more: "Meer voor {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -29,6 +32,8 @@ export const roster: Translated = {
     helpers_other: "Er zijn {{count}} helpers bezig…",
     empty: "Nog geen berichten",
     unreachable: "Deze Bot is niet bereikbaar",
+    failed: "Het laatste antwoord is niet afgemaakt",
+    carriesOn: "Limiet bereikt, gaat verder om {{time}}",
   },
   doing: {
     web: "Zoekt op het web…",
@@ -56,6 +61,10 @@ export const roster: Translated = {
     groupNamed: "Schrijft in de groep “{{title}}”…",
     chat: "Chat in een andere app…",
     chatOn: "Chat via {{app}}…",
+    topic: "Werkt in een onderwerp…",
+    topicNamed: "Werkt in het onderwerp “{{title}}”…",
+    topicWaits: "Wacht op je in een onderwerp",
+    topicWaitsNamed: "Wacht op je in het onderwerp “{{title}}”",
     waitingThere: "Wacht daar op antwoord",
   },
   app: {
@@ -108,6 +117,8 @@ export const roster: Translated = {
     failed: "Je keuze opslaan is niet gelukt. Probeer het opnieuw.",
   },
   menu: {
+    pin: "Vastmaken",
+    unpin: "Losmaken",
     home: "Openen op mijn startpagina",
     leaveHome: "Niet openen op mijn startpagina",
     edit: "Bewerken",
@@ -132,6 +143,8 @@ export const roster: Translated = {
       "Kies links een Bot, of schrijf hier wat er moet gebeuren en {{name}} verdeelt het werk.",
     yours: "Wat kan {{name}} voor je doen?",
     writeHere: "Kies links een andere Bot, of stuur {{name}} hier een bericht.",
+    giveWorkAlone: "Schrijf het werk hier en {{name}} verdeelt het.",
+    writeAlone: "Schrijf hier aan {{name}}.",
     placeholder: "Geef {{name}} een taak of stel een vraag…",
     waiting: "Wachten op jou",
     openForYou: "Voor jou openen",

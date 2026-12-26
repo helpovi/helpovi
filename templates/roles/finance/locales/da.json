@@ -2,6 +2,20 @@
   "title": "Økonomi",
   "promise": "Ved, hvad der skal betales, og hvornår",
   "purpose": "Fakturaer, regninger og likviditet",
+  "starters": {
+    "owed": {
+      "label": "Hvem skylder os penge?",
+      "message": "Lav en liste over alle fakturaer, vi stadig venter på: kunden, beløbet, forfaldsdatoen og hvor mange dage den er forsinket. Sig så, hvilke tre vi skal rykke for først."
+    },
+    "invoice": {
+      "label": "Lav en kladde til en faktura",
+      "message": "Lav en kladde til en faktura ud fra det, jeg fortæller dig. Kunden, arbejdet og beløbet:"
+    },
+    "cash": {
+      "label": "Tjek likviditeten de næste 30 dage",
+      "message": "Vis, hvad der kommer ind, og hvad der går ud de næste 30 dage, nævn de uger, der ser stramme ud, og sig, hvad du ville gøre ved dem."
+    }
+  },
   "keeps": {
     "invoices": "Fakturaer og det, kunderne stadig skylder, i records/invoices",
     "bills": "Regninger og deres forfaldsdatoer, i records/bills",

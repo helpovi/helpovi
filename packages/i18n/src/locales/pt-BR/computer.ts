@@ -168,7 +168,7 @@ export const computer: Translated = {
       },
       docker: {
         label: "Um contêiner Docker",
-        hint: "Os comandos são executados em um contêiner próprio, com um espaço de trabalho que não se perde. Eles não alcançam o servidor.",
+        hint: "Os comandos são executados em um contêiner próprio, com um espaço de trabalho que não se perde. As etapas no navegador dele continuam rodando no servidor.",
       },
       modal: {
         label: "Uma sandbox na nuvem da Modal",

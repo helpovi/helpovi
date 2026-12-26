@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Uuris, kuidas seda teha",
     failed: "Juhist ei õnnestunud leida",
   },
+  skill: {
+    running: "Kirjutab üles, kuidas seda teha",
+    done: "Kirjutas üles, kuidas seda teha",
+    failed: "Üleskirjutamine jäi pooleli",
+  },
   code: {
     running: "Käivitab koodi",
     done: "Käivitas koodi",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Pakkus välja seaded",
     failed: "Seadeid ei õnnestunud välja pakkuda",
   },
+  share: {
+    running: "Küsib, kas teised võivad teada",
+    done: "Küsis, kas teised võivad teada",
+    failed: "Ei õnnestunud küsida, kas teised võivad teada",
+  },
   checkReply: {
     running: "Kontrollib, milline vastus välja näeb",
     done: "Kontrollis, milline vastus välja näeb",
     failed: "Vastuse välimust ei õnnestunud kontrollida",
+  },
+  workspace: {
+    running: "Töötab tööruumis",
+    done: "Töötas tööruumis",
+    failed: "Tööruumis ei õnnestunud seda teha",
+  },
+  newBot: {
+    running: "Seadistab Botti",
+    done: "Seadistas Boti",
+    failed: "Botti ei õnnestunud seadistada",
+  },
+  decision: {
+    running: "Paneb otsust kirja",
+    done: "Pani otsuse kirja",
+    failed: "Otsust ei õnnestunud kirja panna",
+  },
+  bring: {
+    running: "Toob selle sinuni",
+    done: "Tõi selle sinuni",
+    failed: "Ei õnnestunud sinuni tuua",
+  },
+  precedent: {
+    running: "Vaatab varasemaid otsuseid",
+    done: "Vaatas varasemaid otsuseid",
+    failed: "Varasemaid otsuseid ei õnnestunud vaadata",
+  },
+  goal: {
+    running: "Uuendab eesmärki",
+    done: "Uuendas eesmärki",
+    failed: "Eesmärki ei õnnestunud uuendada",
+  },
+  report: {
+    running: "Avaldab aruannet",
+    done: "Avaldas aruande",
+    failed: "Aruannet ei õnnestunud avaldada",
+  },
+  react: {
+    running: "Reageerib sõnumile",
+    done: "Reageeris sõnumile",
+    failed: "Sõnumile ei õnnestunud reageerida",
+  },
+  video: {
+    running: "Teeb videot",
+    done: "Tegi video",
+    failed: "Videot ei õnnestunud teha",
   },
   other: {
     running: "Töötab",

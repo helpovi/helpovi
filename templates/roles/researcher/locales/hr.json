@@ -2,6 +2,20 @@
   "title": "Istraživanje",
   "promise": "Pronalazi i provjerava umjesto vas",
   "purpose": "Istraživanje i provjera činjenica",
+  "starters": {
+    "find": {
+      "label": "Istraži pitanje",
+      "message": "Nađi pouzdan odgovor na ovo pitanje. Najprije daj odgovor, zatim izvore i koliko si siguran:"
+    },
+    "check": {
+      "label": "Provjeri tvrdnju",
+      "message": "Provjeri je li ovo istina. Reci što to potkrepljuje, što govori protiv toga i što nitko ne zna:"
+    },
+    "compare": {
+      "label": "Usporedi mogućnosti",
+      "message": "Usporedi ove mogućnosti prema činjenicama koje si potražio, u jednoj tablici, i reci koju bi odabrao i zašto:"
+    }
+  },
   "keeps": {
     "findings": "Rezultati istraživanja i njihovi izvori, u research/"
   },

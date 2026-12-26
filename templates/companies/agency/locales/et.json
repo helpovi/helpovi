@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "Otsingunähtavus",
+      "starters": {
+        "audit": {
+          "label": "Kontrolli lehte otsingu jaoks",
+          "message": "Kontrolli seda lehte nii, nagu näevad seda otsingumootor ja lugeja, ning loetle viis muudatust, millest oleks kõige rohkem kasu, parim enne. Aadress:"
+        },
+        "words": {
+          "label": "Leia, mida inimesed otsivad",
+          "message": "Leia, mida inimesed selle teema kohta otsivad, rühmita selle järgi, mida nad tahavad, ja ütle, millised lehed peaksime kirjutama esimesena:"
+        },
+        "changes": {
+          "label": "Mis sel kuul liikus?",
+          "message": "Näita, millised lehed said sel kuul otsingust rohkem ja millised vähem külastusi, miks sa nii arvad ja mida igaühega teha."
+        }
+      },
       "when": "Kolm klienti maksab otsingutöö eest",
       "keeps": {
         "rankings": "Iga kliendi otsingupositsioonid, tehniline SEO ja ümbersuunamised"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Artiklid, lehed ja e-kirjad",
+      "starters": {
+        "article": {
+          "label": "Koosta artikli mustand",
+          "message": "Koosta selle kliendi jaoks artikli mustand. Teema, kes seda loeb ja mida nad peaksid pärast lugemist tegema:"
+        },
+        "email": {
+          "label": "Kirjuta uudiskiri",
+          "message": "Kirjuta nendest uudistest uudiskiri koos kolme teemarea valikuga:"
+        },
+        "calendar": {
+          "label": "Plaani kuu sisu",
+          "message": "Plaani selle kliendi kuu sisu: mis läheb välja, millal, kus ja miks. Klient ja mida ta soovib saavutada:"
+        }
+      },
       "when": "Klientidele on lubatud üle kümne teksti kuus",
       "keeps": {
         "calendar": "Lähteülesanded, mustandid ja sisukalender"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Reklaamikampaaniad",
+      "starters": {
+        "campaign": {
+          "label": "Plaani reklaamikampaania",
+          "message": "Plaani reklaamikampaania koos sihtrühmade, eelarve jaotuse ja arvuga, mis näitab, et see töötab. Klient, pakkumine ja eelarve:"
+        },
+        "texts": {
+          "label": "Kirjuta reklaamtekste",
+          "message": "Kirjuta sellele pakkumisele viis reklaamteksti, igaüks erineva põhjusega klõpsata, ja pea kinni platvormi piirangutest. Pakkumine ja platvorm:"
+        },
+        "spend": {
+          "label": "Kus raha raisku läheb?",
+          "message": "Vaata käivad kampaaniad läbi, näita, kus raha midagi ei too, ja ütle, mille sa peataksid või ümber tõstaksid. Ära muuda veel midagi."
+        }
+      },
       "when": "Kasutusel on üle kolme reklaamikonto või reklaamikulu ületab 10 000 USA dollarit kuus",
       "keeps": {
         "campaigns": "Reklaamikampaaniad: eelarved, kulud ja tootlus"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Sotsiaalmeedia",
+      "starters": {
+        "week": {
+          "label": "Plaani nädala postitused",
+          "message": "Plaani selle kliendi nädala postitused koos teksti, pildil kujutatu ja igaühe parima ajaga. Klient ja mis on uut:"
+        },
+        "reply": {
+          "label": "Vasta kommentaarile",
+          "message": "Kirjuta sellele kommentaarile kaks vastust, üks lühike ja teine soojem, kliendi häälega. Klient ja kommentaar:"
+        },
+        "best": {
+          "label": "Millised postitused läksid hästi?",
+          "message": "Vaata viimase kuu postitusi: millised läksid kõige paremini, mis neid ühendab ja mida peaksime järgmisena proovima."
+        }
+      },
       "when": "Vähemalt kahe kliendi postitused ilmuvad iga päev",
       "keeps": {
         "posts": "Sotsiaalmeedia postitused, nende heakskiit ja vastused jälgijatele"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Ekraanid ja disainisüsteemid",
+      "starters": {
+        "screen": {
+          "label": "Kujunda ekraan",
+          "message": "Kujunda see ekraan. Küsi enne, mida on vaja teada, ja näita siis esimest versiooni. Kes seda kasutab ja mida nad peavad saama tehtud:"
+        },
+        "review": {
+          "label": "Vaata kujundus üle",
+          "message": "Vaata üle lisatud kujundus: millest uus inimene aru ei saaks, mida on raske kasutada ja mida muuta esimesena."
+        },
+        "system": {
+          "label": "Alusta disainisüsteemi",
+          "message": "Pane sellele kliendile alus disainisüsteemile: värvid, kirjatüübid, vahed ja esimesed juhtelemendid. Bränd ja milleks see on:"
+        }
+      },
       "when": "Iga uus projekt seisab, kuni disain on valmis",
       "keeps": {
         "screens": "Ekraanid, disainisüsteemid ja disaini heakskiidud"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Testimine",
+      "starters": {
+        "test": {
+          "label": "Testi lehte või rakendust",
+          "message": "Testi seda nagu inimene, telefonis ja arvutis. Loetle, mis katki läheb, koos sammudega selle nägemiseks, halvim enne. Aadress:"
+        },
+        "plan": {
+          "label": "Kirjuta testiplaan",
+          "message": "Kirjuta selle muudatuse jaoks lühike testiplaan: mis võib katki minna, kuidas iga osa kontrollida ja mille võib välja jätta. Muudatus:"
+        },
+        "ready": {
+          "label": "Kas see on väljalaskeks valmis?",
+          "message": "Vaata üle selle projekti avatud vead ja viimased testikäivitused ning ütle, kas see võib välja minna, ja kui mitte, siis mis takistab. Projekt:"
+        }
+      },
       "when": "Midagi avaldatakse iga nädal või klient on ühe kuu jooksul kaks korda leidnud vea, mis meil märkamata jäi",
       "keeps": {
         "tests": "Testid, väljalasete kontroll ja veateated"

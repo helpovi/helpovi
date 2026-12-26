@@ -8,6 +8,12 @@ export const auth: Translated = {
   ownerTitle: "Andaa Novogent",
   ownerIntro:
     "Wewe ndiye mtu wa kwanza hapa. Unaweza kudhibiti eneo hili la kazi na kualika wengine.",
+  dataMissing:
+    "Kama Novogent hii tayari ilikuwa na kampuni, simama hapa: data yake haijaunganishwa na seva hii.",
+  dataMissingCheck:
+    "Katika hali hiyo usifungue akaunti hapa. Unganisha tena volume au folda iliyokuwa na kampuni kwenye /opt/data, kisha uanzishe Novogent upya. Kampuni yako itarudi kama ilivyokuwa. Kama hii ni Novogent mpya, endelea hapa chini.",
+  dataLost:
+    "Seva hii haihifadhi data zake. Kila kitu kilichomo hupotea seva ikisasishwa au kubadilishwa. Unganisha volume yenye jina au folda kwenye /opt/data kabla ya kufungua akaunti.",
   ownerCode: "Msimbo wa maandalizi",
   ownerCodeHint:
     "Msimbo ulioonyeshwa mwishoni mwa usakinishaji, au NOVOGENT_OWNER_CODE kwenye container.",
@@ -32,6 +38,20 @@ export const auth: Translated = {
   createAccountWithPassword: "Fungua akaunti kwa nenosiri",
   usePasswordInstead: "Tumia nenosiri badala yake",
   usePasskeyInstead: "Tumia ufunguo wa siri badala yake",
+  code: {
+    title: "Weka msimbo wako",
+    body: "Fungua programu yako ya uthibitishaji, kisha uweke tarakimu sita inazoonyesha kwa eneo hili la kazi.",
+    label: "Msimbo wa tarakimu sita",
+    backupTitle: "Weka msimbo mbadala",
+    backupBody:
+      "Tumia mmoja wa misimbo uliyohifadhi ulipowasha programu. Kila mmoja hufanya kazi mara moja.",
+    backupLabel: "Msimbo mbadala",
+    useBackup: "Tumia msimbo mbadala",
+    useApp: "Tumia programu ya uthibitishaji",
+    trust: "Usiulize msimbo kwenye kifaa hiki kwa siku 30",
+    submit: "Endelea",
+    checking: "Inaangalia…",
+  },
   passkeyNotHere:
     "Funguo za siri hazifanyi kazi kwenye anwani hii, kwa hiyo akaunti hii itatumia nenosiri.",
 };

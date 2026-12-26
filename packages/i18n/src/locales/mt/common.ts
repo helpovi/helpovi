@@ -2,7 +2,11 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "Erġa’ pprova",
+  copyFailed: "Ma ġiex ikkupjat. Agħżlu u kkopjah int.",
   loadFailed: "Parti minn din il-paġna ma llowdjatx.",
+  refreshFailed: "Ma ġiex aġġornat. Dak li tara jista’ jkun antik.",
+  ownerOnly:
+    "Dan jista’ jiftħu biss wieħed mis-sidien. Staqsi lil xi ħadd minnhom jekk għandek bżonnu.",
   loading: "Qed jillowdja…",
   refreshing: "Il-paġna qed terġa’ tillowdja…",
   back: "Lura",

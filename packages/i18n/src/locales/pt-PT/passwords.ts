@@ -84,6 +84,29 @@ export const passwords: Translated = {
     not_found: "Já tinha sido removido.",
     failed: "Não foi possível guardar. Tenta novamente.",
   },
+  signIns: {
+    title: "Sessões iniciadas",
+    note: "Os sites em que {{name}} tem sessão iniciada no seu browser. Terminar sessão aqui não termina as sessões noutros sítios, e a conta mantém-se. Para terminar essas também, usa as definições do próprio site.",
+    empty:
+      "Ainda não há sites. Aparece um aqui quando {{name}} iniciar sessão com credenciais guardadas, ou quando iniciares sessão no seu computador.",
+    loadError: "Não foi possível ler onde o Bot tem sessão iniciada.",
+    by: {
+      login: "Desde {{day}}, com credenciais guardadas",
+      person: "Desde {{day}}, por uma pessoa no seu computador",
+    },
+    waiting: "Ainda com sessão iniciada. Termina antes de o Bot abrir a próxima página.",
+    signOut: "Terminar sessão",
+    signOutOf: "Terminar sessão em {{site}}",
+    ask: "Não é possível anular o fim da sessão. O Bot tem de voltar a iniciar sessão para usar este site.",
+    along: "Estes terminam junto: {{sites}}.",
+    alongMore_one: "Estes terminam junto: {{sites}} e mais {{count}}.",
+    alongMore_many: "Estes terminam junto: {{sites}} e mais {{count}} de sites.",
+    alongMore_other: "Estes terminam junto: {{sites}} e mais {{count}}.",
+    ended: "Sessão terminada em {{site}}.",
+    willEnd:
+      "A sessão em {{site}} ainda não terminou. Termina antes de o Bot abrir a próxima página.",
+    failed: "Não foi possível terminar a sessão. Tenta novamente.",
+  },
   keys: {
     title: "Chaves",
     note: "As ligações e os serviços guardam aqui as chaves que deram a {{name}}, ao lado das que adicionares para os seus comandos. O Novogent nunca mostra o valor de uma chave.",

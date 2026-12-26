@@ -20,6 +20,7 @@ export const rules: Translated = {
   readWhen: "कब पढ़ना है: {{when}}",
   writtenBy: "{{name}}, {{when}}",
   writtenVia: "{{name}}, {{bot}} के ज़रिए, {{when}}",
+  learnedBy: "{{bot}} ने यह अपने काम से सीखा, {{when}}",
   someone: "एक व्यक्ति",
   scope: {
     label: "किसके लिए",

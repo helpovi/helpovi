@@ -32,6 +32,7 @@ export const settings: Translated = {
     backups: "Kopjet rezervë",
     memory: "Kujtesa",
     server: "Serveri",
+    deleted: "Të fshirat",
     about: "Rreth Novogent",
   },
   frame: {
@@ -97,6 +98,9 @@ export const settings: Translated = {
     lookout: "Shënime anësore kur punon një Bot",
     lookoutNote:
       "Kur një Bot mbaron një punë të gjatë për ty, biseda kontrollohet shpejt dhe, nëse ka diçka që nuk duhet të të shpëtojë, ajo shfaqet si shënim. Përdoret modeli i vetë Botit.",
+    suggest: "Sugjero mesazhin tim tjetër",
+    suggestNote:
+      "Pas një përgjigjeje, fusha bosh e mesazhit tregon çfarë mund të pyesësh më tej. Dërgohet vetëm kur e dërgon ti. Çdo sugjerim është edhe një kërkesë e shkurtër te modeli i vetë Botit, që kushton pak.",
   },
   appearance: {
     title: "Dukja",
@@ -112,6 +116,7 @@ export const settings: Translated = {
     larger: "Tekst më i madh",
     largest: "Teksti më i madh i mundshëm",
     note: "Ruhet në llogarinë tënde, ndaj duket njësoj në çdo pajisje ku hyn.",
+    columnsNote: "Në ekran mbetet vetëm faqja. Riktheji me {{keys}}",
     companyColour: "Ngjyra e hapësirës së punës",
     companyColourNote:
       "Ikona në krye të menysë e ka këtë ngjyrë për të gjithë. Zgjidh një që të ndihmon t’i dallosh hapësirat e tua të punës.",
@@ -159,9 +164,9 @@ export const settings: Translated = {
     intro:
       "Sipas orarit që cakton, Novogent bën kopje rezervë të të dhënave, llogarive, dosjes së punës dhe kujtesës së hapësirës. Përfshihen edhe Botët, bisedat dhe rutinat në çdo kompjuter të lidhur.",
     unavailable:
-      "Ky server punon pa dosje instalimi, ndaj nuk bën kopje rezervë. Bëj vetë kopje të dosjes së të dhënave atje ku punon.",
+      "Ky server punon pa dosje instalimi, prandaj nuk bën kopje rezervë. Ndale Novogent dhe kopjoje vetë dosjen e tij të të dhënave.",
     unavailableRestore:
-      "Për t’u kthyer në një gjendje më të hershme, ndale kontejnerin, riktheje vëllimin e të dhënave nga kopja që mban platforma ku punon (Docker, Coolify) dhe nise përsëri.",
+      "Për t’u kthyer në një gjendje më të hershme, ndale Novogent, riktheje dosjen e të dhënave nga kopja jote dhe nise përsëri.",
     off: {
       title: "Bëj rregullisht kopje rezervë të hapësirës së punës",
       body: "Çdo kopje enkriptohet me një çelës rikuperimi që e mban vetëm ti. Pa çelësin askush nuk e hap dot një kopje, as Novogent.",
@@ -205,6 +210,8 @@ export const settings: Translated = {
       off: "Kopjet rezervë nuk kanë ende çelës rikuperimi.",
       notInstalled: "Ky server nuk bën kopje rezervë.",
       busy: "Po bëhet një kopje tjetër ose një restaurim. Provo përsëri kur të mbarojë.",
+      changed:
+        "Botët po punonin ndërsa po bëhej kopja rezervë, prandaj nuk u ruajt asnjë. Provo përsëri kur të kenë mbaruar.",
       hermes: "Hermes nuk e bëri dot kopjen e vet. Kontrollo nëse po punon, pastaj provo përsëri.",
       database: "Të dhënat e Novogent nuk u lexuan.",
       archive: "Kopja rezervë nuk u shkrua. Kontrollo hapësirën e lirë në diskun e serverit.",
@@ -215,6 +222,18 @@ export const settings: Translated = {
       "Baza e të dhënave e kujtesës mungon në kopjen e fundit, sepse shërbimi i kujtesës nuk po punonte. Gjendjen e saj e gjen te Cilësimet > Kujtesa.",
     missingHermesFiles:
       "Hermes la disa skedarë jashtë kopjes së fundit. Gjithçka tjetër është aty.",
+    missingMemoryElsewhere:
+      "Kujtesa punon si shërbim më vete, të cilit Novogent nuk i bën dot kopje rezervë nga këtu, prandaj baza e saj e të dhënave nuk është në kopje. Bëji kopje rezervë aty ku punon. Një restaurim e lë siç është.",
+    sameVolume:
+      "Novogent punon në një kontejner, dhe këto kopje rezervë janë në të njëjtin vëllim me hapësirën e punës. Nëse humbet ai vëllim, humbasin edhe ato. Konfiguro “Kopjo në hapësirën e ruajtjes S3” më poshtë, ose shkarko një kopje rezervë dhe mbaje diku tjetër.",
+    leftOut: {
+      title: "Nuk janë në kopjen rezervë",
+      signIns:
+        "Sajtet ku Botët kanë hyrë në shfletuesin e tyre. Pas një restaurimi, duhet të hyhet përsëri.",
+      downloads:
+        "Çfarë mund ta shkarkojnë përsëri mjetet e Botëve, si modelet lokale, programet dhe cache-t. Përdorimi i parë pas një restaurimi zgjat më shumë.",
+      memory: "Baza e të dhënave e një shërbimi kujtese që nuk e vë në punë vetë Novogent.",
+    },
     folderFailed: "Kopja e fundit nuk u kopjua dot në dosje.",
     s3Failed: "Kopja e fundit nuk u ngarkua dot në hapësirën e ruajtjes.",
     kept: {
@@ -302,6 +321,8 @@ export const settings: Translated = {
         "Në çdo kompjuter të çiftuar hap aplikacionin Novogent për kompjuter. Përdor arkivin e atij kompjuteri nga kopja e restauruar dhe një kod të ri çiftimi nga hapësira e punës.",
       start: "Restauro një kopje rezervë",
       startHint: "Nga serveri, dosja, hapësira e ruajtjes ose një skedar në këtë pajisje",
+      container:
+        "Këtu Novogent punon në një kontejner. Restaurimi e ndal kontejnerin dhe e vendos kopjen rezervë në vend kur ai niset përsëri. Docker dhe Coolify e nisin vetë, përveç kur restart policy e tij është joaktive. Atëherë nise ti.",
       noService: {
         title: "Ky server nuk riniset dot vetë",
         body: "Novogent ndalet për të vendosur kopjen rezervë, dhe këtu asnjë shërbim nuk e nis përsëri. Ekzekuto novogent restore me skedarin e kopjes në kompjuterin e serverit.",
@@ -332,7 +353,7 @@ export const settings: Translated = {
         "Novogent u rikthye me llogaritë e kopjes rezervë. Hyr me njërën prej tyre, ashtu siç ishte atëherë, për të parë si përfundoi restaurimi.",
       signInAction: "Hyr",
       notBack:
-        "Novogent nuk është rikthyer ende. Ringarkoje këtë faqe pas pak minutash. Nëse nuk hapet as atëherë, nise Novogent në kompjuterin e serverit.",
+        "Novogent nuk është kthyer ende. Ringarkoje këtë faqe pas pak minutash. Nëse nuk hapet as atëherë, nise Novogent, ose kontejnerin ku punon, në kompjuterin e serverit.",
       problems: {
         notInstalled: "Ky server nuk ka instalim për të restauruar.",
         noService:
@@ -345,6 +366,10 @@ export const settings: Translated = {
         wrongKey: "Ky çelës rikuperimi nuk e hap këtë kopje.",
         notABackup:
           "Novogent nuk e verifikoi dot këtë kopje rezervë. Zgjidh një kopje tjetër të plotë.",
+        otherVersion:
+          "Këtë kopje rezervë e bëri një version tjetër i Novogent ose i Hermes, prandaj nuk u ndryshua asgjë. Restauroje me versionin që e bëri dhe përditëso më pas.",
+        otherAccess:
+          "Llogaritë a lejet këtu kanë ndryshuar pas kësaj kopjeje rezervë, ose ajo është nga një hapësirë tjetër pune, prandaj nuk u ndryshua asgjë. Restauroje në një Novogent të ri e bosh, para se dikush të krijojë llogari aty.",
         undoPoint: "Nuk u bë dot më parë kopja e gjendjes së tanishme, ndaj nuk u restaurua asgjë.",
         hermesRefused:
           "Hermes e refuzoi kopjen dhe nuk restauroi asgjë. Ky Novogent nuk ka ndryshuar.",
@@ -390,7 +415,7 @@ export const settings: Translated = {
     moving: {
       title: "Kalimi në një kompjuter tjetër",
       steps:
-        "Bëj një kopje të plotë dhe fik serverin e vjetër, që Botët të punojnë vetëm në një vend. Instalo Novogent në kompjuterin e ri. Te Cilësimet hap Kopjet rezervë dhe ngarko skedarin, ose zgjidh dosjen apo hapësirën ku ndodhet. Restauroje me çelësin e rikuperimit.",
+        "Bëj një kopje të plotë rezervë dhe fik serverin e vjetër, që Botët të punojnë vetëm në një vend. Instalo të njëjtin version të Novogent në kompjuterin e ri. Para se dikush të krijojë llogari aty, ekzekuto novogent restore me skedarin e kopjes dhe çelësin e rikuperimit.",
     },
   },
   remoteAccess: {
@@ -554,6 +579,44 @@ export const settings: Translated = {
       low: "E ulët",
       unknown: "Pa vlerësim",
     },
+  },
+  problems: {
+    what: {
+      value: "Cilësimi “{{setting}}” ka një vlerë që Hermes nuk e përdor dot: {{now}}.",
+      hidden: "Cilësimi “{{setting}}” ka një vlerë që Hermes nuk e përdor dot.",
+      timezone:
+        "Brezi orar i këtij Boti, “{{now}}”, nuk ekziston, prandaj ora dhe rutinat e tij përdorin kohën e serverit.",
+      list: "Cilësimi “{{setting}}” e mban një listë si tekst të thjeshtë, prandaj Hermes e shpërfill: {{now}}",
+      misplaced: "Cilësimi “{{setting}}” është aty ku Hermes nuk e lexon.",
+      twice: "Cilësimi “{{setting}}” është aty dy herë, dhe Hermes lexon vetëm njërin.",
+      differs:
+        "Cilësimi “{{setting}}” ka dy vlera të ndryshme: {{next}}, që e përdor modeli i këtij Boti, dhe {{now}}, që Hermes nuk e lexon.",
+      servers: "Lista e serverëve të modeleve që mund të përdorë ky Bot ka një gabim.",
+      backup:
+        "Modeli rezervë i këtij Boti nuk është konfiguruar si duhet, prandaj mund të mos hyjë në punë kur dështon modeli kryesor.",
+      unreadable: "Cilësimet e këtij Boti nuk lexohen dot, prandaj ai mund të mos përgjigjet.",
+      other: "Diçka te cilësimet e këtij Boti nuk është në rregull.",
+    },
+    repair: {
+      usual: "Rregullo rikthen vlerën e vetë Hermes: {{next}}.",
+      cleared: "Rregullo e heq këtë vlerë, dhe Hermes vazhdon pa të.",
+      timezone: "Rregullo e heq, dhe Boti mban brezin orar të serverit.",
+      list: "Rregullo e kthen tekstin në listën që përmban, dhe që atëherë ajo vlen: {{next}}",
+      twice: "Rregullo heq atë që Hermes nuk e lexon. Asgjë tjetër nuk ndryshon.",
+    },
+    fix: "Rregullo",
+    fixFor: "Rregullo këtë cilësim të Botit {{name}}",
+    fixed: "Cilësimi i Botit {{name}} u rregullua",
+    stays: "Hermes e gjen ende këtë problem te cilësimet e Botit {{name}}",
+    fixFailed: "Nuk u rregullua. Provo përsëri.",
+    undoFailed: "Vlera e vjetër nuk u rikthye. Provo përsëri.",
+    ask: "Lëre një Bot ta rregullojë",
+    askFor: "Lëre një Bot ta rregullojë këtë cilësim të Botit {{name}}",
+    mainOut:
+      "Botit tënd kryesor {{bot}} nuk i kërkohet dot tani. Rregullo lidhjen e serverit me Hermes, pastaj provo përsëri.",
+    details: "Hollësitë",
+    message:
+      "Hermes gjen një problem te cilësimet e Botit {{name}}. Rregulloje: më parë shiko cilësimin, ndryshoje me veprimin e cilësimeve që të mund ta zhbëj, pastaj kontrollo që problemi të mos jetë më. Nëse nuk ke leje ta ndryshosh, ose dy vlera nuk përputhen dhe nuk e dallon dot cila është e sakta, mos ndrysho asgjë dhe më thuaj me fjalë të thjeshta çfarë të bëj. Ja çfarë thotë Hermes:",
   },
   logs: {
     title: "Regjistrat",
@@ -756,13 +819,14 @@ export const settings: Translated = {
     },
     way: {
       container:
-        "Ky Novogent punon nga një imazh Docker. Për versionet e reja, përditëso imazhin atje ku e mban.",
+        "Ky Novogent punon nga një imazh Docker. Para se ta përditësosh, bëj një kopje rezervë dhe shkarkoje ose kopjoje në hapësirën e ruajtjes S3. Pastaj përditëso imazhin atje ku e mban.",
       noService:
         "Ky server nuk ka shërbim në sfond, ndaj nuk riniset dot vetë. Për versionet e reja, ekzekuto novogent update në server.",
       development: "Kjo është një kopje zhvillimi. Versionet e reja i vijnë bashkë me kodin.",
       workspace:
         "Për përditësimet e të gjitha hapësirave kujdeset hapësira e parë e punës në këtë server. Për t’i parë, hap cilësimet e saj.",
     },
+    backUpFirst: "Shko te Kopjet rezervë",
     notes: "Çfarë ndryshon",
     install: "Instaloje tani",
     postpone: "Shtyje një ditë",
@@ -803,7 +867,8 @@ export const settings: Translated = {
         shared:
           "Një Novogent tjetër në këtë kompjuter përdor të njëjtin Hermes, ndaj përditësimi nuk instalohet vetë. Zgjidh një kohë të përshtatshme dhe instaloje te Cilësimet > Serveri.",
         off: "Instalimi automatik është joaktiv. Instaloje te Cilësimet > Serveri.",
-        container: "Ky Novogent punon nga një imazh Docker. Përditëso imazhin atje ku e mban.",
+        container:
+          "Ky Novogent punon nga një imazh Docker. Më parë bëj një kopje rezervë te Cilësimet > Kopjet rezervë dhe shkarkoje. Pastaj përditëso imazhin atje ku e mban.",
         noService: "Për ta instaluar, ekzekuto novogent update në server.",
       },
       doneTitle: "Novogent {{version}} u instalua",
@@ -892,6 +957,62 @@ export const settings: Translated = {
     done: "E kuptova",
     open: "Hape",
     notes: {
+      quietTopics: {
+        title: "Temat e qeta arkivohen vetë",
+        body: "Një temë ku askush nuk ka shkruar për 30 ditë shkon në arkiv. Temat e fiksuara dhe ato me punë të hapur mbeten. Shkruaj në një temë të arkivuar dhe ajo kthehet.",
+      },
+      botMail: {
+        title: "Përcille emailin te një Bot",
+        body: "Një pronar i lidh Botit një kuti postare te faqja e Botit. Pastaj përcilli atë për të cilën duhet të punojë. Adresat nga të cilat shkruan i konfirmon një herë.",
+      },
+      meetingNotes: {
+        title: "Lëre një Bot të mbajë shënime në një thirrje",
+        body: "Dërgo një Bot në një thirrje Google Meet nga faqja e tij. Pastaj lexon përmbledhjen dhe vendimet, dhe vendos detyra në tabelë.",
+      },
+      fileVersions: {
+        title: "Kthehu te një version i mëparshëm i skedarit",
+        body: "Kur një Bot dorëzon përsëri një skedar, versionet e mëparshme mbeten. Hape skedarin për t’i krahasuar ose për të rikthyer një.",
+      },
+      mailStyle: {
+        title: "Botët mund të shkruajnë emaile si ti",
+        body: "Zgjidh emaile që ke dërguar, dhe Botët e tu mësojnë si përshëndet, si përgjigjesh dhe si e mbyll. Ti vendos çfarë prej tyre mbajnë.",
+      },
+      nameThings: {
+        title: "Trego një temë, detyrë a skedar me @",
+        body: "Shkruaj @ në bisedën e një Boti dhe zgjidh atë që ke në mendje. Boti lexon pikërisht atë.",
+      },
+      decideAlone: {
+        title: "Zgjidh sa vendosin vetë Botët",
+        body: "Vendos I udhëhequr, Standard ose I pavarur për gjithë kompaninë, një ekip a një Bot. Mesazhet e një Boti të udhëhequr për njerëz jashtë të presin si drafte.",
+      },
+      sendsOutside: {
+        title: "Botët tani u dërgojnë mesazhe njerëzve jashtë",
+        body: "Kur pas punës qëndron dikush në kompani, mesazhi i Botit niset dhe regjistrohet te Vendimet. Puna që e nisi një mesazh nga jashtë pret ende si draft. Një pronar mund ta ndalë çdo mesazh te Politika operative.",
+      },
+      peopleRights: {
+        title: "Jepu njerëzve pikërisht çfarë u duhet",
+        body: "Pronarët kanë qasje te çdo Bot, por jo te bisedat private të të tjerëve. Një anëtari mund t’i lejohet të krijojë Botë, të përdorë dosjen e punës, të vendosë buxhete ose të ftojë njerëz, secila më vete.",
+      },
+      freshData: {
+        title: "Të dhënat e vjetra nuk kalojnë më pa u vënë re",
+        body: "Rendit të dhënat ku mbështetet kompania, Botin që i mban dhe sa të vjetra mund të jenë. Kur vjetrohen tepër, ai Bot merr një detyrë për t’i përditësuar.",
+      },
+      routineChecked: {
+        title: "Një Bot mund t’i kontrollojë rezultatet e një rutine",
+        body: "Zgjidh një Bot që lexon çdo rezultat të një rutine dhe kërkon korrigjime. Pas dy korrigjimeve vendos një person. Një rutinë që dështon i jepet Botit më sipër.",
+      },
+      signInCode: {
+        title: "Një kod pas fjalëkalimit",
+        body: "Shto një aplikacion autentifikues te Hyrja dhe siguria. Atëherë hyrja me fjalëkalim kërkon edhe kodin e tij.",
+      },
+      ownLayout: {
+        title: "Rregullo bisedën si të duash",
+        body: "Fshih të dy shiritat anësorë, fikso biseda në krye të listës dhe zgjidh sa të gjera janë mesazhet. Pajisjet e tjera i ndjekin.",
+      },
+      menuBarPanel: {
+        title: "Botët e tu te shiriti i menysë në Mac",
+        body: "Ikona e aplikacionit për kompjuter te shiriti i menysë hap një panel me hapësirat e tua të punës, Botët e tyre dhe një bisedë të shpejtë.",
+      },
       makingBot: {
         title: "Shiko si përgatitet një Bot i ri",
         body: "Ndërsa Hermes konfiguron një Bot të ri, faqja e tij tregon çdo hap që mbaron. Mund të largohesh: Boti krijohet gjithsesi.",

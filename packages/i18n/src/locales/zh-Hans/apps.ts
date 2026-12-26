@@ -53,6 +53,11 @@ export const apps: Translated = {
     title: "版本",
     pick: "{{app}} 的版本",
     newest: "最新版本，{{when}}",
+    newer:
+      "新版本已就绪。本页面不会再保存任何内容，打开新版本后，已输入的内容会丢失。如果还需要，请先复制。",
+    openNewer: "打开新版本",
+    changed: "{{app}} 有了新版本。",
+    undo: "撤销",
     earlier: "这是较早的版本，显示的是今天的记录，不会更改任何内容。",
     restore: "恢复到这个版本",
     showNewest: "显示最新版本",
@@ -123,6 +128,7 @@ export const apps: Translated = {
     noBackend: "无",
   },
   problems: {
+    loadError: "无法加载应用中出现的问题。",
     title: "出过的问题",
     none: "这个版本没有出过问题。",
     error_other: "页面出错 {{count}} 次，最近一次：{{when}}",

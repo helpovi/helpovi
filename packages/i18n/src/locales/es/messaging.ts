@@ -75,6 +75,8 @@ export const messaging: Translated = {
     home: "Chat principal",
     homeNote: "Hermes envía aquí los resultados de las rutinas.",
     guide: "Guía de configuración de {{platform}}",
+    dropsAllMail:
+      "Aún no le llega ningún correo a {{name}}. No puede saber de quién es de verdad un correo hasta que haya visto algunos. Envíale al menos tres desde dos proveedores de correo distintos y presiona Revisar. Si este mensaje sigue, completa “{{setting}}” en Ajustes como explica la guía de configuración.",
     settings: "Ajustes",
     settingsNote:
       "Hermes los guarda solo para este Bot. Una clave guardada no se vuelve a mostrar.",
@@ -170,6 +172,8 @@ export const messaging: Translated = {
     paired: "Hay conexión. Las personas que permitas pueden escribir a {{name}}.",
     nobody:
       "Hay conexión, pero aún nadie tiene permiso para escribir. Permite a alguien más abajo.",
+    senders_unknown:
+      "Está conectado, pero aún no le llega ningún correo a {{name}}, porque no puede saber de quién es de verdad. Envíale algunos desde dos proveedores de correo distintos y vuelve a revisar.",
     connected: "Hay conexión.",
     off: "Está desactivado.",
     incomplete: "La configuración no está terminada.",
@@ -335,6 +339,36 @@ export const messaging: Translated = {
       "Si lo permites, {{person}} también hablará con {{name}}. Entonces las notas del Bot y su búsqueda en chats anteriores se desactivan para todo el mundo.",
     notKeptApart:
       "No se dio acceso a nadie. La computadora de {{name}} no confirmó los ajustes que protegen tus chats. Inténtalo de nuevo en un minuto.",
+  },
+  chats: {
+    title: "Conversaciones en otros lugares",
+    intro:
+      "Lo que la gente le escribe a {{name}} en apps de mensajería. Léelo aquí y responde en la app.",
+    empty: "Aún nadie le ha escrito a {{name}} en una app de mensajería.",
+    failed:
+      "No se pudieron cargar las conversaciones. Revisa que la computadora de {{name}} esté encendida e inténtalo de nuevo.",
+    search: "Buscar en estas conversaciones",
+    searchFailed:
+      "No se pudo buscar en las conversaciones. Revisa que la computadora de {{name}} esté encendida e inténtalo de nuevo.",
+    noMatch: "Ninguna conversación tiene estas palabras.",
+    older: "Mostrar conversaciones más antiguas",
+    group: "Un grupo en {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "{{count}} conversación privada en {{platform}}",
+    closed_many: "{{count}} de conversaciones privadas en {{platform}}",
+    closed_other: "{{count}} conversaciones privadas en {{platform}}",
+    closedWhy: "Quien escribe tiene una cuenta aquí, así que solo esa persona puede leerla.",
+    with: "{{platform}}, con {{name}}",
+    messages: "Mensajes",
+    readFailed:
+      "No se pudo cargar esta conversación. Revisa que la computadora de {{name}} esté encendida e inténtalo de nuevo.",
+    gone: "Ya no se guarda",
+    goneBody: "Esta conversación se eliminó en la computadora del Bot.",
+    refused: "No tienes permiso para leer esta conversación.",
+    answerThere: "Esta conversación sigue en {{platform}}. Responde ahí.",
+    onlyRead: "Esta conversación sigue en {{platform}}. Aquí solo puedes leerla.",
+    mine: "Aquí solo tú puedes leerla.",
+    open: "Abrir {{platform}}",
   },
   person: {
     telegram: "Alguien de Telegram ({{id}})",

@@ -2,7 +2,10 @@ import type { Translated } from "../../translation";
 
 export const common: Translated = {
   retry: "እንደገና ሞክር",
+  copyFailed: "መቅዳት አልተቻለም። ራስዎ መርጠው ይቅዱት።",
   loadFailed: "የዚህ ገጽ አንድ ክፍል አልተጫነም።",
+  refreshFailed: "ማደስ አልተቻለም። የሚያዩት ጊዜው ያለፈበት ሊሆን ይችላል።",
+  ownerOnly: "ይህን መክፈት የሚችሉት ባለቤቶች ብቻ ናቸው። ከፈለጉት አንዱን ይጠይቁ።",
   loading: "በመጫን ላይ…",
   refreshing: "ገጹን እንደገና በመጫን ላይ…",
   back: "ተመለስ",

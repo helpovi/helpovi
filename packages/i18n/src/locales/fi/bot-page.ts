@@ -18,6 +18,15 @@ export const botPage: Translated = {
       "Viestisi {{name}}-botille päivittäin tällä viikolla. Vilkkain päivä: {{day}}, {{count}}.",
     mostUsed: "Eniten käytetty",
   },
+  firstTime: {
+    line_one: "{{accepted}}/{{count}} työstä hyväksyttiin ensimmäisellä kerralla tässä kuussa",
+    line_other: "{{accepted}}/{{count}} työstä hyväksyttiin ensimmäisellä kerralla tässä kuussa",
+    unchecked_one: "Kukaan ei tarkistanut vielä {{count}} työtä, joten sitä ei lasketa.",
+    unchecked_other: "Kukaan ei tarkistanut vielä {{count}} työtä, joten niitä ei lasketa.",
+    returned: "Palautetut työt",
+    unseen_one: "Vielä {{count}} työ palautettiin, mutta et voi avata sitä.",
+    unseen_other: "Vielä {{count}} työtä palautettiin, mutta et voi avata niitä.",
+  },
   kinds: {
     web: "Verkko",
     browser: "Selain",
@@ -39,6 +48,37 @@ export const botPage: Translated = {
     title: "Ulkonäkö ja käytös",
     save: "Tallenna muutokset",
     discard: "Hylkää",
+  },
+  initiative: {
+    title: "Mitä se ottaa esiin",
+    advice: "Milloin se sanoo jotain oma-aloitteisesti",
+    inherit: "Kuten työtilassa ({{level}})",
+    askedHint: "Se ei lisää vinkkejä eikä seurantoja, ellei joku pyydä.",
+    mattersHint: "Se ottaa asian esiin kerran, kun se muuttaa lopputulosta.",
+    alwaysHint: "Se ottaa asian esiin aina, kun näkee paremman tavan.",
+    wishes: "Mitä ottaa esiin ja mitä jättää pois",
+    wishesHint: "{{name}} noudattaa sanojasi ennen yllä olevaa valintaa.",
+    examplesLabel: "Esimerkkirivejä",
+    examples: {
+      raise: "Ota esiin: tällä viikolla erääntyvät laskut ja vastausta odottavat asiakkaat",
+      leaveOut: "Jätä pois: alle 100 euron laskut",
+      often: "Kuinka usein: enintään kahdesti viikossa",
+      tone: "Sävy: yksi lyhyt lause, ei kehuja",
+    },
+    learned: "Mitä se on oppinut",
+    learnedHint:
+      "{{name}} kirjoitti tämän sen perusteella, miten arvioit sen kortteja. Voit korjata tai tyhjentää sen.",
+    learnedNone:
+      "Ei vielä mitään. {{name}} kirjoittaa tähän lyhyen yhteenvedon, kun muutamia sen kortteja on arvioitu.",
+    always:
+      "Mikään näistä ei pidä takanaan virheitä, vaaroja, erääntyviä päivämääriä tai kysymyksiä, jotka pysäyttävät työn. {{name}} kertoo ne aina.",
+    onlyMe: "Koskeeko jokin vain sinua?",
+    ownRules: "Kirjoita oma pelisääntö",
+    save: "Tallenna",
+    clear: "Tyhjennä",
+    cleared: "Tyhjennetty.",
+    failed: "Tätä ei voitu tallentaa. Yritä uudelleen.",
+    loadError: "Sitä, mitä se ottaa esiin, ei voitu ladata. Yritä uudelleen.",
   },
   manage: {
     title: "Hallinta",

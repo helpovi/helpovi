@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} haluaa muuttaa kansion tiedostoja",
     site: "{{name}} haluaa ottaa yhteyden osoitteeseen {{host}}",
     screen: "{{name}} haluaa käyttää tietokonettaan",
+    schedule: "{{name}} haluaa luoda rutiinin",
+    scheduleEdit: "{{name}} haluaa muuttaa rutiinia",
     reason: "Miksi se kysyy: {{reason}}",
     once: "Salli",
     session: "Salli tässä keskustelussa",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Lisää Botille yhteyden osoitteen perusteella",
+      },
+      mail: {
+        setUp: "Antaa Botille oman sähköpostiosoitteen",
       },
       memory: {
         addLinkedSpace: "Linkittää muistitilan toiselta tietokoneelta",
@@ -128,6 +133,35 @@ export const asks: Translated = {
       "Ne muuttavat sitä, miten Botit toimivat täällä. Pyydä omistajaa avaamaan tämä keskustelu.",
     failed: "Kaikkia asetuksia ei voitu tallentaa. Yritä uudelleen.",
   },
+  share: {
+    title: "Pitäisikö kaikkien täällä tietää tämä?",
+    titleTeam: "Pitäisikö tiimin tietää tämä? Vetäjä: {{name}}",
+    readers:
+      "Jos vastaat kyllä, jokainen Botti voi käyttää juuri tätä lausetta, ja kaikki täällä voivat lukea sen yhteisestä muistista nimelläsi.",
+    readersTeam:
+      "Jos vastaat kyllä, tiimin Botit voivat käyttää juuri tätä lausetta, ja jokainen, joka saa avata tiimin muistin, lukee sen nimelläsi. Vetäjä: {{name}}",
+    rest: "Mitään muuta tästä keskustelusta ei jaeta. Ilman vastausta tieto jää vain sinulle.",
+    replaces: "Korvaa tämän: ”{{text}}”.",
+    contradicts: "On ristiriidassa tämän kanssa: ”{{text}}”. Se pätee, kunnes omistaja päättää.",
+    yes: "Kyllä, jaa",
+    no: "Vain minä",
+    outcome: {
+      shared: "Jaettu",
+      waiting: "Odottaa omistajaa",
+      private: "Jäi vain sinulle",
+      refused: "Aiempi tieto pätee",
+      removed: "Ei enää jaettu",
+    },
+    outcomeLine: {
+      shared: "Muut Botit voivat käyttää tätä lausetta seuraavasta vastauksestaan alkaen.",
+      waiting:
+        "Tämä on ristiriidassa aiemmin jaetun tiedon kanssa. Aiempi pätee, kunnes omistaja päättää.",
+      private: "Kenellekään muulle ei kerrottu.",
+      refused: "Omistaja katsoi molemmat ja piti aiemman.",
+      removed: "Tieto peruttiin, joten muut Botit eivät käytä sitä.",
+    },
+    failed: "Vastaustasi ei tallennettu. Yritä uudelleen.",
+  },
   sudo: {
     title: "{{name}} tarvitsee tietokoneen salasanan",
     field: "Salasana",
@@ -179,6 +213,24 @@ export const asks: Translated = {
     forgot: "{{name}} kysyy ensi kerralla uudelleen.",
     failed: "Vastausta ei voitu perua. Yritä uudelleen.",
     gone: "Tätä vastausta ei voi enää perua.",
+  },
+  files: {
+    attach: "Lisää kuva tai tiedosto",
+    failed: "Tiedoston lähetys epäonnistui. Yritä uudelleen tai lähetä tekstisi ilman sitä.",
+    retry: "Yritä uudelleen: {{name}}",
+  },
+  settled: {
+    region: "Lähettämättä jääneet vastaukset",
+    title: "Asia ratkesi, kun vielä kirjoitit",
+    copy: "Kopioi",
+    copied: "Kopioitu",
+    send: "Lähetä keskusteluun: {{name}}",
+    message: "Asiasta ”{{title}}”, joka ratkesi, kun vielä kirjoitin vastaustani:\n\n{{text}}",
+    sent: "Lähetetty keskusteluun: {{name}}.",
+    sendFailed: "Ei mennyt perille: {{name}}. Kirjoittamasi teksti on yhä tässä.",
+    letGo: "Luovu vastauksesta",
+    gone: "Vastaus hylätty.",
+    undo: "Kumoa",
   },
   stopAsking: {
     action: "Lopeta kysyminen tässä keskustelussa",

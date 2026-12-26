@@ -1,8 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "迁移和移交",
-  intro: "将这个工作区迁移到另一个 Novogent，或移交给其他人。",
+  title: "迁移工作区",
+  intro: "把设置和 Bot 带到另一个 Novogent，或从别处导入。",
   settings: {
     title: "工作区设置",
     explain:
@@ -12,7 +12,7 @@ export const transfer: Translated = {
     exportFailed: "设置导出失败，请重试。",
     import: "导入设置",
     importing: "正在导入…",
-    ownerOnly: "只有所有者可以导入设置。",
+    ownerOnly: "只有所有者可以导出或导入工作区的设置和 Bot。",
     notSettings: "这不是 Novogent 设置文件。",
     tooLong: "文件中的授权范围太长，放不进 Bot 的指令。",
     unreachable: "暂时无法读取 Bot，因此没有导入任何内容。请稍后重试。",
@@ -41,18 +41,6 @@ export const transfer: Translated = {
     export: "导出",
     exportFailed: "{{name}} 导出失败，请重试。",
     import: "导入 Bot 文件",
-  },
-  owner: {
-    title: "所有者",
-    you: "你是这里的所有者：可以邀请成员、更改授权范围和预算，并回答 Bot 向所有者提出的问题。",
-    member: "所有者可以邀请成员、更改授权范围和预算，并回答 Bot 向所有者提出的问题。",
-    unknown: "暂时无法读取所有者。",
-    nobody: "请先邀请成员：只有拥有账号的人才能成为所有者。",
-    switch: "{{name}} 是所有者",
-    last: "至少要有一位所有者。",
-    made: "{{name}} 现在是所有者。",
-    removed: "{{name}} 现在是普通成员。",
-    failed: "更改失败，请重试。",
   },
   webhooks: {
     title: "需要更换密钥的 Webhook",

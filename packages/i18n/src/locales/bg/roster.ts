@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "Зареждане на ботовете…",
   unread: "нови съобщения",
+  markUnread: "Отбележи като непрочетено",
+  unreadFailed: "Не можа да се отбележи като непрочетено. Опитайте отново.",
+  markedUnread: "отбелязано като непрочетено",
   more: "Още за {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -29,6 +32,8 @@ export const roster: Translated = {
     helpers_other: "Работят {{count}} помощници…",
     empty: "Още няма съобщения",
     unreachable: "Няма връзка с този бот",
+    failed: "Последният отговор не беше довършен",
+    carriesOn: "Достигнат лимит, продължава в {{time}}",
   },
   doing: {
     web: "Търси в интернет…",
@@ -56,6 +61,10 @@ export const roster: Translated = {
     groupNamed: "Пише в групата „{{title}}“…",
     chat: "Разговаря в друго приложение…",
     chatOn: "Разговаря през {{app}}…",
+    topic: "Работи в тема…",
+    topicNamed: "Работи в темата „{{title}}“…",
+    topicWaits: "Чака ви в тема",
+    topicWaitsNamed: "Чака ви в темата „{{title}}“",
     waitingThere: "Чака отговор там",
   },
   app: {
@@ -108,6 +117,8 @@ export const roster: Translated = {
     failed: "Изборът ви не се запази. Опитайте отново.",
   },
   menu: {
+    pin: "Закачи",
+    unpin: "Откачи",
     home: "Отваряй в „Начало“",
     leaveHome: "Не отваряй в „Начало“",
     edit: "Редактирай",
@@ -131,6 +142,8 @@ export const roster: Translated = {
     giveWork: "Изберете бот отляво или опишете работата тук, а {{name}} ще я разпредели.",
     yours: "С какво да се заеме {{name}}?",
     writeHere: "Изберете друг бот отляво или пишете на {{name}} тук.",
+    giveWorkAlone: "Напишете работата тук и {{name}} ще я разпредели.",
+    writeAlone: "Пишете на {{name}} тук.",
     placeholder: "Задача или въпрос за {{name}}…",
     waiting: "Чакат ви",
     openForYou: "Отвори „За вас“",

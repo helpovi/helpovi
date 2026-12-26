@@ -1,0 +1,43 @@
+import type { Translated } from "../../translation";
+
+export const trash: Translated = {
+  title: "已删除",
+  intro: "Bot 和话题在这里保留 30 天，之后永久删除。",
+  restoreNote:
+    "Bot 会连同聊天、记忆、技能和原来能使用它的人一起回来。它的定时任务回来时处于暂停状态。已被其他 Bot 接手的工作仍归对方。",
+  empty: "最近 30 天没有删除任何内容。",
+  loadError: "无法读取已删除内容。",
+  bots: "Bot",
+  topics: "话题",
+  untitled: "未命名话题",
+  deletedOn: "删除日期：{{date}}",
+  deletedBy: "{{name}} 删除于 {{date}}",
+  goesOn: "永久删除日期：{{date}}",
+  with: "Bot：{{name}}",
+  botFirst: "请先恢复 {{name}}，之后才能在这里恢复话题。",
+  botFirstUnnamed: "请先恢复它的 Bot，之后才能在这里恢复话题。",
+  notYours: "只有发起话题的人可以恢复它。",
+  failed: {
+    unreachable: "无法永久删除：它所在的电脑没有响应。服务器会重试。",
+    busy: "无法永久删除：有 Bot 正在其中工作。服务器会重试。",
+    refused: "无法永久删除，服务器会重试。",
+  },
+  restore: "恢复",
+  restoreNamed: "恢复 {{name}}",
+  undo: "撤销",
+  botRestored: "{{name}} 回来了，它的定时任务处于暂停状态。",
+  topicRestored: "{{name}} 回来了。",
+  restoreFailed: "无法恢复 {{name}}。它仍在“设置 > 已删除”中。",
+  purge: "立即删除",
+  options: "{{name}} 的选项",
+  confirm: {
+    title: "永久删除 {{name}}？",
+    bot: "它的聊天、记忆、技能、设置和会议纪要现在就会对所有人删除，无法找回。",
+    topic: "其中的消息现在就会对所有能查看的人删除，无法找回。Bot 从中学到的内容仍保留在记忆里。",
+    cancel: "保留",
+    confirm: "永久删除",
+  },
+  purged: "{{name}} 已永久删除。",
+  purgeLater: "{{name}} 暂时无法永久删除，服务器会重试。",
+  purgeFailed: "无法永久删除 {{name}}，请重试。",
+};

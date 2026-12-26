@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} chce změnit soubory ve složce",
     site: "{{name}} se chce připojit k adrese {{host}}",
     screen: "{{name}} chce používat svůj počítač",
+    schedule: "{{name}} chce nastavit rutinu",
+    scheduleEdit: "{{name}} chce změnit rutinu",
     reason: "Proč se ptá: {{reason}}",
     once: "Povolit",
     session: "Povolit pro tento chat",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Přidá Botovi propojení podle adresy",
+      },
+      mail: {
+        setUp: "Dá Botovi vlastní e-mailovou adresu",
       },
       memory: {
         addLinkedSpace: "Propojí prostor paměti z jiného počítače",
@@ -126,6 +131,34 @@ export const asks: Translated = {
     forbiddenLine: "Ovlivňuje, jak tu Boti pracují. Požádejte vlastníka, ať otevře tento chat.",
     failed: "Některá nastavení se nepodařilo uložit. Zkuste to znovu.",
   },
+  share: {
+    title: "Mají to tady vědět všichni?",
+    titleTeam: "Má to vědět tým, který vede {{name}}?",
+    readers:
+      "Když souhlasíte, každý Bot může používat přesně tuto větu a všichni tady si ji mohou přečíst ve sdílené paměti s vaším jménem.",
+    readersTeam:
+      "Když souhlasíte, Boti z týmu, který vede {{name}}, mohou používat přesně tuto větu a kdo smí otevřít paměť toho týmu, přečte si ji s vaším jménem.",
+    rest: "Nic dalšího z tohoto chatu se s ní nesdílí. Bez odpovědi zůstane jen vaše.",
+    replaces: "Nahradí „{{text}}“.",
+    contradicts: "Odporuje větě „{{text}}“. Ta platí, dokud nevybere vlastník.",
+    yes: "Ano, sdílet",
+    no: "Jen já",
+    outcome: {
+      shared: "Sdíleno",
+      waiting: "Čeká na vlastníka",
+      private: "Zůstane jen pro vás",
+      refused: "Zůstává dřívější informace",
+      removed: "Už se nesdílí",
+    },
+    outcomeLine: {
+      shared: "Ostatní Boti mohou tuto větu používat od další odpovědi.",
+      waiting: "Odporuje něčemu, co se sdílelo dřív. To platí, dokud nevybere vlastník.",
+      private: "Nikdo další se to nedozvěděl.",
+      refused: "Vlastník porovnal obojí a ponechal to, co platilo dřív.",
+      removed: "Bylo to vzato zpět, takže to ostatní Boti nepoužívají.",
+    },
+    failed: "Vaši odpověď se nepodařilo uložit. Zkuste to znovu.",
+  },
   sudo: {
     title: "{{name}} potřebuje heslo počítače",
     field: "Heslo",
@@ -177,6 +210,24 @@ export const asks: Translated = {
     forgot: "{{name}} se příště zeptá znovu.",
     failed: "Odpověď se nepodařilo vzít zpět. Zkuste to znovu.",
     gone: "Tuto odpověď už nejde vzít zpět.",
+  },
+  files: {
+    attach: "Přidat obrázek nebo soubor",
+    failed: "Soubor se nenahrál. Zkuste to znovu, nebo pošlete jen text.",
+    retry: "Zkusit znovu soubor {{name}}",
+  },
+  settled: {
+    region: "Neodeslané odpovědi",
+    title: "Během psaní se to vyřešilo",
+    copy: "Kopírovat",
+    copied: "Zkopírováno",
+    send: "Poslat do chatu Bota {{name}}",
+    message: "K věci „{{title}}“, která se vyřešila během psaní mé odpovědi:\n\n{{text}}",
+    sent: "Odesláno: {{name}}.",
+    sendFailed: "Zpráva nedorazila k Botovi {{name}}. Váš text tu pořád je.",
+    letGo: "Zahodit tuto odpověď",
+    gone: "Odpověď zahozena.",
+    undo: "Vrátit zpět",
   },
   stopAsking: {
     action: "V tomto chatu už se neptat",

@@ -2,6 +2,20 @@
   "title": "Penjualan",
   "promise": "Menindaklanjuti setiap prospek",
   "purpose": "Prospek, penawaran harga, dan tindak lanjut",
+  "starters": {
+    "followup": {
+      "label": "Siapa yang perlu ditindaklanjuti?",
+      "message": "Daftar prospek yang tidak dikirimi pesan selama seminggu atau lebih, dan susun draf pesan singkat untuk masing-masing. Jangan kirim apa pun."
+    },
+    "offer": {
+      "label": "Tulis penawaran",
+      "message": "Tulis penawaran dari yang saya sampaikan. Klien, kebutuhannya, dan harga kami:"
+    },
+    "meeting": {
+      "label": "Siapkan rapat penjualan",
+      "message": "Siapkan saya untuk rapat penjualan: siapa mereka, apa yang kemungkinan mereka butuhkan, lima pertanyaan untuk diajukan, dan keberatan yang mungkin muncul. Saya akan bertemu:"
+    }
+  },
   "keeps": {
     "leads": "Prospek dan langkah berikutnya untuk masing-masing, di records/leads",
     "offers": "Penawaran harga dan tindak lanjut, sampai prospek jadi membeli atau batal"

@@ -72,6 +72,8 @@ export const messaging: Translated = {
     home: "Babbar hira",
     homeNote: "Nan Hermes ke aika sakamakon ayyukan kullum.",
     guide: "Jagorar kafa {{platform}}",
+    dropsAllMail:
+      "Babu imel da ke isa ga {{name}} tukuna. Ba zai iya gane ainihin wanda ya aiko imel ba sai ya ga kaɗan. Ku aika masa aƙalla imel uku daga sabis na imel biyu mabambanta, sannan ku danna Duba. Idan wannan saƙon bai tafi ba, ku cika “{{setting}}” a Saituna kamar yadda jagorar kafawa ta bayyana.",
     settings: "Saituna",
     settingsNote:
       "Hermes na ajiye waɗannan ga wannan Bot kaɗai. Ba a sake nuna mabuɗin da aka ajiye.",
@@ -165,6 +167,8 @@ export const messaging: Translated = {
     listed: "An haɗa. Mutanen da aka kafa dominsu ne kaɗai za su iya rubuta wa {{name}}.",
     paired: "An haɗa. Mutanen da kuka ba izini za su iya rubuta wa {{name}}.",
     nobody: "An haɗa, amma babu mai damar rubutawa tukuna. Ku ba wani izini a ƙasa.",
+    senders_unknown:
+      "An haɗa, amma babu imel da ke isa ga {{name}} tukuna, saboda ba zai iya gane ainihin wanda ya aiko imel ba. Ku aika masa kaɗan daga sabis na imel biyu mabambanta, sannan ku sake dubawa.",
     connected: "An haɗa.",
     off: "A kashe yake.",
     incomplete: "Ba a gama kafawa ba.",
@@ -324,6 +328,35 @@ export const messaging: Translated = {
       "Idan kun ba da izini, {{person}} ma na iya magana da {{name}}. Daga nan za a kashe bayanan kula na Bot ɗin da bincikensa a tsofaffin hirarraki, ga kowa.",
     notKeptApart:
       "Ba a ba kowa izini ba. Kwamfutar da {{name}} ke aiki a kanta ba ta tabbatar da saitunan da ke kare hirarrakinku ba. Ku sake gwadawa nan da minti ɗaya.",
+  },
+  chats: {
+    title: "Tattaunawa a wasu wurare",
+    intro:
+      "Abin da mutane ke rubuta wa {{name}} a manhajojin saƙo. Ku karanta a nan, ku amsa a manhajar.",
+    empty: "Babu wanda ya rubuta wa {{name}} a manhajar saƙo tukuna.",
+    failed:
+      "An kasa loda tattaunawar. Ku tabbatar kwamfutar {{name}} na kunne, sannan ku sake gwadawa.",
+    search: "Bincika waɗannan tattaunawar",
+    searchFailed:
+      "An kasa bincika tattaunawar. Ku tabbatar kwamfutar {{name}} na kunne, sannan ku sake gwadawa.",
+    noMatch: "Babu tattaunawar da ke da waɗannan kalmomin.",
+    older: "Nuna tsofaffin tattaunawa",
+    group: "Rukuni a {{platform}}",
+    botSaid: "{{name}}: {{text}}",
+    closed_one: "Tattaunawar sirri {{count}} a {{platform}}",
+    closed_other: "Tattaunawar sirri {{count}} a {{platform}}",
+    closedWhy: "Mai rubutun na da asusu a nan, don haka shi kaɗai zai iya karanta ta.",
+    with: "{{platform}}, tare da {{name}}",
+    messages: "Saƙonni",
+    readFailed:
+      "An kasa loda wannan tattaunawar. Ku tabbatar kwamfutar {{name}} na kunne, sannan ku sake gwadawa.",
+    gone: "Ba a riƙe ta yanzu",
+    goneBody: "An goge wannan tattaunawar a kwamfutar Bot.",
+    refused: "Ba ku da izinin karanta wannan tattaunawar.",
+    answerThere: "Wannan tattaunawar na gudana a {{platform}}. Ku amsa a can.",
+    onlyRead: "Wannan tattaunawar na gudana a {{platform}}. Karanta ta kawai za ku iya yi a nan.",
+    mine: "Ku kaɗai kuke iya karanta ta a nan.",
+    open: "Buɗe {{platform}}",
   },
   person: {
     telegram: "Mai Telegram {{id}}",

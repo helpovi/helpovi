@@ -2,6 +2,20 @@
   "title": "Finanzen",
   "promise": "Weiß, was wann fällig ist",
   "purpose": "Rechnungen, Zahlungen und Kontostand",
+  "starters": {
+    "owed": {
+      "label": "Wer schuldet uns Geld?",
+      "message": "Liste jede Rechnung auf, auf deren Zahlung wir noch warten: Kunde, Betrag, Fälligkeitsdatum und wie viele Tage sie überfällig ist. Nenn mir dann die drei, denen wir zuerst nachgehen sollten."
+    },
+    "invoice": {
+      "label": "Rechnung entwerfen",
+      "message": "Entwirf eine Rechnung aus dem, was ich dir sage. Kunde, Arbeit und Betrag:"
+    },
+    "cash": {
+      "label": "Geld der nächsten 30 Tage prüfen",
+      "message": "Zeig, was in den nächsten 30 Tagen reinkommt und rausgeht, nenn die Wochen, die eng aussehen, und sag, was du dagegen tun würdest."
+    }
+  },
   "keeps": {
     "invoices": "Ausgangsrechnungen und was Kunden noch schulden, in records/invoices",
     "bills": "Eingangsrechnungen und ihre Fälligkeit, in records/bills",

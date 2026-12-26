@@ -82,6 +82,28 @@ export const passwords: Translated = {
     not_found: "Se on jo poistettu.",
     failed: "Tallentaminen ei onnistunut. Yritä uudelleen.",
   },
+  signIns: {
+    title: "Kirjautuneena",
+    note: "Verkkosivustot, joille {{name}} on kirjautunut selaimessaan. Uloskirjautuminen täältä ei päätä kirjautumisia muualla, ja tili säilyy. Päätä nekin sivuston omista asetuksista.",
+    empty:
+      "Ei vielä sivustoja. Sivusto näkyy tässä, kun {{name}} kirjautuu sille tallennetuilla tiedoilla tai kun sinä kirjaudut puolestaan sen tietokoneella.",
+    loadError: "Sitä, mihin Botti on kirjautunut, ei voitu lukea.",
+    by: {
+      login: "Alkaen {{day}}, tallennetuilla kirjautumistiedoilla",
+      person: "Alkaen {{day}}, ihmisen kirjaamana sen tietokoneella",
+    },
+    waiting: "Ei vielä kirjauduttu ulos. Se tehdään ennen kuin Botti seuraavan kerran avaa sivun.",
+    signOut: "Kirjaudu ulos",
+    signOutOf: "Kirjaudu ulos: {{site}}",
+    ask: "Uloskirjautumista ei voi kumota. Botin täytyy kirjautua uudelleen käyttääkseen tätä sivustoa.",
+    along: "Samalla päättyy kirjautuminen: {{sites}}.",
+    alongMore_one: "Samalla päättyy kirjautuminen: {{sites}} ja {{count}} muu.",
+    alongMore_other: "Samalla päättyy kirjautuminen: {{sites}} ja {{count}} muuta.",
+    ended: "Kirjauduttu ulos: {{site}}.",
+    willEnd:
+      "Ei vielä kirjauduttu ulos: {{site}}. Se tehdään ennen kuin Botti seuraavan kerran avaa sivun.",
+    failed: "Uloskirjautuminen ei onnistunut. Yritä uudelleen.",
+  },
   keys: {
     title: "Avaimet",
     note: "Täällä ovat avaimet, jotka {{name}} on saanut yhteyksiltä ja palveluilta, sekä avaimet, jotka lisäät itse sen komentoja varten. Novogent ei koskaan näytä avaimen arvoa.",

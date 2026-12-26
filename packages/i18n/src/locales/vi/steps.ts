@@ -76,6 +76,11 @@ export const steps: Translated = {
     done: "Đã tra cách làm",
     failed: "Không tra được cách làm",
   },
+  skill: {
+    running: "Đang ghi lại cách làm",
+    done: "Đã ghi lại cách làm",
+    failed: "Không ghi lại được cách làm",
+  },
   code: {
     running: "Đang chạy mã",
     done: "Đã chạy mã",
@@ -146,10 +151,60 @@ export const steps: Translated = {
     done: "Đã đề xuất cài đặt",
     failed: "Không đề xuất được cài đặt",
   },
+  share: {
+    running: "Đang hỏi người khác có được biết không",
+    done: "Đã hỏi người khác có được biết không",
+    failed: "Không hỏi được người khác có được biết không",
+  },
   checkReply: {
     running: "Đang kiểm tra cách hiển thị câu trả lời",
     done: "Đã kiểm tra cách hiển thị câu trả lời",
     failed: "Không kiểm tra được cách hiển thị câu trả lời",
+  },
+  workspace: {
+    running: "Đang làm trong không gian làm việc",
+    done: "Đã làm trong không gian làm việc",
+    failed: "Không làm được trong không gian làm việc",
+  },
+  newBot: {
+    running: "Đang thiết lập Bot",
+    done: "Đã thiết lập Bot",
+    failed: "Không thiết lập được Bot",
+  },
+  decision: {
+    running: "Đang ghi quyết định",
+    done: "Đã ghi quyết định",
+    failed: "Không ghi được quyết định",
+  },
+  bring: {
+    running: "Đang đưa đến cho bạn",
+    done: "Đã đưa đến cho bạn",
+    failed: "Không đưa đến cho bạn được",
+  },
+  precedent: {
+    running: "Đang xem các quyết định trước",
+    done: "Đã xem các quyết định trước",
+    failed: "Không xem được các quyết định trước",
+  },
+  goal: {
+    running: "Đang cập nhật mục tiêu",
+    done: "Đã cập nhật mục tiêu",
+    failed: "Không cập nhật được mục tiêu",
+  },
+  report: {
+    running: "Đang đăng báo cáo",
+    done: "Đã đăng báo cáo",
+    failed: "Không đăng được báo cáo",
+  },
+  react: {
+    running: "Đang bày tỏ cảm xúc với tin nhắn",
+    done: "Đã bày tỏ cảm xúc với tin nhắn",
+    failed: "Không bày tỏ cảm xúc được",
+  },
+  video: {
+    running: "Đang làm video",
+    done: "Đã làm video",
+    failed: "Không làm được video",
   },
   other: {
     running: "Đang làm việc",

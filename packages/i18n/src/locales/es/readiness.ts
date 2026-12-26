@@ -15,7 +15,7 @@ export const readiness: Translated = {
   todo_other: "{{count}} por hacer",
   onboarding: {
     title: "Configuración con {{main}}",
-    footer: "{{main}} te plantea un paso a la vez, a medida que avanza el trabajo.",
+    footer: "{{main}} presenta cada paso cuando hace falta, mientras trabajan juntos.",
     steps: {
       preferences: "Cómo trabajan los Bots para ti",
       firstWork: "Un primer trabajo de verdad",
@@ -30,7 +30,7 @@ export const readiness: Translated = {
     continue: "Continuar en el chat",
     start: "Empezar la configuración en el chat",
     again: "Volver a empezar la configuración",
-    startLine: "{{main}} te sugiere ajustes a tu medida y luego avanza paso a paso.",
+    startLine: "{{main}} empieza con un trabajo para ti y presenta el resto cuando hace falta.",
     draft: "Sigamos con la configuración de Novogent.",
     failed: "La configuración no cambió. Inténtalo de nuevo.",
   },
@@ -81,6 +81,7 @@ export const readiness: Translated = {
     toolsWaiting_many: "Falta configurar {{count}} de herramientas activadas.",
     toolsWaiting_other: "Falta configurar {{count}} herramientas activadas.",
     memoryOn: "Activada para todos los Bots.",
+    memorySilent: "Está activada, pero no responde. Los Bots siguen sin ella.",
     memoryHere: "Desactivada. Este servidor puede ejecutarla en Docker.",
     memoryDocker:
       "Desactivada. Docker no está en marcha aquí, así que se conecta a un servicio de memoria externo.",
@@ -97,6 +98,8 @@ export const readiness: Translated = {
     backupsNotYet: "Activadas. Aún no se ha hecho ninguna.",
     backupsFailed: "La última copia de seguridad falló.",
     backupsOnlyHere: "Todas las copias se quedan en esta computadora.",
+    backupsSameVolume:
+      "Todas las copias están en el propio volumen del contenedor y se pierden con él.",
     backupsCopyFailed: "No se pudo guardar la última copia fuera de esta computadora.",
     backupsUnavailable: "Este servidor no guarda copias de seguridad.",
     phoneReady_one: "Un propietario las recibe en {{count}} dispositivo.",
@@ -108,6 +111,8 @@ export const readiness: Translated = {
     hermesCurrent: "Al día.",
     hermesUpdate: "Hay una versión más reciente.",
     hermesUpdating: "Se está actualizando.",
+    hermesOutlived:
+      "Se actualizó, pero la versión anterior sigue en marcha. Se reinicia cuando ningún Bot esté trabajando.",
     hermesUpdateElsewhere:
       "Hay una versión más reciente; se actualiza desde el sistema que ejecuta Hermes.",
     hermesUntested: "Al día para este Novogent. Hay una versión más reciente, pero aún sin probar.",

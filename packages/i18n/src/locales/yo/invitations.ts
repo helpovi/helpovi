@@ -2,13 +2,12 @@ import type { Translated } from "../../translation";
 
 export const invitations: Translated = {
   open: "Pe èèyàn wá",
-  title: "Ìwé ìpè",
   intro: "Líǹkì ìwé ìpè kan wà fún ẹnì kan láti ṣẹ̀dá àkáǹtì. Ẹ̀ẹ̀kan péré ni líǹkì kọ̀ọ̀kan ń ṣiṣẹ́.",
   label: "Ta ló wà fún?",
   labelHint: "Kò pọndandan. Ìwọ nìkan ló ń rí i.",
   bots: "Bot fún ẹni yìí",
   botsHint:
-    "Àwọn Bot tí o bá ṣí fún un níbí nìkan ló máa rí. O lè yí èyí padà tó bá yá ní Àtẹ ikọ̀.",
+    "Àwọn Bot tí o bá ṣí fún un níbí nìkan ló máa rí. Ẹnì kọ̀ọ̀kan ní ìtàkùrọ̀sọ tirẹ̀, kò sì ní rí ti ẹlòmíràn. Pẹ̀lú “Ìtàkùrọ̀sọ àjọpín”, ó tún máa ka àkòrí Bot tó ṣí sílẹ̀ fún gbogbo èèyàn, láti àtẹ̀jíṣẹ́ àkọ́kọ́. O lè yí èyí padà tó bá yá ní Àtẹ ikọ̀.",
   newPerson: "Ẹni tuntun náà",
   first: "Èyí tó máa kọ́kọ́ ṣí",
   theyChoose: "Kí òun fúnra rẹ̀ yàn",
@@ -32,5 +31,4 @@ export const invitations: Translated = {
   expired: "Àkókò rẹ̀ ti kọjá",
   revoked: "O ti fagi lé e",
   revoke: "Fagilé",
-  forbidden: "Ẹni tó ṣètò Novogent nìkan ló lè pe èèyàn wá.",
 };

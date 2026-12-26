@@ -57,6 +57,10 @@ export const apps: Translated = {
     title: "ስሪቶች",
     pick: "የ{{app}} ስሪቶች",
     newest: "የቅርቡ፣ {{when}}",
+    newer: "አዲስ ስሪት ዝግጁ ነው። ይህ ገጽ ከእንግዲህ ምንም አያስቀምጥም፤ አዲሱ ሲከፈት የጻፉት ይጠፋል። ከፈለጉት መጀመሪያ ይቅዱት።",
+    openNewer: "አዲሱን ስሪት ክፈት",
+    changed: "{{app}} አዲስ ስሪት አለው።",
+    undo: "ቀልብስ",
     earlier: "ይህ የቀደመ ስሪት ነው። የዛሬዎቹን መዝገቦች ያሳያል፤ ምንም አይቀይርም።",
     restore: "ወደዚህ ስሪት ተመለስ",
     showNewest: "የቅርቡን አሳይ",
@@ -131,6 +135,7 @@ export const apps: Translated = {
     noBackend: "የለም",
   },
   problems: {
+    loadError: "በመተግበሪያው ውስጥ የተፈጠሩትን ችግሮች መጫን አልተቻለም።",
     title: "ያጋጠሙ ችግሮች",
     none: "በዚህ ስሪት ምንም ችግር አላጋጠመም።",
     error_one: "ገጹ {{count}} ጊዜ ስህተት አጋጥሞታል፦ {{when}}",

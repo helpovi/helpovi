@@ -42,6 +42,20 @@
     },
     "seo": {
       "purpose": "SEO",
+      "starters": {
+        "audit": {
+          "label": "Skontrolovať stránku pre vyhľadávanie",
+          "message": "Skontroluj túto stránku tak, ako ju vidí vyhľadávač a čitateľ, a vypíš päť zmien, ktoré pomôžu najviac, od najdôležitejšej. Adresa:"
+        },
+        "words": {
+          "label": "Zistiť, čo ľudia hľadajú",
+          "message": "Zisti, čo ľudia hľadajú okolo tejto témy, zoskup to podľa toho, čo chcú, a povedz, ktoré stránky by sme mali napísať najprv:"
+        },
+        "changes": {
+          "label": "Čo sa tento mesiac pohlo?",
+          "message": "Ukáž, ktoré stránky tento mesiac získali a stratili návštevy z vyhľadávania, prečo si to myslíš a čo s každou urobiť."
+        }
+      },
       "when": "Keď za SEO platia traja klienti",
       "keeps": {
         "rankings": "Pozície vo vyhľadávaní, technické SEO a presmerovania všetkých klientov"
@@ -50,6 +64,20 @@
     },
     "content": {
       "purpose": "Články, stránky a e-maily",
+      "starters": {
+        "article": {
+          "label": "Napísať koncept článku",
+          "message": "Napíš pre tohto klienta koncept článku. Téma, kto ho číta a čo má po prečítaní urobiť:"
+        },
+        "email": {
+          "label": "Napísať newsletter",
+          "message": "Napíš z týchto noviniek newsletter a navrhni tri predmety na výber:"
+        },
+        "calendar": {
+          "label": "Naplánovať mesiac obsahu",
+          "message": "Naplánuj tomuto klientovi obsah na mesiac: čo vyjde, kedy, kde a prečo. Klient a čo chce dosiahnuť:"
+        }
+      },
       "when": "Keď klientom sľúbite viac ako desať textov mesačne",
       "keeps": {
         "calendar": "Zadania, koncepty a obsahový kalendár"
@@ -58,6 +86,20 @@
     },
     "ads": {
       "purpose": "Reklamné kampane",
+      "starters": {
+        "campaign": {
+          "label": "Naplánovať reklamnú kampaň",
+          "message": "Naplánuj reklamnú kampaň s publikom, rozdelením rozpočtu a číslom, ktoré ukáže, že funguje. Klient, ponuka a rozpočet:"
+        },
+        "texts": {
+          "label": "Napísať reklamné texty",
+          "message": "Napíš k tejto ponuke päť reklamných textov, každý s iným dôvodom kliknúť, a dodrž limity platformy. Ponuka a platforma:"
+        },
+        "spend": {
+          "label": "Kde sa míňajú peniaze nazmar?",
+          "message": "Prejdi bežiace kampane, ukáž, kde peniaze nič neprinášajú, a povedz, čo by si zastavil alebo presunul. Zatiaľ nič nemeň."
+        }
+      },
       "when": "Keď bežia viac ako tri reklamné účty alebo výdavky na reklamu prekročia 10 000 USD mesačne",
       "keeps": {
         "campaigns": "Reklamné kampane: rozpočty, výdavky a návratnosť"
@@ -66,6 +108,20 @@
     },
     "social": {
       "purpose": "Sociálne siete",
+      "starters": {
+        "week": {
+          "label": "Naplánovať týždeň príspevkov",
+          "message": "Naplánuj tomuto klientovi príspevky na týždeň, s textom, tým, čo je na obrázku, a najlepším časom pre každý. Klient a čo je nové:"
+        },
+        "reply": {
+          "label": "Odpovedať na komentár",
+          "message": "Napíš na tento komentár dve odpovede, jednu krátku a jednu srdečnejšiu, hlasom klienta. Klient a komentár:"
+        },
+        "best": {
+          "label": "Ktoré príspevky sa vydarili?",
+          "message": "Pozri na príspevky za posledný mesiac: ktoré dopadli najlepšie, čo majú spoločné a čo skúsiť nabudúce."
+        }
+      },
       "when": "Keď aspoň dvom klientom vychádzajú príspevky každý deň",
       "keeps": {
         "posts": "Príspevky na sociálnych sieťach, ich schvaľovanie a odpovede komunite"
@@ -74,6 +130,20 @@
     },
     "design": {
       "purpose": "Obrazovky a dizajnové systémy",
+      "starters": {
+        "screen": {
+          "label": "Navrhnúť obrazovku",
+          "message": "Navrhni túto obrazovku. Najprv sa opýtaj, čo potrebuješ vedieť, potom ukáž prvú verziu. Kto ju používa a čo potrebuje urobiť:"
+        },
+        "review": {
+          "label": "Posúdiť dizajn",
+          "message": "Posúď dizajn, ktorý prikladám: čomu by nový človek nerozumel, čo sa ťažko používa a čo zmeniť ako prvé."
+        },
+        "system": {
+          "label": "Začať dizajnový systém",
+          "message": "Priprav pre tohto klienta základ dizajnového systému: farby, písmo, medzery a prvé ovládacie prvky. Značka a na čo je:"
+        }
+      },
       "when": "Keď každý nový projekt pred začiatkom čaká na dizajn",
       "keeps": {
         "screens": "Obrazovky, dizajnové systémy a schvaľovanie dizajnu"
@@ -89,6 +159,20 @@
     },
     "qa": {
       "purpose": "Testovanie",
+      "starters": {
+        "test": {
+          "label": "Otestovať stránku alebo aplikáciu",
+          "message": "Otestuj to ako človek, na telefóne aj na počítači. Vypíš, čo nefunguje, s krokmi, ako to vidieť, od najhoršieho. Adresa:"
+        },
+        "plan": {
+          "label": "Napísať plán testov",
+          "message": "Napíš krátky plán testov pre túto zmenu: čo sa môže pokaziť, ako overiť každú časť a čo môžeme vynechať. Zmena:"
+        },
+        "ready": {
+          "label": "Môže to ísť von?",
+          "message": "Prejdi otvorené chyby a posledné testy tohto projektu a povedz, či môže ísť von, a ak nie, čo mu bráni. Projekt:"
+        }
+      },
       "when": "Keď každý týždeň niečo vydávate alebo keď klient dvakrát za mesiac nájde chybu, ktorá nám unikla",
       "keeps": {
         "tests": "Testy, kontroly pred vydaním a hlásenia chýb"

@@ -6,6 +6,25 @@ export const models: Translated = {
   routineDescription:
     "Model, z którego korzysta ta rutyna. Dopóki go nie wybierzesz, używa tego samego co {{name}}.",
   botsOwn: "Ten sam, którego używa {{name}}",
+  follow: {
+    same: "Taki sam jak {{name}} ({{model}})",
+    workspace: "obszar roboczy",
+    itsTeam: "jego zespół",
+    line: "Używa tego samego modelu co {{name}}",
+    own: "Ma własny model",
+  },
+  team: {
+    title: "Model zespołu",
+    hint: "Używają go Boty zespołu bez własnego modelu.",
+    unread: "Nie udało się odczytać modelu",
+    saved: "Zespół {{name}} będzie używać modelu {{model}}.",
+    savedInherit: "Zespół {{name}} znów przejmuje model po zespole wyżej.",
+    kept_one: "{{names}} nie może używać tego modelu i zostaje przy własnym.",
+    kept_few: "{{names}} nie mogą używać tego modelu i zostają przy własnym.",
+    kept_many: "{{names}} nie mogą używać tego modelu i zostają przy własnym.",
+    kept_other: "{{names}} nie mogą używać tego modelu i zostają przy własnym.",
+    nobody: "Żaden Bot tego zespołu nie może używać tego modelu.",
+  },
   search: "Szukaj modeli",
   pinned: "Przypięte",
   pin: "Przypnij model {{model}}",
@@ -57,5 +76,11 @@ export const models: Translated = {
     note: "Gdy pomocnicy mają własny model, a on nie może odpowiedzieć, nie przełączają się na model zapasowy.",
     saved: "Nowi pomocnicy będą używać modelu {{model}}",
     savedOwn: "Nowi pomocnicy będą używać modelu Bota",
+    carryOn: "Same kontynuują",
+    carryOnHint:
+      "Pomocnik przerwany przez limit zużycia lub ponowne uruchomienie kontynuuje od miejsca, w którym stanął, najwyżej dwa razy i w ciągu sześciu godzin. Zużywa to więcej budżetu Bota, gdy nikt nie patrzy. Pomocnik zatrzymany przez ciebie pozostaje zatrzymany.",
+    needsBudget:
+      "Pomocnicy Bota {{name}} mogą sami kontynuować, gdy budżet ogranicza jego wydatki.",
+    setBudget: "Najpierw ustaw budżet",
   },
 };

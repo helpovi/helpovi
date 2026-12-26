@@ -2,6 +2,20 @@
   "title": "Uendeshaji",
   "promise": "Huhakikisha bidhaa na maagizo hayakwami",
   "purpose": "Bidhaa zilizopo, maagizo na wasambazaji",
+  "starters": {
+    "low": {
+      "label": "Nini kinakaribia kuisha?",
+      "message": "Orodhesha kinachokaribia kuisha, kila kimoja kitatosha siku ngapi kwa kasi kinachouzwa, na kipi kiagizwe kwanza."
+    },
+    "orders": {
+      "label": "Maagizo yapi yamechelewa?",
+      "message": "Orodhesha maagizo yaliyo wazi ambayo yamechelewa au yanakaribia kuchelewa, kwa nini, na kila mteja aambiwe nini."
+    },
+    "supplier": {
+      "label": "Linganisha wasambazaji",
+      "message": "Linganisha wasambazaji hawa kwa bei, muda wa kufikisha na masharti, useme ungeagiza kutoka kwa yupi:"
+    }
+  },
   "keeps": {
     "stock": "Idadi ya bidhaa na viwango vya kuagiza tena, kwenye records/products",
     "orders": "Maagizo tangu yanapowekwa hadi yanapofika, kwenye records/orders",

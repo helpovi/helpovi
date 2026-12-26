@@ -1,9 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Flytta och lämna över",
-  intro:
-    "Flytta arbetsytan till en annan Novogent-installation eller lämna över den till någon annan.",
+  title: "Flytta arbetsytan",
+  intro: "Ta med inställningarna och Botarna till ett annat Novogent, eller hämta in dem från ett.",
   settings: {
     title: "Arbetsytans inställningar",
     explain:
@@ -13,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Det gick inte att exportera inställningarna. Försök igen.",
     import: "Importera inställningar",
     importing: "Importerar…",
-    ownerOnly: "Bara ägaren kan importera inställningar.",
+    ownerOnly:
+      "Bara en ägare kan ta ut inställningarna och Botarna ur arbetsytan eller hämta in dem.",
     notSettings: "Filen är ingen inställningsfil från Novogent.",
     tooLong: "Policyn i filen är för lång för att få plats i Botarnas instruktioner.",
     unreachable:
@@ -48,19 +48,6 @@ export const transfer: Translated = {
     export: "Exportera",
     exportFailed: "Det gick inte att exportera {{name}}. Försök igen.",
     import: "Importera en Bot från fil",
-  },
-  owner: {
-    title: "Ägare",
-    you: "Du är en av ägarna till installationen: du bjuder in personer, ändrar policyn och budgetarna och svarar när Botarna frågar ägarna.",
-    member:
-      "Ägarna bjuder in personer, ändrar policyn och budgetarna och svarar när Botarna frågar ägarna.",
-    unknown: "Det går inte att läsa ägarna just nu.",
-    nobody: "Bjud in någon först: bara den som har ett konto kan bli ägare.",
-    switch: "{{name}} är ägare",
-    last: "Installationen måste ha en ägare.",
-    made: "{{name}} är nu ägare.",
-    removed: "{{name}} är nu medlem.",
-    failed: "Det gick inte att ändra. Försök igen.",
   },
   webhooks: {
     title: "Webhookar att förnya",

@@ -2,6 +2,20 @@
   "title": "Mai tsara aiki",
   "promise": "Yana mayar da mako mai cike da aiki zuwa tsari",
   "purpose": "Tsare-tsare, jadawali da abubuwan yi",
+  "starters": {
+    "week": {
+      "label": "Tsara makona",
+      "message": "Tsara mini makona daga abin da zan gaya maka, da lokaci ga kowane abu da wuri don abin da zai taso. Abin da zan yi, da lokacin da za a gama shi:"
+    },
+    "steps": {
+      "label": "Raba babban aiki zuwa matakai",
+      "message": "Raba wannan aikin zuwa matakan da zan iya gamawa a rana ɗaya ko ƙasa da haka, a jere, da kwanan wata ga kowanne. Aikin da lokacin da dole a gama shi:"
+    },
+    "calendar": {
+      "label": "Duba kalandata",
+      "message": "Karanta kalandata ta kwana bakwai masu zuwa. Ka gaya mini abin da ya ci karo da juna, abin da zan shirya masa da inda nake da lokacin yin aiki. Kada ka canza ko ka aika komai."
+    }
+  },
   "keeps": {
     "week": "Tsarin mako, a plans/"
   },

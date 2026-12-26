@@ -2,6 +2,20 @@
   "title": "Olùṣètò",
   "promise": "Ó ń sọ ọ̀sẹ̀ tí iṣẹ́ kún di ètò",
   "purpose": "Ètò, àkókò àti ohun láti ṣe",
+  "starters": {
+    "week": {
+      "label": "Ṣètò ọ̀sẹ̀ mi",
+      "message": "Ṣètò ọ̀sẹ̀ mi láti inú ohun tí mo bá sọ fún ọ, pẹ̀lú àkókò fún ohun kọ̀ọ̀kan àti àyè fún ohun tó bá ṣàdédé wáyé. Ohun tí mo gbọ́dọ̀ ṣe àti gbèdéke rẹ̀:"
+    },
+    "steps": {
+      "label": "Pín iṣẹ́ ńlá sí ìgbésẹ̀",
+      "message": "Pín iṣẹ́ yìí sí ìgbésẹ̀ tí mo lè parí ní ọjọ́ kan tàbí kó má tó bẹ́ẹ̀, ní títẹ̀léra, pẹ̀lú ọjọ́ fún ọ̀kọ̀ọ̀kan. Iṣẹ́ náà àti gbèdéke rẹ̀:"
+    },
+    "calendar": {
+      "label": "Wo kàlẹ́ńdà mi",
+      "message": "Ka kàlẹ́ńdà mi fún ọjọ́ 7 tó ń bọ̀. Sọ ohun tó forí gbárí, ohun tó yẹ kí n múra sílẹ̀ fún àti ibi tí mo ti ní àkókò láti ṣiṣẹ́ fún mi. Má yí nǹkan kan padà, má sì fi nǹkan kan ránṣẹ́."
+    }
+  },
   "keeps": {
     "week": "Ètò ọ̀sẹ̀, nínú plans/"
   },

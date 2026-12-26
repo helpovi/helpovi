@@ -2,6 +2,20 @@
   "title": "Operazzjonijiet",
   "promise": "Iżomm l-istokk u l-ordnijiet għaddejjin",
   "purpose": "Stokk, ordnijiet u fornituri",
+  "starters": {
+    "low": {
+      "label": "X’inhu jonqos?",
+      "message": "Elenka x’inhu jonqos, kemm idum ġranet kull prodott bir-ritmu li qed jinbiegħ, u x’għandna nordnaw l-ewwel."
+    },
+    "orders": {
+      "label": "Liema ordnijiet huma tard?",
+      "message": "Elenka l-ordnijiet miftuħa li huma tard jew waslu biex ikunu, għaliex, u x’għandna ngħidu lil kull klijent."
+    },
+    "supplier": {
+      "label": "Qabbel il-fornituri",
+      "message": "Qabbel dawn il-fornituri skont il-prezz, il-ħin tal-kunsinna u l-kundizzjonijiet, u għid minn liema kont tordna:"
+    }
+  },
   "keeps": {
     "stock": "L-għadd tal-istokk u l-limiti biex terġa’ tordna, f’records/products",
     "orders": "L-ordnijiet minn meta jsiru sakemm jaslu, f’records/orders",

@@ -2,6 +2,20 @@
   "title": "Marketing",
   "promise": "Skaffer kunder og viser, hvad der virkede",
   "purpose": "Kampagner, indhold og opslag på sociale medier",
+  "starters": {
+    "campaign": {
+      "label": "Planlæg en kampagne",
+      "message": "Planlæg en kampagne ud fra det, jeg fortæller dig, med kanalerne, datoerne og hvordan vi ved, at den virkede. Hvad vi sælger, til hvem, og budgettet:"
+    },
+    "posts": {
+      "label": "Skriv en uges opslag",
+      "message": "Skriv en uges opslag til de sociale medier for os, hvert med en linje om, hvad billedet viser. Det, der er nyt her:"
+    },
+    "worked": {
+      "label": "Hvad virkede sidste måned?",
+      "message": "Se på sidste måneds kampagner og opslag: hvad trak folk ind, hvad gjorde ikke, og hvad ville du gøre mere af næste måned."
+    }
+  },
   "keeps": {
     "campaigns": "Annoncekampagner med budgetter og resultater, i records/campaigns og records/ads",
     "content": "Indholdskalenderen fra idé til udgivelse, i records/content",

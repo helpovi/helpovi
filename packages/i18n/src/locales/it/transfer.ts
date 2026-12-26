@@ -1,9 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const transfer: Translated = {
-  title: "Sposta o affida",
-  intro:
-    "Sposta questo spazio di lavoro su un’altra installazione di Novogent o affidalo a un’altra persona.",
+  title: "Sposta lo spazio di lavoro",
+  intro: "Porta impostazioni e Bot in un altro Novogent, o importali da lì.",
   settings: {
     title: "Impostazioni dello spazio di lavoro",
     explain:
@@ -13,7 +12,8 @@ export const transfer: Translated = {
     exportFailed: "Impossibile esportare le impostazioni. Riprova.",
     import: "Importa impostazioni",
     importing: "Importazione…",
-    ownerOnly: "Solo il proprietario può importare le impostazioni.",
+    ownerOnly:
+      "Solo un proprietario porta impostazioni e Bot fuori da questo spazio di lavoro o li importa.",
     notSettings: "Questo non è un file di impostazioni di Novogent.",
     tooLong: "La policy operativa di questo file è troppo lunga per le istruzioni dei Bot.",
     unreachable:
@@ -52,19 +52,6 @@ export const transfer: Translated = {
     export: "Esporta",
     exportFailed: "Impossibile esportare {{name}}. Riprova.",
     import: "Importa file di un Bot",
-  },
-  owner: {
-    title: "Proprietari",
-    you: "Sei tra i proprietari di questa installazione: inviti le persone, modifichi la policy e i budget e rispondi a ciò che i Bot chiedono ai proprietari.",
-    member:
-      "I proprietari invitano le persone, modificano la policy e i budget e rispondono a ciò che i Bot chiedono loro.",
-    unknown: "Al momento non è possibile leggere l’elenco dei proprietari.",
-    nobody: "Prima invita qualcuno: solo chi ha un account può diventare proprietario.",
-    switch: "{{name}} ha il ruolo di proprietario",
-    last: "All’installazione serve almeno un proprietario.",
-    made: "Ora {{name}} ha il ruolo di proprietario.",
-    removed: "Ora {{name}} ha il ruolo di membro.",
-    failed: "Impossibile cambiare il ruolo. Riprova.",
   },
   webhooks: {
     title: "Webhook da rinnovare",

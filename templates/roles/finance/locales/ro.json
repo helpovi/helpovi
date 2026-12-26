@@ -2,6 +2,20 @@
   "title": "Finanțe",
   "promise": "Știe cine are de plătit, cât și când",
   "purpose": "Facturi, plăți și bani disponibili",
+  "starters": {
+    "owed": {
+      "label": "Cine ne datorează bani?",
+      "message": "Enumeră fiecare factură pe care o așteptăm: clientul, suma, scadența și câte zile de întârziere are. Apoi spune-mi care sunt primele trei de urmărit."
+    },
+    "invoice": {
+      "label": "Pregătește o factură",
+      "message": "Pregătește o factură din ce îți spun. Clientul, lucrarea și suma:"
+    },
+    "cash": {
+      "label": "Verifică banii din următoarele 30 de zile",
+      "message": "Arată ce intră și ce iese în următoarele 30 de zile, numește săptămânile strâmte și spune ce ai face cu ele."
+    }
+  },
   "keeps": {
     "invoices": "Facturile emise și ce mai au de plătit clienții, în records/invoices",
     "bills": "Facturile de plătit și scadențele lor, în records/bills",

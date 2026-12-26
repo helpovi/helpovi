@@ -2,6 +2,20 @@
   "title": "Marketing",
   "promise": "Ügyfeleket hoz, és megmutatja, mi vált be",
   "purpose": "Kampányok, tartalmak és közösségi posztok",
+  "starters": {
+    "campaign": {
+      "label": "Kampány tervezése",
+      "message": "Tervezz kampányt abból, amit mondok: a csatornákkal, az időpontokkal és azzal, honnan tudjuk, hogy bevált. Mit árulunk, kinek, és mekkora a keret:"
+    },
+    "posts": {
+      "label": "Egyheti poszt írása",
+      "message": "Írj nekünk egy hétre való közösségi médiás posztot, mindegyikhez egy sorral arról, mit mutat a kép. Ami nálunk új:"
+    },
+    "worked": {
+      "label": "Mi vált be múlt hónapban?",
+      "message": "Nézd meg a múlt havi kampányokat és posztokat: mi hozott érdeklődőket, mi nem, és miből csinálnál többet a következő hónapban."
+    }
+  },
   "keeps": {
     "campaigns": "Hirdetési kampányok, a keretük és az eredményeik, itt: records/campaigns és records/ads",
     "content": "A tartalomnaptár az ötlettől a megjelenésig, itt: records/content",

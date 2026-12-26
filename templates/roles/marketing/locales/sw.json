@@ -2,6 +2,20 @@
   "title": "Masoko",
   "promise": "Huvutia wateja na kuonyesha kilichofanikiwa",
   "purpose": "Kampeni, maudhui na machapisho ya mitandao ya kijamii",
+  "starters": {
+    "campaign": {
+      "label": "Panga kampeni",
+      "message": "Panga kampeni kutokana na nitakayokuambia, pamoja na chaneli, tarehe na jinsi tutakavyojua kwamba imefaulu. Tunachouza, kwa nani, na bajeti:"
+    },
+    "posts": {
+      "label": "Andika machapisho ya wiki",
+      "message": "Tuandikie machapisho ya wiki moja ya mitandao ya kijamii, kila moja likiwa na mstari unaoeleza picha inaonyesha nini. Kilicho kipya hapa:"
+    },
+    "worked": {
+      "label": "Nini kilifaulu mwezi uliopita?",
+      "message": "Angalia kampeni na machapisho ya mwezi uliopita: nini kilileta watu, nini hakikuleta, na ungefanya zaidi nini mwezi ujao."
+    }
+  },
   "keeps": {
     "campaigns": "Kampeni za matangazo, bajeti na matokeo yake, kwenye records/campaigns na records/ads",
     "content": "Kalenda ya maudhui, tangu wazo hadi kuchapishwa, kwenye records/content",

@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} fẹ́ yí fáìlì padà nínú fódà kan",
     site: "{{name}} fẹ́ kàn sí {{host}}",
     screen: "{{name}} fẹ́ lo kọ̀ǹpútà rẹ̀",
+    schedule: "{{name}} fẹ́ ṣètò iṣẹ́ déédéé kan",
+    scheduleEdit: "{{name}} fẹ́ yí iṣẹ́ déédéé kan padà",
     reason: "Ìdí tó fi béèrè: {{reason}}",
     once: "Gbà á láàyè",
     session: "Gbà á láàyè nínú ìtàkùrọ̀sọ yìí",
@@ -63,6 +65,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Ó máa fi àdírẹ́sì so Bot kan pọ̀ mọ́ olùpèsè kan",
+      },
+      mail: {
+        setUp: "Ó ń fún Bot kan ní àdírẹ́sì ímeèlì tirẹ̀",
       },
       memory: {
         addLinkedSpace: "Ó máa so ibi iṣẹ́ ìrántí tó wà lórí kọ̀ǹpútà mìíràn pọ̀",
@@ -129,6 +134,35 @@ export const asks: Translated = {
       "Ààtò yìí máa yí ọ̀nà tí àwọn Bot ń gbà ṣiṣẹ́ níbí padà. Ní kí olùdarí kan ṣí ìtàkùrọ̀sọ yìí.",
     failed: "Kì í ṣe gbogbo ààtò ló wọ ìpamọ́. Tún gbìyànjú.",
   },
+  share: {
+    title: "Ṣé kí gbogbo èèyàn níbí mọ èyí?",
+    titleTeam: "Ṣé kí ikọ̀ {{name}} mọ èyí?",
+    readers:
+      "Tí o bá ní bẹ́ẹ̀ ni, gbogbo Bot lè lo gbólóhùn yìí gan-an, gbogbo èèyàn níbí sì lè kà á nínú ìrántí àjọpín pẹ̀lú orúkọ rẹ.",
+    readersTeam:
+      "Tí o bá ní bẹ́ẹ̀ ni, àwọn Bot ikọ̀ {{name}} lè lo gbólóhùn yìí gan-an, ẹni tó bá sì lè ṣí ìrántí ikọ̀ náà máa kà á pẹ̀lú orúkọ rẹ.",
+    rest: "Kò sí ohun mìíràn láti inú ìtàkùrọ̀sọ yìí tó máa bá a lọ. Tí o kò bá dáhùn, tìrẹ nìkan ló máa jẹ́.",
+    replaces: "Ó gba ipò “{{text}}”.",
+    contradicts: "Ó tako “{{text}}”. Ìyẹn ló ṣì wà títí olùdarí kan á fi yan ọ̀kan.",
+    yes: "Bẹ́ẹ̀ ni, pín in",
+    no: "Èmi nìkan",
+    outcome: {
+      shared: "Ó ti di àjọpín",
+      waiting: "Ń dúró de olùdarí kan",
+      private: "Tìrẹ nìkan ni",
+      refused: "Èyí tó ṣáájú ló ṣì wà",
+      removed: "Kì í ṣe àjọpín mọ́",
+    },
+    outcomeLine: {
+      shared: "Àwọn Bot mìíràn lè lo gbólóhùn yìí láti èsì wọn tó kàn.",
+      waiting:
+        "Ó tako ohun kan tó ti di àjọpín tẹ́lẹ̀. Ìyẹn ló ṣì wà títí olùdarí kan á fi yan ọ̀kan.",
+      private: "Kò sí ẹlòmíràn tó gbọ́ ọ.",
+      refused: "Olùdarí kan wo méjèèjì, ó sì fi èyí tó wà tẹ́lẹ̀ sílẹ̀.",
+      removed: "Wọ́n ti gbà á padà, nítorí náà àwọn Bot mìíràn kì í lò ó.",
+    },
+    failed: "Ìdáhùn rẹ kò wọ ìpamọ́. Tún gbìyànjú.",
+  },
   sudo: {
     title: "{{name}} nílò ọ̀rọ̀ aṣínà kọ̀ǹpútà náà",
     field: "Ọ̀rọ̀ aṣínà",
@@ -180,6 +214,24 @@ export const asks: Translated = {
     forgot: "{{name}} máa tún béèrè nígbà mìíràn.",
     failed: "Kò ṣeé gbà padà. Tún gbìyànjú.",
     gone: "Ìdáhùn yìí kò ṣeé gbà padà mọ́.",
+  },
+  files: {
+    attach: "Fi àwòrán tàbí fáìlì kún un",
+    failed: "Fáìlì kan kò gòkè. Tún gbìyànjú rẹ̀, tàbí fi ọ̀rọ̀ rẹ ránṣẹ́ láìsí i.",
+    retry: "Tún gbìyànjú {{name}}",
+  },
+  settled: {
+    region: "Ìdáhùn tí kò lọ",
+    title: "Èyí ti parí nígbà tí ò ń kọ̀wé",
+    copy: "Ṣàdàkọ",
+    copied: "Ti ṣàdàkọ",
+    send: "Fi ránṣẹ́ sí ìtàkùrọ̀sọ {{name}}",
+    message: "Nípa “{{title}}”, tó parí nígbà tí mo ń kọ ìdáhùn mi:\n\n{{text}}",
+    sent: "Ó ti lọ sọ́dọ̀ {{name}}.",
+    sendFailed: "Kò dé ọ̀dọ̀ {{name}}. Ọ̀rọ̀ rẹ ṣì wà níbí.",
+    letGo: "Fi ìdáhùn yìí sílẹ̀",
+    gone: "Ìdáhùn náà ti kúrò.",
+    undo: "Dá padà",
   },
   stopAsking: {
     action: "Má béèrè mọ́ nínú ìtàkùrọ̀sọ yìí",

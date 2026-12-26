@@ -17,6 +17,15 @@ export const botPage: Translated = {
     chart: "Dina meddelanden till {{name}} per dag den här veckan. Flest: {{day}}, {{count}}.",
     mostUsed: "Används mest",
   },
+  firstTime: {
+    line_one: "{{accepted}} av {{count}} jobb godtogs första gången den här månaden",
+    line_other: "{{accepted}} av {{count}} jobb godtogs första gången den här månaden",
+    unchecked_one: "Ingen kontrollerade {{count}} till, så det räknas inte.",
+    unchecked_other: "Ingen kontrollerade {{count}} till, så de räknas inte.",
+    returned: "Arbete som kom tillbaka",
+    unseen_one: "{{count}} till kom tillbaka som du inte kan öppna.",
+    unseen_other: "{{count}} till kom tillbaka som du inte kan öppna.",
+  },
   kinds: {
     web: "Webben",
     browser: "Webbläsare",
@@ -38,6 +47,37 @@ export const botPage: Translated = {
     title: "Utseende och beteende",
     save: "Spara ändringar",
     discard: "Kasta",
+  },
+  initiative: {
+    title: "Vad den tar upp",
+    advice: "När den säger till på eget initiativ",
+    inherit: "Som i arbetsytan ({{level}})",
+    askedHint: "Den ger inga tips och följer inte upp något om ingen ber om det.",
+    mattersHint: "Den tar upp något en gång, när det påverkar resultatet.",
+    alwaysHint: "Den säger till varje gång den ser ett bättre sätt.",
+    wishes: "Vad den ska ta upp och vad den ska hoppa över",
+    wishesHint: "{{name}} följer dina ord före valet ovan.",
+    examplesLabel: "Rader att utgå från",
+    examples: {
+      raise: "Ta upp: räkningar som förfaller den här veckan och kunder som väntar på svar",
+      leaveOut: "Hoppa över: fakturor under 100",
+      often: "Hur ofta: högst två gånger i veckan",
+      tone: "Ton: en kort mening, inget beröm",
+    },
+    learned: "Vad den har lärt sig",
+    learnedHint:
+      "{{name}} skrev det här utifrån hur du har bedömt korten. Du kan rätta eller rensa det.",
+    learnedNone:
+      "Inget än. {{name}} skriver en kort sammanfattning här när folk har bedömt några kort.",
+    always:
+      "Inget av det här håller tillbaka fel, risker, datum som förfaller eller frågor som stoppar arbetet för {{name}}.",
+    onlyMe: "Gäller något bara dig?",
+    ownRules: "Skriv en egen arbetsregel",
+    save: "Spara",
+    clear: "Rensa",
+    cleared: "Rensat.",
+    failed: "Det gick inte att spara. Försök igen.",
+    loadError: "Det gick inte att ladda vad den tar upp. Försök igen.",
   },
   manage: {
     title: "Hantera",

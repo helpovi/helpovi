@@ -2,6 +2,20 @@
   "title": "Programska oprema",
   "promise": "Razvija, testira in popravlja vašo programsko opremo",
   "purpose": "Koda, testi in izdaje",
+  "starters": {
+    "bug": {
+      "label": "Popravi napako",
+      "message": "Ugotovi, zakaj se to dogaja, popravi in mi pokaži preizkus, ki to dokazuje. Moji koraki in kar se je pokazalo:"
+    },
+    "feature": {
+      "label": "Naredi nekaj majhnega",
+      "message": "Naredi to. Najprej mi v nekaj vrsticah povej, kako boš to naredil in česa se dotakne. Kaj želim:"
+    },
+    "review": {
+      "label": "Preglej spremembo",
+      "message": "Preglej to spremembo. Naštej, kaj se lahko pokvari, česa ne pokriva noben preizkus in kaj bi napisal drugače:"
+    }
+  },
   "keeps": {
     "projects": "Projekti programske opreme in njihovi mejniki, v records/projects in records/milestones",
     "code": "Koda v projects/ in njeni testi"

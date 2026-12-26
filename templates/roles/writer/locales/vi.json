@@ -2,8 +2,22 @@
   "title": "Viết nội dung",
   "promise": "Biến ý tưởng còn thô thành câu chữ rõ ràng",
   "purpose": "Viết và biên tập",
+  "starters": {
+    "draft": {
+      "label": "Viết bản nháp đầu",
+      "message": "Viết bản nháp đầu từ các ghi chú này. Ai đọc, dài bao nhiêu và ghi chú:"
+    },
+    "edit": {
+      "label": "Làm cho văn bản rõ hơn",
+      "message": "Làm văn bản này rõ và ngắn hơn mà không đổi ý, rồi liệt kê những gì bạn đã đổi:"
+    },
+    "titles": {
+      "label": "Cho tôi mười tiêu đề",
+      "message": "Cho tôi mười tiêu đề cho nội dung này, từ giản dị đến táo bạo, và cho biết bạn sẽ dùng cái nào:"
+    }
+  },
   "keeps": {
-    "voice": "Giọng điệu và các bài viết của công ty, trong writing/"
+    "voice": "Giọng điệu của công ty trong company/brand.md, và các văn bản trong writing/"
   },
   "firstTask": "Mô tả giọng điệu của chúng tôi từ những bài đã viết"
 }

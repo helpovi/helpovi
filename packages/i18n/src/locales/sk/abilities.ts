@@ -279,6 +279,7 @@ export const abilities: Translated = {
     loadFailed: "Nástroje sa teraz nedajú načítať.",
     empty: "Žiadne nástroje na zobrazenie.",
     needsSetup: "Najprv treba nastaviť službu",
+    blocked: "Na počítači tohto Bota zatiaľ nefunguje",
     setUp: "Nastaviť",
     setUpInModels: "Nastaviť v Modeloch",
     ownerOnly:

@@ -7,6 +7,8 @@ export const asks: Translated = {
     folderWrite: "{{name}} grib mainīt failus mapē",
     site: "{{name}} grib piekļūt adresei {{host}}",
     screen: "{{name}} grib izmantot savu datoru",
+    schedule: "{{name}} vēlas iestatīt rutīnu",
+    scheduleEdit: "{{name}} vēlas mainīt rutīnu",
     reason: "Kāpēc jautā: {{reason}}",
     once: "Atļaut",
     session: "Atļaut šajā čatā",
@@ -62,6 +64,9 @@ export const asks: Translated = {
       },
       connections: {
         addByAddress: "Pievieno Botam savienojumu pēc adreses",
+      },
+      mail: {
+        setUp: "Piešķir Botam savu e-pasta adresi",
       },
       memory: {
         addLinkedSpace: "Piesaista atmiņas telpu no cita datora",
@@ -128,6 +133,36 @@ export const asks: Translated = {
       "Šie iestatījumi maina to, kā šeit strādā Boti. Palūdziet, lai šo čatu atver īpašnieks.",
     failed: "Ne visus iestatījumus izdevās saglabāt. Mēģiniet vēlreiz.",
   },
+  share: {
+    title: "Vai tas būtu jāzina visiem šeit?",
+    titleTeam: "Vai tas būtu jāzina komandai, ko vada {{name}}?",
+    readers:
+      "Ja piekritīsiet, visi Boti varēs izmantot tieši šo teikumu, un visi šeit to varēs izlasīt kopīgajā atmiņā ar jūsu vārdu.",
+    readersTeam:
+      "Ja piekritīsiet, tās komandas Boti, ko vada {{name}}, varēs izmantot tieši šo teikumu, un to ar jūsu vārdu izlasīs ikviens, kam atļauts atvērt komandas atmiņu.",
+    rest: "Nekas cits no šī čata netiek nodots. Ja neatbildēsiet, tas paliks tikai jums.",
+    replaces: "Aizstāj šo: „{{text}}”.",
+    contradicts:
+      "Tas ir pretrunā ar „{{text}}”. Spēkā paliek agrākais, līdz kāds īpašnieks izvēlēsies.",
+    yes: "Jā, kopīgot",
+    no: "Tikai man",
+    outcome: {
+      shared: "Kopīgots",
+      waiting: "Gaida īpašnieku",
+      private: "Paturēts tikai jums",
+      refused: "Spēkā paliek agrākais fakts",
+      removed: "Vairs netiek kopīgots",
+    },
+    outcomeLine: {
+      shared: "Citi Boti var izmantot šo teikumu, sākot ar nākamo atbildi.",
+      waiting:
+        "Tas ir pretrunā ar kaut ko, kas kopīgots agrāk. Tas paliek spēkā, līdz kāds īpašnieks izvēlēsies.",
+      private: "Nevienam citam tas netika pateikts.",
+      refused: "Īpašnieks apskatīja abus un paturēja agrāko.",
+      removed: "Tas ir atsaukts, tāpēc citi Boti to neizmanto.",
+    },
+    failed: "Atbildi neizdevās saglabāt. Mēģiniet vēlreiz.",
+  },
   sudo: {
     title: "Botam {{name}} vajadzīga datora parole",
     field: "Parole",
@@ -179,6 +214,24 @@ export const asks: Translated = {
     forgot: "Nākamreiz {{name}} jautās vēlreiz.",
     failed: "Neizdevās atsaukt. Mēģiniet vēlreiz.",
     gone: "Šo atbildi vairs nevar atsaukt.",
+  },
+  files: {
+    attach: "Pievienot attēlu vai failu",
+    failed: "Kādu failu neizdevās augšupielādēt. Mēģiniet vēlreiz vai nosūtiet tekstu bez tā.",
+    retry: "Mēģināt vēlreiz failu {{name}}",
+  },
+  settled: {
+    region: "Nenosūtītās atbildes",
+    title: "Tas tika atrisināts, kamēr rakstījāt",
+    copy: "Kopēt",
+    copied: "Nokopēts",
+    send: "Sūtīt Bota {{name}} čatā",
+    message: "Par „{{title}}”, kas tika atrisināts, kamēr rakstīju atbildi:\n\n{{text}}",
+    sent: "Nosūtīts Botam {{name}}.",
+    sendFailed: "Neizdevās nosūtīt Botam {{name}}. Teksts joprojām ir šeit.",
+    letGo: "Atmest atbildi",
+    gone: "Atbilde atmesta.",
+    undo: "Atsaukt",
   },
   stopAsking: {
     action: "Šajā čatā vairs nejautāt",

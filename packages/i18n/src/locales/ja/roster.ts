@@ -19,6 +19,9 @@ export const roster: Translated = {
   },
   loading: "ボットを読み込み中…",
   unread: "新着メッセージあり",
+  markUnread: "未読にする",
+  unreadFailed: "未読にできませんでした。もう一度お試しください。",
+  markedUnread: "未読にしました",
   more: "{{name}}のその他の操作",
   detail: "{{need}} · {{detail}}",
   line: {
@@ -28,6 +31,8 @@ export const roster: Translated = {
     helpers_other: "{{count}}体のヘルパーが作業中…",
     empty: "まだメッセージはありません",
     unreachable: "このボットに接続できません",
+    failed: "最後の返信は完了しませんでした",
+    carriesOn: "上限に到達、{{time}}に再開",
   },
   doing: {
     web: "Webを検索中…",
@@ -55,6 +60,10 @@ export const roster: Translated = {
     groupNamed: "グループ「{{title}}」で返信中…",
     chat: "ほかのアプリで会話中…",
     chatOn: "{{app}}で会話中…",
+    topic: "トピックで作業中…",
+    topicNamed: "トピック「{{title}}」で作業中…",
+    topicWaits: "トピックで対応待ち",
+    topicWaitsNamed: "トピック「{{title}}」で対応待ち",
     waitingThere: "そちらで回答を待っています",
   },
   app: {
@@ -106,6 +115,8 @@ export const roster: Translated = {
     failed: "選択を保存できませんでした。もう一度お試しください。",
   },
   menu: {
+    pin: "ピン留め",
+    unpin: "ピン留めを外す",
     home: "ホームで開く",
     leaveHome: "ホームで開かない",
     edit: "編集",
@@ -128,6 +139,8 @@ export const roster: Translated = {
     giveWork: "左の一覧からボットを選んでください。ここに仕事を書けば、{{name}}が割り当てます。",
     yours: "{{name}}に何を頼みますか？",
     writeHere: "左の一覧から別のボットを選ぶか、ここから{{name}}に話しかけてください。",
+    giveWorkAlone: "ここに仕事を書くと、{{name}}が割り振ります。",
+    writeAlone: "ここで{{name}}に書いてください。",
     placeholder: "{{name}}への依頼や質問…",
     waiting: "対応待ち",
     openForYou: "「自分宛て」を開く",

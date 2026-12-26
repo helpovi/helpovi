@@ -2,6 +2,20 @@
   "title": "Mārketings",
   "promise": "Piesaista cilvēkus un parāda, kas nostrādāja",
   "purpose": "Kampaņas, saturs un ieraksti sociālajos tīklos",
+  "starters": {
+    "campaign": {
+      "label": "Izplānot kampaņu",
+      "message": "Izplāno kampaņu pēc tā, ko pastāstīšu, ar kanāliem, datumiem un to, kā zināsim, ka tā izdevās. Ko pārdodam, kam un budžets:"
+    },
+    "posts": {
+      "label": "Uzrakstīt nedēļas ierakstus",
+      "message": "Uzraksti mums nedēļas ierakstus sociālajos tīklos, katram ar rindu par attēla saturu. Kas pie mums jauns:"
+    },
+    "worked": {
+      "label": "Kas nostrādāja pagājušajā mēnesī?",
+      "message": "Apskati pagājušā mēneša kampaņas un ierakstus: kas atveda cilvēkus, kas ne, un ko nākammēnes darītu vairāk."
+    }
+  },
   "keeps": {
     "campaigns": "Reklāmas kampaņas, to budžeti un rezultāti, mapēs records/campaigns un records/ads",
     "content": "Satura kalendārs no idejas līdz publicēšanai, mapē records/content",

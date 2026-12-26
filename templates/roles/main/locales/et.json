@@ -2,6 +2,20 @@
   "title": "Põhibot",
   "promise": "Aitab igapäevaste ülesannetega ja juhib teiste Bottide koostööd",
   "purpose": "Teeb sinu ülesandeid ja kaasab vajadusel teisi Botte",
+  "starters": {
+    "plan": {
+      "label": "Plaani mu nädal",
+      "message": "Plaani mu nädal selle järgi, mis ma ütlen. Mida mul on vaja teha ja millal:"
+    },
+    "compare": {
+      "label": "Võrdle mulle variante",
+      "message": "Võrdle mulle neid variante lühikeses tabelis ja ütle, millise sina valiksid ja miks:"
+    },
+    "file": {
+      "label": "Võta fail kokku",
+      "message": "Tee lisatud failist üheleheküljeline kokkuvõte: mida see ütleb, mis on minu jaoks oluline ja mida ma tegema pean."
+    }
+  },
   "keeps": {
     "open": "Ülesanded, mille annad otse mulle",
     "plan": "Tööruumi plaan kaustas company/plan, kui see on olemas"
