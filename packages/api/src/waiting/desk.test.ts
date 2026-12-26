@@ -7,7 +7,7 @@ import { carryOn } from "@novogent/db/schema/carry-on";
 import { auditEntry } from "@novogent/db/schema/company";
 import { hostedAccount } from "@novogent/db/schema/waiting";
 import { createTestDatabase } from "@novogent/db/testing";
-import type { routines as hermesRoutines } from "@novogent/hermes";
+import type { cardFailures, routines as hermesRoutines } from "@novogent/hermes";
 
 import { BindingError } from "../company/bindings";
 import type { RepairCheck } from "../schemas/repairs";
@@ -47,6 +47,8 @@ async function setup(t: TestContext) {
     gone: false,
     /** The Bot's cards that wait for a run. */
     cards: [] as string[],
+    /** Those whose newest attempt failed; parking one takes it off this list. */
+    failedCards: [] as cardFailures.FailedCard[],
     /** When the sign-in to the Bot's account ends; null when nobody knows. */
     endsAt: null as number | null,
     usedTools: true,
@@ -143,7 +145,11 @@ async function setup(t: TestContext) {
     },
     runNow: async (_botId, id) => void started.push(id),
     waitingCards: async () => world.cards,
-    park: async () => true,
+    failedCards: async () => world.failedCards,
+    park: async (_botId, card) => {
+      world.failedCards = world.failedCards.filter((each) => each.card !== card);
+      return true;
+    },
     release: async (_botId, card) => void released.push(card),
     tell: (_eventId, fact) => void told.push(fact),
     botName: async () => "Ada",
@@ -259,6 +265,42 @@ test("a refused key stops every routine with one note, and each runs once after 
   );
   assert.deepEqual(w.started, []);
   assert.deepEqual(await w.desk.list("owner"), []);
+});
+
+test("a card without credit is one repair, waits for it and goes back once the account works", async (t) => {
+  const w = await setup(t);
+  const failure = { layer: "billing", code: "billing", provider: "openai" };
+  w.world.failedCards = [{ card: "t_1", at: w.now(), failure, reason: "exited rate-limited" }];
+  await w.later(MINUTE);
+  assert.ok(w.told[0]?.kind === "repair" && w.told[0].cause === "credit");
+  const [open] = await w.desk.list("owner");
+  assert.ok(open);
+  assert.equal(open.cards, 1);
+  assert.deepEqual(w.world.failedCards, []);
+
+  // Somebody sent it back meanwhile and it failed again.
+  w.world.failedCards = [{ card: "t_1", at: w.now() + MINUTE, failure, reason: "again" }];
+  await w.later(2 * MINUTE);
+  assert.deepEqual([w.world.failedCards, w.released, w.told.length], [[], [], 1]);
+
+  w.world.account = "works";
+  assert.equal(await w.desk.checkAgain(open.id), "works");
+  assert.deepEqual(w.released, ["t_1"]);
+  // What the card says of its last attempt is older than the repair, so nothing opens again.
+  w.world.failedCards = [{ card: "t_1", at: w.now() - MINUTE, failure, reason: "again" }];
+  await w.later(MINUTE);
+  assert.deepEqual(await w.desk.list("owner"), []);
+});
+
+test("a card that met a limit, or failed over its work, asks nobody for a repair", async (t) => {
+  const w = await setup(t);
+  const limit = { layer: "rate_limit", code: "rate_limit", provider: "openai" };
+  w.world.failedCards = [
+    { card: "t_1", at: w.now(), failure: limit, reason: "exited rate-limited" },
+    { card: "t_2", at: w.now(), failure: null, reason: "pid 7 crashed" },
+  ];
+  await w.later(MINUTE);
+  assert.deepEqual([w.told, w.world.failedCards.length], [[], 2]);
 });
 
 test("a sign-in that ends in three days is told once, holds nothing, and a new sign-in takes it back", async (t) => {

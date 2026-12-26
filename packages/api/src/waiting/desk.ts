@@ -15,7 +15,7 @@ import {
   type FailedRoutine,
 } from "@novogent/db/schema/waiting";
 import { workUsage } from "@novogent/db/schema/work-usage";
-import type { routines as hermesRoutines, signInEnds } from "@novogent/hermes";
+import type { cardFailures, routines as hermesRoutines, signInEnds } from "@novogent/hermes";
 import { and, asc, eq, gt, gte, isNotNull, isNull, lte, ne, or } from "drizzle-orm";
 
 import { BindingError } from "../company/bindings";
@@ -153,6 +153,7 @@ export interface WaitingSources {
   setRoutine(botId: string, id: string, on: boolean, skipMissed?: boolean): Promise<void>;
   runNow(botId: string, id: string): Promise<void>;
   waitingCards(botId: string): Promise<string[]>;
+  failedCards(botId: string): Promise<cardFailures.FailedCard[]>;
   park(botId: string, card: string, reason: string): Promise<boolean>;
   /** Releases a card unless something else holds it too. */
   release(botId: string, card: string): Promise<void>;
@@ -164,6 +165,8 @@ export interface WaitingSources {
 
 /** An account that is out now; one whose sign-in only ends soon holds nothing. */
 const accountOut = ({ kind, cause }: RepairRow) => kind === "account" && cause !== "ending";
+
+type FailedAccount = { service: string; name: string; model: string | null };
 
 const routineKey = (botId: string, id: string) => `${botId}\n${id}`;
 const connectionRepair = (botId: string, name: string) => `connection:${botId}:${name}`;
@@ -180,6 +183,8 @@ export class RepairDesk extends CompanyDesk {
   private connectionsRead = 0;
   private endsRead = 0;
   private readonly accounts = new Map<string, { at: number; account: BotAccount | null }>();
+  /** The Bots with a card that failed over each repair, by its id, as the last look found them. */
+  private readonly cardsFailed = new Map<string, Set<string>>();
   /** When each home was last asked for its apps' accounts, also in vain. */
   private readonly appsAsked = new Map<string, number>();
   /** When each Bot last used an app with success, and until when the record of it was read. */
@@ -243,6 +248,7 @@ export class RepairDesk extends CompanyDesk {
     const { routines, offline } = await this.sources.routines();
     await this.readApps(routines);
     await this.each(routines, (routine) => this.judge(routine));
+    await this.judgeCards();
     await this.readAccounts(routines);
     await this.readEnds(routines);
     const allowance = await this.sources.allowance().catch(() => ROOM);
@@ -897,14 +903,46 @@ export class RepairDesk extends CompanyDesk {
     return account;
   }
 
+  /** The account a failed run or card was on, and its trouble; null when the Bot is not on it. */
+  private async failedAccount(
+    botId: string,
+    failure: CronRun["failure"],
+    cause: AccountCause,
+    pinned: Routine["model"] = null,
+  ): Promise<{ account: FailedAccount; cause: AccountCause } | null> {
+    const account = await this.accountOf(botId);
+    const service = failedService(failure?.provider, pinned?.service ?? null, account);
+    if (service === null) return null;
+    const own = account?.service === service ? account : null;
+    const backup = account?.backups.find((each) => each.service === service);
+    return {
+      account: {
+        service,
+        name: own?.name || failure?.service || service,
+        model: pinned?.model ?? own?.model ?? backup?.model ?? failure?.model ?? null,
+      },
+      // Before a run Hermes says the same of a sign-in that ended as of an account never connected.
+      cause: cause === "none" && own?.signInExpired ? "signIn" : cause,
+    };
+  }
+
+  private accountRepair(
+    installationId: string,
+    { service, model }: FailedAccount,
+    cause: AccountCause,
+  ): string {
+    const only = cause === "model" && model ? [model] : [];
+    return ["account", installationId, service, ...only].join(":");
+  }
+
   private async openAccount(
     botId: string,
-    account: { service: string; name: string; model: string | null },
+    account: FailedAccount,
     cause: AccountCause,
   ): Promise<string> {
     const installationId = await this.sources.installation(botId);
     const model = cause === "model" ? account.model : null;
-    const id = ["account", installationId, account.service, ...(model ? [model] : [])].join(":");
+    const id = this.accountRepair(installationId, account, cause);
     await this.openRepair({
       id,
       kind: "account",
@@ -1068,6 +1106,7 @@ export class RepairDesk extends CompanyDesk {
       } else if (account.backups.some(({ service, model }) => uses(service, model))) {
         // A run that failed on a backup had no working model left.
         if (row.failed.some((each) => each.botId === botId)) return "waits";
+        if (this.cardsFailed.get(row.id)?.has(botId)) return "waits";
         found = "covered";
       }
     }
@@ -1188,27 +1227,9 @@ export class RepairDesk extends CompanyDesk {
     const reason = failing.reason;
     const cause = accountCause(run?.failure ?? null, reason);
     if (!explained && cause !== null && cause !== "limit") {
-      const account = await this.accountOf(botId);
-      const service = failedService(
-        run?.failure?.provider,
-        routine.model?.service ?? null,
-        account,
-      );
-      if (service !== null) {
-        const own = account?.service === service ? account : null;
-        const backup = account?.backups.find((each) => each.service === service);
-        const id = await this.openAccount(
-          botId,
-          {
-            service,
-            name: own?.name || run?.failure?.service || service,
-            model:
-              routine.model?.model ?? own?.model ?? backup?.model ?? run?.failure?.model ?? null,
-          },
-          // Before a run Hermes says the same of a sign-in that ended as of an account never connected.
-          cause === "none" && own?.signInExpired ? "signIn" : cause,
-        );
-        await this.addFailed(id, routine);
+      const out = await this.failedAccount(botId, run?.failure ?? null, cause, routine.model);
+      if (out) {
+        await this.addFailed(await this.openAccount(botId, out.account, out.cause), routine);
         explained = true;
       }
     }
@@ -1228,6 +1249,63 @@ export class RepairDesk extends CompanyDesk {
     if (failures >= EQUAL_FAILURES && long && routine.status === "on" && !routine.waits)
       await this.pause(routine, failures, reason);
     return false;
+  }
+
+  // ── Cards' attempts ───────────────────────────────────────────────────────
+
+  /** Reads why cards failed; a Bot out of reach, or whose Hermes cannot say, is left as it is. */
+  private async judgeCards(): Promise<void> {
+    this.cardsFailed.clear();
+    await this.each(await this.sources.bots(), async (botId) => {
+      const failed = await this.sources.failedCards(botId).catch(() => []);
+      await this.each(failed, (each) => this.judgeCard(botId, each));
+    });
+  }
+
+  /**
+   * An attempt that failed over the Bot's account is the same trouble as a routine's run that did.
+   * Hermes tries a card without credit again and again and gives one with a refused key up, so
+   * either waits here until the account works.
+   */
+  private async judgeCard(
+    botId: string,
+    { card, at, failure, reason }: cardFailures.FailedCard,
+  ): Promise<void> {
+    const cause = accountCause(failure, reason);
+    // Hermes itself tries a card that met a limit again.
+    if (cause === null || cause === "limit") return;
+    const out = await this.failedAccount(botId, failure, cause);
+    if (!out) return;
+    const installationId = await this.sources.installation(botId);
+    const id = this.accountRepair(installationId, out.account, out.cause);
+    const [known] = await this.db.select().from(repair).where(eq(repair.id, id));
+    // The card keeps its failure until somebody sends it back, also once the account works again.
+    if (known?.closedAt && known.closedAt.getTime() >= at) return;
+    if ((!known || known.closedAt) && this.now() - at > DAY_MS) return;
+    await this.openAccount(botId, out.account, out.cause);
+    this.cardsFailed.set(id, (this.cardsFailed.get(id) ?? new Set()).add(botId));
+    // With a working backup it would be sent back at once, and fail the same way again.
+    if ((await this.outFor(botId, null)) !== id) return;
+    const place = { botId, kind: "card" as const, workId: card };
+    const [held] = await this.db.select().from(workHold).where(holdAt(place));
+    if (held && held.at.getTime() >= at) return;
+    const hold = {
+      cause: "account" as const,
+      repairId: id,
+      state: "held" as const,
+      until: null,
+      at: new Date(this.now()),
+    };
+    await this.db
+      .insert(workHold)
+      .values({ ...place, ...hold })
+      .onConflictDoUpdate({
+        target: [workHold.botId, workHold.kind, workHold.workId],
+        set: hold,
+      });
+    if (await this.sources.park(botId, card, PARKED).catch(() => false)) return this.changed();
+    await this.db.delete(workHold).where(holdAt(place));
+    if (held) await this.db.insert(workHold).values(held).onConflictDoNothing();
   }
 
   /** Counts the runs in a row that found nothing; one its check left out called no model and ends it. */

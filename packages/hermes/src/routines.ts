@@ -162,7 +162,7 @@ function dueOf(row: RunRow, due: readonly DueRun[]): number | null {
 const errorOf = (row: RunRow, due: readonly DueRun[] | null): string | null =>
   due?.find(({ id }) => id === row.cron_execution_id)?.error?.trim() || null;
 
-const runMessagesSchema = z.object({
+export const runMessagesSchema = z.object({
   messages: z.array(
     z.object({
       role: z.string(),
@@ -179,7 +179,7 @@ const runMessagesSchema = z.object({
 /** The service and model a failed run was sent to, which the same report names beside the cause. */
 const failedRouteSchema = z.object({ provider: text, model: text }).catch({});
 
-const runFailureSchema = z.strictObject({
+export const runFailureSchema = z.strictObject({
   layer: z.string(),
   code: z.string(),
   service: z.string().optional(),
@@ -200,7 +200,7 @@ export function runFailure(surface: unknown): RunFailure | null {
 }
 
 /** Messages read of each run: enough for its reply, its failure and whether it used a tool. */
-const RUN_MESSAGES = 12;
+export const RUN_MESSAGES = 12;
 
 /**
  * What Hermes asks a Bot whose run used up its steps (`MAX_ITERATIONS_SUMMARY_REQUEST` in

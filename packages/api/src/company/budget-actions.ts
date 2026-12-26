@@ -1,4 +1,4 @@
-import { accounts, budget, kanban, routines, type HermesHub } from "@novogent/hermes";
+import { accounts, budget, cardFailures, kanban, routines, type HermesHub } from "@novogent/hermes";
 import { z } from "zod";
 
 import { planOf } from "./account-actions";
@@ -23,6 +23,7 @@ export const budgetAction = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("resume") }),
   z.strictObject({ op: z.literal("interrupt"), reason }),
   z.strictObject({ op: z.literal("waiting") }),
+  z.strictObject({ op: z.literal("failed") }),
   z.strictObject({ op: z.literal("park"), card, reason }),
   z.strictObject({ op: z.literal("release"), card }),
   z.strictObject({ op: z.literal("routines") }),
@@ -37,6 +38,17 @@ export const budgetResult = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("resume") }),
   z.strictObject({ op: z.literal("interrupt"), complete: z.boolean() }),
   z.strictObject({ op: z.literal("waiting"), cards: z.array(card) }),
+  z.strictObject({
+    op: z.literal("failed"),
+    cards: z.array(
+      z.strictObject({
+        card,
+        at: z.number(),
+        failure: routines.runFailureSchema.nullable(),
+        reason: z.string(),
+      }),
+    ),
+  }),
   z.strictObject({ op: z.literal("park"), parked: z.boolean() }),
   z.strictObject({ op: z.literal("release") }),
   z.strictObject({ op: z.literal("routines"), ids: z.array(routine) }),
@@ -48,6 +60,12 @@ export const budgetResult = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("leaveOut") }),
   z.strictObject({ op: z.literal("plan"), plan: botPlan.nullable() }),
 ]);
+
+/** How the attempt that left the card `blocked` failed; null for one a Bot or a person blocked. */
+async function failedAttempt(hub: HermesHub, id: string) {
+  const detail = await kanban.readCardDetail(hub.api, id);
+  return detail && cardFailures.failedEnd(detail);
+}
 
 /** The verified installation and profile select the board and scheduler. Card IDs alone are local. */
 export async function controlBudget(
@@ -92,10 +110,18 @@ export async function controlBudget(
           .filter((row) => row.assignee === profile && ["todo", "ready"].includes(row.status))
           .map((row) => row.id),
       };
+    case "failed":
+      return { op, cards: await cardFailures.failedCards(hub.api, profile) };
     case "park": {
       const row = await kanban.readCard(hub.api, action.card);
-      if (row?.assignee !== profile || !["todo", "ready"].includes(row.status))
+      if (row?.assignee !== profile || !["todo", "ready", "blocked"].includes(row.status))
         return { op, parked: false };
+      if (row.status === "blocked") {
+        const failed = await failedAttempt(hub, action.card);
+        if (!failed) return { op, parked: false };
+        // Only a release from `blocked` leads back to the review; from `scheduled` the work is redone.
+        if (failed.review) return { op, parked: true };
+      }
       return {
         op,
         parked:
@@ -104,8 +130,11 @@ export async function controlBudget(
     }
     case "release": {
       const row = await kanban.readCard(hub.api, action.card);
-      if (row?.status === "scheduled" && row.assignee === profile)
-        await kanban.makeReady(hub.api, action.card);
+      if (row?.assignee !== profile) return { op };
+      const stands =
+        row.status === "scheduled" ||
+        (row.status === "blocked" && (await failedAttempt(hub, action.card))?.review === true);
+      if (stands) await kanban.makeReady(hub.api, action.card);
       return { op };
     }
     case "routines":

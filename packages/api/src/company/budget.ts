@@ -14,7 +14,7 @@ import {
 import { botBinding } from "@novogent/db/schema/installations";
 import { auditEntry, decision } from "@novogent/db/schema/company";
 import { workHold } from "@novogent/db/schema/waiting";
-import type { botModels } from "@novogent/hermes";
+import type { botModels, cardFailures } from "@novogent/hermes";
 import { and, asc, desc, eq, gte, inArray, isNotNull, ne } from "drizzle-orm";
 
 import { activeBinding, BindingError } from "./bindings";
@@ -149,6 +149,8 @@ export interface BudgetHermes {
   endWork(botId: string, reason: string): Promise<void>;
   /** The Bot's Kanban cards that have not started: `todo` and `ready`. */
   waitingCards(botId: string): Promise<string[]>;
+  /** The Bot's open cards whose newest attempt failed, with the cause Hermes kept. */
+  failedCards(botId: string): Promise<cardFailures.FailedCard[]>;
   park(botId: string, cardId: string, reason: string): Promise<boolean>;
   /** Moves a parked card back to `ready` when it is still parked. */
   release(botId: string, cardId: string): Promise<void>;
@@ -229,6 +231,11 @@ export function budgetHermes(context: CompanySource): BudgetHermes {
     waitingCards: async (botId) => {
       const result = await run(botId, { op: "waiting" });
       if (result.op !== "waiting") throw new BindingError("mismatch");
+      return result.cards;
+    },
+    failedCards: async (botId) => {
+      const result = await run(botId, { op: "failed" });
+      if (result.op !== "failed") throw new BindingError("mismatch");
       return result.cards;
     },
     park: async (botId, card, reason) => {

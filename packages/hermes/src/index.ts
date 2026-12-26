@@ -139,6 +139,7 @@ export { isWorking } from "./work";
 export * as company from "./company";
 export * as budget from "./budget";
 export * as checkpoints from "./checkpoints";
+export * as cardFailures from "./card-failures";
 export * as kanban from "./kanban";
 export * as novogentPlugin from "./novogent-plugin";
 export * as plugins from "./plugins";

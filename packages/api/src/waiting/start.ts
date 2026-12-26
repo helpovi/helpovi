@@ -98,6 +98,7 @@ export function repairDesk(context: CompanySource): RepairDesk {
       if (reply.op !== "runNow") throw new BindingError("unreachable");
     },
     waitingCards: (botId) => control().waitingCards(botId),
+    failedCards: (botId) => control().failedCards(botId),
     park: (botId, card, reason) => control().park(botId, card, reason),
     async release(botId, card) {
       if (!(await cardHeld(db, botId, card))) await control().release(botId, card);
