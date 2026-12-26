@@ -1,4 +1,4 @@
-"""What the installed Hermes reads in a text, lets a sender run and asks at the step limit, for `readers.ts`.
+"""What the installed Hermes reads in a text, lets a sender run, asks at the step limit and says of a refusal, for `readers.ts`.
 
 Runs on Hermes's own interpreter: JSON comes in on stdin and goes out on stdout.
 """
@@ -7,6 +7,7 @@ import sys
 
 from agent.context_compressor import MAX_ITERATIONS_SUMMARY_REQUEST
 from agent.context_references import parse_context_references
+from agent.turn_failure_copy import content_policy_copy
 from gateway.config import Platform, PlatformConfig
 from gateway.platforms.event import MessageEvent
 from gateway.run_platform_reconcile import platform_build_print
@@ -32,6 +33,7 @@ def build(extra: dict):
 asked = json.load(sys.stdin)
 answer = {
     "stepLimit": MAX_ITERATIONS_SUMMARY_REQUEST,
+    "refusal": content_policy_copy(label="A provider", summary=asked["refused"]),
     "picksUpLimits": build(asked["extra"]).differs(build({})),
     "texts": [read(text) for text in asked["texts"]],
     "runs": [

@@ -100,6 +100,7 @@ async function setup(t: TestContext) {
         summary: null,
         outcome: null,
         delivery: null,
+        error: null,
         dueAt: null,
       };
     },

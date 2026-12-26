@@ -13,6 +13,7 @@ import {
   type CronJob,
   type CronRun,
 } from "./routines";
+import { refusalOf } from "./turn-failure";
 
 // A trial of a routine is one run of a copy of its job, by whose name Novogent's plugin holds every
 // message and every change (hermes-plugin/trial.py). Hermes keeps the run's whole transcript, so
@@ -165,10 +166,11 @@ export function heldCalls(
  * a run whose turn ended with a reply and a held call did its work.
  */
 export const failureOf = (
-  run: Pick<CronRun, "turnError" | "outcome" | "output">,
+  run: Pick<CronRun, "turnError" | "outcome" | "output" | "error">,
   held: boolean,
 ): string | null => {
   if (run.turnError !== null) return run.turnError;
+  if (refusalOf(run.error) !== null) return run.error;
   if (held && run.outcome === "failed" && run.output) return null;
   return run.outcome === "failed" || run.outcome === "cancelled" ? "" : null;
 };

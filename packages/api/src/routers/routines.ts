@@ -4,7 +4,7 @@ import { askerId, forgetAuthority, recordAuthority, standingOf } from "../access
 import { ownDevice } from "../access/own-device";
 import type { HookAction } from "../company/hook-actions";
 
-import { routineHooks, routines as hermesRoutines } from "@novogent/hermes";
+import { refusalOf, routineHooks, routines as hermesRoutines } from "@novogent/hermes";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 
@@ -48,6 +48,7 @@ import { routineTrialSchema } from "../schemas/routine-trials";
 import {
   forgetResult,
   groupOf,
+  ALL_REFUSED,
   leftDraft,
   readResults,
   reportOf,
@@ -187,6 +188,17 @@ export const plainReason = (text: string | null | undefined) =>
     .trim()
     .slice(0, REASON_MAX);
 
+/** Why a run failed as a person reads it; a refusal in the provider's own words. */
+function failedOn(
+  text: string | null | undefined,
+  failure?: hermesRoutines.CronRun["failure"],
+): { reason: string; refused?: true } {
+  const refusal = refusalOf(text, failure);
+  return refusal === null
+    ? { reason: plainReason(text) }
+    : { reason: plainReason(refusal || text), refused: true };
+}
+
 type LastOutcome = NonNullable<Routine["lastRun"]>["outcome"];
 const LAST_OUTCOME: Record<string, LastOutcome> = {
   ok: "ok",
@@ -223,7 +235,8 @@ export function toRoutine(
         : "on";
   const reads = hermesRoutines.readsFirst(job);
   const lastAt = ms(job.last_run_at);
-  const reason = plainReason(job.last_failure?.detail ?? job.last_error);
+  const said = job.last_failure?.detail ?? job.last_error;
+  const reason = plainReason(said);
   const lastStatus =
     job.last_status === "error" && leftDraft(stored, botId, job.id, { reason, at: lastAt })
       ? "ok"
@@ -234,7 +247,7 @@ export function toRoutine(
       kind: "run",
       at: ms(job.last_failure?.at) ?? lastAt,
       times: Math.max(1, Math.round(job.failure_streak ?? 1)),
-      reason,
+      ...failedOn(said),
     };
   } else if (lastStatus === "delivery_failed") {
     failing = {
@@ -337,7 +350,12 @@ export function toRun(run: CronRun): RoutineRun {
   if (titled === "CANCELLED" || run.outcome === "cancelled")
     return { ...base, outcome: "stopped", output: null, reason: null };
   if (run.turnError !== null) {
-    return { ...base, outcome: "failed", output: null, reason: plainReason(run.turnError) };
+    return {
+      ...base,
+      outcome: "failed",
+      output: null,
+      ...failedOn(run.turnError || run.error, run.failure),
+    };
   }
   const output = run.output?.trim() ?? "";
   if (output.startsWith(FAILED_MARK)) {
@@ -348,8 +366,14 @@ export function toRun(run: CronRun): RoutineRun {
       reason: plainReason(output.slice(FAILED_MARK.length)),
     };
   }
-  if (titled === "FAILED")
-    return { ...base, outcome: "failed", output: null, reason: plainReason(detail) };
+  if (titled === "FAILED") return { ...base, outcome: "failed", output: null, ...failedOn(detail) };
+  // What the Bot wrote before its run failed is no result. A run that only lost its calls is left
+  // out, because a send kept as a draft is refused too and its reply says so.
+  if (run.outcome === "failed" && run.error !== null) {
+    const why = failedOn(run.error, run.failure);
+    if (!why.reason.startsWith(ALL_REFUSED))
+      return { ...base, outcome: "failed", output: null, ...why };
+  }
   if (run.summary !== null) {
     if (slept(output)) return { ...base, outcome: "skipped", output: null, reason: null };
     return { ...base, outcome: output ? "ok" : "unknown", output: output || null, reason: null };

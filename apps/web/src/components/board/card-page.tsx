@@ -620,7 +620,7 @@ function Settled({ card }: { card: CardView }) {
  */
 function Waiting({
   card,
-  waiting: { stuck, reason, since },
+  waiting: { stuck, reason, refused, since },
   bot,
 }: {
   card: CardView;
@@ -667,8 +667,11 @@ function Waiting({
         )
       }
     >
-      <p className="font-semibold">{t(`board.stuck.${stuck}`)}</p>
-      {reason && failed ? <HermesSays text={reason} /> : null}
+      <p className="font-semibold">{t(`board.stuck.${refused ? "refused" : stuck}`)}</p>
+      {reason && refused ? (
+        <p className="mt-0.5 break-words">{t("chat.run.refusedReason", { reason })}</p>
+      ) : null}
+      {reason && failed && !refused ? <HermesSays text={reason} /> : null}
       {reason && !failed ? <p className="mt-0.5 break-words">{reason}</p> : null}
       {sent && failed ? (
         <p data-maybe-sent className="mt-1 text-pretty">

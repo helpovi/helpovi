@@ -260,6 +260,7 @@ const run = (fields: Partial<hermesRoutines.CronRun>): hermesRoutines.CronRun =>
   summary: null,
   outcome: null,
   delivery: null,
+  error: null,
   dueAt: null,
   ...fields,
 });
@@ -280,6 +281,29 @@ test("a missed, a stopped and an undelivered run have words of their own, and a 
 
   assert.equal(toRun(run({ dueAt: 1795898701 })).dueAt, 1795898701000);
   assert.equal(toRun(run({ dueAt: 1795902241 })).dueAt, undefined);
+});
+
+test("a run its model or the provider refused is refused with their words, never done", () => {
+  const error = "RuntimeError: content_policy_blocked: I can't help with that.";
+  const refused = toRun(run({ outcome: "failed", output: "I will look first.", error }));
+  assert.deepEqual(
+    [refused.outcome, refused.refused, refused.reason, refused.output],
+    ["failed", true, "I can't help with that.", null],
+  );
+  const failing = toRoutine(
+    botId,
+    job({ last_run_at: "2026-11-28T08:00:00+03:00", last_status: "error", last_error: error }),
+  ).failing;
+  assert.deepEqual([failing?.refused, failing?.reason], [true, "I can't help with that."]);
+
+  const failed = toRun(run({ outcome: "failed", error: "RuntimeError: HTTP 500" }));
+  assert.deepEqual(
+    [failed.outcome, failed.refused, failed.reason],
+    ["failed", undefined, "HTTP 500"],
+  );
+  // Its send waits as a draft, so the run did its work.
+  const held = "RuntimeError: Every tool call in this run was refused before it ran (by a plugin).";
+  assert.equal(toRun(run({ outcome: "failed", error: held })).outcome, "ok");
 });
 
 test("a run cut at its step limit keeps how far it came and never reads as done or quiet", () => {

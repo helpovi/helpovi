@@ -4,7 +4,10 @@ import { useTranslation } from "@novogent/i18n";
 import { connectionName } from "../connections/catalog.ts";
 import { useRoutineWords } from "./routines.ts";
 
-type Run = Pick<RoutineRun, "outcome" | "startedAt" | "reason" | "dueAt" | "times" | "source">;
+type Run = Pick<
+  RoutineRun,
+  "outcome" | "startedAt" | "reason" | "refused" | "dueAt" | "times" | "source"
+>;
 
 const MINUTE_MS = 60_000;
 
@@ -30,7 +33,7 @@ export function useRunWords() {
       run.outcome === "skipped" ||
       run.outcome === "unchecked"
         ? null
-        : t(`routines.runs.${run.outcome}Status`),
+        : t(run.refused ? "routines.runs.refusedStatus" : `routines.runs.${run.outcome}Status`),
     /** What stands where a run's result would be; `count` for runs in a row told as one. */
     instead: (run: Run, count = 1): string | null => {
       switch (run.outcome) {
@@ -53,7 +56,9 @@ export function useRunWords() {
         case "cut":
           return t("routines.runs.cut");
         case "failed":
-          return run.reason ? t("chat.run.reason", { reason: run.reason }) : null;
+          return run.reason
+            ? t(run.refused ? "chat.run.refusedReason" : "chat.run.reason", { reason: run.reason })
+            : null;
         case "unknown":
           return t("routines.runs.unknown");
         case "unchecked":

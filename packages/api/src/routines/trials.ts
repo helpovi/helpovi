@@ -1,4 +1,4 @@
-import { shortArgs, type routineTrials } from "@novogent/hermes";
+import { refusalOf, shortArgs, type routineTrials } from "@novogent/hermes";
 
 import { draftOf } from "../company/decisions";
 import { FAILED_MARK, isSilent, plainReason } from "../routers/routines";
@@ -27,7 +27,7 @@ export function toTrial(reading: routineTrials.TrialReading): RoutineTrial {
     twice: reading.twice,
     output: failed === null && !quiet ? output || null : null,
     quiet,
-    reason: failed === null ? null : plainReason(failed),
+    reason: failed === null ? null : plainReason(refusalOf(failed) || failed),
     held: reading.held.map(({ kind, tool, args }) => {
       const short = shortArgs(tool, args);
       const { to, words } = draftOf(tool, args);

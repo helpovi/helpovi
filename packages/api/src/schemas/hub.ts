@@ -25,6 +25,8 @@ export const blockedCardSchema = z.object({
   kind: z.enum(["needs_input", "capability", "transient", "other", "loop", "failed"]),
   /** What the Bot needs, in its words, or what the last attempt failed on. */
   reason: z.string().nullable(),
+  /** For `failed`: its model or the provider refused the work, and `reason` is what that said. */
+  refused: z.literal(true).optional(),
   /** When it was blocked (ms). */
   since: z.number().nullable(),
   /**

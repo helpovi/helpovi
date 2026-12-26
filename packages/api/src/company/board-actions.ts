@@ -85,6 +85,7 @@ const blocked = z.strictObject({
   card: listed,
   stuck: z.enum(kanban.STUCK),
   reason: z.string().nullable(),
+  refused: z.literal(true).optional(),
   since: z.number().nullable(),
   later: z
     .array(

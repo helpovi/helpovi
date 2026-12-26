@@ -1,6 +1,7 @@
 // Checks `src/words.ts` and the limits of `src/messaging.ts` against the installed Hermes's own
 // readers, which they repeat: a Hermes that reads a new spelling must not read more than they do.
-// So is the sentence a run at its step limit is known by (`src/routines.ts`).
+// So are the sentence a run at its step limit is known by (`src/routines.ts`) and the line a card's
+// attempt prints when the provider refused it (`src/turn-failure.ts`).
 import { execFileSync } from "node:child_process";
 import { devNull } from "node:os";
 import { join } from "node:path";
@@ -9,6 +10,7 @@ import { z } from "zod";
 
 import { HermesHub, hermesProcessEnv, messaging } from "../src/index";
 import { STEP_LIMIT_REQUEST } from "../src/routines";
+import { refusalOf } from "../src/turn-failure";
 import { namesFolderFiles, opensCommand, quotedWords, settled, unsignedWords } from "../src/words";
 
 type Install = HermesHub["install"];
@@ -34,6 +36,10 @@ const TEXTS = [
 ];
 const REFUSED = ["approvals", "approve", "kanban", "pause"];
 
+const PROVIDER_WORDS = "This request was declined.";
+/** How much of a dead worker's output Hermes keeps, joined to one line (`_worker_final_output`). */
+const WORKER_OUTPUT = 400;
+
 const answerSchema = z.object({
   texts: z.array(
     z.object({ clean: z.string(), command: z.boolean(), references: z.array(z.string()) }),
@@ -48,6 +54,7 @@ const answerSchema = z.object({
   ),
   picksUpLimits: z.boolean(),
   stepLimit: z.string(),
+  refusal: z.string(),
 });
 
 /** The limits `limitSenders` writes for a new platform with `owner`, and nothing is sent. */
@@ -76,8 +83,9 @@ export async function readerProblems(install: Install): Promise<string[]> {
     extra: await limitsFor("owner"),
     senders: ["owner", "guest"],
     commands: [...REFUSED, "new", "stop"],
+    refused: PROVIDER_WORDS,
   };
-  const { texts, runs, picksUpLimits, stepLimit } = answerSchema.parse(
+  const { texts, runs, picksUpLimits, stepLimit, refusal } = answerSchema.parse(
     JSON.parse(
       execFileSync(install.bin, RUN_READERS, {
         env: { ...hermesProcessEnv(install), PYTHONDONTWRITEBYTECODE: "1" },
@@ -109,5 +117,8 @@ export async function readerProblems(install: Install): Promise<string[]> {
   if (!picksUpLimits) problems.push("keeps a running gateway on the limits it started with");
   if (stepLimit.trim() !== STEP_LIMIT_REQUEST)
     problems.push("asks a run at its step limit in other words, so a cut run reads as done");
+  const printed = refusal.replaceAll(/\s+/g, " ");
+  if ([refusal, printed.slice(-WORKER_OUTPUT)].some((text) => refusalOf(text) !== PROVIDER_WORDS))
+    problems.push("tells of a refusal in other words, so a refused card reads as failed");
   return problems;
 }

@@ -63,7 +63,7 @@ export const waitOf = (stored: StoredResults, botId: string, routineId: string) 
   stored.get(key(botId, routineId))?.waits;
 
 /** Hermes's reason for a run in which every call was refused, which a send kept as a draft is too. */
-const ALL_REFUSED = "Every tool call in this run was refused before it ran";
+export const ALL_REFUSED = "Every tool call in this run was refused before it ran";
 /** Longer than the run that wrote the draft takes; Hermes dates a run by its end. */
 const RUN_MS = 60 * 60_000;
 

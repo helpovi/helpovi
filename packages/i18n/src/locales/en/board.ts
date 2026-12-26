@@ -263,8 +263,10 @@ export const board = {
     reclaimed: "Taken back",
     failed: "An attempt failed: {{reason}}",
     failedPlain: "An attempt failed",
+    failedRefused: "The AI service refused an attempt: {{reason}}",
     gaveUp: "Stopped trying: {{reason}}",
     gaveUpPlain: "Stopped trying",
+    gaveUpRefused: "Stopped trying, the AI service refused: {{reason}}",
     waits: "Waits for another task: {{reason}}",
     waitsPlain: "Waits for another task",
     sentBack: "The check sent it back: {{reason}}",
@@ -333,5 +335,6 @@ export const board = {
     asked: "Needs you",
     loop: "Keeps stopping for the same reason",
     failed: "Couldn’t finish and stopped trying",
+    refused: "The AI service refused the work",
   },
 } as const;

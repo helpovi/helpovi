@@ -158,6 +158,8 @@ export const cardEventSchema = z.object({
   at: z.number(),
   /** The Bot a card went to, the status a move went to, a block's reason, a failure or a `CardHold`. */
   detail: z.string().nullable(),
+  /** The model or its provider refused the attempt; `detail` is what that said. */
+  refused: z.literal(true).optional(),
   /** For `scheduled`, when it comes back by itself (ms). */
   until: z.number().optional(),
 });
@@ -208,6 +210,8 @@ export const cardViewSchema = boardCardSchema.extend({
     .object({
       stuck: stuckSchema,
       reason: z.string().nullable(),
+      /** Its model or the provider refused the work; `reason` is what that said. */
+      refused: z.literal(true).optional(),
       /** When it stopped (ms), which tells one question of the card from the next. */
       since: z.number().nullable(),
     })

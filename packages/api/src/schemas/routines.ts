@@ -209,6 +209,8 @@ export const routineSchema = z.object({
       at: z.number().nullable(),
       times: z.number().int().min(1),
       reason: z.string(),
+      /** The model or its provider refused the newest run; `reason` is what that said. */
+      refused: z.literal(true).optional(),
     })
     .nullable(),
   /**
@@ -344,6 +346,8 @@ export const routineRunSchema = z.object({
   /** Where the files its `::preview` lines name are read, by the name in the line. */
   previews: z.array(previewRefSchema).optional(),
   reason: z.string().nullable(),
+  /** For `failed`: the model or its provider refused the run, and `reason` is what that said. */
+  refused: z.literal(true).optional(),
   /**
    * Decisions the run's Bot brought to a person while the run went on (an escalation, a held
    * draft, a review or a takeover request), oldest first.

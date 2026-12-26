@@ -723,6 +723,46 @@ test("a routine that fails says so once for the streak, with Hermes's reason", a
   }
 });
 
+test("a routine the model refused says so in the model's own words", async ({
+  page,
+  owner,
+  stack,
+}) => {
+  const cookies = await cookiesOf(owner);
+  const said = "The fake model may not answer this.";
+  const made = await make(
+    stack,
+    cookies,
+    `Smoke refused ${tag()}`,
+    "[[scenario: declined]] routine smoke",
+  );
+  try {
+    const asked = { botId: fixtures.bora };
+    await rpc(stack, "routines/runNow", { ...asked, routineId: made.id }, cookies, 60_000);
+    await expect
+      .poll(
+        async () => {
+          const runs = (await rpc(stack, "routines/recentRuns", asked, cookies, 60_000)) as {
+            routineId: string;
+            outcome: string;
+            refused?: true;
+            reason: string | null;
+          }[];
+          const run = runs.find(({ routineId }) => routineId === made.id);
+          return run && [run.outcome, run.refused, run.reason];
+        },
+        { timeout: 90_000 },
+      )
+      .toEqual(["failed", true, said]);
+    await page.goto(`/bots/${fixtures.bora}/routines/${made.id}`);
+    await expect(page.locator("main article [data-failing=run]")).toContainText(said, {
+      timeout: 60_000,
+    });
+  } finally {
+    await cleanUp(stack, cookies);
+  }
+});
+
 test("a routine's result shows its top as a card in the chat and opens in full beside it, and a failed run offers to run again", async ({
   page,
   capture,

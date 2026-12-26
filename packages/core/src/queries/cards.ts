@@ -121,18 +121,24 @@ export function useAskerOf(
 export const laterCount = (card: Pick<BlockedCard, "later" | "laterHidden">): number =>
   (card.later?.length ?? 0) + (card.laterHidden ?? 0);
 
+/** What a blocked card waits on a person for, in a few words. */
+export const blockedKind = (
+  card: Pick<BlockedCard, "kind" | "refused">,
+  t: ReturnType<typeof useTranslation>["t"],
+): string => t(`company.hub.card.kind.${card.refused ? "refused" : card.kind}`);
+
 /** Who blocked a card, what it needs, how much work waits for it and since when, as one line. */
 export function useBlockedLine() {
   const { t } = useTranslation();
   const sayBot = useSayBot();
   const ago = useAgo();
   return (
-    card: Pick<BlockedCard, "botId" | "kind" | "since" | "later" | "laterHidden">,
+    card: Pick<BlockedCard, "botId" | "kind" | "refused" | "since" | "later" | "laterHidden">,
     bot: Pick<Bot, "name"> | undefined,
   ): string =>
     parts(
       card.botId ? sayBot(bot?.name, card.botId) : t("company.hub.card.nobody"),
-      t(`company.hub.card.kind.${card.kind}`),
+      blockedKind(card, t),
       laterCount(card) > 0 ? t("company.hub.card.later", { count: laterCount(card) }) : null,
       card.since === null ? null : ago(card.since),
     );

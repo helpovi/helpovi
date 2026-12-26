@@ -1,6 +1,6 @@
 import type { Routine } from "@novogent/api/schemas/routines";
 import { groupDays, groupRoutines, routineKey, waitNeedsPerson } from "@novogent/core";
-import { useRoutineWait, useRoutineWords, lastRunText } from "@novogent/core/queries";
+import { failingLine, lastRunText, useRoutineWait, useRoutineWords } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Switch } from "@novogent/ui/components/switch";
 import { cn } from "@novogent/ui/lib/utils";
@@ -132,11 +132,7 @@ function Row({
     line = lead(routine.status === "paused" ? t("routines.card.paused") : t("routines.card.done"));
   } else if (failing) {
     tone = "text-ink";
-    line = lead(
-      failing.kind === "delivery"
-        ? t("routines.failing.delivery")
-        : t("routines.failing.run", { count: failing.times }),
-    );
+    line = lead(failingLine(failing, t));
   } else if (split) {
     line = lead(words.schedule(routine));
   } else if (routine.nextRunAt !== null) {

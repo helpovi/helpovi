@@ -269,6 +269,7 @@ test("a card Hermes gave up on, one in a block loop and one held after a sign-in
   const { api, requests } = board(
     [
       card("t-gave", "blocked", null),
+      card("t-refused", "blocked", null),
       { ...card("t-loop", "triage", "capability"), block_recurrences: 2 },
       { ...card("t-held", "ready", null), last_failure_error: denied },
       card("t-unsorted", "triage", null),
@@ -279,6 +280,11 @@ test("a card Hermes gave up on, one in a block loop and one held after a sign-in
         event("blocked", { reason: "An old question?" }),
         event("gave_up", { error: "The worker did not start" }),
       ],
+      "t-refused": [
+        event("gave_up", {
+          error: "content_policy_blocked: This request was declined.",
+        }),
+      ],
       "t-loop": [event("block_loop_detected", { reason: "Needs the bank's code" })],
       "t-held": [event("respawn_guarded", { reason: "blocker_auth" })],
       "t-cooling": [event("respawn_guarded", { reason: "rate_limit_cooldown" })],
@@ -287,11 +293,12 @@ test("a card Hermes gave up on, one in a block loop and one held after a sign-in
   hub.api.request = api.request;
   const read = await call(hubRouter.board, undefined, { context });
   assert.deepEqual(
-    read.blocked.map(({ id, kind, reason }) => [id, kind, reason]),
+    read.blocked.map(({ id, kind, reason, refused }) => [id, kind, reason, refused]),
     [
-      ["t-gave", "failed", "The worker did not start"],
-      ["t-loop", "loop", "Needs the bank's code"],
-      ["t-held", "failed", denied],
+      ["t-gave", "failed", "The worker did not start", undefined],
+      ["t-refused", "failed", "This request was declined.", true],
+      ["t-loop", "loop", "Needs the bank's code", undefined],
+      ["t-held", "failed", denied, undefined],
     ],
   );
   const answer = (id: string, text: string) =>

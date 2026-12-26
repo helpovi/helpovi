@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { HermesApiError, type HermesApi } from "./api";
 import { assertProfileName } from "./profile-name";
+import { refusalOf } from "./turn-failure";
 
 // Hermes's Kanban board, read and written through the Kanban plugin's REST routes on the API host
 // (`plugins/kanban/dashboard/plugin_api.py`); the gateway serves no Kanban method. One board per
@@ -541,6 +542,8 @@ export interface PersonWait {
   stuck: Stuck;
   /** What the Bot needs in its words, or what the last attempt failed on. */
   reason: string | null;
+  /** Its model or the provider refused the work, and `reason` is what that said. */
+  refused?: true | undefined;
   /** When it stopped (seconds). */
   since: number | null;
 }
@@ -574,6 +577,17 @@ const mayWait = (card: KanbanCard): boolean =>
   (card.status === "triage" && (card.block_recurrences ?? 0) > 1) ||
   (card.status === "ready" && !!card.last_failure_error);
 
+/** A card whose attempts ended, with the provider's own words when it refused the work. */
+function failedWait(error: string | null, since: number | null): PersonWait {
+  const refusal = refusalOf(error);
+  return {
+    stuck: "failed",
+    reason: refusal || error,
+    ...(refusal === null ? {} : { refused: true as const }),
+    since,
+  };
+}
+
 /**
  * What the card waits on a person for, from its events, oldest first; null for one that moves on by
  * itself. Hermes leaves every `blocked` card to a person, sends one blocked again for the same cause
@@ -589,20 +603,17 @@ export function waitsOnPerson(
     const held = events.findLast((event) => event.kind === "respawn_guarded");
     if (held?.payload?.reason !== "blocker_auth") return null;
     const failed = events.findLast((event) => words(event.payload?.error) !== null);
-    return {
-      stuck: "failed",
-      reason: words(card.last_failure_error),
-      since: failed?.created_at ?? held.created_at ?? null,
-    };
+    return failedWait(
+      words(card.last_failure_error),
+      failed?.created_at ?? held.created_at ?? null,
+    );
   }
   const stop = events.findLast((event) => STOPS[event.kind] !== undefined);
   const stuck = (stop && STOPS[stop.kind]) ?? "asked";
   if (card.status === "triage" && stuck !== "loop") return null;
-  return {
-    stuck,
-    reason: words(stop?.payload?.[stuck === "failed" ? "error" : "reason"]),
-    since: stop?.created_at ?? card.created_at ?? null,
-  };
+  const since = stop?.created_at ?? card.created_at ?? null;
+  if (stuck === "failed") return failedWait(words(stop?.payload?.error), since);
+  return { stuck, reason: words(stop?.payload?.reason), since };
 }
 
 const linkedSchema = z.object({

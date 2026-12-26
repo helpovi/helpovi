@@ -87,11 +87,11 @@ export function RunDetail({
             aria-hidden
           />
           <span>
-            <span className="block font-medium">{t("chat.run.failed")}</span>
+            <span className="block font-medium">
+              {t(run.refused ? "chat.run.refused" : "chat.run.failed")}
+            </span>
             {run.reason ? (
-              <span className="block text-footnote text-ink-2">
-                {t("chat.run.reason", { reason: run.reason })}
-              </span>
+              <span className="block text-footnote text-ink-2">{says.instead(run)}</span>
             ) : null}
           </span>
         </p>

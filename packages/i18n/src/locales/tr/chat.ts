@@ -322,6 +322,7 @@ export const chat: Catalog["chat"] = {
   },
   run: {
     failed: "Başarısız",
+    refused: "Yapay zeka hizmeti bu çalışmayı reddetti",
     noResult: "Sonuçsuz bitti",
     needsYou_one: "Senden bekleniyor: {{count}}",
     needsYou_other: "Senden bekleniyor: {{count}}",
@@ -342,6 +343,7 @@ export const chat: Catalog["chat"] = {
     untitled: "Bir karar",
     result: "Sonuç",
     reason: "Hermes şunu söyledi: {{reason}}",
+    refusedReason: "Yapay zeka hizmetinin yanıtı: {{reason}}",
     openRoutine: "Rutini aç",
     gone: "Bu çalışmanın ayrıntısı artık okunamıyor.",
   },

@@ -265,8 +265,10 @@ export const board: Catalog["board"] = {
     reclaimed: "Geri alındı",
     failed: "Bir deneme başarısız oldu: {{reason}}",
     failedPlain: "Bir deneme başarısız oldu",
+    failedRefused: "Yapay zeka hizmeti bir denemeyi reddetti: {{reason}}",
     gaveUp: "Denemeyi bıraktı: {{reason}}",
     gaveUpPlain: "Denemeyi bıraktı",
+    gaveUpRefused: "Denemeyi bıraktı, yapay zeka hizmeti reddetti: {{reason}}",
     waits: "Başka bir görevi bekliyor: {{reason}}",
     waitsPlain: "Başka bir görevi bekliyor",
     sentBack: "Kontrol geri gönderdi: {{reason}}",
@@ -335,5 +337,6 @@ export const board: Catalog["board"] = {
     asked: "Seni bekliyor",
     loop: "Aynı nedenle durup duruyor",
     failed: "Bitiremedi, denemeyi bıraktı",
+    refused: "Yapay zeka hizmeti işi reddetti",
   },
 };

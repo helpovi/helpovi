@@ -3,7 +3,8 @@
 `result-of` names the routine whose result started a turn in its Bot's own chat. Hermes admits a
 result into the Bot Chat under a delivery id made from the routine and its run
 (`cron/scheduler_delivery.py`). The Novogent server asks here, so that the turn acts for the person
-the routine runs for. `due` says when each run was due, so that a late one and a missed one can say so.
+the routine runs for. `due` says when each run was due, so that a late one and a missed one can say so,
+and why a run failed, which Hermes's run history leaves out.
 `followed` counts how often routines looked and woke the Bot, and lists the runs that did.
 `events/preview` reads an app as a routine that starts by itself would, and keeps nothing of it.
 `post` hands a finished run's result to a group. Hermes's own delivery there does not know the people
@@ -72,15 +73,16 @@ def _due(asked: Routine) -> list[dict]:
     with _config_profile_scope(asked.profile, named=True):
         return [
             {"id": run["id"], "status": run["status"], "due": run["scheduled_instant"],
-             "finished": run["finished_at"]}
+             "finished": run["finished_at"],
+             "error": run["error"] if run["status"] == "failed" else None}
             for run in list_executions(job_id=asked.routine, limit=RUNS_OF_ONE)
-            if run["scheduled_instant"]
+            if run["scheduled_instant"] or run["status"] == "failed"
         ]
 
 
 @router.post("/routines/due")
 async def due(asked: Routine) -> dict:
-    """The runs that had a time, newest first; one started by hand or by a webhook has none."""
+    """The runs that had a time or failed, newest first; one started by hand or by a webhook has no time."""
     return {"runs": await asyncio.to_thread(_due, asked)}
 
 

@@ -167,7 +167,11 @@ function CardWords({ card, bot }: { card: BlockedCard; bot: Pick<Bot, "name"> | 
   };
   return (
     <form onSubmit={onSubmit}>
-      {card.reason && failed ? (
+      {card.reason && card.refused ? (
+        <p className="mt-3 text-subhead text-pretty break-words select-text">
+          {t("chat.run.refusedReason", { reason: card.reason })}
+        </p>
+      ) : card.reason && failed ? (
         <HermesSays text={card.reason} />
       ) : card.reason ? (
         <blockquote className="mt-3 rounded-lg bg-fill-2 px-3 py-2 text-subhead text-pretty break-words whitespace-pre-wrap select-text">

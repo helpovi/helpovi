@@ -162,6 +162,7 @@ export function useRoutineRuns(
 const TALLY = [
   ["ok", "routines.detail.tallyOk"],
   ["failed", "routines.detail.tallyFailed"],
+  ["refused", "routines.detail.tallyRefused"],
   ["missed", "routines.detail.tallyMissed"],
   ["stopped", "routines.detail.tallyStopped"],
   ["cut", "routines.detail.tallyCut"],
@@ -174,16 +175,29 @@ const TALLY = [
 ] as const;
 
 /** How many of the runs went each way, in one line: "5 done · 1 failed". */
-export function useRunTally(): (runs: readonly Pick<RoutineRun, "outcome">[]) => string {
+export function useRunTally(): (
+  runs: readonly Pick<RoutineRun, "outcome" | "refused">[],
+) => string {
   const { t } = useTranslation();
   return (runs) =>
-    TALLY.map(([outcome, key]) => {
-      const count = runs.filter((run) => run.outcome === outcome).length;
+    TALLY.map(([went, key]) => {
+      const count = runs.filter((run) => (run.refused ? "refused" : run.outcome) === went).length;
       return count ? t(key, { count }) : "";
     })
       .filter(Boolean)
       .join(" · ");
 }
+
+/** What a failing routine says in one line. */
+export const failingLine = (
+  failing: NonNullable<Routine["failing"]>,
+  t: ReturnType<typeof useTranslation>["t"],
+): string =>
+  failing.kind === "delivery"
+    ? t("routines.failing.delivery")
+    : failing.refused
+      ? t("routines.failing.refused")
+      : t("routines.failing.run", { count: failing.times });
 
 /** How a routine's newest run went, for a routine with no run ahead to name. */
 export function lastRunText(

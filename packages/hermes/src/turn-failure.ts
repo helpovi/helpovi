@@ -73,6 +73,34 @@ export const isRestartNotice = (text: string | null | undefined): boolean =>
 export const isFailureNotice = (text: string | null | undefined): boolean =>
   !!text && (isStopNotice(text) || NOTICES.some((notice) => text.trimStart().startsWith(notice)));
 
+/** The causes with which a model or its provider refuses the request itself (`POLICY_REFUSAL_REASONS`). */
+const REFUSALS = "content_policy_blocked|guardrail_blocked|data_policy_denied";
+const REFUSAL_CODE = new RegExp(`^(?:${REFUSALS})$`);
+const CODED = new RegExp(`^(?:\\w*Error:\\s*)?(?:${REFUSALS}):\\s*([\\s\\S]*)$`);
+// A card's attempt leaves only the end of what it printed, on one line or as Python writes a string.
+const PRINTED =
+  /(?:safety filter refused this request|Archive it from its tab menu\))[\s\S]*?Provider said:\s*([\s\S]*)$/;
+
+/**
+ * What the provider said when it, or its model, refused the request; null for a failure of another
+ * kind. Read from the text Hermes keeps of the failure: its cause and the provider's words, or the
+ * line Hermes prints for a person (`content_policy_copy`). `failure` is the cause where it kept one.
+ */
+export function refusalOf(
+  text: string | null | undefined,
+  failure?: Pick<TurnFailure, "code"> | null,
+): string | null {
+  const said = (text ?? "").trim();
+  const words = (CODED.exec(said) ?? PRINTED.exec(said))?.[1];
+  if (words === undefined) return failure && REFUSAL_CODE.test(failure.code) ? said : null;
+  const line = words.split(/\\n|\n/)[0]?.trim() ?? "";
+  const quote = line.at(-1);
+  // Python's closing quote, which opened before the part that is read here.
+  return (quote === "'" || quote === '"') && line.indexOf(quote) === line.length - 1
+    ? line.slice(0, -1).trimEnd()
+    : line;
+}
+
 const failedRow = z.object({
   error: z.string().nullish().catch(null),
   error_surface: z.unknown().optional(),

@@ -78,7 +78,7 @@ async function readHome(
     if (!route) board.boardRead = false;
     return route;
   };
-  for (const { card, stuck, reason, since, later } of blocked ?? []) {
+  for (const { card, stuck, reason, refused, since, later } of blocked ?? []) {
     if (card.idempotency_key && pending.has(card.idempotency_key)) continue;
     const route = await reference(card.id);
     if (!route) continue;
@@ -98,6 +98,7 @@ async function readHome(
       ...assigned(card.assignee, since, route.leftBy),
       kind: kindOf(stuck, card.block_kind),
       reason,
+      ...(refused ? { refused } : {}),
       since: ms(since),
       ...(waiting.length > 0 ? { later: waiting } : {}),
     });

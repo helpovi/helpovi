@@ -29,6 +29,7 @@
 //              meanwhile (a message steered into the turn reaches the model after the command)
 //   image      looks at the image named after the scenario ("[[scenario: image /abs/path.png]]")
 //   fail       the request is refused (400), which Hermes reports as a failed turn
+//   declined   the model declines to answer (`content_filter`), which Hermes calls a refusal
 //   background a command started in the background that outlives the turn by about 8 s, then exits
 //   deliver    hands over the files named after the scenario ("[[scenario: deliver /abs/a.png
 //              /abs/b.csv]]"): a picture as a MEDIA line, any other file as a bare path
@@ -994,6 +995,8 @@ function scenario(
       ];
     case "fail":
       return [{ fail: true }];
+    case "declined":
+      return [{ text: "The fake model may not answer this.", finish: "content_filter" }];
     case "background":
       return [
         { tool: "terminal", args: { command: "sleep 8", background: true } },
@@ -1678,7 +1681,7 @@ const server = createServer(async (req, res) => {
                 content,
                 ...(move.reasoning ? { reasoning_content: move.reasoning } : {}),
               },
-          finish_reason: toolCall ? "tool_calls" : "stop",
+          finish_reason: toolCall ? "tool_calls" : (move.finish ?? "stop"),
         },
       ],
       usage,
@@ -1721,7 +1724,7 @@ const server = createServer(async (req, res) => {
       if (word) send({ content: word });
       await new Promise((r) => setTimeout(r, pace));
     }
-    send({}, "stop", { usage });
+    send({}, move.finish ?? "stop", { usage });
   }
   res.write("data: [DONE]\n\n");
   res.end();

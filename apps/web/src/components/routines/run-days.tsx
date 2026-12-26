@@ -173,7 +173,7 @@ function RunRow({
       <span className={cn("min-w-0 flex-1", quiet && "text-ink-2")}>
         <span className="flex items-baseline gap-2">
           <span className="min-w-0 truncate text-subhead font-medium">
-            {bot ? run.routine : t(look.label)}
+            {bot ? run.routine : t(run.refused ? "routines.runs.refusedStatus" : look.label)}
           </span>
           {bot ? (
             <span className="hidden flex-none truncate text-footnote text-ink-2 min-[480px]:inline">

@@ -89,11 +89,13 @@ test("a call another gate refused, or that failed, is not counted as held", () =
 });
 
 test("a run Hermes fails because the trial held its only call went well, and other failures stay", () => {
-  const run = { turnError: null, outcome: "failed", output: "Sent." };
+  const run = { turnError: null, outcome: "failed", output: "Sent.", error: null };
   assert.equal(failureOf(run, true), null);
   assert.equal(failureOf(run, false), "");
   assert.equal(failureOf({ ...run, output: null }, true), "");
   assert.equal(failureOf({ ...run, turnError: "No credit" }, true), "No credit");
+  const refused = "RuntimeError: content_policy_blocked: Declined.";
+  assert.equal(failureOf({ ...run, error: refused }, true), refused);
 });
 
 test("the plugin marks a trial and answers its calls with the words read here", async () => {

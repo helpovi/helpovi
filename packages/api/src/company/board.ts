@@ -1,5 +1,5 @@
 import type { Database } from "@novogent/db";
-import { kanban, type HermesHub } from "@novogent/hermes";
+import { kanban, refusalOf, type HermesHub } from "@novogent/hermes";
 
 import {
   BOARD_COLUMNS,
@@ -144,6 +144,12 @@ function toEvent(owner: OwnerAt, event: kanban.CardDetail["events"][number]): Ca
     at,
     detail,
   });
+  const attempt = (kind: "failed" | "gaveUp", said: string | null): CardEvent => {
+    const refusal = refusalOf(said);
+    return refusal === null
+      ? of(kind, text(payload.error))
+      : { ...of(kind, refusal || null), refused: true };
+  };
   switch (event.kind) {
     case "created":
       return of("created");
@@ -196,9 +202,10 @@ function toEvent(owner: OwnerAt, event: kanban.CardDetail["events"][number]): Ca
     case "timed_out":
     case "spawn_failed":
     case "rate_limited":
-      return of("failed", text(payload.error));
+      // Hermes names no cause of a crash, only the last words the attempt printed.
+      return attempt("failed", text(payload.error) ?? text(payload.worker_output));
     case "gave_up":
-      return of("gaveUp", text(payload.error));
+      return attempt("gaveUp", text(payload.error));
     default:
       return null;
   }
@@ -215,7 +222,12 @@ export function presentCard(
   const { body, doneWhen, handling } = splitBody(detail.task.body ?? "");
   return {
     ...toCard(owner, detail.task, assignedAt),
-    waiting: wait && { stuck: wait.stuck, reason: wait.reason, since: ms(wait.since) },
+    waiting: wait && {
+      stuck: wait.stuck,
+      reason: wait.reason,
+      ...(wait.refused ? { refused: wait.refused } : {}),
+      since: ms(wait.since),
+    },
     body,
     handling,
     doneWhen,

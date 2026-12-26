@@ -107,6 +107,7 @@ export const company = {
         other: "Stopped and waits for you",
         loop: "Keeps stopping for the same reason",
         failed: "Couldn’t finish and stopped trying",
+        refused: "The AI service refused the work",
       },
       nobody: "Not assigned",
       answerLabel: "Your answer to {{title}}",

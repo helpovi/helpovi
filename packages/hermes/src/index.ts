@@ -87,7 +87,13 @@ export {
 } from "./device-connection";
 export { readHelperReports, splitUnread, type HelperReport } from "./delegations";
 export * as helpers from "./helpers";
-export { isFailureNotice, isRestartNotice, isStopNotice, storedFailure } from "./turn-failure";
+export {
+  isFailureNotice,
+  isRestartNotice,
+  isStopNotice,
+  refusalOf,
+  storedFailure,
+} from "./turn-failure";
 export { profileDirectory } from "./discovery";
 export type { DiscoveredHome, DiscoveredProfile } from "./discovery";
 export { HermesHub, type HermesHubOptions } from "./hub";

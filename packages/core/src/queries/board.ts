@@ -344,7 +344,10 @@ export function useBoardColumns(bots: readonly Bot[]) {
     reasons: new Map(
       (hub.data?.blocked ?? []).flatMap((card) => {
         // Why a run failed is the engine's own technical text; the card's page keeps it folded.
-        const reason = card.kind === "failed" ? t("board.stuck.failed") : card.reason;
+        const reason =
+          card.kind === "failed"
+            ? t(card.refused ? "board.stuck.refused" : "board.stuck.failed")
+            : card.reason;
         return reason ? [[card.id, reason]] : [];
       }),
     ),
@@ -431,6 +434,11 @@ export function useHistoryLine(bots: readonly Bot[]): (event: CardEvent) => stri
           : t("board.events.blockedPlain");
       case "failed":
       case "gaveUp":
+        if (event.refused && event.detail)
+          return t(`board.events.${event.kind}Refused`, { reason: event.detail });
+        return event.detail
+          ? t(`board.events.${event.kind}`, { reason: event.detail })
+          : t(`board.events.${event.kind}Plain`);
       case "waits":
       case "sentBack":
         return event.detail

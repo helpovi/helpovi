@@ -1,6 +1,7 @@
 import type { Routine, RoutineList } from "@novogent/api/schemas/routines";
 import { waitNeedsPerson, type GalleryKey } from "@novogent/core";
 import {
+  failingLine,
   useBotOf,
   useRoutineGroup,
   useRoutineToggle,
@@ -205,10 +206,6 @@ export function FailingNote({
   className?: string;
 }) {
   const { t } = useTranslation();
-  const headline =
-    failing.kind === "delivery"
-      ? t("routines.failing.delivery")
-      : t("routines.failing.run", { count: failing.times });
   return (
     <div
       data-failing={failing.kind}
@@ -220,8 +217,14 @@ export function FailingNote({
         aria-hidden
       />
       <div className="min-w-0 flex-1 text-footnote compact:text-subhead">
-        <p className="font-semibold">{headline}</p>
-        {failing.reason ? <p>{t("routines.failing.reason", { reason: failing.reason })}</p> : null}
+        <p className="font-semibold">{failingLine(failing, t)}</p>
+        {failing.reason ? (
+          <p>
+            {t(failing.refused ? "chat.run.refusedReason" : "routines.failing.reason", {
+              reason: failing.reason,
+            })}
+          </p>
+        ) : null}
         <p className="mt-1 text-ink-2">{t("routines.failing.help", { name: botName })}</p>
       </div>
     </div>

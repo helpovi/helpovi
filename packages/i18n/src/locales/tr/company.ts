@@ -109,6 +109,7 @@ export const company: Catalog["company"] = {
         other: "Durdu, seni bekliyor",
         loop: "Aynı nedenle durup duruyor",
         failed: "Bitiremedi, denemeyi bıraktı",
+        refused: "Yapay zeka hizmeti işi reddetti",
       },
       nobody: "Kimseye verilmedi",
       answerLabel: "{{title}} için cevabın",

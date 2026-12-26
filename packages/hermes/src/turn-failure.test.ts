@@ -6,6 +6,7 @@ import {
   isFailureNotice,
   isRestartNotice,
   isStopNotice,
+  refusalOf,
   storedFailure,
   turnFailure,
 } from "./turn-failure";
@@ -44,6 +45,31 @@ test("a routine's failed run also names the account and the model it was sent to
 test("a turn without the descriptor, or with one of another shape, names no cause", () => {
   assert.equal(turnFailure(undefined), null);
   assert.equal(turnFailure({ message: "invalid api key" }), null);
+});
+
+test("a refusal is told from what Hermes keeps of it, in the provider's own words", () => {
+  const said = "This request can't be answered.";
+  const printed = `Ada's safety filter refused this request, so the model didn't answer. Start a new chat with /new (in a Bot Chat, Archive it from its tab menu).\n\nProvider said: ${said}`;
+  assert.equal(refusalOf(`RuntimeError: content_policy_blocked: ${said}`), said);
+  assert.equal(refusalOf(printed), said);
+  // A dead worker's last words, on one line, cut at the front and quoted by Python.
+  const cut = printed.replace("\n\n", " ").slice(-90);
+  assert.equal(refusalOf(`pid 7 exited with code 1 — last output: "${cut}"`), said);
+  assert.equal(
+    refusalOf("HTTP 403: injection", { code: "guardrail_blocked" }),
+    "HTTP 403: injection",
+  );
+});
+
+test("a failure of another kind, or one that only speaks of a refusal, is not one", () => {
+  for (const text of [
+    null,
+    "",
+    "HTTP 429: slow down",
+    "The bank refused: content_policy_blocked: no",
+  ])
+    assert.equal(refusalOf(text), null);
+  assert.equal(refusalOf("Provider said: overloaded", { code: "overloaded" }), null);
 });
 
 test("a stored failed turn gives its cause, and a reply gives none", () => {

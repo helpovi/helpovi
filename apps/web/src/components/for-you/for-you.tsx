@@ -13,6 +13,7 @@ import {
   answeredKey,
   ASK_KINDS,
   askPlace,
+  blockedKind,
   DECISION,
   standingOf,
   useAnsweredToday,
@@ -690,10 +691,7 @@ function OpenCard({ card, titled }: { card: BlockedCard; titled: boolean }) {
           )
         }
         by={known?.name ?? t("company.hub.card.nobody")}
-        meta={[
-          t(`company.hub.card.kind.${card.kind}`),
-          card.since === null ? null : time(card.since, Date.now()),
-        ]
+        meta={[blockedKind(card, t), card.since === null ? null : time(card.since, Date.now())]
           .filter(Boolean)
           .join(" · ")}
         pill={t("botState.waiting")}

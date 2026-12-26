@@ -38,6 +38,21 @@ class RoutineRoutesTest(unittest.TestCase):
         other = client.post("/routines/due", json={"profile": "default", "routine": "job2"}).json()
         self.assertEqual(other, {"runs": []})
 
+    def test_a_failed_run_says_why_even_without_a_time_and_a_finished_one_does_not(self):
+        client = self.client()
+        from cron import executions
+
+        failed = executions.create_execution("job1", source="direct")["id"]
+        reason = "RuntimeError: content_policy_blocked: The request was declined."
+        executions.finish_execution(failed, success=False, error=reason)
+        done = executions.create_execution(
+            "job1", source="direct", scheduled_instant="2026-11-27T09:00:00+00:00",
+        )["id"]
+        executions.finish_execution(done, success=True)
+        answer = client.post("/routines/due", json={"profile": "default", "routine": "job1"}).json()
+        runs = {run["id"]: (run["due"] is None, run["error"]) for run in answer["runs"]}
+        self.assertEqual(runs, {failed: (True, reason), done: (False, None)})
+
     def test_a_look_counts_as_one_that_woke_the_bot_only_with_a_session(self):
         client = self.client()
         from cron import executions

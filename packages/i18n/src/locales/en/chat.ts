@@ -324,6 +324,7 @@ export const chat = {
   },
   run: {
     failed: "Failed",
+    refused: "The AI service refused this run",
     noResult: "Ended without a result",
     needsYou_one: "Needs you: {{count}}",
     needsYou_other: "Needs you: {{count}}",
@@ -344,6 +345,7 @@ export const chat = {
     untitled: "A decision",
     result: "Result",
     reason: "Hermes said: {{reason}}",
+    refusedReason: "The AI service said: {{reason}}",
     openRoutine: "Open the routine",
     gone: "This run’s details can no longer be read.",
   },
