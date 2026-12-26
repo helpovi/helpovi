@@ -171,8 +171,10 @@ function standsOf(
 /** The mailboxes the caller's Bots reach, and which of them are the caller's own. */
 export async function mailboxesFor(context: Asker, userId: string, signal?: AbortSignal) {
   const unread: string[] = [];
+  const { access } = context;
+  const bots = [...access.bots("assign")];
   const found = await Promise.all(
-    [...context.access.bots("assign")].map(async (botId): Promise<Mailbox[]> => {
+    bots.map(async (botId): Promise<Mailbox[]> => {
       try {
         const [accounts, mine] = await Promise.all([
           accountsOf(context, botId, START_APPS.mail, signal),
@@ -183,7 +185,7 @@ export async function mailboxesFor(context: Asker, userId: string, signal?: Abor
           botId,
           accountId: account.id,
           // Somebody else's address is for whoever sees to the accounts.
-          label: own.has(account.id) || context.access.owner ? account.label : "",
+          label: own.has(account.id) || access.owner ? account.label : "",
           stands: standsOf(account, accounts, own),
         }));
       } catch {
@@ -192,7 +194,8 @@ export async function mailboxesFor(context: Asker, userId: string, signal?: Abor
       }
     }),
   );
-  return { mailboxes: found.flat(), unread, connects: context.access.owner };
+  const connectOn = bots.filter((botId) => access.owner || access.may(botId, "manage"));
+  return { mailboxes: found.flat(), unread, connectOn };
 }
 
 /**

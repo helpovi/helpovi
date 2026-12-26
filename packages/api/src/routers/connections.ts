@@ -7,6 +7,7 @@ import {
   cancelConnection,
   connectionStatus,
 } from "../company/connection-returns";
+import { ownMailboxes, ownMailboxRefusal, removeOwnMailbox } from "../company/own-mailbox";
 import { forgetToolPrices, setToolPrices, toolPricesOf } from "../company/tool-prices";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
@@ -14,7 +15,12 @@ import { z } from "zod";
 import { CONNECTION_DIRECTORY } from "../connection-directory";
 import type { Context } from "../context";
 import { onOwnDevice } from "../access/own-device";
-import { personProcedure, protectedProcedure, superadminProcedure } from "../index";
+import {
+  personProcedure,
+  protectedProcedure,
+  signedInProcedure,
+  superadminProcedure,
+} from "../index";
 import {
   addByAddressResultSchema,
   connectionAnswerSchema,
@@ -40,6 +46,7 @@ import {
   hostedRenameResultSchema,
   hostedSignInSchema,
   hostedToolSchema,
+  ownMailboxesSchema,
 } from "../schemas/hosted-apps";
 import { setToolPricesSchema, toolPricesSchema } from "../schemas/tool-prices";
 import { connectionsOut } from "../waiting/holds";
@@ -47,8 +54,8 @@ import { readHostedApps, repairDesk } from "../waiting/start";
 import { botIdSchema } from "../schemas/bots";
 
 // Connections are per Bot: Hermes keeps each profile's MCP servers and their sign-ins in that
-// profile, so every signed-in person may change them for any Bot, as with the Bot's chat. The apps
-// Hermes connects through its maker are not: every Bot on the same computer reaches their accounts.
+// profile, and an owner changes them. The apps Hermes connects through its maker are not: every Bot
+// on the same computer reaches their accounts. A manager connects there their own mailbox alone.
 
 const botInput = z.object({ botId: botIdSchema });
 const connectionInput = botInput.extend({ connection: connectionNameSchema });
@@ -320,12 +327,15 @@ export const connectionsRouter = {
 
   /**
    * Starts an app's sign-in: of a first account, of a further one with a name of its own, or of the
-   * account `accountId` again.
+   * account `accountId` again. Somebody who is no owner signs in to their own mailbox alone, always
+   * under a name, and says with `knowsShared` that they read who else reaches it.
    */
-  connectApp: superadminProcedure
+  connectApp: personProcedure
     .use(
       onOwnDevice("/bots/$botId/connections", {
-        also: "Your manage_connections tool shows them a card with the sign-in in the chat.",
+        also:
+          "Your manage_connections tool shows an owner a card with the sign-in in the chat. " +
+          "Somebody who manages you without being an owner connects only their own mailbox, on that page.",
       }),
     )
     .input(
@@ -333,12 +343,17 @@ export const connectionsRouter = {
         .extend({
           name: hostedAccountNameSchema.optional(),
           accountId: hostedAccountIdSchema.optional(),
+          knowsShared: z.literal(true).optional(),
         })
         .refine(({ name, accountId }) => !name || !accountId),
     )
     .output(hostedConnectResultSchema)
     .handler(async ({ context, input }) => {
-      const { botId, ...sign } = input;
+      const { botId, knowsShared: _, ...sign } = input;
+      if (!context.access.owner) {
+        const reason = await ownMailboxRefusal(context, context.person.id, input);
+        if (reason) return { state: "refused" as const, reason };
+      }
       const { result } = await runHostedAppAction(context, botId, { op: "connect", ...sign });
       const signIn = {
         botId,
@@ -358,8 +373,11 @@ export const connectionsRouter = {
       return result;
     }),
 
-  /** How an app's sign-in stands, also after Hermes let it go. */
-  appSignIn: superadminProcedure
+  /**
+   * How an app's sign-in stands, also after Hermes let it go. Somebody who is no owner reads only
+   * one they began, and its account from the desk: another account's id would take that one over.
+   */
+  appSignIn: personProcedure
     .input(
       appInput.extend({
         operationId: hostedOperationSchema,
@@ -369,6 +387,18 @@ export const connectionsRouter = {
     .output(hostedSignInSchema)
     .handler(async ({ context, input, signal }) => {
       const { botId, ...open } = input;
+      if (!context.access.owner) {
+        const { operationId, app } = input;
+        const desk = repairDesk(context);
+        const began = desk.appSignInOf(operationId, { botId, app, userId: context.person.id });
+        if (!began) return { state: "unknown" as const };
+        const { accountId } = began.signIn;
+        const sign = { op: "status" as const, app, operationId, accountId };
+        const { result } = await runHostedAppAction(context, botId, sign, signal);
+        // Their page asks next which mailboxes are theirs, so the answer waits until that is kept.
+        await desk.appSignInStands(began.signIn, result).catch(() => undefined);
+        return result;
+      }
       const { result } = await runHostedAppAction(
         context,
         botId,
@@ -381,11 +411,17 @@ export const connectionsRouter = {
       return result;
     }),
 
-  cancelAppSignIn: superadminProcedure
+  /** Somebody who is no owner stops only a sign-in they alone began. */
+  cancelAppSignIn: personProcedure
     .input(appInput.extend({ operationId: hostedOperationSchema }))
     .output(z.object({ cancelled: z.boolean() }))
     .handler(async ({ context, input }) => {
       const { botId, ...open } = input;
+      if (!context.access.owner) {
+        const by = { botId, app: input.app, userId: context.person.id };
+        if (!repairDesk(context).appSignInOf(input.operationId, by)?.alone)
+          return { cancelled: false };
+      }
       await runHostedAppAction(context, botId, { op: "cancel", ...open });
       await repairDesk(context).appSignInStands(
         { ...input, accountId: null, again: null, userId: context.person.id },
@@ -412,6 +448,20 @@ export const connectionsRouter = {
       void repairDesk(context)
         .appRemoved(botId, accountId)
         .catch(() => undefined);
+      return { removed: true };
+    }),
+
+  /** The mailboxes the caller connected themselves, whatever they may still do with a Bot. */
+  ownMailboxes: signedInProcedure
+    .output(ownMailboxesSchema)
+    .handler(({ context, signal }) => ownMailboxes(context, context.session.user.id, signal)),
+
+  /** Takes the caller's own mailbox away from every Bot on the computer. */
+  removeOwnMailbox: signedInProcedure
+    .input(accountInput.pick({ accountId: true }))
+    .output(z.object({ removed: z.boolean() }))
+    .handler(async ({ context, input: { accountId } }) => {
+      await removeOwnMailbox(context, context.session.user.id, accountId);
       return { removed: true };
     }),
 

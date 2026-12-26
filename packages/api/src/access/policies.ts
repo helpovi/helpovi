@@ -234,14 +234,17 @@ export const ACCESS_POLICIES: Policies<typeof appRouter> = {
     prices: manage,
     setPrices: owner,
     remove: owner,
-    // An account of these is reached by every Bot on the computer, so only an owner changes one.
+    // An account of these is reached by every Bot on the computer, so only an owner changes one. The
+    // handlers let a manager who is no owner sign in to their own mailbox alone.
     apps: manage,
     appTools: owner,
-    connectApp: owner,
-    appSignIn: owner,
-    cancelAppSignIn: owner,
+    connectApp: manage,
+    appSignIn: manage,
+    cancelAppSignIn: manage,
     renameApp: owner,
     removeApp: owner,
+    ownMailboxes: filtered("the mailboxes the caller signed in to"),
+    removeOwnMailbox: filtered("the mailboxes the caller signed in to"),
     operation: owner,
     respond: owner,
   },

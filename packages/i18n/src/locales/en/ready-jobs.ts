@@ -157,15 +157,21 @@ export const readyJobs = {
     },
     none: {
       connect: "None of your Bots has a mailbox yet. Connect one first.",
-      ask: "None of your Bots has a mailbox yet. Ask an owner of this workspace to connect one.",
+      ask: "None of your Bots has a mailbox yet. Ask an owner for the right to manage one of them, then connect your own.",
       open: "Open connections",
       notOwn:
         "Novogent can’t tell that {{mailbox}} is yours, and only the person who signed in to a mailbox may let it be read. If it is yours, remove it under Connections and sign in again yourself.",
       notOwnAsk:
-        "Somebody else signed in to the mailbox your Bots use, and only that person may let it be read. Mailboxes are connected by the owners of this workspace.",
+        "Somebody else signed in to the mailbox your Bots use, and only that person may let it be read. Ask an owner for the right to manage a Bot, then connect your own.",
+      notOwnConnect:
+        "Somebody else signed in to the mailbox your Bots use, and only that person may let it be read. Connect your own under Connections.",
       nameless:
         "Your Bot has several mailboxes. Give {{mailbox}} a name under Connections, so that the right one is read.",
+      namelessAsk:
+        "Your Bot has several mailboxes, and {{mailbox}} has no name. Remove it below, then connect it again with a name.",
       signIn: "The sign-in to {{mailbox}} has ended. Sign in again under Connections.",
+      signInAsk:
+        "The sign-in to {{mailbox}} has ended. To sign in again you need the right to manage the Bot. Ask an owner for it.",
     },
     reading: "Reading up to {{count}} conversations. You can leave this page.",
     read_one: "{{count}} conversation read from {{mailbox}}",

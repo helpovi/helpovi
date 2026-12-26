@@ -15,6 +15,7 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { ListSkeleton, LoadError, Notice } from "@/components/states";
+import { useShell } from "@/components/shell/shell-context";
 import { useBotNames } from "@/lib/use-bot-names";
 import { useMainBot } from "@/lib/use-main-bot";
 
@@ -230,18 +231,22 @@ function LearnForm({ page, onStarted }: { page: Page; onStarted: () => void }) {
 function NoMailbox({ choice }: { choice: ReturnType<typeof useMailboxChoice> }) {
   const { t } = useTranslation();
   const main = useMainBot();
-  const { other, connects } = choice;
-  const botId = other?.botId ?? main?.id;
-  const words =
-    other?.stands === "notOwn" && !connects
-      ? t("readyJobs.style.none.notOwnAsk")
-      : other && other.stands !== "own"
-        ? t(`readyJobs.style.none.${other.stands}`, { mailbox: other.label })
-        : t(connects ? "readyJobs.style.none.connect" : "readyJobs.style.none.ask");
+  const { owner } = useShell().roster;
+  const { other, connectOn } = choice;
+  // The Bot of the mailbox in question first, then the main one, then any the reader manages.
+  const botId = [other?.botId, main?.id].find((id) => id && connectOn.includes(id)) ?? connectOn[0];
+  const stands = other && other.stands !== "own" ? other.stands : null;
+  const words = !stands
+    ? t(botId ? "readyJobs.style.none.connect" : "readyJobs.style.none.ask")
+    : owner || (stands === "signIn" && botId)
+      ? t(`readyJobs.style.none.${stands}`, { mailbox: other?.label ?? "" })
+      : stands === "notOwn"
+        ? t(botId ? "readyJobs.style.none.notOwnConnect" : "readyJobs.style.none.notOwnAsk")
+        : t(`readyJobs.style.none.${stands}Ask`, { mailbox: other?.label ?? "" });
   return (
     <div className="card space-y-3 p-4" data-no-mailbox={other?.stands ?? "none"}>
       <p className="text-subhead text-pretty break-words">{words}</p>
-      {connects && botId ? (
+      {botId ? (
         <Link
           to="/bots/$botId/connections"
           params={{ botId }}

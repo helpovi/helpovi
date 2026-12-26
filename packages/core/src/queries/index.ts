@@ -109,6 +109,7 @@ export * from "./messaging-settings.ts";
 export * from "./never-rules.ts";
 export * from "./notifications.ts";
 export * from "./open-browsers.ts";
+export * from "./own-mailboxes.ts";
 export * from "./organization.ts";
 export * from "./palette.ts";
 export * from "./passwords.ts";

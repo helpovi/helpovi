@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 
+import { createInvitationToken, newCredentials, signUp } from "../../src/account.ts";
 import { unreached } from "../../src/capture.ts";
 import { busy } from "../../src/controls.ts";
 import { useDevelopmentBots, expect, test } from "../../src/test.ts";
@@ -126,4 +127,67 @@ test("an owner finds Gmail, reads who carries its data and signs in, and an uncl
     "everyday-app-real-sign-in",
     "a real sign-in makes the machine known to Nous Research and needs a person's own account",
   );
+});
+
+test("a member who manages a Bot reads who can use their mailbox before the sign-in, and takes it off", async ({
+  browser,
+  stack,
+  owner,
+}) => {
+  const { cookies } = await owner.session();
+  const person = newCredentials(`Smoke mailbox ${Date.now().toString(36)}`);
+  const rights = { message: true, share: false, assign: true, manage: true };
+  const bots = [{ botId: fixtures.ada, rights }];
+  const token = await createInvitationToken(stack, cookies, person.name, bots);
+  const member = await signUp(stack, person, token);
+  const context = await browser.newContext({
+    baseURL: stack.web,
+    serviceWorkers: "block",
+    storageState: { cookies: member, origins: [] },
+  });
+  try {
+    const page = await context.newPage();
+    let outcome = "unknown";
+    let removed = false;
+    await standIn(page, () => outcome);
+    await page.route(/\/rpc\/connections\/ownMailboxes(\?.*)?$/, (route) => {
+      const mailboxes = outcome === "connected" && !removed ? [account] : [];
+      return route.fulfill({ json: { json: { mailboxes, unread: false } } });
+    });
+    await page.route(/\/rpc\/connections\/removeOwnMailbox$/, (route) => {
+      removed = true;
+      return route.fulfill({ json: { json: { removed: true } } });
+    });
+
+    await open(page);
+    await expect(page.locator('main a[href$="?app=slack"]'), "only the mail app").toHaveCount(0);
+    await page.locator('main a[href$="connections?app=gmail"]').press("Enter");
+    const connect = page.locator('[data-action="own-mailbox"]');
+    const consent = page.locator('[data-own-mailbox="new"]');
+    await connect.press("Enter");
+    await expect(consent.getByRole("heading")).toBeVisible();
+    await consent.locator('[data-action="own-mailbox-leave"]').press("Enter");
+    await expect(consent).toHaveCount(0);
+
+    await connect.press("Enter");
+    await page.locator("#own-mailbox-name").fill("mine");
+    const popup = page.waitForEvent("popup");
+    const asked = page.waitForRequest(/\/rpc\/connections\/connectApp$/);
+    outcome = "connected";
+    await consent.locator('[data-action="own-mailbox-go"]').press("Enter");
+    await popup;
+    expect((await asked).postDataJSON()).toMatchObject({
+      json: { app: "gmail", name: "mine", knowsShared: true },
+    });
+    await expect(state(page, "connected")).toBeVisible({ timeout: 30_000 });
+
+    await page.goto("/settings/writing");
+    const row = page.locator('[data-own-mailbox-row="c1"]');
+    await expect(row).toContainText("office@example.test", { timeout: 60_000 });
+    await row.getByRole("button").press("Enter");
+    await row.locator('[data-action="remove-account"]').press("Enter");
+    await expect(row).toHaveCount(0);
+  } finally {
+    await context.close();
+  }
 });

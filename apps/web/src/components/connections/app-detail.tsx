@@ -1,6 +1,11 @@
 import type { HostedAccount, HostedApp } from "@novogent/api/schemas/hosted-apps";
 import { START_APPS } from "@novogent/api/schemas/routine-starts";
-import { useHostedApp, useHostedTools, useLearningOffer } from "@novogent/core/queries";
+import {
+  useHostedApp,
+  useHostedTools,
+  useLearningOffer,
+  useOwnMailboxes,
+} from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Button, buttonVariants } from "@novogent/ui/components/button";
 import { Link } from "@tanstack/react-router";
@@ -11,6 +16,8 @@ import { ListSkeleton, LoadError, Notice } from "@/components/states";
 
 import { ConnectionMark } from "./connection-mark";
 import { TextField } from "./fields";
+import { OwnMailbox, type OwnMailboxWish } from "./own-mailbox";
+import { RemoveAccount, type AccountRemoval } from "./remove-account";
 import { openSignInWindow } from "./sign-in-window";
 
 /** One everyday app: who holds its data, its sign-in, its accounts and what a Bot can do with it. */
@@ -26,7 +33,7 @@ export function AppDetail({
   name: string;
   app: HostedApp;
   accounts: HostedAccount[];
-  /** Whether the person connects services; without it the page only shows the accounts. */
+  /** Whether the person connects services; without it they connect their own mailbox alone. */
   canChange: boolean;
   /** Whether Novogent also connects this service straight to its maker, for one Bot. */
   direct: boolean;
@@ -34,6 +41,11 @@ export function AppDetail({
   const { t } = useTranslation();
   const page = useHostedApp({ botId, app, accounts, openWindow: openSignInWindow });
   const connected = accounts.some((account) => account.state !== "waiting");
+  const mail = app.slug === START_APPS.mail;
+  const own = useOwnMailboxes(mail && !canChange);
+  const [wish, setWish] = useState<OwnMailboxWish | null>(null);
+  const removalOf = (account: HostedAccount): AccountRemoval | null =>
+    canChange ? page : own.has(account) ? own : null;
 
   return (
     <div className="animate-rise space-y-6">
@@ -55,15 +67,28 @@ export function AppDetail({
           footer={t("connections.apps.sharing", { bots: page.sharing })}
         >
           {accounts.map((account) => (
-            <Account key={account.id} account={account} page={page} canChange={canChange} />
+            <Account
+              key={account.id}
+              account={account}
+              page={page}
+              canChange={canChange}
+              removal={removalOf(account)}
+              onSignInAgain={() =>
+                canChange ? page.signInAgain(account) : setWish({ again: account })
+              }
+            />
           ))}
         </ListGroup>
       ) : null}
 
-      <LearnOffer botId={botId} enabled={app.slug === START_APPS.mail && connected} />
+      <LearnOffer botId={botId} enabled={mail && connected} />
 
       {!canChange ? (
-        <Notice>{t("botPage.notGiven.change")}</Notice>
+        mail ? (
+          <OwnMailbox name={name} page={page} wish={wish} onWish={setWish} />
+        ) : (
+          <Notice>{t("botPage.notGiven.change")}</Notice>
+        )
       ) : page.busy ? null : connected ? (
         <Another page={page} />
       ) : (
@@ -185,15 +210,20 @@ function SignInState({ app, page }: { app: HostedApp; page: Page }) {
   );
 }
 
-/** One account with its rename and its removal, which asks once: only a new sign-in undoes it. */
+/** One account with its rename for an owner, and its new sign-in and removal for whose it is too. */
 function Account({
   account,
   page,
   canChange,
+  removal,
+  onSignInAgain,
 }: {
   account: HostedAccount;
   page: Page;
   canChange: boolean;
+  /** Null for an account the person has no say in. */
+  removal: AccountRemoval | null;
+  onSignInAgain: () => void;
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState<"rename" | "remove" | null>(null);
@@ -219,7 +249,7 @@ function Account({
           {about}
         </p>
       ) : null}
-      {!canChange ? null : open === "rename" ? (
+      {!removal ? null : open === "rename" ? (
         <form className="space-y-3 pt-1" onSubmit={(event) => void save(event)}>
           <TextField
             id={`rename-${account.id}`}
@@ -240,29 +270,15 @@ function Account({
           </div>
         </form>
       ) : open === "remove" ? (
-        <div className="space-y-2 pt-1" role="group">
-          <p className="text-footnote text-pretty text-ink-2">{t("connections.apps.removeNote")}</p>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              variant="danger"
-              busy={page.removing}
-              onClick={() => page.remove(account, close)}
-            >
-              {t("connections.apps.removeConfirm")}
-            </Button>
-            <Button onClick={close} autoFocus>
-              {t("connections.detail.cancel")}
-            </Button>
-          </div>
-        </div>
+        <RemoveAccount account={account} removal={removal} close={close} />
       ) : (
         <div className="flex flex-wrap gap-2">
           {account.state === "ended" ? (
-            <Button size="sm" disabled={page.busy} onClick={() => page.signInAgain(account)}>
+            <Button size="sm" disabled={page.busy} onClick={onSignInAgain}>
               {t("connections.detail.signInAgain")}
             </Button>
           ) : null}
-          {account.state === "active" ? (
+          {canChange && account.state === "active" ? (
             <Button
               size="sm"
               aria-label={t("connections.apps.renameAccount", { account: shown })}

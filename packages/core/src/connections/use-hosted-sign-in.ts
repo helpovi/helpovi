@@ -106,9 +106,15 @@ export function useHostedSignIn({
     [app, botId, client],
   );
 
-  /** Starts a sign-in in `window`: of a further account called `name`, or of `accountId` again. */
+  /**
+   * Starts a sign-in in `window`: of a further account called `name`, or of `accountId` again.
+   * `knowsShared`: the person read who else reaches it, which everybody but an owner does first.
+   */
   const start = useCallback(
-    async (window: SignInWindow, which: { name?: string; accountId?: string } = {}) => {
+    async (
+      window: SignInWindow,
+      which: { name?: string; accountId?: string; knowsShared?: true } = {},
+    ) => {
       const mine = ++turn.current;
       setAttempt({ phase: "starting" });
       const first = await client.connections

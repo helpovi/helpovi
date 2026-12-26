@@ -165,7 +165,8 @@ export function useMailboxChoice() {
     pending: found.isPending,
     failed: found.isError,
     retry: () => void found.refetch(),
-    connects: found.data?.connects ?? false,
+    /** The Bots the reader may connect their own mailbox on. */
+    connectOn: found.data?.connectOn ?? [],
     /** Whether some Bots' accounts could not be read, so that one may be missing. */
     unread: (found.data?.unread.length ?? 0) > 0,
     own: own.map((each) => ({ ...each, key: keyOf(each) })),

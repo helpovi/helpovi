@@ -160,15 +160,21 @@ export const readyJobs: Catalog["readyJobs"] = {
     },
     none: {
       connect: "Henüz hiçbir Bot’unun posta kutusu yok. Önce bir tane bağla.",
-      ask: "Henüz hiçbir Bot’unun posta kutusu yok. Çalışma alanının bir sahibinden bağlamasını iste.",
+      ask: "Henüz hiçbir Bot’unun posta kutusu yok. Bir sahipten birini yönetme hakkı iste, sonra kendi kutunu bağla.",
       open: "Bağlantıları aç",
       notOwn:
         "Novogent {{mailbox}} kutusunun senin olduğunu bilmiyor; bir posta kutusunun okunmasına yalnızca ona giriş yapan kişi izin verebilir. Seninse Bağlantılar’dan kaldırıp kendin yeniden giriş yap.",
       notOwnAsk:
-        "Bot’larının kullandığı posta kutusuna başka biri giriş yapmış; okunmasına yalnızca o kişi izin verebilir. Posta kutularını bu çalışma alanının sahipleri bağlar.",
+        "Bot’larının kullandığı posta kutusuna başka biri giriş yapmış; okunmasına yalnızca o kişi izin verebilir. Bir sahipten bir Bot’u yönetme hakkı iste, sonra kendi kutunu bağla.",
+      notOwnConnect:
+        "Bot’larının kullandığı posta kutusuna başka biri giriş yapmış; okunmasına yalnızca o kişi izin verebilir. Bağlantılar’dan kendi kutunu bağla.",
       nameless:
         "Bot’unun birden fazla posta kutusu var. Doğrusunun okunması için Bağlantılar’da {{mailbox}} kutusuna bir ad ver.",
+      namelessAsk:
+        "Bot’unun birden fazla posta kutusu var ve {{mailbox}} kutusunun adı yok. Aşağıdan kaldır, sonra bir adla yeniden bağla.",
       signIn: "{{mailbox}} için giriş sona ermiş. Bağlantılar’dan yeniden giriş yap.",
+      signInAsk:
+        "{{mailbox}} için giriş sona ermiş. Yeniden giriş yapmak için Bot’u yönetme hakkın olmalı. Bir sahipten iste.",
     },
     reading: "En fazla {{count}} yazışma okunuyor. Bu sayfadan ayrılabilirsin.",
     read_one: "{{mailbox}} kutusundan {{count}} yazışma okundu",

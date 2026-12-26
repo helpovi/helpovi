@@ -236,12 +236,14 @@ export const ACTION_LINES: {
       apps: "List the everyday apps Hermes connects through Nous Research, such as Gmail, Google Calendar and Slack, and the accounts every Bot on this computer can use.",
       appTools: "List what a Bot can read, change and delete in an everyday app.",
       connectApp:
-        "Sign in to an everyday app, such as Gmail or Google Calendar. An owner does it on their own device; your manage_connections tool shows them a card for it.",
+        "Sign in to an everyday app, such as Gmail or Google Calendar. An owner does it on their own device; your manage_connections tool shows them a card for it. Whoever manages a Bot may connect their own mailbox, on its Connections page.",
       appSignIn: "Read how an everyday app's sign-in is going.",
       cancelAppSignIn: "Stop an everyday app's sign-in.",
       renameApp: "Rename an everyday app's account, in lowercase letters, digits and dashes.",
       removeApp:
         "Remove an everyday app's account from every Bot on the computer. Only a new sign-in brings it back.",
+      ownMailboxes: "List the mailboxes the person connected; only their own device does.",
+      removeOwnMailbox: "Remove the person's own mailbox; only their own device does.",
       operation: "Read a connection the Bot asked for in its chat.",
       respond:
         "Answer a connection card in a Bot's chat. An owner does it on their own device, never a Bot.",

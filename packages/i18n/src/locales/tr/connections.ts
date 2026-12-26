@@ -85,6 +85,7 @@ export const connections: Catalog["connections"] = {
       signIn:
         "Nous Research önce giriş istiyor. Ayarlar’daki Modeller sayfasında bir Nous Research hesabı bağla, sonra tekrar dene.",
       nameTaken: "Başka bir hesap bu adı kullanıyor. Farklı bir ad seç.",
+      busy: "Şu anda başka biri bu uygulamaya giriş yapıyor. Yaklaşık on dakika sonra yeniden dene.",
       failed: "Bu yapılamadı. Biraz sonra tekrar dene.",
     },
     accounts: "Hesaplar",
@@ -117,6 +118,18 @@ export const connections: Catalog["connections"] = {
       change: "Değiştirir",
       delete: "Siler",
       maybe: "Bir şeyleri değiştirebilir",
+    },
+    own: {
+      connect: "Posta kutumu bağla",
+      title: "Posta kutunu kimler kullanabilir",
+      who: "Buraya bağlarsan bu posta kutusunu sahipler görebilir ve kullanabilir. {{name}} Bot’unu ya da aynı bilgisayardaki başka bir Bot’u kullanabilen herkes ve o Bot’ların kendisi de bunu yapabilir. Bir Bot üzerinden postalarını okuyabilir ve senin adına posta gönderebilirler.",
+      off: "Sen de sahipler de onu istediğiniz an kaldırabilirsiniz. Burada ve Ayarlar’daki Nasıl yazıyorsun sayfasında bulursun.",
+      goOn: "Girişe geç",
+      leave: "Vazgeç",
+      list: "Bağladığın posta kutuları",
+      unread: "Bağladığın bir posta kutusu şu anda okunamıyor, burada eksik olabilir.",
+      listNote:
+        "Bunları sahipler, aynı bilgisayardaki bir Bot’u kullanabilen herkes ve o Bot’lar kullanabilir.",
     },
     direct: "{{app}}, yalnız {{name}} için Nous Research olmadan da bağlanabilir.",
     directOpen: "Doğrudan bağla",

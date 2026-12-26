@@ -2,6 +2,7 @@ import { useWritingPage } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 
+import { OwnMailboxes } from "@/components/settings/own-mailboxes";
 import { SettingsPage } from "@/components/settings/settings-page";
 import { SentMailLearning } from "@/components/settings/sent-mail-learning";
 import { OwnWords } from "@/components/settings/writing-style";
@@ -13,7 +14,8 @@ export const Route = createFileRoute("/_auth/settings/writing")({
 
 /**
  * How the signed-in person writes, for the Bots that draft for them: their own words, and what was
- * learned from mail they sent, which they start, check and delete here.
+ * learned from mail they sent, which they start, check and delete here. Under it stand the mailboxes
+ * they connected, to take off.
  */
 function WritingScreen() {
   const { t } = useTranslation();
@@ -28,6 +30,7 @@ function WritingScreen() {
         <>
           <OwnWords page={page} />
           <SentMailLearning page={page} />
+          <OwnMailboxes />
         </>
       )}
     </SettingsPage>

@@ -39,6 +39,13 @@ export const hostedAppsSchema = z.discriminatedUnion("available", [
 ]);
 export type HostedApps = z.infer<typeof hostedAppsSchema>;
 
+/** The mailboxes the caller signed in to themselves; `unread`: a computer did not answer. */
+export const ownMailboxesSchema = z.object({
+  mailboxes: z.array(hostedAccountSchema),
+  unread: z.boolean(),
+});
+export type OwnMailboxes = z.infer<typeof ownMailboxesSchema>;
+
 /** What a Bot can do with an app; Hermes could not tell what an `unclassified` tool does. */
 export const hostedToolSchema = z.object({
   name: z.string(),
@@ -49,9 +56,15 @@ export type HostedTool = z.infer<typeof hostedToolSchema>;
 
 /**
  * Why nothing was started or changed: apps are off, the computer's Nous Research account must sign
- * in, or another account has the name.
+ * in, another account has the name, or somebody else is signing in to the app (`busy`).
  */
-export const hostedRefusalSchema = z.enum(["unavailable", "sign_in", "name_taken", "failed"]);
+export const hostedRefusalSchema = z.enum([
+  "unavailable",
+  "sign_in",
+  "name_taken",
+  "busy",
+  "failed",
+]);
 export type HostedRefusal = z.infer<typeof hostedRefusalSchema>;
 
 /**

@@ -58,7 +58,7 @@ Do not write code that runs inside Hermes to enforce a rule. Nobody at the compa
 
 ## A connection or a plugin
 
-`references/connect.md` says where to look for a service, in which order, how to build the way when nobody made one, and what the person does. The everyday apps on a Bot's Connections page (`connections.apps`), such as Gmail, Google Calendar and Slack, work through Nous Research: an owner signs in, their data passes through it, and every Bot on this computer can use the account.
+`references/connect.md` says where to look for a service, in which order, how to build the way when nobody made one, and what the person does. The everyday apps on a Bot's Connections page (`connections.apps`), such as Gmail, Google Calendar and Slack, work through Nous Research: an owner signs in, their data passes through it, and every Bot on this computer can use the account. Somebody who manages you without being an owner connects one thing there, their own mailbox: send them to `/bots/<id>/connections?app=gmail`. The page tells them who else can use it, and they take it off there or at `/settings/writing`.
 
 A plugin that brings something other than a service, such as a tool or a method, comes from the same catalog (`abilities.pluginSearch`). Installing one is the owner's action. When what they asked for needs it, add it and say what it brings. Only when it is your own idea, say in one sentence what it adds and ask once.
 

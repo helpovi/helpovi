@@ -85,6 +85,7 @@ export const connections = {
       signIn:
         "Nous Research asks for a sign-in first. Connect a Nous Research account on the Models page in Settings, then try again.",
       nameTaken: "Another account already has this name. Choose a different one.",
+      busy: "Somebody else is signing in to this app right now. Try again in about ten minutes.",
       failed: "Couldn’t do that. Try again in a moment.",
     },
     accounts: "Accounts",
@@ -118,6 +119,19 @@ export const connections = {
       change: "Change",
       delete: "Delete",
       maybe: "May change things",
+    },
+    /** A person who is no owner connects their own mailbox. */
+    own: {
+      connect: "Connect my mailbox",
+      title: "Who can use your mailbox",
+      who: "If you connect it here, the owners can see and use this mailbox. So can everyone who may use {{name}} or another Bot on the same computer, and those Bots themselves. Through a Bot they can read your mail and send mail as you.",
+      off: "You and the owners can take it off at any time. You find it here and in Settings, How you write.",
+      goOn: "Go on to the sign-in",
+      leave: "Leave it",
+      list: "Mailboxes you connected",
+      unread: "A mailbox you connected can’t be read right now, so it may be missing here.",
+      listNote:
+        "The owners, everyone who may use a Bot on the same computer and those Bots can use them.",
     },
     direct: "{{app}} can also connect without Nous Research, for {{name}} alone.",
     directOpen: "Connect it directly",

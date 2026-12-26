@@ -1,4 +1,5 @@
 import type { HostedAccount, HostedApp, HostedRefusal } from "@novogent/api/schemas/hosted-apps";
+import { START_APPS } from "@novogent/api/schemas/routine-starts";
 import { useLanguage, useTranslation } from "@novogent/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -29,9 +30,10 @@ export function useHostedApps(botId: string, query: string, canChange: boolean) 
   });
   const data = apps.data?.available ? apps.data : null;
   const accounts = data?.accounts ?? [];
-  // Whoever cannot connect one sees only what is connected.
+  // Whoever manages the Bot connects their own mailbox, and sees else only what is connected.
   const offered = (data?.apps ?? []).filter(
-    ({ slug }) => canChange || accounts.some((account) => account.app === slug),
+    ({ slug }) =>
+      canChange || slug === START_APPS.mail || accounts.some((account) => account.app === slug),
   );
   const found = arrangeApps(offered, accounts, query, language);
   const short = !all && query.trim() === "" && found.length > SHORT;
@@ -55,8 +57,12 @@ export const HOSTED_REFUSED = {
   unavailable: "connections.apps.refused.unavailable",
   sign_in: "connections.apps.refused.signIn",
   name_taken: "connections.apps.refused.nameTaken",
+  busy: "connections.apps.refused.busy",
   failed: "connections.apps.refused.failed",
 } as const satisfies Record<HostedRefusal, string>;
+
+/** What a person reads an account by. */
+export const hostedAccountTitle = ({ name, label }: HostedAccount): string => name ?? label;
 
 /** One everyday app: its accounts, its sign-in and the changes an owner makes. */
 export function useHostedApp({
@@ -76,8 +82,14 @@ export function useHostedApp({
   const { client, orpc, tell } = useApi();
   const queryClient = useQueryClient();
   // An account is reached by every Bot on the computer, so each of their pages reads it again.
-  const refresh = () =>
-    void queryClient.invalidateQueries({ queryKey: orpc.connections.apps.key() });
+  const refresh = () => {
+    for (const queryKey of [
+      orpc.connections.apps.key(),
+      orpc.connections.ownMailboxes.key(),
+      orpc.style.mailboxes.key(),
+    ])
+      void queryClient.invalidateQueries({ queryKey });
+  };
   const flow = useHostedSignIn({ client, botId, app: app.slug, onChange: refresh });
   const open = () => openWindow(t("connections.detail.opening", { service: signInName(app) }));
 
@@ -94,7 +106,12 @@ export function useHostedApp({
     }),
   );
   const badName = t("connections.apps.nameInvalid");
-  const nameOf = (account: HostedAccount) => account.name ?? account.label;
+  const nameOf = hostedAccountTitle;
+  const newName = (text: string): { name: string } | { problem: string } => {
+    const name = hostedAccountName(text);
+    if (!name) return { problem: badName };
+    return accountNameTaken(accounts, name) ? { problem: t(HOSTED_REFUSED.name_taken) } : { name };
+  };
 
   return {
     attempt: flow.attempt,
@@ -126,10 +143,19 @@ export function useHostedApp({
     signIn: () => void flow.start(open()),
     /** Signs in to one more, under a name; answers what is wrong with it, or null. */
     signInAs: (text: string): string | null => {
-      const name = hostedAccountName(text);
-      if (!name) return badName;
-      if (accountNameTaken(accounts, name)) return t(HOSTED_REFUSED.name_taken);
-      void flow.start(open(), { name });
+      const wish = newName(text);
+      if ("problem" in wish) return wish.problem;
+      void flow.start(open(), wish);
+      return null;
+    },
+    /**
+     * Signs a person who is no owner in to their own mailbox, new under `name` or `again`, after
+     * they read who else reaches it; answers what is wrong with the name, or null.
+     */
+    signInOwn: ({ name, again }: { name: string; again: HostedAccount | null }): string | null => {
+      const wish = again ? { accountId: again.id } : newName(name);
+      if ("problem" in wish) return wish.problem;
+      void flow.start(open(), { ...wish, knowsShared: true });
       return null;
     },
     signInAgain: (account: HostedAccount) => void flow.start(open(), { accountId: account.id }),

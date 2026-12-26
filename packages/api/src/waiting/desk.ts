@@ -189,6 +189,11 @@ export class RepairDesk extends CompanyDesk {
     string,
     { signIn: AppSignIn; until: number; /** One person alone began it. */ alone: boolean }
   >();
+  /** Who began each sign-in, kept past its end because their page asks once more after it. */
+  private readonly begun = new Map<
+    string,
+    { signIn: AppSignIn; people: Set<string>; until: number }
+  >();
 
   constructor(private readonly sources: WaitingSources) {
     super(sources.now);
@@ -750,12 +755,42 @@ export class RepairDesk extends CompanyDesk {
     });
   }
 
-  /** An owner began to sign in to an app. Its end counts also when they close the page meanwhile. */
+  /** A person began to sign in to an app. Its end counts also when they close the page meanwhile. */
   appSignInBegan(signIn: AppSignIn): void {
     // Hermes hands a second person the sign-in that is open, and either may be the one who ends it.
     const open = this.signIns.get(signIn.operationId);
     const alone = !open || (open.alone && open.signIn.userId === signIn.userId);
-    this.signIns.set(signIn.operationId, { signIn, until: this.now() + SIGN_IN_MS, alone });
+    const until = this.now() + SIGN_IN_MS;
+    this.signIns.set(signIn.operationId, { signIn, until, alone });
+    for (const [id, each] of this.begun) if (each.until < this.now()) this.begun.delete(id);
+    const people = this.begun.get(signIn.operationId)?.people ?? new Set<string>();
+    this.begun.set(signIn.operationId, { signIn, people: people.add(signIn.userId), until });
+  }
+
+  /**
+   * The sign-in as this desk knows it, for a person who began it; null for anybody else, and after a
+   * restart of the server. `alone`: nobody else began it too.
+   */
+  appSignInOf(
+    operationId: string,
+    { botId, app, userId }: Pick<AppSignIn, "botId" | "app" | "userId">,
+  ): { signIn: AppSignIn; alone: boolean } | null {
+    const known = this.begun.get(operationId);
+    if (!known?.people.has(userId) || known.until < this.now()) return null;
+    if (known.signIn.botId !== botId || known.signIn.app !== app) return null;
+    return { signIn: { ...known.signIn, again: null, userId }, alone: known.people.size === 1 };
+  }
+
+  /** Whether somebody else is signing in to the app on the Bot's computer. */
+  async signInOfOthers(botId: string, app: string, userId: string): Promise<boolean> {
+    const open = [...this.signIns.values()].filter(
+      ({ signIn, until }) => signIn.app === app && signIn.userId !== userId && until >= this.now(),
+    );
+    if (open.length === 0) return false;
+    const home = await this.sources.installation(botId);
+    for (const { signIn } of open)
+      if ((await this.sources.installation(signIn.botId).catch(() => home)) === home) return true;
+    return false;
   }
 
   /**

@@ -114,8 +114,8 @@ export const mailboxesSchema = z.object({
   mailboxes: z.array(mailboxSchema),
   /** Bots whose accounts could not be read. */
   unread: z.array(z.string()),
-  /** The caller may connect an account. */
-  connects: z.boolean(),
+  /** The Bots the caller may give work and connect their own mailbox on. */
+  connectOn: z.array(z.string()),
 });
 
 export const mailboxInputSchema = z.object({
