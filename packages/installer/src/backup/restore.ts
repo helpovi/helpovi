@@ -95,10 +95,11 @@ export async function openBackup(
       JSON.parse(readFileSync(join(folder, PARTS.manifest), "utf8")),
     );
     if ((await recoveryRecipient(key)) !== manifest.recipient) invalidBackup();
-    await verifySet(folder, manifest, only);
     const target = only ? null : recoveryState(layoutOf(home));
-    if (!only && target) {
-      await requireSameVersions({ folder, manifest }, target, layoutOf(home));
+    // Before its parts are read: a database of another version lacks tables this one looks into.
+    if (target) await requireSameVersions({ folder, manifest }, target, layoutOf(home));
+    await verifySet(folder, manifest, only);
+    if (target) {
       requireSameAccess(databaseOf(layoutOf(home)), join(folder, PARTS.database));
       const hermesHome = hermesHomeOf(target);
       checkCapacity(
@@ -357,8 +358,8 @@ export async function restoreOpened(
   let memory: Awaited<ReturnType<typeof prepareHonchoRestore>> | undefined;
   let decided = false;
   try {
-    await verifySet(folder, manifest);
     await requireSameVersions(opened, state, layout);
+    await verifySet(folder, manifest);
     const database = databaseOf(layout);
     checkLiveTrust(database, part(PARTS.database));
     const inside = relative(hermesHome, state.hermes.agentDir);
