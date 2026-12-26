@@ -222,6 +222,23 @@ export const askedSchema = z.object({
 });
 export type Asked = z.infer<typeof askedSchema>;
 
+/** What a finished step came to, the same while it is watched and when it is read back later. */
+const stepOutcome = {
+  /** A picture the step produced or looked at, served by `files.image`. */
+  image: z.string().optional(),
+  /** A question step's answers. */
+  asked: askedSchema.optional(),
+  /** The decision an escalation, a takeover request or a held send recorded. */
+  decision: z.string().optional(),
+  changes: fileChangesSchema.optional(),
+  /** It was not run: the turn had made this same call so often already. */
+  repeated: z.number().int().positive().optional(),
+  /** It was held once: it names something the Bot has not read, which it looks up again. */
+  looksAgain: z.boolean().optional(),
+  /** What it would save to memory or skills waits for a person's yes. */
+  waits: z.boolean().optional(),
+};
+
 /** The Bot's settings for this chat, and how full the chat is, as far as Hermes reported them. */
 export const chatInfoSchema = z.object({
   model: z.string().optional(),
@@ -314,21 +331,9 @@ export const chatEventSchema = z.discriminatedUnion("type", [
     summary: z.string().optional(),
     error: z.string().optional(),
     seconds: z.number().optional(),
-    /** A picture the step produced or looked at, served by `files.image`. */
-    image: z.string().optional(),
-    /** A question step's answers. */
-    asked: askedSchema.optional(),
     /** The step waited for the person's permission, and got it. */
     allowed: z.boolean().optional(),
-    /** The decision an escalation, a takeover request or a held send recorded. */
-    decision: z.string().optional(),
-    changes: fileChangesSchema.optional(),
-    /** It was not run: the turn had made this same call so often already. */
-    repeated: z.number().int().positive().optional(),
-    /** It was held once: it names something the Bot has not read, which it looks up again. */
-    looksAgain: z.boolean().optional(),
-    /** What it would save to memory or skills waits for a person's yes. */
-    waits: z.boolean().optional(),
+    ...stepOutcome,
   }),
   /** What the finished step brought from outside holds text that may try to instruct the Bot. */
   z.object({ type: z.literal("step.risk"), id: z.string() }),
@@ -675,16 +680,7 @@ export const historyItemSchema = z.discriminatedUnion("kind", [
     summary: z.string().optional(),
     /** The plan as this step left it (a todo step). */
     plan: z.array(planItemSchema).optional(),
-    asked: askedSchema.optional(),
-    image: z.string().optional(),
-    decision: z.string().optional(),
-    changes: fileChangesSchema.optional(),
-    /** The first call of its turn that was not run because it had been made so often already. */
-    repeated: z.number().int().positive().optional(),
-    /** It was held once: it names something the Bot has not read. */
-    looksAgain: z.boolean().optional(),
-    /** What it would save to memory or skills waits for a person's yes. */
-    waits: z.boolean().optional(),
+    ...stepOutcome,
   }),
   /** Hermes summarized the messages before this point to make room. */
   z.object({
