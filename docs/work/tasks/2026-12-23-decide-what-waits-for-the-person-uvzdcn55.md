@@ -56,6 +56,12 @@ history:
     from: ready
     to: ready
     reason: null
+  - at: 2026-12-26T18:02:43.339Z
+    actor: claude-bf720cc7-9464-4965-9d5c-eb91096db9e6
+    action: edit
+    from: ready
+    to: ready
+    reason: null
 ---
 
 # Decide what waits for the person
@@ -72,7 +78,7 @@ Build For you with its counts, questions, decisions, results, proposals and thei
 
 - [x] The tab's count matches the open items and the web's count.
 - [x] An item answered on the phone leaves the list on every device.
-- [ ] An answered decision shows who decided, when and why, and can be undone where the web allows it.
+- [x] An answered decision shows who decided, when and why, and can be undone where the web allows it.
 - [x] An item the person may not decide offers no answer.
 
 ## Verification
@@ -89,7 +95,7 @@ Proven: `cards`: a decision answered on For you leaves the list, and its record 
 
 2026-12-26: `outcome` passed on the iPhone simulator at 42f4f54d, as it had on Android: the tab counts what the server counts for every client, and an answered decision shows who gave the answer, when, and why it was asked.
 
-Not run yet: The reversal. Those runs showed its button and did not press it; the spec presses it from the next run on.
+The same day `outcome` also pressed the reversal, on the iPhone with 55268182 and on Android with b9821716: the new answer stands in a decision of its own that leads back to the first.
 
 ## Notes
 

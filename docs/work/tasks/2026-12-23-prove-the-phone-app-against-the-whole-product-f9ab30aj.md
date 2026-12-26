@@ -141,6 +141,12 @@ history:
     from: ready
     to: ready
     reason: null
+  - at: 2026-12-26T18:02:43.792Z
+    actor: claude-bf720cc7-9464-4965-9d5c-eb91096db9e6
+    action: edit
+    from: ready
+    to: ready
+    reason: null
 ---
 
 # Prove the phone app against the whole product
@@ -186,7 +192,12 @@ Specs changed or added since then, on simulated phones, each passed on the syste
 - iPhone, a build of 42f4f54d: `calendar`, `groups`, `offers`, `outcome`, `reading`, `signin`, `topics`, and `moving` after a repair of its stand-in (dbc8e2bd).
 - Android, a build of the tree after be56f3b7: `calendar`, `network`, `signin`.
 
-Open: `signin` on the iPhone with 09cce0cf, which changes where a sign-in is sent, and the workspace's files after a close from another device.
+- iPhone, builds with 09cce0cf: `signin`, `moving`, `outcome` and `follows`.
+- Android, a build of b9821716: `outcome` and `follows`.
+
+`pnpm run ci` was green on b9821716.
+
+Open: the answer button in `closed`, and the workspace's files after a close from another device.
 
 By hand on the iPhone simulator, 2026-12-25, a build of d910de96 with no server running: an update keeps the sign-in; the next save moves the chat list from the documents to the cache folder; signing out removes the list, the pages last opened and iOS's store of answers, which had held a chat's history; the app deleted and installed again opens its first screen. That the server's `no-store` keeps new answers off the disk was seen with Apple's network cache on the Mac, not in the app.
 

@@ -39,6 +39,12 @@ history:
     from: ready
     to: ready
     reason: null
+  - at: 2026-12-26T18:02:43.563Z
+    actor: claude-bf720cc7-9464-4965-9d5c-eb91096db9e6
+    action: edit
+    from: ready
+    to: ready
+    reason: null
 ---
 
 # Set up a workspace and personal settings
@@ -71,7 +77,9 @@ Proven: `settings` and `connect`: the account, the menu, notifications, an invit
 
 2026-12-25, one run on the iPhone simulator and one on the Android emulator, both passed and their pictures read: `follows`: the security page names this phone among the devices, signs the others out and keeps its own sign-in, and the look set here is read on another device. `member`: Settings leaves out remote access and backups, and their pages, the logs and the transfer say that only an owner opens them.
 
-Not run yet: A fresh installation up to the first answer, language, time zone and menu order that follow to the web, and a model account.
+2026-12-26: `follows` passed on both systems at b9821716. A language chosen on the phone is in the account, which 74775903 corrects for an account that held none, and a language and a time zone chosen on another device are on the phone at its next start.
+
+Not run yet: A fresh installation up to the first answer, a menu order that follows to the web, and a model account.
 
 ## Notes
 
