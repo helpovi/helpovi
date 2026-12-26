@@ -1,18 +1,12 @@
 import type { Bot } from "@novogent/api/schemas/bots";
 import type { BlockedCard } from "@novogent/api/schemas/hub";
-import {
-  askStanding,
-  countsUp,
-  goalsOnTrack,
-  goalTrend,
-  groupWaits,
-  type RosterRow,
-} from "@novogent/core";
+import { askStanding, countsUp, goalsOnTrack, goalTrend, type RosterRow } from "@novogent/core";
 import {
   atWork,
   botsAtWork,
   goalShare,
   newestNumber,
+  useAskCards,
   useGoalNumber,
   useGoalsState,
   useGoalWords,
@@ -82,7 +76,7 @@ export function HubWaiting({
   const { t } = useTranslation();
   const { roster, groups, access } = useShell();
   const { split } = usePutOffs();
-  const asking = [...roster.waiting, ...groupWaits(groups.groups, roster.rows)];
+  const asking = useAskCards({ roster, groups });
   const asks = useWaitingEntries(split(asking, askStanding).here);
   const waiting = useHubWaiting({
     board,

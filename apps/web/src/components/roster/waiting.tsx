@@ -20,6 +20,9 @@ import { useRosterWords } from "./words";
 
 export { useWaitingEntries };
 
+/** The chat a card opens: the topic a question stayed open in, else the Bot Chat. */
+const topicSearch = ({ kept }: WaitingCard) => (kept?.topic ? { topic: kept.topic } : {});
+
 /**
  * One Bot that waits on the person in its chat. Roomy (For you, the Hub), it is the chat's own ask
  * card, answered where it shows, and once answered it closes to a line with Undo (`entry.done`).
@@ -41,6 +44,7 @@ export function WaitingBotLink({
       <Link
         to="/bots/$botId"
         params={{ botId: card.bot.id }}
+        search={topicSearch(card)}
         className="pressable flex items-center gap-2.5 rounded-2xl bg-elevated p-2.5 text-start shadow-card transition-colors duration-150 hover:bg-elevated-hover"
       >
         <BotFace botId={card.bot.id} hue={hueForBot(card.bot)} size={28} state="waiting" />
@@ -68,7 +72,8 @@ function WaitingAsk({ entry, onAnswered }: { entry: WaitingEntry; onAnswered?: O
         hue={asker.hue}
         botName={card.bot.name}
         meta={asker.meta}
-        topic={null}
+        topic={card.kept?.topic ?? null}
+        reopened={card.kept !== undefined}
         onRespond={respond}
       />
     </div>
@@ -81,10 +86,12 @@ function WaitingAsk({ entry, onAnswered }: { entry: WaitingEntry; onAnswered?: O
  */
 export function useWaitingAsk(entry: WaitingEntry, onAnswered?: OnAskAnswered) {
   const { card, done } = entry;
-  const { group } = card;
+  const { group, kept } = card;
+  const { t } = useTranslation();
   const askedAt = useAskedAt(card.bot.id);
-  const bot = useAsker(card.bot.id, group?.at ?? askedAt);
-  const asker = group ? { ...bot, meta: [group.name, bot.meta].filter(Boolean).join(" · ") } : bot;
+  const bot = useAsker(card.bot.id, kept?.at ?? group?.at ?? askedAt);
+  const first = kept ? t("asks.question.stillOpen") : group?.name;
+  const asker = first ? { ...bot, meta: [first, bot.meta].filter(Boolean).join(" · ") } : bot;
   const respond = useRespond(card, onAnswered);
   const answered = done ? (
     <AnsweredAsk
@@ -144,7 +151,7 @@ export function WaitingTile({ card }: { card: WaitingCard }) {
       {inside}
     </Link>
   ) : (
-    <Link to="/bots/$botId" params={{ botId: card.bot.id }} {...look}>
+    <Link to="/bots/$botId" params={{ botId: card.bot.id }} search={topicSearch(card)} {...look}>
       {inside}
     </Link>
   );

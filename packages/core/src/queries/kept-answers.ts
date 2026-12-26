@@ -6,6 +6,8 @@ import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 
 import {
   answerDrafts,
+  sameQuestion,
+  stillAsked,
   type AnswerDrafts,
   type AnswerFile,
   type DraftStorage,
@@ -14,9 +16,15 @@ import {
 } from "../index.ts";
 import { useApi } from "./api.ts";
 import { useHubBoard } from "./hub-board.ts";
+import { useOpenQuestions } from "./open-questions.ts";
 
-/** The question an answer is written to: its own key, what it was about and where it was asked. */
-export type AnswerPlace = Pick<KeptAnswer, "key" | "title" | "botId" | "topic">;
+/**
+ * The question an answer is written to: its own key, what it was about and where it was asked.
+ * `reopened`: it stayed open after its time, so an answer begun before that goes on in it.
+ */
+export type AnswerPlace = Pick<KeptAnswer, "key" | "title" | "botId" | "topic"> & {
+  reopened?: boolean;
+};
 
 /** What stands in an answer's fields: the words and the files by field. */
 export interface Written {
@@ -32,9 +40,20 @@ export const cardAnswerKey = (id: string, since: number | null): string =>
 export const askAnswerKey = (botId: string, askId: string): string => `ask:${botId}:${askId}`;
 
 /** Where the answer to a chat's question is kept; none for what is not answered in words. */
-export const askPlace = (ask: Ask, botId: string, topic: string | null): AnswerPlace | undefined =>
+export const askPlace = (
+  ask: Ask,
+  botId: string,
+  topic: string | null,
+  reopened = false,
+): AnswerPlace | undefined =>
   ask.kind === "question"
-    ? { key: askAnswerKey(botId, ask.id), title: ask.questions[0]?.text ?? "", botId, topic }
+    ? {
+        key: askAnswerKey(botId, ask.id),
+        title: ask.questions[0]?.text ?? "",
+        botId,
+        topic,
+        reopened,
+      }
     : undefined;
 
 const stores = new WeakMap<DraftStorage, AnswerDrafts>();
@@ -62,10 +81,25 @@ export function useAnswerDraft(
   send: (run: () => Promise<boolean>) => Promise<void>;
 } {
   const store = useAnswerDrafts();
-  const [written, setWritten] = useState<Written>(() => {
-    const kept = place && store.list().find((each) => each.key === place.key);
-    return kept ? { words: kept.words, files: kept.files } : NOTHING;
+  const [begun] = useState(() => {
+    if (!place) return undefined;
+    const kept = store.list();
+    return (
+      kept.find(({ key }) => key === place.key) ??
+      (place.reopened
+        ? kept.find((each) => each.key.startsWith("ask:") && sameQuestion(place, each))
+        : undefined)
+    );
   });
+  const [written, setWritten] = useState<Written>(
+    begun ? { words: begun.words, files: begun.files } : NOTHING,
+  );
+  // The key it was begun under, while that is another one.
+  const former = useRef(begun && begun.key !== place?.key ? begun.key : null);
+  const leaveFormer = useCallback(() => {
+    if (former.current) store.drop(former.current);
+    former.current = null;
+  }, [store]);
   // Read by the writer below, which may run twice before the next render.
   const now = useRef(written);
   const latest = useRef({ place, say });
@@ -75,35 +109,44 @@ export function useAnswerDraft(
       now.current = next(now.current);
       setWritten(now.current);
       const { place: at, say: words } = latest.current;
-      if (at) store.write({ ...at, ...now.current, text: words(now.current), at: Date.now() });
+      if (!at) return;
+      const { key, title, botId, topic } = at;
+      const text = words(now.current);
+      store.write({ key, title, botId, topic, ...now.current, text, at: Date.now() });
+      leaveFormer();
     },
-    [store],
+    [store, leaveFormer],
   );
   const send = useCallback(
     async (run: () => Promise<boolean>) => {
       const key = latest.current.place?.key;
       const release = key ? store.hold(key) : undefined;
       try {
-        if ((await run()) && key) store.drop(key);
+        if ((await run()) && key) {
+          store.drop(key);
+          leaveFormer();
+        }
       } finally {
         release?.();
       }
     },
-    [store],
+    [store, leaveFormer],
   );
   return { written, change, send };
 }
 
 /**
  * The answers whose question closed while they were written. `isOpen` says whether the question
- * still stands, and null for one this screen cannot know about.
+ * still stands, and null for one this screen cannot know about. One whose question stayed open after
+ * its time goes on in that question's form.
  */
 export function useSettledAnswers(
   isOpen: (answer: KeptAnswer) => boolean | null,
 ): readonly KeptAnswer[] {
   const store = useAnswerDrafts();
+  const open = useOpenQuestions();
   return useSyncExternalStore(store.subscribe, store.list, store.list).filter(
-    (answer) => isOpen(answer) === false,
+    (answer) => isOpen(answer) === false && !stillAsked(open, answer),
   );
 }
 

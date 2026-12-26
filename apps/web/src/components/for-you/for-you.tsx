@@ -764,6 +764,7 @@ function OpenAsk({
         pill={t("botState.waiting")}
         waiting
         chat={card.bot.id}
+        topic={card.kept?.topic ?? null}
         {...(card.group ? { group: card.group.id } : {})}
       >
         {titled ? <PlateTitle>{askHeading(card.ask, card.bot.name, t)}</PlateTitle> : null}
@@ -772,7 +773,7 @@ function OpenAsk({
         <AskBody
           ask={card.ask}
           botName={card.bot.name}
-          place={askPlace(card.ask, card.bot.id, null)}
+          place={askPlace(card.ask, card.bot.id, card.kept?.topic ?? null, card.kept !== undefined)}
           onRespond={respond}
         />
       </div>

@@ -103,6 +103,7 @@ export function useCompanyLive(): void {
   useCompanyTicks({ client, topic: "reminders", onChange: reminders });
   const waits = useCallback(() => {
     void queryClient.invalidateQueries({ queryKey: orpc.waits.key() });
+    void queryClient.invalidateQueries({ queryKey: orpc.openQuestions.key() });
   }, [orpc, queryClient]);
   useCompanyTicks({ client, topic: "waits", onChange: waits });
   const later = useCallback(() => {

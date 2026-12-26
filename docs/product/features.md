@@ -8,7 +8,7 @@ What Novogent does today, area by area. The [feature status](feature-status.md) 
 - **One chat per Bot, with topics beside it.** Attach files, stop a reply, edit and send again. A message sent while the Bot works can change its course now, join at its next step or wait for the reply. A reply that a usage limit stops goes on by itself once the limit ends, and one that a restart cuts off goes on once Hermes is back.
 - **Show your Bot what you see.** The desktop app takes a part of the screen or one window over any program. Mark what matters, blur what is private, and send it with your message.
 - **See the work.** The plan, each step and command, the files a Bot changed with a way to restore them, and a record of every tool it used.
-- **Questions instead of guesses.** A Bot asks for permission, offers choices as buttons, and asks for a password or key that you type on your own device, never into its chat.
+- **Questions instead of guesses.** A Bot asks for permission, offers choices as buttons, and asks for a password or key that you type on your own device, never into its chat. A question you miss stays open for 14 days: the Bot goes on with the rest and uses your answer when it comes.
 - **Send later.** Write a message now and pick when it goes. It leaves under your name with the app closed, and you hear if it could not.
 - **Take messages elsewhere.** Make a reply, a passage or several messages a task that links back to the chat, or send a copy to another Bot with a note.
 - **Voice.** Voice notes, replies read aloud and calls.

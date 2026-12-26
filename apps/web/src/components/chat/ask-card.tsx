@@ -71,6 +71,7 @@ export function AskCard({
   botName,
   meta,
   topic,
+  reopened,
   onRespond,
   onStopAsking,
 }: {
@@ -82,6 +83,8 @@ export function AskCard({
   meta?: string;
   /** The topic it asks in, null in the Bot Chat; an answer begun there is kept on this device. */
   topic?: string | null | undefined;
+  /** The Bot went on without the answer, which it still takes. */
+  reopened?: boolean;
   onRespond: RespondToAsk;
   /** Offered on an approval when this chat's ask-first state is known and can be switched. */
   onStopAsking?: () => void;
@@ -105,7 +108,7 @@ export function AskCard({
       <AskBody
         ask={ask}
         botName={botName}
-        place={topic === undefined ? undefined : askPlace(ask, botId, topic)}
+        place={topic === undefined ? undefined : askPlace(ask, botId, topic, reopened)}
         onRespond={onRespond}
         onStopAsking={onStopAsking}
       />

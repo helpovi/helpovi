@@ -558,6 +558,11 @@ export interface WaitingCard {
   ask: Ask;
   /** The group it asks in, and when that last moved (ms); absent for its Bot Chat. */
   group?: { id: string; name: string; at: number };
+  /**
+   * The Bot went on without the answer, which it still takes: the topic it asked in, null for its
+   * Bot Chat, and when (ms).
+   */
+  kept?: { topic: string | null; at: number };
 }
 
 export function waitingCards(rows: RosterRow[]): WaitingCard[] {

@@ -46,6 +46,7 @@ import { useSayBot } from "./bot-name.ts";
 import { useServerZone } from "./clock.ts";
 import type { useDecisionText } from "./decisions.ts";
 import { useWaiting, type WaitingShell } from "./for-you.ts";
+import { useAnswerOpen } from "./open-questions.ts";
 
 /** The parts of a line that say something, in one line. */
 const parts = (...items: (string | null | undefined)[]) => items.filter(Boolean).join(" · ");
@@ -248,12 +249,19 @@ export function useWaitingEntries(waiting: WaitingCard[]): {
 /**
  * Sends the person's answer to a waiting ask, refreshes today's answers, and reports an answer
  * the Bot took to `onAnswered` with its kept record, for the card to close where it stands. An
- * answer in a group keeps no record, so it cannot be taken back, as in the group itself.
+ * answer in a group keeps no record, so it cannot be taken back, as in the group itself. A question
+ * let go after its time leaves the list instead, with Undo in the note that says so.
  */
 export function useRespond(card: WaitingCard, onAnswered?: OnAskAnswered) {
   const { client, orpc } = useApi();
   const queryClient = useQueryClient();
+  const answerOpen = useAnswerOpen();
   return async (answer: AskAnswer, receipt: Receipt) => {
+    if (card.kept) {
+      const given = await answerOpen(card.ask.id, answer);
+      if (given.answer) onAnswered?.(card, receipt, given.answer);
+      return given.answered;
+    }
     if (card.group) {
       const choice = answer.kind === "approval" && answer.choice === "once" ? "once" : "deny";
       try {
@@ -328,7 +336,7 @@ export function useWaitItems(shell: WaitingShell, kindOf: (need: AskNeed) => Ask
     key: askStanding(entry.card).key,
     type: "ask",
     kind: kindOf(entry.card.need),
-    at: entry.card.group?.at ?? askedAt(entry.card.bot.id),
+    at: entry.card.kept?.at ?? entry.card.group?.at ?? askedAt(entry.card.bot.id),
     open: entry.done === null,
     entry,
   });
@@ -415,7 +423,12 @@ export function useWaitWords(decision: DecisionText, person: (request: ShownRequ
       return {
         title: askHeading(card.ask, card.bot.name, t),
         line: item.open
-          ? parts(card.bot.name, card.group?.name, kind, item.at ? ago(item.at) : null)
+          ? parts(
+              card.bot.name,
+              card.group?.name,
+              card.kept ? t("asks.question.stillOpen") : kind,
+              item.at ? ago(item.at) : null,
+            )
           : parts(card.bot.name, card.group?.name, t("shell.forYou.answered.answered")),
       };
     }

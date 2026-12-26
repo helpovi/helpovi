@@ -30,6 +30,11 @@ export const asks = {
     typeAnswer: "Type your answer",
     send: "Send",
     skip: "Skip",
+    /** On a question the Bot went on without an answer to, beside when it was asked. */
+    stillOpen: "Still open",
+    letGo: "The question is closed.",
+    /** The name of a chat's list of such questions. */
+    open: "Questions from {{name}} that are still open",
   },
   secret: {
     title: "{{name}} needs a key",

@@ -38,6 +38,7 @@ export * from "./company/board.ts";
 export * from "./company/cards.ts";
 export * from "./company/work-plans.ts";
 export * from "./company/put-off.ts";
+export * from "./company/open-questions.ts";
 export * from "./company/card-questions.ts";
 export * from "./company/card-check.ts";
 export * from "./company/views.ts";

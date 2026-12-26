@@ -31,6 +31,9 @@ export const asks: Catalog["asks"] = {
     typeAnswer: "Cevabını yaz",
     send: "Gönder",
     skip: "Geç",
+    stillOpen: "Hâlâ açık",
+    letGo: "Soru kapandı.",
+    open: "{{name}} sordu, hâlâ açık",
   },
   secret: {
     title: "{{name}} bir anahtar istiyor",

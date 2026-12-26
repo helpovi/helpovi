@@ -97,6 +97,7 @@ import { AskCard } from "./ask-card";
 import { HeldNote } from "./ask-owner";
 import { BranchContext } from "./branch";
 import { CarryCard } from "./carry-card";
+import { OpenQuestions } from "./open-questions";
 import { WaitCards } from "./wait-cards";
 import { ChatBar } from "./chat-bar";
 import { Composer, type ComposerHandle } from "./composer";
@@ -979,6 +980,7 @@ export function ChatScreen({
               {chat.goal?.status === "active" && chat.goal.turnsUsed === 0 && talks ? (
                 <GoalCard goal={chat.goal} onEdit={() => setGoalOpen(true)} />
               ) : null}
+              <OpenQuestions botId={botId} topic={topic} name={name} hue={hue} />
               <WaitCards botId={botId} topic={topic} name={name} />
               <RoutineOffers offers={offers} />
               {paused ? (
