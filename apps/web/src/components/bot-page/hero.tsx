@@ -82,7 +82,7 @@ export function BotHero({
           <ChevronDown className="text-ink-3" strokeWidth={2.25} aria-hidden />
         </Button>
       ) : null}
-      {onModel ? <ModelSource botId={bot.id} /> : null}
+      {onModel ? <ModelSource botId={bot.id} isDefault={bot.isDefault} /> : null}
     </section>
   );
 }

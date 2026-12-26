@@ -42,11 +42,12 @@ function useModelSource(botId: string, enabled: boolean) {
   });
 }
 
-/** Which model a Bot follows, in a line; null for the main Bot and until it is read. */
-export function useModelSourceLine(botId: string): string | null {
+/** Which model a Bot follows, in a line; null for the main Bot, undefined while it is read. */
+export function useModelSourceLine(botId: string): string | null | undefined {
   const { t } = useTranslation();
   const nameOf = useSourceName();
-  const { data } = useModelSource(botId, true);
+  const { data, isPending } = useModelSource(botId, true);
+  if (isPending) return undefined;
   if (!data?.pick) return null;
   if (data.own) return t("models.follow.own");
   return t("models.follow.line", { name: nameOf(data) });
