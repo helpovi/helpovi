@@ -424,8 +424,10 @@ export function useTeamOfMemory(lead: string, botName: NameOfBot) {
   const member = chart.data?.members.find((each) => each.key === lead);
   return {
     known: parts !== null,
-    name:
-      parts?.kind === "bot"
+    /** Null while it is read, and for a key that names no member. */
+    name: !parts
+      ? null
+      : parts.kind === "bot"
         ? botName(parts.ref)
         : (member?.name ?? (chart.isPending ? null : t("memory.team.someone"))),
     leading: chart.data ? chart.data.teams.includes(lead) : true,
