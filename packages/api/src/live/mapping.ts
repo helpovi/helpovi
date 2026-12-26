@@ -579,11 +579,13 @@ export function toHistoryItem(stored: TranscriptRow, index: number): HistoryItem
   const id = row.row_id != null ? String(row.row_id) : `row-${index}`;
   const at = row.timestamp ?? null;
   if (row.row_kind === "compaction") {
+    const summary = rowText(row).trim();
     return {
       kind: "compaction",
       id,
       at,
       ...(row.compacted_messages != null ? { count: row.compacted_messages } : {}),
+      ...(summary ? { summary } : {}),
     };
   }
   const routine = routineRow(row);

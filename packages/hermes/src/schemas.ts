@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { labelSigned, readLabel, submissionAuthor, type WrittenBy } from "./authors";
+import { engineSummary } from "./engine-summary";
 import { PROFILE_NAME } from "./profile-name";
 import { cardWake, deliveryOf } from "./teammates";
 
@@ -234,41 +235,64 @@ export function turnAdmission(pending: PendingEntry[]): string | null {
 
 const signedRowSchema = z.object({ submission_id: z.string() });
 
-/**
- * One display row of `session.transcript`: a message, a tool call or a compaction marker. A message
- * stored without its author's label reads with it, so every reader sees one form.
- */
-export const transcriptRowSchema = z
-  .object({
-    role: z.string(),
-    text: z.string().nullish(),
-    content: z.unknown().optional(),
-    timestamp: z.number().nullish(),
-    row_id: z.number().nullish(),
-    row_kind: z.string().nullish(),
-    tool_call_id: z.string().nullish(),
-    name: z.string().nullish(),
-    context: z.string().nullish(),
-    args: z.record(z.string(), z.unknown()).nullish(),
-    labels: z
-      .array(z.object({ text: z.string().nullish(), app: z.string().nullish() }).passthrough())
-      .nullish(),
-    reasoning: z.string().nullish(),
-    display_kind: z.string().nullish(),
-    display_metadata: z.unknown().optional(),
-    compacted_messages: z.number().nullish(),
-  })
-  .transform((row) => {
-    const signed = row.role === "user" ? signedRowSchema.safeParse(row.display_metadata) : null;
-    if (!signed?.success) return row;
-    const read = <T>(text: T) =>
-      typeof text === "string" ? labelSigned(text, signed.data.submission_id) : text;
-    return { ...row, text: read(row.text), content: read(row.content) };
-  });
+/** One display row of `session.transcript`: a message, a tool call or a compaction marker. */
+const transcriptRowSchema = z.object({
+  role: z.string(),
+  /** Of a compaction marker, the summary that stands in for the earlier messages. */
+  text: z.string().nullish(),
+  content: z.unknown().optional(),
+  timestamp: z.number().nullish(),
+  row_id: z.number().nullish(),
+  row_kind: z.string().nullish(),
+  tool_call_id: z.string().nullish(),
+  name: z.string().nullish(),
+  context: z.string().nullish(),
+  args: z.record(z.string(), z.unknown()).nullish(),
+  labels: z
+    .array(z.object({ text: z.string().nullish(), app: z.string().nullish() }).passthrough())
+    .nullish(),
+  reasoning: z.string().nullish(),
+  display_kind: z.string().nullish(),
+  display_metadata: z.unknown().optional(),
+  compacted_messages: z.number().nullish(),
+});
 export type TranscriptRow = z.infer<typeof transcriptRowSchema>;
 
+/** A message stored without its author's label reads with it. */
+function signedRow(row: TranscriptRow): TranscriptRow {
+  const signed = row.role === "user" ? signedRowSchema.safeParse(row.display_metadata) : null;
+  if (!signed?.success) return row;
+  const read = <T>(text: T) =>
+    typeof text === "string" ? labelSigned(text, signed.data.submission_id) : text;
+  return { ...row, text: read(row.text), content: read(row.content) };
+}
+
+/** A context engine's summary reads as the compaction marker Hermes writes for its own. */
+function withoutEngineSummary(row: TranscriptRow): TranscriptRow[] {
+  const text = row.text ?? row.content;
+  const found =
+    typeof text === "string" && (row.role === "user" || row.role === "assistant")
+      ? engineSummary(text)
+      : null;
+  if (!found) return [row];
+  const marker: TranscriptRow = {
+    role: "system",
+    row_kind: "compaction",
+    text: found.summary,
+    timestamp: row.timestamp,
+    // The words after the summary keep the row's id, and no stored row has one below zero.
+    row_id: found.rest && row.row_id != null ? -row.row_id : row.row_id,
+  };
+  return found.rest ? [marker, { ...row, text: found.rest, content: undefined }] : [marker];
+}
+
+/** The rows of `session.transcript` in the one form every reader sees. */
+export const transcriptRowsSchema = z
+  .array(transcriptRowSchema)
+  .transform((rows) => rows.flatMap(withoutEngineSummary).map(signedRow));
+
 export const transcriptSchema = z.object({
-  rows: z.array(transcriptRowSchema),
+  rows: transcriptRowsSchema,
   next_cursor: z.string().nullish(),
 });
 

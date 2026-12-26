@@ -688,6 +688,8 @@ export const historyItemSchema = z.discriminatedUnion("kind", [
     id: z.string(),
     at: z.number().nullable(),
     count: z.number().optional(),
+    /** The summary that stands in for them, as Hermes or its context engine wrote it. */
+    summary: z.string().optional(),
   }),
 ]);
 export type HistoryItem = z.infer<typeof historyItemSchema>;

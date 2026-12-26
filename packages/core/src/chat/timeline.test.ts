@@ -874,6 +874,14 @@ test("what a reply's own steps saved shows under it, and one that waits for a ye
     );
   assert.deepEqual(lines({}), ["Ships on Mondays"]);
   assert.deepEqual(lines({ waits: true }), []);
+  const skills = timeline(
+    withItems([
+      user("1", 1000),
+      saved("s1", { tool: "skill_manage", args: { name: "news, lamps" } }),
+      reply("2", 1002),
+    ]),
+  ).flatMap((entry) => (entry.kind === "learned" ? [entry.skills] : []));
+  assert.deepEqual(skills, [["news", "lamps"]]);
 });
 
 test("a message that joins the reply being written stands where it joined, on every device", () => {

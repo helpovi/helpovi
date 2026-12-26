@@ -19,8 +19,9 @@ import { AppReader } from "./app-reader";
 import { BotFiles } from "./bot-files";
 import { ChatInfoList } from "./chat-info";
 import type { PanelItem } from "./panel-file";
+import { NoteReader } from "./note-reader";
 import { PanelReader } from "./panel-reader";
-import type { PanelRun } from "./panel-run";
+import type { PanelReading } from "./panel-run";
 import { PinsList } from "./pins-list";
 import type { PreviewChat } from "./preview-card";
 import { RoutinesPanel } from "./routines-panel";
@@ -61,9 +62,9 @@ interface PanelProps {
   /** The file or app the panel shows over its tab, if one is open. */
   file: PanelItem | null;
   onFile: (file: PanelItem | null) => void;
-  /** The routine run the panel reads over its tab, if one is open. */
-  run: PanelRun | null;
-  onRun: (run: PanelRun | null) => void;
+  /** The routine run or the note the panel reads over its tab, if one is open. */
+  run: PanelReading | null;
+  onRun: (run: PanelReading | null) => void;
   /** The chat a run's pages and views draw in, as they do in the thread. */
   preview: PreviewChat;
   /** Grows when a turn ends. */
@@ -184,13 +185,23 @@ function PanelTabs({
       </View>
       {run ? (
         <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 12 }}>
-          <RunReader
-            run={run}
-            preview={preview}
-            backLabel={backLabel}
-            onBack={back}
-            onLeave={toPage}
-          />
+          {"note" in run ? (
+            <NoteReader
+              botId={botId}
+              note={run.note}
+              backLabel={backLabel}
+              onBack={back}
+              onLeave={toPage}
+            />
+          ) : (
+            <RunReader
+              run={run}
+              preview={preview}
+              backLabel={backLabel}
+              onBack={back}
+              onLeave={toPage}
+            />
+          )}
         </ScrollView>
       ) : file?.kind === "app" ? (
         <AppReader

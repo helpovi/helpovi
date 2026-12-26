@@ -36,7 +36,7 @@ import { BotFiles } from "./bot-files";
 import { ChatInfoList } from "./chat-info";
 import { useChatPlace } from "./pane";
 import type { PanelItem } from "./panel-file";
-import type { PanelRun } from "./panel-run";
+import type { PanelReading } from "./panel-run";
 import { PANEL_TABS, type PanelTab } from "./panel-state";
 import { PinsList } from "./pins-list";
 import type { PreviewChat } from "./preview-card";
@@ -56,6 +56,9 @@ const AskedList = lazy(() =>
 );
 const FindsList = lazy(() =>
   import("./finds-list").then((module) => ({ default: module.FindsList })),
+);
+const NoteReader = lazy(() =>
+  import("./note-reader").then((module) => ({ default: module.NoteReader })),
 );
 const RunReader = lazy(() =>
   import("./run-reader").then((module) => ({ default: module.RunReader })),
@@ -99,9 +102,9 @@ interface PanelProps {
   /** What opened the file, where focus goes back when it closes. */
   from: HTMLElement | null;
   onFile: (file: PanelItem | null) => void;
-  /** The routine run the panel reads over its tab, if one is open. */
-  run: PanelRun | null;
-  onRun: (run: PanelRun | null) => void;
+  /** The routine run or the note the panel reads over its tab, if one is open. */
+  run: PanelReading | null;
+  onRun: (run: PanelReading | null) => void;
   /** The chat a run's pages and views draw in, as they do in the thread. */
   preview: PreviewChat;
   /** Grows when a turn ends. */
@@ -468,12 +471,21 @@ function PanelTabs({
           <Suspense
             fallback={<p className="px-4 text-footnote text-ink-3">{t("common.loading")}</p>}
           >
-            <RunReader
-              run={run}
-              preview={preview}
-              backLabel={t("chat.panel.back", { tab: label[tab] })}
-              onBack={reader.close}
-            />
+            {"note" in run ? (
+              <NoteReader
+                botId={botId}
+                reading={run}
+                backLabel={t("chat.panel.back", { tab: label[tab] })}
+                onBack={reader.close}
+              />
+            ) : (
+              <RunReader
+                run={run}
+                preview={preview}
+                backLabel={t("chat.panel.back", { tab: label[tab] })}
+                onBack={reader.close}
+              />
+            )}
           </Suspense>
         ) : file?.kind === "app" ? (
           <Suspense

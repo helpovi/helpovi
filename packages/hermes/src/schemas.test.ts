@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { turnAdmission, turnInput } from "./schemas";
+import { transcriptRowsSchema, turnAdmission, turnInput } from "./schemas";
 import { wakingCard } from "./teammates";
 
 const entry = (input: string, generation: number, more: { automation?: boolean } = {}) => ({
@@ -61,4 +61,26 @@ test("entries of two turns, or a turn no person started, name no one", () => {
   assert.equal(turnInput([entry("first", 4), entry("other", 5)]), null);
   assert.equal(turnAdmission([entry("first", 4), entry("other", 5)]), null);
   assert.equal(turnInput([entry("result", 4, { automation: true })]), null);
+});
+
+test("a context engine's summary reads as a compaction, and a message joined onto it stays", () => {
+  const block = (label: string, text: string) =>
+    `[${label}]\n${text}\nExpand for details about: lamps\n[Expand for details: lcm_expand(5)]`;
+  const both = [
+    block("Session Arc Summary (d1, node 5)", "## Focus\n\nThe lamps"),
+    block("Recent Summary (d0, node 9)", "Two containers"),
+  ].join("\n\n---\n\n");
+  const rows = (text: string) =>
+    transcriptRowsSchema
+      .parse([{ role: "user", text, row_id: 7 }])
+      .map(({ role, row_kind, text, row_id }) => ({ role, row_kind, text, row_id }));
+  const summary = "## Focus\n\nThe lamps\n\n---\n\nTwo containers";
+  const marker = { role: "system", row_kind: "compaction", text: summary };
+  assert.deepEqual(rows(both), [{ ...marker, row_id: 7 }]);
+  assert.deepEqual(rows(`${both}\n\nAnd the trims?`), [
+    { ...marker, row_id: -7 },
+    { role: "user", row_kind: undefined, text: "And the trims?", row_id: 7 },
+  ]);
+  const quoted = "What does [Session Arc Summary (d1, node 5)] mean?";
+  assert.deepEqual(rows(quoted), [{ role: "user", row_kind: undefined, text: quoted, row_id: 7 }]);
 });

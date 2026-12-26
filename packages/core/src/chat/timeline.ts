@@ -196,12 +196,22 @@ export type TimelineEntry =
       reviewed: boolean;
       run?: ListedRun;
     }
-  | { kind: "compaction"; id: string; at: number | null; count?: number }
+  | { kind: "compaction"; id: string; at: number | null; count?: number; summary?: string }
   /** A turn that did not finish, after whatever it did; `error` is Hermes's own words for why. */
   | { kind: "failed"; id: string; at: number | null; error?: string; failure?: TurnFailure }
   | { kind: "stopped"; id: string; at: number | null }
-  /** Hermes's background review saved a memory or changed a skill; `text` is its own summary. */
-  | { kind: "learned"; id: string; text: string; at: number }
+  /**
+   * The Bot saved a memory or changed a skill, in its reply or in Hermes's review after it. `text`
+   * says it in a line, `facts` and `skills` are what the reply's own steps saved.
+   */
+  | {
+      kind: "learned";
+      id: string;
+      text: string;
+      at: number;
+      facts?: string[];
+      skills?: string[];
+    }
   /** A person put files back from one of the chat's snapshots. */
   | { kind: "restore"; id: string; at: number; restore: FileRestore };
 
@@ -290,6 +300,7 @@ function fromHistory(items: HistoryItem[]): TimelineEntry[] {
           id: item.id,
           at: ms(item.at),
           ...(item.count !== undefined ? { count: item.count } : {}),
+          ...(item.summary !== undefined ? { summary: item.summary } : {}),
         });
         break;
       case "step": {
@@ -954,12 +965,12 @@ export function timeline(
       out.push({ kind: "time", id: `time-${entry.id}`, at });
     }
     out.push(withHeard(entry, state));
-    const saved = entry.kind === "turn" && !entry.live ? savedIn(entry.groups) : "";
+    const saved = entry.kind === "turn" && !entry.live ? savedIn(entry.groups) : null;
     if (saved && entry.kind === "turn")
       out.push({
         kind: "learned",
         id: `learned-${entry.id}`,
-        text: saved,
+        ...saved,
         at: entry.endedAt ?? entry.startedAt ?? 0,
       });
     lastEnd = entryEnd(entry) ?? lastEnd;
@@ -969,14 +980,20 @@ export function timeline(
 }
 
 /** What a reply's own steps saved to the Bot's memory and skills, each once. */
-const savedIn = (groups: readonly TurnGroup[]): string =>
-  [
-    ...new Set(
-      groups.flatMap((group) =>
-        group.kind === "work" ? group.steps.flatMap((step) => stepSaved(step) ?? []) : [],
-      ),
-    ),
-  ].join(" · ");
+function savedIn(
+  groups: readonly TurnGroup[],
+): { text: string; facts: string[]; skills: string[] } | null {
+  const saved = groups.flatMap((group) =>
+    group.kind === "work" ? group.steps.flatMap((step) => stepSaved(step) ?? []) : [],
+  );
+  if (saved.length === 0) return null;
+  const once = (list: string[]) => [...new Set(list)];
+  return {
+    text: once(saved.map(({ line }) => line)).join(" · "),
+    facts: once(saved.flatMap(({ fact }) => fact ?? [])),
+    skills: once(saved.flatMap(({ skills }) => skills ?? [])),
+  };
+}
 
 /** An entry with the reactions the chat heard live on its rows, which are newer than its own. */
 function withHeard(entry: TimelineEntry, state: ChatState): TimelineEntry {

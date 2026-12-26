@@ -1,7 +1,7 @@
 import type { ListedRun } from "@novogent/api/schemas/routines";
 import { createContext, useContext } from "react";
 
-import type { AppPage, ChatFileDoor } from "../index.ts";
+import type { AppPage, ChatFileDoor, TimelineEntry } from "../index.ts";
 
 /** The tabs of the chat's panel, in the order they show. */
 export const PANEL_TABS = [
@@ -58,8 +58,17 @@ export interface PanelRun {
   run?: ListedRun;
 }
 
-/** Opens a routine run beside the chat it shows in. Null where the page has no panel. */
-export const PanelRunContext = createContext<((run: PanelRun) => void) | null>(null);
+/** A line of the chat read in full over the panel's tab: a summary, or what the Bot learned. */
+export interface PanelNote {
+  key: string;
+  note: Extract<TimelineEntry, { kind: "compaction" | "learned" }>;
+}
+
+/** What the panel reads over its tab besides a file. */
+export type PanelReading = PanelRun | PanelNote;
+
+/** Opens a routine run or a note beside the chat it shows in. Null where the page has no panel. */
+export const PanelRunContext = createContext<((reading: PanelReading) => void) | null>(null);
 
 export const usePanelRun = () => useContext(PanelRunContext);
 

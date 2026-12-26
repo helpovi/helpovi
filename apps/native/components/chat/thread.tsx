@@ -6,14 +6,14 @@ import {
   readableText,
   type TimelineEntry,
 } from "@novogent/core";
-import { useTimeHeader } from "@novogent/core/queries";
+import { usePanelRun, useTimeHeader } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Button } from "@novogent/ui-native/components/button";
 import { Icon } from "@novogent/ui-native/components/icon";
 import { Pressable } from "@novogent/ui-native/components/pressable";
 import { Text } from "@novogent/ui-native/components/text";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
-import { AlarmClock, Brain, SquareTerminal, Undo2, Users } from "lucide-react-native";
+import { AlarmClock, Brain, FoldVertical, SquareTerminal, Undo2, Users } from "lucide-react-native";
 import {
   type ReactElement,
   type ReactNode,
@@ -27,15 +27,14 @@ import {
 } from "react";
 import { AccessibilityInfo, View } from "react-native";
 
-import { useBotRights } from "@/components/bot-page/rights";
 import { DecisionMadeLine } from "@/components/company/decisions";
 import { useShell } from "@/components/shell/shell-context";
-import { go } from "@/lib/go";
 
 import { HelpersBack } from "./helpers";
 import { UserMessage } from "./message";
 import { FailedLine, StoppedLine } from "./notes";
 import { OfferAnswerLine } from "./offer-card";
+import type { PanelNote } from "./panel-run";
 import { RestoreLine } from "./restore";
 import { RoutineResult } from "./routine-result";
 import { ScanEndLine } from "./scan-card";
@@ -58,27 +57,37 @@ function writerKey(entry: TimelineEntry | undefined, reader: Reader | null): str
   return entry.author?.id ?? entry.author?.name ?? "someone";
 }
 
-/** What the Bot just learned; it opens the Bot's memory for an owner, who alone may read all of it. */
-function LearnedLine({ botId, text }: { botId: string; text: string }) {
+/** One quiet line that opens in the panel: what the Bot learned, or a summary of the chat. */
+function NoteLine({ note }: { note: PanelNote["note"] }) {
   const { t } = useTranslation();
-  const opens = useBotRights(botId).may("owner");
-  const words = (
+  const open = usePanelRun();
+  const learned = note.kind === "learned";
+  const words = learned ? (
     <>
       <Icon icon={Brain} size={14} />
       <Text size="footnote" tone="ink-2" numberOfLines={1} className="shrink">
         <Text size="footnote" tone="ink-2" strong>
           {t("chat.learned")}
         </Text>
-        {` ${text}`}
+        {` ${note.text}`}
+      </Text>
+    </>
+  ) : (
+    <>
+      <Icon icon={FoldVertical} size={14} />
+      <Text size="footnote" tone="ink-2" numberOfLines={1} className="shrink">
+        {note.count !== undefined
+          ? t("chat.compactionCount", { count: note.count })
+          : t("chat.compaction")}
       </Text>
     </>
   );
   const line = "min-h-11 max-w-full flex-row items-center gap-2 self-center rounded-full px-3";
-  return opens ? (
+  return open && (learned || note.summary) ? (
     <Pressable
-      testID="learned"
-      accessibilityRole="link"
-      onPress={() => go(`/bots/${botId}/memory`)}
+      testID={learned ? "learned" : "compaction"}
+      accessibilityRole="button"
+      onPress={() => open({ key: note.id, note })}
       className={line}
     >
       {words}
@@ -387,25 +396,14 @@ export function Thread({
         );
       }
       case "learned":
-        return <LearnedLine botId={ctx.botId} text={entry.text} />;
+      case "compaction":
+        return <NoteLine note={entry} />;
       case "stopped":
         return <StoppedLine />;
       case "failed":
         return <FailedLine name={ctx.botName} failure={entry.failure} />;
       case "restore":
         return <RestoreLine restore={entry.restore} />;
-      case "compaction":
-        return (
-          <View className="flex-row items-center gap-3">
-            <View className="h-px flex-1 bg-line" />
-            <Text size="footnote" tone="ink-2" className="shrink text-center">
-              {entry.count !== undefined
-                ? t("chat.compactionCount", { count: entry.count })
-                : t("chat.compaction")}
-            </Text>
-            <View className="h-px flex-1 bg-line" />
-          </View>
-        );
       case "turn":
         return (
           <View className="gap-3">

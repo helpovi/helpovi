@@ -78,7 +78,7 @@ import {
 } from "./notes";
 import { type PanelFile, PanelFileContext, panelFileName, type PanelItem } from "./panel-file";
 import { PictureLightbox } from "./panel-reader";
-import { ChatRunsContext, type PanelRun, PanelRunContext } from "./panel-run";
+import { ChatRunsContext, type PanelReading, PanelRunContext } from "./panel-run";
 import { PinsProvider, useChatPins } from "./pins";
 import { PreviewProvider } from "./preview-card";
 import { useQuotes } from "./quotes";
@@ -138,7 +138,7 @@ export function ChatScreen({
   // in the lightbox.
   const [panel, setPanel] = useState<PanelTab | null>(null);
   const [panelFile, setPanelFile] = useState<PanelItem | null>(null);
-  const [panelRun, setPanelRun] = useState<PanelRun | null>(null);
+  const [panelRun, setPanelRun] = useState<PanelReading | null>(null);
   const [picture, setPicture] = useState<PanelFile | null>(null);
   const showFile = useCallback((file: PanelItem | null) => {
     if (file === null) return setPanelFile(null);
@@ -147,7 +147,7 @@ export function ChatScreen({
     setPanelFile(file);
     setPanel((tab) => tab ?? "work");
   }, []);
-  const showRun = useCallback((run: PanelRun | null) => {
+  const showRun = useCallback((run: PanelReading | null) => {
     if (run === null) return setPanelRun(null);
     setPanelFile(null);
     setPanelRun(run);

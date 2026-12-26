@@ -1,10 +1,10 @@
 import { bySomeoneElse, timeHeader, type Reader, type TimelineEntry } from "@novogent/core";
 import { useTranslation } from "@novogent/i18n";
 import { Button } from "@novogent/ui/components/button";
-import { Link } from "@tanstack/react-router";
 import {
   AlarmClock,
   Brain,
+  FoldVertical,
   Hourglass,
   ListTree,
   Play,
@@ -14,13 +14,13 @@ import {
 } from "lucide-react";
 import { memo } from "react";
 
-import { useBotRights } from "@/components/bot-page/rights";
 import { DecisionMadeLine } from "@/components/company/decisions";
 
 import { HelpersBack } from "./helpers";
 import { MailCameLine } from "./mail-came";
 import { UserMessage } from "./message";
 import { FailedLine, StoppedLine } from "./notes";
+import { type PanelNote, usePanelRun } from "./panel-run";
 import { RestoreLine } from "./restore";
 import { RoutineResult } from "./routine-result";
 import { OfferAnswerLine } from "./offer-card";
@@ -40,34 +40,46 @@ function writerKey(entry: TimelineEntry | undefined, reader: Reader | null): str
   return entry.author?.id ?? entry.author?.name ?? "someone";
 }
 
-/** What the Bot just learned; it opens the Bot's memory for an owner, who alone may read all of it. */
-function LearnedLine({ botId, text }: { botId: string; text: string }) {
+const NOTE_LINE =
+  "flex max-w-full min-w-0 items-center gap-2 rounded-full px-3 py-1 text-footnote text-ink-2";
+
+/** One quiet line that opens in the side panel: what the Bot learned, or a summary of the chat. */
+function NoteLine({ note }: { note: PanelNote["note"] }) {
   const { t } = useTranslation();
-  const opens = useBotRights(botId).may("owner");
-  const line =
-    "flex max-w-full min-w-0 items-center gap-2 rounded-full px-3 py-1 text-footnote text-ink-2";
-  const words = (
+  const open = usePanelRun();
+  const learned = note.kind === "learned";
+  const words = learned ? (
     <>
       <Brain aria-hidden className="size-3.5 flex-none text-accent" />
       <span className="flex-none font-medium">{t("chat.learned")}</span>
-      <span className="min-w-0 truncate" title={text}>
-        {text}
+      <span className="min-w-0 truncate" title={note.text}>
+        {note.text}
+      </span>
+    </>
+  ) : (
+    <>
+      <FoldVertical aria-hidden className="size-3.5 flex-none" />
+      <span className="min-w-0 truncate">
+        {note.count !== undefined
+          ? t("chat.compactionCount", { count: note.count })
+          : t("chat.compaction")}
       </span>
     </>
   );
+  const mark = learned ? { "data-learned": "" } : { "data-compaction": "" };
   return (
     <p className="flex justify-center">
-      {opens ? (
-        <Link
-          to="/bots/$botId/memory"
-          params={{ botId }}
-          data-learned
-          className={`${line} transition-colors duration-100 hover:bg-fill-1 hover:text-ink`}
+      {open && (learned || note.summary) ? (
+        <button
+          type="button"
+          {...mark}
+          onClick={() => open({ key: note.id, note })}
+          className={`${NOTE_LINE} cursor-pointer transition-colors duration-100 hover:bg-fill-1 hover:text-ink pointer-coarse:min-h-11`}
         >
           {words}
-        </Link>
+        </button>
       ) : (
-        <span data-learned className={line}>
+        <span {...mark} className={NOTE_LINE}>
           {words}
         </span>
       )}
@@ -288,26 +300,14 @@ export const Thread = memo(function Thread({
             );
           }
           case "learned":
-            return <LearnedLine key={entry.id} botId={ctx.botId} text={entry.text} />;
+          case "compaction":
+            return <NoteLine key={entry.id} note={entry} />;
           case "stopped":
             return <StoppedLine key={entry.id} />;
           case "failed":
             return <FailedLine key={entry.id} name={ctx.botName} failure={entry.failure} />;
           case "restore":
             return <RestoreLine key={entry.id} restore={entry.restore} />;
-          case "compaction":
-            return (
-              <p
-                key={entry.id}
-                className="flex items-center gap-3 text-center text-footnote text-ink-2"
-              >
-                <span aria-hidden className="h-px flex-1 bg-line" />
-                {entry.count !== undefined
-                  ? t("chat.compactionCount", { count: entry.count })
-                  : t("chat.compaction")}
-                <span aria-hidden className="h-px flex-1 bg-line" />
-              </p>
-            );
           case "turn":
             // A review of a routine's result is drawn inside the result's card.
             if (before?.kind === "routine" && before.reviewed) return null;

@@ -137,7 +137,7 @@ import { useQuotes } from "./quotes";
 import { useShowRow } from "./use-show-row";
 import { usePaneId } from "./pane";
 import { PanelFileContext, panelFileName, type PanelFile, type PanelItem } from "./panel-file";
-import { ChatRunsContext, PanelRunContext, type PanelRun } from "./panel-run";
+import { ChatRunsContext, PanelRunContext, type PanelReading } from "./panel-run";
 import { useChatPanel, type PanelTab } from "./panel-state";
 import { ChatTray } from "./chat-tray";
 import { TakingContext, useTaking } from "./taking";
@@ -238,10 +238,10 @@ export function ChatScreen({
     from: HTMLElement | null;
   } | null>(null);
   const openFile = panelFile?.chat === draftKey ? panelFile : null;
-  // A routine run opens over the panel's tab the same way, in place of a file.
+  // A routine run or a note opens over the panel's tab the same way, in place of a file.
   const [panelRun, setPanelRun] = useState<{
     chat: string;
-    run: PanelRun;
+    run: PanelReading;
     from: HTMLElement | null;
   } | null>(null);
   const openRun = panelRun?.chat === draftKey ? panelRun : null;
@@ -260,7 +260,7 @@ export function ChatScreen({
     [draftKey, drawer, docked, panel, openPanel],
   );
   const showRun = useCallback(
-    (run: PanelRun | null) => {
+    (run: PanelReading | null) => {
       if (run === null) return setPanelRun(null);
       const from = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setPanelFile(null);

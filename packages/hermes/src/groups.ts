@@ -13,7 +13,7 @@ import {
   correctionOf,
   installIdSchema,
   steerResultSchema,
-  transcriptRowSchema,
+  transcriptRowsSchema,
   type Correction,
   type TranscriptRow,
 } from "./schemas";
@@ -1342,7 +1342,7 @@ export async function memberTurns(
   const page = await bot.call(
     "session.transcript",
     { session_id: copyId, limit, order: "latest" },
-    z.object({ rows: z.array(transcriptRowSchema) }),
+    z.object({ rows: transcriptRowsSchema }),
   );
   const turns: { task: string; rows: TranscriptRow[] }[] = [];
   for (const row of page.rows) {
