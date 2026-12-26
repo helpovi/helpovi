@@ -11,7 +11,7 @@ services:
       context: ../..
       dockerfile: deploy/docker/Dockerfile
       args:
-        HERMES_IMAGE: ${HERMES_IMAGE:-nousresearch/hermes-agent:v1.1.0-desktop}
+        HERMES_IMAGE: ${HERMES_IMAGE:-nousresearch/hermes-agent:v1.1.1-desktop}
     image: novogent:local
     restart: unless-stopped
     # The server ends its work and closes its database within 30 seconds; Hermes stops after it.

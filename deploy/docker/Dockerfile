@@ -2,8 +2,8 @@
 # Novogent on Hermes's official image. Hermes keeps its own layout (the code in /opt/hermes, the
 # /opt/data volume as its home, the s6 supervisor that runs the gateway); Novogent's database,
 # secret and the company's working folder live in the same volume, so one volume holds the company.
-# The -desktop tag carries the Bot's own screen; the plain tag (:v1.1.0) is about 1 GB smaller.
-ARG HERMES_IMAGE=nousresearch/hermes-agent:v1.1.0-desktop
+# The -desktop tag carries the Bot's own screen; the plain tag (:v1.1.1) is about 1 GB smaller.
+ARG HERMES_IMAGE=nousresearch/hermes-agent:v1.1.1-desktop
 
 FROM node:24-trixie-slim AS build
 WORKDIR /src
@@ -29,10 +29,12 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 COPY --from=build /novogent.tgz /tmp/novogent.tgz
 # npm ci brings exactly the packages the package's shrinkwrap pins, for this image's platform, and
-# runs none of their scripts.
+# runs none of their scripts. npm 12 reads the pinned list only as package-lock.json.
 RUN mkdir -p /opt/novogent/node_modules/novogent && \
     tar -xzf /tmp/novogent.tgz -C /opt/novogent/node_modules/novogent \
       --strip-components=1 --no-same-owner && \
+    cp /opt/novogent/node_modules/novogent/npm-shrinkwrap.json \
+      /opt/novogent/node_modules/novogent/package-lock.json && \
     npm ci --prefix /opt/novogent/node_modules/novogent --omit=dev --ignore-scripts \
       --no-audit --no-fund && \
     ln -s /opt/novogent/node_modules/novogent/bin/novogent.mjs /usr/local/bin/novogent && \

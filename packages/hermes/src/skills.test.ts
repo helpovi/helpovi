@@ -5,7 +5,8 @@ import { join } from "node:path";
 import { after, test } from "node:test";
 
 import type { HermesHub } from "./hub";
-import { skillChanges } from "./skills";
+import { HermesApiError, type HermesApi } from "./api";
+import { listSkills, readSkillFile, skillChanges } from "./skills";
 
 // Hermes's skill ledger as its 0.23.6 writer appends it (`tools/skill_ledger.py`, `append_entry`).
 
@@ -87,4 +88,27 @@ test("taking back a skill's creation leaves no skill", async () => {
 test("a Bot whose Hermes kept no ledger has no changes, and a bad profile name is refused", async () => {
   assert.deepEqual(await skillChanges(hub, "ada"), []);
   await assert.rejects(skillChanges(hub, "../bora"));
+});
+
+test("a live skill stands for its name beside a revoked one, and is read by its folder", async () => {
+  const row = (path: string, enabled: boolean) => ({
+    name: "notes",
+    enabled,
+    provenance: "agent",
+    path,
+  });
+  const api = {
+    request: async (_method: string, path: string, { query }: { query?: { path?: string } }) => {
+      if (path === "/api/skills") return [row("/skills/old", false), row("/skills/notes", true)];
+      if (path !== "/api/skills/content") return {};
+      if (!query?.path) throw new HermesApiError("Multiple skills share the name", 409);
+      return { content: "text", path: `${query.path}/SKILL.md` };
+    },
+  } as unknown as HermesApi;
+  const found = await listSkills(api, "bora");
+  assert.deepEqual(
+    found.map(({ use, folder }) => [use, folder]),
+    [["needed", "/skills/notes"]],
+  );
+  assert.equal((await readSkillFile(api, "bora", "notes")).path, "/skills/notes/SKILL.md");
 });

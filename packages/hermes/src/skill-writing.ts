@@ -197,7 +197,7 @@ export async function readSkill(
   place: SkillPlace;
 }> {
   const skill = await findSkill(hub.api, profile, name);
-  const file = await readSkillFile(hub.api, profile, name);
+  const file = await readSkillFile(hub.api, profile, name, skill.folder);
   const root = await rootOf(hub, profile, file.path);
   const path = await real(dirname(file.path));
   const files = await skillFileEntries(path);
@@ -459,7 +459,7 @@ async function replaceText(
 ): Promise<SkillStep> {
   const current = await readSkill(hub, profile, name);
   checkWrite(current, guard);
-  const { content, version, path, place } = current;
+  const { skill, content, version, path, place } = current;
   if (place !== "own" && place !== "company") throw new SkillFixed(`${name} is not written here`);
   const after = next(content, version);
   const paths = Object.keys(files);
@@ -474,7 +474,7 @@ async function replaceText(
     await refusable(() =>
       hub.api.request("PUT", "/api/skills/content", {
         profile,
-        body: { name, content: after },
+        body: { name, content: after, ...(skill.folder ? { path: skill.folder } : {}) },
         schema: savedSchema,
       }),
     );
@@ -565,7 +565,7 @@ async function takeAway(
   if (skill.locked)
     await hub.api.request("PUT", "/api/skills/lock", {
       profile,
-      body: { name, locked: false },
+      body: { name, locked: false, ...(skill.folder ? { path: skill.folder } : {}) },
       schema: z.object({ ok: z.literal(true) }),
     });
   await command(hub, profile, ["curator", "archive"], name);

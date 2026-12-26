@@ -40,6 +40,8 @@ export interface HermesSkill {
   provenance: SkillProvenance;
   /** `agent` when the Bot wrote it, `learn` when a person taught it (`/learn`), else null. */
   author: string | null;
+  /** Its folder, by which Hermes tells it from another of the same name; null before 1.1.1. */
+  folder: string | null;
 }
 
 const skillRowSchema = z.object({
@@ -50,6 +52,7 @@ const skillRowSchema = z.object({
   locked: z.boolean().nullish(),
   usage: z.number().nonnegative().nullish(),
   provenance: z.enum(["hub", "bundled", "external", "agent"]),
+  path: z.string().min(1).nullish(),
 });
 
 const skillFileSchema = z.object({ content: z.string(), path: z.string().min(1) });
@@ -100,7 +103,9 @@ export async function listSkills(api: HermesApi, profile: string): Promise<Herme
     readAlways(api, profile),
     readLearningGraph(api, profile).catch(() => null),
   ]);
-  return rows.map((row) => ({
+  // Hermes lists a revoked skill first, also beside a live one of its name, which a Bot reads.
+  const named = new Map(rows.map((row) => [row.name, row]));
+  return [...named.values()].map((row) => ({
     name: row.name,
     description: row.description?.trim() ?? "",
     category: row.category?.trim() || null,
@@ -109,20 +114,30 @@ export async function listSkills(api: HermesApi, profile: string): Promise<Herme
     uses: row.usage ?? 0,
     provenance: row.provenance,
     author: graph?.skillAuthors.get(row.name) ?? null,
+    folder: row.path ?? null,
   }));
 }
 
 /** The skill's SKILL.md as written, and where it is on the server's disk. */
-export function readSkillFile(
+export async function readSkillFile(
   api: HermesApi,
   profile: string,
   name: string,
+  folder: string | null = null,
 ): Promise<{ content: string; path: string }> {
-  return api.request("GET", "/api/skills/content", {
-    profile,
-    query: { name },
-    schema: skillFileSchema,
-  });
+  const read = (at: string | null) =>
+    api.request("GET", "/api/skills/content", {
+      profile,
+      query: { name, ...(at ? { path: at } : {}) },
+      schema: skillFileSchema,
+    });
+  try {
+    return await read(folder);
+  } catch (error) {
+    // Hermes names no skill by a name two folders share, a revoked one's included.
+    if (folder || !(error instanceof HermesApiError) || error.status !== 409) throw error;
+    return read((await findSkill(api, profile, name)).folder);
+  }
 }
 
 /** The profile has no skill of this name. */

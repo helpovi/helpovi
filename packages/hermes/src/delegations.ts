@@ -14,11 +14,11 @@ export interface HelperReport {
 
 const HEAD = /^\[ASYNC DELEGATION [A-Z ]+ — ([^\s,\]]+)(?:, task (\d+)\/)?/gm;
 
-const BATCH =
-  /^--- [^\w\s]+ TASK \d+\/\d+(?:: ([\s\S]*?))? {2}\(status=([\w?-]+)([^)\n]*)\) ---$/gm;
+const BATCH = /^--- [^\w\s]+ TASK \d+\/\d+(?:: ([\s\S]*?))? {2}\(status=([\w?-]+)([^\n]*)\) ---$/gm;
 const SINGLE =
   /^Original goal: ([\s\S]*?)\n(?:Context you provided|Toolsets|Role): [\s\S]*?^Status: ([\w-]+)([^\n]*)\n--- RESULT ---$/gm;
-const EARLY = /^Task: ([\s\S]*?)\nStatus: ([\w-]+)([^\n]*)$/gm;
+// The Bot may give a task a key of its own (since Hermes 1.1.1), which is not part of the goal.
+const EARLY = /^Task: ([\s\S]*?)\n(?:Key: [^\n]*\n)?Status: ([\w-]+)([^\n]*)$/gm;
 
 /** Where a helper's own words end: the paths and notes after them are for the Bot. */
 const END =
@@ -72,7 +72,7 @@ export function readHelperReports(text: string): HelperReport[] {
           .find((part) => part?.trim())
           ?.trim()
       : said;
-    const seconds = /([\d.]+)s\b/.exec(head[3] ?? "")?.[1];
+    const seconds = /(?:, |: )([\d.]+)s\b/.exec(head[3] ?? "")?.[1];
     return {
       goal: (head[1] ?? "").trim(),
       status,

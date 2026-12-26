@@ -104,3 +104,20 @@ Full live transcript (complete tool/assistant trace): /home/x/task-0.log
   assert.deepEqual(splitUnread(cut), { said: "Oat" });
   assert.deepEqual(splitUnread("Oat"), { said: "Oat" });
 });
+
+test("a key the Bot gave a task stays out of its goal", () => {
+  const early = readHelperReports(
+    "[ASYNC DELEGATION TASK FAILED — d1, task 2/3]\nTask: Read the notes\nKey: src/a (1).ts\nStatus: failed   Duration: 4.5s\nError: no such file",
+  );
+  assert.deepEqual(
+    early.map(({ goal, status, seconds }) => [goal, status, seconds]),
+    [["Read the notes", "failed", 4.5]],
+  );
+  const batch = readHelperReports(
+    "[ASYNC DELEGATION BATCH COMPLETE — d1]\n\n--- ✓ TASK 1/1: Read the notes  (status=completed, key=src/a (1).ts, api_calls=2, 12s) ---\nAll read.",
+  );
+  assert.deepEqual(
+    batch.map(({ goal, seconds, summary }) => [goal, seconds, summary]),
+    [["Read the notes", 12, "All read."]],
+  );
+});

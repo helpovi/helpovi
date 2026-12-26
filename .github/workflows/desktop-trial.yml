@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  HERMES_COMMIT: 064c0c9df2d1df27a813b5978bcd11fd757dcb2d # v1.1.0
+  HERMES_COMMIT: 4f19896848cf7d09d934ec99c12f1c2e6c7de6ec # v1.1.1
 
 jobs:
   trial:
