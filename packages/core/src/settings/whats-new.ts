@@ -20,6 +20,47 @@ export interface Release {
  */
 export const RELEASES: readonly Release[] = [
   {
+    version: "0.0.9",
+    notes: [
+      {
+        id: "quiet-topics",
+        title: "settings.whatsNew.notes.quietTopics.title",
+        body: "settings.whatsNew.notes.quietTopics.body",
+        page: null,
+      },
+      {
+        id: "bot-mail",
+        title: "settings.whatsNew.notes.botMail.title",
+        body: "settings.whatsNew.notes.botMail.body",
+        page: "/settings/mail",
+      },
+      {
+        id: "meeting-notes",
+        title: "settings.whatsNew.notes.meetingNotes.title",
+        body: "settings.whatsNew.notes.meetingNotes.body",
+        page: null,
+      },
+      {
+        id: "file-versions",
+        title: "settings.whatsNew.notes.fileVersions.title",
+        body: "settings.whatsNew.notes.fileVersions.body",
+        page: null,
+      },
+      {
+        id: "mail-style",
+        title: "settings.whatsNew.notes.mailStyle.title",
+        body: "settings.whatsNew.notes.mailStyle.body",
+        page: "/settings/writing",
+      },
+      {
+        id: "name-things",
+        title: "settings.whatsNew.notes.nameThings.title",
+        body: "settings.whatsNew.notes.nameThings.body",
+        page: null,
+      },
+    ],
+  },
+  {
     version: "0.0.8",
     notes: [
       {

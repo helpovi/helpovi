@@ -944,6 +944,30 @@ export const settings: Catalog["settings"] = {
     done: "Tamam",
     open: "Aç",
     notes: {
+      quietTopics: {
+        title: "Sessiz konular kendiliğinden arşivleniyor",
+        body: "30 gündür yazılmayan konu arşive taşınır. Sabitlediğin ve içinde açık iş olan konular kalır. Arşivdeki bir konuya yazarsan geri gelir.",
+      },
+      botMail: {
+        title: "Bot’una e-posta ilet",
+        body: "Bot’un sayfasından ona bir e-posta adresi ver, sonra üzerinde çalışacağı e-postaları oraya ilet. Yazdığın adresleri bir kez onayla.",
+      },
+      meetingNotes: {
+        title: "Görüşmede notları Bot’un tutsun",
+        body: "Bot’u kendi sayfasından bir Google Meet görüşmesine gönder. Sonra özeti ve kararları oku, görevleri panoya ekle.",
+      },
+      fileVersions: {
+        title: "Dosyanın önceki sürümüne dön",
+        body: "Bot aynı dosyayı yeniden teslim edince önceki sürümler saklanır. Karşılaştırmak ya da birini geri getirmek için dosyayı aç.",
+      },
+      mailStyle: {
+        title: "Botlar senin gibi e-posta yazabilir",
+        body: "Gönderdiğin e-postalardan seç; Botların nasıl selam verdiğini, cevapladığını ve bitirdiğini öğrensin. Neyin kalacağına sen karar verirsin.",
+      },
+      nameThings: {
+        title: "Konuyu, görevi ya da dosyayı @ ile göster",
+        body: "Bot’un sohbetinde @ yaz ve neyi kastettiğini seç. Bot tam olarak onu okur.",
+      },
       decideAlone: {
         title: "Botların ne kadar kendi karar vereceğini seç",
         body: "Bütün şirket, bir ekip ya da tek bir Bot için Danışarak, Standart ya da Bağımsız düzeyini seç. Danışarak çalışan bir Bot’un dışarıdaki kişilere mesajları taslak olarak seni bekler.",

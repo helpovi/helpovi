@@ -942,6 +942,30 @@ export const settings = {
     done: "Got it",
     open: "Open",
     notes: {
+      quietTopics: {
+        title: "Quiet topics put themselves away",
+        body: "A topic nobody has written in for 30 days moves to the archive. Pinned topics and those with open work stay. Write in an archived one and it is back.",
+      },
+      botMail: {
+        title: "Forward mail to a Bot",
+        body: "Give a Bot its own mail address on its page, then forward it what it should work on. Confirm once the addresses you write from.",
+      },
+      meetingNotes: {
+        title: "Let a Bot take notes in a call",
+        body: "Send a Bot to a Google Meet call from its page. Afterwards you read the summary and the decisions, and put tasks on the board.",
+      },
+      fileVersions: {
+        title: "Go back to an earlier file",
+        body: "When a Bot hands over a file again, the earlier versions stay. Open the file to compare them or put one back.",
+      },
+      mailStyle: {
+        title: "Bots can write mail the way you do",
+        body: "Choose mails you sent, and your Bots learn how you greet, answer and close. You decide which of it they keep.",
+      },
+      nameThings: {
+        title: "Point to a topic, task or file with @",
+        body: "Type @ in a Bot’s chat and pick what you mean. The Bot then reads exactly that one.",
+      },
       decideAlone: {
         title: "Choose how far Bots decide alone",
         body: "Set Guided, Standard or Independent for the whole company, a team or one Bot. A Guided Bot’s messages to people outside wait for you as drafts.",
