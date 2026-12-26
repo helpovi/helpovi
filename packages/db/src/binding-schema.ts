@@ -21,6 +21,7 @@ const BOT_REFERENCES: readonly (readonly [table: string, column: string, where?:
   ["chat_pin", "bot_id"],
   ["decision", "bot_id"],
   ["file_restore", "bot_id"],
+  ["goal_drive", "look_bot_id"],
   ["lookout_note", "bot_id"],
   ["notification_bot", "bot_id"],
   ["notification_device_bot", "bot_id"],

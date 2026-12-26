@@ -18,6 +18,13 @@ export interface GoalHand {
   at: number;
 }
 
+/** The person who said they see to a goal themselves, which stops the looks for its next step. */
+export interface GoalLeft {
+  /** Their account. */
+  by: string;
+  at: number;
+}
+
 // Goals and projects (ADR-024): what the company works toward. Hermes keeps the work itself as
 // Kanban cards; a card a Bot hands over with `assign_work` is linked to its goal and project here.
 // Hermes's own projects are folder workspaces for its desktop app, not a company's projects.
@@ -57,12 +64,41 @@ export const goal = sqliteTable(
     dueDay: text("due_day"),
     rhythm: text("rhythm", { enum: GOAL_RHYTHMS }).default("week").notNull(),
     hand: text("hand", { mode: "json" }).$type<GoalHand>(),
+    leftTo: text("left_to", { mode: "json" }).$type<GoalLeft>(),
     /** When a Bot was told to ask which way is better, which happens once. */
     kindAskedAt: integer("kind_asked_at", { mode: "timestamp_ms" }),
     ...lifetime(),
   },
   (table) => [index("goal_archivedAt_idx").on(table.archivedAt)],
 );
+
+/** What a look for a goal's next step led to. */
+export const GOAL_LOOK_RESULTS = ["work", "asked", "waits", "none"] as const;
+
+/**
+ * Where the looks for a goal's next step stand: a row for each goal that is behind or has no open
+ * work, gone once it needs none. A look is a card for the Bot that answers for the goal.
+ */
+export const goalDrive = sqliteTable("goal_drive", {
+  goalId: text("goal_id").primaryKey(),
+  /** When the goal was first seen to need a next step. */
+  since: integer("since", { mode: "timestamp_ms" }).notNull(),
+  /** How many looks there were since then, which sets how long the next one waits. */
+  looks: integer("looks").default(0).notNull(),
+  /** How many of the last ones in a row led to nothing. */
+  fruitless: integer("fruitless").default(0).notNull(),
+  /** When nobody was found to have a next step, and the looks stopped. */
+  stoppedAt: integer("stopped_at", { mode: "timestamp_ms" }),
+  /** The last look: when it began, its Bot, its card on the company's board and when it ended. */
+  lookAt: integer("look_at", { mode: "timestamp_ms" }),
+  lookBotId: text("look_bot_id"),
+  lookCardId: text("look_card_id"),
+  lookEndedAt: integer("look_ended_at", { mode: "timestamp_ms" }),
+  result: text("result", { enum: GOAL_LOOK_RESULTS }),
+  /** The date its Bot gave to look again, and why nothing is to do before it. */
+  waitUntil: integer("wait_until", { mode: "timestamp_ms" }),
+  waitReason: text("wait_reason"),
+});
 
 /** A project under a goal: the step between the goal and the cards that do the work. */
 export const project = sqliteTable(
