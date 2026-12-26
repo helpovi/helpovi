@@ -71,10 +71,23 @@ const SCORECARD_WEEKS = 8;
 type WorkStatus = { id: string; status: string };
 
 /** The goal desk only sees company Bot and card IDs, including on archived work. */
+/**
+ * The work without its check where the server may have chosen that (`own-check.ts`): a repeated call
+ * can find another Bot free to check, and is the same hand-over.
+ */
+export const asHandedOver = <W extends Pick<AssignArgs, "done_when" | "checked_by" | "matters">>(
+  work: W,
+) => (work.matters ? { ...work, done_when: undefined, checked_by: undefined } : work);
+
 /** The words of a hand-over within its turn, as the key Hermes tells a repeated create by. */
-function handoverKey(botId: string, turn: string, args: AssignArgs): string {
+function handoverKey(botId: string, turn: string, given: AssignArgs): string {
+  const args = asHandedOver(given);
   const { assignee, title, body, goal: serves, project: within, goal_mode } = args;
-  const checked = [args.done_when ?? null, args.checked_by ?? null];
+  const checked = [
+    args.done_when ?? null,
+    args.checked_by ?? null,
+    ...(args.matters ? [args.matters] : []),
+  ];
   const call = [
     botId,
     turn,

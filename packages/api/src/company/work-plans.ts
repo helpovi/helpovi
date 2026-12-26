@@ -38,7 +38,14 @@ import {
 } from "./company-board";
 import { planMark } from "./decision-mark";
 import { ToolRefusal } from "./desk";
-import { assignArgs, CHECK_REFUSALS, goalDesk, typed, type WorkServed } from "./goals";
+import {
+  asHandedOver,
+  assignArgs,
+  CHECK_REFUSALS,
+  goalDesk,
+  typed,
+  type WorkServed,
+} from "./goals";
 import { answerCard } from "./hub";
 import { companyDirectory, type CompanySource } from "./installations";
 
@@ -248,7 +255,7 @@ export async function assignParts(
   const total = args.parts.length;
   const key = turn
     ? `plan-${createHash("sha256")
-        .update(JSON.stringify([botId, turn, args]))
+        .update(JSON.stringify([botId, turn, { ...args, parts: args.parts.map(asHandedOver) }]))
         .digest("hex")}`
     : undefined;
   const plan = await createPlan(

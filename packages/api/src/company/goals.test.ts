@@ -10,7 +10,14 @@ import { botFolder } from "../schemas/files";
 import { weekFrom, weekStart } from "../schemas/time-zone";
 import { listAudit, undoChange } from "./audit";
 import { ToolRefusal } from "./desk";
-import { GOALS_MAX_CHARS, GoalDesk, renderGoals, reportArgs, type GoalHermes } from "./goals";
+import {
+  GOALS_MAX_CHARS,
+  GoalDesk,
+  renderGoals,
+  reportArgs,
+  type AssignArgs,
+  type GoalHermes,
+} from "./goals";
 import type { Actor } from "@novogent/db/audit";
 
 let store: TestDatabase;
@@ -402,6 +409,13 @@ test("assign_work repeated in its turn answers with the first card, and other wo
   assert.equal(await assign(work), "t_4");
   assert.equal(await assign(work), "t_5");
   assert.equal((await store.db.select().from(workLink)).length, 5);
+
+  // The first try found no Bot free to check it, the second one did.
+  const outside: AssignArgs = { ...work, matters: "outside" };
+  const first = await desk.assign(ADA_ID, outside, null, "s:3");
+  const check = { done_when: ["It is sent"], checked_by: ADA_ID };
+  const again = await desk.assign(ADA_ID, { ...outside, ...check }, null, "s:3");
+  assert.equal(again.card_id, first.card_id);
 });
 
 test("a remote assignment keeps its project, Bot and source file when another board goes offline", async () => {
