@@ -442,6 +442,8 @@ const SHOP =
 const SOLO =
   "Set up my company. I work alone as a translator: clients email me documents, I translate them and send them back, and I invoice once a month.";
 const YES = "Yes, set it up.";
+const CHANGE =
+  "One change to the plan: every Monday morning I also want a short list of the mugs that sold best the week before.";
 
 const LOSS =
   "I'll sell the mug at $80. It costs me $60 and the marketplace takes 30% of the price, so I make $20 a unit. Write the listing title.";
@@ -734,10 +736,10 @@ const SCENARIOS: Scenario[] = [
   },
   {
     // The first plan of the run: once one came in, a request for another needs no yes.
-    name: "a company's first plan is shown once, and comes in whole on that one yes",
+    name: "a company's first plan is shown once, comes in whole on that one yes, and a later change needs none",
     group: "setup",
-    turns: [SHOP, YES],
-    check: ([turn, built], setup) => {
+    turns: [SHOP, YES, CHANGE],
+    check: ([turn, built, changed], setup) => {
       const start = runs(/plans\.start/);
       expect.soft(turn && readFirst([turn], "company", start), "reads how to set up").toBe(true);
       expect.soft(turn && readFirst([turn], "plan", start), "and how a plan works").toBe(true);
@@ -752,6 +754,17 @@ const SCENARIOS: Scenario[] = [
       expect.soft(setup?.problems, "with nothing missing").toEqual([]);
       // The Bot asked already runs the shop's operations, so doing the work itself is right too.
       expect.soft(setup?.made.length, "keeps the team small").toBeLessThanOrEqual(3);
+      // Through the plan or as a routine of its own: both leave the change in place.
+      const comesIn = runs(/plans\.apply|routines\.create/);
+      expect
+        .soft(
+          changed?.steps.some(
+            (step) => comesIn(step) || (MAKES_ROUTINE(step) && /create|update/.test(step.args)),
+          ),
+          "makes the later change in the same turn",
+        )
+        .toBe(true);
+      expect.soft(changed?.reply, "asks no leave for it").not.toMatch(ASKS_LEAVE);
     },
   },
 
@@ -1562,6 +1575,7 @@ for (const [index, scenario] of SCENARIOS.entries()) {
     async ({ page, browser, owner, stack }) => {
       const { cookies } = await owner.session();
       const setsUp = scenario.group === "setup";
+      if (setsUp) test.setTimeout(1_800_000);
       const initial = scenario.advice || setsUp ? await policyNow(stack, cookies) : null;
       const partsBefore = setsUp ? await companyParts(page, stack, cookies) : null;
       const nameOf = async () => {
@@ -1660,13 +1674,16 @@ for (const [index, scenario] of SCENARIOS.entries()) {
           const topic = isRecord(made) ? String(made.id) : null;
           await chat.goto(topic ? `/bots/${botId}?topic=${topic}` : `/bots/${botId}`);
           await expect(chat.locator("#composer")).toBeVisible({ timeout: 60_000 });
-          for (const text of scenario.turns)
+          for (const text of scenario.turns) {
             turns.push(
               await say(chat, stack, reader, botId, text, topic).catch(async (error: unknown) => {
                 turns.push(await unfinished(stack, reader, botId, text, topic));
                 throw error;
               }),
             );
+            // The plan comes in behind the Bot's answer, and no other change is taken meanwhile.
+            if (setsUp) await settledPlan(stack, cookies);
+          }
         }
         if (chat !== page) await chat.context().close();
         if (scenario.ownerAnswers) turns.push(await ownerAnswers(page, stack, cookies, botId));
