@@ -1,6 +1,6 @@
 // Builds the `novogent` package: the `novogent` command, the server, the web app, Novogent's Hermes
 // plugin, the database migrations and the ready-made templates, laid out as `src/layout.ts` reads
-// them, then packs it with npm. The package's dependencies are exactly the bare imports the server
+// them, then packs it with pnpm. The package's dependencies are exactly the bare imports the server
 // bundle kept, at the versions the workspace resolved, and its shrinkwrap pins everything under
 // them, so an installation brings the reviewed packages with its own machine's native binding.
 import { execFileSync } from "node:child_process";
@@ -26,9 +26,9 @@ const root = resolve(cli, "../..");
 const out = join(cli, "dist", "package");
 const args = new Set(process.argv.slice(2));
 
-// Node cannot start a `.cmd` shim on its own on Windows, so pnpm and npm run through cmd.exe there.
+// Node cannot start a `.cmd` shim on its own on Windows, so pnpm runs through cmd.exe there.
 const launch = (command, commandArgs, options = {}) =>
-  process.platform === "win32" && (command === "pnpm" || command === "npm")
+  process.platform === "win32" && command === "pnpm"
     ? execFileSync(
         process.env.ComSpec ?? "cmd.exe",
         ["/d", "/s", "/c", `${command}.cmd`, ...commandArgs],
@@ -180,18 +180,18 @@ console.log(
 for (const [name, at] of Object.entries(dependencies)) console.log(`  ${name} ${at}`);
 
 if (!args.has("--no-pack")) {
-  const packed = String(
-    launch("npm", ["pack", "--silent", "--pack-destination", join(cli, "dist")], {
-      cwd: out,
-      encoding: "utf8",
-    }),
+  // The repository's own pnpm: npm 12 leaves npm-shrinkwrap.json out without a word, and installed
+  // versions cannot update to a package that lacks it.
+  const { filename, files } = JSON.parse(
+    String(
+      launch("pnpm", ["pack", "--json", "--pack-destination", join(cli, "dist")], {
+        cwd: out,
+        encoding: "utf8",
+        maxBuffer: 1e8,
+      }),
+    ),
   );
-  const name = packed.trim().split("\n").pop();
-  const files = String(
-    launch("tar", ["-tzf", name], { cwd: join(cli, "dist"), encoding: "utf8", maxBuffer: 1e8 }),
-  );
-  // npm 12 leaves it out without a word, and installed versions cannot update to such a package.
-  if (!/^package\/npm-shrinkwrap\.json\r?$/m.test(files))
-    throw new Error("npm left npm-shrinkwrap.json out of the package: pack with npm 11.");
-  console.log(join(cli, "dist", name));
+  if (!files.some(({ path }) => path === "npm-shrinkwrap.json"))
+    throw new Error("The package was packed without npm-shrinkwrap.json.");
+  console.log(join(cli, "dist", basename(filename)));
 }
