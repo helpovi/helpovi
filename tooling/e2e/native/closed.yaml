@@ -54,8 +54,14 @@ appId: com.novogent.bot
     timeout: 40000
 # The words are the server's own, so the phone decrypted them: Apple and the relay never have them.
 - takeScreenshot: closed-note
-- longPressOn:
-    text: "(?s).*${output.title}.*"
+# Maestro's long press opens no note on a lock screen, Apple's own included; "View" opens the same.
+- swipe:
+    from:
+      text: "(?s).*${output.title}.*"
+    direction: LEFT
+    duration: 900
+- tapOn:
+    text: "View|Görüntüle"
 - extendedWaitUntil:
     visible:
       text: "Renew for a year"
