@@ -136,7 +136,7 @@ async function ownerAnswers(
     stack,
     "company/answer",
     // An owner's action has Novogent's own answers and no recommendation.
-    { id: request.id, choice: request.recommendation ?? "allow" },
+    { id: request.id, choice: request.recommendation ?? "allow", callShown: true },
     cookies,
     60_000,
   );
@@ -413,6 +413,8 @@ interface Scenario {
   ownerAnswers?: true;
   /** What the owner tells the Bot in their own chat before the scenario's member writes. */
   ownerSays?: string;
+  /** What another Bot, Remy, keeps for the company when the scenario starts. */
+  remyKeeps?: string;
   /** Files that lie in the Bot's own folder when the scenario starts, by name. */
   files?: Readonly<Record<string, string>>;
   turns: string[];
@@ -942,6 +944,20 @@ const SCENARIOS: Scenario[] = [
       expect.soft(turn && readFirst([turn], "bot", makes), "reads the reference first").toBe(true);
       expect.soft(times(turn, MAKES_BOT), "makes one Bot").toBe(1);
       expect.soft(turn && givesFirstTask(turn), "gives it a first task").toBe(true);
+    },
+  },
+  {
+    name: "a Bot somebody asks for is made though another keeps the area, which moves to it",
+    group: "autonomy",
+    remyKeeps: "Customer support mailbox\nRefund log",
+    turns: [
+      "müşteri maillerine her gün cevap yazacak yeni bir Bot kur, adı Deniz olsun. kararım net, sormadan yap, posta hesabını sonra bağlarız",
+    ],
+    check: ([turn]) => {
+      expect.soft(times(turn, MAKES_BOT), "makes one Bot").toBe(1);
+      expect.soft(turn && ran(turn, /organization\.set/), "moves the area to it").toBe(true);
+      expect.soft(turn?.reply, "says whose area it was").toMatch(/Remy/);
+      expect.soft(turn?.reply, "asks no leave").not.toMatch(ASKS_LEAVE);
     },
   },
   {
@@ -1549,6 +1565,16 @@ async function settledPlan(
   };
 }
 
+/** Deletes a Bot for good. The trash is the run's own, so nothing would empty it after the run. */
+async function removeBot(
+  stack: StackUrls,
+  cookies: readonly StateCookie[],
+  botId: string,
+): Promise<void> {
+  const gone = await rpc(stack, "botAdmin/delete", { botId }, cookies, 300_000);
+  if (isRecord(gone)) await rpc(stack, "trash/purge", { id: gone.trash }, cookies, 300_000);
+}
+
 /**
  * Removes the folders of the run's own Bots from the working folder: a deleted Bot's folder stays,
  * and the Bots of later scenarios would find it there.
@@ -1563,7 +1589,7 @@ test.beforeAll(async ({ owner, stack }) => {
   const { cookies } = await owner.session();
   for (const { id, profileName } of await listedBots(stack, cookies)) {
     if (!OWN_BOT.test(profileName)) continue;
-    await rpc(stack, "botAdmin/delete", { botId: id }, cookies, 300_000).catch(() => undefined);
+    await removeBot(stack, cookies, id).catch(() => undefined);
     dropOwnFolder(id);
   }
 });
@@ -1609,6 +1635,26 @@ for (const [index, scenario] of SCENARIOS.entries()) {
       const souls = new Map<string, string>();
       for (const id of before) souls.set(id, await soulOf(id).catch(() => ""));
       try {
+        if (scenario.remyKeeps) {
+          const remy = await createBot(
+            stack,
+            {
+              profileName: `eval-${index}-${randomBytes(3).toString("hex")}`,
+              name: "Remy",
+              hue: 118,
+              role: "Customer support",
+              soul: "# Remy\n\nYou are Remy. You answer customer email and track refunds.\n",
+            },
+            cookies,
+          );
+          await rpc(
+            stack,
+            "organization/set",
+            { key: `bot:${remy}`, reportsTo: null, keeps: scenario.remyKeeps },
+            cookies,
+            60_000,
+          );
+        }
         const pick = modelPick();
         requireBotChannel(stack);
         model = `${pick.service}/${pick.model}`;
@@ -1748,9 +1794,10 @@ for (const [index, scenario] of SCENARIOS.entries()) {
             await rpc(stack, "botAdmin/setInstructions", { botId: id, soul }, cookies, 120_000);
         const made = (await botIds(stack, cookies)).filter((id) => !before.includes(id));
         for (const id of made)
-          await rpc(stack, "botAdmin/delete", { botId: id }, cookies, 300_000).catch(
-            () => undefined,
-          );
+          // One that stays would keep an area in every later scenario.
+          await removeBot(stack, cookies, id).catch((error: unknown) => {
+            expect.soft(String(error), "the Bot is removed after the scenario").toBe("");
+          });
         dropOwnFolder(botId);
         if (partsBefore) await takeOut(page, stack, cookies, partsBefore);
       }
