@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 import { teammateMessage } from "../company/teammate-message";
 import { COMPANY_BOT_ID } from "../schemas/bot-id";
 import {
@@ -15,6 +17,7 @@ import {
   toolFailure,
   withoutRepeatedLabels,
   toTodoItems,
+  waitsForYes,
   type Ask as HermesAsk,
   type BotEvent,
   type BotConnection,
@@ -148,6 +151,7 @@ export function toChatEvent(event: BotEvent, at: number): ChatEvent | null {
         ...(event.changes ? { changes: event.changes } : {}),
         ...(event.repeated ? { repeated: event.repeated } : {}),
         ...(event.looksAgain ? { looksAgain: true } : {}),
+        ...(event.waits ? { waits: true } : {}),
       };
     case "todo":
       return { type: "plan", items: event.items, revision: event.revision };
@@ -229,7 +233,7 @@ export function toChatEvent(event: BotEvent, at: number): ChatEvent | null {
     case "link":
       return { type: "link", url: event.url, ...(event.label ? { label: event.label } : {}) };
     case "learned":
-      return { type: "learned", text: event.text.slice(0, 2000) };
+      return { type: "learned", id: randomUUID(), text: event.text.slice(0, 2000), at };
     case "connection":
       return { type: "connection", operation: event.operation };
     case "notice":
@@ -652,6 +656,7 @@ export function toHistoryItem(stored: TranscriptRow, index: number): HistoryItem
       ...(args ? { args } : {}),
       ok: failure === false,
       ...(looksAgain(failure) ? { looksAgain: true } : {}),
+      ...(waitsForYes(text) ? { waits: true } : {}),
       ...(plan ? { plan } : {}),
       ...(asked ? { asked } : {}),
       ...(image ? { image } : {}),

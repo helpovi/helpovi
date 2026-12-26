@@ -11,6 +11,7 @@ import { runChat } from "../company/chat-dispatch";
 import { chatInput } from "../company/chat-input";
 import { attachEscalations } from "../company/decisions";
 import { historyFields } from "../company/history-actions";
+import { readLearned } from "../company/learned";
 import { attributeHistory } from "../company/identity";
 import { prepareSlides } from "../documents/slides";
 import { chatPlace, FileSeal } from "../files/refs";
@@ -18,12 +19,21 @@ import { keepHandedOver, withVersions } from "../files/versions";
 import { protectedProcedure } from "../index";
 import { helperStepsSchema, historyPageSchema } from "../schemas/chat";
 import { askedPageSchema, chatFindsSchema, type ChatFinds } from "../schemas/chat-finds";
+import { learnedSchema } from "../schemas/learned";
 import { personId } from "../schemas/person";
 
 /** The longest an opening chat waits for a hand-over to be copied. */
 const COPY_WAIT_MS = 1_500;
 
 export const chatHistoryRouter = {
+  /** What the Bot learned in the chat from Hermes's reviews after its replies, oldest first. */
+  learned: protectedProcedure
+    .input(chatInput)
+    .output(z.array(learnedSchema))
+    .handler(({ context, input }) =>
+      readLearned(context.db, { botId: input.botId, topic: input.topic ?? null }),
+    ),
+
   /** A page of the chat's stored history, oldest first; `cursor` reads the page before it. */
   history: protectedProcedure
     .input(chatInput.extend(historyFields.history))

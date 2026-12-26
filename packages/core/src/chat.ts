@@ -46,6 +46,8 @@ export interface Step {
   image?: string;
   asked?: Asked;
   allowed?: boolean;
+  /** What it would save waits for a person's yes. */
+  waits?: boolean;
   /** The decision an escalation step recorded, waiting for a person or answered. */
   decision?: string;
   /** The files a file edit changed. */
@@ -117,6 +119,8 @@ export interface LiveTurn {
   /** The person whose message the turn answers, when the server knows. */
   by?: Author;
   parts: TurnPart[];
+  /** People's messages that joined it while it was written, each before the part it came ahead of. */
+  joined?: { id: string; text: string; part: number }[];
   steps: Record<string, Step>;
   plan: { items: PlanItem[]; revision: number } | null;
   /** A transient state such as "summarizing earlier messages". */
@@ -421,7 +425,13 @@ const PENDING_MATCH_MS = 10 * 60_000;
 /** A closed question counts as missed when it closes this close to its deadline. */
 const EXPIRY_SLACK_MS = 3_000;
 
-const sameText = (a: string, b: string) =>
+/** Notes where in the running reply a message joined it, once. */
+function joinTurn(turn: LiveTurn | null, { id, text }: { id: string; text: string }) {
+  if (!turn || turn.joined?.some((each) => each.id === id)) return turn;
+  return { ...turn, joined: [...(turn.joined ?? []), { id, text, part: turn.parts.length }] };
+}
+
+export const sameWords = (a: string, b: string) =>
   a.replace(/\s+/g, " ").trim() === b.replace(/\s+/g, " ").trim();
 
 /** Drops pending messages the stored history now holds. */
@@ -438,7 +448,7 @@ function settlePending(pending: PendingMessage[], items: HistoryItem[]): Pending
       message.state === "queued" ||
       !stored.some(
         (item) =>
-          (sameText(item.text, message.text) || (!message.text && !item.text)) &&
+          (sameWords(item.text, message.text) || (!message.text && !item.text)) &&
           (item.at === null || item.at * 1000 >= message.at - PENDING_MATCH_MS),
       ),
   );
@@ -702,7 +712,15 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
           if (message.state !== "sending") return message;
           return { ...message, state: "sent" as const };
         });
-      if (action.mode !== "instead") return withState({ ...state, pending }, state.state);
+      const joins =
+        action.mode === "redirected" || action.mode === "steered"
+          ? pending.find((message) => message.id === action.id)
+          : undefined;
+      if (action.mode !== "instead")
+        return withState(
+          { ...state, pending, turn: joins ? joinTurn(state.turn, joins) : state.turn },
+          state.state,
+        );
       return withState(
         {
           ...state,
@@ -1007,6 +1025,7 @@ function applyEvent(state: ChatState, event: ChatEvent, at: number): Omit<ChatSt
               ...(event.decision ? { decision: event.decision } : {}),
               ...(event.changes ? { changes: event.changes } : {}),
               ...(event.looksAgain ? { looksAgain: true } : {}),
+              ...(event.waits ? { waits: true } : {}),
               ...(event.repeated && !Object.values(turn.steps).some((each) => each.repeated)
                 ? { repeated: event.repeated }
                 : {}),
@@ -1230,7 +1249,10 @@ function applyEvent(state: ChatState, event: ChatEvent, at: number): Omit<ChatSt
     case "learned":
       return {
         ...state,
-        learned: [...state.learned, { id: `learned-${at}`, text: event.text, at }].slice(-20),
+        learned: [
+          ...state.learned.filter((each) => each.id !== event.id),
+          { id: event.id, text: event.text, at: event.at },
+        ].slice(-20),
       };
     case "notice":
       return {
@@ -1286,9 +1308,17 @@ function applyEvent(state: ChatState, event: ChatEvent, at: number): Omit<ChatSt
       // The sending app already shows its own message, and a reconnect replays what it showed. It
       // takes the server's time, which a turn starts by: this device's clock may run ahead of it.
       const id = `said-${event.id}`;
-      if (state.pending.some((message) => message.id === event.clientId || message.id === id))
+      const joins = event.mode === "redirected" || event.mode === "steered";
+      const known = state.pending.find(
+        (message) => message.id === event.clientId || message.id === id,
+      );
+      const turn = joins
+        ? joinTurn(state.turn, { id: known?.id ?? id, text: event.text })
+        : state.turn;
+      if (known)
         return {
           ...state,
+          turn,
           pending: state.pending.map((message) =>
             message.id === event.clientId ? { ...message, at: event.at } : message,
           ),
@@ -1302,8 +1332,8 @@ function applyEvent(state: ChatState, event: ChatEvent, at: number): Omit<ChatSt
         ...(event.attachments?.length ? { attachments: event.attachments } : {}),
       };
       // A short turn's history may hold the message before this event arrives.
-      if (settlePending([message], state.items).length === 0) return state;
-      return { ...state, pending: [...state.pending, message] };
+      if (settlePending([message], state.items).length === 0) return { ...state, turn };
+      return { ...state, turn, pending: [...state.pending, message] };
     }
     case "preview": {
       const { file, path } = event;
@@ -1375,7 +1405,7 @@ function followQueue(
     // This page's own message, queued before the answer to its send came back.
     const mine = next.findIndex(
       (message) =>
-        message.state === "sending" && !message.queueId && sameText(message.text, item.text),
+        message.state === "sending" && !message.queueId && sameWords(message.text, item.text),
     );
     const own = next[mine];
     if (own) next[mine] = { ...own, state: "queued", queueId: item.id };

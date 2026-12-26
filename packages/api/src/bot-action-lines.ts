@@ -134,6 +134,7 @@ export const ACTION_LINES: {
       list: "List the company's Bots with their names, titles and state.",
       starters: "Read the suggested first messages a Bot's chat shows.",
       history: "Read the messages of a Bot's chat or topic.",
+      learned: "List what a Bot learned in a chat or topic from its reviews after replies.",
       asked:
         "List the messages the person wrote in a chat, with the headings of the replies, newest first or before a date.",
       finds:

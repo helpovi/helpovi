@@ -7,6 +7,7 @@ import { connectionOperationSchema } from "./connections.ts";
 import { previewRefSchema } from "./file-ref.ts";
 import { heldVersionsSchema } from "./file-versions.ts";
 import { cardIdSchema } from "./hub.ts";
+import { learnedSchema } from "./learned.ts";
 import { lookoutNoteSchema } from "./lookout.ts";
 import { memoryStandingSchema, missingPartSchema } from "./missing-parts.ts";
 import { thinkingSchema } from "./models.ts";
@@ -326,6 +327,8 @@ export const chatEventSchema = z.discriminatedUnion("type", [
     repeated: z.number().int().positive().optional(),
     /** It was held once: it names something the Bot has not read, which it looks up again. */
     looksAgain: z.boolean().optional(),
+    /** What it would save to memory or skills waits for a person's yes. */
+    waits: z.boolean().optional(),
   }),
   /** What the finished step brought from outside holds text that may try to instruct the Bot. */
   z.object({ type: z.literal("step.risk"), id: z.string() }),
@@ -426,7 +429,7 @@ export const chatEventSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("background.dismissed"), id: z.string() }),
   z.object({ type: z.literal("link"), url: z.string(), label: z.string().optional() }),
   /** Hermes's background review saved a memory or changed a skill, in Hermes's words. */
-  z.object({ type: z.literal("learned"), text: z.string().max(2000) }),
+  learnedSchema.extend({ type: z.literal("learned") }),
   /**
    * A connection the Bot opened (its card), as the newest frame; answered through
    * `connections.respond`.
@@ -680,6 +683,8 @@ export const historyItemSchema = z.discriminatedUnion("kind", [
     repeated: z.number().int().positive().optional(),
     /** It was held once: it names something the Bot has not read. */
     looksAgain: z.boolean().optional(),
+    /** What it would save to memory or skills waits for a person's yes. */
+    waits: z.boolean().optional(),
   }),
   /** Hermes summarized the messages before this point to make room. */
   z.object({

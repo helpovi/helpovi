@@ -7,6 +7,7 @@ import type { Actor } from "@novogent/db/audit";
 import { user } from "@novogent/db/schema/auth";
 import { botConversation } from "@novogent/db/schema/conversations";
 import { botDeparture } from "@novogent/db/schema/departures";
+import { chatLearned } from "@novogent/db/schema/learned";
 import { botMailbox } from "@novogent/db/schema/mail";
 import { meetingNote } from "@novogent/db/schema/meetings";
 import { trash } from "@novogent/db/schema/trash";
@@ -399,6 +400,7 @@ async function forgetBot(source: CompanySource, row: Row): Promise<void> {
   await db.delete(botMailbox).where(eq(botMailbox.botId, botId));
   // They are read on the Bot's page alone, so nobody could open or delete them any more.
   await db.delete(meetingNote).where(eq(meetingNote.botId, botId));
+  await db.delete(chatLearned).where(eq(chatLearned.botId, botId));
   decisionDesk(source).ruleChanged(await ruleDesk(db).forgetBot(botId));
   profileChanged(source);
 }

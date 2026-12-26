@@ -146,3 +146,29 @@ test("the way back to the Bot's own model is not announced, and other status lin
   );
   assert.equal(said("Retrying in 5 s")?.type, "status");
 });
+
+test("a call that saves keeps the facts or skills it named, not what it removed", () => {
+  assert.deepEqual(
+    shortArgs("memory", {
+      target: "user",
+      operations: [
+        { action: "add", content: "Ships on Mondays" },
+        { action: "remove", content: "Ships on Fridays" },
+      ],
+    }),
+    { target: "user", content: "Ships on Mondays" },
+  );
+  assert.deepEqual(
+    shortArgs("skill_manage", {
+      operations: [
+        { action: "create", name: "invoices", content: "# Invoices" },
+        { action: "patch", name: "invoices" },
+      ],
+    }),
+    { name: "invoices" },
+  );
+  assert.equal(
+    shortArgs("skill_manage", { operations: [{ action: "delete", name: "old" }] }),
+    undefined,
+  );
+});

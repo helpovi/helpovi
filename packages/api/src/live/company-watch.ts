@@ -3,6 +3,7 @@ import { readSharedOne } from "@novogent/auth/shared-conversations";
 
 import { runRoutineAction } from "../company/ability-dispatch";
 import { runChat } from "../company/chat-dispatch";
+import { followLearned, keepLearned } from "../company/learned";
 import type { CompanySource } from "../company/installations";
 import { locateProfile } from "../company/profile-dispatch";
 import { listRoutines, toRun } from "../routers/routines";
@@ -59,6 +60,7 @@ export function companyWatch(source: CompanySource): WatchSources {
             source.installations?.destination(target.bot.installationId) !== target.home
           )
             return;
+          void keepLearned(source.db, { botId, topic: session }, event).catch(() => undefined);
           receive(event);
         }
         return;
@@ -67,6 +69,7 @@ export function companyWatch(source: CompanySource): WatchSources {
       const connection = target.hub.bot(target.bot.profile.name);
       // The local roster starts an existing chat. Watching alone must not create one.
       const live = connectionLive(target.hub, connection, session);
+      followLearned(source.db, { botId, topic: session }, live);
       const release = connection.subscribe((event) => {
         if (event.type === "changed" && event.what === "cron") routinesChanged();
       });

@@ -598,7 +598,10 @@ export class BotLive {
         this.info = { ...this.info, ...event };
         break;
       case "said":
-        this.saidNow.set(event.id, event);
+        // One that joined the running reply is replayed at its place in it.
+        if (this.turn.length > 0 && (event.mode === "redirected" || event.mode === "steered"))
+          this.keep(event);
+        else this.saidNow.set(event.id, event);
         break;
       case "refresh":
         break;

@@ -130,9 +130,17 @@ export function useChatRoom({
     const listed = restoreList.data ?? [];
     return since === null ? listed : listed.filter((restore) => restore.at >= since);
   }, [restoreList.data, since]);
+  const learnedList = useQuery({
+    ...orpc.bots.learned.queryOptions({ input: at }),
+    meta: { ownErrorState: true },
+  });
+  const learned = useMemo(() => {
+    const listed = learnedList.data ?? [];
+    return since === null ? listed : listed.filter((each) => each.at >= since);
+  }, [learnedList.data, since]);
   const { entries, failure } = useMemo(
-    () => splitFailure(chat, threadWithoutCallMarks(timeline(chat, chatRuns, restores))),
-    [chat, chatRuns, restores],
+    () => splitFailure(chat, threadWithoutCallMarks(timeline(chat, chatRuns, restores, learned))),
+    [chat, chatRuns, restores, learned],
   );
 
   // Hermes's snapshots are read once a finished reply in view may have changed files.

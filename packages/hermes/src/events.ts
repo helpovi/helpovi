@@ -160,6 +160,8 @@ export type HermesEvent =
       repeated?: number;
       /** Held once: it names something the Bot has not read, which it looks up again. */
       looksAgain?: boolean;
+      /** What it would save to memory or skills waits for a person's yes. */
+      waits?: boolean;
     }
   | { type: "todo"; sessionId: string; items: TodoItem[]; revision: number }
   | ({ type: "helper"; sessionId: string } & HelperUpdate)
@@ -250,6 +252,17 @@ const madeRoutine = z.object({
   action: z.literal("routines.create"),
   input: z.object({ name: z.string() }),
 });
+/** A call that saves to memory or skills, which names what it saves in a list of operations. */
+const savedParts = z.object({
+  operations: z.array(
+    z.object({
+      action: z.string().optional(),
+      name: z.string().optional(),
+      content: z.string().optional(),
+    }),
+  ),
+});
+const removes = (action: string | undefined) => action === "delete" || action === "remove";
 const endedLesson = z.object({
   action: z.literal("lessons.finish"),
   input: z.object({ lesson: z.string() }),
@@ -258,7 +271,8 @@ const endedLesson = z.object({
 /**
  * Keeps a call's scalar arguments, cut to a readable length; nested values are left out. The input
  * of a Novogent action is nested, and of it only the name of a routine the Bot made and the id of a
- * lesson it ended stay, for what the chat shows.
+ * lesson it ended stay, for what the chat shows. Of the operations that save to memory or skills
+ * stay the facts or the skills' names.
  */
 export function shortArgs(tool: string, args: unknown): ToolArgs | undefined {
   if (!args || typeof args !== "object" || Array.isArray(args)) return undefined;
@@ -282,8 +296,22 @@ export function shortArgs(tool: string, args: unknown): ToolArgs | undefined {
   if (routine?.success) out.name = routine.data.input.name.slice(0, MAX_ARG_TEXT);
   const lesson = tool === "run_novogent_action" ? endedLesson.safeParse(args) : null;
   if (lesson?.success) out.lesson = lesson.data.input.lesson.slice(0, MAX_ARG_TEXT);
-  return count > 0 ? out : undefined;
+  const saves = tool === "memory" || tool === "skill_manage" ? savedParts.safeParse(args) : null;
+  if (saves?.success) {
+    const key = tool === "memory" ? "content" : "name";
+    const saved = saves.data.operations.flatMap((each) =>
+      !removes(each.action) && each[key] ? [each[key]] : [],
+    );
+    if (saved.length > 0) out[key] = [...new Set(saved)].join(", ").slice(0, MAX_ARG_TEXT);
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
 }
+
+/** Whether a call that saves was only written down for a person to allow. */
+export const waitsForYes = (result: unknown): boolean =>
+  z
+    .object({ staged: z.literal(true) })
+    .safeParse(typeof result === "string" ? safeJson(result) : result).success;
 
 const nullishString = z.string().nullish();
 const textPayload = z.object({ text: z.string().nullish() });
@@ -888,6 +916,7 @@ export function normalizeEvent(raw: RawGatewayEvent): HermesEvent | null {
         ...(p.data.image_path ? { imagePath: p.data.image_path } : {}),
         ...(changes ? { changes } : {}),
         ...(repeated !== null ? { repeated } : {}),
+        ...(waitsForYes(p.data.result) ? { waits: true } : {}),
       };
     }
     case "todo.updated": {

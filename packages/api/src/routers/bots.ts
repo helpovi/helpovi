@@ -6,6 +6,7 @@ import { BindingError } from "../company/bindings";
 import { recheckMain } from "../company/conversations";
 import { carryOnDesk } from "../carry-on/start";
 import { keepBackupReply } from "../company/backup-replies";
+import { followLearned, keepLearned } from "../company/learned";
 import { runChatAt, runMessage } from "../company/chat-dispatch";
 import { missingPartsDesk } from "../company/missing-parts";
 import { locateProfile } from "../company/profile-dispatch";
@@ -345,6 +346,7 @@ export const botsRouter = {
                 if (active.aborted) return;
                 for (const hear of hearing) hear(event);
                 keep(event);
+                void keepLearned(context.db, { botId, topic }, event).catch(() => undefined);
                 listener(shown(event));
               }
             };
@@ -375,6 +377,7 @@ export const botsRouter = {
       });
       lookout.follow(botId, topic, live);
       parts.follow(botId, topic, live);
+      followLearned(context.db, { botId, topic }, live);
       suggestions.follow(botId, topic, live);
       yield* streamFrom<ChatEvent>(
         (listener) => {

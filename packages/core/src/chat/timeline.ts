@@ -12,6 +12,7 @@ import type { BackupReply } from "@novogent/api/schemas/backup-replies";
 import type { MissingPart } from "@novogent/api/schemas/missing-parts";
 import type { FileRestore } from "@novogent/api/schemas/checkpoints";
 import type { ConnectionOperation } from "@novogent/api/schemas/connections";
+import type { Learned } from "@novogent/api/schemas/learned";
 import { personId } from "@novogent/api/schemas/person";
 import type { ListedRun } from "@novogent/api/schemas/routines";
 import type { ScanEnd } from "@novogent/api/schemas/scan-requests";
@@ -22,6 +23,7 @@ import type { WaitEnd } from "@novogent/api/schemas/wait-end";
 import type { TurnFailure } from "@novogent/api/schemas/turn-failure";
 
 import {
+  sameWords,
   TURN_START_SLACK_MS,
   type ChatState,
   type Helper,
@@ -31,7 +33,7 @@ import {
   type Step,
   type TurnStatus,
 } from "../chat.ts";
-import { stepEvent, type StepEvent } from "./steps.ts";
+import { stepEvent, stepSaved, type StepEvent } from "./steps.ts";
 import { needsTimeHeader } from "./times.ts";
 
 /** A run of steps and thinking between two paragraphs of a reply: one work line on screen. */
@@ -233,6 +235,7 @@ export function stepOf(item: Extract<HistoryItem, { kind: "step" }>): Step {
     ...(item.changes ? { changes: item.changes } : {}),
     ...(item.repeated ? { repeated: item.repeated } : {}),
     ...(item.looksAgain ? { looksAgain: true } : {}),
+    ...(item.waits ? { waits: true } : {}),
   };
 }
 
@@ -503,17 +506,29 @@ const withoutFileTags = (text: string) =>
         .trim()
     : text;
 
-/** A live (or just-ended) turn as an entry. */
+/**
+ * A live (or just-ended) turn as entries: one, or one more for each message that joined it, which stands between
+ * them as it does in the stored history. The last one is still being written.
+ */
 function fromLive(
   turn: LiveTurn,
   asks: Ask[],
   live: boolean,
   connections: Record<string, ConnectionOperation>,
-): TurnEntry {
-  const groups: TurnGroup[] = [];
+): [TurnEntry, ...TurnEntry[]] {
+  let groups: TurnGroup[] = [];
+  const segments = [groups];
+  const cuts = (turn.joined ?? []).map(({ part }) => part);
+  const cutBefore = (index: number) => {
+    while (cuts.length >= segments.length && (cuts[segments.length - 1] ?? 0) <= index) {
+      groups = [];
+      segments.push(groups);
+    }
+  };
   const open = new Set(asks.map((ask) => ask.id));
   const lastText = turn.parts.findLastIndex((part) => part.kind === "text" && part.text);
   turn.parts.forEach((part, index) => {
+    cutBefore(index);
     const last = groups.at(-1);
     if (part.kind === "text") {
       const text = withoutFileTags(part.text);
@@ -562,10 +577,11 @@ function fromLive(
       }
     }
   });
+  cutBefore(turn.parts.length);
   if (live) {
     // An ask the turn raised before this client joined is drawn at its end.
     for (const ask of asks) {
-      if (!groups.some((group) => group.kind === "ask" && group.id === ask.id)) {
+      if (!segments.flat().some((group) => group.kind === "ask" && group.id === ask.id)) {
         groups.push({ kind: "ask", id: ask.id, ask, open: true });
       }
     }
@@ -584,9 +600,20 @@ function fromLive(
         images: [],
       });
   }
-  return {
+  const before = segments.slice(0, -1).map((part, index) => ({
+    kind: "turn" as const,
+    id: `live-${turn.startedAt}${index ? `-${index}` : ""}`,
+    live,
+    groups: part,
+    plan: null,
+    links: [],
+    status: null,
+    startedAt: turn.startedAt,
+    endedAt: null,
+  }));
+  const newest: TurnEntry = {
     kind: "turn",
-    id: `live-${turn.startedAt}`,
+    id: `live-${turn.startedAt}${before.length ? `-${before.length}` : ""}`,
     live,
     groups,
     plan: turn.plan?.items ?? null,
@@ -597,6 +624,8 @@ function fromLive(
     ...(turn.backup ? { backup: turn.backup } : {}),
     ...(turn.without ? { without: turn.without } : {}),
   };
+  const [first, ...rest] = [...before, newest];
+  return [first ?? newest, ...rest];
 }
 
 function pendingEntry(message: PendingMessage): TimelineEntry {
@@ -715,7 +744,9 @@ function storedEntries(items: HistoryItem[], handedOver: ChatState["handedOver"]
         holder.kind === "text" && Object.hasOwn(handedOver, holder.id)
           ? handedOver[holder.id]
           : undefined;
-      return turn ? [{ holder, live: fromLive(turn, [], false, {}) }] : [];
+      if (!turn) return [];
+      const parts = fromLive(turn, [], false, {});
+      return [{ holder, live: parts.at(-1) ?? parts[0] }];
     });
     if (turns.length === 0) return entry;
     const kept = keptKeys(entry, turns);
@@ -794,6 +825,9 @@ export function runOfResult(
  * history holds it and the reply being written, each after the messages on their way that were
  * sent before it started, then the messages sent since, with the routine runs `runs` shows as
  * cards at the time each ended, and the file restores `restores` lists at the time each was made.
+ * What the Bot learned stands after the reply it saved it in, or at the time its review after a
+ * reply saved it: `learned` holds those the server kept, and the state those heard live. A message
+ * that joined the reply being written stands where it joined it.
  * A time header goes before an exchange that follows a pause of an hour or starts a new day, never
  * between a message and its reply.
  */
@@ -801,6 +835,7 @@ export function timeline(
   state: ChatState,
   runs: readonly ListedRun[] = [],
   restores: readonly FileRestore[] = [],
+  learned: readonly Learned[] = [],
 ): TimelineEntry[] {
   // Hermes stores a turn's steps as they end, so a turn drawn live can be in the history in part
   // (a chat opened mid-turn); that stored copy stays out until the history holds the reply. A reply
@@ -819,7 +854,27 @@ export function timeline(
       entry.startedAt < liveSince - TURN_START_SLACK_MS,
   );
   let waiting = state.pending;
+  const joinedHere = new Set(
+    [...state.earlier, state.settled, state.turn].flatMap(
+      (turn) => turn?.joined?.map(({ id }) => id) ?? [],
+    ),
+  );
+  const joining = waiting.filter((message) => joinedHere.has(message.id));
+  waiting = waiting.filter((message) => !joinedHere.has(message.id));
+  /** A message that joined a turn: on its way still, or taken from where the history put it. */
+  const joinedEntry = (turn: LiveTurn, { id, text }: { id: string; text: string }) => {
+    const message = joining.find((each) => each.id === id);
+    if (message) return pendingEntry(message);
+    const at = entries.findLastIndex(
+      (entry) =>
+        entry.kind === "user" &&
+        (entry.at ?? 0) >= turn.startedAt - TURN_START_SLACK_MS &&
+        sameWords(entry.text, text),
+    );
+    return at === -1 ? null : entries.splice(at, 1)[0];
+  };
   const draw = (turn: LiveTurn, live: boolean) => {
+    const joined = (turn.joined ?? []).map((message) => joinedEntry(turn, message));
     entries.push(...waiting.filter((message) => message.at <= turn.startedAt).map(pendingEntry));
     waiting = waiting.filter((message) => message.at > turn.startedAt);
     // Hermes stores what a carried-on turn was told as it starts, so the history may tell it already.
@@ -839,19 +894,31 @@ export function timeline(
         at: turn.startedAt,
         ...(turn.helpers ? { helpers: turn.helpers } : {}),
       });
-    entries.push(fromLive(turn, live ? state.asks : [], live, state.connections));
+    fromLive(turn, live ? state.asks : [], live, state.connections).forEach((part, index) => {
+      const message = index > 0 ? joined[index - 1] : null;
+      if (message) entries.push(message);
+      if (part.groups.length > 0 || !turn.joined) entries.push(part);
+    });
   };
   for (const turn of state.earlier) draw(turn, false);
   if (state.settled) draw(state.settled, false);
   if (state.turn) draw(state.turn, true);
   entries.push(...waiting.map(pendingEntry));
-  for (const learned of state.learned) {
-    const after = entries.findIndex((entry) => (entryAt(entry) ?? 0) > learned.at);
-    entries.splice(after === -1 ? entries.length : after, 0, { kind: "learned", ...learned });
+  // What stands beside the history shows from its oldest loaded page on, and the rest with its page.
+  const oldest = entries.map(entryAt).find((at) => at !== null) ?? 0;
+  const loadedOf = <E extends { at: number }>(list: readonly E[]) =>
+    state.loaded ? list.filter(({ at }) => state.cursor === null || at >= oldest) : [];
+  const kept = new Set(learned.map(({ id }) => id));
+  for (const each of [
+    ...loadedOf(learned),
+    ...state.learned.filter(({ id }) => !(state.loaded && kept.has(id))),
+  ]) {
+    const after = entries.findIndex((entry) => (entryAt(entry) ?? 0) > each.at);
+    entries.splice(after === -1 ? entries.length : after, 0, { kind: "learned", ...each });
   }
   // Restores and run cards are read beside the history and wait for it, so a chat never opens on
   // them alone.
-  for (const restore of state.loaded ? restores : []) {
+  for (const restore of loadedOf(restores)) {
     const after = entries.findIndex((entry) => (entryAt(entry) ?? 0) > restore.at);
     entries.splice(after === -1 ? entries.length : after, 0, {
       kind: "restore",
@@ -887,11 +954,29 @@ export function timeline(
       out.push({ kind: "time", id: `time-${entry.id}`, at });
     }
     out.push(withHeard(entry, state));
+    const saved = entry.kind === "turn" && !entry.live ? savedIn(entry.groups) : "";
+    if (saved && entry.kind === "turn")
+      out.push({
+        kind: "learned",
+        id: `learned-${entry.id}`,
+        text: saved,
+        at: entry.endedAt ?? entry.startedAt ?? 0,
+      });
     lastEnd = entryEnd(entry) ?? lastEnd;
     previous = entry;
   }
   return out;
 }
+
+/** What a reply's own steps saved to the Bot's memory and skills, each once. */
+const savedIn = (groups: readonly TurnGroup[]): string =>
+  [
+    ...new Set(
+      groups.flatMap((group) =>
+        group.kind === "work" ? group.steps.flatMap((step) => stepSaved(step) ?? []) : [],
+      ),
+    ),
+  ].join(" · ");
 
 /** An entry with the reactions the chat heard live on its rows, which are newer than its own. */
 function withHeard(entry: TimelineEntry, state: ChatState): TimelineEntry {

@@ -66,6 +66,7 @@ export {
 export {
   clarifyFrom,
   looksAgain,
+  waitsForYes,
   normalizeEvent,
   shortArgs,
   toolFailure,

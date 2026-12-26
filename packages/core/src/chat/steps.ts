@@ -254,6 +254,26 @@ export function durationParts(seconds: number): { unit: "s" | "m" | "h"; value: 
   return parts.filter(({ value }) => value > 0);
 }
 
+/** What a finished step saved for later: the fact it noted, or the skills it wrote. */
+export function stepSaved(step: {
+  tool: string;
+  status: string;
+  args?: Args;
+  waits?: boolean;
+}): string | undefined {
+  const action = step.args?.action;
+  if (step.status !== "done" || step.waits || action === "delete" || action === "remove")
+    return undefined;
+  const family = stepFamily(step.tool);
+  const saved =
+    step.tool === "memory"
+      ? text(step.args, "content")
+      : family === "skill"
+        ? text(step.args, "name")
+        : undefined;
+  return saved === undefined ? undefined : clip(saved);
+}
+
 /** Something a step made that the company keeps, shown in the chat as an event of its own. */
 export interface StepEvent {
   event:

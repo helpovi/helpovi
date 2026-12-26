@@ -4,6 +4,7 @@ import { carryOn } from "@novogent/db/schema/carry-on";
 import { chatWait } from "@novogent/db/schema/chat-waits";
 import { decision } from "@novogent/db/schema/company";
 import { botConversation } from "@novogent/db/schema/conversations";
+import { chatLearned } from "@novogent/db/schema/learned";
 import { lookoutNote } from "@novogent/db/schema/lookout";
 import { botMail } from "@novogent/db/schema/mail";
 import { memoryTrace } from "@novogent/db/schema/memory-notes";
@@ -21,8 +22,9 @@ import { topicView } from "../schemas/topic-id";
 
 /**
  * Forgets what Novogent keeps of a topic Hermes deleted: whose it was, its icon and place, its
- * pinned messages, side notes, unsent messages, waits, read marks, file restores, the copies of
- * files handed over there and the subject and sender's name of a mail worked on there. A reminder
+ * pinned messages, side notes, unsent messages, waits, read marks, file restores, what the Bot
+ * learned there, the copies of files handed over there and the subject and sender's name of a mail
+ * worked on there. A reminder
  * of a message in it stays with the words it kept, and so does a decision made there. One of a
  * person's own loses only the link, so an answer still owed reaches their main chat; one its readers shared keeps
  * it, because without the topic it would read as the company's.
@@ -56,6 +58,7 @@ export async function forgetTopic(
         carryOn,
         chatWait,
         memoryTrace,
+        chatLearned,
       ])
         await tx.delete(table).where(and(eq(table.botId, botId), eq(table.topic, topic)));
       await dropVersionsIn(tx, { botId, topic });

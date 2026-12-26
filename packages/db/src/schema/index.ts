@@ -29,6 +29,7 @@ export * from "./lookout";
 export * from "./memory";
 export * from "./memory-notes";
 export * from "./memory-shares";
+export * from "./learned";
 export * from "./messaging";
 export * from "./mail";
 export * from "./actions";

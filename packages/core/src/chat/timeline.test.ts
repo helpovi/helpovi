@@ -839,7 +839,7 @@ test("what the review learned shows after the reply it followed, without a time 
   let state = withItems([user("1", day), reply("2", day + 10), user("3", day + 3 * HOUR)]);
   state = chatReducer(state, {
     type: "event",
-    event: { type: "learned", text: "Memory updated" },
+    event: { type: "learned", id: "l1", text: "Memory updated", at: (day + 2 * HOUR) * 1000 },
     at: (day + 2 * HOUR) * 1000,
   });
   const entries = timeline(state);
@@ -847,7 +847,71 @@ test("what the review learned shows after the reply it followed, without a time 
     entries.map((entry) => entry.kind),
     ["time", "user", "turn", "learned", "time", "user"],
   );
-  assert.equal(entries.find((entry) => entry.kind === "learned")?.id.startsWith("learned-"), true);
+  // Once the server's list holds the same one, it still shows once.
+  const kept = [{ id: "l1", text: "Memory updated", at: (day + 2 * HOUR) * 1000 }];
+  assert.deepEqual(
+    timeline(state, [], [], kept).map((entry) => entry.kind),
+    entries.map((entry) => entry.kind),
+  );
+});
+
+test("what was learned before the oldest loaded page waits for its page", () => {
+  const state = withItems([user("5", 5_000), reply("6", 5_001)]);
+  const lines = (cursor: string | null) =>
+    timeline({ ...state, cursor }, [], [], [{ id: "l1", text: "Memory updated", at: 1_000_000 }])
+      .map((entry) => entry.kind)
+      .filter((kind) => kind === "learned").length;
+  assert.equal(lines("5"), 0);
+  assert.equal(lines(null), 1);
+});
+
+test("what a reply's own steps saved shows under it, and one that waits for a yes does not", () => {
+  const saved = (id: string, extra: Partial<Extract<HistoryItem, { kind: "step" }>>) =>
+    step(id, 1001, { tool: "memory", args: { content: "Ships on Mondays" }, ...extra });
+  const lines = (extra: Partial<Extract<HistoryItem, { kind: "step" }>>) =>
+    timeline(withItems([user("1", 1000), saved("s1", extra), reply("2", 1002)])).flatMap((entry) =>
+      entry.kind === "learned" ? [entry.text] : [],
+    );
+  assert.deepEqual(lines({}), ["Ships on Mondays"]);
+  assert.deepEqual(lines({ waits: true }), []);
+});
+
+test("a message that joins the reply being written stands where it joined, on every device", () => {
+  const said: ChatEvent = {
+    type: "said",
+    id: "a1",
+    clientId: "c1",
+    text: "Also the lamps",
+    author: { name: "Deniz" },
+    at: 3_000,
+    mode: "steered",
+  };
+  const begin = (id: string, at: number): ChatAction => ({
+    type: "event",
+    event: { type: "step.start", id, tool: "read_file", at },
+    at,
+  });
+  const run = (sender: boolean, items: HistoryItem[] = []) => {
+    const actions: ChatAction[] = [
+      { type: "history", items, cursor: null },
+      { type: "event", event: { type: "turn.start", at: 1_000 }, at: 1_000 },
+      begin("s1", 2_000),
+    ];
+    if (sender) actions.push({ type: "sent", id: "c1", text: "Also the lamps", at: 9_000 });
+    actions.push({ type: "event", event: said, at: 3_000 });
+    if (sender) actions.push({ type: "accepted", id: "c1", mode: "steered" });
+    return [...actions, begin("s2", 4_000)].reduce(chatReducer, initialChatState);
+  };
+  const shape = (state: ChatState) =>
+    timeline(state).flatMap((entry): (string | number)[] => {
+      if (entry.kind === "user") return [entry.text];
+      if (entry.kind !== "turn") return [];
+      return [entry.groups.flatMap((group) => (group.kind === "work" ? group.steps : [])).length];
+    });
+  assert.deepEqual(shape(run(true)), [1, "Also the lamps", 1]);
+  assert.deepEqual(shape(run(false)), [1, "Also the lamps", 1]);
+  // A history read meanwhile holds the message already, and it is drawn once.
+  assert.deepEqual(shape(run(false, [user("7", 3, "Also the lamps")])), [1, "Also the lamps", 1]);
 });
 
 const ROCKET = String.fromCodePoint(0x1f680);
