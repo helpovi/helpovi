@@ -4,7 +4,7 @@ import { test } from "node:test";
 import type { z } from "zod";
 
 import type { HermesApi } from "./api";
-import { HermesRoutines, STEP_LIMIT_REQUEST } from "./routines";
+import { type CronJob, HermesRoutines, schedulerRunning, STEP_LIMIT_REQUEST } from "./routines";
 
 /** A Hermes whose job had one finished run, with the messages of its session. */
 const hermes = (messages: { role: string; content: string }[]) =>
@@ -48,4 +48,10 @@ test("a run that only quotes that sentence finished", async () => {
     { role: "assistant", content: STEP_LIMIT_REQUEST },
   ]).recentRuns(job, 1);
   assert.equal(run?.cut, false);
+});
+
+test("a scheduler that stopped counts only for a routine that is on", () => {
+  const job = (enabled: boolean) => ({ enabled, scheduler_heartbeat_age_s: 400 }) as CronJob;
+  assert.equal(schedulerRunning(true, [job(true)]), false);
+  assert.equal(schedulerRunning(true, [job(false)]), true);
 });

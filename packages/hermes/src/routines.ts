@@ -339,13 +339,16 @@ const jobPath = (id: string, action?: string) =>
 
 /**
  * Whether Hermes's scheduler is running: the gateway that ticks every profile's jobs is up (from
- * `/api/status`), and none of `jobs` reports a ticker that stopped writing its heartbeat.
+ * `/api/status`), and none of `jobs` that are on reports a ticker that stopped writing its heartbeat.
+ * A job that is off misses nothing, and the profile of a deleted Bot keeps such jobs.
  */
 export function schedulerRunning(gatewayRunning: boolean, jobs: readonly CronJob[]): boolean {
   if (!gatewayRunning) return false;
   return !jobs.some(
     (job) =>
-      job.scheduler_heartbeat_age_s != null && job.scheduler_heartbeat_age_s > TICKER_STALE_S,
+      job.enabled !== false &&
+      job.scheduler_heartbeat_age_s != null &&
+      job.scheduler_heartbeat_age_s > TICKER_STALE_S,
   );
 }
 
