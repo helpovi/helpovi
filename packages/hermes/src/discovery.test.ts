@@ -100,6 +100,39 @@ test("a listing waits for a gateway Hermes restarts, and fails at once for one t
   assert.equal((await hub.discover()).profiles.length, 2);
 });
 
+test("a Bot retired during a listing has it read again, and a closed hub ends it", async (t) => {
+  const { home, dir, list } = await setup(t);
+  const hub = new HermesHub({ install: { home, bin: "unused", agentDir: home } });
+  t.after(() => hub.close());
+  let reads = 0;
+  let during = () => {};
+  t.mock.method(hub.bot("default"), "call", async () => {
+    reads += 1;
+    during();
+    return list("ada");
+  });
+  during = () => {
+    if (reads === 1) hub.retire("ada");
+  };
+  assert.equal((await hub.discover()).profiles.length, 2);
+  assert.equal(reads, 2);
+
+  // Listings at the same time each see the replaced folder and retire its Bot.
+  await rename(dir("ada"), dir("old"));
+  await mkdir(dir("ada"));
+  const both = await Promise.all([hub.discover(), hub.discover(), hub.discover()]);
+  assert.deepEqual(
+    both.map(({ profiles }) => profiles.length),
+    [2, 2, 2],
+  );
+  assert.ok(reads <= 8, "none reads on without end");
+
+  reads = 0;
+  during = () => void hub.close();
+  await assert.rejects(hub.discover());
+  assert.equal(reads, 1);
+});
+
 test("a replacement retires the old handle even if the gateway never listed the gap", async (t) => {
   const { home, dir, list } = await setup(t);
   const hub = new HermesHub({ install: { home, bin: "unused", agentDir: home } });

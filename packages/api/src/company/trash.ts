@@ -171,15 +171,12 @@ export async function deleteBot(
     await endCallOf(source, botId).catch(() => undefined);
     try {
       await runProfile(source, botId, { op: "park" }, signal);
-    } catch (error) {
-      await forgetDeparture(db, botId);
-      throw error;
-    }
-    try {
       await leaveCards(source, botId, by.asker).catch(() => undefined);
       return { row: await directoryOf(db).putAway(botId, { name, deletedBy: person }), target };
     } catch (error) {
-      await workAgain(source, botId, by.asker);
+      // Parking can have stopped the Bot and fail afterwards; one still listed has to work.
+      await workAgain(source, botId, by.asker).catch(() => undefined);
+      await forgetDeparture(db, botId).catch(() => undefined);
       throw error;
     }
   });

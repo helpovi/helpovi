@@ -189,13 +189,15 @@ export class HermesHub {
     expectedNames: readonly string[] = [...this.proofs.keys()],
   ): Promise<DiscoveredHome> {
     for (;;) {
-      const { moves } = this;
+      const { moves, revision } = this;
       try {
         const home = await this.read(expectedNames);
         if (moves === this.moves) return home;
       } catch (error) {
-        // A listing read across the start or end of a rename mixes both names; it is read again.
-        if (moves === this.moves || this.closed) throw error;
+        // A listing read across the start or end of a rename mixes both names, and one read while a
+        // Bot was retired is out of date; either is read again.
+        const settled = moves === this.moves && revision === this.revision;
+        if (settled || this.closed) throw error;
       }
     }
   }

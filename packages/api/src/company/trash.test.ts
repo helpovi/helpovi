@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 
+import { botDeparture } from "@novogent/db/schema/departures";
 import { meetingNote } from "@novogent/db/schema/meetings";
 import { trash } from "@novogent/db/schema/trash";
 import { createTestDatabase } from "@novogent/db/testing";
@@ -17,7 +18,7 @@ import type { Topic } from "../schemas/topics";
 import { BindingError } from "./bindings";
 import { botIdOf, directoryOf, discoverBots } from "./identity";
 import { bindTestProfiles } from "./identity.fixtures";
-import { followTrash } from "./trash";
+import { deleteBot, followTrash } from "./trash";
 
 async function setup(t: TestContext) {
   const store = createTestDatabase();
@@ -63,7 +64,7 @@ async function setup(t: TestContext) {
   const mert = as(await testPerson(db, "mert"));
   await testGrant(db, "mert", ada, "message");
   await testConversation(db, "mert", ada, "pay", false);
-  return { db, hub, ada, hermes, source, owner, mert };
+  return { db, home, hub, ada, hermes, source, owner, mert };
 }
 
 test("a deleted topic leaves every list, shows only to its person and comes back", async (t) => {
@@ -137,6 +138,36 @@ test("a Bot's notes of calls wait 30 days with it and go for good with it", asyn
     (await db.select().from(meetingNote)).map(({ id }) => id),
     ["other"],
   );
+});
+
+test("a Bot whose deletion fails after it stopped works again, and the first error is told", async (t) => {
+  const { db, home, hub, ada, source } = await setup(t);
+  const folder = join(home, "ada");
+  await mkdir(folder);
+  Object.assign(hub.api, {
+    request: async (_: string, path: string) => {
+      if (path === "/api/gateway/start") throw new Error("no gateway");
+      if (path === "/api/profiles")
+        return { profiles: [{ name: "ada", path: folder, is_default: false }] };
+      return path === "/api/cron/jobs" ? [] : {};
+    },
+  });
+  const parked = async () => (await readdir(folder)).includes("gateway.parked");
+  let stopped = false;
+  const hermes = async () => {
+    if (!stopped && (await parked())) {
+      stopped = true;
+      throw new BindingError("unreachable");
+    }
+    return hub;
+  };
+  const by = { actor: { kind: "person", id: "owner" }, asker: "owner" } as const;
+  await assert.rejects(deleteBot({ ...source, hermes }, by, ada, null), /unreachable/);
+  assert.equal(stopped, true, "it was stopped by then");
+  assert.equal(await parked(), false);
+  assert.ok(!(await readdir(folder)).includes("ESTOP"));
+  assert.deepEqual(await db.select().from(botDeparture), []);
+  assert.ok((await discoverBots(hub)).some((bot) => bot.botId === ada));
 });
 
 test("a deleted Bot stays out of the company until it is restored under the same ID", async (t) => {
