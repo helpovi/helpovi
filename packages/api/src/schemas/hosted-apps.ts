@@ -39,7 +39,7 @@ export const hostedAppsSchema = z.discriminatedUnion("available", [
 ]);
 export type HostedApps = z.infer<typeof hostedAppsSchema>;
 
-/** The mailboxes the caller signed in to themselves; `unread`: a computer did not answer. */
+/** The mailboxes the caller signed in to themselves; `unread`: one of them could not be read. */
 export const ownMailboxesSchema = z.object({
   mailboxes: z.array(hostedAccountSchema),
   unread: z.boolean(),

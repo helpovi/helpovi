@@ -84,6 +84,8 @@ export const connections: Catalog["connections"] = {
       unavailable: "Bu Hermes’te günlük uygulamalar kapalı.",
       signIn:
         "Nous Research önce giriş istiyor. Ayarlar’daki Modeller sayfasında bir Nous Research hesabı bağla, sonra tekrar dene.",
+      signInAsk:
+        "Nous Research önce giriş istiyor, bunu da yalnızca bir sahip yapabilir. Bir sahipten Ayarlar’daki Modeller sayfasında bir Nous Research hesabı bağlamasını iste, sonra tekrar dene.",
       nameTaken: "Başka bir hesap bu adı kullanıyor. Farklı bir ad seç.",
       busy: "Şu anda başka biri bu uygulamaya giriş yapıyor. Yaklaşık on dakika sonra yeniden dene.",
       failed: "Bu yapılamadı. Biraz sonra tekrar dene.",

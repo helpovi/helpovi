@@ -31,7 +31,7 @@ export function useOwnMailboxes(enabled = true) {
   const mailboxes = found.data?.mailboxes ?? [];
   return {
     mailboxes,
-    /** Some computer did not answer, so one may be missing. */
+    /** One could not be read, so it may be missing. */
     unread: found.isError || (found.data?.unread ?? false),
     has: ({ id }: HostedAccount) => mailboxes.some((each) => each.id === id),
     removing: remove.isPending,

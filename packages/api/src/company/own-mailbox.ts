@@ -84,9 +84,11 @@ export async function ownMailboxes(
   const found = await Promise.all(
     [...homes].map(async ([home, botId]) => {
       const read = await readHostedApps(context, botId, signal).catch(() => null);
-      if (!read) unread = true;
       const own = new Set(rows.flatMap((row) => (row.home === home ? [row.id] : [])));
-      return (read?.available ? read.accounts : []).filter(({ id }) => own.has(id));
+      const listed = (read?.available ? read.accounts : []).filter(({ id }) => own.has(id));
+      // Hermes also lists none when its own sign-in at the service ended.
+      if (listed.length < own.size) unread = true;
+      return listed;
     }),
   );
   return { mailboxes: found.flat(), unread };

@@ -15,6 +15,7 @@ import {
 } from "../connections/index.ts";
 import { dateFormat } from "../reader-clock.ts";
 import { useApi } from "./api.ts";
+import { useAccessStatus } from "./settings.ts";
 
 /** How many apps the list shows before the person asks for all of them. */
 const SHORT = 6;
@@ -81,6 +82,7 @@ export function useHostedApp({
   const language = useLanguage();
   const { client, orpc, tell } = useApi();
   const queryClient = useQueryClient();
+  const { owner } = useAccessStatus();
   // An account is reached by every Bot on the computer, so each of their pages reads it again.
   const refresh = () => {
     for (const queryKey of [
@@ -121,7 +123,13 @@ export function useHostedApp({
       flow.attempt?.phase === "blocked" ||
       flow.attempt?.phase === "unknown",
     signInLabel: t("connections.apps.signInWith", { service: signInName(app) }),
-    refused: (reason: HostedRefusal) => t(HOSTED_REFUSED[reason]),
+    /** Only an owner opens the Models page, where the account Hermes asks for is connected. */
+    refused: (reason: HostedRefusal) =>
+      t(
+        reason === "sign_in" && !owner
+          ? "connections.apps.refused.signInAsk"
+          : HOSTED_REFUSED[reason],
+      ),
     /** The Bots that can use the accounts, by name. */
     sharing: new Intl.ListFormat(language, { type: "conjunction" }).format(
       sharing.map((bot) => bot.name),

@@ -84,6 +84,8 @@ export const connections = {
       unavailable: "Everyday apps are turned off in this Hermes.",
       signIn:
         "Nous Research asks for a sign-in first. Connect a Nous Research account on the Models page in Settings, then try again.",
+      signInAsk:
+        "Nous Research asks for a sign-in first, which only an owner can make. Ask one to connect a Nous Research account on the Models page in Settings, then try again.",
       nameTaken: "Another account already has this name. Choose a different one.",
       busy: "Somebody else is signing in to this app right now. Try again in about ten minutes.",
       failed: "Couldn’t do that. Try again in a moment.",
