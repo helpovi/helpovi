@@ -1,35 +1,21 @@
 import type { Bot } from "@novogent/api/schemas/bots";
 import type { ListedRun } from "@novogent/api/schemas/routines";
-import { messageClock, previewPaths, readableLine, routineKey, timeHeader } from "@novogent/core";
-import {
-  rowsByDay,
-  runAt,
-  type RunListRow,
-  useRecentRuns,
-  useRunWords,
-  waitingOn,
-} from "@novogent/core/queries";
+import { useRecentRuns, waitingOn } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { hueForBot } from "@novogent/tokens";
 import { FilterPills } from "@novogent/ui-native/components/filter-pills";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { ListGroup } from "@novogent/ui-native/components/list";
 import { Select } from "@novogent/ui-native/components/select";
-import { Sheet } from "@novogent/ui-native/components/sheet";
 import { EmptyState, ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
 import { Text } from "@novogent/ui-native/components/text";
-import { TriangleAlert } from "lucide-react-native";
-import { useRef, useState } from "react";
-import { Pressable, View } from "react-native";
+import { useState } from "react";
+import { View } from "react-native";
 
 import { BotFace } from "@/components/bot-face";
-import { PreviewProvider } from "@/components/chat/preview-card";
-import { go, type Path } from "@/lib/go";
 
-import { RunDetail } from "./run-detail";
+import { type RunBot, RunDays, sameRun } from "./run-days";
+import { RunSheet } from "./run-sheet";
 
 type Filter = "all" | "needs" | "failed";
-type RunBot = Pick<Bot, "id" | "name" | "isDefault" | "hue">;
 
 const some = (count: number) => (count > 0 ? { count } : {});
 
@@ -38,12 +24,10 @@ const some = (count: number) => (count > 0 ? { count } : {});
  * and which failed, filtered by those or by Bot. A run opens in full in a sheet.
  */
 export function RunsList({ bots }: { bots: Bot[] }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [filter, setFilter] = useState<Filter>("all");
   const [bot, setBot] = useState("");
   const [run, setRun] = useState<ListedRun | null>(null);
-  const [open, setOpen] = useState(false);
-  const leave = useRef<Path | null>(null);
   const runs = useRecentRuns({ limit: 300 });
   const botOf = (id: string): RunBot =>
     bots.find((each) => each.id === id) ?? { id, name: id, isDefault: false, hue: null };
@@ -58,14 +42,8 @@ export function RunsList({ bots }: { bots: Bot[] }) {
     (each) => !bot || each.botId === bot,
   );
   const withRuns = [...new Set(all.map((each) => each.botId))];
-  const now = Date.now();
   // The list reads itself again while the sheet is up; the open run is told as it stands now.
-  const live = run
-    ? (all.find(
-        (each) =>
-          each.id === run.id && each.routineId === run.routineId && each.botId === run.botId,
-      ) ?? run)
-    : null;
+  const live = run && (all.find((each) => sameRun(each) === sameRun(run)) ?? run);
 
   return (
     <View className="gap-4">
@@ -116,158 +94,14 @@ export function RunsList({ bots }: { bots: Bot[] }) {
           title={all.length === 0 ? t("routines.runs.nothingYet") : t("routines.runs.nothingHere")}
         />
       ) : (
-        rowsByDay(shown).map((group) => (
-          <ListGroup
-            key={group.day}
-            title={
-              timeHeader(group.at, now, i18n.language, {
-                today: t("chat.today"),
-                yesterday: t("chat.yesterday"),
-              }).day
-            }
-          >
-            {group.rows.map((row) => {
-              const newest = row.kind === "run" ? row.run : row.runs[0];
-              if (!newest) return null;
-              return (
-                <RunRow
-                  key={`${routineKey(newest.botId, newest.routineId)}:${newest.id}`}
-                  row={row}
-                  run={newest}
-                  bot={botOf(newest.botId)}
-                  onOpen={() => {
-                    setRun(newest);
-                    setOpen(true);
-                  }}
-                />
-              );
-            })}
-          </ListGroup>
-        ))
+        <RunDays runs={shown} botOf={botOf} onOpen={setRun} />
       )}
 
-      {live ? (
-        <Sheet
-          open={open}
-          onClose={() => setOpen(false)}
-          onGone={() => {
-            const to = leave.current;
-            leave.current = null;
-            setRun(null);
-            if (to) go(to);
-          }}
-          title={live.routine}
-        >
-          <PreviewProvider
-            value={{
-              botId: live.botId,
-              botName: botOf(live.botId).name,
-              onSend: null,
-              paths: previewPaths([live.previews]),
-              reports: false,
-              version: 0,
-            }}
-          >
-            <View className="px-5">
-              <RunDetail
-                name={live.routine}
-                at={runAt(live)}
-                text={live.output}
-                run={live}
-                botName={botOf(live.botId).name}
-                heading={false}
-                onGo={(path) => {
-                  leave.current = path;
-                  setOpen(false);
-                }}
-              />
-            </View>
-          </PreviewProvider>
-        </Sheet>
-      ) : null}
+      <RunSheet
+        run={live}
+        botName={live ? botOf(live.botId).name : ""}
+        onGone={() => setRun(null)}
+      />
     </View>
-  );
-}
-
-function RunRow({
-  row,
-  run,
-  bot,
-  onOpen,
-}: {
-  row: RunListRow;
-  run: ListedRun;
-  bot: RunBot;
-  onOpen: () => void;
-}) {
-  const { t, i18n } = useTranslation();
-  const time = messageClock(runAt(run), i18n.language);
-  const says = useRunWords();
-  const quiet = row.kind !== "run";
-  const waiting = waitingOn(run);
-  const status = says.status(run);
-  // Its status word already says all there is of a run under way or without a result.
-  const line = run.output
-    ? readableLine(run.output)
-    : run.outcome === "running" || run.outcome === "unknown"
-      ? null
-      : says.instead(run, row.kind === "run" ? 1 : row.runs.length);
-  const needs = waiting > 0 ? t("chat.run.needsYou", { count: waiting }) : null;
-  return (
-    <Pressable
-      testID={`run-${run.id}`}
-      accessibilityRole="button"
-      accessibilityLabel={[
-        t("routines.runs.open", { routine: run.routine, time }),
-        bot.name,
-        status,
-        line,
-        needs,
-      ]
-        .filter(Boolean)
-        .join(", ")}
-      onPress={onOpen}
-      className="min-h-14 flex-row items-start gap-3 px-4 py-3 active:bg-fill-2"
-    >
-      <BotFace botId={bot.id} hue={hueForBot(bot)} size={28} />
-      <View className="flex-1 gap-0.5">
-        <View className="flex-row items-baseline gap-2">
-          <Text size="subhead" strong tone={quiet ? "ink-2" : "ink"} className="flex-1">
-            {run.routine}
-          </Text>
-          <Text size="footnote" tone="ink-2" className="tabular-nums">
-            {time}
-          </Text>
-        </View>
-        <Text size="caption" tone="ink-3">
-          {bot.name}
-        </Text>
-        {status || line ? (
-          <View className="flex-row items-start gap-1.5">
-            {run.outcome === "failed" ? (
-              <View className="mt-0.5">
-                <Icon icon={TriangleAlert} size={14} tone="danger" />
-              </View>
-            ) : null}
-            <Text size="footnote" tone="ink-2" numberOfLines={2} className="flex-1">
-              {status ? (
-                <Text size="footnote" strong>
-                  {status}
-                </Text>
-              ) : null}
-              {status && line ? " · " : null}
-              {line}
-            </Text>
-          </View>
-        ) : null}
-        {needs ? (
-          <View className="mt-1.5 self-start rounded-full bg-warning-soft px-2.5 py-0.5">
-            <Text size="footnote" strong>
-              {needs}
-            </Text>
-          </View>
-        ) : null}
-      </View>
-    </Pressable>
   );
 }

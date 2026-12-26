@@ -96,7 +96,7 @@ export function RoutinePane({
   const next = routine.running
     ? t("routines.card.running")
     : on && routine.nextRunAt !== null
-      ? words.moment(routine.nextRunAt)
+      ? words.momentOf(routine, routine.nextRunAt)
       : state;
 
   return (

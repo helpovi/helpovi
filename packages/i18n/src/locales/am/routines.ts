@@ -705,8 +705,6 @@ export const routines: Translated = {
     running: "አሁን እየሠራ ነው…",
     quiet_one: "የሚነገር ነገር የለም",
     quiet_other: "{{count}} ጊዜ የሚነገር ነገር አልነበረም",
-    failed_one: "መሥራት አልቻለም",
-    failed_other: "በተከታታይ {{count}} ጊዜ መሥራት አልቻለም",
     unknown: "ያለ ውጤት አብቅቷል",
     showAll: "ሁሉንም አሳይ",
     showLess: "አሳጥር",

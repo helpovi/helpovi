@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { Preset, Routine, RoutineRun } from "@novogent/api/schemas/routines";
+import type { Preset, Routine } from "@novogent/api/schemas/routines";
 
 import { readerZone, setReaderZone, wallClock } from "../reader-clock.ts";
 import {
@@ -21,7 +21,7 @@ import {
   updateInput,
   withKind,
 } from "./draft.ts";
-import { foldRuns, gallery, presetNameSource, routinesNote, startValues } from "./gallery.ts";
+import { gallery, presetNameSource, routinesNote, startValues } from "./gallery.ts";
 import {
   describeMoment,
   describeNext,
@@ -89,14 +89,14 @@ test("a routine kept on another clock names that clock, and its next run gives t
   const nextRunAt = Date.UTC(2026, 10, 30, 6, 0);
   const pinned = { schedule, timezone: "Europe/Istanbul", nextRunAt };
   assert.equal(describeSchedule(pinned, en), "inZone(dayAt(Monday|9:00 AM)|Istanbul)");
-  assert.equal(describeNext(nextRunAt, schedule, en), "dayAt(Monday|6:00 AM)");
+  assert.equal(describeNext(nextRunAt, pinned, en), "inZone(dayAt(Monday|6:00 AM)|UTC)");
   // Without a zone of its own only its next run shows the Bot's clock.
   const unpinned = { ...pinned, timezone: null };
   assert.equal(describeSchedule(unpinned, en), "onBotClock(dayAt(Monday|9:00 AM))");
   readIn("Europe/Istanbul", () => {
     assert.equal(describeSchedule(pinned, en), "dayAt(Monday|9:00 AM)");
     assert.equal(describeSchedule(unpinned, en), "dayAt(Monday|9:00 AM)");
-    assert.equal(describeNext(nextRunAt, schedule, en), "Monday");
+    assert.equal(describeNext(nextRunAt, pinned, en), "Monday");
   });
   assert.equal(zoneLabel("America/New_York", now), "New York");
   assert.equal(zoneLabel("Etc/UTC", now), "");
@@ -376,46 +376,6 @@ test("a new routine is on the reader's clock", () => {
     const once = draftWhen({ ...draft, kind: "once", onceDate: "2026-12-05", hour: 9 });
     assert.deepEqual(once, { kind: "once", at: Date.UTC(2026, 11, 5, 14, 0) });
   });
-});
-
-const run = (
-  outcome: RoutineRun["outcome"],
-  id: string,
-  reason: string | null = null,
-): RoutineRun => ({
-  id,
-  startedAt: 1,
-  endedAt: 2,
-  outcome,
-  output: outcome === "ok" ? "found" : null,
-  reason,
-  decisions: [],
-});
-
-test("quiet runs and failures in a row fold into one line each; the newest failure's reason wins", () => {
-  const groups = foldRuns([
-    run("ok", "a"),
-    run("quiet", "b"),
-    run("quiet", "c"),
-    run("failed", "d", "new reason"),
-    run("failed", "e", "old reason"),
-    run("ok", "f"),
-    run("quiet", "g"),
-  ]);
-  assert.deepEqual(
-    groups.map((g) => (g.kind === "run" ? g.run.id : `${g.kind}:${g.runs.length}`)),
-    ["a", "quiet:2", "failed:2", "f", "quiet:1"],
-  );
-  const failed = groups[2];
-  assert.equal(failed?.kind === "failed" ? failed.reason : null, "new reason");
-
-  // Skipped runs fold like quiet ones, never into them; each missed row already counts its times.
-  assert.deepEqual(
-    foldRuns([run("skipped", "a"), run("skipped", "b"), run("quiet", "c"), run("missed", "d")]).map(
-      (g) => (g.kind === "run" ? g.run.id : `${g.kind}:${g.runs.length}`),
-    ),
-    ["skipped:2", "quiet:1", "d"],
-  );
 });
 
 test("the Bot page's note: none yet, not running, failing, how many are on, or paused", () => {

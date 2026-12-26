@@ -182,7 +182,7 @@ export function AllRoutines({
           <RoutinesHeld list={all.data} />
           {view === "list" ? <ChatWaits /> : null}
           {view === "ready" && available.length ? (
-            <div className="max-w-160 space-y-4">
+            <div className="space-y-4">
               {wide || !any ? null : views}
               <p className="px-1 text-subhead text-pretty text-ink-2">{t("readyJobs.intro")}</p>
               <ReadyJobs onChoose={setJob} />
@@ -206,7 +206,7 @@ export function AllRoutines({
               ) : null}
             </section>
           ) : view !== "list" ? (
-            <div className="max-w-160 space-y-4">
+            <div className="space-y-4">
               {wide ? null : views}
               {view === "runs" ? (
                 <RunsList bots={known} />

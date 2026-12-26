@@ -663,7 +663,6 @@ export const routines: Translated = {
     loadError: "运行记录加载失败。",
     running: "正在运行…",
     quiet_other: "{{count}} 次运行，无新情况",
-    failed_other: "连续 {{count}} 次运行失败",
     unknown: "已结束，没有结果",
     showAll: "显示全部",
     showLess: "收起",

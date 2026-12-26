@@ -89,7 +89,7 @@ export function RoutinePane({
   const next = routine.running
     ? t("routines.card.running")
     : on && routine.nextRunAt !== null
-      ? words.moment(routine.nextRunAt)
+      ? words.momentOf(routine, routine.nextRunAt)
       : state;
 
   return (
@@ -213,7 +213,7 @@ export function RoutinePane({
             {t("routines.detail.allRuns")}
           </Button>
         </View>
-        <RunHistory routine={routine} botId={botId} fast={act.fast} />
+        <RunHistory routine={routine} botId={botId} botName={botName} fast={act.fast} />
       </View>
 
       <RoutineHookSection

@@ -702,8 +702,6 @@ export const routines: Catalog["routines"] = {
     running: "Şimdi çalışıyor…",
     quiet_one: "Bildirecek bir şey yoktu",
     quiet_other: "{{count}} kez bildirecek bir şey yoktu",
-    failed_one: "Çalışamadı",
-    failed_other: "Üst üste {{count}} kez çalışamadı",
     unknown: "Sonuçsuz bitti",
     showAll: "Tümünü göster",
     showLess: "Daha az göster",

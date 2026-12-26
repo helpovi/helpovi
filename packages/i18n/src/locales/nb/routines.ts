@@ -723,8 +723,6 @@ export const routines: Translated = {
     running: "Kjører nå…",
     quiet_one: "Ingenting nytt",
     quiet_other: "Ingenting nytt, {{count}} ganger",
-    failed_one: "Kunne ikke kjøre",
-    failed_other: "Kunne ikke kjøre, {{count}} ganger på rad",
     unknown: "Avsluttet uten resultat",
     showAll: "Vis alle",
     showLess: "Vis færre",

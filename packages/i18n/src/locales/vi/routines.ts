@@ -720,8 +720,6 @@ export const routines: Translated = {
     running: "Đang chạy…",
     quiet_one: "Không có gì cần báo",
     quiet_other: "{{count}} lần không có gì cần báo",
-    failed_one: "Không chạy được",
-    failed_other: "{{count}} lần liên tiếp không chạy được",
     unknown: "Kết thúc mà không có kết quả",
     showAll: "Hiện tất cả",
     showLess: "Thu gọn",

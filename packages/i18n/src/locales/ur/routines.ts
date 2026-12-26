@@ -716,8 +716,6 @@ export const routines: Translated = {
     running: "ابھی چل رہی ہے…",
     quiet_one: "بتانے کو کچھ نہیں تھا",
     quiet_other: "{{count}} بار بتانے کو کچھ نہیں تھا",
-    failed_one: "نہیں چل سکی",
-    failed_other: "لگاتار {{count}} بار نہیں چل سکی",
     unknown: "نتیجے کے بغیر ختم ہو گئی",
     showAll: "سب دکھائیں",
     showLess: "کم دکھائیں",

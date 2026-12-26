@@ -1,5 +1,5 @@
 import type { RoutineWait } from "@novogent/api/schemas/repairs";
-import type { Preset, PresetField, RoutineList, RoutineRun } from "@novogent/api/schemas/routines";
+import type { Preset, PresetField, RoutineList } from "@novogent/api/schemas/routines";
 
 // The ready-made routines the new-routine sheet shows, picked from Hermes's blueprint catalog,
 // with the words Novogent has for them; how a routine's runs fold into a readable history; and
@@ -141,33 +141,6 @@ export const IDEAS = [
   "routines.ideas.quote",
   "routines.ideas.water",
 ] as const;
-
-/**
- * A routine's runs as they read: a run stands alone; quiet runs, skipped ones and failures in a row
- * fold into one.
- */
-export type RunGroup =
-  | { kind: "run"; run: RoutineRun }
-  | { kind: "quiet"; runs: RoutineRun[] }
-  | { kind: "skipped"; runs: RoutineRun[] }
-  | { kind: "failed"; runs: RoutineRun[]; reason: string | null };
-
-/** Folds back-to-back quiet runs, skipped ones and failures, newest first as given. */
-export function foldRuns(runs: readonly RoutineRun[]): RunGroup[] {
-  const out: RunGroup[] = [];
-  for (const run of runs) {
-    const last = out.at(-1);
-    if (run.outcome === "quiet" || run.outcome === "skipped") {
-      if (last?.kind === run.outcome) last.runs.push(run);
-      else out.push({ kind: run.outcome, runs: [run] });
-    } else if (run.outcome === "failed") {
-      // A streak is told once, with the newest failure's reason.
-      if (last?.kind === "failed") last.runs.push(run);
-      else out.push({ kind: "failed", runs: [run], reason: run.reason });
-    } else out.push({ kind: "run", run });
-  }
-  return out;
-}
 
 /** The Bot page's note on a Bot's routines. */
 export type RoutinesNote =

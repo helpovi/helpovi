@@ -145,6 +145,7 @@ const listed = (id: string, at: number, over: Partial<ListedRun> = {}): ListedRu
   botId: "ada",
   routineId: "r1",
   routine: "Daily pulse",
+  timezone: null,
   result: "card",
   ...over,
 });

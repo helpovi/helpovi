@@ -298,9 +298,24 @@ export function describeMoment(at: number, words: Wording, withTime = true): str
   return say("routines.moment.dayAt", { day, time });
 }
 
+/** A moment as `describeMoment` says it, with the reader's city where another clock is shown near it. */
+export function describeOwnMoment(at: number, other: OtherClock, words: Wording): string {
+  const schedule = describeMoment(at, words);
+  return other
+    ? words.say("routines.when.inZone", { schedule, zone: zoneCity(readerZone()) })
+    : schedule;
+}
+
 /** When it runs next, short: just the day when the schedule already says the time the reader sees. */
-export function describeNext(at: number, schedule: Schedule, words: Wording): string {
+export function describeNext(
+  at: number,
+  routine: Pick<Routine, "schedule" | "timezone" | "nextRunAt">,
+  words: Wording,
+): string {
+  const { schedule } = routine;
   const saysTime =
     schedule.kind === "time" || schedule.kind === "month" || schedule.kind === "year";
-  return describeMoment(at, words, !saysTime || !showsTime(at, schedule));
+  return saysTime && showsTime(at, schedule)
+    ? describeMoment(at, words, false)
+    : describeOwnMoment(at, routineClock(routine, words.now ?? Date.now()), words);
 }

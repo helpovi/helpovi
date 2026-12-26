@@ -677,7 +677,6 @@ export const routines: Translated = {
     loadError: "실행 기록을 불러오지 못했어요.",
     running: "지금 실행 중…",
     quiet_other: "새 소식 없음 {{count}}번",
-    failed_other: "{{count}}번 연속 실행 실패",
     unknown: "결과 없이 종료됨",
     showAll: "모두 보기",
     showLess: "접기",

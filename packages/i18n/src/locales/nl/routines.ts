@@ -730,8 +730,6 @@ export const routines: Translated = {
     running: "Wordt nu uitgevoerd…",
     quiet_one: "Geen nieuws",
     quiet_other: "{{count}} keer geen nieuws",
-    failed_one: "Uitvoeren mislukt",
-    failed_other: "{{count}} keer op rij mislukt",
     unknown: "Gestopt zonder resultaat",
     showAll: "Alles tonen",
     showLess: "Minder tonen",

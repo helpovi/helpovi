@@ -724,8 +724,6 @@ export const routines: Translated = {
     running: "Ana yi yanzu…",
     quiet_one: "Babu abin faɗa",
     quiet_other: "Babu abin faɗa, sau {{count}}",
-    failed_one: "An kasa gudanarwa",
-    failed_other: "An kasa gudanarwa sau {{count}} a jere",
     unknown: "An gama ba tare da sakamako ba",
     showAll: "Nuna duka",
     showLess: "Nuna kaɗan",

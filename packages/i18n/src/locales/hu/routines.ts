@@ -722,8 +722,6 @@ export const routines: Translated = {
     running: "Most fut…",
     quiet_one: "Nincs jelentenivaló",
     quiet_other: "{{count}} alkalommal nem volt jelentenivaló",
-    failed_one: "Nem futott le",
-    failed_other: "Egymás után {{count}} alkalommal nem futott le",
     unknown: "Eredmény nélkül ért véget",
     showAll: "Összes megjelenítése",
     showLess: "Kevesebb megjelenítése",

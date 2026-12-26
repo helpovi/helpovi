@@ -729,8 +729,6 @@ export const routines: Translated = {
     running: "Εκτελείται τώρα…",
     quiet_one: "Δεν υπήρχε κάτι νέο",
     quiet_other: "Δεν υπήρχε κάτι νέο, {{count}} φορές",
-    failed_one: "Απέτυχε",
-    failed_other: "Απέτυχε {{count}} φορές στη σειρά",
     unknown: "Τελείωσε χωρίς αποτέλεσμα",
     showAll: "Εμφάνιση όλων",
     showLess: "Εμφάνιση λιγότερων",

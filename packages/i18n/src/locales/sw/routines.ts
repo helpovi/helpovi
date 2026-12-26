@@ -734,8 +734,6 @@ export const routines: Translated = {
     running: "Inaendelea sasa…",
     quiet_one: "Hakukuwa na la kuripoti",
     quiet_other: "Hakukuwa na la kuripoti, mara {{count}}",
-    failed_one: "Imeshindwa kuendeshwa",
-    failed_other: "Imeshindwa kuendeshwa mara {{count}} mfululizo",
     unknown: "Iliisha bila matokeo",
     showAll: "Onyesha zote",
     showLess: "Onyesha chache",

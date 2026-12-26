@@ -688,7 +688,6 @@ export const routines: Translated = {
     loadError: "Àtòjọ yìí kò ṣí.",
     running: "Ó ń ṣiṣẹ́ báyìí…",
     quiet_other: "Kò sí ohun tó fẹ́ sọ, ìgbà {{count}}",
-    failed_other: "Kò lè ṣiṣẹ́, ìgbà {{count}} léraléra",
     unknown: "Ó parí láìsí àbájáde",
     showAll: "Fi gbogbo rẹ̀ hàn",
     showLess: "Fi díẹ̀ hàn",

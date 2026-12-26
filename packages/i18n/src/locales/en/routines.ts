@@ -702,8 +702,6 @@ export const routines = {
     running: "Running now…",
     quiet_one: "Nothing to report",
     quiet_other: "Nothing to report, {{count}} times",
-    failed_one: "Couldn’t run",
-    failed_other: "Couldn’t run, {{count}} times in a row",
     unknown: "Ended without a result",
     showAll: "Show all",
     showLess: "Show less",

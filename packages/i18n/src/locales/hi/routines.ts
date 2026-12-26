@@ -709,8 +709,6 @@ export const routines: Translated = {
     running: "अभी चल रहा है…",
     quiet_one: "बताने लायक कुछ नहीं था",
     quiet_other: "{{count}} बार बताने लायक कुछ नहीं था",
-    failed_one: "नहीं चल पाया",
-    failed_other: "लगातार {{count}} बार नहीं चल पाया",
     unknown: "बिना नतीजे के खत्म हुआ",
     showAll: "सभी दिखाएँ",
     showLess: "कम दिखाएँ",

@@ -358,6 +358,8 @@ export const listedRunSchema = routineRunSchema.extend({
   routineId: routineIdSchema,
   /** The routine's name as a person reads it. */
   routine: z.string(),
+  /** The zone the routine is set in, which its result may write times in; null for its Bot's own. */
+  timezone: z.string().nullable(),
   result: routineResultSchema,
   /** Why this newest result stayed out of the routine's group; absent when it did not. */
   groupMiss: z.enum(["person", "bot", "gone"]).optional(),

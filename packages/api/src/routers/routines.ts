@@ -873,6 +873,7 @@ export const routinesRouter = {
               botId,
               routineId: job.id,
               routine: routine.name,
+              timezone: routine.timezone,
               result: routine.result,
             });
           }

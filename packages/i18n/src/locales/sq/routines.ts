@@ -724,8 +724,6 @@ export const routines: Translated = {
     running: "Po kryhet tani…",
     quiet_one: "Asgjë për të raportuar",
     quiet_other: "Asgjë për të raportuar, {{count}} herë",
-    failed_one: "Nuk u krye",
-    failed_other: "Nuk u krye {{count}} herë radhazi",
     unknown: "Mbaroi pa rezultat",
     showAll: "Shfaqi të gjitha",
     showLess: "Shfaq më pak",

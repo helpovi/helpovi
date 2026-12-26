@@ -733,8 +733,6 @@ export const routines: Translated = {
     running: "Käynnissä nyt…",
     quiet_one: "Ei raportoitavaa",
     quiet_other: "Ei raportoitavaa, {{count}} kertaa",
-    failed_one: "Epäonnistui",
-    failed_other: "Epäonnistui {{count}} kertaa peräkkäin",
     unknown: "Päättyi ilman tulosta",
     showAll: "Näytä kaikki",
     showLess: "Näytä vähemmän",

@@ -715,8 +715,6 @@ export const routines: Translated = {
     running: "Kører nu…",
     quiet_one: "Intet nyt at melde",
     quiet_other: "Intet nyt at melde, {{count}} gange",
-    failed_one: "Kørslen mislykkedes",
-    failed_other: "Mislykkedes {{count}} gange i træk",
     unknown: "Sluttede uden et resultat",
     showAll: "Vis alle",
     showLess: "Vis færre",

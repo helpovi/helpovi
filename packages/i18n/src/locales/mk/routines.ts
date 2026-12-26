@@ -733,8 +733,6 @@ export const routines: Translated = {
     running: "Се извршува…",
     quiet_one: "Нема ништо ново, {{count}} пат",
     quiet_other: "Нема ништо ново, {{count}} пати",
-    failed_one: "Неуспешно, {{count}} пат по ред",
-    failed_other: "Неуспешно, {{count}} пати по ред",
     unknown: "Заврши без резултат",
     showAll: "Прикажи ги сите",
     showLess: "Прикажи помалку",

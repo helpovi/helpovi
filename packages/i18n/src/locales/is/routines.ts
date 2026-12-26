@@ -728,8 +728,6 @@ export const routines: Translated = {
     running: "Í gangi núna…",
     quiet_one: "Ekkert að frétta ({{count}} keyrsla)",
     quiet_other: "Ekkert að frétta ({{count}} keyrslur)",
-    failed_one: "{{count}} keyrsla mistókst",
-    failed_other: "{{count}} keyrslur í röð mistókust",
     unknown: "Lauk án niðurstöðu",
     showAll: "Sýna allt",
     showLess: "Sýna minna",

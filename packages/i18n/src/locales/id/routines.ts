@@ -690,7 +690,6 @@ export const routines: Translated = {
     loadError: "Gagal memuat riwayat.",
     running: "Sedang berjalan…",
     quiet_other: "Tidak ada yang perlu dilaporkan, {{count}} kali",
-    failed_other: "Gagal berjalan, {{count}} kali berturut-turut",
     unknown: "Berakhir tanpa hasil",
     showAll: "Tampilkan semua",
     showLess: "Tampilkan lebih sedikit",

@@ -463,12 +463,27 @@ test("a routine's page runs it now and shows what it found, then edits it and de
       { timeout: 90_000 },
     );
     // The run and the routine say what they cost once Hermes has booked the run's calls.
-    await expect(runs(page).first().locator("[data-run-cost]")).toBeVisible({ timeout: 90_000 });
+    await runs(page).first().locator("button[data-run]").click();
+    const run = page.locator("dialog[open]");
+    await expect(run).toContainText("Fake reply");
+    await expect(run.locator("[data-run-cost]")).toBeVisible({ timeout: 90_000 });
+    await page.keyboard.press("Escape");
+    await expect(run).toHaveCount(0);
     await expect(page.locator("#routine-cost [data-action=ask-why]")).toBeVisible();
     await capture("routine-runs", async (each) => {
       await openDetail(each);
       await expect(runs(each).first()).toContainText("Fake reply", { timeout: 60_000 });
     });
+
+    // Every Bot's runs read in full beside their list, or over it on a phone.
+    const openRuns = async (each: Page) => {
+      await each.goto("/routines?view=runs");
+      await expect(each.locator("main button[data-run]").first()).toBeVisible({ timeout: 60_000 });
+    };
+    await openRuns(page);
+    await expect(page.locator("[data-run-beside]")).toContainText("Fake reply");
+    await capture("routines-runs", openRuns);
+    await openDetail(page);
 
     const renamed = `Smoke renamed ${tag()}`;
     await capture("routine-edit", async (each) => {

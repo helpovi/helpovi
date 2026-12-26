@@ -1,28 +1,17 @@
 import type { Bot } from "@novogent/api/schemas/bots";
 import type { ListedRun } from "@novogent/api/schemas/routines";
-import { messageClock, previewPaths, readableLine, routineKey, timeHeader } from "@novogent/core";
-import {
-  waitingOn,
-  useRecentRuns,
-  useRunWords,
-  rowsByDay,
-  runAt,
-  type RunListRow,
-} from "@novogent/core/queries";
+import { useRecentRuns, waitingOn } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
-import { hueForBot } from "@novogent/tokens";
 import { Segmented } from "@novogent/ui/components/segmented";
 import { Select } from "@novogent/ui/components/select";
 import { cn } from "@novogent/ui/lib/utils";
-import { TriangleAlert } from "lucide-react";
 import { useState } from "react";
 
-import { BotFace } from "@/components/bot-face";
-import { Sheet } from "@/components/bot-page/sheet";
-import { PreviewProvider } from "@/components/chat/preview-card";
+import { useTwoPanes } from "@/components/shell/browser";
 import { EmptyState, ListSkeleton, LoadError } from "@/components/states";
 
-import { RunDetail } from "./run-detail";
+import { type RunBot, RunDays, sameRun } from "./run-days";
+import { RunFull, RunSheet } from "./run-sheet";
 
 type Filter = "all" | "needs" | "failed";
 
@@ -31,15 +20,17 @@ const counted = (label: string, count: number) => (count > 0 ? `${label} · ${co
 
 /**
  * Every routine's runs on one page, newest first and by day: what each one found, which ones wait
- * on the person and which failed, filtered by those or by Bot. A run opens in full over the list.
+ * on the person and which failed, filtered by those or by Bot. A run opens in full beside the list
+ * where the window has room, else over it.
  */
 export function RunsList({ bots }: { bots: Bot[] }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const split = useTwoPanes();
   const [filter, setFilter] = useState<Filter>("all");
   const [bot, setBot] = useState<string>("");
   const [open, setOpen] = useState<ListedRun | null>(null);
   const runs = useRecentRuns({ limit: 300 });
-  const botOf = (id: string): Pick<Bot, "id" | "name" | "isDefault" | "hue"> =>
+  const botOf = (id: string): RunBot =>
     bots.find((each) => each.id === id) ?? { id, name: id, isDefault: false, hue: null };
 
   if (runs.isPending) return <ListSkeleton rows={4} />;
@@ -53,12 +44,14 @@ export function RunsList({ bots }: { bots: Bot[] }) {
     (run) => !bot || run.botId === bot,
   );
   const withRuns = [...new Set(all.map((run) => run.botId))];
-  const now = Date.now();
+  // The list reads itself again while a run is open; it is told as it stands now.
+  const live = open && (all.find((run) => sameRun(run) === sameRun(open)) ?? open);
+  const beside = split ? ((live && shown.includes(live) ? live : shown[0]) ?? null) : null;
 
   return (
     <div className="space-y-4">
       <p className="px-1 text-footnote text-ink-2">{t("routines.runs.intro")}</p>
-      <div className="space-y-2">
+      <div className={cn("gap-2", split ? "flex items-center justify-between" : "grid")}>
         <Segmented
           legend={t("routines.runs.title")}
           value={filter}
@@ -96,142 +89,27 @@ export function RunsList({ bots }: { bots: Bot[] }) {
           {all.length === 0 ? t("routines.runs.nothingYet") : t("routines.runs.nothingHere")}
         </EmptyState>
       ) : (
-        rowsByDay(shown).map((group) => (
-          <section key={group.day} aria-labelledby={`runs-${group.day}`} className="space-y-2">
-            <h2 id={`runs-${group.day}`} className="px-1 text-footnote font-medium text-ink-2">
-              {
-                timeHeader(group.at, now, i18n.language, {
-                  today: t("chat.today"),
-                  yesterday: t("chat.yesterday"),
-                }).day
-              }
-            </h2>
-            <ol className="card overflow-hidden">
-              {group.rows.map((row) => {
-                const run = row.kind === "run" ? row.run : row.runs[0];
-                if (!run) return null;
-                return (
-                  <li
-                    key={`${routineKey(run.botId, run.routineId)}:${run.id}`}
-                    className="not-first:separator-t"
-                  >
-                    <RunRow
-                      row={row}
-                      run={run}
-                      bot={botOf(run.botId)}
-                      onOpen={() => setOpen(run)}
-                    />
-                  </li>
-                );
-              })}
-            </ol>
-          </section>
-        ))
-      )}
-
-      <Sheet
-        open={open !== null}
-        onOpenChange={(next) => !next && setOpen(null)}
-        title={open?.routine ?? ""}
-        width="wide"
-      >
-        {open ? (
-          <PreviewProvider
-            value={{
-              botId: open.botId,
-              botName: botOf(open.botId).name,
-              onSend: null,
-              paths: previewPaths([open.previews]),
-              reports: false,
-              version: 0,
-            }}
-          >
-            <RunDetail
-              name={open.routine}
-              at={runAt(open)}
-              text={open.output}
-              run={open}
-              botName={botOf(open.botId).name}
-              heading={false}
-            />
-          </PreviewProvider>
-        ) : null}
-      </Sheet>
-    </div>
-  );
-}
-
-function RunRow({
-  row,
-  run,
-  bot,
-  onOpen,
-}: {
-  row: RunListRow;
-  run: ListedRun;
-  bot: Pick<Bot, "id" | "name" | "isDefault" | "hue">;
-  onOpen: () => void;
-}) {
-  const { t, i18n } = useTranslation();
-  const says = useRunWords();
-  const at = runAt(run);
-  const time = messageClock(at, i18n.language);
-  const quiet = row.kind !== "run";
-  const waiting = waitingOn(run);
-  const status = says.status(run);
-  const line = [
-    // Its status word already says all there is of a run under way or without a result.
-    run.output
-      ? readableLine(run.output)
-      : run.outcome === "running" || run.outcome === "unknown"
-        ? null
-        : says.instead(run, row.kind === "run" ? 1 : row.runs.length),
-    says.late(run),
-  ]
-    .filter(Boolean)
-    .join(" · ");
-  return (
-    <button
-      type="button"
-      onClick={onOpen}
-      className="flex min-h-14 w-full items-start gap-3 px-4 py-3 text-start transition-colors duration-100 hover:bg-fill-1"
-    >
-      <BotFace botId={bot.id} hue={hueForBot(bot)} size={28} />
-      <span className={cn("min-w-0 flex-1", quiet && "text-ink-2")}>
-        <span className="flex items-baseline gap-2">
-          <span className="min-w-0 truncate text-subhead font-medium">{run.routine}</span>
-          <span className="hidden flex-none truncate text-footnote text-ink-2 min-[480px]:inline">
-            {bot.name}
-          </span>
-          <time
-            dateTime={new Date(at).toISOString()}
-            className="ms-auto flex-none text-footnote text-ink-2 tabular-nums"
-          >
-            {time}
-          </time>
-        </span>
-        {status || line ? (
-          <span className="mt-0.5 flex items-start gap-1.5 text-footnote text-ink-2">
-            {run.outcome === "failed" ? (
-              <TriangleAlert
-                className="mt-0.5 size-3.5 flex-none text-danger"
-                strokeWidth={2.25}
-                aria-hidden
+        <div className={cn(split && "grid grid-cols-[24rem_minmax(0,1fr)] items-start gap-4")}>
+          <RunDays runs={shown} botOf={botOf} current={beside} onOpen={setOpen} />
+          {beside ? (
+            <div data-run-beside className="sticky top-4 card px-6 py-5">
+              <RunFull
+                key={sameRun(beside)}
+                run={beside}
+                botName={botOf(beside.botId).name}
+                heading
               />
-            ) : null}
-            <span className="line-clamp-2">
-              {status ? <span className="font-medium text-ink">{status}</span> : null}
-              {status && line ? " · " : null}
-              {line}
-            </span>
-          </span>
-        ) : null}
-        {waiting > 0 ? (
-          <span className="mt-2 inline-flex rounded-full bg-warning-soft px-2.5 py-0.5 text-footnote font-medium text-ink">
-            {t("chat.run.needsYou", { count: waiting })}
-          </span>
-        ) : null}
-      </span>
-    </button>
+            </div>
+          ) : null}
+        </div>
+      )}
+      {split ? null : (
+        <RunSheet
+          run={live}
+          botName={live ? botOf(live.botId).name : ""}
+          onClose={() => setOpen(null)}
+        />
+      )}
+    </div>
   );
 }

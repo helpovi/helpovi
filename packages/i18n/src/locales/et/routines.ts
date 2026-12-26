@@ -728,8 +728,6 @@ export const routines: Translated = {
     running: "Käib praegu…",
     quiet_one: "Pole midagi teatada",
     quiet_other: "Pole midagi teatada, {{count}} korda",
-    failed_one: "Ebaõnnestus",
-    failed_other: "Ebaõnnestus {{count}} korda järjest",
     unknown: "Lõppes tulemuseta",
     showAll: "Näita kõiki",
     showLess: "Näita vähem",

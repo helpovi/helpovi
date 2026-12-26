@@ -720,8 +720,6 @@ export const routines: Translated = {
     running: "Körs nu…",
     quiet_one: "Inget att rapportera",
     quiet_other: "Inget att rapportera, {{count}} gånger",
-    failed_one: "Misslyckades",
-    failed_other: "Misslyckades {{count}} gånger i rad",
     unknown: "Slutade utan resultat",
     showAll: "Visa alla",
     showLess: "Visa färre",

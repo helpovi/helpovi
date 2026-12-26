@@ -24,6 +24,7 @@ export function RunDetail({
   run,
   botName,
   heading = true,
+  own = false,
   onGo = go,
 }: {
   name: string;
@@ -33,6 +34,8 @@ export function RunDetail({
   botName: string;
   /** False where the routine's name already heads what holds it, such as a sheet's title. */
   heading?: boolean;
+  /** On the routine's own page, which it need not open. */
+  own?: boolean;
   /** Opens a page; a sheet that holds this closes first. */
   onGo?: (path: Path) => void;
 }) {
@@ -58,7 +61,7 @@ export function RunDetail({
         <Text size="footnote" tone="ink-2" className="tabular-nums">
           {[
             when !== null
-              ? t("chat.run.meta", { bot: botName, when: words.moment(when) })
+              ? t("chat.run.meta", { bot: botName, when: words.momentOfRun(run, when) })
               : botName,
             took,
           ]
@@ -133,12 +136,14 @@ export function RunDetail({
               {t("chat.run.runAgain")}
             </Button>
           )}
-          <Button
-            testID="run-routine"
-            onPress={() => onGo(`/bots/${run.botId}/routines/${run.routineId}`)}
-          >
-            {t("chat.run.openRoutine")}
-          </Button>
+          {own ? null : (
+            <Button
+              testID="run-routine"
+              onPress={() => onGo(`/bots/${run.botId}/routines/${run.routineId}`)}
+            >
+              {t("chat.run.openRoutine")}
+            </Button>
+          )}
         </View>
       ) : null}
     </View>

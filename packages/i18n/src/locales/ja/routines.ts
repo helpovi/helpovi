@@ -688,7 +688,6 @@ export const routines: Translated = {
     loadError: "実行履歴を読み込めませんでした。",
     running: "実行中…",
     quiet_other: "報告なし（{{count}}回）",
-    failed_other: "{{count}}回連続で失敗",
     unknown: "結果なしで終了",
     showAll: "すべて表示",
     showLess: "表示を減らす",

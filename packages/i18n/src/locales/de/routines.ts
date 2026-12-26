@@ -731,8 +731,6 @@ export const routines: Translated = {
     running: "Läuft gerade…",
     quiet_one: "Nichts zu melden",
     quiet_other: "{{count}}-mal nichts zu melden",
-    failed_one: "Fehlgeschlagen",
-    failed_other: "{{count}}-mal hintereinander fehlgeschlagen",
     unknown: "Ohne Ergebnis beendet",
     showAll: "Alle anzeigen",
     showLess: "Weniger anzeigen",

@@ -30,6 +30,7 @@ export function RunDetail({
   run,
   botName,
   heading = true,
+  own = false,
   className,
 }: {
   name: string;
@@ -39,6 +40,8 @@ export function RunDetail({
   botName: string;
   /** False where the routine's name already heads what holds it, such as a sheet's title. */
   heading?: boolean;
+  /** On the routine's own page, which it need not open. */
+  own?: boolean;
   className?: string;
 }) {
   const { t } = useTranslation();
@@ -67,7 +70,9 @@ export function RunDetail({
           </h2>
         ) : null}
         <p className="text-footnote text-ink-2 tabular-nums">
-          {when !== null ? t("chat.run.meta", { bot: botName, when: words.moment(when) }) : botName}
+          {when !== null
+            ? t("chat.run.meta", { bot: botName, when: words.momentOfRun(run, when) })
+            : botName}
           {took ? ` · ${took}` : null}
           {late ? ` · ${late}` : null}
           {run ? <RunCost run={run} /> : null}
@@ -182,13 +187,15 @@ export function RunDetail({
               {t(run.outcome === "missed" ? "routines.runs.runMissed" : "chat.run.runAgain")}
             </Button>
           )}
-          <Link
-            to="/bots/$botId/routines/$routineId"
-            params={{ botId: run.botId, routineId: run.routineId }}
-            className={buttonVariants({ size: "sm" })}
-          >
-            {t("chat.run.openRoutine")}
-          </Link>
+          {own ? null : (
+            <Link
+              to="/bots/$botId/routines/$routineId"
+              params={{ botId: run.botId, routineId: run.routineId }}
+              className={buttonVariants({ size: "sm" })}
+            >
+              {t("chat.run.openRoutine")}
+            </Link>
+          )}
         </div>
       ) : null}
     </article>

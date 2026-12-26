@@ -9,7 +9,13 @@ import {
   dayKey,
   describeMoment,
   describeNext,
+  describeOwnMoment,
   describeSchedule,
+  messageClock,
+  readerZone,
+  routineClock,
+  zoneCity,
+  zoneLabel,
   routinesNote,
   type Say,
   type Wording,
@@ -31,8 +37,23 @@ export function useRoutineWords() {
     words,
     now,
     schedule: (routine: Parameters<typeof describeSchedule>[0]) => describeSchedule(routine, words),
-    next: (routine: Pick<Routine, "schedule" | "nextRunAt">) =>
-      routine.nextRunAt === null ? null : describeNext(routine.nextRunAt, routine.schedule, words),
+    next: (routine: Pick<Routine, "schedule" | "timezone" | "nextRunAt">) =>
+      routine.nextRunAt === null ? null : describeNext(routine.nextRunAt, routine, words),
+    /** A time of `routine`, which names the reader's clock when the routine is on another. */
+    momentOf: (routine: Pick<Routine, "schedule" | "timezone" | "nextRunAt">, at: number) =>
+      describeOwnMoment(at, routineClock(routine, now), words),
+    /** When a run listed apart from its routine was, named the same way. */
+    momentOfRun: (run: { timezone: string | null } | undefined, at: number) => {
+      const city = zoneLabel(run?.timezone, now);
+      return describeOwnMoment(at, city ? { city } : null, words);
+    },
+    /** The time of day of a run under its day's heading, named the same way. */
+    clockOfRun: (run: ListedRun) => {
+      const time = messageClock(runAt(run), i18n.language);
+      return zoneLabel(run.timezone, now)
+        ? t("routines.when.inZone", { schedule: time, zone: zoneCity(readerZone()) })
+        : time;
+    },
     moment: (at: number, withTime = true) => describeMoment(at, words, withTime),
     /** The routine's name; a company review keeping Novogent's name reads in the person's language. */
     name: (routine: Pick<Routine, "name" | "review">) =>
@@ -186,6 +207,17 @@ export function lastRunText(
       return t("routines.card.lastAt", { when });
   }
 }
+
+/** A routine's own runs as the lists of runs show them. */
+export const runsOf = (routine: Routine, name: string, runs: readonly RoutineRun[]): ListedRun[] =>
+  runs.map((run) => ({
+    ...run,
+    botId: routine.botId,
+    routineId: routine.id,
+    routine: name,
+    timezone: routine.timezone,
+    result: routine.result,
+  }));
 
 /** The decisions a run brought that nobody has answered yet. */
 export const waitingOn = (run: Pick<ListedRun, "decisions"> | undefined): number =>
