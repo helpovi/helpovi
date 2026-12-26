@@ -242,6 +242,11 @@ export const chat = {
         "Interrupted by a restart. The last step may already have gone through: {{step}}. Check it first, then {{name}} can carry on.",
       gaveUp: "Restarts interrupted this reply again and again, so {{name}} stopped trying.",
     },
+    /** The Bot only said what it does next, and stopped. */
+    announced: {
+      goesOn: "{{name}} named the next step and stopped. It goes on by itself in a moment.",
+      stopped: "Stopped before it was finished.",
+    },
   },
   /** Under a reply a backup model writes or wrote; both names are models. */
   backup: {
@@ -302,6 +307,7 @@ export const chat = {
     decision: "A decision was made",
     answer: "An answer was taken back",
     carry: "Carrying on with the reply that stopped",
+    announced: "Went on by itself",
     wait: "A wait in this chat ended",
     mail: "A mail came in",
     plan: "Every part of a plan has stopped",

@@ -6,6 +6,7 @@ import { healthAction, healthResult, executeHealth } from "./health-actions";
 import { appAskAction, appAskResult, executeAppAsk } from "./app-ask-actions";
 import { appSourceAction, appSourceResult, executeAppSource } from "./app-source-actions";
 import { claimAction, claimResult, executeClaim } from "../claims/actions";
+import { replyEndAction, replyEndResult, executeReplyEnd } from "../carry-on/actions";
 import { sentMailAction, sentMailResult, executeSentMail } from "./sent-mail-actions";
 import { mailAction, mailResult, executeMail } from "./mail-actions";
 import { meetingAction, meetingResult, executeMeeting } from "./meeting-actions";
@@ -56,6 +57,7 @@ export const abilityRequest = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("appSource"), action: appSourceAction }),
   z.strictObject({ kind: z.literal("appAsk"), action: appAskAction }),
   z.strictObject({ kind: z.literal("claim"), action: claimAction }),
+  z.strictObject({ kind: z.literal("replyEnd"), action: replyEndAction }),
   z.strictObject({ kind: z.literal("sentMail"), action: sentMailAction }),
   z.strictObject({ kind: z.literal("mail"), action: mailAction }),
   z.strictObject({ kind: z.literal("meeting"), action: meetingAction }),
@@ -87,6 +89,7 @@ export const abilityReply = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("appSource"), result: appSourceResult }),
   z.strictObject({ kind: z.literal("appAsk"), result: appAskResult }),
   z.strictObject({ kind: z.literal("claim"), result: claimResult }),
+  z.strictObject({ kind: z.literal("replyEnd"), result: replyEndResult }),
   z.strictObject({ kind: z.literal("sentMail"), result: sentMailResult }),
   z.strictObject({ kind: z.literal("mail"), result: mailResult }),
   z.strictObject({ kind: z.literal("meeting"), result: meetingResult }),
@@ -146,6 +149,8 @@ export async function executeAbility(
       return { kind, result: await executeAppAsk(hub, profile, input.action) };
     case "claim":
       return { kind, result: await executeClaim(hub, profile, input.action) };
+    case "replyEnd":
+      return { kind, result: await executeReplyEnd(hub, profile, input.action) };
     case "sentMail":
       return { kind, result: await executeSentMail(hub, profile, input.action) };
     case "mail":

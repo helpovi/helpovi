@@ -9,6 +9,7 @@ import type {
   SecretAnswer,
 } from "@novogent/api/schemas/chat";
 import type { BackupReply } from "@novogent/api/schemas/backup-replies";
+import type { CarryReason } from "@novogent/api/schemas/carry-on";
 import type { Claim } from "@novogent/api/schemas/claims";
 import type { MissingPart } from "@novogent/api/schemas/missing-parts";
 import type { FileRestore } from "@novogent/api/schemas/checkpoints";
@@ -160,6 +161,8 @@ export type TimelineEntry =
       secret?: SecretAnswer;
       scan?: ScanEnd;
       offer?: OfferAnswer;
+      /** What had stopped the reply it goes on with (`carry`). */
+      carried?: CarryReason;
       wait?: WaitEnd;
       plan?: PlanEnd;
       mail?: MailCame;
@@ -387,7 +390,13 @@ function fromHistory(items: HistoryItem[]): TimelineEntry[] {
         }
         if (item.role === "user" && item.via === "carry") {
           flush();
-          out.push({ kind: "wake", id: `wake-${item.id}`, origin: "carry", at: ms(item.at) });
+          out.push({
+            kind: "wake",
+            id: `wake-${item.id}`,
+            origin: "carry",
+            at: ms(item.at),
+            ...(item.carried ? { carried: item.carried } : {}),
+          });
           break;
         }
         if (item.role === "user" && item.via === "wait" && item.wait) {
@@ -908,6 +917,7 @@ export function timeline(
         origin: turn.origin,
         at: turn.startedAt,
         ...(turn.helpers ? { helpers: turn.helpers } : {}),
+        ...(turn.carried ? { carried: turn.carried } : {}),
       });
     fromLive(turn, live ? state.asks : [], live, state.connections).forEach((part, index) => {
       const message = index > 0 ? joined[index - 1] : null;

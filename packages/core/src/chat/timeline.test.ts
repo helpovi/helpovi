@@ -1120,6 +1120,38 @@ test("a reply that went on and stopped again still offers the message it answers
   assert.equal(wakes(chatReducer(writing, { type: "history", items, cursor: null })), 1);
 });
 
+test("a turn that took an announced step says so while it is written and from the history", () => {
+  const said = [user("1", 1000, "the report"), reply("2", 1001)];
+  const carry = {
+    id: "c1",
+    reason: "announced" as const,
+    state: "running" as const,
+    by: "person:user-1",
+  };
+  const writing = [
+    { type: "carry" as const, carry },
+    { type: "turn.start" as const, at: 1_002_000 },
+  ].reduce<ChatState>(
+    (from, event) => chatReducer(from, { type: "event", event, at: 1_002_000 }),
+    withItems(said),
+  );
+  const stored: HistoryItem = {
+    kind: "message",
+    id: "3",
+    rowId: 3,
+    role: "user",
+    text: "",
+    at: 1002,
+    via: "carry",
+    carried: "announced",
+  };
+  for (const state of [writing, withItems([...said, stored])]) {
+    const wake = timeline(state).find((entry) => entry.kind === "wake");
+    assert.ok(wake?.kind === "wake");
+    assert.deepEqual([wake.origin, wake.carried], ["carry", "announced"]);
+  }
+});
+
 test("a mail that came in shows with the person's own words before the Bot's reply", () => {
   const mail = { id: "m1", subject: "Offer", by: "Deniz", words: "Compare it.", files: [] };
   const state = withItems([

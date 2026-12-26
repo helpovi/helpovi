@@ -57,6 +57,9 @@
 //              ("[[scenario: ask bora|Any news?]]") and repeats what the tool answered
 //   call       calls the tool after the scenario with the JSON after it ("[[scenario: call
 //              session_search|{"query":"news"}]]") and repeats what the tool answered
+//   say        says the sentence after the scenario and nothing else ("[[scenario: say I am
+//              starting the report now.]]"); the check of a turn's end takes "I am starting" for
+//              an announced step
 //   claim      calls the tool after the sentence with the JSON after it, then says the sentence
 //              whatever the tool answered ("[[scenario: claim I sent it.|a2a_call|{"agent":"x"}]]")
 //   again      searches for the same file as many times as the number after the scenario
@@ -855,6 +858,8 @@ function scenario(
         { text: `The tool says: ${results.at(-1) ?? "nothing"}` },
       ];
     }
+    case "say":
+      return [{ text: (arg ?? "").trim() }];
     case "claim": {
       const [said = "", tool = "", ...json] = (arg ?? "").split("|");
       return [
@@ -1203,6 +1208,9 @@ export function decide(body) {
   if (!body.tools?.length) {
     // A side call: the approval guardian, a title or a summary.
     if (/APPROVE, DENY, or ESCALATE/.test(system)) return { text: "ESCALATE" };
+    // Whether a turn only announced its next step (hermes-plugin/dashboard/reply_end_routes.py).
+    if (system.includes("GO_ON, ASKS or DONE"))
+      return { text: /The text:\nI am starting\b/.test(asked) ? "GO_ON" : "DONE" };
     // The judge of a deleted Bot's handover card. Without a verdict Hermes keeps its worker going for
     // the whole turn budget, long after the spec that deleted the Bot.
     if (asked.startsWith("Goal:\nTake over the work of "))

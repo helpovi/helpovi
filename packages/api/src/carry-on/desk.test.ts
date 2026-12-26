@@ -3,9 +3,10 @@ import { afterEach, beforeEach, test } from "node:test";
 import { setTimeout as pause } from "node:timers/promises";
 
 import { user } from "@novogent/db/schema/auth";
+import { wentOn } from "@novogent/db/schema/carry-on";
 import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
 
-import { isCarryMark } from "../company/decision-mark";
+import { readCarryMark } from "../company/decision-mark";
 import { streamFrom } from "../live/stream";
 import type { ChatEvent } from "../schemas/chat";
 import { CarryOnDesk } from "./desk";
@@ -24,6 +25,11 @@ let may: "go" | "held" | "gone";
 let ending: Ending;
 let sent: { userId: string; text: string }[];
 let listeners: Set<(event: ChatEvent) => void>;
+/** What the model says of a turn that ended, the replies it was asked about and the starts counted. */
+let goesOn: boolean | Promise<boolean>;
+let asked: { text: string; open: string[] }[];
+let admits: boolean;
+let starts: string[];
 let desk: CarryOnDesk;
 
 const open = () =>
@@ -41,6 +47,14 @@ const open = () =>
     may: async () => may,
     ending: async () => ending,
     send: async ({ userId }, text) => void sent.push({ userId, text }),
+    announced: async (_turn, reply) => {
+      asked.push(reply);
+      return goesOn;
+    },
+    admit: async (_botId, start) => {
+      starts.push(start);
+      return admits;
+    },
     now: () => at,
   });
 
@@ -52,6 +66,10 @@ beforeEach(async () => {
   ending = { kind: "ended" };
   sent = [];
   listeners = new Set();
+  goesOn = false;
+  asked = [];
+  admits = true;
+  starts = [];
   desk = open();
   await desk.start();
 });
@@ -108,7 +126,7 @@ test("a reply a limit stopped goes on by itself once the limit ended, in the per
   await restarted(HOUR + 2 * 60_000);
   await until(() => sent.length === 1);
   assert.equal(sent[0]?.userId, "user-1");
-  assert.ok(isCarryMark(sent[0]?.text ?? ""));
+  assert.equal(readCarryMark(sent[0]?.text ?? ""), "limit");
   assert.equal(state(), "running");
   assert.equal(waitsFor(store.db, "user-1").size, 0);
   begins();
@@ -225,6 +243,94 @@ test("a wait in a chat that was deleted ends, and no roster names it", async () 
   await restarted(2 * HOUR);
   await pause(20);
   assert.equal(sent.length, 0);
+});
+
+const ANNOUNCED = "Şimdi raporu hazırlıyorum.";
+const says = (text: string) => say({ type: "turn.end", status: "complete", text });
+
+test("a reply that only announced its next step goes on by itself, twice at most", async () => {
+  goesOn = true;
+  await desk.wrote(chat);
+  begins();
+  const plan = [
+    { id: "1", text: "Read the numbers", status: "completed" as const },
+    { id: "2", text: "Write the report", status: "pending" as const },
+  ];
+  say({ type: "plan", items: plan, revision: 1 });
+  for (const time of [1, 2]) {
+    says(ANNOUNCED);
+    await until(() => state() === "waiting");
+    assert.equal(desk.current(chat)?.reason, "announced");
+    assert.equal(sent.length, time - 1);
+    await restarted(10_000);
+    await until(() => sent.length === time);
+    assert.equal(readCarryMark(sent.at(-1)?.text ?? ""), "announced");
+    begins();
+  }
+  assert.deepEqual(asked[0], { text: ANNOUNCED, open: ["Write the report"] });
+  says(ANNOUNCED);
+  await until(() => state() === "gaveUp");
+  assert.equal(sent.length, 2);
+  assert.equal(new Set(starts).size, 2, "each counts as a start of its own");
+  assert.equal((await store.db.select().from(wentOn)).length, 2);
+
+  // A person who says go on gets both tries back.
+  assert.equal(await desk.goOn(chat, desk.current(chat)?.id ?? ""), true);
+  begins();
+  says(ANNOUNCED);
+  await until(() => state() === "waiting");
+  goesOn = false;
+  await restarted(10_000);
+  await until(() => sent.length === 4);
+  begins();
+  says("The report is ready.");
+  await until(() => state() === undefined);
+});
+
+test("a finished reply, work handed over and helpers still out start nothing", async () => {
+  await desk.wrote(chat);
+  begins();
+  says("The report is ready.");
+  await until(() => asked.length === 1);
+  goesOn = true;
+  begins();
+  say({ type: "step.start", id: "s1", tool: "assign_work", at });
+  say({ type: "step.end", id: "s1", ok: true });
+  says("Bora is writing it now.");
+  begins();
+  say({ type: "helper", id: "h1", goal: "Read", index: 0, count: 1, status: "running" });
+  says(ANNOUNCED);
+  await pause(20);
+  assert.equal(asked.length, 1);
+  assert.equal(desk.current(chat), null);
+  assert.equal(sent.length, 0);
+});
+
+test("a message a person sends while the end is looked at takes the place of going on", async () => {
+  const answer = Promise.withResolvers<boolean>();
+  goesOn = answer.promise;
+  await desk.wrote(chat);
+  begins();
+  says(ANNOUNCED);
+  await until(() => asked.length === 1);
+  await desk.wrote(chat);
+  answer.resolve(true);
+  await pause(20);
+  assert.equal(desk.current(chat), null);
+});
+
+test("at the owners' limit an announced step waits for a person", async () => {
+  goesOn = true;
+  admits = false;
+  await desk.wrote(chat);
+  begins();
+  says(ANNOUNCED);
+  await until(() => state() === "waiting");
+  await restarted(10_000);
+  await until(() => state() === "offered");
+  assert.equal(sent.length, 0);
+  assert.equal(await desk.goOn(chat, desk.current(chat)?.id ?? ""), true);
+  assert.equal(sent.length, 1);
 });
 
 /** Hermes restarted under the running reply;`later`: ms until it was back and closed it. */

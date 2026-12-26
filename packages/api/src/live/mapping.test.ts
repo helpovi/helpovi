@@ -297,7 +297,10 @@ test("a turn that goes on with a stopped reply reads as the chat's event, withou
   const row = (content: string) => toHistoryItem({ role: "user", row_id: 6, content }, 2);
   const carried = row(carryNote("limit"));
   assert.ok(carried?.kind === "message");
-  assert.deepEqual([carried.via, carried.text], ["carry", ""]);
+  assert.deepEqual([carried.via, carried.carried, carried.text], ["carry", "limit", ""]);
+  const announced = row(carryNote("announced", null, ["Write the summary"]));
+  assert.ok(announced?.kind === "message");
+  assert.deepEqual([announced.via, announced.carried], ["carry", "announced"]);
   const typed = row("Novogent carry limit: go on");
   assert.ok(typed?.kind === "message");
   assert.equal(typed.via, undefined);

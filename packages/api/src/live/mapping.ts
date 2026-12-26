@@ -30,7 +30,7 @@ import {
 import { z } from "zod";
 
 import {
-  isCarryMark,
+  readCarryMark,
   markedTurns,
   readAnswerMark,
   readDecisionMark,
@@ -770,7 +770,8 @@ export function toHistoryItem(stored: TranscriptRow, index: number): HistoryItem
       via: "answer",
     };
   }
-  if (unsigned && isCarryMark(raw))
+  const stopped = unsigned ? readCarryMark(raw) : null;
+  if (stopped)
     return {
       kind: "message",
       id,
@@ -779,6 +780,7 @@ export function toHistoryItem(stored: TranscriptRow, index: number): HistoryItem
       text: "",
       at,
       via: "carry",
+      carried: stopped,
     };
   const waited = unsigned ? readWaitMark(raw) : null;
   if (waited)

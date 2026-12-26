@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { backupReplySchema } from "./backup-replies.ts";
 import { botIdSchema, busyInputSchema } from "./bots.ts";
-import { carryOnSchema } from "./carry-on.ts";
+import { carryOnSchema, carryReasonSchema } from "./carry-on.ts";
 import { connectionOperationSchema } from "./connections.ts";
 import { previewRefSchema } from "./file-ref.ts";
 import { heldVersionsSchema } from "./file-versions.ts";
@@ -661,6 +661,8 @@ export const historyItemSchema = z.discriminatedUnion("kind", [
     scan: scanEndSchema.optional(),
     /** What a `settings` message reports. */
     offer: offerAnswerSchema.optional(),
+    /** What had stopped the reply a `carry` message goes on with. */
+    carried: carryReasonSchema.optional(),
     /** What a `wait` message reports. */
     wait: waitEndSchema.optional(),
     /** What a `plan` message reports. */

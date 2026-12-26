@@ -43,7 +43,9 @@ export function useCarryOn({
   const when = ahead === null ? "" : untilTime(ahead, Date.now(), i18n.language);
   const byItself = carry.state === "waiting" || carry.state === "running";
   const restarted = carry.reason === "restart";
+  const announced = carry.reason === "announced";
   const text = () => {
+    if (announced) return t(`chat.carry.announced.${byItself ? "goesOn" : "stopped"}`, { name });
     if (restarted) {
       if (byItself) return t("chat.carry.restart.goesOn", { name });
       if (carry.state === "gaveUp") return t("chat.carry.restart.gaveUp", { name });
@@ -59,7 +61,8 @@ export function useCarryOn({
   };
   const action = () => {
     if (byItself) return null;
-    if (carry.state === "gaveUp") return t(restarted ? "chat.sendAgain" : "chat.tryAgain");
+    if (carry.state === "gaveUp" && !announced)
+      return t(restarted ? "chat.sendAgain" : "chat.tryAgain");
     return t(ahead === null ? "chat.carry.goOn" : "chat.carry.goOnThen");
   };
   return {
@@ -68,9 +71,11 @@ export function useCarryOn({
     action: action(),
     /** What the button that ends the wait says; null once the Bot goes on. */
     ending:
-      carry.state === "running" ? null : t(restarted && byItself ? "chat.stop" : "chat.carry.end"),
-    /** Whether another model is a way out: it is for a limit, not for a restart. */
-    byModel: !restarted,
+      carry.state === "running"
+        ? null
+        : t(byItself && (restarted || announced) ? "chat.stop" : "chat.carry.end"),
+    /** Whether another model is a way out: only for a limit. */
+    byModel: carry.reason === "limit",
     decides: manages || carry.by === reader?.id,
     busy: goOn.isPending || end.isPending,
     /** `now`: without waiting for the limit, for after a change of the model. */

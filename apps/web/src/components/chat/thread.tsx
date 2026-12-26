@@ -281,7 +281,9 @@ export const Thread = memo(function Thread({
                       ? t(`chat.waits.end.${entry.wait.outcome}`, { label: entry.wait.label })
                       : entry.plan
                         ? t("chat.wake.planNamed", { ...entry.plan })
-                        : t(`chat.wake.${entry.origin}`)}
+                        : entry.carried === "announced"
+                          ? t("chat.wake.announced")
+                          : t(`chat.wake.${entry.origin}`)}
                 </span>
               </p>
             );

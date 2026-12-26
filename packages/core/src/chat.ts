@@ -11,7 +11,7 @@ import type {
   PlanItem,
 } from "@novogent/api/schemas/chat";
 import type { BackupReply } from "@novogent/api/schemas/backup-replies";
-import type { CarryOn } from "@novogent/api/schemas/carry-on";
+import type { CarryOn, CarryReason } from "@novogent/api/schemas/carry-on";
 import type { ConnectionOperation } from "@novogent/api/schemas/connections";
 import type { PreviewRef } from "@novogent/api/schemas/file-ref";
 import type { LookoutNote } from "@novogent/api/schemas/lookout";
@@ -114,6 +114,8 @@ export interface LiveTurn {
    * on with a reply that stopped halfway (`carry`).
    */
   origin?: "helpers" | "command" | "resume" | "carry";
+  /** What had stopped the reply a `carry` turn goes on with. */
+  carried?: CarryReason;
   /** The helpers whose return started it. */
   helpers?: Helper[];
   /** The person whose message the turn answers, when the server knows. */
@@ -930,6 +932,9 @@ function applyEvent(state: ChatState, event: ChatEvent, at: number): Omit<ChatSt
             event.by,
           ),
           ...(helpers ? { helpers } : {}),
+          ...(!event.origin && state.carry?.state === "running"
+            ? { carried: state.carry.reason }
+            : {}),
         },
         helpers: Object.fromEntries(
           Object.entries(state.helpers).filter(([, helper]) => !back.includes(helper)),
@@ -1353,7 +1358,9 @@ function applyEvent(state: ChatState, event: ChatEvent, at: number): Omit<ChatSt
       return {
         ...state,
         carry,
-        ...(goesOn && state.turn ? { turn: { ...state.turn, origin: "carry" as const } } : {}),
+        ...(goesOn && carry && state.turn
+          ? { turn: { ...state.turn, origin: "carry" as const, carried: carry.reason } }
+          : {}),
       };
     }
     case "memory":

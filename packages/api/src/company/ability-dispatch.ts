@@ -6,6 +6,7 @@ import type { HealthAction, HealthResult } from "./health-actions";
 import type { AppAskAction, AppAskResult } from "./app-ask-actions";
 import type { AppSourceAction, AppSourceResult } from "./app-source-actions";
 import type { ClaimAction, ClaimResult } from "../claims/actions";
+import type { ReplyEndAction, ReplyEndResult } from "../carry-on/actions";
 import type { SentMailAction, SentMailResult } from "./sent-mail-actions";
 import type { MailAction, MailResult } from "./mail-actions";
 import type { MeetingAction, MeetingResult } from "./meeting-actions";
@@ -268,6 +269,16 @@ export async function runClaimAction(
 ): Promise<ClaimResult> {
   const reply = await atBot(source, id, { kind: "claim", action }, signal);
   if (reply.kind !== "claim") throw new BindingError("mismatch");
+  return reply.result;
+}
+
+export async function runReplyEndAction(
+  source: CompanySource,
+  id: string,
+  action: ReplyEndAction,
+): Promise<ReplyEndResult> {
+  const reply = await atBot(source, id, { kind: "replyEnd", action });
+  if (reply.kind !== "replyEnd") throw new BindingError("mismatch");
   return reply.result;
 }
 

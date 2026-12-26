@@ -1,6 +1,6 @@
-import type { CARRY_REASONS } from "@novogent/db/schema/carry-on";
 import { z } from "zod";
 
+import { carryReasonSchema, type CarryReason } from "../schemas/carry-on";
 import { scanEndSchema, type ScanEnd } from "../schemas/scan-requests";
 import { offerAnswerSchema, type OfferAnswer } from "../schemas/settings-offers";
 import { waitEndSchema, type WaitEnd } from "../schemas/wait-end";
@@ -35,11 +35,15 @@ export function readAnswerMark(text: string): { id: string; rest: string } | nul
   return found?.[1] ? { id: found[1], rest: text.slice(found[0].length) } : null;
 }
 
-/** The mark a turn starts with that goes on with a reply a limit or a restart stopped halfway. */
-export const carryMark = (reason: (typeof CARRY_REASONS)[number]) => `[Novogent carry ${reason}]`;
+/** The mark a turn starts with that goes on with a reply that stopped halfway, by what stopped it. */
+export const carryMark = (reason: CarryReason) => `[Novogent carry ${reason}]`;
 
-/** Whether a turn goes on with a reply that stopped halfway. */
-export const isCarryMark = (text: string): boolean => /^\[Novogent carry [a-z]+\]/.test(text);
+/** What stopped the reply a turn goes on with; null for any other turn. */
+export const readCarryMark = (text: string): CarryReason | null =>
+  carryReasonSchema
+    .nullable()
+    .catch(null)
+    .parse(/^\[Novogent carry ([a-z]+)\]/.exec(text)?.[1]);
 
 // Hermes runs the server's turns that queue while a Bot works as one turn and stores them as one
 // row, joined by a blank line (`_join` in its `gateway/session_queue_batch.py`).

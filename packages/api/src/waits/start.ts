@@ -146,7 +146,10 @@ export async function waitThatBegan(
   // The steps of a long turn fill more than one page.
   do {
     const page = await tail(source, place, cursor);
-    const began = page.items.findLast((item) => item.kind === "message" && item.role === "user");
+    // A turn that goes on with a reply is still the turn that reply began with.
+    const began = page.items.findLast(
+      (item) => item.kind === "message" && item.role === "user" && item.via !== "carry",
+    );
     if (began) {
       const wait = waitOf(began);
       return wait && wait.outcome !== "answered" ? wait.id : null;

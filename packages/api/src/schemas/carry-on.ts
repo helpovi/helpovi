@@ -1,6 +1,13 @@
 import { z } from "zod";
 
 /**
+ * What stopped a reply: a usage limit, a restart of Hermes, or the Bot itself, which only
+ * `announced` its next step.
+ */
+export const carryReasonSchema = z.enum(["limit", "restart", "announced"]);
+export type CarryReason = z.infer<typeof carryReasonSchema>;
+
+/**
  * A reply that stopped halfway, as its chat shows it. `waiting`: the Bot goes on by itself at
  * `until`. `offered`: a person may have it go on, from `until` when the limit still holds.
  * `uncertain`: the same, after a last `step` that may have reached somebody outside.
@@ -8,7 +15,7 @@ import { z } from "zod";
  */
 export const carryOnSchema = z.object({
   id: z.string(),
-  reason: z.enum(["limit", "restart"]),
+  reason: carryReasonSchema,
   state: z.enum(["waiting", "offered", "uncertain", "gaveUp", "running"]),
   /** Epoch milliseconds. */
   until: z.number().optional(),

@@ -1,6 +1,6 @@
 import type { Database } from "@novogent/db";
 import { backupReply } from "@novogent/db/schema/backup-replies";
-import { carryOn } from "@novogent/db/schema/carry-on";
+import { carryOn, wentOn } from "@novogent/db/schema/carry-on";
 import { chatWait, openQuestion } from "@novogent/db/schema/chat-waits";
 import { decision } from "@novogent/db/schema/company";
 import { botConversation } from "@novogent/db/schema/conversations";
@@ -32,6 +32,7 @@ const besideChats = [
   replyWithout,
   workClaim,
   carryOn,
+  wentOn,
   chatWait,
   openQuestion,
   memoryTrace,

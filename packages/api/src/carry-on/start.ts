@@ -1,8 +1,10 @@
 import type { Database } from "@novogent/db";
 import { user } from "@novogent/db/schema/auth";
-import { eq } from "drizzle-orm";
+import { chatWait, openQuestion } from "@novogent/db/schema/chat-waits";
+import { and, eq, gt, isNull, type AnyColumn } from "drizzle-orm";
 
 import { accessFor } from "../access/access";
+import { runReplyEndAction } from "../company/ability-dispatch";
 import { runChat } from "../company/chat-dispatch";
 import { requireApart } from "../company/apart";
 import { budgetDesk } from "../company/budget";
@@ -10,11 +12,14 @@ import { companyBot } from "../company/identity";
 import type { CompanySource } from "../company/installations";
 import { locateProfile } from "../company/profile-dispatch";
 import { inChat } from "../company/shared";
+import { workLimitDesk } from "../company/work-limits";
 import { connectionLive } from "../live/bot-live";
 import { streamFrom } from "../live/stream";
 import { sendToChat } from "../live/submit";
 import type { ChatEvent } from "../schemas/chat";
 import { personId } from "../schemas/person";
+import { openForCheck, SHORT_MAX } from "./actions";
+import { lastWords, putsQuestion } from "./announced";
 import { CarryOnDesk, type ChatPlace, type OwedTurn } from "./desk";
 import { endingOf, type Ending } from "./ending";
 
@@ -90,6 +95,45 @@ async function sendFor(source: CompanySource, turn: OwedTurn, text: string): Pro
   }
 }
 
+/** Whether the Bot still waits for something in the chat, or a question of its own is open there. */
+async function waitsThere(db: Database, { botId, topic }: ChatPlace): Promise<boolean> {
+  const here = (column: AnyColumn) => (topic === null ? isNull(column) : eq(column, topic));
+  const [waits, asked] = await Promise.all([
+    db
+      .select({ id: chatWait.id })
+      .from(chatWait)
+      .where(and(eq(chatWait.botId, botId), here(chatWait.topic), isNull(chatWait.endedAt)))
+      .limit(1),
+    db
+      .select({ id: openQuestion.id })
+      .from(openQuestion)
+      .where(
+        and(
+          eq(openQuestion.botId, botId),
+          here(openQuestion.topic),
+          isNull(openQuestion.dismissedAt),
+          gt(openQuestion.until, new Date()),
+        ),
+      )
+      .limit(1),
+  ]);
+  return waits.length + asked.length > 0;
+}
+
+/** Whether a reply stopped at the announcement of its next step. A model that does not say: no. */
+async function announced(
+  source: CompanySource,
+  turn: OwedTurn,
+  { text, open }: { text: string; open: string[] },
+): Promise<boolean> {
+  const { botId, topic } = turn;
+  if (putsQuestion(text) || (open.length === 0 && text.length > SHORT_MAX)) return false;
+  if (await waitsThere(source.db, turn)) return false;
+  if (!(await budgetDesk(source).canStart(botId))) return false;
+  const action = { op: "chat", topic, text: lastWords(text), open: openForCheck(open) } as const;
+  return (await runReplyEndAction(source, botId, action)).goesOn === true;
+}
+
 const desks = new WeakMap<Database, CarryOnDesk>();
 
 /** The company's one desk; it keeps no turn until the server starts it. */
@@ -104,6 +148,13 @@ export function carryOnDesk(source: CompanySource): CarryOnDesk {
       may: (turn) => mayGoOn(server, turn),
       ending: (chat) => ending(server, chat),
       send: (turn, text) => sendFor(server, turn, text),
+      announced: (turn, reply) => announced(server, turn, reply),
+      admit: async (botId, start) =>
+        (await workLimitDesk(server).admit(botId, {
+          turn: `carry:${start}`,
+          kind: "carry",
+          workId: start,
+        })) === null,
     });
     desks.set(db, desk);
   }

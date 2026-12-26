@@ -240,6 +240,10 @@ export const chat: Catalog["chat"] = {
       gaveUp:
         "Yeniden başlatmalar bu cevabı tekrar tekrar yarıda kesti, {{name}} denemeyi bıraktı.",
     },
+    announced: {
+      goesOn: "{{name}} sıradaki adımı söyleyip durdu. Birazdan kendiliğinden devam edecek.",
+      stopped: "Bitmeden durdu.",
+    },
   },
   backup: {
     live: {
@@ -299,6 +303,7 @@ export const chat: Catalog["chat"] = {
     decision: "Bir karar verildi",
     answer: "Bir cevap geri alındı",
     carry: "Yarım kalan cevaba devam ediyor",
+    announced: "Kendiliğinden devam etti",
     wait: "Bu sohbetteki bir bekleme bitti",
     mail: "Bir e-posta geldi",
     plan: "Bir planın bütün parçaları durdu",
