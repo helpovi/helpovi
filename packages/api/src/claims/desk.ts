@@ -29,6 +29,8 @@ const CLAIM_DAYS = 90;
 const PRUNE_EVERY_MS = 60 * 60 * 1000;
 /** The plugin sends its records a moment after the calls; waits before each look for the rest. */
 const RECORDS_AFTER_MS = [2000, 8000, 20_000] as const;
+/** The last records of a run may arrive after its end is known; an earlier look waits for the next. */
+const RUN_SETTLED_MS = 30_000;
 /** A run that ended longer ago is not looked at. */
 const RUN_FRESH_MS = 60 * 60 * 1000;
 const RUN_BROUGHT: ReadonlySet<RoutineRun["outcome"]> = new Set(["ok", "cut", "undelivered"]);
@@ -125,7 +127,9 @@ export class ClaimsDesk extends TurnDesk<number> {
     now = Date.now(),
   ): Promise<void> {
     const { botId, id, lastRun } = routine;
-    if (!lastRun || routine.running || now - lastRun.at > RUN_FRESH_MS) return;
+    if (!lastRun || routine.running) return;
+    const ago = now - lastRun.at;
+    if (ago < RUN_SETTLED_MS || ago > RUN_FRESH_MS) return;
     const key = `run:${botId}/${id}`;
     if (!this.first(key, String(lastRun.at))) return;
     const run = (await this.sources.runs(routine)).find(({ outcome }) => outcome !== "missed");
@@ -156,8 +160,12 @@ export class ClaimsDesk extends TurnDesk<number> {
     const card = await this.sources.card(id);
     const text = card.result ?? card.summary;
     const botId = card.maker ?? card.botId;
-    if (card.status !== "done" || !text || !botId || claimSentences(text).length === 0) return;
+    if (card.status !== "done" || !botId) return;
     const { db, recordsSince } = this.sources;
+    // A card that was done before and is done again says it anew.
+    const forget = () =>
+      db.delete(workClaim).where(and(eq(workClaim.place, "card"), eq(workClaim.work, id)));
+    if (!text || claimSentences(text).length === 0) return void (await forget());
     const calls = await db
       .select()
       .from(botAction)
@@ -175,8 +183,7 @@ export class ClaimsDesk extends TurnDesk<number> {
       whole: began > Math.max(kept, recordsSince),
       earlier: [],
     });
-    // A card that was done before and is done again says it anew.
-    await db.delete(workClaim).where(and(eq(workClaim.place, "card"), eq(workClaim.work, id)));
+    await forget();
     await this.keep({ place: "card", botId, work: id }, claims);
   }
 

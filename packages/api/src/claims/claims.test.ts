@@ -155,6 +155,8 @@ test("a routine's unconfirmed result is told to its next run once", async () => 
   const routine = { botId: "ada", id: "job1", running: false };
   const lastRun = { at: NOW, outcome: "ok" as const };
   await desk.lookAtRun({ ...routine, lastRun }, NOW);
+  assert.deepEqual(await withClaims(store.db, [run]), [run], "its last records may still arrive");
+  await desk.lookAtRun({ ...routine, lastRun }, NOW + 60_000);
   const [shown] = await withClaims(store.db, [run]);
   assert.equal(shown?.claims?.[0]?.state, "unconfirmed");
 
@@ -190,4 +192,8 @@ test("a finished card is told of in its Bot's next card for the same person only
   assert.equal(await told("c-2"), "", "another person's card hears nothing of it");
   assert.match(await told("c-3"), /board\.comment \(id c-1\)/);
   assert.equal(await told("c-1"), "");
+
+  card = { ...card, summary: "The offer is a draft in the folder." };
+  await desk.lookAtCard("c-1");
+  assert.equal(await cardClaims(store.db, "c-1"), null, "a new result drops the old mark");
 });
