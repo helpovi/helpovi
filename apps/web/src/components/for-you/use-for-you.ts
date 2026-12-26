@@ -28,7 +28,7 @@ import { useShell } from "@/components/shell/shell-context";
  */
 function useWithOwn<T extends { count: number }>(waiting: T) {
   const { split } = usePutOffs();
-  const { unread, reread } = useForYouUnread();
+  const { unread, reading, reread } = useForYouUnread();
   const { here: repairs, away: repairsAway } = split(useRepairs(), repairStanding);
   const open = repairs.filter((repair) => !repair.fixed).length;
   const { here: limits, away: limitsAway } = split(useReachedLimits(), limitStanding);
@@ -62,6 +62,8 @@ function useWithOwn<T extends { count: number }>(waiting: T) {
     repairs,
     /** Something of these could not be read. */
     unread,
+    /** These are being read for the first time. */
+    reading,
     reread,
     limits,
     pleas,

@@ -32,9 +32,14 @@ export function useQueryFailures(tell: (notice: Notice & { id: string }) => void
 /**
  * Whether one of the queries under these keys failed with nothing to show, for a page that lists
  * several together, and the press that reads those again. A refusal is no failure: there is nothing
- * for the person there.
+ * for the person there. `reading` holds while one is on its first try, so that the page can show
+ * them together; a try after a failure does not keep the others waiting.
  */
-export function useUnread(keys: readonly QueryKey[]): { unread: boolean; reread: () => void } {
+export function useUnread(keys: readonly QueryKey[]): {
+  unread: boolean;
+  reading: boolean;
+  reread: () => void;
+} {
   const queryClient = useQueryClient();
   const cache = queryClient.getQueryCache();
   const failed = () =>
@@ -46,13 +51,35 @@ export function useUnread(keys: readonly QueryKey[]): { unread: boolean; reread:
           state.data === undefined && state.status === "error" && !isRefusal(state.error),
       }),
     );
+  const follow = useCallback(
+    (changed: () => void) => cache.subscribe(notifyManager.batchCalls(changed)),
+    [cache],
+  );
   const unread = useSyncExternalStore(
-    useCallback((changed) => cache.subscribe(notifyManager.batchCalls(changed)), [cache]),
+    follow,
     () => failed().length > 0,
+    () => false,
+  );
+  const reading = useSyncExternalStore(
+    follow,
+    () =>
+      keys.some(
+        (queryKey) =>
+          cache.find({
+            queryKey,
+            exact: false,
+            type: "active",
+            predicate: ({ state }) =>
+              state.status === "pending" &&
+              state.fetchStatus === "fetching" &&
+              state.fetchFailureCount === 0,
+          }) !== undefined,
+      ),
     () => false,
   );
   return {
     unread,
+    reading,
     reread: () => {
       for (const query of failed())
         void queryClient.invalidateQueries({ queryKey: query.queryKey, exact: true });

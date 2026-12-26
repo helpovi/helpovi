@@ -128,7 +128,11 @@ export function ForYouScreen({ open }: { open?: string }) {
     asked,
     removed,
   } = waiting;
-  const { unread, reread } = waiting;
+  const { unread, reading, reread } = waiting;
+  // Cards come from a dozen reads. They show together the first time, so that none pushes away what
+  // the person is about to press; once shown, the list stays through every later read.
+  const [settled, setSettled] = useState(false);
+  if (!settled && !reading && (!loading || items.length > 0)) setSettled(true);
   // What could not be read may wait too, so the page does not say that nothing does.
   const stands = waiting.stands || unread;
   const [filter, setFilter] = useState<Filter>("all");
@@ -164,6 +168,16 @@ export function ForYouScreen({ open }: { open?: string }) {
 
   if (!wide && named)
     return <PhoneOpened key={named.key} item={named} until={until} onAnswered={asks.answered} />;
+
+  if (!settled)
+    return (
+      <Page title={t("shell.forYou.title")} width="wide">
+        <div id="for-you" aria-busy className="flex flex-col gap-4">
+          <SecurityUpdateNotice />
+          <ListSkeleton rows={3} />
+        </div>
+      </Page>
+    );
 
   // One the person put off still opens beside the list when nothing else is there.
   const nothing = items.length === 0 && answered.length === 0 && until === null;

@@ -24,9 +24,9 @@ export interface WaitingShell {
 
 /**
  * Whether something For you shows around its list could not be read, so that the page does not say
- * that nothing waits, with the press that reads it again.
+ * that nothing waits, with the press that reads it again; `reading` while they come in at first.
  */
-export function useForYouUnread(): { unread: boolean; reread: () => void } {
+export function useForYouUnread(): ReturnType<typeof useUnread> {
   const { orpc } = useApi();
   return useUnread([
     orpc.repairs.list.key(),

@@ -100,6 +100,42 @@ test("the tab bar opens For you, with what waits or the Bots at ease, and Work w
   await expect(work).toHaveAttribute("aria-current", "page");
 });
 
+test("For you shows its cards together, so none moves away under a finger", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route(/\/rpc\/mail\/notices/, (route) =>
+    route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        json: [
+          {
+            id: `m-${tag}`,
+            botId: fixtures.ada,
+            address: "ada@office.test",
+            subject: `Pay ${tag}`,
+            at: Date.now(),
+            what: "unproven",
+            topic: null,
+          },
+        ],
+      }),
+    }),
+  );
+  const slow = Promise.withResolvers<void>();
+  await page.route(/\/rpc\/later\/list/, async (route) => {
+    await slow.promise;
+    await route.continue();
+  });
+  const mail = page.waitForResponse(/\/rpc\/mail\/notices/);
+  await page.goto("/waiting");
+  await mail;
+  const list = page.locator("#for-you");
+  await expect(list).toHaveAttribute("aria-busy", "true", { timeout: 60_000 });
+  await expect(list.locator("[data-mail-notice]")).toHaveCount(0);
+  slow.resolve();
+  await expect(list).toHaveAttribute("aria-busy", "false", { timeout: 60_000 });
+  await expect(list.locator("[data-mail-notice]")).toHaveCount(1);
+});
+
 test("a refused key and a lost sign-in are one card each, and what failed is offered once it works", async ({
   page,
   capture,
