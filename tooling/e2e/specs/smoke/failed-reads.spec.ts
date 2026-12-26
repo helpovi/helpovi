@@ -54,6 +54,27 @@ test("a refresh that fails leaves the page and the words being typed, and a refu
   await expect(page.locator('main [role="alert"]')).toBeVisible();
 });
 
+test("what Bots never do says it was not read, and Try again reads it", async ({ page }) => {
+  const RULES = /\/rpc\/neverRules\/list/;
+  await page.route(RULES, (route) => route.abort());
+  await page.goto("/company/policy");
+  const retry = page.locator('#never [data-action="retry-never"]');
+  await expect(retry).toBeVisible({ timeout: 60_000 });
+  await page.unroute(RULES);
+  await retry.click();
+  await expect(retry).toHaveCount(0, { timeout: 30_000 });
+});
+
+test("a text the browser does not copy is said, not taken for copied", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { value: undefined });
+    document.execCommand = () => false;
+  });
+  await page.goto("/bring-over");
+  await page.locator('[data-action="copy-ask"]').click({ timeout: 60_000 });
+  await expect(page.locator('[data-sonner-toast][data-type="error"]')).toBeVisible();
+});
+
 test("For you and Ask colleagues say what they could not read, and Try again reads it", async ({
   page,
 }) => {

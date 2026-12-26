@@ -1184,6 +1184,14 @@ test("a routine's webhook is set up on its page, a signed call runs the routine,
     await expect(calls.nth(1)).toHaveAttribute("data-call", "skipped");
     await expect(calls.nth(1), "it names the condition the call missed").toContainText("finished");
     await expect(calls.nth(2)).toHaveAttribute("data-call", "refused");
+    const CALLS = /\/rpc\/routines\/calls/;
+    await page.route(CALLS, (route) => route.abort());
+    await page.reload();
+    const again = page.locator('[data-action="retry-calls"]');
+    await expect(again).toBeVisible({ timeout: 60_000 });
+    await page.unroute(CALLS);
+    await again.click();
+    await expect(calls.nth(0)).toBeVisible({ timeout: 30_000 });
     await expect(runs.first(), "the webhook ran the routine on the fake model").toContainText(
       "Fake reply",
       { timeout: 120_000 },
