@@ -43,7 +43,12 @@ async function setup(t: TestContext) {
     account: "refused" as RepairCheck,
     readable: true,
     /** What differs in the Bot's account, and whether the Bot was deleted. */
-    own: {} as { service?: string; name?: string },
+    own: {} as {
+      service?: string;
+      name?: string;
+      signInExpired?: boolean;
+      backups?: { service: string; model: string }[];
+    },
     gone: false,
     /** The Bot's cards that wait for a run. */
     cards: [] as string[],
@@ -290,6 +295,23 @@ test("a card without credit is one repair, waits for it and goes back once the a
   w.world.failedCards = [{ card: "t_1", at: w.now() - MINUTE, failure, reason: "again" }];
   await w.later(MINUTE);
   assert.deepEqual(await w.desk.list("owner"), []);
+});
+
+test("a card that failed on a backup waits for the Bot's own account while that is out too", async (t) => {
+  const w = await setup(t);
+  w.world.own = { signInExpired: true, backups: [{ service: "anthropic", model: "b" }] };
+  await w.later(MINUTE);
+  const failure = { layer: "billing", code: "billing", provider: "anthropic" };
+  w.world.failedCards = [{ card: "t_1", at: w.now(), failure, reason: "exited rate-limited" }];
+  await w.later(MINUTE);
+  const open = await w.desk.list("owner");
+  assert.deepEqual(
+    open.map(({ service, cards }) => [service, cards]),
+    [
+      ["openai", 1],
+      ["anthropic", 0],
+    ],
+  );
 });
 
 test("a card that met a limit, or failed over its work, asks nobody for a repair", async (t) => {

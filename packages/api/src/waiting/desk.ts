@@ -1272,10 +1272,15 @@ export class RepairDesk extends CompanyDesk {
   /** Reads why cards failed; a Bot out of reach, or whose Hermes cannot say, is left as it is. */
   private async judgeCards(): Promise<void> {
     this.cardsFailed.clear();
-    await this.each(await this.sources.bots(), async (botId) => {
-      const failed = await this.sources.failedCards(botId).catch(() => []);
+    // Asked at once, so that a board that does not answer holds the look up for one wait only.
+    const read = await Promise.all(
+      (await this.sources.bots()).map(async (botId) => ({
+        botId,
+        failed: await this.sources.failedCards(botId).catch(() => []),
+      })),
+    );
+    for (const { botId, failed } of read)
       await this.each(failed, (each) => this.judgeCard(botId, each));
-    });
   }
 
   /**
@@ -1300,14 +1305,16 @@ export class RepairDesk extends CompanyDesk {
     if ((!known || known.closedAt) && this.now() - at > DAY_MS) return;
     await this.openAccount(botId, out.account, out.cause);
     this.cardsFailed.set(id, (this.cardsFailed.get(id) ?? new Set()).add(botId));
-    // With a working backup it would be sent back at once, and fail the same way again.
-    if ((await this.outFor(botId, null)) !== id) return;
+    // With a working account it would be sent back at once, and fail the same way again. While the
+    // Bot's own is out too, the card waits for that one, as all its work does.
+    const repairId = await this.outFor(botId, null);
+    if (repairId === null) return;
     const place = { botId, kind: "card" as const, workId: card };
     const [held] = await this.db.select().from(workHold).where(holdAt(place));
     if (held && held.at.getTime() >= at) return;
     const hold = {
       cause: "account" as const,
-      repairId: id,
+      repairId,
       state: "held" as const,
       until: null,
       at: new Date(this.now()),
