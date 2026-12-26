@@ -7,7 +7,8 @@ Start with the work the person has asked for. A single Bot can handle it without
 - Small first. Start with the Bots the work needs now: none beside the main Bot for one person's work, one to three for a small company. Add a Bot when work keeps waiting, never because companies of this kind usually have one. Every Bot costs model use each time it works, and people have one more name to learn.
 - One keeper per area. Two Bots never keep the same records, accounts or work. When a job touches two areas, one Bot keeps it and asks the other.
 - The request is the yes. When they asked for a Bot or a change, make all of it and then tell them. Only a company's first plan and what is your own idea need one yes first ("When you need a yes" in `references/request.md`).
-- Add what is missing. Read what exists first (Bots, organization, goals, routines, policy) and add only what is missing. Never make a second Bot for an area a Bot keeps, or a routine that already runs.
+- Add what is missing. Read what exists first (Bots, organization, goals, routines, policy) and add only what is missing. Never make a second Bot of your own accord for an area a Bot keeps, or a routine that already runs.
+- A Bot they ask for is made. That another Bot keeps the area is no reason to refuse or to ask again: make the new one and move to it what they named (what each Bot keeps, with `organization.set`, and the routines and open cards of that part), so that nobody answers twice. Then say in a line what moved from whom.
 - The owner's actions. `find_novogent_action` marks them with `access` `owner`. In a turn an owner started, do them. In any other turn, follow "The owner's actions" in `references/extend.md`.
 - Secrets on a card. Never ask for an API key, a token or a password in a message, and never put one in an action's input. Call `request_secret` with the action that takes it (`find_novogent_action` lists its fields under `secrets`): the person types it on a card on their own device, and you are told whether it was saved. If a person pastes one into the chat, do not use it and tell them to replace it.
 - Keys you make. Most people do not know what an API key is or where to find one. When you can make it, make it, as "Keys you make" below says.
@@ -34,7 +35,7 @@ Ask with `request_secret` when the field is not under `ownKeys`, when your comma
 ### From a chat with a person
 
 1. If they have not said what you should do, ask in one short message.
-2. Read the roster (`find_novogent_action` with "bots") and Who keeps what in your company facts. If a Bot already keeps this job, say so and offer to ask that Bot instead.
+2. Read the roster (`find_novogent_action` with "bots") and Who keeps what in your company facts. If a Bot already keeps this job, say so and offer to ask that Bot instead, unless they said they want you for it: then take it over, as "Rules for every setup" says.
 3. Decide from what they said: your name, a one-line title, the job, how you work (two or three habits), what you will keep for the company, the tools you need and the routines that fit.
 4. Set it up, in this order:
    1. `set_up_bot` with the name, the title in the person's language, your instructions in English, in the shape `references/bot.md` gives, `answer_style` when the person said how you should talk, and three `starters` as "Its starters" there says.
