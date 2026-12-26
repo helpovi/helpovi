@@ -255,6 +255,8 @@ test("a goal that wants a low number is on track under it, and the Bot asks once
   const args = (goal: string, value: number) => ({ goal, value, source_file: "crm/churn.md" });
   const good = await desk.report(ADA_ID, args(churn, 2.4));
   assert.equal(good.state, "on track");
+  // The newest value counts, and two of one moment have no newest.
+  now.at += 1000;
   const bad = await desk.report(ADA_ID, args(churn, 4));
   assert.equal(bad.state, "behind");
   assert.equal((await desk.state()).goals[0]?.standing?.state, "behind");
