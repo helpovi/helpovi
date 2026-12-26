@@ -1,6 +1,7 @@
 import { holderOf } from "@novogent/auth/conversations";
 import { readSharedOne } from "@novogent/auth/shared-conversations";
 
+import { claimsDesk } from "../claims/desk";
 import { runRoutineAction } from "../company/ability-dispatch";
 import { runChat } from "../company/chat-dispatch";
 import { followLearned, keepLearned } from "../company/learned";
@@ -52,8 +53,10 @@ export function companyWatch(source: CompanySource): WatchSources {
     async followChat(botId, session, signal, receive, routinesChanged) {
       const target = await locateProfile(source, botId);
       if (signal.aborted) return;
+      const claims = claimsDesk(source);
       if (target.kind === "remote") {
         const active = AbortSignal.any([signal, target.home.signal]);
+        const hear = claims.observeTurn(botId, session);
         for await (const event of target.home.followChat(target.bot, session, active)) {
           if (
             active.aborted ||
@@ -61,6 +64,7 @@ export function companyWatch(source: CompanySource): WatchSources {
           )
             return;
           void keepLearned(source.db, { botId, topic: session }, event).catch(() => undefined);
+          hear(event);
           receive(event);
         }
         return;
@@ -70,6 +74,7 @@ export function companyWatch(source: CompanySource): WatchSources {
       // The local roster starts an existing chat. Watching alone must not create one.
       const live = connectionLive(target.hub, connection, session);
       followLearned(source.db, { botId, topic: session }, live);
+      claims.follow(botId, session, live);
       const release = connection.subscribe((event) => {
         if (event.type === "changed" && event.what === "cron") routinesChanged();
       });

@@ -52,6 +52,7 @@ import { installer } from "./installer";
 import { actions } from "./actions";
 import { activity } from "./activity";
 import { following } from "./following";
+import { claims } from "./claims";
 import { colleagues } from "./colleagues";
 import { readiness } from "./readiness";
 import { views } from "./views";
@@ -118,6 +119,7 @@ export const en = {
   actions,
   activity,
   following,
+  claims,
   colleagues,
   readiness,
   views,

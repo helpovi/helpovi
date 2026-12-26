@@ -17,15 +17,14 @@ export const CLAIM_KINDS = [
 
 /**
  * What stands behind a claim: a call that went through, a script or browser step the service did
- * not confirm, or nothing. `none` is a run or a card that claimed nothing, kept so that it is not
- * read twice.
+ * not confirm, or nothing.
  */
-export const CLAIM_STATES = ["none", "proven", "script", "unconfirmed"] as const;
+export const CLAIM_STATES = ["proven", "script", "unconfirmed"] as const;
 
 /** One sentence in which a Bot said it did something. */
 export interface KeptClaim {
   kind: (typeof CLAIM_KINDS)[number];
-  state: Exclude<(typeof CLAIM_STATES)[number], "none">;
+  state: (typeof CLAIM_STATES)[number];
   words: string;
   /** The call that stands behind it, by its id in `bot_action`, which is kept for a shorter time. */
   action: string | null;

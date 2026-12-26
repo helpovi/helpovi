@@ -3,6 +3,7 @@ import { setTimeout } from "node:timers/promises";
 import { NoSuchTopic } from "@novogent/hermes";
 import { z } from "zod";
 
+import { attachClaims } from "../claims/show";
 import { markFailedSteps } from "../company/actions";
 import { attachBackups } from "../company/backup-replies";
 import { attachMissingParts } from "../company/missing-parts";
@@ -69,16 +70,20 @@ export const chatHistoryRouter = {
           await attachEscalations(
             context.db,
             botId,
-            await attachMissingParts(
+            await attachClaims(
               context.db,
               botId,
-              await attachBackups(
+              await attachMissingParts(
                 context.db,
                 botId,
-                await markFailedSteps(
+                await attachBackups(
                   context.db,
                   botId,
-                  await withVersions(context.db, place, items),
+                  await markFailedSteps(
+                    context.db,
+                    botId,
+                    await withVersions(context.db, place, items),
+                  ),
                 ),
               ),
             ),

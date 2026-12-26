@@ -9,6 +9,7 @@ import type {
   SecretAnswer,
 } from "@novogent/api/schemas/chat";
 import type { BackupReply } from "@novogent/api/schemas/backup-replies";
+import type { Claim } from "@novogent/api/schemas/claims";
 import type { MissingPart } from "@novogent/api/schemas/missing-parts";
 import type { FileRestore } from "@novogent/api/schemas/checkpoints";
 import type { ConnectionOperation } from "@novogent/api/schemas/connections";
@@ -181,6 +182,8 @@ export type TimelineEntry =
       backup?: BackupReply;
       /** The Bot's own parts that did not answer while it wrote it. */
       without?: MissingPart[];
+      /** What its words say was done, and whether a call stands behind it. */
+      claims?: Claim[];
     }
   /**
    * A routine's result: the run's words (`text`), as Hermes wrote them into the chat or as the list
@@ -488,6 +491,7 @@ function fromHistory(items: HistoryItem[]): TimelineEntry[] {
           const entry = current(item);
           if (item.backup) entry.backup = item.backup;
           if (item.without) entry.without = item.without;
+          if (item.claims) entry.claims = item.claims;
           if (item.reasoning) work(entry, item.id).reasoning += item.reasoning;
           entry.groups.push({
             kind: "text",

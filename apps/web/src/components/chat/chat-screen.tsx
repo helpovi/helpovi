@@ -589,6 +589,7 @@ export function ChatScreen({
   });
   const quote = quoting.add;
   const showSentMark = useShowSentMark(entries, quoting.showSent);
+  const { send } = chat;
   const ctx = useMemo(
     () => ({
       botId,
@@ -605,6 +606,14 @@ export function ChatScreen({
       },
       onQuote: quote,
       ...(manages ? { onModel: () => openModel() } : {}),
+      ...(talks
+        ? {
+            onCheck: (words: string[]) => {
+              toEnd(true);
+              void send(t("claims.ask", { words: words.map((each) => `> ${each}`).join("\n>\n") }));
+            },
+          }
+        : {}),
       replyActions: voice.readAloud,
       memorySaid,
     }),
@@ -622,6 +631,10 @@ export function ChatScreen({
       quote,
       manages,
       openModel,
+      talks,
+      toEnd,
+      send,
+      t,
       voice.readAloud,
       memorySaid,
     ],

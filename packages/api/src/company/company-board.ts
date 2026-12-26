@@ -28,6 +28,7 @@ import {
   type Asker,
 } from "../access/authority";
 import { seesCard } from "../access/filters";
+import { cardClaims } from "../claims/show";
 import { runBoardAction } from "./ability-dispatch";
 import { activeBinding, BindingError } from "./bindings";
 import {
@@ -223,6 +224,8 @@ export async function companyCard(source: CompanySource, id: string): Promise<Ca
     changed.at(-1)?.at,
   );
   current.sends = await countSends(source.db, { kind: "card", id });
+  const claims = current.status === "done" ? await cardClaims(source.db, id) : null;
+  if (claims) current.claims = claims;
   if (changed.length > 0) current.changes = changesView(changed);
   const quiet = quietOf(current, pulse);
   if (quiet) current.quiet = quiet;

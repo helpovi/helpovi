@@ -8,6 +8,7 @@ import { carryOnDesk } from "../carry-on/start";
 import { keepBackupReply } from "../company/backup-replies";
 import { followLearned, keepLearned } from "../company/learned";
 import { runChatAt, runMessage } from "../company/chat-dispatch";
+import { claimsDesk } from "../claims/desk";
 import { missingPartsDesk } from "../company/missing-parts";
 import { locateProfile } from "../company/profile-dispatch";
 import { BotConnection, folder, NoSuchTopic, profiles, type HermesHub } from "@novogent/hermes";
@@ -304,6 +305,7 @@ export const botsRouter = {
       const note = userId ? await lookout.current(userId, botId, topic).catch(() => null) : null;
       const carryOn = carryOnDesk(context);
       const parts = missingPartsDesk(context);
+      const claims = claimsDesk(context);
       const silence = memorySilence(context.db);
       const shared = topic !== null && (await readSharedOne(context.db, topic)) !== null;
       const suggestions = suggestionDesk(context);
@@ -312,6 +314,8 @@ export const botsRouter = {
         const releases = [
           carryOn.subscribe({ botId, topic }, (carry) => listener({ type: "carry", carry })),
           parts.subscribe(botId, topic, (reply) => listener({ type: "without", ...reply })),
+          // An app installed earlier would not know an event of its own for this.
+          claims.subscribe(botId, topic, () => listener({ type: "refresh" })),
           silence.subscribe(botId, (standing) => listener({ type: "memory", ...standing })),
           ...(userId && !shared
             ? [
@@ -350,7 +354,9 @@ export const botsRouter = {
       if (target.kind === "remote") {
         const done = new AbortController();
         const active = signal ? AbortSignal.any([signal, done.signal]) : done.signal;
-        const hearing = [lookout, parts, suggestions].map((desk) => desk.observeTurn(botId, topic));
+        const hearing = [lookout, parts, claims, suggestions].map((desk) =>
+          desk.observeTurn(botId, topic),
+        );
         let failure: unknown;
         yield* streamFrom<ChatEvent>(
           (listener) => {
@@ -391,6 +397,7 @@ export const botsRouter = {
       });
       lookout.follow(botId, topic, live);
       parts.follow(botId, topic, live);
+      claims.follow(botId, topic, live);
       followLearned(context.db, { botId, topic }, live);
       suggestions.follow(botId, topic, live);
       yield* streamFrom<ChatEvent>(

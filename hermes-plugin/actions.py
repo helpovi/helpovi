@@ -4,7 +4,8 @@ The `post_tool_call` hook runs on the Bot's turn, so it only queues a short reco
 it ended, how long it took, its arguments in short with secrets hidden) and returns; one worker
 thread per process sends the queue through the channel. Neither the full arguments nor the result
 leave Hermes, whose session keeps them. While the server cannot be reached the records are dropped:
-the Bot's work never waits on them.
+the Bot's work never waits on them. The one thing read from a result is the link or number a service
+gave for what a call made there, so that a person can open what a Bot says it did.
 
 The run of a board card also says which step it begins, so that a long one is not taken for a Bot
 that hangs, and which comments Hermes handed it while it worked, so that whoever wrote one sees it read.
@@ -16,8 +17,9 @@ import queue
 import re
 import threading
 import time
+from urllib.parse import parse_qsl, urlsplit
 
-from . import trial, turns
+from . import sends, trial, turns
 from .channel import call_server
 
 ROUTE = "actions"
@@ -106,6 +108,63 @@ def repeat_of(error_type, result, turn_id) -> dict | None:
     except (KeyError, TypeError, ValueError):
         return None
     return {"tries": max(1, tries), "turn": str(turn_id)[:256], "run": turns.current_run()}
+
+
+# The same limit as ACTION_PROOF_MAX in packages/api/src/schemas/actions.ts.
+PROOF_MAX = 500
+# Words in the name of a connection's tool that makes or changes something there.
+_MAKES = frozenset(
+    "send sends resend reply forward post publish tweet repost share invite create add insert new make write "
+    "append update edit set upload submit schedule book reserve order buy pay charge refund issue".split()
+)
+_LINKS = ("permalink", "permalink_url", "htmlLink", "html_url", "webViewLink", "webLink", "web_url", "url", "link")
+_NUMBERS = ("message_id", "messageId", "event_id", "eventId", "confirmation_number", "order_id", "id")
+# How much of an answer is looked through; what a service made stands near its top.
+_LOOKED = 60
+
+
+def _shown(value) -> str | None:
+    """A link a person may open; None for one that carries a key or a sign-in of its own."""
+    if not isinstance(value, str) or not value.startswith("https://") or len(value) > PROOF_MAX:
+        return None
+    try:
+        parts = urlsplit(value)
+        named = [key for key, _ in parse_qsl(parts.query, keep_blank_values=True)]
+    except ValueError:
+        return None
+    if "@" in parts.netloc or any(_SECRET_KEY.search(key) or key.lower() == "sig" for key in named):
+        return None
+    return value
+
+
+def proof_of(tool_name: str, result) -> str | None:
+    """The link of what a connection's call made, else its number; None when the answer names neither."""
+    if not tool_name.startswith(sends.CONNECTED) or not _MAKES.intersection(sends.words_of(tool_name)):
+        return None
+    number = None
+    level = [result]
+    for _ in range(_LOOKED):
+        if not level:
+            break
+        value = level.pop(0)
+        if isinstance(value, str) and value.lstrip()[:1] in ("{", "["):
+            try:
+                value = json.loads(value)
+            except ValueError:
+                continue
+        if isinstance(value, list):
+            level.extend(value[:3])
+        if not isinstance(value, dict):
+            continue
+        link = next((shown for key in _LINKS if (shown := _shown(value.get(key)))), None)
+        if link:
+            return link
+        if number is None:
+            given = next((value[key] for key in _NUMBERS if isinstance(value.get(key), (str, int))), None)
+            text = "" if given is None or isinstance(given, bool) else str(given).strip()
+            number = text if 0 < len(text) <= 100 and "\n" not in text else None
+        level.extend(each for each in value.values() if isinstance(each, (dict, list, str)))
+    return number
 
 
 class Recorder:
@@ -241,5 +300,6 @@ def record(tool_name="", args=None, status=None, duration_ms=0, session_id="", t
             "unattended": run is not None,
             "card": card,
             "repeat": repeat_of(error_type, result, turn_id),
+            "proof": proof_of(str(tool_name), result) if status in (None, "ok") else None,
         },
     )

@@ -40,6 +40,20 @@ class SummaryTest(unittest.TestCase):
         self.assertEqual(actions.summarize("not a mapping"), "")
 
 
+class ProofTest(unittest.TestCase):
+    def test_what_a_service_made_is_named_by_its_link_or_its_number(self):
+        nested = json.dumps({"result": json.dumps({"data": {"id": 7, "htmlLink": "https://calendar.example.com/e?eid=1"}})})
+        self.assertEqual(
+            actions.proof_of("mcp__calendar__create_event", nested), "https://calendar.example.com/e?eid=1")
+        self.assertEqual(actions.proof_of("mcp__gmail__send_email", '{"message_id": "18c2"}'), "18c2")
+
+    def test_a_link_with_a_key_and_the_answer_of_a_reading_tool_are_not_kept(self):
+        signed = json.dumps({"url": "https://files.example.com/a.pdf?X-Signature=abc"})
+        self.assertIsNone(actions.proof_of("mcp__files__upload_file", signed))
+        self.assertIsNone(actions.proof_of("mcp__gmail__list_emails", '{"id": "18c2"}'))
+        self.assertIsNone(actions.proof_of("mcp__gmail__send_email", "sent"))
+
+
 class ReasonTest(unittest.TestCase):
     def test_a_refusal_keeps_its_words_and_a_bare_error_code_keeps_none(self):
         self.assertEqual(actions.reason_of("Only an owner\n changes this."), "Only an owner changes this.")

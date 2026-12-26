@@ -14,6 +14,9 @@ export const ACTION_SUMMARY_MAX = 200;
 /** The longest reason of a refused call the plugin sends and the server keeps. */
 export const ACTION_REASON_MAX = 300;
 
+/** The longest link or number of what a call made that the plugin sends and the server keeps. */
+export const ACTION_PROOF_MAX = 500;
+
 /** One tool call a Bot made, newest first in a list. */
 export const botActionSchema = z.object({
   id: z.string(),

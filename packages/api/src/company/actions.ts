@@ -6,6 +6,7 @@ import { and, desc, eq, gte, inArray, isNotNull, lt, ne, or } from "drizzle-orm"
 import { z } from "zod";
 
 import {
+  ACTION_PROOF_MAX,
   ACTION_REASON_MAX,
   ACTION_SUMMARY_MAX,
   actionOutcomeSchema,
@@ -65,6 +66,8 @@ export const actionArgs = z.object({
           })
           .nullable()
           .default(null),
+        /** The link or number a service gave for what the call made there. */
+        proof: z.string().min(1).max(ACTION_PROOF_MAX).nullish(),
       }),
     )
     .max(BATCH_MAX)
@@ -117,6 +120,7 @@ export async function recordActions(
       summary: action.summary,
       reason: action.outcome === "ok" ? null : action.reason || null,
       durationMs: action.duration_ms,
+      proof: action.outcome === "ok" ? (action.proof ?? null) : null,
       session: action.session,
       call: action.call,
       unattended: action.unattended,

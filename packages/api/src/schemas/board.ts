@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { botIdSchema } from "./bots.ts";
+import { claimSchema } from "./claims.ts";
 import { cardIdSchema, stuckSchema } from "./hub.ts";
 
 /** The board's columns, in Hermes's workflow order. */
@@ -238,6 +239,8 @@ export const cardViewSchema = boardCardSchema.extend({
   sends: z.number().int().nonnegative(),
   /** What its Bot reported when it finished. */
   result: z.string().nullable(),
+  /** What a finished card's result says was done; absent when it claims nothing. */
+  claims: z.array(claimSchema).optional(),
   files: z.array(cardFileSchema),
   comments: z.array(
     z.object({

@@ -2,6 +2,7 @@ import type { Access } from "../access/access";
 import { holdsBotChat, keepResultPrivate } from "../company/routine-results";
 import { askerId, forgetAuthority, recordAuthority, standingOf } from "../access/authority";
 import { ownDevice } from "../access/own-device";
+import { withClaims } from "../claims/show";
 import type { HookAction } from "../company/hook-actions";
 
 import { refusalOf, routineHooks, routines as hermesRoutines } from "@novogent/hermes";
@@ -843,10 +844,8 @@ export const routinesRouter = {
       );
       const others = await othersLooks(context.db, askerId(standingOf(context)));
       const hidden = others(botId, fields.routineId);
-      return withDecisions(
-        context.db,
-        await withPages(context, botId, hidden ? read.map(unread) : read),
-      );
+      const shown = await withPages(context, botId, hidden ? read.map(unread) : read);
+      return withDecisions(context.db, await withClaims(context.db, shown));
     }),
 
   /** How many messages the last run sent, or may have, when it failed; asked before it runs again. */
@@ -927,7 +926,7 @@ export const routinesRouter = {
           withPages(context, run.botId, [others(run.botId, run.routineId) ? unread(run) : run]),
         ),
       );
-      return withDecisions(context.db, pages.flat());
+      return withDecisions(context.db, await withClaims(context.db, pages.flat()));
     }),
 
   /** The ready-made routines Hermes offers this Bot, and the channels results can also go to. */

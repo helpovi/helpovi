@@ -9,6 +9,7 @@ import { heldVersionsSchema } from "./file-versions.ts";
 import { cardIdSchema } from "./hub.ts";
 import { learnedSchema } from "./learned.ts";
 import { lookoutNoteSchema } from "./lookout.ts";
+import { claimSchema } from "./claims.ts";
 import { memoryStandingSchema, missingPartSchema } from "./missing-parts.ts";
 import { thinkingSchema } from "./models.ts";
 import { scanEndSchema } from "./scan-requests.ts";
@@ -599,6 +600,8 @@ export const historyItemSchema = z.discriminatedUnion("kind", [
     backup: backupReplySchema.optional(),
     /** The Bot's own parts that did not answer while it wrote an `assistant` message. */
     without: z.array(missingPartSchema).optional(),
+    /** What an `assistant` message says was done; absent when it claims nothing. */
+    claims: z.array(claimSchema).optional(),
     /**
      * How the message was made, when not typed: spoken on a call, sent by a routine, a message
      * Hermes wrote for itself (helpers reporting back) that stands for no one's words, another

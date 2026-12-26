@@ -17,6 +17,7 @@ import { ResultPeek } from "./result-peek";
 import { RunClock } from "./run-clock";
 import { TurnView, type TurnContext } from "./turn";
 import { useChatWords } from "./words";
+import { ClaimsMark } from "@/components/claims-mark";
 
 type Result = Extract<TimelineEntry, { kind: "routine" }>;
 type Turn = Extract<TimelineEntry, { kind: "turn" }>;
@@ -135,6 +136,8 @@ export function RoutineResult({
       ) : line ? (
         <p className="text-subhead text-pretty break-words text-ink-2">{line}</p>
       ) : null}
+
+      <ClaimsMark claims={run?.claims} botName={ctx.botName} className="relative z-1" />
 
       {run?.groupMiss ? (
         <p className="text-footnote text-pretty text-ink-2">

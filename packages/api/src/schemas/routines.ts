@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { botIdSchema } from "./bots.ts";
+import { claimSchema } from "./claims.ts";
 import { cronFields, isMonthDay } from "./cron-line.ts";
 import { GROUP_ID_PATTERN } from "./group-id.ts";
 import { previewRefSchema } from "./file-ref.ts";
@@ -353,6 +354,8 @@ export const routineRunSchema = z.object({
    * draft, a review or a takeover request), oldest first.
    */
   decisions: z.array(runDecisionSchema).default([]),
+  /** What its output says was done; absent when it claims nothing. */
+  claims: z.array(claimSchema).optional(),
 });
 export type RoutineRun = z.infer<typeof routineRunSchema>;
 

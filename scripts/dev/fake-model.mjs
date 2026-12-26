@@ -57,6 +57,8 @@
 //              ("[[scenario: ask bora|Any news?]]") and repeats what the tool answered
 //   call       calls the tool after the scenario with the JSON after it ("[[scenario: call
 //              session_search|{"query":"news"}]]") and repeats what the tool answered
+//   claim      calls the tool after the sentence with the JSON after it, then says the sentence
+//              whatever the tool answered ("[[scenario: claim I sent it.|a2a_call|{"agent":"x"}]]")
 //   again      searches for the same file as many times as the number after the scenario
 //              ("[[scenario: again 7]]"), so Hermes refuses the repeats, then says it stopped
 //   edit       reads, then rewrites the file named after the scenario ("[[scenario: edit
@@ -851,6 +853,13 @@ function scenario(
       return [
         { tool: tool.trim(), args: JSON.parse(json.join("|") || "{}") },
         { text: `The tool says: ${results.at(-1) ?? "nothing"}` },
+      ];
+    }
+    case "claim": {
+      const [said = "", tool = "", ...json] = (arg ?? "").split("|");
+      return [
+        { tool: tool.trim(), args: JSON.parse(json.join("|") || "{}") },
+        { text: said.trim() },
       ];
     }
     case "ask": {

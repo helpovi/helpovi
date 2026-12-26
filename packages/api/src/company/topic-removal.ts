@@ -9,6 +9,7 @@ import { lookoutNote } from "@novogent/db/schema/lookout";
 import { botMail } from "@novogent/db/schema/mail";
 import { memoryTrace } from "@novogent/db/schema/memory-notes";
 import { chatPin } from "@novogent/db/schema/pins";
+import { workClaim } from "@novogent/db/schema/claims";
 import { replyWithout } from "@novogent/db/schema/reply-without";
 import { fileRestore } from "@novogent/db/schema/restores";
 import { chatDraft } from "@novogent/db/schema/drafts";
@@ -29,6 +30,7 @@ const besideChats = [
   fileRestore,
   backupReply,
   replyWithout,
+  workClaim,
   carryOn,
   chatWait,
   openQuestion,

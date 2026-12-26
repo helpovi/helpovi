@@ -2,6 +2,8 @@ import { runTeammateAction } from "./ability-dispatch";
 import { nativeCard, workerCardId } from "./company-board";
 import { checkNote, endCard, endCardArgs } from "./card-checks";
 import { returnNote } from "./card-returns";
+import { claimsDesk } from "../claims/desk";
+import { claimsNote } from "../claims/note";
 import { cardSendsNote, routineSendsNote, type SendWork } from "./earlier-sends";
 import { requireApart } from "./apart";
 import { splitBody } from "./done-when";
@@ -494,15 +496,18 @@ async function executeCall(
         },
         run: input.run,
       });
-    case "actions":
-      await recordActions(
-        server.db,
-        bot,
-        call.value,
-        undefined,
-        await noteSteps(server, bot, call.value),
-      );
+    case "actions": {
+      const cards = await noteSteps(server, bot, call.value);
+      await recordActions(server.db, bot, call.value, undefined, cards);
+      for (const { tool, outcome, card } of call.value.actions) {
+        const id = tool === "kanban_complete" && outcome === "ok" && card && cards.get(card);
+        if (id)
+          void claimsDesk(server)
+            .lookAtCard(id)
+            .catch(() => undefined);
+      }
       return {};
+    }
     case "approval":
       return { kept: await keepAnswerPatterns(server.db, bot, call.value) };
     case "reply": {
@@ -738,6 +743,7 @@ async function runTool(
         const { failed_at: failedAt } = call.args;
         return noted(
           line({ kind: "routine", routineId: run.id }),
+          claimsNote(options.db, { kind: "routine", botId: profile, id: run.id, session: own }),
           ...(failedAt ? [routineSendsNote(options.db, run.id, { failedAt, session: own })] : []),
         );
       }
@@ -749,6 +755,9 @@ async function runTool(
         line({ kind: "card", cardId: id, handling, checking }),
         changeNote(options.db, id),
         checkNote(options, id),
+        checking
+          ? Promise.resolve("")
+          : claimsNote(options.db, { kind: "card", botId: profile, id, session: own }),
         returnNote(options.db, { id, detail }),
         cardSendsNote(options.db, { id, detail }, own),
       );

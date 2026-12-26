@@ -62,6 +62,7 @@ import { useId, useState, type FormEvent, type ReactNode } from "react";
 
 import { CardTalks, useCardTalks } from "@/components/activity/between-bots";
 import { BotFace } from "@/components/bot-face";
+import { ClaimsMark } from "@/components/claims-mark";
 import { useBotOptions } from "@/components/bot-options";
 import { Sheet } from "@/components/bot-page/sheet";
 import { AnswerWords } from "@/components/chat/answer-words";
@@ -879,6 +880,20 @@ function CardBody({ card, bots, place }: { card: CardView; bots: Bot[]; place: P
           place={place}
         >
           <Tile>{card.result ?? card.summary}</Tile>
+          <ClaimsMark
+            claims={card.claims}
+            botName={
+              (bots.find((each) => each.id === card.maker) ?? bot)?.name ?? t("work.plan.someone")
+            }
+          />
+          {card.status === "done" && !card.check ? (
+            <p
+              data-nobody-checked
+              className="mt-2 text-footnote text-pretty text-ink-2 compact:text-subhead"
+            >
+              {t("claims.nobodyChecked")}
+            </p>
+          ) : null}
         </Block>
       ) : null}
       {card.check && (verdicts.length > 0 || unchecked) ? (

@@ -20,6 +20,7 @@ import { ReplyFiles } from "./reply-files";
 import { ChangeRestore } from "./restore";
 import { ReplyTo } from "./teammate";
 import { WithoutLines } from "./without-line";
+import { ClaimsMark } from "@/components/claims-mark";
 import { WorkLine } from "./work-line";
 
 type Turn = Extract<TimelineEntry, { kind: "turn" }>;
@@ -42,6 +43,8 @@ export interface TurnContext {
   onModel?: () => void;
   /** More actions under a finished reply (Read aloud), given the reply's id and words. */
   replyActions?: (reply: { id: string; text: string }) => ReactNode;
+  /** Has the Bot look whether what it said was done was; absent where the reader may not write. */
+  onCheck?: (words: string[]) => void;
   /** The line over the message box says that the Bot's memory is silent. */
   memorySaid?: boolean;
 }
@@ -217,6 +220,9 @@ export const TurnView = memo(function TurnView({
           onModel={ctx.onModel}
         />
       ) : null}
+      {turn.live ? null : (
+        <ClaimsMark claims={turn.claims} botName={ctx.botName} onCheck={ctx.onCheck} />
+      )}
       {turn.live ? null : <MemoryLines replyId={turn.id} botName={ctx.botName} />}
       {!turn.live && lastText?.kind === "text" ? (
         <ReplyActions

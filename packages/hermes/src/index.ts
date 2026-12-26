@@ -146,6 +146,7 @@ export * as plugins from "./plugins";
 export { changesFromMetadata, readInlineDiff, type FileChange, type FileChanges } from "./changes";
 export * as memory from "./memory";
 export * as appModel from "./app-model";
+export * as claimCheck from "./claim-check";
 export * as sentMail from "./sent-mail";
 export * as meetings from "./meetings";
 export * as memoryModel from "./memory-model";

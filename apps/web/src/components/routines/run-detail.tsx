@@ -14,6 +14,7 @@ import { ChevronRight, Play, Square, TriangleAlert } from "lucide-react";
 
 import { Markdown } from "@/components/chat/markdown";
 import { useChatWords } from "@/components/chat/words";
+import { ClaimsMark } from "@/components/claims-mark";
 import { RunCost } from "@/components/company/work-cost";
 import { SaveAs } from "@/components/files/save-as";
 
@@ -150,9 +151,12 @@ export function RunDetail({
           {output ? <SaveAs look="icon" size="sm" source={{ name, text: output }} /> : null}
         </div>
         {output ? (
-          <div className="text-subhead break-words">
-            <Markdown text={output} at={when} />
-          </div>
+          <>
+            <div className="text-subhead break-words">
+              <Markdown text={output} at={when} />
+            </div>
+            <ClaimsMark claims={run?.claims} botName={botName} />
+          </>
         ) : run?.outcome === "quiet" ? (
           <p className="text-subhead text-ink-2">{t("routines.runs.quietLine")}</p>
         ) : run ? (
