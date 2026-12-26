@@ -17,7 +17,12 @@ import { fileURLToPath } from "node:url";
 import { createClient } from "@libsql/client";
 
 import { createDb } from "./index.ts";
-import { applyMigrations, startMigrations, trialMigrations } from "./migrate.ts";
+import {
+  applyMigrations,
+  requireCompatibleStore,
+  startMigrations,
+  trialMigrations,
+} from "./migrate.ts";
 import { savedCopies } from "./saved-copies.ts";
 
 const committed = join(dirname(fileURLToPath(import.meta.url)), "migrations");
@@ -192,6 +197,32 @@ test("trial and startup refuse a populated pre-binding store before changing it"
     kept.rows.map((row) => row.id),
     ["bot:ada"],
   );
+});
+
+test("a database of every earlier version opens, and its unbound records are still found", async (t) => {
+  const folder = mkdtempSync(join(tmpdir(), "novogent-earlier-"));
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  const db = createDb({ DATABASE_URL: `file:${join(folder, "novogent.db")}` });
+  t.after(() => db.$client.close());
+  const shipped = join(folder, "migrations");
+  mkdirSync(shipped);
+  let bound = 0;
+  for (const name of readdirSync(committed)
+    .filter((entry) => !entry.includes("."))
+    .sort()) {
+    // Opens the database as the version before `name` left it, then takes that one step.
+    cpSync(join(committed, name), join(shipped, name), { recursive: true });
+    await applyMigrations(db, shipped);
+    const { rows } = await db.$client.execute(
+      "SELECT 1 FROM sqlite_master WHERE name = 'bot_binding'",
+    );
+    if (rows.length === 0) continue;
+    bound += 1;
+    await db.$client.execute("INSERT INTO org_member (id) VALUES ('bot:ada')");
+    await assert.rejects(requireCompatibleStore(db.$client), /unbound Bot references/, name);
+    await db.$client.execute("DELETE FROM org_member");
+  }
+  assert.ok(bound > 1);
 });
 
 test("trial and startup refuse unbound records even with the current schema", async (t) => {

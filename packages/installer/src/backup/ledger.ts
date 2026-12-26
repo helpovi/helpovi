@@ -1,7 +1,7 @@
 import { lstatSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 
-import { UNBOUND_BOT } from "@novogent/db/binding-schema";
+import { unboundBot } from "@novogent/db/binding-schema";
 import { installIdSchema, PROFILE_NAME } from "@novogent/hermes";
 import { z } from "zod";
 
@@ -42,7 +42,7 @@ function checkSnapshot(db: DatabaseSync) {
     db.prepare("PRAGMA foreign_key_check").get()
   )
     throw new Error("The backup database failed its integrity checks");
-  if (db.prepare(UNBOUND_BOT).get()) throw new Error("The backup contains unbound Bot references");
+  if (db.prepare(unboundBot()).get()) throw new Error("The backup contains unbound Bot references");
   // Resolve the columns needed to invalidate grants before any restore can start.
   db.prepare(`
     SELECT user.superadmin, user.closed_at, person_permission.can_make_bots, account.user_id, passkey.user_id, session.user_id,

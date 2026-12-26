@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
 import { createDb } from "@novogent/db";
-import { UNBOUND_BOT } from "@novogent/db/binding-schema";
+import { unboundBot } from "@novogent/db/binding-schema";
 import { botBinding, hermesDirectory, hermesInstallation } from "@novogent/db/schema/installations";
 import { orgMember } from "@novogent/db/schema/organization";
 import { createTestDatabase } from "@novogent/db/testing";
@@ -206,7 +206,7 @@ test("offline, foreign and revoked homes never take ownership of an old link", a
   assert.ok(replacement);
   assert.notEqual(replacement.botId, bot.botId);
   assert.equal((await db.select().from(orgMember))[0]?.id, `bot:${bot.botId}`);
-  assert.equal(await db.get(UNBOUND_BOT), undefined);
+  assert.equal(await db.get(unboundBot()), undefined);
   await assert.rejects(directory.run(bot.botId, unexpected, readTarget), reason("removed"));
   await db
     .update(hermesInstallation)

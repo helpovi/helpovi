@@ -6,7 +6,7 @@ import { drizzle } from "drizzle-orm/libsql";
 import { migrate } from "drizzle-orm/libsql/migrator";
 import { readMigrationFiles } from "drizzle-orm/migrator";
 
-import { UNBOUND_BOT } from "./binding-schema";
+import { STORE_COLUMNS, unboundBot } from "./binding-schema";
 import type { Database } from "./index";
 import { COPY_MARK, newCopyOf, savedCopies } from "./saved-copies";
 import { StartRefused } from "./start-refused";
@@ -42,7 +42,9 @@ export async function requireCompatibleStore(client: Client): Promise<void> {
   const bindings = tables.has("bot_binding");
   if (installations !== bindings) throw new Error("Incomplete Hermes installation registry");
   if (installations) {
-    if ((await client.execute(UNBOUND_BOT)).rows.length)
+    const columns = await client.execute(STORE_COLUMNS);
+    const present = new Set(columns.rows.map(({ name }) => String(name)));
+    if ((await client.execute(unboundBot(present))).rows.length)
       throw new Error(
         "This database contains unbound Bot references. Keep it with its original version and start with an empty database.",
       );

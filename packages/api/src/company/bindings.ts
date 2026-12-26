@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import type { Database } from "@novogent/db";
 import { grantSoleOwner } from "@novogent/auth/bot-access";
-import { newBotId, UNBOUND_BOT } from "@novogent/db/binding-schema";
+import { newBotId, unboundBot } from "@novogent/db/binding-schema";
 import {
   botBinding,
   hermesDirectory,
@@ -65,7 +65,7 @@ async function installation(tx: Tx, target: Destination, identity: string): Prom
   }
   if (target.kind === "enroll" && !primary) throw new BindingError("unknown");
   if (active.some((row) => row.identity === identity)) throw new BindingError("duplicate");
-  if (target.kind === "primary" && (await tx.get(UNBOUND_BOT))) throw new BindingError("unbound");
+  if (target.kind === "primary" && (await tx.get(unboundBot()))) throw new BindingError("unbound");
   const [created] = await tx
     .insert(hermesInstallation)
     .values({
