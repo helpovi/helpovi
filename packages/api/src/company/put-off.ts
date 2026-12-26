@@ -6,6 +6,8 @@ import { PUT_OFF_MAX_MS, REMOVED_UNTIL, type PutOff } from "../schemas/put-off";
 
 /** A card a Bot raised, as `put_off` names it; `CardDesk` alone reads and writes these. */
 export const RAISED = "raised:";
+/** A Bot whose browser is open to people. Owners are told once for as long as it lasts. */
+const BROWSER = "browser:";
 /** Records are let go once they can no longer say anything about an open item. */
 const KEPT_MS = 100 * 86_400_000;
 /** What was removed has no time to pass, so its age decides. */
@@ -34,6 +36,7 @@ export async function dropOldPutOffs(
           and(
             eq(putOff.until, new Date(REMOVED_UNTIL)),
             lt(putOff.since, new Date(now - REMOVED_KEPT_MS)),
+            not(like(putOff.item, `${BROWSER}%`)),
           ),
         ),
       ),

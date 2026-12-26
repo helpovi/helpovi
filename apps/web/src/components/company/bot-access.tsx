@@ -21,6 +21,7 @@ import { useId, useState, type ReactNode } from "react";
 
 import { Sheet } from "@/components/bot-page/sheet";
 import { MemberMark, type ChartView } from "@/components/company/organization";
+import { OpenBrowserNotice, OpenBrowsersOf } from "@/components/computer/open-browser";
 import { Section } from "@/components/page";
 import { ButtonRow, ListGroup, Row } from "@/components/settings/list";
 import { ListSkeleton, LoadError, Notice } from "@/components/states";
@@ -311,12 +312,16 @@ export function AccessSheet({
           />
         ) : member.kind === "person" ? (
           bots.length > 0 ? (
-            pairs(bots, access.data)
+            <>
+              <OpenBrowsersOf state={access.data} person={member} bots={bots} />
+              {pairs(bots, access.data)}
+            </>
           ) : (
             <Notice>{t("company.access.noBots")}</Notice>
           )
         ) : (
           <>
+            <OpenBrowserNotice botId={member.ref} name={member.name} access={false} />
             {pairs(people, access.data)}
             <ReachCard state={access.data} bot={member} />
             {bots.length > 0 ? (

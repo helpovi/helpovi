@@ -1,7 +1,7 @@
 import type { OrgMember } from "@novogent/api/schemas/organization";
 import { CHART_SUBJECTS, useCrew, useOrganization } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { Sheet } from "@/components/bot-page/sheet";
@@ -24,6 +24,10 @@ import { ListSkeleton, LoadError, Notice } from "@/components/states";
 import { authClient } from "@/lib/auth-client";
 
 export const Route = createFileRoute("/_auth/company/organization")({
+  // `bot` opens who uses that Bot, for an owner.
+  validateSearch: (search: Record<string, unknown>): { bot?: string } => ({
+    bot: typeof search.bot === "string" && search.bot ? search.bot : undefined,
+  }),
   component: OrganizationScreen,
 });
 
@@ -36,6 +40,8 @@ export const Route = createFileRoute("/_auth/company/organization")({
  */
 function OrganizationScreen() {
   const { t } = useTranslation();
+  const { bot: named } = Route.useSearch();
+  const navigate = useNavigate({ from: Route.fullPath });
   const wide = useWide();
   const twoPanes = useTwoPanes() && wide;
   const crew = useCrew();
@@ -58,6 +64,11 @@ function OrganizationScreen() {
   const floating = twoPanes;
   const current = view?.chart.members.find((member) => member.key === picked);
   const counts = view ? crew(view.chart.members) : null;
+  const shown =
+    granting ??
+    (view?.chart.canEdit
+      ? view.chart.members.find((member) => member.kind === "bot" && member.ref === named)
+      : undefined);
 
   const pick = (member: OrgMember) => {
     setPicked(member.key);
@@ -183,14 +194,16 @@ function OrganizationScreen() {
               {detail(current, true)}
             </Sheet>
           ) : null}
-          {granting ? (
+          {shown ? (
             <AccessSheet
               open
               onOpenChange={(open) => {
-                if (!open) setGranting(null);
+                if (open) return;
+                setGranting(null);
+                if (named) void navigate({ search: {}, replace: true });
               }}
               view={view}
-              member={granting}
+              member={shown}
             />
           ) : null}
           {editing ? (

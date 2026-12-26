@@ -30,6 +30,7 @@ export function useForYouUnread(): ReturnType<typeof useUnread> {
   const { orpc } = useApi();
   return useUnread([
     orpc.repairs.list.key(),
+    orpc.repairs.openBrowsers.key(),
     orpc.budget.limits.key(),
     orpc.budget.pleas.key(),
     orpc.budget.missed.key(),

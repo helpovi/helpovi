@@ -15,12 +15,12 @@ const NEAR_MS = 86_400_000;
 
 /**
  * A key of For you's list, or of a card over it: a repair, a reached limit, a stopped Bot people ask
- * about. A card a Bot raised is postponed through `cards.postpone` instead.
+ * about, a Bot whose browser runs code on the server. A card a Bot raised is postponed through `cards.postpone` instead.
  */
 export const putOffItemSchema = z
   .string()
   .max(700)
-  .regex(/^(decision|ask|card|request|repair|limit|plea):.+$/);
+  .regex(/^(decision|ask|card|request|repair|limit|plea|browser):.+$/);
 
 export const setPutOffSchema = z.object({
   item: putOffItemSchema,

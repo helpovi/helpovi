@@ -24,6 +24,7 @@ import { followOverdue } from "./overdue";
 import { followPlans } from "./work-plans";
 import { followTrash } from "./trash";
 import { followQuietTopics } from "./quiet-topics";
+import { openBrowserDesk } from "./open-browsers";
 import { organizationDesk, type OrganizationFile } from "./organization";
 import { checkSendsFile, heldSendsFile, readPolicy, renderConduct, renderPolicy } from "./policy";
 import { rewordReviews } from "./review-prompts";
@@ -108,7 +109,7 @@ export interface CompanyLayer {
  * topics nobody wrote in for 30 days, which go to the archive;
  * the look at every routine's newest run, which gives what went wrong to the Bot that answers for it;
  * the look at the data the company relies on, whose keeper gets what is out of date or new, and at
- * goals and cards that went quiet;
+ * goals and cards that went quiet, and at Bots in a container whose browser runs code on the server;
  * the card desk, which shows postponed cards again when their time comes; the reminder desk, which
  * tells each person of the messages they asked to be reminded of; the colleague desk, which reminds
  * whoever still owes a colleague an answer and tells the author when all are in; the wait desk, which goes on with
@@ -178,6 +179,7 @@ export function startCompany(
       const lookAtRoutines = followRoutineReports(options, options.log);
       const postToGroups = followGroupPosts(options, options.log);
       const waiting = repairDesk(options);
+      const openBrowsers = openBrowserDesk(options);
       const lookAtData = followData(options, options.log);
       const lookForOverdue = followOverdue(options, options.log);
       const lookForFinished = followFinished(options, options.log);
@@ -307,6 +309,10 @@ export function startCompany(
           // It wakes one Bot after another, so nothing below waits for it.
           void lookAtTopics().catch((error: unknown) => {
             options.log(`company: quiet topics were not looked at (${String(error)})`);
+          });
+          // It asks each Bot's Hermes, which may be slow to answer, so nothing below waits for it.
+          void openBrowsers.look().catch((error: unknown) => {
+            options.log(`company: Bots' browsers were not looked at (${String(error)})`);
           });
           await waiting.look().catch((error: unknown) => {
             options.log(`company: what waits was not looked at (${String(error)})`);

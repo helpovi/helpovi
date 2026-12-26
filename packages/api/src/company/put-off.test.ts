@@ -44,6 +44,20 @@ test("one person's put-off leaves everybody else's list alone, and a time out of
   assert.deepEqual(await desk.list("user-1"), [gone], "removed for good keeps its record");
 });
 
+test("a Bot's open browser that was removed stays away for as long as it lasts", async (t) => {
+  const store = createTestDatabase();
+  t.after(() => store.close());
+  await store.db.insert(user).values({ id: "user-1", name: "Deniz", email: "deniz@example.test" });
+  let at = Date.UTC(2026, 0, 2);
+  const desk = new PutOffDesk(store.db, () => at);
+  const items = ["browser:bot-1", "repair:r1"].map((item) => putOffItemSchema.parse(item));
+  for (const item of items) await desk.set("user-1", { item, until: REMOVED_UNTIL, mark: "1" });
+  at += 500 * DAY;
+  await desk.set("user-1", { item: "decision:d1", until: at + HOUR, mark: "" });
+  const left = (await desk.list("user-1")).map(({ item }) => item);
+  assert.deepEqual(left.toSorted(), ["browser:bot-1", "decision:d1"]);
+});
+
 test("an item is back at its time, a day before its deadline, or once it asks something new", () => {
   const since = 0;
   const off = { item: "card:t-1", until: 5 * DAY, mark: "question:1", since };

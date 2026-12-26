@@ -7,6 +7,7 @@ import { runComputerAction } from "../company/ability-dispatch";
 import { screenOwner, type ComputerAction, type ComputerResult } from "../company/computer-actions";
 import { BindingError } from "../company/bindings";
 import { decisionDesk, waitingTakeover } from "../company/decisions";
+import { openBrowserDesk } from "../company/open-browsers";
 import { requireOwnPlace } from "../company/work-place";
 import type { Context, Person } from "../context";
 import {
@@ -320,6 +321,7 @@ export const computerRouter = {
           });
       }
       if (result.op !== "move") throw new BindingError("mismatch");
+      openBrowserDesk(context).again();
       return result.places;
     }),
 

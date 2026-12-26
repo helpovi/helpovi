@@ -2,6 +2,7 @@ import type { DecisionView } from "@novogent/api/schemas/company";
 import type { BlockedCard } from "@novogent/api/schemas/hub";
 import {
   limitStanding,
+  openBrowserStanding,
   pleaStanding,
   repairStanding,
   type Away,
@@ -69,6 +70,7 @@ import { AskLink } from "@/components/colleagues/ask-link";
 
 import { BringBack, ItemLater, PutOffList } from "./put-off";
 import { MailNotices } from "./mail-notices";
+import { OpenBrowsers, OpenBrowserTitle } from "./open-browsers";
 import { DueReminders, RemindersAhead } from "./reminders";
 import { LimitTitle, ReachedLimits } from "./reached-limits";
 import { Repairs, RepairTitle } from "./repairs";
@@ -96,7 +98,7 @@ type Opened = Waits | { type: "decision"; key: string; id: string; view?: Decisi
  * of the person, the messages they asked to be reminded of, those that could not go at their time
  * and mail in their name that started nothing; reminders still to come fold under it.
  * Later puts an open item off for this person alone and Remove takes it off their list, as it does a
- * repair, a reached limit or a stopped Bot over the list; both fold under the list.
+ * repair, a reached limit, a stopped Bot or an open browser over the list; both fold under the list.
  * What Novogent proposes and nobody waits on (sending without asking, a routine) stands under it,
  * after what people let their colleagues know, which an owner can take back.
  * A warning follows while the company's spending nears its budget; when nothing waits, neither in
@@ -117,6 +119,7 @@ export function ForYouScreen({ open }: { open?: string }) {
     repairs,
     limits,
     pleas,
+    browsers,
     missed,
     repeats,
     suggestions,
@@ -215,6 +218,7 @@ export function ForYouScreen({ open }: { open?: string }) {
         <Repairs repairs={repairs} />
         <WorkPleas pleas={pleas} />
         <ReachedLimits limits={limits} />
+        <OpenBrowsers browsers={browsers} />
         <MissedWork missed={missed} />
         <Repeats repeats={repeats} />
         <AskedOfMe requests={asked} />
@@ -318,6 +322,9 @@ function PutOffItems({
         ),
         ...removed.limits.map(({ item, until }) =>
           card(limitStanding(item), until, <LimitTitle limit={item} />),
+        ),
+        ...removed.browsers.map(({ item, until }) =>
+          card(openBrowserStanding(item), until, <OpenBrowserTitle open={item} />),
         ),
       ]}
     >

@@ -20,7 +20,8 @@ import { expect, test } from "../../src/test.ts";
 // model. The owner sees what stops before Bots are held to their own computer; then a cloud browser
 // that a key alone chooses, a saved SSH machine and a place over SSH are each refused in a chat, a
 // move there is refused by the server, and an invited member reads the choice and cannot change it.
-// Undoing the change turns the rule off. The choice between saves at once and leaves the other
+// Before it, For you, the Bot's access sheet and its Computer page say that people reach the server
+// through the browser of the Bot over SSH. Undoing the change turns the rule off. The choice between saves at once and leaves the other
 // places open. The keys and addresses are made up. Elements are found by id and data attributes,
 // never by translated text.
 
@@ -113,6 +114,40 @@ test.afterAll(async ({ stack, owner }) => {
   await rpc(stack, "company/setWorkPlace", { value: "people" }, cookies, 120_000);
   for (const botId of Object.values(ids).filter(Boolean))
     await rpc(stack, "botAdmin/delete", { botId }, cookies, 300_000).catch(() => undefined);
+});
+
+test("an owner is told that people reach the server through a Bot whose commands run elsewhere", async ({
+  page,
+  capture,
+}) => {
+  const told = (each: Page, botId: string) => each.locator(`[data-open-browser="${botId}"]`);
+  await page.goto("/waiting");
+  const card = page.locator("#for-you-browsers").locator(told(page, ids.remote));
+  await expect(card).toContainText(PERSON, { timeout: 120_000 });
+  await expect(told(page, ids.cloud), "its commands run on the server anyway").toHaveCount(0);
+  await capture("for-you-open-browser", async (each) => {
+    await each.goto("/waiting");
+    await expect(told(each, ids.remote)).toBeVisible({ timeout: 60_000 });
+  });
+
+  await card.locator('[data-action="who-uses-it"]').press("Enter");
+  await expect(page).toHaveURL(/\/company\/organization\?bot=/);
+  const sheet = page.locator("[data-access-sheet]");
+  await expect(sheet.locator(told(page, ids.remote))).toBeVisible({ timeout: 60_000 });
+  await page.keyboard.press("Escape");
+  await expect(sheet).toHaveCount(0);
+  await expect(page).toHaveURL(/\/company\/organization$/);
+
+  await page.goto(`/bots/${ids.remote}/computer`);
+  await expect(page.locator("#command-places").locator(told(page, ids.remote))).toBeVisible({
+    timeout: 60_000,
+  });
+
+  await page.goto("/waiting");
+  await card.locator('[data-action="remove-item"]').click({ timeout: 60_000 });
+  await expect(card).toHaveCount(0);
+  await page.goto(`/bots/${ids.remote}/computer`);
+  await expect(told(page, ids.remote), "the page still says it").toBeVisible({ timeout: 60_000 });
 });
 
 test("the owner sees what stops, turns the rule on, and a member cannot change it", async ({

@@ -5,6 +5,7 @@ import { ownDevice } from "../access/own-device";
 import { runPluginAction, runToolAction } from "../company/ability-dispatch";
 import { BindingError } from "../company/bindings";
 import { callerPlaceAway } from "../company/command-place";
+import { openBrowserDesk } from "../company/open-browsers";
 import { keyValue } from "../company/password-actions";
 import { namesAddress } from "../company/saved-address";
 import { catalogQuery, installAction, installState, toolToggle } from "../company/tool-actions";
@@ -150,6 +151,7 @@ export const abilityToolsRouter = {
         signal,
       );
       if (reply.op !== "setUpTool") throw new BindingError("mismatch");
+      openBrowserDesk(context).again();
       const outcome = reply.outcome;
       switch (outcome.status) {
         case "done":
@@ -201,6 +203,7 @@ export const abilityToolsRouter = {
         signal,
       );
       if (reply.op !== "setTool") throw new BindingError("mismatch");
+      openBrowserDesk(context).again();
       return reply.result;
     }),
 

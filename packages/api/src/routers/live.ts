@@ -16,6 +16,7 @@ import { putOffDesk } from "../company/put-off";
 import { reminderDesk } from "../company/reminders";
 import { waitDesk } from "../waits/start";
 import { reportDesk } from "../company/reports";
+import { openBrowserDesk } from "../company/open-browsers";
 import { offerDesk } from "../company/routine-offers";
 import { seenDesk } from "../company/seen";
 import { viewDesk } from "../company/views";
@@ -80,6 +81,7 @@ function followCompany(context: Context, emit: Emit): () => void {
     followShares(db, () => emit({ type: "company", topic: "shares" })),
     repeatDesk(db).subscribe(() => emit({ type: "company", topic: "repeats" })),
     repairDesk(context).subscribe(() => emit({ type: "company", topic: "repairs" })),
+    openBrowserDesk(context).subscribe(() => emit({ type: "company", topic: "repairs" })),
     followAccess(db, () => emit({ type: "company", topic: "access" })),
   ];
   return () => {

@@ -199,6 +199,14 @@ export const computer: Catalog["computer"] = {
     refused: "Hermes kabul etmedi: {{reason}}",
     failed: "{{name}} Bot’unun komutları nerede çalıştırdığı değiştirilemedi. Tekrar dene.",
   },
+  openBrowser: {
+    title: "{{name}} üzerinden sunucuya ulaşılabilir",
+    text: "{{name}} Bot’unun komutları sunucudan ayrı bir yerde çalışır, tarayıcısında çalıştırdığı kod ise sunucunun kendisinde. Bu yüzden {{people}}, {{name}} üzerinden sunucunun okuyabildiklerini okuyabilir: öteki Bot’ların sohbetlerini ve anahtarlarını, Novogent’in verilerini. Bunu istemiyorsan kimlerin kullandığını değiştir ya da tarayıcısını kapat.",
+    person:
+      "Bu Bot’ların tarayıcısında çalışan kod sunucunun kendisinde çalışır: {{bots}}. Bu yüzden {{person}}, onlar üzerinden sunucunun okuyabildiklerini okuyabilir: öteki Bot’ların sohbetlerini ve anahtarlarını, Novogent’in verilerini. Bunu istemiyorsan {{person}} için verdiğin hakları değiştir ya da bu Bot’ların tarayıcısını kapat.",
+    access: "Kullananları değiştir",
+    tools: "Araçlarını aç",
+  },
   details: {
     title: "Ayrıntılar",
     size: "Ekran boyutu",

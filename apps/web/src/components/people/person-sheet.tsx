@@ -18,6 +18,7 @@ import { useState } from "react";
 import { Sheet } from "@/components/bot-page/sheet";
 import { PairCard } from "@/components/company/bot-access";
 import { MemberMark } from "@/components/company/organization";
+import { OpenBrowsersOf } from "@/components/computer/open-browser";
 import { ListGroup, NoteRow, Row } from "@/components/settings/list";
 import { useShell } from "@/components/shell/shell-context";
 import { ListSkeleton, LoadError } from "@/components/states";
@@ -143,7 +144,10 @@ function PersonBots({ person, members }: { person: CompanyPerson; members: reado
           onRetry={() => void access.refetch()}
         />
       ) : (
-        <Bots state={access.data} member={member} bots={bots} />
+        <>
+          <OpenBrowsersOf state={access.data} person={member} bots={bots} />
+          <Bots state={access.data} member={member} bots={bots} />
+        </>
       )}
     </div>
   );

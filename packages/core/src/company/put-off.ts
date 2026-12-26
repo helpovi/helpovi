@@ -4,7 +4,7 @@ import type { BlockedCard } from "@novogent/api/schemas/hub";
 import type { AccessRequest } from "@novogent/api/schemas/messaging";
 import type { WorkPlea } from "@novogent/api/schemas/pleas";
 import { awayUntil, type PutOff } from "@novogent/api/schemas/put-off";
-import type { Repair } from "@novogent/api/schemas/repairs";
+import type { OpenBrowser, Repair } from "@novogent/api/schemas/repairs";
 
 import { waitingCards, type RosterRow } from "../roster.ts";
 
@@ -69,6 +69,16 @@ export const repairStanding = ({
 export const pleaStanding = ({ botId, since, people }: WorkPlea): Standing => ({
   key: `plea:${botId ?? "company"}`,
   mark: `${since}:${people.length}`,
+  deadline: null,
+});
+
+/** Once it ended and began again, it is a new card. */
+export const openBrowserStanding = ({
+  botId,
+  since,
+}: Pick<OpenBrowser, "botId" | "since">): Standing => ({
+  key: `browser:${botId}`,
+  mark: String(since),
   deadline: null,
 });
 

@@ -4,6 +4,7 @@ import { test } from "node:test";
 import {
   cardStanding,
   decisionStanding,
+  openBrowserStanding,
   putOffsOf,
   repairStanding,
   splitPutOff,
@@ -27,6 +28,16 @@ test("what was put off leaves the list until its time or until it asks something
   assert.deepEqual(ids(cards), [["t-2"], ["t-1"]]);
   assert.deepEqual(ids(cards, NOW + HOUR), [["t-1", "t-2"], []]);
   assert.deepEqual(ids([{ ...cards[0]!, since: 9 }]), [["t-1"], []]);
+});
+
+test("an open browser taken off the list is back only once it began anew", () => {
+  const open = { botId: "bot-1", since: 5 };
+  const { key: item, mark } = openBrowserStanding(open);
+  const off = putOffsOf([{ item, until: 8.64e15, mark, since: NOW }]);
+  const here = (each: typeof open) =>
+    splitPutOff([each], openBrowserStanding, off, NOW).here.length;
+  assert.equal(here(open), 0);
+  assert.equal(here({ ...open, since: 9 }), 1);
 });
 
 test("a repair taken off the list is back once it works again", () => {

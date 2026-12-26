@@ -1,7 +1,13 @@
 import { z } from "zod";
 
+import { openBrowserDesk } from "../company/open-browsers";
 import { superadminProcedure } from "../index";
-import { repairCheckSchema, repairIdSchema, repairSchema } from "../schemas/repairs";
+import {
+  openBrowserSchema,
+  repairCheckSchema,
+  repairIdSchema,
+  repairSchema,
+} from "../schemas/repairs";
 import { repairDesk } from "../waiting/start";
 
 // What only a person can put right before Bots work on: an AI account without credit, a refused key,
@@ -40,4 +46,12 @@ export const repairsRouter = {
     .handler(async ({ context, input: { id } }) => ({
       dismissed: await repairDesk(context).dismiss(id),
     })),
+
+  /**
+   * The Bots whose browser runs code on the server although their commands run elsewhere, while
+   * people who are no owners may write to them or give them work.
+   */
+  openBrowsers: superadminProcedure
+    .output(z.array(openBrowserSchema))
+    .handler(({ context }) => openBrowserDesk(context).list()),
 };

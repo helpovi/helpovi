@@ -718,6 +718,8 @@ export const ACTION_LINES: {
       checkAgain:
         "Ask an account or a connection again whether it works; what waited for it then goes on.",
       dismiss: "Take away the offer to run what failed over something that works again.",
+      openBrowsers:
+        "List the Bots in a container whose browser runs code on the server while people who are no owners use them.",
     },
   },
   lookout: {

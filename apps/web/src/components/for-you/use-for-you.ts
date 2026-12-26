@@ -1,4 +1,4 @@
-import { limitStanding, pleaStanding, repairStanding } from "@novogent/core";
+import { limitStanding, openBrowserStanding, pleaStanding, repairStanding } from "@novogent/core";
 import {
   useAskedOfMe,
   useForYouUnread,
@@ -6,6 +6,7 @@ import {
   useMailNotices,
   useMissedRoutines,
   useNewShares,
+  useOpenBrowsers,
   usePutOffs,
   useReachedLimits,
   useReminders,
@@ -33,6 +34,7 @@ function useWithOwn<T extends { count: number }>(waiting: T) {
   const open = repairs.filter((repair) => !repair.fixed).length;
   const { here: limits, away: limitsAway } = split(useReachedLimits(), limitStanding);
   const { here: pleas, away: pleasAway } = split(useWorkPleas(), pleaStanding);
+  const { here: browsers, away: browsersAway } = split(useOpenBrowsers(), openBrowserStanding);
   const missed = useMissedRoutines();
   const repeats = useRepeats();
   const { suggestions } = useSendTrust();
@@ -46,6 +48,7 @@ function useWithOwn<T extends { count: number }>(waiting: T) {
     open +
     limits.length +
     pleas.length +
+    browsers.length +
     missed.length +
     repeats.length +
     suggestions.length +
@@ -67,6 +70,7 @@ function useWithOwn<T extends { count: number }>(waiting: T) {
     reread,
     limits,
     pleas,
+    browsers,
     missed,
     repeats,
     suggestions,
@@ -76,7 +80,12 @@ function useWithOwn<T extends { count: number }>(waiting: T) {
     unsent,
     mail,
     asked,
-    removed: { repairs: repairsAway, limits: limitsAway, pleas: pleasAway },
+    removed: {
+      repairs: repairsAway,
+      limits: limitsAway,
+      pleas: pleasAway,
+      browsers: browsersAway,
+    },
     count: waiting.count + own,
   };
 }

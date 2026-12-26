@@ -70,6 +70,17 @@ export const repairSchema = z.object({
 });
 export type Repair = z.infer<typeof repairSchema>;
 
+/**
+ * A Bot whose commands run apart from the server while code its browser runs does not, which people
+ * who are no owners may write to or give work, by name. Nothing is wrong or waits: owners are told.
+ */
+export const openBrowserSchema = z.object({
+  botId: botIdSchema,
+  since: z.number(),
+  people: z.array(z.string()).min(1),
+});
+export type OpenBrowser = z.infer<typeof openBrowserSchema>;
+
 /** What a check found. `unknown`: nothing answered, so it stays as it is. */
 export const repairCheckSchema = z.object({ state: z.enum(["works", "refused", "unknown"]) });
 export type RepairCheck = z.infer<typeof repairCheckSchema>["state"];

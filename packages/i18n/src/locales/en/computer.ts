@@ -195,6 +195,15 @@ export const computer = {
     refused: "Hermes refused it: {{reason}}",
     failed: "Couldn’t change where {{name}} runs commands. Try again.",
   },
+  /** A Bot whose commands run elsewhere while its browser runs code on the server. */
+  openBrowser: {
+    title: "People can reach the server through {{name}}",
+    text: "{{name}}’s commands run apart from the server, but code in its browser runs on the server itself. Through {{name}}, {{people}} could read what the server can read: other Bots’ chats and keys, and Novogent’s data. If you don’t want that, change who uses it or turn its browser off.",
+    person:
+      "Code in the browser of these Bots runs on the server itself: {{bots}}. Through them, {{person}} could read what the server can read: other Bots’ chats and keys, and Novogent’s data. If you don’t want that, change what {{person}} may do with them or turn their browser off.",
+    access: "Change who uses it",
+    tools: "Open its tools",
+  },
   details: {
     title: "Details",
     size: "Screen size",

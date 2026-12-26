@@ -2,6 +2,7 @@ import {
   display,
   signIns,
   terminalBackends,
+  toolsets,
   type BotConnection,
   type HermesHub,
 } from "@novogent/hermes";
@@ -48,6 +49,7 @@ export const computerAction = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("still") }),
   z.strictObject({ op: z.literal("settings"), on: z.boolean().optional() }),
   z.strictObject({ op: z.literal("places") }),
+  z.strictObject({ op: z.literal("openBrowser") }),
   z.strictObject({
     op: z.literal("move"),
     place: commandPlaceNameSchema,
@@ -64,6 +66,7 @@ export const computerResult = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("still"), still: computerStillSchema }),
   z.strictObject({ op: z.literal("settings"), settings: computerSettingsSchema }),
   z.strictObject({ op: z.literal("places"), places: commandPlacesSchema }),
+  z.strictObject({ op: z.literal("openBrowser"), open: z.boolean().nullable() }),
   z.strictObject({ op: z.literal("move"), places: commandPlacesSchema }),
   z.strictObject({ op: z.literal("answer"), answered: z.boolean() }),
   z.strictObject({ op: z.literal("signIns"), signIns: computerSignInsSchema }),
@@ -111,6 +114,26 @@ function placesOf(
       detail: backend.detail,
     })),
   };
+}
+
+/** The browser tool that runs code, and the toolset without which Hermes takes it away. */
+const BROWSER_CODE = "browser_exec";
+const COMMANDS = "terminal";
+
+/**
+ * Whether a Bot's commands run apart from the server while its browser runs code on it. Hermes
+ * offers `browser_exec` with the browser's tools only beside the terminal's
+ * (`tools/schemas.py::_rewrite_browser_exec`). Null where a tool is on and fails its own check,
+ * which may pass again at any moment.
+ */
+async function openBrowser(hub: HermesHub, profile: string): Promise<boolean | null> {
+  const { active } = await terminalBackends.listBackends(hub.api, profile);
+  if (active === "local") return false;
+  const sets = await toolsets.listToolsets(hub.api, profile);
+  const browsers = sets.filter(({ enabled, tools }) => enabled && tools.includes(BROWSER_CODE));
+  const commands = sets.find(({ name }) => name === COMMANDS);
+  if (browsers.length === 0 || !commands?.enabled) return false;
+  return commands.runs !== false && browsers.some(({ runs }) => runs !== false) ? true : null;
 }
 
 /**
@@ -312,6 +335,8 @@ export async function executeComputer(
         const { backends } = await terminalBackends.listBackends(hub.api, profile);
         return { op, places: placesOf(backends) };
       }
+      case "openBrowser":
+        return { op, open: await openBrowser(hub, profile) };
       case "move": {
         const { active, backends } = await terminalBackends.listBackends(hub.api, profile);
         if (input.actor === "bot" && !botMayMove(active, input.place))
