@@ -18,6 +18,9 @@ test("a text that ends in a question is left to the person, in any script", () =
 test("work given to somebody or set for later is no step of the Bot's own", () => {
   assert.equal(handsOver("assign_work"), true);
   assert.equal(handsOver("run_novogent_action", "routines.create"), true);
-  assert.equal(handsOver("run_novogent_action", "board.list"), false);
+  assert.equal(handsOver("cronjob_manage", "create"), true);
+  for (const read of ["board.list", "board.card", "waits.all", "workPlans.ofCard"])
+    assert.equal(handsOver("run_novogent_action", read), false, read);
+  assert.equal(handsOver("cronjob_manage", "list"), false);
   assert.equal(handsOver("read_file"), false);
 });
