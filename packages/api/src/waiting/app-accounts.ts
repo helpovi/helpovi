@@ -114,13 +114,17 @@ export async function appUse(db: Database, from: number): Promise<Map<string, nu
 
 const accountsIn = (installationId: string) => eq(hostedAccount.installationId, installationId);
 
-/** Keeps an answer for a whole Hermes home. `names`: what a person calls each app, where read. */
+/**
+ * Keeps an answer for a whole Hermes home. `names`: what a person calls each app, where read.
+ * `returning`: ended accounts a person signs in to again right now, whose end `noteSignedIn` keeps.
+ */
 export async function noteAccounts(
   db: Database,
   installationId: string,
   accounts: readonly AccountStand[],
   now: number,
   names: ReadonlyMap<string, string> = new Map(),
+  returning: ReadonlySet<string> = new Set(),
 ): Promise<void> {
   const at = new Date(now);
   const rows = await db.select().from(hostedAccount).where(accountsIn(installationId));
@@ -155,6 +159,8 @@ export async function noteAccounts(
             ? "ok"
             : "signIn";
       if (found === known.state && name === known.name) continue;
+      // An answer that comes before the sign-in was seen to end would take the account from its person.
+      if (known.state === "signIn" && found === "ok" && returning.has(id)) continue;
       await db
         .update(hostedAccount)
         .set({

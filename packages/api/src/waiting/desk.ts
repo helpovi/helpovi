@@ -652,7 +652,14 @@ export class RepairDesk extends CompanyDesk {
       // A service that does not answer has said nothing about a sign-in.
       if (accounts === undefined) return null;
       if (accounts === null) continue;
-      await noteAccounts(this.db, installationId, accounts, this.now());
+      await noteAccounts(
+        this.db,
+        installationId,
+        accounts,
+        this.now(),
+        undefined,
+        this.returning(),
+      );
       await this.repairApps(installationId);
       return accounts;
     }
@@ -741,7 +748,7 @@ export class RepairDesk extends CompanyDesk {
     return this.exclusive(async () => {
       const installationId = await this.sources.installation(botId);
       const names = new Map(apps.map(({ slug, name }) => [slug, name]));
-      await noteAccounts(this.db, installationId, accounts, at, names);
+      await noteAccounts(this.db, installationId, accounts, at, names, this.returning());
       await this.repairApps(installationId);
     });
   }
@@ -781,6 +788,15 @@ export class RepairDesk extends CompanyDesk {
     return { signIn: { ...known.signIn, again: null, userId }, alone: known.people.size === 1 };
   }
 
+  /** The accounts one person alone is signing in to again, until that sign-in was seen to end. */
+  private returning(): Set<string> {
+    return new Set(
+      [...this.signIns.values()].flatMap(({ signIn: { again }, alone }) =>
+        alone && again ? [again] : [],
+      ),
+    );
+  }
+
   /** Whether somebody else is signing in to the app on the Bot's computer. */
   async signInOfOthers(botId: string, app: string, userId: string): Promise<boolean> {
     const open = [...this.signIns.values()].filter(
@@ -809,10 +825,12 @@ export class RepairDesk extends CompanyDesk {
     }
     // Hermes could not say how it ended, which the page asks again.
     if (result.state === "unknown") return;
-    this.signIns.delete(operationId);
-    if (result.state !== "connected") return;
+    if (result.state !== "connected") return void this.signIns.delete(operationId);
     await this.exclusive(async () => {
-      await this.signedIn(signIn, { watched: known?.alone ?? false, asks: !known });
+      // Followed until it is kept: an answer about the accounts may be waiting for its turn before it.
+      await this.signedIn(signIn, { watched: known?.alone ?? false, asks: !known }).finally(() =>
+        this.signIns.delete(operationId),
+      );
       await this.pass();
     });
   }

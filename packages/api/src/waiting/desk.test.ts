@@ -440,6 +440,34 @@ test("an account is a person's own only by a sign-in this server watched them en
   assert.equal(await whose("c3"), null);
 });
 
+test("an ended account stays its person's when a page reads it before their new sign-in was seen to end", async (t) => {
+  const w = await setup(t);
+  const row = { id: "c1", app: "gmail", label: "", name: null, connectedAt: "" };
+  const reads = (state: "active" | "ended") =>
+    w.desk.appsRead(BOT, { apps: [], accounts: [{ ...row, state }] });
+  const whose = async () => (await w.db.select().from(hostedAccount))[0]?.signedInBy ?? null;
+  const connected = { state: "connected" } as const;
+  const signIn = { botId: BOT, app: "gmail", accountId: "c1", userId: "owner" };
+  const first = { ...signIn, operationId: "op1", again: null };
+  w.world.apps = [{ id: "c1", app: "gmail", state: "active" }];
+  w.desk.appSignInBegan(first);
+  await w.desk.appSignInStands(first, connected);
+  await w.later(5 * MINUTE);
+  await reads("ended");
+
+  const again = { ...signIn, operationId: "op2", again: "c1" };
+  w.desk.appSignInBegan(again);
+  await reads("active");
+  await Promise.all([reads("active"), w.desk.appSignInStands(again, connected)]);
+  assert.equal(await whose(), "owner");
+
+  // Without a sign-in of theirs somebody signed in elsewhere, perhaps with a login of their own.
+  await w.later(5 * MINUTE);
+  await reads("ended");
+  await reads("active");
+  assert.equal(await whose(), null);
+});
+
 test("the apps' service is asked once for several due routines, and never without an account", async (t) => {
   const w = await setup(t);
   const ids = ["a", "b", "c"];
