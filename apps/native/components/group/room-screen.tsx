@@ -6,6 +6,7 @@ import { ScrollView, View } from "react-native";
 import { KeyboardAvoidingView, useKeyboardState } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { AskAwayLine } from "@/components/chat/ask-away";
 import { AskCard } from "@/components/chat/ask-card";
 import { LatestButton } from "@/components/chat/latest-button";
 import { ConnectionLine, ErrorNote } from "@/components/chat/notes";
@@ -38,6 +39,7 @@ export function RoomScreen({ groupId }: { groupId: string }) {
   const thread = useRef<RoomThreadHandle>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [atEnd, setAtEnd] = useState(true);
+  const [askAway, setAskAway] = useState<string | null>(null);
   const onSent = useCallback(() => {
     setText("");
     setQuotes(() => []);
@@ -114,6 +116,8 @@ export function RoomScreen({ groupId }: { groupId: string }) {
               loadingEarlier={room.loadingOlder}
               onEarlier={view.onEarlier}
               onAtEnd={setAtEnd}
+              waiting={view.approvals.map(({ ask }) => ask.id)}
+              onAskAway={setAskAway}
               foot={foot}
             />
           ) : (
@@ -136,6 +140,12 @@ export function RoomScreen({ groupId }: { groupId: string }) {
         >
           {atEnd ? null : <LatestButton onClick={() => thread.current?.toEnd()} />}
           {room.loaded && !(room.connected && online) ? <ConnectionLine online={online} /> : null}
+          {askAway !== null && entries.length > 0 && room.connected && online ? (
+            <AskAwayLine
+              name={view.approvals.find(({ ask }) => ask.id === askAway)?.botName ?? name}
+              onPress={() => thread.current?.showAsk()}
+            />
+          ) : null}
           {audience && audience.people.length > 1 ? (
             <AudienceLine audience={audience} onOpen={() => setSheetOpen(true)} />
           ) : null}

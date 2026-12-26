@@ -92,7 +92,7 @@ import { moveDraft, movedFiles, useDraft } from "@/lib/use-draft";
 import { orpc } from "@/utils/orpc";
 
 import "./chat.css";
-import { AboveBox, useCostLine, useMemoryBoxLine } from "./above-box";
+import { AboveBox, AskAwayLine, useCostLine, useMemoryBoxLine } from "./above-box";
 import { AskCard } from "./ask-card";
 import { HeldNote } from "./ask-owner";
 import { BranchContext } from "./branch";
@@ -131,6 +131,7 @@ import { PreviewProvider } from "./preview-card";
 import { BotGone, CantOpen, ChatSkeleton, EmptyChat, Starters } from "./states";
 import { Thread } from "./thread";
 import { useCopy } from "./use-copy";
+import { useAskAway } from "./use-ask-away";
 import { useFollowEnd } from "./use-follow-end";
 import { useQuotes } from "./quotes";
 import { useShowRow } from "./use-show-row";
@@ -447,6 +448,7 @@ export function ChatScreen({
 
   // Stick to the end while the reader is there; otherwise offer "Latest".
   const { atEnd, scrolled, onScroll, toEnd, stick } = useFollowEnd(scroller);
+  const ask = useAskAway(scroller);
   const sentHere = lastSentHere(chat.pending);
   useEffect(() => {
     if (sentHere) {
@@ -1053,7 +1055,15 @@ export function ChatScreen({
                   <RunningCommands processes={processes} onStop={stopProcess} />
                 ) : null
               }
-              lines={talks ? [memoryLine, costLine] : []}
+              lines={
+                talks
+                  ? [
+                      ask.away === null ? null : <AskAwayLine name={name} onShow={ask.show} />,
+                      memoryLine,
+                      costLine,
+                    ]
+                  : []
+              }
               tray={
                 <ChatTray
                   key={botId}

@@ -53,6 +53,7 @@ import { useSession } from "@/lib/session";
 import { useAttachments } from "@/lib/upload";
 import { useDraft } from "@/lib/use-draft";
 
+import { AskAwayLine } from "./ask-away";
 import { AskCard } from "./ask-card";
 import { BranchContext } from "./branch";
 import { ChatBar } from "./chat-bar";
@@ -202,6 +203,8 @@ export function ChatScreen({
   const composer = useRef<ComposerHandle>(null);
   const thread = useRef<ThreadHandle>(null);
   const [atEnd, setAtEnd] = useState(true);
+  const [askAway, setAskAway] = useState<string | null>(null);
+  const openAsks = useMemo(() => chat.asks.map((ask) => ask.id), [chat.asks]);
   const [exporting, setExporting] = useState(false);
   const [asking, setAsking] = useState(false);
   const [model, setModel] = useState({ open: false, query: "" });
@@ -500,6 +503,8 @@ export function ChatScreen({
                   target={row.target}
                   onReached={row.reached}
                   onAtEnd={setAtEnd}
+                  waiting={openAsks}
+                  onAskAway={setAskAway}
                   foot={foot}
                 />
               </PreviewProvider>
@@ -543,6 +548,9 @@ export function ChatScreen({
             <LatestButton onClick={() => thread.current?.toEnd(true)} />
           )}
           {chat.loaded && !(chat.connected && online) ? <ConnectionLine online={online} /> : null}
+          {talks && askAway !== null && chat.connected && online && !empty ? (
+            <AskAwayLine name={name} onPress={() => thread.current?.showAsk()} />
+          ) : null}
           <RunningCommands processes={processes} onStop={stopProcess} />
           <ChatTray botId={botId} main={bot?.isDefault === true} lookout={lookout} />
           {topic && audience ? (

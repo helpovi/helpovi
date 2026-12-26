@@ -44,6 +44,7 @@ import { BotSpeaker, usePeoplePictures, useReaderMark } from "./speaker";
 import { SpokenOnly } from "./spoken";
 import { BoardEvents, TeammateMessage } from "./teammate";
 import { finishedReply, type TurnContext, TurnView } from "./turn";
+import { AskPlaces, useAskAway } from "./ask-away";
 import { useFollowEnd } from "./use-follow-end";
 
 type User = Extract<TimelineEntry, { kind: "user" }>;
@@ -141,6 +142,8 @@ export interface ThreadHandle {
   stick: () => void;
   /** The entry at the middle of what the reader sees. */
   reading: () => string | null;
+  /** Brings the open ask that is out of view back. */
+  showAsk: () => void;
 }
 
 export interface ThreadProps {
@@ -170,6 +173,9 @@ export interface ThreadProps {
   target: number | null;
   onReached: () => void;
   onAtEnd: (atEnd: boolean) => void;
+  /** The ids of the open asks, and which of them is out of view. */
+  waiting: readonly string[];
+  onAskAway: (id: string | null) => void;
   /** What stands under the newest message: helpers, what failed, what waits for an answer. */
   foot: ReactElement;
 }
@@ -199,6 +205,8 @@ export function Thread({
   target,
   onReached,
   onAtEnd,
+  waiting,
+  onAskAway,
   foot,
 }: ThreadProps) {
   const { t } = useTranslation();
@@ -226,6 +234,27 @@ export function Thread({
     () => new Map(entries.map((entry, index) => [entry.id, index])),
     [entries],
   );
+  const rowOf = useCallback(
+    (id: string) =>
+      rows.findIndex(
+        (entry) =>
+          entry.kind === "turn" &&
+          entry.groups.some((group) => group.kind === "ask" && group.id === id),
+      ),
+    [rows],
+  );
+  const {
+    place,
+    show: showAsk,
+    lookSoon,
+  } = useAskAway({
+    list,
+    box,
+    waiting,
+    rowOf,
+    leave,
+    onAway: onAskAway,
+  });
   const editingAt =
     editingRow === null
       ? -1
@@ -241,13 +270,14 @@ export function Thread({
     () => ({
       toEnd,
       stick,
+      showAsk: () => void showAsk(),
       reading: () => {
         const shown = list.current?.computeVisibleIndices();
         if (!shown) return null;
         return rows[Math.round((shown.startIndex + shown.endIndex) / 2)]?.id ?? null;
       },
     }),
-    [toEnd, stick, rows],
+    [toEnd, stick, showAsk, rows],
   );
   useEffect(() => onAtEnd(atEnd), [atEnd, onAtEnd]);
 
@@ -397,59 +427,69 @@ export function Thread({
   };
 
   return (
-    <View className="flex-1" {...frame}>
-      <FlashList
-        ref={list}
-        testID="chat-thread"
-        accessibilityLabel={t("chat.messages")}
-        data={rows}
-        extraData={[entries, ctx, editableRow, editingAt, pictures, now, spoken, hit, marked]}
-        keyExtractor={(entry) => entry.id}
-        getItemType={(entry) => entry.kind}
-        // A message keeps what was opened in it, so a row is never reused for another one.
-        maxItemsInRecyclePool={0}
-        renderItem={({ item }) => {
-          const dimmed = editingAt !== -1 && (places.get(item.id) ?? 0) > editingAt;
-          const next = hit ? entries[(places.get(item.id) ?? 0) + 1] : undefined;
-          const found =
-            marked === item.id ||
-            hit?.entryId === item.id ||
-            (next !== undefined &&
-              item.kind === "routine" &&
-              item.reviewed &&
-              next.id === hit?.entryId);
-          return (
-            <View
-              className={`w-full max-w-2xl self-center px-4 py-3 ${dimmed ? "opacity-40" : ""} ${
-                found ? "rounded-2xl bg-highlight/25" : ""
-              }`}
-            >
-              {draw(item)}
-            </View>
-          );
-        }}
-        // `useFollowEnd` alone keeps the end: the list's own way there (`autoscrollToBottomThreshold`)
-        // pulls back a reader who starts to scroll up, at each redraw.
-        maintainVisibleContentPosition={{ startRenderingFromBottom: true }}
-        {...scroll}
-        onStartReached={() => {
-          if (hasEarlier && !loadingEarlier && !atEnd) onEarlier();
-        }}
-        onStartReachedThreshold={0.5}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="interactive"
-        ListHeaderComponent={
-          hasEarlier ? (
-            <View className="items-center py-4">
-              <Button testID="earlier" onPress={onEarlier} busy={loadingEarlier}>
-                {t(loadingEarlier ? "chat.loadingEarlier" : "chat.earlier")}
-              </Button>
-            </View>
-          ) : null
-        }
-        ListFooterComponent={foot}
-      />
-    </View>
+    <AskPlaces value={place}>
+      <View className="flex-1" {...frame}>
+        <FlashList
+          ref={list}
+          testID="chat-thread"
+          accessibilityLabel={t("chat.messages")}
+          data={rows}
+          extraData={[entries, ctx, editableRow, editingAt, pictures, now, spoken, hit, marked]}
+          keyExtractor={(entry) => entry.id}
+          getItemType={(entry) => entry.kind}
+          // A message keeps what was opened in it, so a row is never reused for another one.
+          maxItemsInRecyclePool={0}
+          renderItem={({ item }) => {
+            const dimmed = editingAt !== -1 && (places.get(item.id) ?? 0) > editingAt;
+            const next = hit ? entries[(places.get(item.id) ?? 0) + 1] : undefined;
+            const found =
+              marked === item.id ||
+              hit?.entryId === item.id ||
+              (next !== undefined &&
+                item.kind === "routine" &&
+                item.reviewed &&
+                next.id === hit?.entryId);
+            return (
+              <View
+                className={`w-full max-w-2xl self-center px-4 py-3 ${dimmed ? "opacity-40" : ""} ${
+                  found ? "rounded-2xl bg-highlight/25" : ""
+                }`}
+              >
+                {draw(item)}
+              </View>
+            );
+          }}
+          // `useFollowEnd` alone keeps the end: the list's own way there (`autoscrollToBottomThreshold`)
+          // pulls back a reader who starts to scroll up, at each redraw.
+          maintainVisibleContentPosition={{ startRenderingFromBottom: true }}
+          {...scroll}
+          onScroll={(event) => {
+            scroll.onScroll(event);
+            lookSoon();
+          }}
+          onContentSizeChange={() => {
+            scroll.onContentSizeChange();
+            lookSoon();
+          }}
+          onStartReached={() => {
+            if (hasEarlier && !loadingEarlier && !atEnd) onEarlier();
+          }}
+          onStartReachedThreshold={0.5}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
+          ListHeaderComponent={
+            hasEarlier ? (
+              <View className="items-center py-4">
+                <Button testID="earlier" onPress={onEarlier} busy={loadingEarlier}>
+                  {t(loadingEarlier ? "chat.loadingEarlier" : "chat.earlier")}
+                </Button>
+              </View>
+            ) : null
+          }
+          ListFooterComponent={foot}
+        />
+      </View>
+    </AskPlaces>
   );
 }
 

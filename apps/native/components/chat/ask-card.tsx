@@ -4,6 +4,8 @@ import {
   approvalPreview,
   approvalReason,
   askNeed,
+  foldedReason,
+  PREVIEW_LINES,
   questionsReady,
   receiptUndo,
   toggleChoice,
@@ -50,14 +52,12 @@ import { AskDone, AskFrame, AskTag, Rise, useBotSection } from "@/components/for
 import { needKind } from "@/components/roster/row";
 import { useKeptState } from "@/lib/kept-state";
 
+import { AskPlace } from "./ask-away";
 import { MONO } from "./markdown";
 
 export { answeredHere, askHeading, askLabel, useTakeBack };
 
 type Answer = ReturnType<typeof useAskAnswer>["answer"];
-
-/** A longer command or list folds to this many lines until the person opens it. */
-const PREVIEW_LINES = 6;
 
 /** What a field that takes a secret never does: suggest, correct, or offer it to a keyboard. */
 export const SECRET_INPUT = {
@@ -97,25 +97,27 @@ export function AskCard({
   const section = useBotSection(botId);
   return (
     <Rise>
-      <AskFrame
-        label={askLabel(ask, botName, t)}
-        ask={ask.kind}
-        question={ask.kind === "question"}
-        face={
-          <BotFace
-            botId={botId}
-            hue={hue}
-            size={ask.kind === "question" ? 28 : 40}
-            state="waiting"
-          />
-        }
-        name={botName}
-        meta={meta ?? section ?? ""}
-        kind={needKind(askNeed(ask))}
-        text={askHeading(ask, botName, t)}
-      >
-        <AskBody ask={ask} botName={botName} onRespond={onRespond} onStopAsking={onStopAsking} />
-      </AskFrame>
+      <AskPlace id={ask.id}>
+        <AskFrame
+          label={askLabel(ask, botName, t)}
+          ask={ask.kind}
+          question={ask.kind === "question"}
+          face={
+            <BotFace
+              botId={botId}
+              hue={hue}
+              size={ask.kind === "question" ? 28 : 40}
+              state="waiting"
+            />
+          }
+          name={botName}
+          meta={meta ?? section ?? ""}
+          kind={needKind(askNeed(ask))}
+          text={askHeading(ask, botName, t)}
+        >
+          <AskBody ask={ask} botName={botName} onRespond={onRespond} onStopAsking={onStopAsking} />
+        </AskFrame>
+      </AskPlace>
     </Rise>
   );
 }
@@ -192,6 +194,8 @@ function ApprovalBody({
   const [menu, setMenu] = useState(false);
   const preview = writtenOut(approvalPreview(ask) ?? "");
   const why = approvalReason(ask);
+  const whyStart = why ? foldedReason(why) : null;
+  const [whyOpen, setWhyOpen] = useState(false);
   const lines = preview.split("\n");
   const long = lines.length > PREVIEW_LINES;
   const offers = new Set(ask.choices);
@@ -226,9 +230,16 @@ function ApprovalBody({
         </Preview>
       ) : null}
       {why ? (
-        <Text size="footnote" tone="ink-2" className="mt-2">
-          {t("asks.approval.reason", { reason: why })}
-        </Text>
+        <View className="mt-2 items-start">
+          <Text size="footnote" tone="ink-2">
+            {t("asks.approval.reason", { reason: whyOpen ? why : (whyStart ?? why) })}
+          </Text>
+          {whyStart ? (
+            <Button variant="quiet" size="sm" onPress={() => setWhyOpen(!whyOpen)}>
+              {whyOpen ? t("asks.approval.showLess") : t("asks.approval.showMore")}
+            </Button>
+          ) : null}
+        </View>
       ) : null}
       {reasoning ? (
         <View className="mt-3">

@@ -25,7 +25,21 @@ const aboutRoutine = (ask: Extract<Ask, { kind: "approval" }>) =>
 
 /** Why the Bot asks; a routine's description is what the card shows instead of a command. */
 export const approvalReason = (ask: Extract<Ask, { kind: "approval" }>): string | undefined =>
-  aboutRoutine(ask) ? undefined : ask.description;
+  aboutRoutine(ask) || ask.description === undefined ? undefined : unescaped(ask.description);
+
+/** A company's own rule can hand over text whose line breaks and quotes are still escaped. */
+const unescaped = (text: string) =>
+  text.includes("\n") ? text : text.replace(/\\n/g, "\n").replace(/\\(["'])/g, "$1");
+
+/** The most characters of a reason a card shows folded. */
+const REASON_MAX = 360;
+
+/** The start of a long reason, which "Show more" opens; null for one short enough to show whole. */
+export function foldedReason(reason: string): string | null {
+  const lines = reason.split("\n").slice(0, PREVIEW_LINES).join("\n");
+  const start = lines.length > REASON_MAX ? lines.slice(0, REASON_MAX) : lines;
+  return start.length < reason.length ? `${start.trimEnd()}…` : null;
+}
 
 /** The command, path or routine an approval shows, made readable: one command per line, home as "~". */
 export function approvalPreview(ask: Extract<Ask, { kind: "approval" }>): string | undefined {

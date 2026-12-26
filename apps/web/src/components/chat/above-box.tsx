@@ -4,12 +4,12 @@ import { useCostlyReply, useMemoryLine, useSummarize } from "@novogent/core/quer
 import { useTranslation } from "@novogent/i18n";
 import { Button, buttonVariants, IconButton } from "@novogent/ui/components/button";
 import { Link } from "@tanstack/react-router";
-import { BrainCog, CircleDollarSign, X } from "lucide-react";
+import { BrainCog, CircleDollarSign, Hand, X } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { useBotRights } from "@/components/bot-page/rights";
 
-/** A line over the message box: what it says, what can be done about it, and closing it. */
+/** A line over the message box: what it says, what can be done about it, and closing it if it can be. */
 export function BoxLine({
   icon,
   actions,
@@ -19,7 +19,7 @@ export function BoxLine({
 }: {
   icon: ReactNode;
   actions?: ReactNode;
-  onClose: () => void;
+  onClose?: () => void;
   children: ReactNode;
   "data-box-line": string;
 }) {
@@ -38,10 +38,30 @@ export function BoxLine({
         </p>
         {actions ? <div className="flex flex-wrap items-center gap-1">{actions}</div> : null}
       </div>
-      <IconButton size="sm" label={t("chat.above.close")} onClick={onClose}>
-        <X aria-hidden />
-      </IconButton>
+      {onClose ? (
+        <IconButton size="sm" label={t("chat.above.close")} onClick={onClose}>
+          <X aria-hidden />
+        </IconButton>
+      ) : null}
     </div>
+  );
+}
+
+/** The line that says a Bot waits for an answer while its card is out of view. */
+export function AskAwayLine({ name, onShow }: { name: string; onShow: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <BoxLine
+      data-box-line="ask"
+      icon={<Hand strokeWidth={1.85} />}
+      actions={
+        <Button size="sm" onClick={onShow}>
+          {t("chat.above.ask.show")}
+        </Button>
+      }
+    >
+      {t("chat.above.ask.line", { name })}
+    </BoxLine>
   );
 }
 

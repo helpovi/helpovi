@@ -1130,6 +1130,10 @@ export const chat: Catalog["chat"] = {
   },
   above: {
     close: "Bu satırı kapat",
+    ask: {
+      line: "{{name}} hâlâ yanıtını bekliyor",
+      show: "Göster",
+    },
     memory: {
       silent: "Bellek cevap vermiyor. {{name}} şimdilik onsuz çalışıyor.",
       lost: "Bellek yeniden cevap veriyor ama bu arada {{name}} ile konuşulanların bir kısmı kaydedilemedi.",

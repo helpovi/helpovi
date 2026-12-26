@@ -19,6 +19,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { AskAwayLine } from "@/components/chat/above-box";
 import { AskCard } from "@/components/chat/ask-card";
 import { LaterStrip } from "@/components/chat/later-strip";
 import { LatestButton } from "@/components/chat/latest-button";
@@ -26,6 +27,7 @@ import { ConnectionLine, ErrorNote } from "@/components/chat/notes";
 import { useQuotes } from "@/components/chat/quotes";
 import { useReaderMark } from "@/components/chat/speaker";
 import { TakingContext, useTaking } from "@/components/chat/taking";
+import { useAskAway } from "@/components/chat/use-ask-away";
 import { useFollowEnd } from "@/components/chat/use-follow-end";
 import "@/components/chat/chat.css";
 import { PausedNotice } from "@/components/company/pause";
@@ -78,6 +80,7 @@ export function RoomScreen({
   if (side === "notes" && !notesOpened) setNotesOpened(true);
   const [dragging, setDragging] = useState(false);
   const follow = useFollowEnd(scroller);
+  const ask = useAskAway(scroller);
   const { stick } = follow;
   const onSide = (next: RoomView) => {
     // The messages lose their place while they are hidden, so they come back at the newest.
@@ -399,6 +402,9 @@ export function RoomScreen({
         <div id="group-dock" className="relative mx-auto flex max-w-(--ng-chat-w) flex-col gap-2">
           {!follow.atEnd ? <LatestButton onClick={() => follow.toEnd(true)} /> : null}
           {(!room.connected && room.loaded) || !online ? <ConnectionLine online={online} /> : null}
+          {ask.away !== null && room.connected && online ? (
+            <AskAwayLine name={view.approvals[ask.away]?.botName ?? name} onShow={ask.show} />
+          ) : null}
           {audience && audience.people.length > 1 ? (
             <AudienceLine audience={audience} onOpen={() => setSheetOpen(true)} />
           ) : null}

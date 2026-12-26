@@ -29,6 +29,7 @@ import {
   useReaderMark,
 } from "@/components/chat/speaker";
 import { finishedReply, type TurnContext, TurnView } from "@/components/chat/turn";
+import { AskPlaces, useAskAway } from "@/components/chat/ask-away";
 import { useFollowEnd } from "@/components/chat/use-follow-end";
 import { useShell } from "@/components/shell/shell-context";
 
@@ -207,6 +208,8 @@ function PersonEntryView({
 export interface RoomThreadHandle {
   /** Goes to the newest message and follows it from there. */
   toEnd: () => void;
+  /** Brings the open ask that is out of view back. */
+  showAsk: () => void;
 }
 
 /** The group's conversation, oldest first, which stays at its end while the reader is there. */
@@ -226,6 +229,8 @@ export function RoomThread({
   loadingEarlier,
   onEarlier,
   onAtEnd,
+  waiting,
+  onAskAway,
   foot,
 }: {
   ref: Ref<RoomThreadHandle>;
@@ -245,6 +250,9 @@ export function RoomThread({
   loadingEarlier: boolean;
   onEarlier: () => void;
   onAtEnd: (atEnd: boolean) => void;
+  /** The ids of the open asks, and which of them is out of view. */
+  waiting: readonly string[];
+  onAskAway: (id: string | null) => void;
   /** What waits under the newest message, such as a step a member asks about. */
   foot: ReactElement;
 }) {
@@ -256,13 +264,17 @@ export function RoomThread({
   );
   const list = useRef<FlashListRef<RoomEntry>>(null);
   const box = useRef<View>(null);
-  const { atEnd, toEnd, scroll, frame } = useFollowEnd(list, box);
+  const { atEnd, toEnd, leave, scroll, frame } = useFollowEnd(list, box);
+  const { place, show, lookSoon } = useAskAway({ list, box, waiting, leave, onAway: onAskAway });
   const latest = entries
     .flatMap((entry) => (entry.kind === "section" ? entry.turns : []))
     .findLast(finishedReply);
   const latestReply = latest?.id;
 
-  useImperativeHandle(ref, () => ({ toEnd: () => toEnd(true) }), [toEnd]);
+  useImperativeHandle(ref, () => ({ toEnd: () => toEnd(true), showAsk: () => void show() }), [
+    toEnd,
+    show,
+  ]);
   useEffect(() => onAtEnd(atEnd), [atEnd, onAtEnd]);
 
   // A screen reader hears each reply that arrives while the room is open, not those it opened with.
@@ -353,37 +365,47 @@ export function RoomThread({
 
   return (
     <Mentions.Provider value={mentions}>
-      <View className="flex-1" {...frame}>
-        <FlashList
-          ref={list}
-          testID="group-thread"
-          accessibilityLabel={t("groups.messages")}
-          data={entries}
-          extraData={[members, paused, continuing, latestReply, pictures, now]}
-          keyExtractor={(entry) => entry.id}
-          getItemType={(entry) => entry.kind}
-          // A message keeps what was opened in it, so a row is never reused for another one.
-          maxItemsInRecyclePool={0}
-          renderItem={({ item, index }) => (
-            <View className="w-full max-w-2xl self-center px-4 pb-6">{draw(item, index)}</View>
-          )}
-          // `useFollowEnd` alone keeps the end, as in the Bot chat's thread.
-          maintainVisibleContentPosition={{ startRenderingFromBottom: true }}
-          {...scroll}
-          keyboardShouldPersistTaps="handled"
-          keyboardDismissMode="interactive"
-          ListHeaderComponent={
-            hasEarlier ? (
-              <View className="items-center py-4">
-                <Button testID="group-earlier" onPress={onEarlier} busy={loadingEarlier}>
-                  {t(loadingEarlier ? "chat.loadingEarlier" : "chat.earlier")}
-                </Button>
-              </View>
-            ) : null
-          }
-          ListFooterComponent={foot}
-        />
-      </View>
+      <AskPlaces value={place}>
+        <View className="flex-1" {...frame}>
+          <FlashList
+            ref={list}
+            testID="group-thread"
+            accessibilityLabel={t("groups.messages")}
+            data={entries}
+            extraData={[members, paused, continuing, latestReply, pictures, now]}
+            keyExtractor={(entry) => entry.id}
+            getItemType={(entry) => entry.kind}
+            // A message keeps what was opened in it, so a row is never reused for another one.
+            maxItemsInRecyclePool={0}
+            renderItem={({ item, index }) => (
+              <View className="w-full max-w-2xl self-center px-4 pb-6">{draw(item, index)}</View>
+            )}
+            // `useFollowEnd` alone keeps the end, as in the Bot chat's thread.
+            maintainVisibleContentPosition={{ startRenderingFromBottom: true }}
+            {...scroll}
+            onScroll={(event) => {
+              scroll.onScroll(event);
+              lookSoon();
+            }}
+            onContentSizeChange={() => {
+              scroll.onContentSizeChange();
+              lookSoon();
+            }}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="interactive"
+            ListHeaderComponent={
+              hasEarlier ? (
+                <View className="items-center py-4">
+                  <Button testID="group-earlier" onPress={onEarlier} busy={loadingEarlier}>
+                    {t(loadingEarlier ? "chat.loadingEarlier" : "chat.earlier")}
+                  </Button>
+                </View>
+              ) : null
+            }
+            ListFooterComponent={foot}
+          />
+        </View>
+      </AskPlaces>
     </Mentions.Provider>
   );
 }

@@ -44,9 +44,19 @@ test("an approval card shows the command and its reason; Allow lets the step run
   capture,
 }) => {
   await settleChat(page, fixtures.bora);
-  await say(page, "Clean up the old build [[scenario: approval]]");
+  const parts = Array.from({ length: 40 }, (_, index) => `Part ${index + 1}`).join("\n");
+  await say(page, `Clean up the old build [[scenario: approval]]\n${parts}`);
   await expect(card(page)).toBeVisible({ timeout: 60_000 });
   await expect(card(page).locator("pre")).toHaveText("rm -rf ./novogent-scratch/old-build");
+
+  // Scrolled out of view, the card is still told of over the message box, and a press goes to it.
+  await log(page).hover();
+  await page.mouse.wheel(0, -4_000);
+  const waits = page.locator('[data-box-line="ask"]');
+  await expect(waits).toBeVisible();
+  await waits.getByRole("button").click();
+  await expect(card(page)).toBeInViewport();
+  await expect(waits).toHaveCount(0);
 
   await capture("chat-approval", async (each) => {
     await openChat(each);

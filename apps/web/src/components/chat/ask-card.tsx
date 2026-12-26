@@ -4,6 +4,7 @@ import {
   approvalPreview,
   approvalReason,
   askNeed,
+  foldedReason,
   PREVIEW_LINES,
   questionsReady,
   receiptUndo,
@@ -194,6 +195,8 @@ function ApprovalBody({
   const [reason, setReason] = useState("");
   const preview = writtenOut(approvalPreview(ask) ?? "");
   const why = approvalReason(ask);
+  const whyStart = why ? foldedReason(why) : null;
+  const [whyOpen, setWhyOpen] = useState(false);
   const lines = preview.split("\n");
   const folded = lines.length > PREVIEW_LINES && !unfolded;
   const offers = new Set(ask.choices);
@@ -223,9 +226,22 @@ function ApprovalBody({
         </div>
       ) : null}
       {why ? (
-        <p className="mt-2 text-footnote text-ink-2">
-          {t("asks.approval.reason", { reason: why })}
-        </p>
+        <div className="mt-2 text-footnote text-ink-2">
+          <p className="break-words whitespace-pre-line">
+            {t("asks.approval.reason", { reason: whyOpen ? why : (whyStart ?? why) })}
+          </p>
+          {whyStart ? (
+            <Button
+              variant="accent"
+              size="sm"
+              aria-expanded={whyOpen}
+              onClick={() => setWhyOpen((value) => !value)}
+              className="-ms-2 mt-1"
+            >
+              {whyOpen ? t("asks.approval.showLess") : t("asks.approval.showMore")}
+            </Button>
+          ) : null}
+        </div>
       ) : null}
       {reasoning ? (
         <form

@@ -1132,6 +1132,10 @@ export const chat = {
   },
   above: {
     close: "Close this line",
+    ask: {
+      line: "{{name}} still waits for your answer",
+      show: "Show",
+    },
     memory: {
       silent: "Memory is not answering. {{name}} works without it for now.",
       lost: "Memory answers again, but some of what was said to {{name}} meanwhile was not saved.",
