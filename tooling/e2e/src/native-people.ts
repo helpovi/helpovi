@@ -76,6 +76,8 @@ export async function ownerElsewhere(
   };
   let elsewhere: Awaited<ReturnType<typeof signIn>> | undefined;
   const act = async (url: URL, body: string): Promise<string> => {
+    // The phone is signed in anew, and a spec before may have signed the owner's other devices out.
+    if (["/home", "/pair"].includes(url.pathname) || url.pathname in members) elsewhere = undefined;
     // The same server at a home address, which `shut` takes away.
     if (url.pathname === "/home") {
       gate.open(stack.server, stack.restartServer);
@@ -97,8 +99,6 @@ export async function ownerElsewhere(
       const answer = await rpc(stack, url.pathname.slice("/rpc/".length), input, elsewhere);
       return JSON.stringify(answer ?? null);
     }
-    // A spec may have signed the owner's other devices out.
-    if (url.pathname === "/pair" || url.pathname in members) elsewhere = undefined;
     if (url.pathname === "/pair" || url.pathname in members) {
       const member = await members[url.pathname]?.();
       const { code } = await post("/phone/pairing-code", member);

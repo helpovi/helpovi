@@ -108,5 +108,5 @@ appId: com.novogent.bot
     optional: true
 - extendedWaitUntil:
     visible:
-      id: "settings-sign-out|profile-name"
+      id: "edit-menu|profile-name"
     timeout: 20000
