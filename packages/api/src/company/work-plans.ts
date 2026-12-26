@@ -72,6 +72,7 @@ export const planArgs = z
             goal_mode: true,
             done_when: true,
             checked_by: true,
+            matters: true,
           })
           .extend({ after: z.array(z.number().int().positive()).max(PLAN_PARTS_MAX).default([]) }),
       )

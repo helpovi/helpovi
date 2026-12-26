@@ -530,6 +530,7 @@ ASSIGN_WORK = {
                             "maxItems": 5,
                         },
                         "checked_by": {"type": "string"},
+                        "matters": {"type": "string", "enum": ["outside", "numbers"]},
                     },
                     "required": ["assignee", "title", "body"],
                     "additionalProperties": False,
@@ -571,8 +572,16 @@ ASSIGN_WORK = {
                 "type": "string",
                 "description": (
                     "Another Bot, named like assignee, that checks the work against done_when before the "
-                    "card is done. For work that leaves the company, numbers people act on, or when a "
-                    "person asks for a check. Leave it out otherwise."
+                    "card is done. Only to choose the checker yourself, or when a person asks for a check."
+                ),
+            },
+            "matters": {
+                "type": "string",
+                "enum": ["outside", "numbers"],
+                "description": (
+                    "Say outside when the work leaves the company (sent, published, booked, paid), or "
+                    "numbers when people act on its figures. A fitting Bot then checks it before the card "
+                    "is done. Leave it out for all other work."
                 ),
             },
         },

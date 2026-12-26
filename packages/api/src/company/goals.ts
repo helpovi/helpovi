@@ -321,6 +321,8 @@ export const assignArgs = z.object({
   /** What done means, one plain line each, and the Bot that checks the work against it. */
   done_when: doneWhenSchema.optional(),
   checked_by: botIdSchema.optional(),
+  /** Why a second Bot should look: the work leaves the company, or people act on its numbers. */
+  matters: z.enum(["outside", "numbers"]).optional(),
 });
 export type AssignArgs = z.infer<typeof assignArgs>;
 

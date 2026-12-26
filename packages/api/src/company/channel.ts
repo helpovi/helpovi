@@ -7,6 +7,7 @@ import { claimsNote } from "../claims/note";
 import { cardSendsNote, routineSendsNote, type SendWork } from "./earlier-sends";
 import { requireApart } from "./apart";
 import { splitBody } from "./done-when";
+import { withOwnCheck } from "./own-check";
 import { runLine, type LineOf } from "./run-line";
 import { currentAuthority, publicationPending } from "./delivery";
 import { isAsked, submissionAt, tieTurn, turnPerson, type TurnMoment } from "./turn";
@@ -820,9 +821,15 @@ async function runTool(
       }
       const standing = standingOf({ session: null, bot: asking });
       const turn = input.turn ? `${input.session ?? ""}:${input.turn}` : null;
-      if (!("parts" in args)) return goalDesk(options).assign(profile, args, standing, turn);
+      if (!("parts" in args)) {
+        const work = await withOwnCheck(options, profile, args, standing);
+        return goalDesk(options).assign(profile, work, standing, turn);
+      }
+      const parts = await Promise.all(
+        args.parts.map((part) => withOwnCheck(options, profile, part, standing)),
+      );
       const { topic } = await origin();
-      return assignParts(options, profile, args, standing, { turn, topic });
+      return assignParts(options, profile, { ...args, parts }, standing, { turn, topic });
     }
     case "hold_send": {
       const { turn } = input;

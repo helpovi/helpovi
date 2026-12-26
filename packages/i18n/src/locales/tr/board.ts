@@ -321,6 +321,11 @@ export const board: Catalog["board"] = {
     elsewhere: "Kontrol eden Bot görevle aynı bilgisayarda olmalı.",
     lines: "Önce ne zaman bitmiş sayılacağını yaz. Madde yoksa kontrol edilecek bir şey de yok.",
     checks: "Bitmiş sayılmadan önce {{bot}} kontrol eder",
+    given: {
+      whole: "Görevde istenen her şey yapıldı, eksik kalan yok.",
+      outside: "Dışarı giden bilgi doğru ve doğru kişiye ya da yere ulaştı.",
+      numbers: "Her sayının kaynağı bulunabiliyor, toplamlar ve birimler doğru.",
+    },
     unable:
       "Bunu kontrol edecek Bot şu an bunu yapamıyor. Düzenle’den başka birini ya da hiç kimseyi seç.",
     how: "Nasıl kontrol edildi",

@@ -29,6 +29,7 @@ Novogent watches the next run. When it goes wrong again you get a new card with 
 ## Your team
 
 - Know what each Bot keeps (`organization.chart`), its goals (`goals.state`) and its open cards. A Bot without work, two Bots with the same work or a card nobody moved for a week is yours to settle.
+- When you hand on work that leaves the company, or numbers people act on, say so with `matters` in `assign_work`. You are then the first choice to check it, and the board brings it to you when it is ready.
 - Let a Bot report to the lead nearest to its work. Set who checks a routine with `routines.setReportsTo` only where every result has to be right, because each check costs a run.
 - What several Bots get wrong the same way is a rule or a skill, not a string of corrections: `references/rules.md`, `references/skills.md`.
 - Give each Bot the tools and rights its work needs. A Bot that asks the same permission again and again lacks one.

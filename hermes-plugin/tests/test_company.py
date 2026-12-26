@@ -339,6 +339,8 @@ class CompanyTest(unittest.TestCase):
         self.assertEqual(work["required"], ["title"])
         self.assertEqual(set(work["properties"]["parts"]["items"]["required"]), {"assignee", "title", "body"})
         self.assertEqual(work["properties"]["goal_mode"]["type"], "boolean")
+        part = work["properties"]["parts"]["items"]["properties"]
+        self.assertEqual(part["matters"]["enum"], work["properties"]["matters"]["enum"])
         self.assertFalse(work["additionalProperties"])
 
     def test_a_report_needs_its_title_and_body_names_one_of_three_kinds_and_may_name_its_card(self):

@@ -319,6 +319,12 @@ export const board = {
     elsewhere: "The Bot that checks it has to be on the same computer as the task.",
     lines: "Say first when it is done. Without a point there is nothing to check.",
     checks: "{{bot}} checks it before it is done",
+    /** The points a check goes by when the Bot that handed the work over wrote none. */
+    given: {
+      whole: "Everything the task asks for is done, and nothing is left out.",
+      outside: "What goes out is correct and reached the right person or place.",
+      numbers: "Every number can be followed to its source, and the sums and units are right.",
+    },
     unable:
       "The Bot that should check this can’t do it now. Choose another one under Edit, or nobody.",
     how: "How it was checked",
