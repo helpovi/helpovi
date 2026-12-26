@@ -6,15 +6,15 @@ import { user } from "./auth";
 const now = sql`(cast(unixepoch('subsecond') * 1000 as integer))`;
 
 /**
- * What a person repairs: a model account the Bots work on, one Bot's connection, or an everyday app
- * whose accounts every Bot of a Hermes home shares.
+ * What a person repairs: a model account the Bots work on, one Bot's connection, an everyday app
+ * whose accounts every Bot of a Hermes home shares, or a Hermes whose trial after an update failed.
  */
-export const REPAIR_KINDS = ["account", "connection", "app"] as const;
+export const REPAIR_KINDS = ["account", "connection", "app", "hermes"] as const;
 
 /**
  * Why it cannot be used. An account: no credit left, a refused key, an ended sign-in, a model it
  * does not have, or nothing connected. A connection: an ended sign-in, or a service that is `down`.
- * An app: an ended sign-in.
+ * An app: an ended sign-in. A Hermes: what its trial found broken, `chats`, `routines` or both.
  */
 export const REPAIR_CAUSES = [
   "credit",
@@ -25,16 +25,21 @@ export const REPAIR_CAUSES = [
   "down",
   // Nothing is out yet: an account's sign-in ends within days, so no work waits for it.
   "ending",
+  "chats",
+  "routines",
+  "chatsAndRoutines",
 ] as const;
 
 /**
- * Why a piece of work waits. `limit`: until the plan's limit ends. `allowance`: until a limit the
- * owners set on unattended work has room again. `unread`: nobody reads its results, so it runs less
- * often, until the time it leaves out has passed or, without `until`, until somebody reads.
+ * Why a piece of work waits. `hermes`: until the trial of an updated Hermes goes well. `limit`:
+ * until the plan's limit ends. `allowance`: until a limit the owners set on unattended work has room
+ * again. `unread`: nobody reads its results, so it runs less often, until the time it leaves out has
+ * passed or, without `until`, until somebody reads.
  */
 export const HOLD_CAUSES = [
   "account",
   "connection",
+  "hermes",
   "failures",
   "limit",
   "allowance",
@@ -55,7 +60,7 @@ export interface FailedRoutine {
 export const repair = sqliteTable("repair", {
   /**
    * `account:<installation>:<service>[:<model>]`, `ending:<installation>:<service>`,
-   * `connection:<bot>:<name>` or `app:<installation>:<app>`.
+   * `connection:<bot>:<name>`, `app:<installation>:<app>` or `hermes:<installation>`.
    */
   id: text("id").primaryKey(),
   kind: text("kind", { enum: REPAIR_KINDS }).notNull(),
@@ -63,11 +68,13 @@ export const repair = sqliteTable("repair", {
   installationId: text("installation_id").notNull(),
   /** The Bot whose connection it is, or one that works on the account or with the app. */
   botId: text("bot_id").notNull(),
-  /** The service or the app as Hermes names it, or the connection's name. */
+  /** The service or the app as Hermes names it, the connection's name, or Hermes's version. */
   subject: text("subject").notNull(),
   model: text("model"),
-  /** What a person calls the service. */
+  /** What a person calls the service; empty for a Hermes. */
   name: text("name").notNull(),
+  /** Why the trial of an updated Hermes failed, in plain words, where Hermes said. */
+  reason: text("reason"),
   /** The person who connected it; null leaves it to the owners. */
   forUser: text("for_user").references(() => user.id, { onDelete: "set null" }),
   /** Every Bot on the account has a backup model, so nothing waits. */

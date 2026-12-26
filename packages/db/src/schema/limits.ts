@@ -10,9 +10,10 @@ export const STARTS_LIMIT = "starts";
 
 /**
  * What starts a Bot's turn without a person: a routine, a card, another Bot's question, the end of
- * what it waited for in a chat, or a reply that only announced its next step.
+ * what it waited for in a chat, a reply that only announced its next step, or the trial message after
+ * an update of Hermes.
  */
-export const START_KINDS = ["routine", "card", "teammate", "wait", "carry"] as const;
+export const START_KINDS = ["routine", "card", "teammate", "wait", "carry", "trial"] as const;
 
 /**
  * A limit on work rather than on money, for Bots whose model runs on a plan (ADR-024). The row

@@ -57,6 +57,7 @@ export * from "./carry-on";
 export * from "./chat-waits";
 export * from "./routine-calls";
 export * from "./waiting";
+export * from "./hermes-trials";
 export * from "./checks";
 export * from "./card-runs";
 export * from "./limits";
