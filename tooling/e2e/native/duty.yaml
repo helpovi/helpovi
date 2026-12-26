@@ -77,10 +77,27 @@ appId: com.novogent.bot
       text: ".*([1-9][0-9]*) (done|bitti|tamam).*"
     timeout: 150000
 - takeScreenshot: duty-routine
+# A run in the list below opens in full over the page.
+- scrollUntilVisible:
+    element:
+      id: "run-.*[0-9].*"
+- takeScreenshot: duty-runs
+- tapOn:
+    id: "run-.*[0-9].*"
+    index: 0
+- waitForAnimationToEnd
+- takeScreenshot: duty-run
+- assertVisible:
+    text: ".*Phone minute.*"
+- tapOn:
+    id: "sheet-close"
+- waitForAnimationToEnd
 - scrollUntilVisible:
     element:
       id: "routine-delete"
     direction: UP
+# A press on a page that still moves only stops it.
+- waitForAnimationToEnd
 - tapOn:
     id: "routine-delete"
 - extendedWaitUntil:
