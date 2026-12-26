@@ -20,14 +20,39 @@ import { and, eq, isNotNull, ne } from "drizzle-orm";
 import { dropVersionsIn } from "../files/versions";
 import { topicView } from "../schemas/topic-id";
 
+/** What Novogent keeps beside a chat, each row by its Bot and topic. */
+const besideChats = [
+  topicIcon,
+  quietTopic,
+  chatPin,
+  lookoutNote,
+  fileRestore,
+  backupReply,
+  replyWithout,
+  carryOn,
+  chatWait,
+  memoryTrace,
+  chatLearned,
+];
+
+/** Forgets what Novogent keeps beside every chat of a Bot Hermes deleted, its Bot Chat included. */
+export async function forgetChats(db: Database, botId: string): Promise<void> {
+  await db.transaction(
+    async (tx) => {
+      for (const table of besideChats) await tx.delete(table).where(eq(table.botId, botId));
+    },
+    { behavior: "immediate" },
+  );
+}
+
 /**
  * Forgets what Novogent keeps of a topic Hermes deleted: whose it was, its icon and place, its
  * pinned messages, side notes, unsent messages, waits, read marks, file restores, what the Bot
  * learned there, the copies of files handed over there and the subject and sender's name of a mail
- * worked on there. A reminder
- * of a message in it stays with the words it kept, and so does a decision made there. One of a
- * person's own loses only the link, so an answer still owed reaches their main chat; one its readers shared keeps
- * it, because without the topic it would read as the company's.
+ * worked on there. A reminder of a message in it stays with the words it kept, and so does a
+ * decision made there. One of a person's own loses only the link, so an answer still owed reaches
+ * their main chat; one its readers shared keeps it, because without the topic it would read as the
+ * company's.
  */
 export async function forgetTopic(
   db: Database,
@@ -47,19 +72,7 @@ export async function forgetTopic(
       await tx
         .delete(sharedConversation)
         .where(and(eq(sharedConversation.id, topic), eq(sharedConversation.kind, "topic")));
-      for (const table of [
-        topicIcon,
-        quietTopic,
-        chatPin,
-        lookoutNote,
-        fileRestore,
-        backupReply,
-        replyWithout,
-        carryOn,
-        chatWait,
-        memoryTrace,
-        chatLearned,
-      ])
+      for (const table of besideChats)
         await tx.delete(table).where(and(eq(table.botId, botId), eq(table.topic, topic)));
       await dropVersionsIn(tx, { botId, topic });
       // Its row stays without the words, so a copy of the same mail starts nothing again.

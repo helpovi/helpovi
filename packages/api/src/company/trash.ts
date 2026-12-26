@@ -7,7 +7,6 @@ import type { Actor } from "@novogent/db/audit";
 import { user } from "@novogent/db/schema/auth";
 import { botConversation } from "@novogent/db/schema/conversations";
 import { botDeparture } from "@novogent/db/schema/departures";
-import { chatLearned } from "@novogent/db/schema/learned";
 import { botMailbox } from "@novogent/db/schema/mail";
 import { meetingNote } from "@novogent/db/schema/meetings";
 import { trash } from "@novogent/db/schema/trash";
@@ -43,7 +42,7 @@ import { locateProfile, profileChanged, runProfile } from "./profile-dispatch";
 import { markBack } from "./quiet-marks";
 import { ruleDesk } from "./rules";
 import { takesPart } from "./shared";
-import { forgetTopic } from "./topic-removal";
+import { forgetChats, forgetTopic } from "./topic-removal";
 
 // What was deleted and can still come back (ADR-024). Hermes has no trash: a deleted Bot's profile
 // stays parked and out of the directory, and a deleted topic's session stays archived and out of
@@ -400,7 +399,7 @@ async function forgetBot(source: CompanySource, row: Row): Promise<void> {
   await db.delete(botMailbox).where(eq(botMailbox.botId, botId));
   // They are read on the Bot's page alone, so nobody could open or delete them any more.
   await db.delete(meetingNote).where(eq(meetingNote.botId, botId));
-  await db.delete(chatLearned).where(eq(chatLearned.botId, botId));
+  await forgetChats(db, botId);
   decisionDesk(source).ruleChanged(await ruleDesk(db).forgetBot(botId));
   profileChanged(source);
 }

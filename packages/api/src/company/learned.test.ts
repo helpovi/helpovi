@@ -4,7 +4,7 @@ import { afterEach, beforeEach, test } from "node:test";
 import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
 
 import { keepLearned, readLearned } from "./learned";
-import { forgetTopic } from "./topic-removal";
+import { forgetChats, forgetTopic } from "./topic-removal";
 
 let store: TestDatabase;
 beforeEach(() => {
@@ -32,11 +32,15 @@ test("what a Bot learned stays in its chat, once however many streams told of it
   assert.deepEqual(await idsIn(chat), ["a", "b"]);
 });
 
-test("it is read in no other chat and goes with a deleted topic", async () => {
+test("it is read in no other chat and goes with a deleted topic or Bot", async () => {
   await keepLearned(store.db, chat, learned("a", 1_000));
   await keepLearned(store.db, topic, learned("b", 1_000));
   assert.deepEqual(await idsIn(topic), ["b"]);
   await forgetTopic(store.db, topic);
   assert.deepEqual(await idsIn(topic), []);
   assert.deepEqual(await idsIn(chat), ["a"]);
+  await keepLearned(store.db, { botId: "bora", topic: null }, learned("c", 1_000));
+  await forgetChats(store.db, "ada");
+  assert.deepEqual(await idsIn(chat), []);
+  assert.deepEqual(await idsIn({ botId: "bora", topic: null }), ["c"]);
 });
