@@ -1729,25 +1729,31 @@ export class DecisionDesk extends CompanyDesk {
       each: offer.each,
       days: DECIDE_ALONE_DAYS,
     };
-    await this.db.insert(decision).values({
-      id,
-      kind: "escalation",
-      actorKind: "person",
-      actorId: ownerId,
-      botId: offer.botId,
-      // Words from a person's own conversation stay theirs, and so does what they allow by them.
-      forUser: offer.own ? ownerId : null,
-      title: newest.title,
-      options: [{ id: FROM_NOW_ON, label: newest.decided }],
-      choice: FROM_NOW_ON,
-      status: "settled",
-      settledByKind: "person",
-      settledBy: ownerId,
-      settledAt: now,
-      createdAt: now,
-      data: { lasting, suggested: { of: offer.questions.length } },
-    });
-    this.afterSettled(id);
+    const [given] = await this.db
+      .insert(decision)
+      .values({
+        id,
+        kind: "escalation",
+        actorKind: "person",
+        actorId: ownerId,
+        botId: offer.botId,
+        // Words from a person's own conversation stay theirs, and so does what they allow by them.
+        forUser: offer.own ? ownerId : null,
+        // Two owners may say yes at once, and a second permission would outlive the first one's end.
+        sourceEvent: `decide-alone:${offer.id}`,
+        title: newest.title,
+        options: [{ id: FROM_NOW_ON, label: newest.decided }],
+        choice: FROM_NOW_ON,
+        status: "settled",
+        settledByKind: "person",
+        settledBy: ownerId,
+        settledAt: now,
+        createdAt: now,
+        data: { lasting, suggested: { of: offer.questions.length } },
+      })
+      .onConflictDoNothing({ target: [decision.botId, decision.sourceEvent] })
+      .returning({ id: decision.id });
+    if (given) this.afterSettled(given.id);
   }
 
   /**

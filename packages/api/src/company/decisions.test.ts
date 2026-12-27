@@ -990,7 +990,7 @@ test("a kind of question an owner leaves to a Bot is a permission that ends like
   await testPerson(store.db, "boss", { owner: true, on: [ada] });
   const { hermes, turns } = fakeHermes();
   const theDesk = desk(hermes, { at: Date.now() });
-  await theDesk.allowDeciding("boss", {
+  const offer = {
     id: "q5",
     botId: ada,
     questions: [
@@ -999,10 +999,12 @@ test("a kind of question an owner leaves to a Bot is a permission that ends like
     ],
     each: { value: 50, currency: "EUR" },
     own: false,
-  });
+  };
+  await Promise.all([theDesk.allowDeciding("boss", offer), theDesk.allowDeciding("boss", offer)]);
   await theDesk.idle();
-  const [given] = await store.db.select().from(decision);
+  const [given, ...twice] = await store.db.select().from(decision);
   assert.ok(given);
+  assert.deepEqual(twice, [], "two presses at once give one permission");
   assert.match(turns.at(-1)?.text ?? "", /you now decide them/);
   assert.match(turns.at(-1)?.text ?? "", new RegExp(`under ${given.id}`));
 
