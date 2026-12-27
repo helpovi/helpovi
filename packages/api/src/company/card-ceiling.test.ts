@@ -98,7 +98,9 @@ test("an attempt at many times the usual use stops once and the card goes to the
     [card.ceiling?.stopped?.used, card.ceiling?.stopped?.usual, card.ceiling?.stopped?.toBotId],
     [12_000_000, null, s.main],
   );
-  assert.match(await ceilingNote(s.db, id, s.main), /12,000,000 tokens[\s\S]*you answer for it/);
+  const note = (reader: string, checking = false) => ceilingNote(s.db, id, { reader, checking });
+  assert.match(await note(s.main), /12,000,000 tokens[\s\S]*you answer for it/);
+  assert.equal(await note(s.bora, true), "", "the Bot that checks the work did not get it");
 
   s.work.start(id);
   await s.use(id, 90_000_000, s.main);
@@ -122,7 +124,24 @@ test("a large but normal card and one a person lifted go on", async (t) => {
   for (const id of [large, lifted])
     assert.equal((await companyCard(s.source, id)).status, "running");
   assert.equal((await companyCard(s.source, lifted)).ceiling?.lifted, true);
-  assert.equal(await ceilingNote(s.db, lifted, s.ada), "");
+  assert.equal(await ceilingNote(s.db, lifted, { reader: s.ada, checking: false }), "");
+  assert.deepEqual(s.logged, []);
+});
+
+test("a card that finished while Hermes's answer was lost stays with its Bot", async (t) => {
+  const s = await setup(t);
+  const id = await s.begin("Compare the suppliers");
+  await s.use(id, 12_000_000);
+  const { api } = await s.source.hermes();
+  const answer = api.request;
+  api.request = async (method, path, input) => {
+    if (!path.endsWith("/reclaim")) return answer(method, path, input);
+    s.work.finish(id, "Done.");
+    throw new Error("The connection closed.");
+  };
+  await s.look();
+  const card = await companyCard(s.source, id);
+  assert.deepEqual([card.status, card.botId, card.ceiling], ["done", s.ada, undefined]);
   assert.deepEqual(s.logged, []);
 });
 

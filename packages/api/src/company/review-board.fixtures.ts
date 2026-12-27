@@ -88,6 +88,11 @@ export async function reviewBoard(t: TestContext) {
         columns: [{ name: "all", tasks: [...cards.values()].map(({ task }) => task) }],
       });
     if (path.endsWith("/dispatch")) return input.schema.parse({ spawned: 0 });
+    // A home without the pause file, so nothing here is paused.
+    if (path === "/api/profiles")
+      return input.schema.parse({
+        profiles: [{ name: "default", path: "/nonexistent", is_default: true }],
+      });
     if (path.endsWith("/unfollow")) return input.schema.parse({ ended: 0 });
     if (method === "POST" && path.endsWith("/tasks")) {
       const made = z

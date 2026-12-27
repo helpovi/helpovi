@@ -96,17 +96,29 @@ export async function ceilingOf(db: Database, cardId: string): Promise<CardView[
 
 const tokens = (count: number) => count.toLocaleString("en-US");
 
-/** What an attempt after the stop is told: the numbers, and that the work so far is still there. */
-export async function ceilingNote(db: Database, cardId: string, reader: string): Promise<string> {
+/**
+ * What an attempt after the stop is told: the numbers, and that the work so far is still there. Only
+ * the Bot that was stopped and the one that got the card for it go on with that attempt; any other,
+ * such as the Bot that checks the finished work, has work of its own on the card and reads nothing.
+ */
+export async function ceilingNote(
+  db: Database,
+  cardId: string,
+  { reader, checking }: { reader: string; checking: boolean },
+): Promise<string> {
   const row = await rowOf(db, cardId);
   if (!row?.stoppedAt || !row.botId || row.used === null || row.ceiling === null) return "";
-  const { stoppedAt, botId, used, usual, ceiling } = row;
+  const { stoppedAt, botId, toBotId, used, usual, ceiling } = row;
+  if (reader !== botId && reader !== toBotId) return "";
+  const finish = checking
+    ? "Then finish the check the short way."
+    : "Then finish the card the short way, or hand narrower parts to the right Bots.";
   return [
     `The server ended an attempt at this card at ${stoppedAt.toISOString()}, because it had used ${tokens(used)} tokens, not counting text read again from the cache. ${
       usual === null
         ? `An attempt may use ${tokens(ceiling)} until enough cards of that Bot are finished to tell what is usual.`
         : `That Bot's finished cards usually take about ${tokens(usual)}.`
     }${botId === reader ? "" : ` The Bot ${botId} did that work, and the card came to you because you answer for it.`}`,
-    "What was done so far is kept: the files, the comments and what was changed. Read it first and find what used so much, such as a step tried again and again or far more read than needed. Then finish the card the short way, or hand narrower parts to the right Bots. Do not start over, and do not repeat what used so much. The server ends an attempt at a card once only.",
+    `What was done so far is kept: the files, the comments and what was changed. Read it first and find what used so much, such as a step tried again and again or far more read than needed. ${finish} Do not start over, and do not repeat what used so much. The server ends an attempt at a card once only.`,
   ].join("\n");
 }

@@ -45,6 +45,8 @@ export const CARDS_TO_LEARN = 10;
 const CARDS_READ = 50;
 const TIMES_USUAL = 10;
 const TIMES_LARGEST = 2;
+/** Where a card stands whose attempt ended by itself, which a reclaim never leads to. */
+const SETTLED: ReadonlySet<CardView["status"]> = new Set(["done", "archived", "blocked"]);
 
 /** The ceiling for a Bot whose finished cards took `totals` tokens each. */
 export function ceilingFor(totals: readonly number[]): { usual: number | null; ceiling: number } {
@@ -152,18 +154,14 @@ async function stopAttempt(
       () => null,
     );
     // An answer that never came does not say whether Hermes ended it. An unread card keeps the
-    // claim, so that nothing is stopped a second time.
-    const over =
-      ended ??
-      (await companyCard(source, id).then(
-        (read) => !runs(read),
-        () => true,
-      ));
+    // claim, so that nothing is stopped a second time, but changes hands no more.
+    const after = ended === null ? await companyCard(source, id).catch(() => null) : null;
+    const over = ended ?? !(after && (runs(after) || SETTLED.has(after.status)));
     if (!over) {
       await dropStop(db, id);
       return false;
     }
-    if (taker) await handUp(source, { home, native, card, taker });
+    if (taker && (ended || after)) await handUp(source, { home, native, card, taker });
     await refreshed(source, id, home, true).catch(() => undefined);
     return true;
   });

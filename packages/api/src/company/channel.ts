@@ -765,7 +765,7 @@ async function runTool(
       return noted(
         line({ kind: "card", cardId: id, handling, checking }),
         changeNote(options.db, id),
-        ceilingNote(options.db, id, profile),
+        ceilingNote(options.db, id, { reader: profile, checking }),
         checkNote(options, id),
         checking
           ? Promise.resolve("")
