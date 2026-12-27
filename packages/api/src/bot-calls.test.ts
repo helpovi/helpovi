@@ -623,11 +623,16 @@ test("a turn its own person redirected stays theirs, and another's words in it m
     { role: "user", row_id: 4, text: "mine" },
   ];
   assert.equal((await personOf(running, rows, redirects))?.id, owner.id);
+  // Hermes 1.1.1 stores a correction under the id of the request that brought it.
+  const display_metadata = { submission_id: "1e7a8fc863f8417283743c088fd0d37e" };
+  const stamped = { role: "user", row_id: 5, display_metadata };
+  assert.equal(
+    (await personOf(running, [...rows, { ...stamped, text: "mine" }], redirects))?.id,
+    owner.id,
+  );
   for (const text of ["theirs", "from elsewhere"])
-    assert.equal(
-      await personOf(running, [...rows, { role: "user", row_id: 5, text }], redirects),
-      null,
-    );
+    for (const row of [stamped, { role: "user", row_id: 5 }])
+      assert.equal(await personOf(running, [...rows, { ...row, text }], redirects), null);
   assert.equal(await personOf(`person:${member.id}/z`, rows, redirects), null);
 });
 

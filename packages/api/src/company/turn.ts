@@ -97,6 +97,13 @@ export const plainName = (name: string): string =>
     .replace(/\s+/g, " ")
     .trim();
 
+/**
+ * Whether the row is a message a person sent as one of its own. A correction of the running turn is
+ * none: Hermes stores it under the id of its request, which names nobody, or under no id at all.
+ */
+const isSent = (row: TranscriptRow): boolean =>
+  row.role === "user" && rowSubmissions(row).some((each) => submissionAuthor(each) !== null);
+
 /** What `turnPerson` reads of a Bot's connection to Hermes. */
 type TurnChat = Pick<BotConnection, "runningSubmission" | "transcript" | "redirectedBy">;
 
@@ -113,12 +120,9 @@ export async function confirmedSubmission(bot: TurnChat, session: string) {
   if (!running || !author) return null;
   const rows = await rowsToNewestMessage(
     (cursor) => bot.transcript(session, { limit: TURN_PAGE_ROWS, ...(cursor ? { cursor } : {}) }),
-    (row) => row.role === "user" && rowSubmissions(row).length > 0,
+    isSent,
   );
-  const started = Math.max(
-    ...rows.map((row) => (rowSubmissions(row).length > 0 ? (row.row_id ?? 0) : 0)),
-    0,
-  );
+  const started = Math.max(...rows.map((row) => (isSent(row) ? (row.row_id ?? 0) : 0)), 0);
   const redirects = rows.filter((row) => row.role === "user" && (row.row_id ?? 0) > started);
   for (const { text } of redirects)
     if (!text || (await bot.redirectedBy(session, text)) !== author) return null;
