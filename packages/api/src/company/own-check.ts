@@ -15,17 +15,21 @@ import { installationLanguage, personLanguage } from "./person-language";
 type Work = Pick<AssignArgs, "assignee" | "done_when" | "checked_by" | "matters">;
 type Source = CompanySource & Partial<Pick<Context, "installation">>;
 
-/** The nearest Bot that can check the work: the giver, else one above the Bot that does it. */
+/**
+ * The nearest Bot that can check the work: the giver, else one above the Bot that does it. A Bot
+ * that looks for a goal's next step may give the work to itself, and nobody checks their own.
+ */
 async function checkerFor(
   source: Source,
   giver: string,
   maker: string,
   asker: Asker,
 ): Promise<string | null> {
-  const above = (await botsAbove(source, maker)).filter((id) => id !== giver && id !== maker);
+  const others = new Set([giver, ...(await botsAbove(source, maker))]);
+  others.delete(maker);
   const { installationId } = await activeBinding(source.db, maker);
   const fitting: string[] = [];
-  for (const id of [giver, ...above]) {
+  for (const id of others) {
     const home = await activeBinding(source.db, id).catch(() => null);
     // One that is paused or out of budget would leave the card waiting for its check.
     if (home?.installationId === installationId && (await budgetDesk(source).canStart(id)))
