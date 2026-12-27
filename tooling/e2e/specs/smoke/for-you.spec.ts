@@ -53,13 +53,15 @@ test("the tab bar opens For you, with what waits or the Bots at ease, and Work w
   await expect(forYou).toHaveAttribute("aria-current", "page");
   await expect(page.locator("#for-you")).toHaveAttribute("aria-busy", "false", { timeout: 60_000 });
 
-  if (await page.locator("#for-you-empty").isVisible()) {
+  if ((await page.locator("#for-you [data-waits]").count()) === 0) {
     unreached(info, "for-you-list", "nothing waits for the owner on this development Hermes");
     unreached(info, "for-you-open", "nothing waits for the owner on this development Hermes");
-    await capture("for-you-empty", async (each) => {
-      await each.goto("/waiting");
-      await expect(each.locator("#for-you-empty")).toBeVisible({ timeout: 60_000 });
-    });
+    // A notice to the owner that is no item to open may still stand there.
+    if (await page.locator("#for-you-empty").isVisible())
+      await capture("for-you-empty", async (each) => {
+        await each.goto("/waiting");
+        await expect(each.locator("#for-you-empty")).toBeVisible({ timeout: 60_000 });
+      });
   } else {
     unreached(info, "for-you-empty", "something waits for the owner on this development Hermes");
     await capture("for-you-list", async (each) => {

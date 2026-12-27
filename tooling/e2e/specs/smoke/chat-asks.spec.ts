@@ -13,6 +13,8 @@ test.beforeAll(async ({ stack, owner }) => {
   const { cookies } = await owner.session();
   ({ policy } = await policyNow(stack, cookies));
   await restorePolicy(stack, cookies, { ...policy, approvalMode: "manual" });
+  // The chat keeps its own choice not to ask first from an earlier run, whatever the policy says.
+  await rpc(stack, "bots/setAskFirst", { botId: fixtures.bora, on: true }, cookies);
 });
 test.afterAll(async ({ stack, owner }) => {
   await restorePolicy(stack, (await owner.session()).cookies, policy);

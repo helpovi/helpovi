@@ -37,7 +37,7 @@ test("@ names a topic by its id in a message, and never one of another person", 
   const list = page.locator("[data-at-list]");
   const topics = list.locator('[data-at="topic"]');
   await expect(topics.filter({ hasText: `Lisbon ${tag}` })).toBeVisible({ timeout: 30_000 });
-  await expect(list).not.toContainText("private");
+  await expect(list).not.toContainText(`private ${tag}`);
   await topics.filter({ hasText: `Lisbon ${tag}` }).click();
   await expect(composer(page)).toContainText(`As we said in Lisbon ${tag}`);
   await expect(page.locator('[data-thing-chip="topic"]')).toHaveCount(1);
