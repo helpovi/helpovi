@@ -555,10 +555,12 @@ const NEEDS: ReadonlySet<NoteFact["kind"]> = new Set([
   "repair",
   "plea",
   "call",
-  "serverOff",
 ]);
 
-/** Whether a Bot set to `level` tells the person a note of `kind`. */
+/**
+ * Whether a Bot set to `level` tells the person a note of `kind`. The alarm for a silent server has
+ * a switch of its own, so no choice about Bots holds it back.
+ */
 export function levelHears(level: BotNotifyLevel, kind: NoteFact["kind"]): boolean {
-  return level === "all" || (level === "needs" && NEEDS.has(kind));
+  return kind === "serverOff" || level === "all" || (level === "needs" && NEEDS.has(kind));
 }

@@ -138,6 +138,17 @@ test("while it runs the server leaves a note that only the owner's iPhone can re
   assert.equal(s.service.kept.size, 0, "off takes the note back");
 });
 
+test("turning every Bot's notes off does not hold back the alarm the owner turned on", async () => {
+  const s = await setup();
+  const owner = await s.person("owner", true);
+  const { address } = await s.phone(owner);
+  await s.notifier.setBotDefault(owner, "off");
+  const alarm = s.start();
+  assert.equal((await alarm.status(owner)).phones, 1);
+  await alarm.set(owner, true);
+  assert.ok(s.service.kept.has(address));
+});
+
 test("it is not turned on where the service lacks it, the computer sleeps or no iPhone is there", async () => {
   const s = await setup();
   const owner = await s.person("owner", true);
