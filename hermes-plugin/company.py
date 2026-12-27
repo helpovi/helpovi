@@ -507,7 +507,7 @@ ASSIGN_WORK = {
                     "properties": {
                         "assignee": {
                             "type": "string",
-                            "description": "The profile name of the Bot that does this part.",
+                            "description": "The company Bot ID of the Bot that does this part.",
                         },
                         "title": {"type": "string", "maxLength": 200},
                         "body": {
@@ -538,7 +538,7 @@ ASSIGN_WORK = {
             },
             "assignee": {
                 "type": "string",
-                "description": "The profile name of the Bot that should do the work.",
+                "description": "The company Bot ID of the Bot that should do the work, from bots.list.",
             },
             "title": {
                 "type": "string",
