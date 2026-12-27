@@ -142,6 +142,7 @@ function signIn(db: DatabaseSync) {
       SELECT 'share', hex(randomblob(32)), bot_id, '[]', '{}' FROM bot_binding WHERE is_main = 1;
     INSERT INTO hermes_directory (installation_id, members, recorded_at)
       SELECT id, '[]', 1 FROM hermes_installation;
+    INSERT INTO server_beat (id, at) VALUES ('server', 1);
   `);
 }
 
@@ -300,7 +301,7 @@ test("rebasing can swap directory proofs and closes grants without changing acco
   assert.ok(
     db.prepare("SELECT 1 FROM hermes_peer WHERE paused = 1 AND credential_digest IS NULL").get(),
   );
-  for (const table of ["session", "device_code", "verification", "hermes_directory"])
+  for (const table of ["session", "device_code", "verification", "hermes_directory", "server_beat"])
     assert.equal(db.prepare(`SELECT 1 FROM ${table}`).get(), undefined);
   assert.ok(
     db

@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 const now = sql`(cast(unixepoch('subsecond') * 1000 as integer))`;
 
@@ -20,3 +20,29 @@ export const serverSetting = sqliteTable("server_setting", {
     .notNull(),
   updatedBy: text("updated_by"),
 });
+
+/**
+ * The server's last sign of life, one row with the id `server`, kept only while an owner has the
+ * alarm for a silent server on. `reached_at` is when the relay last took a note; null while it
+ * holds none that could have gone out.
+ */
+export const serverBeat = sqliteTable("server_beat", {
+  id: text("id").primaryKey(),
+  at: integer("at", { mode: "timestamp_ms" }).notNull(),
+  reachedAt: integer("reached_at", { mode: "timestamp_ms" }),
+});
+
+/**
+ * A time in which the alarm for a silent server went out or would have: `off`, the server did not
+ * run; `cut`, it ran and did not reach the relay. Kept 30 days.
+ */
+export const serverOutage = sqliteTable(
+  "server_outage",
+  {
+    id: text("id").primaryKey(),
+    kind: text("kind", { enum: ["off", "cut"] }).notNull(),
+    startedAt: integer("started_at", { mode: "timestamp_ms" }).notNull(),
+    endedAt: integer("ended_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (table) => [index("server_outage_endedAt_idx").on(table.endedAt)],
+);

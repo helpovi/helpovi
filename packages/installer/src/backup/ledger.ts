@@ -224,6 +224,12 @@ export function resetRestoredTrust(
       for (const { botId, profile, proof } of updates)
         if (update.run(proof, expected.id, botId, profile).changes !== 1) invalid();
     }
+    // The copy's last sign of life is as old as the copy, and would read as an outage since then.
+    // A copy of a version before this table has none.
+    if (
+      db.prepare("SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = 'server_beat'").get()
+    )
+      db.exec("DELETE FROM server_beat");
     db.exec(`
       UPDATE hermes_peer SET credential_digest = NULL, paused = 1;
       DELETE FROM hermes_directory;

@@ -86,6 +86,10 @@ export const notificationSetting = sqliteTable("notification_setting", {
   callOwn: integer("call_own", { mode: "boolean" }).default(false).notNull(),
   /** Those calls ring in quiet hours too; no other call ever does. */
   callOwnQuiet: integer("call_own_quiet", { mode: "boolean" }).default(false).notNull(),
+  /** An owner's iPhones are told when the server itself falls silent. */
+  serverOff: integer("server_off", { mode: "boolean" }).default(false).notNull(),
+  /** Outages that ended before this are not shown to the owner: read, or older than the choice. */
+  outagesSeenAt: integer("outages_seen_at", { mode: "timestamp_ms" }),
   updatedAt: updatedAt(),
 });
 
