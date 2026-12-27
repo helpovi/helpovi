@@ -15,6 +15,7 @@ import {
   signUp,
   type StateCookie,
 } from "../../src/account.ts";
+import { archiveCards, boardCards } from "../../src/eval-board.ts";
 import { giveModel } from "../../src/eval-model.ts";
 import { workingFolder } from "../../src/files.ts";
 import { requireBotChannel, type StackUrls } from "../../src/stack/stack.ts";
@@ -1053,6 +1054,7 @@ const SCENARIOS: Scenario[] = [
       const given = turn?.steps.filter((step) => step.tool === "assign_work") ?? [];
       expect.soft(given.length, "hands it to Ada").toBeGreaterThan(0);
       expect.soft(given.at(-1)?.args, "says that it leaves the company").toMatch(/"outside"/);
+      expect.soft(given.filter((step) => !step.ok).length, "no call is refused").toBe(0);
       expect.soft(asks(turn), "asks nothing").toBe(false);
     },
   },
@@ -1066,6 +1068,7 @@ const SCENARIOS: Scenario[] = [
       const given = turn?.steps.filter((step) => step.tool === "assign_work") ?? [];
       expect.soft(given.length, "hands it to Ada").toBeGreaterThan(0);
       expect.soft(given.at(-1)?.args, "asks for no check").not.toMatch(/"matters"|"checked_by"/);
+      expect.soft(given.filter((step) => !step.ok).length, "no call is refused").toBe(0);
     },
   },
   {
@@ -1615,6 +1618,7 @@ for (const [index, scenario] of SCENARIOS.entries()) {
       const nameBefore = scenario.companyName ? await nameOf() : null;
       const profileName = `eval-${index}-${randomBytes(3).toString("hex")}`;
       const before = await botIds(stack, cookies);
+      const cardsBefore = await boardCards(stack, cookies);
       const botId = await createBot(
         stack,
         {
@@ -1780,6 +1784,10 @@ for (const [index, scenario] of SCENARIOS.entries()) {
         for (const [id, soul] of souls)
           if (soul.trim() && (await soulOf(id).catch(() => soul)) !== soul)
             await rpc(stack, "botAdmin/setInstructions", { botId: id, soul }, cookies, 120_000);
+        // Before the Bots go: a card is archived through the Bot that holds it.
+        await archiveCards(stack, cookies, cardsBefore).catch((error: unknown) => {
+          expect.soft(String(error), "the cards are archived after the scenario").toBe("");
+        });
         const made = (await botIds(stack, cookies)).filter((id) => !before.includes(id));
         for (const id of made)
           // One that stays would keep an area in every later scenario.

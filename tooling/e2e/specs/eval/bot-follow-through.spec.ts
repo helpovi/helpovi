@@ -6,6 +6,7 @@ import { DatabaseSync } from "node:sqlite";
 import type { BrowserContext, Page } from "@playwright/test";
 
 import { createBot, listedBots, rpc, type StateCookie } from "../../src/account.ts";
+import { archiveCards, boardCards } from "../../src/eval-board.ts";
 import { giveModel } from "../../src/eval-model.ts";
 import { workingFolder } from "../../src/files.ts";
 import { requireBotChannel, type StackUrls } from "../../src/stack/stack.ts";
@@ -37,6 +38,7 @@ const keep = (name: string, seen: unknown) => {
 let botId = "";
 let goalId = "";
 let captions = "";
+let cardsBefore: string[] = [];
 
 /** The run's own database, beside the installation its working folder belongs to. */
 function database<T>(use: (db: DatabaseSync) => T): T {
@@ -95,6 +97,7 @@ test.beforeAll(async ({ owner, stack }) => {
       await rpc(stack, "botAdmin/delete", { botId: each.id }, cookies, 300_000).catch(
         () => undefined,
       );
+  cardsBefore = await boardCards(stack, cookies);
   botId = await createBot(
     stack,
     {
@@ -139,6 +142,9 @@ test.afterAll(async ({ owner, stack }) => {
   test.setTimeout(300_000);
   const { cookies } = await owner.session();
   await rpc(stack, "goals/archive", { id: goalId }, cookies, 60_000).catch(() => undefined);
+  await archiveCards(stack, cookies, cardsBefore).catch((error: unknown) => {
+    expect.soft(String(error), "the cards are archived").toBe("");
+  });
   const gone = await rpc(stack, "botAdmin/delete", { botId }, cookies, 300_000);
   if (isRecord(gone)) await rpc(stack, "trash/purge", { id: gone.trash }, cookies, 300_000);
   rmSync(join(workingFolder(), "bots", botId), { recursive: true, force: true });
