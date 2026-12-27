@@ -912,7 +912,7 @@ test("a question of a chat reaches a phone within a day, because it stays open",
       kind: "ask",
       botId: ada,
       botName: "ADA",
-      ask: { kind: "question", id: "q1", sessionId: "s1", questions },
+      ask: { kind: "question", id: "q1", questions },
     },
   });
   assert.equal(s.sent[0]?.ttl, 86_400);
