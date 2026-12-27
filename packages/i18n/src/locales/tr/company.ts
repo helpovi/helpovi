@@ -1259,6 +1259,7 @@ export const company: Catalog["company"] = {
       idle: "Bu hedef geride kalır ya da işi biterse bir Bot sıradaki adımı arar.",
       looking: "{{bot}} sıradaki adımı arıyor.",
       lookingSomebody: "Bir Bot sıradaki adımı arıyor.",
+      needs: "{{bot}} sıradaki adımı aramaya devam etmek için seni bekliyor.",
       open: "Görevi aç",
       waits: "Bot’lar yeniden bakacak: {{date}}.",
       left: "Bu hedefle {{name}} ilgileniyor · {{time}}",

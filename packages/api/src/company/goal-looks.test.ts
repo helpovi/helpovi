@@ -220,3 +220,16 @@ test("a Bot's date is kept, only the looking Bot gives one, and a person's own g
   const [view] = (await s.desk.state()).goals;
   assert.equal(view?.drive?.left?.by, "ece");
 });
+
+test("a look that stands still until a person helps says so, and no other look joins it", async (t) => {
+  const s = await setup(t, 40);
+  await s.look(0);
+  await s.look(25);
+  const look = async () => (await s.desk.state()).goals[0]?.drive?.look;
+  assert.equal((await look())?.needsPerson, undefined);
+  const { task } = s.detail((await s.asked())[0]?.cardId ?? "");
+  task.status = "blocked";
+  assert.equal((await look())?.needsPerson, true);
+  await s.look(25 + 10 * DAY);
+  assert.equal((await s.asked()).length, 1);
+});

@@ -45,10 +45,14 @@ export async function goalsLeft(
 export const lookOpen = (row: DriveRow | undefined): row is DriveRow & { lookCardId: string } =>
   !!row?.lookCardId && row.lookEndedAt === null;
 
-/** How the search for each goal's next step stands, for the goals that have something to show. */
+/**
+ * How the search for each goal's next step stands, for the goals that have something to show.
+ * `blocked` says whether a card stands still until a person does something.
+ */
 export async function driveViews(
   db: Reader,
   rows: readonly LeftRow[],
+  blocked: (cardId: string) => boolean,
 ): Promise<Map<string, GoalDriveView>> {
   if (rows.length === 0) return new Map();
   const left = await goalsLeft(db, rows);
@@ -70,7 +74,12 @@ export async function driveViews(
         left: leftTo,
         look:
           lookOpen(row) && row.lookAt
-            ? { botId: row.lookBotId, cardId: row.lookCardId, at: row.lookAt.getTime() }
+            ? {
+                botId: row.lookBotId,
+                cardId: row.lookCardId,
+                at: row.lookAt.getTime(),
+                ...(blocked(row.lookCardId) ? { needsPerson: true as const } : {}),
+              }
             : null,
         stoppedAt: leftTo ? null : (row?.stoppedAt?.getTime() ?? null),
         wait:

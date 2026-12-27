@@ -83,7 +83,13 @@ export const goalDriveSchema = z.object({
   left: z.object({ by: z.string(), at: z.number() }).nullable(),
   /** The look under way: its Bot and card, null for a reader who may not see them. */
   look: z
-    .object({ botId: botIdSchema.nullable(), cardId: z.string().nullable(), at: z.number() })
+    .object({
+      botId: botIdSchema.nullable(),
+      cardId: z.string().nullable(),
+      at: z.number(),
+      /** The card stands still until a person does something, and no other look begins meanwhile. */
+      needsPerson: z.literal(true).optional(),
+    })
     .nullable(),
   /** Since when nobody was found to have a next step. */
   stoppedAt: z.number().nullable(),

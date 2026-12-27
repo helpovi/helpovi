@@ -1257,6 +1257,7 @@ export const company = {
       idle: "When this goal falls behind or has no work, a Bot looks for its next step.",
       looking: "{{bot}} is looking for the next step.",
       lookingSomebody: "A Bot is looking for the next step.",
+      needs: "{{bot}} needs you to go on looking for the next step.",
       open: "Open the task",
       waits: "Bots look again on {{date}}.",
       left: "{{name}} sees to this goal · {{time}}",

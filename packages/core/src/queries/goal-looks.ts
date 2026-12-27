@@ -40,7 +40,7 @@ export function useLeaveGoal(id: string) {
 
 /** Who finds a goal's next step now, in words. */
 export interface GoalStepLine {
-  tone: "stopped" | "left" | "looking" | "waits" | "idle";
+  tone: "stopped" | "left" | "looking" | "needs" | "waits" | "idle";
   title: string;
   detail: string | null;
   /** The card of the look under way, for a reader who may open it. */
@@ -73,7 +73,15 @@ export function useGoalStep(): (
           }),
         );
       if (drive?.look) {
-        const { botId, cardId } = drive.look;
+        const { botId, cardId, needsPerson } = drive.look;
+        // Only who may open the card can give what it needs.
+        if (needsPerson && botId && cardId)
+          return line(
+            "needs",
+            t("company.goals.step.needs", { bot: botName(botId) }),
+            null,
+            cardId,
+          );
         const title = botId
           ? t("company.goals.step.looking", { bot: botName(botId) })
           : t("company.goals.step.lookingSomebody");

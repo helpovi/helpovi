@@ -555,7 +555,7 @@ export class GoalDesk extends CompanyDesk {
               .where(inArray(user.id, givers))
           ).map(({ id, name }) => [id, name] as const),
     );
-    const drives = await driveViews(this.db, goals);
+    const drives = await driveViews(this.db, goals, (id) => statuses?.get(id) === "blocked");
     for (const row of goals) {
       const { thisWeek, lastWeek } = await this.weeks(row.id, now, zone);
       const drive = drives.get(row.id);
