@@ -98,6 +98,8 @@ appId: com.novogent.bot
     timeout: 20000
 - tapOn:
     id: "preset-own"
+# The ready-made choices fold away over it.
+- waitForAnimationToEnd
 - tapOn:
     id: "routine-what"
 - inputText: "Say good morning"

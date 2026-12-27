@@ -67,8 +67,8 @@ appId: com.novogent.bot
 
 # The policy saves from its foot and one press puts it back.
 - openLink: novogent://company/policy
-- extendedWaitUntil:
-    visible:
+- scrollUntilVisible:
+    element:
       id: "edit-spend"
     timeout: 20000
 - tapOn:

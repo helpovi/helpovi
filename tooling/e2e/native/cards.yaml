@@ -36,6 +36,12 @@ appId: com.novogent.bot
       - swipe:
           start: "50%,20%"
           end: "50%,40%"
+# With large text only its edge may show, under the header.
+- scrollUntilVisible:
+    element:
+      id: "ask-choice-1"
+    direction: UP
+    visibilityPercentage: 100
 - tapOn:
     id: "ask-choice-1"
 - extendedWaitUntil:

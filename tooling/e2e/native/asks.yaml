@@ -107,12 +107,37 @@ appId: com.novogent.bot
       platform: Android
     commands:
       - hideKeyboard
+# Each question is reached from above, which puts the keyboard away and the card in full view.
+- repeat:
+    times: 4
+    while:
+      notVisible:
+        id: "ask-away"
+    commands:
+      - swipe:
+          start: 50%, 30%
+          end: 50%, 80%
+- tapOn:
+    id: "ask-away"
+- waitForAnimationToEnd
 - tapOn:
     id: "ask-choice-0"
 - extendedWaitUntil:
     visible:
       id: "ask-send"
     timeout: 60000
+- repeat:
+    times: 4
+    while:
+      notVisible:
+        id: "ask-away"
+    commands:
+      - swipe:
+          start: 50%, 30%
+          end: 50%, 80%
+- tapOn:
+    id: "ask-away"
+- waitForAnimationToEnd
 - tapOn:
     id: "ask-choice-0"
 - tapOn:
