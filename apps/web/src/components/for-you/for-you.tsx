@@ -79,6 +79,7 @@ import { Repairs, RepairTitle } from "./repairs";
 import { StalledGoals, StalledGoalTitle } from "./stalled-goals";
 import { Repeats } from "./repeats";
 import { RoutineOffers } from "./routine-offers";
+import { DecideAloneOffers } from "./decide-alone";
 import { SendSuggestions } from "./send-trust";
 import { SharedLessons } from "./shared-lessons";
 import { UnsentMessages } from "./unsent-messages";
@@ -127,6 +128,7 @@ export function ForYouScreen({ open }: { open?: string }) {
     missed,
     repeats,
     suggestions,
+    alone,
     offers,
     shares,
     reminders,
@@ -283,6 +285,7 @@ export function ForYouScreen({ open }: { open?: string }) {
         {nothing || !wide ? <BudgetWarning /> : null}
         <SharedLessons waiting={shares.waiting} fresh={shares.fresh} />
         <SendSuggestions suggestions={suggestions} />
+        <DecideAloneOffers offers={alone} />
         <RoutineOffers offers={offers} />
         <AskLink />
       </div>

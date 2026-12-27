@@ -26,7 +26,7 @@ async function answer(page: Page, choice: string, nth: number): Promise<void> {
   ).toHaveCount(nth, { timeout: 60_000 });
 }
 
-test("a Bot's questions and the plain yeses among them are counted by week", async ({
+test("a Bot's questions and plain yeses are counted by week, and five in a row offer to leave them to it", async ({
   page,
   owner,
   stack,
@@ -65,5 +65,18 @@ test("a Bot's questions and the plain yeses among them are counted by week", asy
   await page.goto("/company/usage");
   await expect(weeks(page, "all").locator("#weeks-questions [data-now]")).toHaveText(/[1-9]/, {
     timeout: 60_000,
+  });
+
+  // Five plain yeses in a row on one kind of question offer it to the Bot, once.
+  await page.goto(`/bots/${bot}`);
+  for (let nth = 2; nth <= 5; nth++) await answer(page, "Oat", nth);
+  await page.goto("/waiting");
+  const offer = page.locator(`[data-decide-alone][data-bot="${bot}"]`);
+  await expect(offer).toHaveCount(1, { timeout: 60_000 });
+  await expect(offer).toContainText("Which colour should the cover be?");
+  await offer.locator('[data-action="yes"]').click();
+  await expect(offer).toHaveCount(0);
+  expect(await rpc(stack, "company/decisions", { bot }, cookies)).toMatchObject({
+    decisions: [{ choice: "always", settledBy: { kind: "person" } }],
   });
 });

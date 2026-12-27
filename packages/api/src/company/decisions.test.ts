@@ -985,6 +985,39 @@ test("a copy an answer left waiting is told of, and a long list of copies is ans
   }
 });
 
+test("a kind of question an owner leaves to a Bot is a permission that ends like any other", async (t) => {
+  const { ada } = await bots(t);
+  await testPerson(store.db, "boss", { owner: true, on: [ada] });
+  const { hermes, turns } = fakeHermes();
+  const theDesk = desk(hermes, { at: Date.now() });
+  await theDesk.allowDeciding("boss", {
+    id: "q5",
+    botId: ada,
+    questions: [
+      { title: "Refund the late parcel?", decided: "Refund", at: 2 },
+      { title: "Refund a late parcel?", decided: "Refund", at: 1 },
+    ],
+    each: { value: 50, currency: "EUR" },
+    own: false,
+  });
+  await theDesk.idle();
+  const [given] = await store.db.select().from(decision);
+  assert.ok(given);
+  assert.match(turns.at(-1)?.text ?? "", /you now decide them/);
+  assert.match(turns.at(-1)?.text ?? "", new RegExp(`under ${given.id}`));
+
+  const caller: BotCaller = { profile: ada, person: null, work: { userId: "boss" } };
+  const may = (value: number) =>
+    requirePermission({ db: store.db }, caller, given.id, { value, currency: "EUR" });
+  await may(50);
+  await assert.rejects(may(51), /up to 50 EUR/);
+
+  await theDesk.reverse({ kind: "person", id: "boss" }, { id: given.id }, true);
+  await theDesk.idle();
+  await assert.rejects(may(50), /No permission/);
+  assert.match(turns.at(-1)?.text ?? "", /took back what you were allowed from now on/);
+});
+
 test("a Bot says what its own waiting draft rests on, and nobody else's or a sent one", async () => {
   const { hermes } = fakeHermes();
   const company = desk(hermes, { at: Date.UTC(2026, 11, 4, 9) });

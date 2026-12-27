@@ -7,6 +7,7 @@ import {
 } from "@novogent/core";
 import {
   useAskedOfMe,
+  useDecideAlone,
   useForYouUnread,
   useLaterMessages,
   useMailNotices,
@@ -46,6 +47,7 @@ function useWithOwn<T extends { count: number }>(waiting: T) {
   const missed = useMissedRoutines();
   const repeats = useRepeats();
   const { suggestions } = useSendTrust();
+  const alone = useDecideAlone();
   const offers = useRoutineOffers();
   const shares = useNewShares();
   const reminders = useReminders();
@@ -61,6 +63,7 @@ function useWithOwn<T extends { count: number }>(waiting: T) {
     missed.length +
     repeats.length +
     suggestions.length +
+    alone.length +
     offers.length +
     shares.count +
     reminders.due.length +
@@ -84,6 +87,7 @@ function useWithOwn<T extends { count: number }>(waiting: T) {
     missed,
     repeats,
     suggestions,
+    alone,
     offers,
     shares,
     reminders,

@@ -40,6 +40,7 @@ export function useForYouUnread(): ReturnType<typeof useUnread> {
     orpc.budget.missed.key(),
     orpc.actions.repeats.key(),
     orpc.company.sendTrust.key(),
+    orpc.company.decideAlone.key(),
     orpc.routineOffers.list.key(),
     orpc.memory.newShares.key(),
     orpc.reminders.list.key(),

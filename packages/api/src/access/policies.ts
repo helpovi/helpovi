@@ -708,6 +708,8 @@ export const ACCESS_POLICIES: Policies<typeof appRouter> = {
     workingWeeks: owner,
     sendTrust: owner,
     answerSendTrust: owner,
+    decideAlone: owner,
+    answerDecideAlone: owner,
     explainDraft: filtered(BY_BOT),
     answerReview: filtered(BY_BOT),
     reverse: filtered(BY_BOT),

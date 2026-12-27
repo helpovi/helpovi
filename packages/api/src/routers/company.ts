@@ -131,8 +131,10 @@ import {
   type PolicyView,
 } from "../schemas/company";
 import { explainDraftInputSchema } from "../schemas/draft-basis";
+import { answerDecideAloneSchema, decideAloneSchema } from "../schemas/decide-alone";
 import { answerSendTrustSchema, sendTrustSchema } from "../schemas/send-trust";
 import { workingWeeksInputSchema, workingWeeksSchema } from "../schemas/working-weeks";
+import { leaveDecideAlone, readDecideAlone } from "../company/decide-alone";
 import { leaveSendTrust, readSendTrust } from "../company/send-trust";
 import { workingWeeks } from "../company/working-weeks";
 import { standingSend } from "../company/standing-permissions";
@@ -819,6 +821,28 @@ export const companyRouter = {
         if (under) await decisionDesk(context).reverse(context.actor, { id: under }, true);
       }
       return readSendTrust(context.db, context.access);
+    }),
+
+  /** The kinds of question whose recommendation was taken five times in a row, to leave to the Bot. */
+  decideAlone: superadminProcedure
+    .output(decideAloneSchema)
+    .handler(({ context }) => readDecideAlone(context.db, context.access)),
+
+  /**
+   * An owner's answer to an offer that still stands: yes lets the Bot decide that kind of question
+   * itself, and no keeps the offer away for a while.
+   */
+  answerDecideAlone: signedInOwnerProcedure
+    .input(answerDecideAloneSchema)
+    .output(decideAloneSchema)
+    .errors({ NOT_FOUND: {} })
+    .handler(async ({ context, input, errors }) => {
+      const offers = await readDecideAlone(context.db, context.access);
+      const found = offers.find(({ id }) => id === input.id);
+      if (!found) throw errors.NOT_FOUND();
+      if (input.yes) await decisionDesk(context).allowDeciding(context.person.id, found);
+      else await leaveDecideAlone(context.db, found, context.person.id);
+      return readDecideAlone(context.db, context.access);
     }),
 
   /** A Bot says what its own waiting draft rests on and where it is not sure. */

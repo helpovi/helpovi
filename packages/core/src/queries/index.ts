@@ -65,6 +65,7 @@ export * from "./company-live.ts";
 export * from "./company-rules.ts";
 export * from "./computer.ts";
 export * from "./connections.ts";
+export * from "./decide-alone.ts";
 export * from "./decisions.ts";
 export * from "./decisions-review.ts";
 export * from "./decisions-rule.ts";

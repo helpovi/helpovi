@@ -86,7 +86,8 @@ import {
   waysOf,
 } from "./standing-permissions";
 import { quoted } from "./turn";
-import { foldText } from "../schemas/fold-text";
+import { foldedWords, kindWords, sameStem } from "./words-alike";
+import { DECIDE_ALONE_DAYS, type DecideAloneOffer } from "../schemas/decide-alone";
 import type { DraftBasis } from "../schemas/draft-basis";
 import { copyKeyOf } from "../schemas/held-action";
 import type { SendSuggestion } from "../schemas/send-trust";
@@ -917,23 +918,6 @@ export async function waitingTakeover(
 /** How many settled decisions a search for precedents reads, the newest first. */
 const PRECEDENTS_READ = 1000;
 
-const foldedWords = (text: string): string[] =>
-  foldText(text)
-    .folded.split(/[^\p{L}\p{N}]+/u)
-    .filter((word) => word.length >= 3);
-
-/**
- * Whether two folded words are forms of one, as "renewal" and "renew" or "yenileme" and "yeniledik":
- * they begin alike for at least four letters and most of the shorter one.
- */
-function sameStem(a: string, b: string): boolean {
-  if (a === b) return true;
-  const shorter = Math.min(a.length, b.length);
-  let alike = 0;
-  while (alike < shorter && a[alike] === b[alike]) alike++;
-  return alike >= 4 && alike >= shorter * 0.7;
-}
-
 /**
  * Earlier settled decisions of `bots` like `query`, for a Bot to follow one level lower (plan 5.4).
  * A case is like it when it holds most of the words in any form; the closest come first.
@@ -1111,6 +1095,8 @@ function turnText(
     return `${mark}\nNobody answered your escalation ${title} by its deadline, so ${ownerActionOf(row) ? "it was not allowed" : `your silence default applies: ${label ?? ""}`}. Carry on with the work on that basis.`;
   if (own)
     return `${mark}\n${who} answered your escalation ${title} in their own words instead of picking one of your options: ${note}.\nCarry on with the work on that basis.`;
+  if (row.data?.suggested)
+    return `${mark}\n${who} took what you recommended on ${title} and on the questions like it before, so you now decide them, whether you would escalate them or ask them in a chat.${lastingText(row)} Nothing has to be done now.`;
   const action = outcome && ownerActionOf(row);
   if (action && gaveStanding(row))
     return `${mark}\n${who} allowed your escalation ${title}, and Novogent made the call ${action.name} once with the input you recorded.${said} ${outcome} Do not make that call again. They also allowed you the action ${action.name} from now on: run it yourself with run_novogent_action, without escalating.${lastingText(row) || ` ${LASTS}`} Carry on with the work on that basis.`;
@@ -1724,6 +1710,42 @@ export class DecisionDesk extends CompanyDesk {
       settledAt: now,
       createdAt: now,
       data: { ways: [way], suggested: { unchanged, of } },
+    });
+    this.afterSettled(id);
+  }
+
+  /**
+   * Leaves one kind of question to a Bot, as an owner said yes to after its last recommendations
+   * were all taken: the same permission the answer that lasts gives, which `reverse` ends.
+   */
+  async allowDeciding(ownerId: string, offer: DecideAloneOffer): Promise<void> {
+    const [newest] = offer.questions;
+    if (!newest) return;
+    const id = newId();
+    const now = new Date(this.now());
+    const lasting: Lasting = {
+      covers: kindWords(offer.questions.map(({ title }) => title)),
+      actions: [],
+      each: offer.each,
+      days: DECIDE_ALONE_DAYS,
+    };
+    await this.db.insert(decision).values({
+      id,
+      kind: "escalation",
+      actorKind: "person",
+      actorId: ownerId,
+      botId: offer.botId,
+      // Words from a person's own conversation stay theirs, and so does what they allow by them.
+      forUser: offer.own ? ownerId : null,
+      title: newest.title,
+      options: [{ id: FROM_NOW_ON, label: newest.decided }],
+      choice: FROM_NOW_ON,
+      status: "settled",
+      settledByKind: "person",
+      settledBy: ownerId,
+      settledAt: now,
+      createdAt: now,
+      data: { lasting, suggested: { of: offer.questions.length } },
     });
     this.afterSettled(id);
   }

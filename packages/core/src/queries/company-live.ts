@@ -25,6 +25,7 @@ export function refreshDecisionLists(orpc: Api["orpc"], queryClient: QueryClient
   void queryClient.invalidateQueries({ queryKey: orpc.company.decisions.key() });
   void queryClient.invalidateQueries({ queryKey: orpc.company.waiting.key() });
   void queryClient.invalidateQueries({ queryKey: orpc.company.sendTrust.key() });
+  void queryClient.invalidateQueries({ queryKey: orpc.company.decideAlone.key() });
   void queryClient.invalidateQueries({ queryKey: orpc.company.workingWeeks.key() });
 }
 
