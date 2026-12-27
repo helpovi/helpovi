@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import type { MarkPlace } from "@novogent/api/schemas/file-marks";
+
 import {
   NOT_POINTING,
   pointed,
@@ -77,4 +79,29 @@ export function usePointing(): Pointing {
     () => ({ ...state, start, stop, move: tell, show, hear, connect }),
     [state, start, stop, tell, show, hear, connect],
   );
+}
+
+/** The comments on a file, as far as showing the place of one goes. */
+type AskedPlace = { shown: { mark: { place: MarkPlace } } | null } | null;
+
+/** Brings the part a comment names into view when the person asks for its place. */
+export function useShownPart({ show }: Pointing, marks: AskedPlace): void {
+  const shown = marks?.shown ?? null;
+  useEffect(() => {
+    if (shown?.mark.place.kind === "part") show(shown.mark.place.selector);
+  }, [shown, show]);
+}
+
+/** A page's reader: the page or its code, whichever holds the place of the comment asked for. */
+export function usePageOrCode(marks: AskedPlace) {
+  const [shown, setShown] = useState<"page" | "code">("page");
+  const pointing = usePointing();
+  useShownPart(pointing, marks);
+  const asked = marks?.shown ?? null;
+  // Words were marked in the page's code, so that is where they are shown; a part, in the page.
+  useEffect(() => {
+    if (asked?.mark.place.kind === "words") setShown("code");
+    if (asked?.mark.place.kind === "part") setShown("page");
+  }, [asked]);
+  return { shown, setShown, pointing };
 }

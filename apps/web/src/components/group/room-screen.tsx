@@ -12,7 +12,13 @@ import {
   type FileMark,
   type GroupUpload,
 } from "@novogent/core";
-import { ReplyNotesContext, useReplyNotes, useRoom, type PanelFile } from "@novogent/core/queries";
+import {
+  type MarksSending,
+  ReplyNotesContext,
+  useReplyNotes,
+  useRoom,
+  type PanelFile,
+} from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { cn } from "@novogent/ui/lib/utils";
 import { useNavigate } from "@tanstack/react-router";
@@ -33,7 +39,7 @@ import "@/components/chat/chat.css";
 import { PausedNotice } from "@/components/company/pause";
 import { carriesFiles } from "@/components/files/drag";
 import { MarkingContext, SentMarkContext } from "@/components/marks/marking";
-import { useMarkedSend, type MarksSending } from "@/components/marks/send";
+import { useMarkedSend } from "@/components/marks/send";
 import { useShowSentMark } from "@/components/marks/sent";
 import { RosterMachines, useBotMachines } from "@/components/roster/machines";
 import { useOnline, useWide } from "@/components/shell/browser";

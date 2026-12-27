@@ -7,7 +7,7 @@ import {
 } from "@novogent/api/schemas/later";
 import { useTranslation } from "@novogent/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 
 import { fileSize } from "../chat/attachments.ts";
 import { splitLater } from "../chat/later.ts";
@@ -152,5 +152,26 @@ export function useLater(audience?: string) {
         : change.isPending
           ? change.variables.id
           : null,
+  };
+}
+
+/**
+ * Keeps a chat's message for its time or until its Bot may work. When it was not kept, its files go
+ * back through `giveBack`, and only while the chat they were picked in is still the open one.
+ */
+export function useKeepLater<F extends NewLater["files"][number]>(
+  chat: string,
+  audience: string | undefined,
+  giveBack: (files: F[]) => void,
+) {
+  const { set } = useLater(audience);
+  const shown = useRef(chat);
+  useEffect(() => {
+    shown.current = chat;
+  }, [chat]);
+  return async (text: string, files: F[], sendAt?: number): Promise<boolean> => {
+    const kept = await set(chat, { text, files, ...(sendAt === undefined ? {} : { sendAt }) });
+    if (!kept && shown.current === chat) giveBack(files);
+    return kept;
   };
 }

@@ -6,16 +6,13 @@ import {
   type FileMark,
   type MarkSending,
 } from "@novogent/core";
-import { readMarkChanges } from "@novogent/core/queries";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useMarkedSend as useSend, type MarksSending } from "@novogent/core/queries";
+import { useCallback } from "react";
 
 import { readChatFile } from "@/components/chat/chat-file";
 import { readFile } from "@/components/files/shared";
 import { readColours } from "@/lib/token-colours";
-import { client } from "@/utils/orpc";
 
-/** A message waits this long for its marked files at most, then goes without what is still missing. */
-const WAIT_MS = 8000;
 /** The longer side of a numbered copy: enough to read, and small enough to go quickly. */
 const COPY_SIDE = 1600;
 
@@ -115,26 +112,21 @@ function picturesOf(
   return [...pictures.values()];
 }
 
-const NOTHING = { sending: new Map<string, MarkSending>(), copies: [] };
-
-/** What is known of the marked files as the message goes, by the comment's id; nothing without any. */
-export type MarksSending = ReadonlyMap<string, MarkSending> | undefined;
-
 /** Makes a copy one of the message's files, `beside` those it has; null when it cannot be one. */
 type Stage<Staged> = (file: File, beside: readonly Staged[]) => Promise<Staged | null>;
 
-/** What a message with comments takes along: what became of the files, and the numbered copies. */
-async function prepare<Staged>(
+/** Numbered copies of the marked pictures, noted in `sending`; at most `room` files in all. */
+async function copiesOf<Staged>(
   quotes: readonly DraftQuote[],
   files: readonly Staged[],
-  limit: number,
+  room: number,
   stage: Stage<Staged>,
-): Promise<{ sending: Map<string, MarkSending>; copies: Staged[] }> {
-  const sending = await readMarkChanges(client, quotes);
+  sending: Map<string, MarkSending>,
+): Promise<Staged[]> {
   const copies: Staged[] = [];
   const names = new Set<string>();
   for (const marks of picturesOf(quotes, sending)) {
-    if (files.length + copies.length >= limit) break;
+    if (files.length + copies.length >= room) break;
     const base = (marks[0]?.mark.name ?? "").replace(/\.[^.]*$/, "") || "picture";
     let name = `${base}-marked.png`;
     for (let twin = 2; names.has(name); twin++) name = `${base}-marked-${twin}.png`;
@@ -149,22 +141,15 @@ async function prepare<Staged>(
       // The comment names the spot in words, so the message goes without its copy.
     }
   }
-  return { sending, copies };
+  return copies;
 }
 
-/**
- * Sends a message whose comments stand in files: it first looks whether those files changed and
- * draws the comments' numbers on a copy of each marked picture. A message without such comments
- * goes at once. `preparing` is true meanwhile, when nothing in the message may change.
- */
+/** Sends a message with comments on files, with their numbers drawn on a copy of each picture. */
 export function useMarkedSend<Staged, Rest extends unknown[], Sent>({
-  chat,
-  quotes,
   limit,
   stage,
-  send,
+  ...message
 }: {
-  /** Names the open chat: a message begun in one never leaves in another. */
   chat: string;
   quotes: readonly DraftQuote[];
   /** How many files a message carries. */
@@ -178,44 +163,13 @@ export function useMarkedSend<Staged, Rest extends unknown[], Sent>({
     copied: boolean,
     ...rest: Rest
   ) => Sent;
-}): {
-  submit: (text: string, files: Staged[], ...rest: Rest) => Sent | Promise<Sent | null>;
-  preparing: boolean;
-} {
-  const [preparing, setPreparing] = useState(false);
-  // The message goes through the chat as it stands when it leaves, not when Send was pressed.
-  const latest = useRef(send);
-  useEffect(() => {
-    latest.current = send;
-  }, [send]);
-  const open = useRef<string | null>(null);
-  useEffect(() => {
-    open.current = chat;
-    setPreparing(false);
-    return () => {
-      open.current = null;
-    };
-  }, [chat]);
-  const submit = useCallback(
-    (text: string, files: Staged[], ...rest: Rest): Sent | Promise<Sent | null> => {
-      if (!quotes.some(({ mark }) => mark))
-        return latest.current(text, files, undefined, false, ...rest);
-      setPreparing(true);
-      const late = new Promise<typeof NOTHING>((resolve) =>
-        setTimeout(() => resolve(NOTHING), WAIT_MS),
-      );
+}) {
+  const { quotes } = message;
+  const copy = useCallback(
+    (text: string, files: readonly Staged[], sending: Map<string, MarkSending>) =>
       // A command takes no files, so a copy would turn it into a plain message.
-      const room = parseSlash(text.trim()) ? 0 : limit;
-      return Promise.race([prepare(quotes, files, room, stage), late])
-        .catch(() => NOTHING)
-        .then(({ sending, copies }) => {
-          // Whoever left the chat meanwhile finds the message where they left it, unsent.
-          if (open.current !== chat) return null;
-          setPreparing(false);
-          return latest.current(text, [...files, ...copies], sending, copies.length > 0, ...rest);
-        });
-    },
-    [chat, quotes, limit, stage],
+      copiesOf(quotes, files, parseSlash(text.trim()) ? 0 : limit, stage, sending),
+    [quotes, limit, stage],
   );
-  return { submit, preparing };
+  return useSend<Staged, Rest, Sent>({ ...message, copy });
 }

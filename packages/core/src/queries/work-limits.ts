@@ -198,12 +198,17 @@ export function useReachedLimits(): ReachedLimit[] {
 }
 
 /** A reached limit in words, with the work that used most of it and the press that allows more. */
-export function useReachedLimit(
-  { of, botId, team, until, top }: ReachedLimit,
-  { botName, teamName }: { botName: NameOfBot; teamName: (lead: string) => string },
-) {
+export function useReachedLimit({ of, botId, team, until, top }: ReachedLimit, botName: NameOfBot) {
   const { t, i18n } = useTranslation();
   const { orpc, tell } = useApi();
+  // The budget names the lead of every team; only a team's limit has to ask for it.
+  const budget = useQuery({
+    ...orpc.budget.state.queryOptions(),
+    enabled: team !== null,
+    meta: { ownErrorState: true },
+  });
+  const teamName = (lead: string) =>
+    budget.data?.teams.find((each) => each.lead === lead)?.name ?? "";
   const queryClient = useQueryClient();
   const numbers = useNumbers();
   const allow = useMutation(

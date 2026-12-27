@@ -1,6 +1,11 @@
-import type { RoutineDraft, StartChoice, StartDraft } from "@novogent/core";
-import { looksAtApp, SOON_MINUTES, withStart } from "@novogent/core";
-import { useReadyStarts, useStartPreview } from "@novogent/core/queries";
+import type { StartDraft } from "@novogent/core";
+import { looksAtApp, SOON_MINUTES, startChoices, withStart } from "@novogent/core";
+import {
+  type StartFieldsProps,
+  useReadyStarts,
+  useStartBy,
+  useStartPreview,
+} from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Input, Textarea } from "@novogent/ui/components/field";
 import { Segmented } from "@novogent/ui/components/segmented";
@@ -13,45 +18,13 @@ import { Field } from "./controls";
 const link = "font-medium text-ink underline underline-offset-2";
 
 /** What starts a routine: its time, or something that happens, with what that has to be. */
-export function StartFields({
-  botId,
-  botName,
-  draft,
-  onChange,
-  owner,
-}: {
-  botId: string;
-  botName: string;
-  draft: RoutineDraft;
-  onChange: (draft: RoutineDraft) => void;
-  /** An address other services call is an owner's to open. */
-  owner: boolean;
-}) {
+export function StartFields(props: StartFieldsProps) {
+  const { botId, botName, draft, onChange, owner } = props;
   const { t } = useTranslation();
   const { starts } = draft;
-  const choices: StartChoice[] = [
-    "mail",
-    "calendar",
-    "row",
-    "item",
-    "page",
-    ...(owner ? (["call"] as const) : []),
-  ];
   return (
     <>
-      <Segmented
-        legend={t("routines.starts.legend")}
-        value={starts ? "event" : "time"}
-        onChange={(value) => {
-          if ((value === "event") !== (starts !== null))
-            onChange(withStart(draft, value === "event" ? "mail" : null));
-        }}
-        options={(["time", "event"] as const).map((value) => ({
-          value,
-          label: t(`routines.starts.by.${value}`),
-          name: t(`routines.starts.by.${value}`),
-        }))}
-      />
+      <Segmented {...useStartBy(props)} />
       {starts ? (
         <>
           <Part label={t("routines.starts.what")}>
@@ -61,7 +34,7 @@ export function StartFields({
                 name="routine-start"
                 value={starts.kind}
                 onValueChange={(kind) => onChange(withStart(draft, kind))}
-                options={choices.map((kind) => ({
+                options={startChoices(owner).map((kind) => ({
                   value: kind,
                   label: t(`routines.starts.choice.${kind}`),
                 }))}

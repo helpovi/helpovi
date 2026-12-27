@@ -501,3 +501,9 @@ export function checkInput(
   if (draft.check.trim() === checkLine(routine.check) && !routine.check?.changed) return null;
   return { botId: routine.botId, routineId: routine.id, check };
 }
+
+/** The draft started by its time or by something that happens; the same draft when it is already. */
+export const startedBy = (draft: RoutineDraft, by: "time" | "event"): RoutineDraft =>
+  (by === "event") === (draft.starts !== null)
+    ? draft
+    : withStart(draft, by === "event" ? "mail" : null);

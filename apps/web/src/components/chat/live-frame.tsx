@@ -1,5 +1,5 @@
 import type { DrawnPage, PageFindings } from "@novogent/api/schemas/pages";
-import { pageWidth, usePointing, type FrameSend } from "@novogent/core";
+import { pageWidth, usePointing, type FrameSend, useShownPart } from "@novogent/core";
 import { useTranslation } from "@novogent/i18n";
 import { Button } from "@novogent/ui/components/button";
 import { Maximize2 } from "lucide-react";
@@ -7,7 +7,7 @@ import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { Lightbox } from "@/components/lightbox";
 import { CornerPins, useFileMarks, type MarkableFile } from "@/components/marks/marking";
-import { PointBar, PointButton, useShownPart } from "@/components/marks/pointing";
+import { PointBar, PointButton } from "@/components/marks/pointing";
 import { PageFrame } from "@/components/page-frame";
 import { useFrameTheme } from "@/lib/page-frame";
 import { client } from "@/utils/orpc";

@@ -62,3 +62,15 @@ export const pastedTextName = (at: Date): string => `pasted-text-${stamp(at)}.tx
 
 /** The file name of a picture of the person's screen, by the reader's time it was taken. */
 export const screenPictureName = (at: Date): string => `screen-${stamp(at)}.png`;
+
+/** Hands a message's picked files over and empties the box once the message was taken. */
+export function handOver<F, P extends string>(
+  picked: { files: readonly { file: F; preview?: P }[]; take: () => void },
+  send: (files: { file: F; preview?: P }[]) => boolean | Promise<boolean | null>,
+): void {
+  const taken = send(
+    picked.files.map(({ file, preview }) => ({ file, ...(preview ? { preview } : {}) })),
+  );
+  if (typeof taken !== "boolean") void taken.then((went) => went && picked.take());
+  else if (taken) picked.take();
+}

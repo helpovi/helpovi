@@ -3,6 +3,7 @@ import type { OpenQuestion } from "@novogent/api/schemas/open-questions";
 import { useTranslation } from "@novogent/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { openAsk } from "../company/open-questions.ts";
 import { useApi } from "./api.ts";
 
 const NONE: OpenQuestion[] = [];
@@ -15,6 +16,28 @@ export function useOpenQuestions(): readonly OpenQuestion[] {
     meta: { ownErrorState: true },
   });
   return data?.questions ?? NONE;
+}
+
+/** Those a Bot asked in one chat, the first asked first. */
+export const useOpenQuestionsIn = (botId: string, topic: string | null): OpenQuestion[] =>
+  useOpenQuestions()
+    .filter((each) => each.botId === botId && each.topic === topic)
+    .sort((a, b) => a.askedAt - b.askedAt);
+
+/** What an open question's card shows and does; `asked` is where and when it was asked. */
+export function useOpenQuestionCard(question: OpenQuestion, name: string, asked: string) {
+  const { t } = useTranslation();
+  const answer = useAnswerOpen();
+  const { id, botId, topic } = question;
+  return {
+    ask: openAsk(question),
+    botId,
+    topic,
+    botName: name,
+    meta: [t("asks.question.stillOpen"), asked].filter(Boolean).join(" · "),
+    reopened: true,
+    onRespond: async (value: AskAnswer) => (await answer(id, value)).answered,
+  };
 }
 
 /**

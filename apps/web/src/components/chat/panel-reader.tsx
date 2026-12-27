@@ -8,7 +8,7 @@ import {
   viewerOf,
   type TimelineEntry,
 } from "@novogent/core";
-import { useFileEntry, useOpenVersion } from "@novogent/core/queries";
+import { useOpenVersion, useFirstVersion } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Button, IconButton, iconButtonVariants } from "@novogent/ui/components/button";
 import { Spinner } from "@novogent/ui/components/spinner";
@@ -215,28 +215,7 @@ interface PictureLightboxProps {
 
 /** The version a comment on a working-folder picture names comes from its folder's listing. */
 function FolderPicture({ path, ...props }: PictureLightboxProps & { path: string }) {
-  const { entry: known, listing } = useFileEntry(path);
-  // The picture on the screen is the one read as it opened, so its version is the first one listed
-  // then: a listing kept from before may name an older one.
-  const listed = listing.isFetching ? undefined : known;
-  const [first, setFirst] = useState(listed);
-  useEffect(() => setFirst((now) => now ?? listed), [listed]);
-  const entry = first ?? listed;
-  return (
-    <PictureShown
-      {...props}
-      mark={
-        entry
-          ? {
-              file: { kind: "folder", path },
-              name: entry.name,
-              at: entry.at,
-              size: entry.size,
-            }
-          : null
-      }
-    />
-  );
+  return <PictureShown {...props} mark={useFirstVersion(path)} />;
 }
 
 function PictureShown({

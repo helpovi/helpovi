@@ -1,9 +1,7 @@
 import { noteQuote } from "@novogent/api/schemas/lookout";
 import type { ChatPin } from "@novogent/api/schemas/pins";
 import {
-  answerableAgain,
   bySomeoneElse,
-  chatReplies,
   entryOfRow,
   questionBefore,
   withQuotes,
@@ -27,6 +25,7 @@ import {
   type StagedFile,
 } from "@novogent/core";
 import {
+  type MarksSending,
   askAnswerKey,
   type ChatNotice,
   ReplyNotesContext,
@@ -37,14 +36,14 @@ import {
   useChatRoom,
   useChatStatus,
   useFaceState,
-  useLater,
-  useReplyNotes,
+  useKeepLater,
   useSendProblem,
   useSettledAnswers,
   useStarters,
   useTranscript,
   NAMELESS_BOT,
   useRoutineOffers,
+  useChatReplyNotes,
 } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { hueForBot } from "@novogent/tokens";
@@ -71,7 +70,7 @@ import { PausedNotice } from "@/components/company/pause";
 import { KeptAnswers } from "@/components/for-you/kept-answers";
 import { RoutineOffers } from "@/components/for-you/routine-offers";
 import { MarkingContext, SentMarkContext } from "@/components/marks/marking";
-import { useMarkedSend, type MarksSending } from "@/components/marks/send";
+import { useMarkedSend } from "@/components/marks/send";
 import { useShowSentMark } from "@/components/marks/sent";
 import { useWarmPickerOptions } from "@/components/model/use-picker-options";
 import { useOnline, useWide } from "@/components/shell/browser";
@@ -640,39 +639,27 @@ export function ChatScreen({
     ],
   );
   const drawnCtx = useDeferredValue(ctx);
-  const replies = useMemo(() => chatReplies(entries, botId), [entries, botId]);
-  const byReply = useReplyNotes({ botId, topic }, replies);
-  const { resend } = chat;
-  const shared = audience !== null;
-  const replyNotes = useMemo(() => {
-    const asked =
-      talks && !busy
-        ? answerableAgain(entries, (entry) => !bySomeoneElse(entry.author, reader))
-        : null;
-    if (!asked) return { byReply, again: null };
-    const { reply, rowId, text, leaves } = asked;
-    const run = () =>
-      void resend(rowId, text).catch(() => toast.error(t("chat.memory.againFailed")));
-    const menu = shared ? null : { withModel: manages ? () => openModel("", run) : null, leaves };
-    return { byReply, again: { reply, run, menu } };
-  }, [entries, byReply, talks, busy, reader, resend, t, shared, manages, openModel]);
+  const withModel = useCallback((chosen: () => void) => openModel("", chosen), [openModel]);
+  const replyNotes = useChatReplyNotes({
+    botId,
+    topic,
+    entries,
+    reader,
+    resend: chat.resend,
+    open: talks && !busy,
+    shared: audience !== null,
+    openModel: manages ? withModel : null,
+  });
   const putDraft = useCallback((text: string) => composer.current?.setText(text), []);
-  const { set: setLater } = useLater(audience?.revision);
-  const shownChat = useRef(draftKey);
-  useEffect(() => {
-    shownChat.current = draftKey;
-  }, [draftKey]);
-  const keepLater = async (text: string, files: StagedFile[], sendAt?: number) => {
-    const picked = files.flatMap(({ file }) => (file instanceof File ? [file] : []));
-    const kept = await setLater(draftKey, {
+  const keep = useKeepLater(draftKey, audience?.revision, (files) =>
+    composer.current?.addFiles(files),
+  );
+  const keepLater = (text: string, files: StagedFile[], sendAt?: number) =>
+    keep(
       text,
-      files: picked,
-      ...(sendAt === undefined ? {} : { sendAt }),
-    });
-    // Files that did not go come back only to the box they were in.
-    if (!kept && shownChat.current === draftKey) composer.current?.addFiles(picked);
-    return kept;
-  };
+      files.flatMap(({ file }) => (file instanceof File ? [file] : [])),
+      sendAt,
+    );
   const compose = useChatCompose({
     chatKey: draftKey,
     chat,
@@ -803,7 +790,7 @@ export function ChatScreen({
     pins: pins.pins,
     pinsFailed: pins.failed,
     onShow: showRow,
-    shared,
+    shared: audience !== null,
     onUnpin: (pin: ChatPin) => void pins.unpin(pin),
     entries: drawn,
     older:

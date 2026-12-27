@@ -9,6 +9,7 @@ import {
   railLayout,
   railPageAt,
   viewPath,
+  useLostConnection,
 } from "@novogent/core";
 import { useMenuChanges, useRailMenu } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
@@ -700,9 +701,6 @@ function useLastChat(path: string): ChatPlace | null {
   return null;
 }
 
-/** A drop shorter than this is over before a person could act on it. */
-const LOST_AFTER_MS = 3_000;
-
 /**
  * Over More while the server cannot be reached, whether the network or the server went: the page
  * still shows what it last heard and connects again by itself. Nothing while the connection stands.
@@ -710,26 +708,17 @@ const LOST_AFTER_MS = 3_000;
 function ConnectionRow({ place }: { place: RailPlace }) {
   const { t } = useTranslation();
   const { roster } = useShell();
-  const offline = roster.status === "offline";
-  const gone = offline || (roster.status === "unreachable" && !roster.connected);
-  const [lost, setLost] = useState(false);
-  useEffect(() => {
-    if (!gone) return setLost(false);
-    const timer = setTimeout(() => setLost(true), LOST_AFTER_MS);
-    return () => clearTimeout(timer);
-  }, [gone]);
+  const lost = useLostConnection(roster);
   return (
     <div role="status" className="flex flex-col empty:hidden">
       {lost ? (
         <div
-          data-connection={offline ? "offline" : "lost"}
-          title={t(offline ? "shell.rail.offlineHint" : "shell.rail.lostHint")}
+          data-connection={lost}
+          title={t(`shell.rail.${lost}Hint`)}
           className={railItem(place, "hover:bg-transparent hover:text-ink/78")}
         >
           <CloudOff className={cn(RAIL_ICON, "text-warning")} strokeWidth={1.8} aria-hidden />
-          <span className={railName(place)}>
-            {t(offline ? "shell.rail.offline" : "shell.rail.lost")}
-          </span>
+          <span className={railName(place)}>{t(`shell.rail.${lost}`)}</span>
         </div>
       ) : null}
     </div>

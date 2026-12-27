@@ -8,7 +8,15 @@ import {
 } from "@tanstack/react-query";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 
+import {
+  answerableAgain,
+  bySomeoneElse,
+  chatReplies,
+  type Reader,
+  type TimelineEntry,
+} from "../index.ts";
 import { notesByReply, type NotesOfReply, type ReplySpan } from "../chat/reply-notes.ts";
+import type { BotChat } from "../react/use-bot-chat.ts";
 import { errorCode } from "../voice/problems.ts";
 import { useApi } from "./api.ts";
 import type { NameOfBot } from "./decisions.ts";
@@ -79,6 +87,48 @@ export function useReplyNotes(
   }, [ended, orpc, queryClient]);
   const notes = (inGroup ? group : chat).data?.notes;
   return useMemo(() => notesByReply(replies, notes ?? []), [replies, notes]);
+}
+
+/** The notes under the replies of a Bot's chat, with the way to have its last one written again. */
+export function useChatReplyNotes({
+  botId,
+  topic,
+  entries,
+  reader,
+  resend,
+  open,
+  shared,
+  openModel,
+}: {
+  botId: string;
+  topic: string | null;
+  entries: TimelineEntry[];
+  reader: Reader | null;
+  resend: BotChat["resend"];
+  /** Whether the reader may write here and the Bot is at rest. */
+  open: boolean;
+  /** Several people write in this topic. */
+  shared: boolean;
+  /** Opens the choice of model and runs what waits for it; null for whoever may not change it. */
+  openModel: ((chosen: () => void) => void) | null;
+}): ReplyNotes {
+  const { t } = useTranslation();
+  const { tell } = useApi();
+  const replies = useMemo(() => chatReplies(entries, botId), [entries, botId]);
+  const byReply = useReplyNotes({ botId, topic }, replies);
+  return useMemo(() => {
+    const asked = open
+      ? answerableAgain(entries, (entry) => !bySomeoneElse(entry.author, reader))
+      : null;
+    if (!asked) return { byReply, again: null };
+    const { reply, rowId, text, leaves } = asked;
+    const run = () =>
+      void resend(rowId, text).catch(() =>
+        tell({ tone: "error", text: t("chat.memory.againFailed") }),
+      );
+    const menu = shared ? null : { withModel: openModel && (() => openModel(run)), leaves };
+    return { byReply, again: { reply, run, menu } };
+  }, [entries, byReply, open, reader, resend, tell, t, shared, openModel]);
 }
 
 type Wrote = Extract<ReplyNote, { kind: "wrote" }>;

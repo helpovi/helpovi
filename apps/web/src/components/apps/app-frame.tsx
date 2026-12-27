@@ -8,6 +8,7 @@ import {
   type AppHostMessage,
   type FrameTheme,
   type Pointing,
+  useShownPart,
 } from "@novogent/core";
 import { useOpenedApp } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
@@ -16,7 +17,7 @@ import { useRouter } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { CornerPins, useFileMarks } from "@/components/marks/marking";
-import { PointBar, useShownPart } from "@/components/marks/pointing";
+import { PointBar } from "@/components/marks/pointing";
 import { LoadError } from "@/components/states";
 import { authClient } from "@/lib/auth-client";
 import { pageFontFaces } from "@/lib/page-fonts";

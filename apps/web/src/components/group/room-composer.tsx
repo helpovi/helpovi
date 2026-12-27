@@ -1,6 +1,5 @@
 import {
   activeMention,
-  insertMention,
   LONG_PASTE_CHARS,
   mentionOptions,
   mentionRanges,
@@ -12,6 +11,8 @@ import {
   type GroupUpload,
   type MentionOption,
   type PersonOption,
+  withChosen,
+  handOver,
 } from "@novogent/core";
 import { personId } from "@novogent/api/schemas/person";
 import type { Nameable } from "@novogent/api/schemas/named-people";
@@ -65,7 +66,6 @@ import { Menu, MenuContent, MenuTrigger } from "@/components/shell/menu";
 import { RichField, type RichFieldHandle } from "@/components/rich-field/rich-field";
 
 /** The reserved word Hermes reads as the whole group, in every language. */
-const EVERYONE = "everyone";
 
 export interface RoomComposerHandle {
   focus: () => void;
@@ -210,28 +210,14 @@ export const RoomComposer = forwardRef<
 
   const pick = (option: MentionOption<MemberView> | PersonOption) => {
     if (!mention) return;
-    const next = insertMention(
-      draft,
-      { start: mention.start, caret },
-      option.kind === "everyone"
-        ? EVERYONE
-        : option.kind === "person"
-          ? option.word
-          : mentionWord(option.member, members),
-    );
+    const next = withChosen(draft, { start: mention.start, caret }, option, members);
     setActive(0);
     place(next.text, next.caret);
   };
 
   const submit = (at?: number) => {
     if (empty || preparing) return;
-    const files = picked.files.map(({ file, preview }) => ({
-      file,
-      ...(preview ? { preview } : {}),
-    }));
-    const taken = onSubmit(draft, files, at);
-    if (typeof taken !== "boolean") void taken.then((went) => went && picked.take());
-    else if (taken) picked.take();
+    handOver(picked, (files) => onSubmit(draft, files, at));
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {

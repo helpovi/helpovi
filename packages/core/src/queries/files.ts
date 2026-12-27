@@ -634,3 +634,34 @@ export function useTextEdit(path: string, onDone: () => void) {
     },
   };
 }
+
+/** The file's entry as last listed: one that was here once stays when the file goes away. */
+export function useKeptEntry(path: string) {
+  const { listing, entry: listed, code } = useFileEntry(path);
+  const [last, setLast] = useState(listed);
+  useEffect(
+    () => setLast((was) => listed ?? (was?.path === path ? was : undefined)),
+    [listed, path],
+  );
+  return { listing, code, entry: listed ?? (last?.path === path ? last : undefined) };
+}
+
+/** The file as a comment names it, with the version that was read as its reader opened. */
+export function useFirstVersion(path: string) {
+  const { entry: known, listing } = useFileEntry(path);
+  // A listing kept from before may name an older version than the one just read.
+  const listed = listing.isFetching ? undefined : known;
+  const [first, setFirst] = useState(listed);
+  useEffect(() => setFirst((now) => now ?? listed), [listed]);
+  const entry = first ?? listed;
+  return entry
+    ? { file: { kind: "folder" as const, path }, name: entry.name, at: entry.at, size: entry.size }
+    : null;
+}
+
+/** Whether a file could not be drawn, until other `content` is shown, and the way to say so. */
+export function useBroken(content: string): [boolean, () => void] {
+  const [broken, setBroken] = useState(false);
+  useEffect(() => setBroken(false), [content]);
+  return [broken, useCallback(() => setBroken(true), [])];
+}

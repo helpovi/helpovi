@@ -7,7 +7,14 @@ import {
   type Nameable,
 } from "@novogent/api/schemas/named-people";
 
-import { foldName, withoutPeople, type Mentionable } from "./mentions.ts";
+import {
+  foldName,
+  insertMention,
+  type Mentionable,
+  type MentionOption,
+  mentionWord,
+  withoutPeople,
+} from "./mentions.ts";
 
 /** The people a message names, beside the Bots it asks: they are told, and they ask no Bot. */
 
@@ -89,3 +96,23 @@ export function personOptions<P extends Nameable>(
       : [];
   });
 }
+
+/** The word every member answers to. */
+export const EVERYONE = "everyone";
+
+/** The text with the picker's choice in place of the typed "@que", and where the caret goes next. */
+export const withChosen = (
+  text: string,
+  at: { start: number; caret: number },
+  option: MentionOption | PersonOption,
+  members: readonly Mentionable[],
+) =>
+  insertMention(
+    text,
+    at,
+    option.kind === "everyone"
+      ? EVERYONE
+      : option.kind === "person"
+        ? option.word
+        : mentionWord(option.member, members),
+  );

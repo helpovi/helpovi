@@ -198,12 +198,3 @@ export function PointBar({
     </div>
   );
 }
-
-/** Brings the part a comment names into view when the person asks for its place. */
-export function useShownPart(pointing: Pointing, marks: FileMarks | null): void {
-  const { show } = pointing;
-  const shown = marks?.shown ?? null;
-  useEffect(() => {
-    if (shown?.mark.place.kind === "part") show(shown.mark.place.selector);
-  }, [shown, show]);
-}

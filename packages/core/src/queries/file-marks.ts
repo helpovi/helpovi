@@ -5,7 +5,7 @@ import type { FileMark, MarkPlace, PartRole } from "@novogent/api/schemas/file-m
 import type { FolderEntry } from "@novogent/api/schemas/files";
 import { useTranslation } from "@novogent/i18n";
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { clockOf, type MarkSending } from "../chat/file-marks.ts";
 import { parentOf } from "../files/folder.ts";
@@ -166,4 +166,89 @@ export async function readMarkChanges(
       return change ? [[id, { change }]] : [];
     }),
   );
+}
+
+/** A message waits this long for its marked files at most, then goes without what is still missing. */
+const WAIT_MS = 8000;
+
+/** What is known of the marked files as the message goes, by the comment's id; nothing without any. */
+export type MarksSending = ReadonlyMap<string, MarkSending> | undefined;
+
+/**
+ * Sends a message whose comments stand in files: it first looks whether those files changed, and
+ * `copy` may add copies of them to the message, which it notes in `sending`. A message without such
+ * comments goes at once. `preparing` is true meanwhile, when nothing in the message may change.
+ */
+export function useMarkedSend<Staged, Rest extends unknown[], Sent>({
+  chat,
+  quotes,
+  copy,
+  send,
+}: {
+  /** Names the open chat: a message begun in one never leaves in another. */
+  chat: string;
+  quotes: readonly DraftQuote[];
+  copy?: (
+    text: string,
+    files: readonly Staged[],
+    sending: Map<string, MarkSending>,
+  ) => Promise<Staged[]>;
+  send: (
+    text: string,
+    files: Staged[],
+    sending: MarksSending,
+    /** Whether copies joined the files. */
+    copied: boolean,
+    ...rest: Rest
+  ) => Sent;
+}): {
+  submit: (text: string, files: Staged[], ...rest: Rest) => Sent | Promise<Sent | null>;
+  preparing: boolean;
+} {
+  const { client } = useApi();
+  const [preparing, setPreparing] = useState(false);
+  // The message goes through the chat as it stands when it leaves, not when Send was pressed.
+  const latest = useRef({ send, copy });
+  useEffect(() => {
+    latest.current = { send, copy };
+  }, [send, copy]);
+  const open = useRef<string | null>(null);
+  useEffect(() => {
+    open.current = chat;
+    setPreparing(false);
+    return () => {
+      open.current = null;
+    };
+  }, [chat]);
+  const submit = useCallback(
+    (text: string, files: Staged[], ...rest: Rest): Sent | Promise<Sent | null> => {
+      if (!quotes.some(({ mark }) => mark))
+        return latest.current.send(text, files, undefined, false, ...rest);
+      setPreparing(true);
+      const nothing = { sending: new Map<string, MarkSending>(), copies: [] as Staged[] };
+      const prepare = async () => {
+        const sending = await readMarkChanges(client, quotes);
+        return { sending, copies: (await latest.current.copy?.(text, files, sending)) ?? [] };
+      };
+      const late = new Promise<typeof nothing>((resolve) =>
+        setTimeout(() => resolve(nothing), WAIT_MS),
+      );
+      return Promise.race([prepare(), late])
+        .catch(() => nothing)
+        .then(({ sending, copies }) => {
+          // Whoever left the chat meanwhile finds the message where they left it, unsent.
+          if (open.current !== chat) return null;
+          setPreparing(false);
+          return latest.current.send(
+            text,
+            [...files, ...copies],
+            sending,
+            copies.length > 0,
+            ...rest,
+          );
+        });
+    },
+    [chat, quotes, client],
+  );
+  return { submit, preparing };
 }

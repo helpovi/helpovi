@@ -173,3 +173,13 @@ export function describeStart(
     ? say("routines.starts.when.about", { start: start(), words: either(startsWhen.about) })
     : start();
 }
+
+/** What may start a routine besides its time; an address other services call is an owner's to open. */
+export const startChoices = (owner: boolean): StartChoice[] => [
+  "mail",
+  "calendar",
+  "row",
+  "item",
+  "page",
+  ...(owner ? (["call"] as const) : []),
+];

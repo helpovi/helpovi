@@ -18,6 +18,7 @@ import {
   useFolderLabel,
   useEditing,
   useTextEdit,
+  useKeptEntry,
 } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { hueForBot } from "@novogent/tokens";
@@ -45,7 +46,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
+import { useId, useState, type CSSProperties, type ReactNode } from "react";
 
 import { BotFace } from "@/components/bot-face";
 import { useCopy } from "@/components/chat/use-copy";
@@ -222,13 +223,7 @@ function WithEntry({
   children: (entry: FolderEntry) => ReactNode;
 }) {
   const { t } = useTranslation();
-  const { listing, entry: listed, code } = useFileEntry(path);
-  const [last, setLast] = useState(listed);
-  useEffect(
-    () => setLast((was) => listed ?? (was?.path === path ? was : undefined)),
-    [listed, path],
-  );
-  const entry = listed ?? (last?.path === path ? last : undefined);
+  const { listing, entry, code } = useKeptEntry(path);
   if (listing.isPending) return <ListSkeleton label={t("common.loading")} rows={4} />;
   if (isForbidden(listing.error))
     return (

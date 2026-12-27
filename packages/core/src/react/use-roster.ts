@@ -329,3 +329,26 @@ export function useRoster({
 
 /** The shortest query the palette sends to the server; shorter ones match names only. */
 export const MESSAGE_SEARCH_MIN = 2;
+
+/** A drop shorter than this is over before a person could act on it. */
+const LOST_AFTER_MS = 3_000;
+
+/**
+ * Whether the server cannot be reached for a while already: `offline` when the network went, `lost`
+ * when the server did, null while the connection stands.
+ */
+export function useLostConnection({
+  status,
+  connected,
+}: Pick<RosterState, "status" | "connected">): "offline" | "lost" | null {
+  const offline = status === "offline";
+  const gone = offline || (status === "unreachable" && !connected);
+  const [lost, setLost] = useState(false);
+  useEffect(() => {
+    if (!gone) return setLost(false);
+    const timer = setTimeout(() => setLost(true), LOST_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, [gone]);
+  if (!lost) return null;
+  return offline ? "offline" : "lost";
+}

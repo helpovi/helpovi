@@ -11,10 +11,10 @@ import {
   unpacks,
   UPDATES_IN_PLACE,
   VIEW_LIMIT,
-  usePointing,
   viewerOf,
+  usePageOrCode,
 } from "@novogent/core";
-import { useOpenVersion } from "@novogent/core/queries";
+import { useOpenVersion, useBroken } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Segmented } from "@novogent/ui/components/segmented";
 import { cn } from "@novogent/ui/lib/utils";
@@ -24,9 +24,7 @@ import {
   Fragment,
   lazy,
   Suspense,
-  useCallback,
   useContext,
-  useEffect,
   useMemo,
   useRef,
   useState,
@@ -44,7 +42,7 @@ import {
   type MarkableFile,
 } from "@/components/marks/marking";
 import { usePictureMarks } from "@/components/marks/picture";
-import { PointBar, PointButton, useShownPart } from "@/components/marks/pointing";
+import { PointBar, PointButton } from "@/components/marks/pointing";
 import { TimeMarks } from "@/components/marks/time";
 import { MarkedText } from "@/components/marks/words";
 import { PageFrame } from "@/components/page-frame";
@@ -291,16 +289,8 @@ function HtmlView({
   const page = source.page === null || whole.isError ? written : whole.data;
   const drawn = theme &&
     page && { page: page.text, css: page.css, theme, title: name, surface: "page" as const };
-  const [shown, setShown] = useState<"page" | "code">("page");
+  const { shown, setShown, pointing } = usePageOrCode(marks);
   const [full, setFull] = useState(false);
-  const pointing = usePointing();
-  useShownPart(pointing, marks);
-  const asked = marks?.shown ?? null;
-  // Words were marked in the page's code, so that is where they are shown; a part, in the page.
-  useEffect(() => {
-    if (asked?.mark.place.kind === "words") setShown("code");
-    if (asked?.mark.place.kind === "part") setShown("page");
-  }, [asked]);
   return (
     <div ref={box} className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
@@ -552,11 +542,8 @@ function MediaReader({
 /** A file shown by its kind, or the ways to open it elsewhere when it cannot be. */
 export function FileContent({ source }: { source: FileSource }) {
   const { t } = useTranslation();
-  const [broken, setBroken] = useState(false);
-  const onBroken = useCallback(() => setBroken(true), []);
   // Another version may open where this one did not.
-  const content = JSON.stringify(source.key("blob"));
-  useEffect(() => setBroken(false), [content]);
+  const [broken, onBroken] = useBroken(JSON.stringify(source.key("blob")));
   const viewer = viewerOf(source.name);
   const marks = useFileMarks(source.mark ?? null);
   const elsewhere = (why: string) => (

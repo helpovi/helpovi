@@ -2,13 +2,11 @@ import { limitStanding } from "@novogent/core";
 import { useReachedLimit, type ReachedLimit } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Button, buttonVariants } from "@novogent/ui/components/button";
-import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { CircleAlert } from "lucide-react";
 
 import { Notice } from "@/components/states";
 import { useBotNames } from "@/lib/use-bot-names";
-import { orpc } from "@/utils/orpc";
 
 import { RemoveItem } from "./put-off";
 
@@ -34,18 +32,7 @@ export function LimitTitle({ limit }: { limit: ReachedLimit }) {
   return useLimitWords(limit).title;
 }
 
-function useLimitWords(limit: ReachedLimit) {
-  const botName = useBotNames();
-  // The budget names the lead of every team; only a team's limit has to ask for it.
-  const budget = useQuery({
-    ...orpc.budget.state.queryOptions(),
-    enabled: limit.team !== null,
-    meta: { ownErrorState: true },
-  });
-  const teamName = (lead: string) =>
-    budget.data?.teams.find((team) => team.lead === lead)?.name ?? "";
-  return useReachedLimit(limit, { botName, teamName });
-}
+const useLimitWords = (limit: ReachedLimit) => useReachedLimit(limit, useBotNames());
 
 function ReachedCard({ limit }: { limit: ReachedLimit }) {
   const { t } = useTranslation();
