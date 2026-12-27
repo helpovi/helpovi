@@ -18,6 +18,7 @@ import { MenuEditor } from "@/components/shell/menu-editor";
 import { useShell } from "@/components/shell/shell-context";
 import { SpeechLanguageChoice } from "@/components/voice/speech-language";
 import { SpeechWordsRow } from "@/components/voice/speech-words";
+import { go } from "@/lib/go";
 import { useSession } from "@/lib/session";
 
 /**
@@ -54,13 +55,29 @@ export default function ProfileScreen() {
         <SpeechLanguageChoice />
         <SpeechWordsRow />
       </ListGroup>
+      <ListGroup>
+        <Row
+          testID="settings-writing"
+          title={t("readyJobs.style.title")}
+          subtitle={t("readyJobs.style.row")}
+          opens
+          onPress={() => go("/settings/writing")}
+        />
+        <Row
+          testID="settings-mail"
+          title={t("mail.my.title")}
+          subtitle={t("mail.my.row")}
+          opens
+          onPress={() => go("/settings/mail")}
+        />
+      </ListGroup>
       <SignOut />
       {arranging ? <MenuEditor onClose={() => setArranging(false)} /> : null}
     </SettingsPage>
   );
 }
 
-/** How a chat shows a Bot at work: its steps listed open, or folded to the latest one. */
+/** How a chat shows a Bot's work: its steps while it works, the lookout's notes and suggestions. */
 function ChatChoices() {
   const { t } = useTranslation();
   const { appearance, update } = useShell().appearance;
@@ -87,6 +104,18 @@ function ChatChoices() {
             checked={appearance.lookout}
             label={t("settings.chat.lookout")}
             onCheckedChange={(lookout) => update({ lookout })}
+          />
+        }
+      />
+      <Row
+        title={t("settings.chat.suggest")}
+        subtitle={t("settings.chat.suggestNote")}
+        trailing={
+          <Switch
+            testID="settings-suggest-next"
+            checked={appearance.suggestNext}
+            label={t("settings.chat.suggest")}
+            onCheckedChange={(suggestNext) => update({ suggestNext })}
           />
         }
       />

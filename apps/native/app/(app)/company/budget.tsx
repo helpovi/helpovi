@@ -42,8 +42,10 @@ import {
   useMonthName,
 } from "@/components/company/budget";
 import { PauseAllButton, PausedNotice } from "@/components/company/pause";
+import { PlanPrices } from "@/components/company/plan-prices";
 import { UnpricedUse } from "@/components/company/plan-use";
 import { useBotNames } from "@/components/company/rule-change";
+import { StartsLimit } from "@/components/company/work-limits";
 import { PersonMark } from "@/components/marks";
 import { useShell } from "@/components/shell/shell-context";
 import { useRoomy } from "@/lib/device";
@@ -534,6 +536,8 @@ function OpenMonth({ state }: { state: BudgetState }) {
         <View className="flex-1 gap-4">
           <DailySpend state={state} />
           {lists}
+          <PlanPrices />
+          {state.canEdit ? <StartsLimit /> : null}
         </View>
         <View className="w-88 gap-4">
           <CompanyCard state={state} onEdit={() => edit("company")} />
@@ -548,6 +552,8 @@ function OpenMonth({ state }: { state: BudgetState }) {
       <CompanyCard state={state} onEdit={() => edit("company")} />
       {wide ? <DailySpend state={state} /> : null}
       {lists}
+      <PlanPrices />
+      {state.canEdit ? <StartsLimit /> : null}
       <BudgetSheet open={open} onOpenChange={setOpen} state={state} subject={subject} />
     </>
   );

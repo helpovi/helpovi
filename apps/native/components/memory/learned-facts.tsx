@@ -5,15 +5,21 @@ import {
   useAddFact,
   useApi,
   useChangeWords as useChangeWordsWith,
+  useDayName,
   useEditFact,
+  useEndedFacts,
   useFactsFailure,
   useForgetFact,
   useLearnedFacts,
   useMemoryChanges,
+  useSettleFact,
+  useSharedFacts,
   useUndoMemoryChange,
 } from "@novogent/core/queries";
+import { dayKey } from "@novogent/core";
 import { useTranslation } from "@novogent/i18n";
 import { Button } from "@novogent/ui-native/components/button";
+import { Card } from "@novogent/ui-native/components/list";
 import { EmptyState, ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
 import { Text } from "@novogent/ui-native/components/text";
 import { useQuery } from "@tanstack/react-query";
@@ -22,6 +28,8 @@ import { useState } from "react";
 import { View } from "react-native";
 
 import { useBotNames } from "@/components/company/rule-change";
+import { Fold } from "@/components/computer/fold";
+import { DateField } from "@/components/date-field";
 import { useRosterWords } from "@/components/roster/words";
 import { go } from "@/lib/go";
 
@@ -66,6 +74,7 @@ export function LearnedFacts({
         </Text>
       ) : null}
       <AddFact memory={memory} kind={kind} name={name} />
+      {kind === "company" || kind === "team" ? <RecentlyLearned memory={memory} /> : null}
       {facts.isPending ? (
         <ListSkeleton />
       ) : facts.isError ? (
@@ -104,9 +113,57 @@ export function LearnedFacts({
               </Button>
             </View>
           ) : null}
+          <Ended memory={memory} />
           <History memory={memory} />
         </>
       )}
+    </View>
+  );
+}
+
+/** How many shared sentences show before the rest are asked for. */
+const RECENT = 5;
+
+/** What people let the others know from a chat of their own, newest first, with who said it. */
+function RecentlyLearned({ memory }: { memory: string }) {
+  const { t } = useTranslation();
+  const words = useRosterWords();
+  const shares = useSharedFacts(memory);
+  const [all, setAll] = useState(false);
+  if (shares.length === 0) return null;
+  return (
+    <View testID="recently-learned">
+      <Card className="gap-3 px-4 py-3">
+        <Text size="footnote" tone="ink-2" strong accessibilityRole="header">
+          {t("memory.shares.recent")}
+        </Text>
+        {(all ? shares : shares.slice(0, RECENT)).map((share) => (
+          <View key={share.id} accessible className="gap-0.5">
+            <Text size="subhead">{share.text}</Text>
+            <Text size="footnote" tone="ink-2">
+              {[
+                share.author,
+                words.time(share.at, Date.now()),
+                ...(share.changed ? [t("memory.shares.recentChanged")] : []),
+              ].join(" · ")}
+            </Text>
+            {share.fact === null ? (
+              <Text size="footnote" tone="ink-2">
+                {share.replaces
+                  ? t("memory.shares.recentWaiting", { text: share.replaces })
+                  : t("memory.shares.recentWaits")}
+              </Text>
+            ) : null}
+          </View>
+        ))}
+        {!all && shares.length > RECENT ? (
+          <View className="flex-row">
+            <Button size="sm" onPress={() => setAll(true)}>
+              {t("memory.learned.older")}
+            </Button>
+          </View>
+        ) : null}
+      </Card>
     </View>
   );
 }
@@ -162,31 +219,73 @@ function AddFact({ memory, kind, name }: { memory: string; kind: LearnedKind; na
   );
 }
 
-function FactCard({ memory, fact }: { memory: string; fact: LearnedFact }) {
+/** Forgetting one fact, with the notice that brings it back. */
+function useForget(memory: string, fact: LearnedFact) {
   const { t } = useTranslation();
   const { tell } = useApi();
-  const aboutName = useAboutName(useBotNames());
-  const [editing, setEditing] = useState(false);
-  const { forgetting, forget } = useForgetFact(memory, fact, (undo) =>
+  return useForgetFact(memory, fact, (undo) =>
     tell({
       text: `${t("memory.learned.forgotten")} ${t("memory.learned.undoLater")}`,
       action: { label: t("memory.undo"), onPress: undo },
     }),
   );
+}
+
+function FactCard({ memory, fact }: { memory: string; fact: LearnedFact }) {
+  const { t } = useTranslation();
+  const aboutName = useAboutName(useBotNames());
+  const dayName = useDayName();
+  const { busy, settle } = useSettleFact(memory, fact);
+  const [editing, setEditing] = useState(false);
+  const { forgetting, forget } = useForget(memory, fact);
   if (editing) return <FactEditor memory={memory} fact={fact} onDone={() => setEditing(false)} />;
   return (
     <NoteCard
       testID="fact"
       text={fact.text}
       about={fact.about ? t("memory.learned.about", { who: aboutName(fact.about) }) : undefined}
+      until={
+        fact.until && !fact.asks
+          ? t(fact.guessed ? "memory.learned.untilGuessed" : "memory.learned.until", {
+              day: dayName(fact.until),
+            })
+          : undefined
+      }
       busy={forgetting}
       onEdit={() => setEditing(true)}
       onForget={forget}
-    />
+    >
+      {fact.until && fact.asks ? (
+        <View testID="fact-asks-end" className="gap-2 px-4 pb-3">
+          <Text size="footnote" tone="ink-2">
+            {t("memory.learned.asksEnd", { day: dayName(fact.until) })}
+          </Text>
+          <View className="flex-row flex-wrap gap-2">
+            <Button
+              testID="fact-still-true"
+              size="sm"
+              busy={busy === "keep"}
+              onPress={() => settle("keep")}
+            >
+              {t("memory.learned.stillTrue")}
+            </Button>
+            <Button
+              testID="fact-is-over"
+              size="sm"
+              busy={busy === "end"}
+              onPress={() => settle("end")}
+            >
+              {t("memory.learned.isOver")}
+            </Button>
+          </View>
+        </View>
+      ) : null}
+    </NoteCard>
   );
 }
 
-function FactEditor({
+/** A fact's words and last day, changed in place; `onDone` leaves the editor. */
+export function FactEditor({
   memory,
   fact,
   onDone,
@@ -196,7 +295,11 @@ function FactEditor({
   onDone: () => void;
 }) {
   const { t } = useTranslation();
-  const { text, setText, empty, saving, failed, save } = useEditFact(memory, fact, onDone);
+  const { text, setText, until, setUntil, empty, saving, failed, save } = useEditFact(
+    memory,
+    fact,
+    onDone,
+  );
   return (
     <NoteEditor
       id="fact-edit"
@@ -206,9 +309,99 @@ function FactEditor({
       saving={saving}
       ready={!empty}
       notice={failed ? t("memory.saveFailed") : null}
+      fields={
+        until ? (
+          <View className="flex-row flex-wrap items-center gap-2">
+            <Text size="footnote" tone="ink-2">
+              {t("memory.learned.lastDay")}
+            </Text>
+            <DateField
+              testID="fact-last-day"
+              label={t("memory.learned.lastDay")}
+              value={until}
+              disabled={saving}
+              onChange={setUntil}
+            />
+            <Button size="sm" variant="quiet" disabled={saving} onPress={() => setUntil(null)}>
+              {t("memory.learned.noLastDay")}
+            </Button>
+          </View>
+        ) : (
+          <View className="flex-row">
+            <Button
+              testID="add-last-day"
+              size="sm"
+              disabled={saving}
+              onPress={() => setUntil(dayKey(Date.now()))}
+            >
+              {t("memory.learned.addLastDay")}
+            </Button>
+          </View>
+        )
+      }
       onSave={save}
       onCancel={onDone}
     />
+  );
+}
+
+/** The facts whose last day has passed, each to bring back or remove; nothing while there is none. */
+function Ended({ memory }: { memory: string }) {
+  const { t } = useTranslation();
+  const facts = useEndedFacts(memory).data?.facts ?? [];
+  if (facts.length === 0) return null;
+  return (
+    <View className="px-4">
+      <Fold testID="facts-ended" title={t("memory.learned.ended.title", { count: facts.length })}>
+        <View className="gap-3">
+          <Text size="footnote" tone="ink-2">
+            {t("memory.learned.ended.note")}
+          </Text>
+          {facts.map((fact) => (
+            <EndedRow key={fact.id} memory={memory} fact={fact} />
+          ))}
+        </View>
+      </Fold>
+    </View>
+  );
+}
+
+function EndedRow({ memory, fact }: { memory: string; fact: LearnedFact }) {
+  const { t } = useTranslation();
+  const dayName = useDayName();
+  const { busy, settle } = useSettleFact(memory, fact);
+  const { forgetting, forget } = useForget(memory, fact);
+  return (
+    <View className="gap-2">
+      <View className="gap-0.5">
+        <Text size="subhead">{fact.text}</Text>
+        {fact.until ? (
+          <Text size="footnote" tone="ink-2">
+            {t("memory.learned.ended.on", { day: dayName(fact.until) })}
+          </Text>
+        ) : null}
+      </View>
+      <View className="flex-row flex-wrap gap-2">
+        <Button
+          testID="bring-back"
+          size="sm"
+          busy={busy === "keep"}
+          accessibilityLabel={`${t("memory.learned.ended.bringBack")} ${fact.text}`}
+          onPress={() => settle("keep")}
+        >
+          {t("memory.learned.ended.bringBack")}
+        </Button>
+        <Button
+          size="sm"
+          variant="quiet"
+          busy={forgetting}
+          accessibilityLabel={`${t("memory.learned.ended.remove")} ${fact.text}`}
+          onPress={forget}
+        >
+          {t("memory.learned.ended.remove")}
+        </Button>
+      </View>
+    </View>
   );
 }
 
@@ -249,6 +442,7 @@ function ChangeRow({ change }: { change: MemoryChange }) {
   const { t } = useTranslation();
   const words = useRosterWords();
   const { who, what } = useChangeWords()(change);
+  const dayName = useDayName();
   const undo = useUndoMemoryChange();
   const [busy, setBusy] = useState(false);
   const title = t(`memory.learned.history.${what}`, { who });
@@ -263,6 +457,11 @@ function ChangeRow({ change }: { change: MemoryChange }) {
         >
           {change.after ?? change.before ?? ""}
         </Text>
+        {change.until ? (
+          <Text size="footnote" tone="ink-2">
+            {t("memory.learned.until", { day: dayName(change.until) })}
+          </Text>
+        ) : null}
         <Text size="caption" tone="ink-3">
           {words.time(change.at, Date.now())}
         </Text>
@@ -273,6 +472,7 @@ function ChangeRow({ change }: { change: MemoryChange }) {
         </Text>
       ) : change.undoable ? (
         <Button
+          testID="undo-memory"
           size="sm"
           busy={busy}
           accessibilityLabel={`${t("memory.undo")}, ${title}`}

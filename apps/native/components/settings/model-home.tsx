@@ -62,6 +62,15 @@ export function useModelBot() {
   )?.bot;
 }
 
+/** What stands in it works on this computer's accounts; another computer mounts it anew. */
+export function SelectedHome({ home, children }: { home: string; children: ReactNode }) {
+  return (
+    <Target key={home} value={home}>
+      {children}
+    </Target>
+  );
+}
+
 export function ModelHome({
   home = "primary",
   onChange,
@@ -77,9 +86,7 @@ export function ModelHome({
       <HomeChoice id="model-home" choice={choice} onChange={onChange} />
       {choice.available ? (
         // One mounted computer owns its forms, sign-in, downloads and the notices they raise.
-        <Target key={home} value={home}>
-          {children}
-        </Target>
+        <SelectedHome home={home}>{children}</SelectedHome>
       ) : null}
     </>
   );

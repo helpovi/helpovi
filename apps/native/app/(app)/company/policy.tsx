@@ -10,9 +10,11 @@ import {
   type PolicySaved,
   TOPIC_MAX,
   useCompanyAutonomy,
+  usePlansOnlyEffect,
   usePolicy,
   usePolicyChoices,
   usePolicyForm,
+  useSendTrust,
 } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Button, IconButton } from "@novogent/ui-native/components/button";
@@ -30,6 +32,8 @@ import { type ReactNode, useState } from "react";
 import { View } from "react-native";
 
 import { RecentChanges, useUndoChange } from "@/components/company/changes";
+import { NeverRules } from "@/components/company/never-rules";
+import { SendCounts } from "@/components/company/send-counts";
 import { SpendInput } from "@/components/company/spend-input";
 import { useOwnComputerRule } from "@/components/company/work-place";
 import { useRosterWords } from "@/components/roster/words";
@@ -95,6 +99,8 @@ function PolicyForm({
   const { draft, change, reach } = form;
   const choices = usePolicyChoices(form);
   const autonomy = useCompanyAutonomy();
+  const plansOnlyEffect = usePlansOnlyEffect(canEdit && !view.policy.plansOnly);
+  const sendTrust = useSendTrust();
 
   const parts = (
     <>
@@ -102,9 +108,25 @@ function PolicyForm({
       <Levels form={form} canEdit={canEdit} />
       <SpendLimit form={form} canEdit={canEdit} />
       <Choice {...choices.reserve} canEdit={canEdit} />
+      <Toggle
+        id="plans-only"
+        heading={t("company.policy.plansOnly.heading")}
+        title={t("company.policy.plansOnly.title")}
+        footer={t("company.policy.plansOnly.footer")}
+        checked={draft.plansOnly}
+        disabled={!canEdit}
+        onChange={(plansOnly) => change({ ...draft, plansOnly })}
+      >
+        {draft.plansOnly && plansOnlyEffect ? (
+          <Text testID="plans-only-stops" size="footnote" accessibilityLiveRegion="polite">
+            {plansOnlyEffect}
+          </Text>
+        ) : null}
+      </Toggle>
       <ClosedList form={form} canEdit={canEdit} used={view.chars} />
       <Choice {...choices.advice} canEdit={canEdit} />
       <Choice {...choices.safety} canEdit={canEdit} />
+      <NeverRules canEdit={canEdit} />
       <Toggle
         id="file-snapshots"
         heading={t("company.policy.snapshots.heading")}
@@ -122,6 +144,17 @@ function PolicyForm({
         checked={draft.holdSends}
         disabled={!canEdit}
         onChange={(holdSends) => change({ ...draft, holdSends })}
+      >
+        <SendCounts counts={sendTrust.counts} />
+      </Toggle>
+      <Toggle
+        id="check-sends"
+        heading={t("company.policy.checkSends.heading")}
+        title={t("company.policy.checkSends.title")}
+        footer={t("company.policy.checkSends.footer")}
+        checked={draft.checkSends}
+        disabled={!canEdit}
+        onChange={(checkSends) => change({ ...draft, checkSends })}
       />
       <OwnComputer canEdit={canEdit} />
     </>
@@ -593,7 +626,10 @@ function Toggle({
   checked,
   disabled,
   onChange,
+  children,
 }: {
+  /** What stands under the switch's words, such as what it led to. */
+  children?: ReactNode;
   id: string;
   heading: string;
   title: string;
@@ -622,6 +658,7 @@ function Toggle({
       <Text size="footnote" tone="ink-2">
         {footer}
       </Text>
+      {children}
     </View>
   );
 }

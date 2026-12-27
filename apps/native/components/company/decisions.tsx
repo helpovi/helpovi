@@ -57,6 +57,7 @@ import { useSession } from "@/lib/session";
 
 // The open decision draws these two kinds with their own cards, which read this file's words in
 // turn; the cycle is safe because neither side touches the other while its module loads.
+import { DraftBasisLines, HeldActionView } from "./held-action";
 import { ReviewCard } from "./review-card";
 import { RuleChangeText, useBotNames } from "./rule-change";
 import { useRuleError } from "./rule-sheet";
@@ -399,7 +400,13 @@ export function DecisionDetail({ view, titled = true }: { view: DecisionView; ti
     );
 
   const reason =
-    view.kind === "reversal" ? (answeredInOwnWords(view) ? null : view.note) : view.detail;
+    view.kind === "reversal"
+      ? answeredInOwnWords(view)
+        ? null
+        : view.note
+      : view.kind === "draft"
+        ? null
+        : view.detail;
   const original = view.reverses;
   return (
     <DetailCard testID={`decision-open-${view.id}`} label={title}>
@@ -418,6 +425,12 @@ export function DecisionDetail({ view, titled = true }: { view: DecisionView; ti
       </DetailPlate>
       <View className="gap-4.5 px-3">
         <RuleChangeText view={view} />
+        {view.kind === "draft" ? (
+          <View className="gap-3">
+            <HeldActionView view={view} />
+            <DraftBasisLines view={view} />
+          </View>
+        ) : null}
         {reason ? (
           <View className="gap-1.5">
             <DetailHeading>
@@ -475,6 +488,7 @@ export function DetailPlate({
   waiting,
   chat,
   topic,
+  group,
   children,
 }: {
   face: ReactNode;
@@ -485,8 +499,11 @@ export function DetailPlate({
   /** The Bot whose chat the plate opens; none for an item no Bot brought. */
   chat: string | null;
   topic?: string | null;
+  /** The group it was asked in, which the plate opens instead. */
+  group?: string;
   children?: ReactNode;
 }) {
+  const { t } = useTranslation();
   return (
     <Plate>
       <View className="flex-row flex-wrap items-center gap-2.5">
@@ -502,9 +519,21 @@ export function DetailPlate({
         <PlatePill waiting={waiting}>{pill}</PlatePill>
       </View>
       {children}
-      {chat ? (
+      {group || chat ? (
         <View className="-ms-3 mt-2 -mb-1 items-start">
-          <DecisionChat bot={chat} topic={topic} />
+          {group ? (
+            <Button
+              testID="open-group"
+              size="sm"
+              variant="quiet"
+              icon={MessageSquare}
+              onPress={() => go(`/groups/${group}`)}
+            >
+              {t("roster.now.openGroup")}
+            </Button>
+          ) : chat ? (
+            <DecisionChat bot={chat} topic={topic} />
+          ) : null}
         </View>
       ) : null}
     </Plate>
@@ -679,6 +708,55 @@ function OwnAnswer({
 }
 
 /**
+ * What should change, asked after Cancel on a held draft: the words go to the Bot, which may send a
+ * corrected version that waits again. Left empty, the draft is only cancelled.
+ */
+function CancelDraft({
+  bot,
+  busy,
+  onCancel,
+  onBack,
+}: {
+  bot: string;
+  busy: boolean;
+  onCancel: (note?: string) => void;
+  onBack: () => void;
+}) {
+  const { t } = useTranslation();
+  const [words, setWords] = useState("");
+  const note = words.trim();
+  return (
+    <View testID="cancel-draft-form" className="gap-3">
+      <Field
+        testID="draft-change"
+        label={t("company.decisions.draft.change.label")}
+        hint={t("company.decisions.draft.change.hint", { bot })}
+        value={words}
+        onChangeText={setWords}
+        autoFocus
+        multiline
+        maxLength={1000}
+      />
+      <View className="flex-row flex-wrap justify-end gap-2">
+        <Button disabled={busy} onPress={onBack}>
+          {t("company.decisions.own.back")}
+        </Button>
+        <Button
+          testID="cancel-draft"
+          variant="primary"
+          busy={busy}
+          onPress={() => onCancel(note || undefined)}
+        >
+          {note
+            ? t("company.decisions.draft.change.send", { bot })
+            : t("company.decisions.draft.change.only")}
+        </Button>
+      </View>
+    </View>
+  );
+}
+
+/**
  * The answer while a decision waits: its options, the recommended one in the ink. An escalation
  * also takes the person's own words; the other kinds take a note that goes with the option.
  */
@@ -690,8 +768,21 @@ function Answer({ view, bot }: { view: DecisionView; bot: string }) {
   const [writing, setWriting] = useState(false);
   const ownersOnly = useOwnersOnly(view);
   const options = useOffered(view);
+  const [cancelling, setCancelling] = useState(false);
   // What follows from the answer, or from none by the deadline.
   const hint = <Small>{words.hint(view, bot)}</Small>;
+  if (cancelling)
+    return (
+      <View className="gap-2">
+        <DetailHeading>{t("company.decisions.answer")}</DetailHeading>
+        <CancelDraft
+          bot={bot}
+          busy={answer.isPending}
+          onCancel={(said) => answer.mutate({ choice: "cancel", ...(said ? { note: said } : {}) })}
+          onBack={() => setCancelling(false)}
+        />
+      </View>
+    );
   if (writing)
     return (
       <View className="gap-2">
@@ -736,14 +827,16 @@ function Answer({ view, bot }: { view: DecisionView; bot: string }) {
             hint={option.id === FROM_NOW_ON ? (lasting ?? undefined) : undefined}
             disabled={answer.isPending || ownersOnly}
             onPress={() =>
-              answer.mutate({
-                choice: option.id,
-                ...(note.trim() ? { note } : {}),
-                // `DecisionDetail` prints the call or the message above these buttons.
-                ...(option.id === FROM_NOW_ON || (holdsAction(view) && option.id === "allow")
-                  ? { callShown: true as const }
-                  : {}),
-              })
+              view.kind === "draft" && option.id === "cancel" && !note.trim()
+                ? setCancelling(true)
+                : answer.mutate({
+                    choice: option.id,
+                    ...(note.trim() ? { note } : {}),
+                    // `DecisionDetail` prints the call or the message above these buttons.
+                    ...(option.id === FROM_NOW_ON || (holdsAction(view) && option.id === "allow")
+                      ? { callShown: true as const }
+                      : {}),
+                  })
             }
           >
             {words.option(view, option.id) ?? option.label}
@@ -924,7 +1017,7 @@ function Reverse({ view, bot }: { view: DecisionView; bot: string }) {
 }
 
 /** Answers an escalation as the signed-in person. */
-const useAnswer = (view: Pick<DecisionView, "id">) =>
+const useAnswer = (view: Pick<DecisionView, "id"> & Partial<Pick<DecisionView, "copies">>) =>
   useAnswerDecision(view, { botName: useBotNames(), ruleError: useRuleError() });
 
 /**
@@ -945,8 +1038,9 @@ export function EscalationCard({
   const { t } = useTranslation();
   const words = useDecisionWords();
   const view = useDecisionCard(decisionId, initial);
-  const answer = useAnswer({ id: decisionId });
+  const answer = useAnswer(view ?? { id: decisionId });
   const [writing, setWriting] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   // A request for the owner shows its options to everyone, and only the owner can pick one.
   const ownersOnly = useOwnersOnly(view);
   const offered = useOffered(view);
@@ -954,6 +1048,22 @@ export function EscalationCard({
   const sum = view ? words.amount(view) : null;
   const deadline = view ? words.deadline(view) : null;
   const named = initial !== undefined && view?.bot ? words.botName(view.bot) : null;
+  const first = view?.copies?.[0]?.id;
+
+  // The copies of one message are answered on the card of the first of them.
+  if (first && first !== decisionId)
+    return (
+      <Pressable
+        testID={`copy-of-${first}`}
+        accessibilityRole="link"
+        onPress={() => go(decisionPath(first))}
+        className="min-h-11 justify-center px-3"
+      >
+        <Text size="footnote" tone="ink-2">
+          {t("company.decisions.draft.copyOf", { to: view?.title ?? "" })}
+        </Text>
+      </Pressable>
+    );
 
   return (
     <View
@@ -989,12 +1099,11 @@ export function EscalationCard({
         <RowChevron />
       </Pressable>
       {view ? <RuleChangeText view={view} /> : null}
-      {view?.kind === "draft" && view.detail ? (
-        <View className="rounded-lg bg-fill-2 px-3 py-2">
-          <Text size="subhead" selectable>
-            {view.detail}
-          </Text>
-        </View>
+      {view?.kind === "draft" ? (
+        <>
+          <HeldActionView view={view} />
+          <DraftBasisLines view={view} />
+        </>
       ) : null}
       {view?.status === "pending" ? (
         <View className="gap-2">
@@ -1004,6 +1113,15 @@ export function EscalationCard({
               busy={answer.isPending}
               onSend={(said) => answer.mutate({ choice: OWN_ANSWER, note: said })}
               onCancel={() => setWriting(false)}
+            />
+          ) : cancelling ? (
+            <CancelDraft
+              bot={words.botName(view.bot)}
+              busy={answer.isPending}
+              onCancel={(said) =>
+                answer.mutate({ choice: "cancel", ...(said ? { note: said } : {}) })
+              }
+              onBack={() => setCancelling(false)}
             />
           ) : holdsAction(view) ? null : (
             <View className="flex-row flex-wrap gap-2">
@@ -1022,7 +1140,11 @@ export function EscalationCard({
                         recommended ? `${said}, ${t("company.decisions.recommended")}` : said
                       }
                       disabled={answer.isPending || ownersOnly}
-                      onPress={() => answer.mutate({ choice: option.id })}
+                      onPress={() =>
+                        view.kind === "draft" && option.id === "cancel"
+                          ? setCancelling(true)
+                          : answer.mutate({ choice: option.id })
+                      }
                     >
                       {said}
                     </Button>

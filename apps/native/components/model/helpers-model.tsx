@@ -1,16 +1,21 @@
 import { prettyModel } from "@novogent/core";
 import {
   LEAD_CHOICE,
+  useHelpersCarryOn,
   useHelpersChoice,
   useHelpersModel,
+  useHelpersNote,
   usePickerOptions,
 } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { ListGroup, Row } from "@novogent/ui-native/components/list";
 import { Sheet } from "@novogent/ui-native/components/sheet";
 import { ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
+import { Switch } from "@novogent/ui-native/components/switch";
 import { Text } from "@novogent/ui-native/components/text";
 import { View } from "react-native";
+
+import { go } from "@/lib/go";
 
 import { ModelList } from "./model-list";
 
@@ -23,8 +28,9 @@ interface HelpersBot {
 export function HelpersRow({ bot, onOpen }: { bot: HelpersBot; onOpen: () => void }) {
   const { t } = useTranslation();
   const { data } = useHelpersModel(bot.id);
+  const note = useHelpersNote(bot);
   return (
-    <ListGroup>
+    <ListGroup footer={note ?? undefined}>
       <Row
         testID="helpers-model"
         title={t("models.helpers.title")}
@@ -103,6 +109,44 @@ function HelpersPicker({ bot, onDone }: { bot: HelpersBot; onDone: () => void })
       <Text size="footnote" tone="ink-2" className="px-1">
         {t("models.helpers.note")}
       </Text>
+      <CarryOnRow bot={bot} onLeave={onDone} />
     </>
+  );
+}
+
+/** Lets helpers go on by themselves after a limit or a restart; a Bot without a budget gets the way to one. */
+function CarryOnRow({ bot, onLeave }: { bot: HelpersBot; onLeave: () => void }) {
+  const { t } = useTranslation();
+  const { on, budgeted, busy, set } = useHelpersCarryOn(bot.id);
+  const title = t("models.helpers.carryOn");
+  return (
+    <ListGroup>
+      <Row
+        title={title}
+        subtitle={t("models.helpers.carryOnHint")}
+        trailing={
+          <Switch
+            testID="helpers-carry-on"
+            checked={on}
+            onCheckedChange={set}
+            label={title}
+            busy={busy}
+            disabled={!on && !budgeted}
+          />
+        }
+      />
+      {budgeted ? null : (
+        <Row
+          testID="helpers-set-budget"
+          title={t("models.helpers.setBudget")}
+          subtitle={t("models.helpers.needsBudget", { name: bot.name })}
+          opens
+          onPress={() => {
+            onLeave();
+            go("/company/budget");
+          }}
+        />
+      )}
+    </ListGroup>
   );
 }

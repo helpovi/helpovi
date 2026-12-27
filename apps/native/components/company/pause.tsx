@@ -4,8 +4,11 @@ import { Button, IconButton } from "@novogent/ui-native/components/button";
 import { Notice } from "@novogent/ui-native/components/states";
 import { CirclePause } from "lucide-react-native";
 
-/** That the company is paused, by whom and since when, with the way back for whoever may use it. */
-export function PausedNotice() {
+/**
+ * That the company is paused, by whom and since when, with the way back for whoever may use it.
+ * `children` follow the facts, in a Bot's chat what the pause means for a message.
+ */
+export function PausedNotice({ children }: { children?: string }) {
   const { t } = useTranslation();
   const notice = usePauseNotice();
   if (!notice) return null;
@@ -22,7 +25,7 @@ export function PausedNotice() {
         ) : undefined
       }
     >
-      {[title, line, unconfirmed, independent].filter(Boolean).join("\n")}
+      {[title, line, unconfirmed, independent, children].filter(Boolean).join("\n")}
     </Notice>
   );
 }

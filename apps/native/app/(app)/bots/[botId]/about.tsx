@@ -14,16 +14,23 @@ import { View } from "react-native";
 import { ActionsRow } from "@/components/actions/actions-row";
 import { BotFace } from "@/components/bot-face";
 import { BotDetailsSection } from "@/components/bot-page/details";
+import { FirstTime } from "@/components/bot-page/first-time";
 import { BotHero } from "@/components/bot-page/hero";
+import { InitiativeSection } from "@/components/bot-page/initiative";
 import { hasEdit, LookSection, SaveBar } from "@/components/bot-page/look-section";
 import { ManageSection } from "@/components/bot-page/manage-section";
 import { useBotRights } from "@/components/bot-page/rights";
 import { SettingsRow } from "@/components/bot-page/settings/row";
 import { BotTiles } from "@/components/bot-page/tiles";
 import { WeekCard } from "@/components/bot-page/week-card";
+import { ChannelChatsRow } from "@/components/channel-chats/row";
 import { AutonomyField } from "@/components/company/autonomy";
 import { RulesRow } from "@/components/company/rules-row";
 import { CompanyToolsNotice } from "@/components/company/tools-notice";
+import { WorkingWeeks } from "@/components/company/working-weeks";
+import { FollowingRow } from "@/components/following/following-row";
+import { MailRow } from "@/components/mail/mail-row";
+import { MeetingsRow } from "@/components/meetings/row";
 import { ModelSheet } from "@/components/model/model-sheet";
 import { back, backTo } from "@/lib/go";
 
@@ -43,6 +50,13 @@ export default function BotPageRoute() {
     return (
       <PageFrame bot={row.bot}>
         <BotTiles bot={row.bot} />
+        <FirstTime botId={botId} />
+        <ListGroup>
+          <FollowingRow botId={botId} name={row.bot.name} />
+          <MailRow botId={botId} name={row.bot.name} />
+          <MeetingsRow botId={botId} />
+          <ChannelChatsRow botId={botId} />
+        </ListGroup>
       </PageFrame>
     );
   return <ManagedBotPage botId={botId} />;
@@ -114,7 +128,13 @@ function LoadedBotPage({
         <BotTiles bot={bot} />
         <CompanyToolsNotice botId={bot.id} name={bot.name} />
         <WeekCard botId={bot.id} name={bot.name} />
+        <FirstTime botId={bot.id} />
+        <WorkingWeeks botId={bot.id} />
         <ListGroup>
+          <FollowingRow botId={bot.id} name={bot.name} />
+          <MailRow botId={bot.id} name={bot.name} />
+          <MeetingsRow botId={bot.id} />
+          <ChannelChatsRow botId={bot.id} />
           <RulesRow botId={bot.id} name={bot.name} />
           <ActionsRow botId={bot.id} name={bot.name} />
           {owner ? <SettingsRow botId={bot.id} name={bot.name} /> : null}
@@ -124,6 +144,7 @@ function LoadedBotPage({
             <AutonomyField scope={{ botId: bot.id, team: null }} />
           </Card>
         ) : null}
+        <InitiativeSection botId={bot.id} name={bot.name} />
         <LookSection edit={edit} botId={bot.id} takenNames={others} />
         <BotDetailsSection details={details} />
         {owner ? <ManageSection bot={bot} takenNames={takenNames} /> : null}

@@ -7,10 +7,11 @@ import type {
   SignInOption,
   TerminalSignIn,
 } from "@novogent/api/schemas/accounts";
-import { prettyModel } from "@novogent/core";
+import { prettyModel, signInEndsSoon } from "@novogent/core";
 import {
   useBackAt,
   useCredentials,
+  useFormat,
   useKeyOrder,
   usePlanOverage,
   useServiceDetail,
@@ -263,9 +264,11 @@ function CredentialsSection({
   const { t } = useTranslation();
   const keys = useCredentials(useModelHome(), service, credentials);
   const { confirming, setConfirming } = keys;
+  const endsSoon = signInEndsSoon(service);
+  const format = useFormat();
   // An expired sign-in opens on the way to sign in again, since that is why the owner came.
   const [adding, setAdding] = useState<"key" | "account" | null>(
-    canChange && service.expiredSignIn && (signIn || terminal) ? "account" : null,
+    canChange && (service.expiredSignIn || endsSoon) && (signIn || terminal) ? "account" : null,
   );
 
   return (
@@ -317,7 +320,7 @@ function CredentialsSection({
             testID="service-sign-in"
             leading={<Tile icon={UserRound} />}
             title={
-              service.expiredSignIn
+              service.expiredSignIn || endsSoon
                 ? t("accounts.expired.action")
                 : t("accounts.service.signInAgain")
             }
@@ -325,6 +328,14 @@ function CredentialsSection({
           />
         ) : null}
       </ListGroup>
+
+      {service.signInEnds && !service.expiredSignIn ? (
+        <Text testID="sign-in-ends" size="footnote" tone="ink-2" className="px-1">
+          {t(endsSoon ? "accounts.expired.soon" : "accounts.expired.until", {
+            date: format.day(service.signInEnds),
+          })}
+        </Text>
+      ) : null}
 
       {adding === "key" && keyOption ? (
         <Panel>

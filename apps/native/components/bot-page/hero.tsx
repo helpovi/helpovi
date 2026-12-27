@@ -9,6 +9,7 @@ import { ChevronDown } from "lucide-react-native";
 import { View } from "react-native";
 
 import { BotFace } from "@/components/bot-face";
+import { ModelSource } from "@/components/model/model-source";
 
 /**
  * Who the Bot is: its live face, its name, what it is for (or, while it works, what it is doing)
@@ -77,6 +78,7 @@ export function BotHero({
           <Icon icon={ChevronDown} size={16} tone="ink-3" />
         </Pressable>
       ) : null}
+      {onModel ? <ModelSource botId={bot.id} isDefault={bot.isDefault} /> : null}
     </View>
   );
 }

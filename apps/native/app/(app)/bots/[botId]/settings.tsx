@@ -7,6 +7,7 @@ import { History } from "lucide-react-native";
 
 import { BotGate } from "@/components/bot-page/rights";
 import { AdvancedSettings } from "@/components/bot-page/settings/advanced";
+import { LooksSetting } from "@/components/bot-page/settings/looks";
 import { PlainSettings } from "@/components/bot-page/settings/plain";
 import { BotSubpage, useBotOf } from "@/components/connections/bot-subpage";
 import { go } from "@/lib/go";
@@ -36,6 +37,7 @@ function BotSettings({ botId }: { botId: string }) {
         {(data) => (
           <>
             <PlainSettings botId={botId} settings={data.settings} />
+            <LooksSetting botId={botId} />
             <ListGroup>
               <Row
                 testID="settings-changes"

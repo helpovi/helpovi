@@ -7,6 +7,7 @@ import {
   trendPoints,
   trendShape,
   useAccessStatus,
+  useGoalWords,
   useReport,
   useReports,
   useReportsLive,
@@ -36,7 +37,9 @@ import { BotFace } from "@/components/bot-face";
 import { useBotOptions } from "@/components/bot-options";
 import { Markdown } from "@/components/chat/markdown";
 import { CompanyCardLink } from "@/components/company/card-link";
+import { GoalStateMark } from "@/components/company/goal-state";
 import { useBotNames } from "@/components/company/rule-change";
+import { SaveAs } from "@/components/files/save-as";
 import { useRosterWords } from "@/components/roster/words";
 import { useShell } from "@/components/shell/shell-context";
 import { ReadAloudButton } from "@/components/voice/read-aloud";
@@ -289,8 +292,10 @@ function ScoreTile({
   /** The last weeks' values, null while they load; left out where no line is drawn. */
   trend?: (number | null)[] | null;
 }) {
+  const { t } = useTranslation();
   const { measured, value, change, target, progress } = useScoreLine(line);
   const trendLabel = useTrendLabel();
+  const goals = useGoalWords();
   const wide = trend !== undefined;
   const drawn = trend && trend.some((each) => each !== null) ? trendLabel(line, trend) : null;
   return (
@@ -303,6 +308,8 @@ function ScoreTile({
         change ? (change.said ?? change.text) : null,
         target,
         progress,
+        line.standing ? goals.state(line.standing) : null,
+        line.standing?.old ? t("company.goals.old") : null,
         drawn,
       ]
         .filter(Boolean)
@@ -335,6 +342,7 @@ function ScoreTile({
           </Text>
         ) : null}
       </View>
+      {line.standing ? <GoalStateMark standing={line.standing} /> : null}
       {wide ? <Trend values={trend} /> : null}
     </View>
   );
@@ -485,6 +493,7 @@ function ReportBody({
         ) : (
           <View className="flex-1" />
         )}
+        <SaveAs source={{ name: view.title, text: view.body }} />
         {bot ? (
           <ReadAloudButton
             look="main"

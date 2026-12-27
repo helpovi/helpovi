@@ -86,13 +86,13 @@ function Diagnostics({ selection, owner }: { selection: ServerHome; owner: boole
     title: string,
     usage: ServerStatus["memory"],
   ) => {
-    const { tone, words, note } = room(kind, usage);
+    const { known, tone, words, note } = room(kind, usage);
     return (
       <Row
         leading={<Tile icon={icon} />}
         title={title}
         subtitle={[words, note].filter(Boolean).join("\n")}
-        trailing={<StatusDot tone={tone} />}
+        trailing={known ? <StatusDot tone={tone} /> : undefined}
       />
     );
   };

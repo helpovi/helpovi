@@ -26,6 +26,7 @@ import {
   Server,
   ShieldCheck,
   Sparkles,
+  Trash2,
 } from "lucide-react-native";
 
 import { useCompanyName } from "@/components/company/appearance";
@@ -61,6 +62,7 @@ export default function SettingsScreen() {
         {owner ? <RemoteAccessRow /> : null}
         {owner ? <BackupsRow /> : null}
         <ServerRow />
+        <SectionRow to="/settings/deleted" icon={Trash2} title={t("settings.sections.deleted")} />
         <AboutRow />
       </ListGroup>
     </Page>

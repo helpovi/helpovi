@@ -6,6 +6,7 @@ import { Sheet } from "@novogent/ui-native/components/sheet";
 import { ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
 import { Text } from "@novogent/ui-native/components/text";
 import { Info } from "lucide-react-native";
+import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
 
@@ -22,6 +23,7 @@ import {
   StateCounts,
   WideChart,
 } from "@/components/company/organization";
+import { TeamModelSheet } from "@/components/company/team-work";
 import { useShell } from "@/components/shell/shell-context";
 import { useRoomy } from "@/lib/device";
 import { back } from "@/lib/go";
@@ -36,13 +38,14 @@ interface Task {
  * The organization (ADR-024): every person and Bot in one chart, each under the one it reports to,
  * with what each Bot is doing now. A phone reads it as a list that opens level by level; an iPad
  * draws it on a canvas that moves and zooms, with the picked member in a panel over it. Everyone
- * reads it; the superadmin changes it.
+ * reads it; the superadmin changes it. `?bot=` opens who uses that Bot, for an owner.
  */
 export default function OrganizationRoute() {
   const { t } = useTranslation();
   const { roster, wide } = useShell();
   const floating = useRoomy();
   const { person } = useSession();
+  const { bot: asked } = useLocalSearchParams<{ bot?: string }>();
   const crew = useCrew();
   const { chart, view, budget } = useOrganization({
     rows: roster.rows,
@@ -85,6 +88,10 @@ export default function OrganizationRoute() {
   };
   const grant = (member: OrgMember) => start({ kind: "access", key: member.key });
 
+  const askedFor = view?.chart.canEdit
+    ? members.find((member) => member.kind === "bot" && member.ref === asked)
+    : undefined;
+
   const detail =
     view && current ? (
       <MemberDetail
@@ -98,6 +105,16 @@ export default function OrganizationRoute() {
     ) : null;
 
   const taskSheet = () => {
+    if (view && askedFor)
+      return (
+        <AccessSheet
+          key={`asked-${askedFor.key}`}
+          open
+          onOpenChange={() => router.setParams({ bot: undefined })}
+          view={view}
+          member={askedFor}
+        />
+      );
     if (!view || !task || !subject) return null;
     const shared = {
       key: round,
@@ -107,6 +124,7 @@ export default function OrganizationRoute() {
     };
     const { key, ...props } = shared;
     if (task.kind === "access") return <AccessSheet key={key} {...props} view={view} />;
+    if (task.kind === "model") return <TeamModelSheet key={key} {...props} />;
     if (task.kind === "move") return <MoveSheet key={key} {...props} chart={view.chart} />;
     if (task.kind === "change") return <MemberSheet key={key} {...props} chart={view.chart} />;
     return <HandOverSheet key={key} {...props} chart={view.chart} />;

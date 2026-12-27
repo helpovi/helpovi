@@ -14,7 +14,21 @@ import { Text } from "@novogent/ui-native/components/text";
 import { PackageCheck } from "lucide-react-native";
 import { View } from "react-native";
 
+import { go } from "@/lib/go";
+
 import { Block, NoteRow, Spinner } from "./server-parts";
+
+/** To the backups: a container's owner makes one before giving it a new image. */
+function BackUpFirst() {
+  const { t } = useTranslation();
+  return (
+    <View className="items-start">
+      <Button testID="back-up-first" size="sm" onPress={() => go("/settings/backups")}>
+        {t("settings.updates.backUpFirst")}
+      </Button>
+    </View>
+  );
+}
 
 /** Before the server says how its updates stand: loading, or that it could not be read. */
 export function UpdateUnread({ state }: Pick<ReturnType<typeof useNovogentUpdate>, "state">) {
@@ -86,6 +100,7 @@ function WaitingUpdate({
   return (
     <Block testID="novogent-update-waiting">
       <WaitingWords waiting={waiting} way={way} />
+      {way === "container" ? <BackUpFirst /> : null}
       {waiting.canInstall ? (
         <>
           <View className="flex-row flex-wrap gap-2">
@@ -164,7 +179,12 @@ export function NovogentUpdatePanel() {
         ) : waiting ? (
           <WaitingUpdate waiting={waiting} way={way} actions={actions} />
         ) : setUp && way !== "here" ? (
-          <Said>{t(`settings.updates.way.${way}`)}</Said>
+          <Block>
+            <Text size="footnote" tone="ink-2">
+              {t(`settings.updates.way.${way}`)}
+            </Text>
+            {way === "container" ? <BackUpFirst /> : null}
+          </Block>
         ) : null}
         {last ? <Said>{last}</Said> : null}
         {found.quiet ? (

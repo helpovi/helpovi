@@ -50,6 +50,7 @@ import { AutonomyField } from "@/components/company/autonomy";
 import { ChoiceList } from "@/components/choice-list";
 import { LinkTag } from "@/components/company/bot-links";
 import { BudgetMeter, useMoney } from "@/components/company/budget";
+import { TeamWork } from "@/components/company/team-work";
 import { PersonMark } from "@/components/marks";
 import { NeedTag, PresenceDot } from "@/components/roster/row";
 import { useRosterWords } from "@/components/roster/words";
@@ -511,7 +512,7 @@ function WideCard({
 }
 
 /** What the page opens for a member from their detail. */
-export type MemberTask = "move" | "change" | "handOver" | "access";
+export type MemberTask = "move" | "change" | "handOver" | "access" | "model";
 
 /**
  * One member in full, beside the wide chart or in a sheet on a phone: whom they report to, their
@@ -539,6 +540,8 @@ export function MemberDetail({
   const titleLine = useTitleLine(view);
   const detail = useMemberDetail(view, member, budget, useRosterWords());
   const { spend, keeps } = detail;
+  // A team whose last member left keeps its pause until an owner ends it here.
+  const paused = budget?.pausedTeams.some((each) => each.team === member.key) ?? false;
   return (
     <View testID={`member-detail-${member.key}`} className="gap-4.5">
       <View className="items-start gap-2.5">
@@ -599,6 +602,14 @@ export function MemberDetail({
       </View>
       {detail.leads && view.chart.canEdit ? (
         <AutonomyField key={member.key} scope={{ botId: null, team: member.key }} />
+      ) : null}
+      {(detail.leads || paused) && view.chart.canEdit ? (
+        <TeamWork
+          key={`work-${member.key}`}
+          member={member}
+          budget={budget}
+          onModel={() => onTask("model")}
+        />
       ) : null}
       <View className="gap-2">
         {member.kind === "bot" ? (

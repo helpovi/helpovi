@@ -17,12 +17,13 @@ import { AvatarDrawer } from "@/components/avatar-editor/drawer";
 import { BotFace } from "@/components/bot-face";
 import { PictureChoice } from "@/components/settings/picture-choice";
 
+import { StartersField } from "./starters-field";
 import { AnswerStyleFields, InstructionsField } from "./told-fields";
 
 /**
  * The Bot editor's fields: its face, which opens the sheet its look is edited in, the name with a
- * rotating suggestion, a picture of its own, what the Bot is for, its instructions and how it
- * answers. The new Bot screen and the Bot page bring the button that saves them.
+ * rotating suggestion, a picture of its own, what the Bot is for, its instructions, how it answers
+ * and the ways to start a chat with it. The new Bot screen and the Bot page bring the button that saves them.
  */
 export function EditorFields({
   draft,
@@ -159,6 +160,12 @@ export function EditorFields({
         disabled={busy}
         onStyle={(answerStyle) => set({ answerStyle })}
         face={<BotFace botId={settled} hue={draft.hue} size={24} look={look} image={draft.image} />}
+      />
+
+      <StartersField
+        starters={draft.starters}
+        disabled={busy}
+        onChange={(starters) => set({ starters })}
       />
 
       {children}

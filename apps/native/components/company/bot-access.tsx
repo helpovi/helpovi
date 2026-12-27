@@ -8,6 +8,7 @@ import {
   useLinkAccess,
   usePairAccess,
   useReachAccess,
+  useReaderAccess,
   useRightsLine,
 } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
@@ -24,6 +25,7 @@ import { type ReactNode, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { type ChartView, MemberMark } from "@/components/company/organization";
+import { OpenBrowserNotice, OpenBrowsersOf } from "@/components/computer/open-browser";
 
 export { NO_ACCESS, useAccessState } from "@novogent/core/queries";
 
@@ -38,6 +40,7 @@ export function RightsCard({
   busy = false,
   switchLabel,
   onChange,
+  reading,
 }: {
   /** The other end of the pair, for a spec to find. */
   id: string;
@@ -51,9 +54,16 @@ export function RightsCard({
   busy?: boolean;
   switchLabel: (right: (typeof BOT_RIGHTS)[number]) => string;
   onChange: (rights: BotRights) => void;
+  /** Reading what others write to the Bot in messaging apps, where it is set. */
+  reading?: { allowed: boolean; busy: boolean; label: string; change: (on: boolean) => void };
 }) {
   const { t } = useTranslation();
-  const line = useRightsLine()(rights, owner);
+  const line = [
+    useRightsLine()(rights, owner),
+    reading?.allowed && !owner ? t("company.access.reading.title") : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   const [open, setOpen] = useState(false);
   return (
     <View>
@@ -96,6 +106,24 @@ export function RightsCard({
               </View>
             );
           })}
+          {reading ? (
+            <View className="min-h-12 flex-row items-center gap-3 py-1">
+              <View className="flex-1">
+                <Text size="subhead">{t("company.access.reading.title")}</Text>
+                <Text size="footnote" tone="ink-2">
+                  {t(owner ? "company.access.ownerManages" : "company.access.reading.hint")}
+                </Text>
+              </View>
+              <Switch
+                testID={`access-${id}-reading`}
+                checked={reading.allowed}
+                disabled={owner}
+                busy={reading.busy}
+                label={reading.label}
+                onCheckedChange={reading.change}
+              />
+            </View>
+          ) : null}
         </View>
       ) : null}
     </View>
@@ -119,6 +147,7 @@ export function PairCard({
 }) {
   const { t } = useTranslation();
   const { rights, busy, change } = usePairAccess(state, person, bot);
+  const { offered, ...reading } = useReaderAccess(state, person, bot);
   const names = { person: person.name, bot: bot.name };
   return (
     <RightsCard
@@ -130,6 +159,9 @@ export function PairCard({
       busy={busy}
       switchLabel={(right) => t(`company.access.switch.${right}`, names)}
       onChange={change}
+      reading={
+        offered ? { ...reading, label: t("company.access.reading.switch", names) } : undefined
+      }
     />
   );
 }
@@ -280,12 +312,21 @@ export function AccessSheet({
           {(state) =>
             member.kind === "person" ? (
               bots.length > 0 ? (
-                pairs(bots, state)
+                <>
+                  <OpenBrowsersOf state={state} person={member} bots={bots} />
+                  {pairs(bots, state)}
+                </>
               ) : (
                 <Notice icon={Info}>{t("company.access.noBots")}</Notice>
               )
             ) : (
               <>
+                <OpenBrowserNotice
+                  botId={member.ref}
+                  name={member.name}
+                  access={false}
+                  onLeave={() => onOpenChange(false)}
+                />
                 {people.length > 0 ? pairs(people, state) : null}
                 <ReachCard state={state} bot={member} />
                 {bots.length > 0 ? (

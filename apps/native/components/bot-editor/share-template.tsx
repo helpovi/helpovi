@@ -18,6 +18,8 @@ import { Share, View } from "react-native";
 import { useCopy } from "@/components/chat/use-copy";
 import { useSession } from "@/lib/session";
 
+import { ShareReview } from "./share-review";
+
 interface Bot {
   id: string;
   name: string;
@@ -76,8 +78,20 @@ function SharePicker({ bot, sources }: { bot: Bot; sources: TemplateSources }) {
     origin:
       [workspace.origin, ...workspace.addresses].find((each) => each.startsWith("https:")) ??
       workspace.origin,
+    reviews: true,
   });
-  const { instructions, skills, routines, picked, link, busy } = form;
+  const { instructions, skills, routines, picked, link, busy, finds } = form;
+  if (finds)
+    return (
+      <ShareReview
+        name={bot.name}
+        finds={finds}
+        onChange={form.changeFind}
+        onShare={form.shareReviewed}
+        onBack={form.leaveReview}
+        busy={busy}
+      />
+    );
 
   return (
     <>

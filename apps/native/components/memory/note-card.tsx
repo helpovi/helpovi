@@ -13,15 +13,21 @@ export function NoteCard({
   testID,
   text,
   about,
+  until,
   busy = false,
   mark,
   onEdit,
   onForget,
+  children,
 }: {
   testID: string;
   text: string;
   /** Whom it is about, above it. */
   about?: string;
+  /** How long it holds, under it. */
+  until?: string;
+  /** What it asks the person, at the foot of its card. */
+  children?: ReactNode;
   busy?: boolean;
   /** Stands in the place of the cross for a moment, as a tick does after an edit. */
   mark?: ReactNode;
@@ -35,7 +41,7 @@ export function NoteCard({
         <Pressable
           testID={testID}
           accessibilityRole="button"
-          accessibilityLabel={[about, text].filter(Boolean).join(", ")}
+          accessibilityLabel={[about, text, until].filter(Boolean).join(", ")}
           accessibilityHint={t("memory.editLabel")}
           disabled={busy}
           onPress={onEdit}
@@ -47,6 +53,11 @@ export function NoteCard({
             </Text>
           ) : null}
           <Text>{text}</Text>
+          {until ? (
+            <Text size="footnote" tone="ink-2">
+              {until}
+            </Text>
+          ) : null}
         </Pressable>
         {mark ?? (
           <IconButton
@@ -58,6 +69,7 @@ export function NoteCard({
           />
         )}
       </View>
+      {children}
     </Card>
   );
 }
@@ -72,6 +84,7 @@ export function NoteEditor({
   ready,
   notice,
   extra,
+  fields,
   onSave,
   onCancel,
 }: {
@@ -85,6 +98,8 @@ export function NoteEditor({
   notice: string | null;
   /** A button before Cancel. */
   extra?: ReactNode;
+  /** What else there is to change, under the text. */
+  fields?: ReactNode;
   onSave: () => void;
   onCancel: () => void;
 }) {
@@ -109,6 +124,7 @@ export function NoteEditor({
         onChangeText={onChange}
         className={`p-0 font-regular text-body text-ink ${saving ? "opacity-60" : ""}`}
       />
+      {fields}
       {notice ? (
         <Text size="footnote" accessibilityRole="alert" accessibilityLiveRegion="polite">
           {notice}

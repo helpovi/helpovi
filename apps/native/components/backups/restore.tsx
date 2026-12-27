@@ -57,7 +57,8 @@ function LastRestore({ end }: { end: RestoreEnd }) {
 /**
  * Restoring a backup from the app: the owner picks one the installation lists or uploads a file,
  * gives the recovery key, and follows the restore through Novogent's stop and start. Where no
- * service starts the server again, it says how to restore on the server's computer instead.
+ * service starts the server again, it says how to restore on the server's computer instead; in a
+ * container, that the container has to start again.
  */
 export function Restore({ status }: { status: BackupStatus }) {
   const { t } = useTranslation();
@@ -71,7 +72,13 @@ export function Restore({ status }: { status: BackupStatus }) {
     <>
       <ListGroup
         title={t("settings.backups.restore.title")}
-        footer={`${t("settings.backups.restore.footer")}\n${t("settings.backups.restore.pairing")}`}
+        footer={[
+          t("settings.backups.restore.footer"),
+          t("settings.backups.restore.pairing"),
+          way === "restart" ? t("settings.backups.restore.container") : null,
+        ]
+          .filter(Boolean)
+          .join("\n")}
       >
         {stage ? (
           <Row

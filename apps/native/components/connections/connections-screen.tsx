@@ -1,5 +1,5 @@
 import { connectionName } from "@novogent/core";
-import { isSecureOrigin, useBotConnections } from "@novogent/core/queries";
+import { isSecureOrigin, useBotConnections, useHostedApps } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
 import { router } from "expo-router";
@@ -10,6 +10,7 @@ import { useBotRights } from "@/components/bot-page/rights";
 import { back, type Path } from "@/lib/go";
 
 import { AddressForm } from "./address-form";
+import { AppDetail } from "./app-detail";
 import { BotSubpage, useBotOf } from "./bot-subpage";
 import { ConnectionDetail } from "./connection-detail";
 import { ConnectionsList } from "./connections-list";
@@ -21,14 +22,20 @@ import {
   useWantedConnect,
 } from "./sign-in-window";
 
-/** A Bot's connections: the list, one of them, or the form that adds one by its address. */
+/**
+ * A Bot's connections: the list, one of them, one of the everyday apps Hermes connects through its
+ * maker, or the form that adds one by its address.
+ */
 export function ConnectionsScreen({
   botId,
   connection,
+  app,
   byAddress,
 }: {
   botId: string;
   connection: string | undefined;
+  /** The everyday app the page is about. */
+  app: string | undefined;
   byAddress: boolean;
 }) {
   const { t } = useTranslation();
@@ -51,7 +58,28 @@ export function ConnectionsScreen({
     if (connection) page.connect(connection, signIn);
   });
 
+  const apps = useHostedApps(botId, "", owner);
+  const appBody = (slug: string) => {
+    if (apps.loading) return <ListSkeleton rows={4} />;
+    if (apps.failed)
+      return <LoadError message={t("connections.apps.loadFailed")} onRetry={apps.retry} />;
+    const found = apps.appOf(slug);
+    if (!found) return <Notice icon={Search}>{t("connections.noMatch", { query: slug })}</Notice>;
+    return (
+      <AppDetail
+        key={slug}
+        botId={botId}
+        name={name}
+        app={found}
+        accounts={apps.accountsOf(slug)}
+        canChange={owner}
+        direct={page.entryOf(slug) !== undefined}
+      />
+    );
+  };
+
   const body = () => {
+    if (app) return appBody(app);
     if (overview.isPending) return <ListSkeleton rows={5} />;
     if (overview.isError)
       return (
@@ -121,12 +149,13 @@ export function ConnectionsScreen({
     );
   };
 
+  const nested = connection !== undefined || app !== undefined || byAddress;
   return (
     <BotSubpage
       botId={botId}
       title={byAddress && owner ? t("connections.address.title") : t("connections.title")}
-      intro={connection || byAddress ? undefined : t("connections.intro", { name })}
-      home={connection || byAddress ? home : undefined}
+      intro={nested ? undefined : t("connections.intro", { name })}
+      home={nested ? home : undefined}
     >
       {isSecureOrigin(returnOrigin) ? null : (
         <Notice tone="warning" icon={TriangleAlert}>

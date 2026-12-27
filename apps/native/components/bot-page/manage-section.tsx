@@ -5,6 +5,7 @@ import { useTranslation } from "@novogent/i18n";
 import { hueForBot } from "@novogent/tokens";
 import { Button } from "@novogent/ui-native/components/button";
 import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
+import { Select } from "@novogent/ui-native/components/select";
 import { Sheet } from "@novogent/ui-native/components/sheet";
 import { LoadError } from "@novogent/ui-native/components/states";
 import { Text } from "@novogent/ui-native/components/text";
@@ -18,6 +19,7 @@ import { useCSSVariable } from "uniwind";
 import { ArrivalSheet } from "@/components/bot-editor/arrival-review";
 import { ShareTemplateSheet } from "@/components/bot-editor/share-template";
 import { BotFace } from "@/components/bot-face";
+import { useBotOptions } from "@/components/bot-options";
 import { HomeChoice, homeOf, useHomeChoice } from "@/components/roster/home-choice";
 import { useShell } from "@/components/shell/shell-context";
 import { backTo, go } from "@/lib/go";
@@ -44,7 +46,7 @@ function useExport(bot: Bot) {
 /**
  * What a person does with the Bot as a whole, at the foot of its page: a file of the Bot to keep
  * (its keys and sign-ins stay here), the Bot as a template to share, a copy under a new name and,
- * for Bots outside the default profile of each computer, Delete, which cannot be undone.
+ * for Bots outside the default profile of each computer, Delete, which can be undone for 30 days.
  */
 export function ManageSection({ bot, takenNames }: { bot: Bot; takenNames: readonly string[] }) {
   const { t } = useTranslation();
@@ -149,7 +151,7 @@ export function ManageSection({ bot, takenNames }: { bot: Bot; takenNames: reado
   );
 }
 
-/** Asks once before a Bot is deleted, naming what goes with it; it cannot be undone. */
+/** Asks who takes over a Bot's work as it is deleted, and says how long it can be restored. */
 function DeleteSheet({
   open,
   onOpenChange,
@@ -164,6 +166,11 @@ function DeleteSheet({
     onOpenChange(false);
     backTo("/");
   });
+  const { roster } = useShell();
+  const [successor, setSuccessor] = useState("");
+  const others = useBotOptions(
+    roster.rows.flatMap((row) => (row.bot && row.id !== bot.id ? [row.bot] : [])),
+  );
   const name = botButtonName(bot.name);
   return (
     <Sheet
@@ -179,7 +186,7 @@ function DeleteSheet({
             variant="danger"
             size="lg"
             busy={deleting}
-            onPress={() => void remove()}
+            onPress={() => void remove(successor || undefined)}
           >
             {deleting
               ? t("botEditor.deleting")
@@ -203,9 +210,19 @@ function DeleteSheet({
         <Text size="subhead" tone="ink-2" className="text-center">
           {t("botEditor.deleteBody")}
         </Text>
-        <Text size="subhead" tone="ink-2" className="text-center">
-          {t("botEditor.successorLeadHint")}
-        </Text>
+        <View className="gap-1.5 self-stretch">
+          <Select
+            testID="successor"
+            label={t("botEditor.successor")}
+            value={successor}
+            options={[{ value: "", label: t("botEditor.successorLead") }, ...others]}
+            disabled={deleting}
+            onChange={setSuccessor}
+          />
+          <Text size="footnote" tone="ink-2">
+            {t(successor ? "botEditor.successorHint" : "botEditor.successorLeadHint")}
+          </Text>
+        </View>
       </View>
     </Sheet>
   );

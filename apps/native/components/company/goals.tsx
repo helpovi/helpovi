@@ -1,12 +1,14 @@
 import type { Bot } from "@novogent/api/schemas/bots";
 import type { GoalsState, GoalView, ProjectView, WorkItem } from "@novogent/api/schemas/goals";
-import { goalTrend, type GoalTrend } from "@novogent/core";
+import { countsUp, dayKey, goalTrend, type GoalTrend } from "@novogent/core";
 import {
   goalOwners,
   goalShare,
   goalWork,
+  newestNumber,
   useGoalForm,
   useGoalNumber,
+  useGoalWords,
   usePercent,
   useProjectForm,
   useReadings,
@@ -25,7 +27,7 @@ import { Field } from "@novogent/ui-native/components/field";
 import { Icon } from "@novogent/ui-native/components/icon";
 import { Card } from "@novogent/ui-native/components/list";
 import { Pressable as Surface } from "@novogent/ui-native/components/pressable";
-import { Menu } from "@novogent/ui-native/components/select";
+import { Menu, Select } from "@novogent/ui-native/components/select";
 import { Sheet } from "@novogent/ui-native/components/sheet";
 import { Text } from "@novogent/ui-native/components/text";
 import {
@@ -34,6 +36,7 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  CircleAlert,
   Ellipsis,
   Folder,
   type LucideIcon,
@@ -48,6 +51,11 @@ import Svg, { Line, Path } from "react-native-svg";
 import { useCSSVariable } from "uniwind";
 
 import { BotFace } from "@/components/bot-face";
+import { GoalStep } from "@/components/company/goal-drive";
+import { GoalStateMark } from "@/components/company/goal-state";
+import { GoalStateLine, GoalStateSheet } from "@/components/company/goal-state-sheet";
+import { ProjectCost } from "@/components/company/work-cost";
+import { DateField } from "@/components/date-field";
 import { FaceRow } from "@/components/group/faces";
 import { go } from "@/lib/go";
 
@@ -64,40 +72,49 @@ const STATUS_DOT: Record<WorkStatus, string> = {
   archived: "bg-ink-3",
 };
 
+/** What a goal's sheet offers for which way is better, "not said yet" first. */
+const KINDS = ["none", "atLeast", "atMost", "between", "yesNo"] as const;
+
 const TREND_ICON: Record<GoalTrend, LucideIcon> = {
   up: ArrowUpRight,
   down: ArrowDownRight,
   same: ArrowRight,
 };
 
-/** The goal's three numbers: this week, last week and the target, each in its unit. */
+/** The goal's three numbers, this week, last week and what is good, with its state under them. */
 export function GoalNumbers({ goal }: { goal: GoalView }) {
   const { t } = useTranslation();
-  const number = useGoalNumber();
+  const words = useGoalWords();
+  const value = (read: GoalView["thisWeek"]) => (read ? words.value(goal, read.value) : null);
   const cells = [
-    { label: t("company.goals.thisWeek"), value: goal.thisWeek?.value ?? null, strong: true },
-    { label: t("company.goals.lastWeek"), value: goal.lastWeek?.value ?? null, strong: false },
-    { label: t("company.goals.target"), value: goal.target, strong: false },
+    { label: t("company.goals.thisWeek"), text: value(goal.thisWeek), strong: true },
+    { label: t("company.goals.lastWeek"), text: value(goal.lastWeek), strong: false },
+    { label: t("company.goals.target"), text: words.good(goal), strong: false },
   ];
   return (
-    <View className="flex-row flex-wrap gap-3 px-4 py-3">
-      {cells.map((cell) => (
-        <View key={cell.label} accessible className="min-w-20 flex-1">
-          <Text size="footnote" tone="ink-2">
-            {cell.label}
-          </Text>
-          <Text
-            size={cell.strong ? "title" : "body"}
-            tone={cell.value === null ? "ink-2" : "ink"}
-            className="tabular-nums"
-          >
-            {cell.value === null
-              ? t("company.goals.notRead")
-              : `${number(cell.value)} ${goal.unit}`}
-          </Text>
+    <>
+      <View className="flex-row flex-wrap gap-3 px-4 py-3">
+        {cells.map((cell) => (
+          <View key={cell.label} accessible className="min-w-20 flex-1">
+            <Text size="footnote" tone="ink-2">
+              {cell.label}
+            </Text>
+            <Text
+              size={cell.strong ? "title" : "body"}
+              tone={cell.text === null ? "ink-2" : "ink"}
+              className="tabular-nums"
+            >
+              {cell.text ?? t("company.goals.notRead")}
+            </Text>
+          </View>
+        ))}
+      </View>
+      {goal.standing ? (
+        <View className="flex-row px-4 pb-3.5">
+          <GoalStateMark standing={goal.standing} pill />
         </View>
-      ))}
-    </View>
+      ) : null}
+    </>
   );
 }
 
@@ -217,15 +234,21 @@ function GoalRow({
 }) {
   const { t } = useTranslation();
   const number = useGoalNumber();
+  const words = useGoalWords();
   const percent = usePercent();
   const share = goalShare(goal);
   const trend = goalTrend(goal);
   const stuck = goalWork(goal).filter((item) => item.status === "blocked").length;
-  const value = goal.thisWeek?.value ?? null;
-  const target = `${number(goal.target)} ${goal.unit}`;
+  const newest = newestNumber(goal);
+  const target = words.good(goal);
   const line =
-    value === null ? `${t("company.goals.notRead")} · ${target}` : `${number(value)} / ${target}`;
+    newest === null
+      ? `${t("company.goals.notRead")} · ${target}`
+      : goal.kind === null
+        ? `${number(newest.value)} / ${target}`
+        : `${words.value(goal, newest.value)} · ${target}`;
   const blocked = stuck > 0 ? t("company.goals.blockedCount", { count: stuck }) : null;
+  const stalled = goal.drive?.stoppedAt ? t("company.goals.step.stopped") : null;
   return (
     <Pressable
       testID={`goal-${goal.id}`}
@@ -235,7 +258,10 @@ function GoalRow({
         share === null ? null : percent(share),
         line,
         trend ? t(`company.goals.trend.${trend}`) : null,
+        goal.standing ? words.state(goal.standing) : null,
+        goal.standing?.old ? t("company.goals.old") : null,
         blocked,
+        stalled,
       ]
         .filter(Boolean)
         .join(", ")}
@@ -254,12 +280,13 @@ function GoalRow({
             </Text>
           )}
         </View>
-        <Meter share={share} />
+        {countsUp(goal) ? <Meter share={share} /> : null}
         <View className="flex-row flex-wrap items-center gap-1.5">
           {trend ? <Icon icon={TREND_ICON[trend]} size={14} tone="ink-2" /> : null}
-          <Text size="caption" tone="ink-3" className="flex-1 tabular-nums">
+          <Text size="caption" tone="ink-3" className="min-w-32 flex-1 tabular-nums">
             {line}
           </Text>
+          {goal.standing ? <GoalStateMark standing={goal.standing} /> : null}
           {blocked ? (
             <View className="flex-row items-center gap-1.25">
               <View className="size-1.75 rounded-full bg-warning" />
@@ -269,6 +296,14 @@ function GoalRow({
             </View>
           ) : null}
         </View>
+        {stalled ? (
+          <View testID="goal-stalled" className="flex-row items-center gap-1.5">
+            <Icon icon={CircleAlert} size={14} tone="warning" />
+            <Text size="caption" tone="ink-2" className="flex-1">
+              {stalled}
+            </Text>
+          </View>
+        ) : null}
       </View>
       <Icon icon={I18nManager.isRTL ? ChevronLeft : ChevronRight} size={16} tone="ink-3" />
     </Pressable>
@@ -292,9 +327,17 @@ interface GoalDetailProps {
  */
 export function GoalDetail({ goal, state, bots, named, onEdit, onProject }: GoalDetailProps) {
   const { pending, remove } = useRemoveProject();
+  const [marking, setMarking] = useState(false);
   return (
     <View testID="goal-detail" className="gap-6">
-      <Figures goal={goal} bots={bots} named={named} onEdit={onEdit} />
+      <Figures
+        goal={goal}
+        bots={bots}
+        named={named}
+        onEdit={onEdit}
+        onMark={() => setMarking(true)}
+      />
+      {marking ? <GoalStateSheet goal={goal} open onOpenChange={setMarking} /> : null}
       <Plan
         goal={goal}
         state={state}
@@ -313,18 +356,23 @@ function Figures({
   bots,
   named,
   onEdit,
+  onMark,
 }: {
   goal: GoalView;
   bots: Bot[];
   named: boolean;
   onEdit: () => void;
+  onMark: () => void;
 }) {
   const { t } = useTranslation();
   const number = useGoalNumber();
+  const words = useGoalWords();
   const percent = usePercent();
   const readLine = useReadLine();
   const share = goalShare(goal);
-  const value = goal.thisWeek?.value ?? null;
+  const newest = newestNumber(goal);
+  const value = newest?.value ?? null;
+  const yesNo = goal.kind === "yesNo";
   return (
     <Card className="gap-4 px-4.5 py-4">
       {named ? (
@@ -347,7 +395,7 @@ function Figures({
         <View className="flex-row flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <View accessible className="shrink">
             <Text size="caption" tone="ink-3">
-              {t("company.goals.thisWeek")}
+              {t(newest && !newest.week ? "company.goals.latest" : "company.goals.thisWeek")}
             </Text>
             <Text
               testID="goal-value"
@@ -355,28 +403,41 @@ function Figures({
               tone={value === null ? "ink-3" : "ink"}
               className="tabular-nums"
             >
-              {value === null ? t("company.goals.notRead") : number(value)}
-              {value === null ? null : <Text size="body" tone="ink-3">{` ${goal.unit}`}</Text>}
+              {value === null
+                ? t("company.goals.notRead")
+                : yesNo
+                  ? words.value(goal, value)
+                  : number(value)}
+              {value === null || yesNo ? null : (
+                <Text size="body" tone="ink-3">{` ${goal.unit}`}</Text>
+              )}
             </Text>
           </View>
-          <View accessible className="items-end">
+          <View accessible className="shrink items-end">
             <Text size="caption" tone="ink-3">
               {t("company.goals.target")}
             </Text>
-            <Text size="title" tone="ink-2" className="tabular-nums">
-              {`${number(goal.target)} ${goal.unit}`}
+            <Text testID="goal-good" size="title" tone="ink-2" className="text-end tabular-nums">
+              {words.good(goal)}
             </Text>
+            {goal.dueDay ? (
+              <Text size="caption" tone="ink-3" className="text-end">
+                {words.due(goal)}
+              </Text>
+            ) : null}
           </View>
         </View>
-        <Meter
-          tall
-          share={share}
-          label={
-            share === null
-              ? undefined
-              : t("company.goals.meter", { goal: goal.title, percent: percent(share) })
-          }
-        />
+        {countsUp(goal) ? (
+          <Meter
+            tall
+            share={share}
+            label={
+              share === null
+                ? undefined
+                : t("company.goals.meter", { goal: goal.title, percent: percent(share) })
+            }
+          />
+        ) : null}
         <View className="flex-row flex-wrap items-center gap-x-3 gap-y-2">
           {share === null ? null : (
             <Text size="footnote" tone="ink-2" className="tabular-nums">
@@ -384,10 +445,12 @@ function Figures({
               {` ${t("company.goals.reached")}`}
             </Text>
           )}
-          <Change goal={goal} />
+          {yesNo ? null : <Change goal={goal} />}
         </View>
       </View>
       <Readings goal={goal} />
+      <GoalStateLine goal={goal} onMark={onMark} onEdit={onEdit} />
+      <GoalStep goal={goal} />
     </Card>
   );
 }
@@ -459,6 +522,17 @@ function Readings({ goal }: { goal: GoalView }) {
             strokeDasharray="3 4"
             stroke={quiet}
           />
+          {shape.upper === null ? null : (
+            <Line
+              x1={0}
+              x2={100}
+              y1={shape.upper}
+              y2={shape.upper}
+              vectorEffect="non-scaling-stroke"
+              strokeDasharray="3 4"
+              stroke={quiet}
+            />
+          )}
           <Path
             d={shape.line}
             fill="none"
@@ -469,6 +543,11 @@ function Readings({ goal }: { goal: GoalView }) {
             stroke={ink}
           />
         </Svg>
+        <View className="absolute end-0" style={{ bottom: `${100 - shape.target}%` }}>
+          <Text size="caption" tone="ink-3">
+            {t("company.goals.target")}
+          </Text>
+        </View>
         <View
           className="absolute size-2.5 rounded-full border-2 border-elevated bg-ink"
           style={{
@@ -588,6 +667,7 @@ function Plan({
           icon={Folder}
           title={project.title}
           work={project.work}
+          cost={project.work.length > 0 ? <ProjectCost id={project.id} /> : null}
           bots={bots}
           boardRead={state.boardRead}
           menu={
@@ -639,6 +719,7 @@ function WorkGroup({
   icon,
   title,
   work,
+  cost,
   bots,
   boardRead,
   menu,
@@ -647,6 +728,8 @@ function WorkGroup({
   icon: LucideIcon;
   title: string;
   work: WorkItem[];
+  /** What the work cost, after its count. */
+  cost?: ReactNode;
   bots: Bot[];
   boardRead: boolean;
   menu?: ReactNode;
@@ -667,6 +750,7 @@ function WorkGroup({
             </Text>
             <Text size="caption" tone="ink-3">
               {workLine(work)}
+              {cost}
             </Text>
           </View>
           {menu}
@@ -706,8 +790,9 @@ function WorkRow({ item, bots, boardRead }: { item: WorkItem; bots: Bot[]; board
 }
 
 /**
- * Sets a new goal or changes one: its name, the number to reach in its unit, and the working-folder
- * file its value is read from. Archiving keeps its values and work, and the change log undoes it.
+ * Sets a new goal or changes one: its name, which way is better, the number to reach in its unit,
+ * the working-folder file its value is read from, how often it comes and the last day. What good
+ * means is read back before saving. Archiving keeps its values and work, and the change log undoes it.
  */
 export function GoalSheet({
   open,
@@ -722,7 +807,31 @@ export function GoalSheet({
   onSaved?: (id: string) => void;
 }) {
   const { t } = useTranslation();
+  const words = useGoalWords();
   const form = useGoalForm({ goal, onDone: () => onOpenChange(false), onSaved });
+  const range = form.kind === "between";
+  const target = (
+    <Field
+      testID="goal-target"
+      label={t(range ? "company.goals.sheet.from" : "company.goals.sheet.target")}
+      error={form.targetBad ? t("company.goals.sheet.targetInvalid") : undefined}
+      keyboardType="numbers-and-punctuation"
+      autoComplete="off"
+      value={form.target}
+      onChangeText={form.setTarget}
+    />
+  );
+  const unit = (
+    <Field
+      testID="goal-unit"
+      label={t("company.goals.sheet.unit")}
+      hint={t("company.goals.sheet.unitHint")}
+      autoComplete="off"
+      maxLength={40}
+      value={form.unit}
+      onChangeText={form.setUnit}
+    />
+  );
   return (
     <Sheet
       open={open}
@@ -768,30 +877,42 @@ export function GoalSheet({
           value={form.title}
           onChangeText={form.setTitle}
         />
-        <View className="flex-row gap-3">
-          <View className="flex-3">
-            <Field
-              testID="goal-target"
-              label={t("company.goals.sheet.target")}
-              error={form.targetBad ? t("company.goals.sheet.targetInvalid") : undefined}
-              keyboardType="numbers-and-punctuation"
-              autoComplete="off"
-              value={form.target}
-              onChangeText={form.setTarget}
-            />
-          </View>
-          <View className="flex-2">
-            <Field
-              testID="goal-unit"
-              label={t("company.goals.sheet.unit")}
-              hint={t("company.goals.sheet.unitHint")}
-              autoComplete="off"
-              maxLength={40}
-              value={form.unit}
-              onChangeText={form.setUnit}
-            />
-          </View>
+        <View className="gap-1.5">
+          <Select
+            testID="goal-kind"
+            label={t("company.goals.sheet.kind")}
+            value={form.kind ?? "none"}
+            options={KINDS.map((value) => ({
+              value,
+              label: t(`company.goals.sheet.kinds.${value}`),
+            }))}
+            onChange={(value) => form.setKind(value === "none" ? null : value)}
+          />
+          <Text size="footnote" tone="ink-2">
+            {t("company.goals.sheet.kindHint")}
+          </Text>
         </View>
+        {form.kind === "yesNo" ? null : (
+          <View className="flex-row gap-3">
+            <View className={range ? "flex-1" : "flex-3"}>{target}</View>
+            <View className={range ? "flex-1" : "flex-2"}>
+              {range ? (
+                <Field
+                  testID="goal-target-to"
+                  label={t("company.goals.sheet.to")}
+                  error={form.upperBad ? t("company.goals.sheet.toInvalid") : undefined}
+                  keyboardType="numbers-and-punctuation"
+                  autoComplete="off"
+                  value={form.upper}
+                  onChangeText={form.setUpper}
+                />
+              ) : (
+                unit
+              )}
+            </View>
+          </View>
+        )}
+        {range ? unit : null}
         <Field
           testID="goal-source"
           label={t("company.goals.sheet.source")}
@@ -804,6 +925,57 @@ export function GoalSheet({
           value={form.source}
           onChangeText={form.setSource}
         />
+        <Select
+          testID="goal-rhythm"
+          label={t("company.goals.sheet.rhythm")}
+          value={form.rhythm}
+          options={(["day", "week", "month"] as const).map((value) => ({
+            value,
+            label: t(`company.goals.sheet.rhythms.${value}`),
+          }))}
+          onChange={form.setRhythm}
+        />
+        {form.dueDay ? (
+          <View className="gap-1.5">
+            <Text size="subhead" strong>
+              {t("company.goals.sheet.dueDay")}
+            </Text>
+            <DateField
+              testID="goal-due-day"
+              label={t("company.goals.sheet.dueDay")}
+              value={form.dueDay}
+              onChange={form.setDueDay}
+            />
+            <View className="items-start">
+              <Button size="sm" testID="no-due-day" onPress={() => form.setDueDay(null)}>
+                {t("company.goals.sheet.noDueDay")}
+              </Button>
+            </View>
+          </View>
+        ) : (
+          <View className="items-start">
+            <Button
+              size="sm"
+              testID="add-due-day"
+              icon={Plus}
+              onPress={() => form.setDueDay(dayKey(Date.now()))}
+            >
+              {t("company.goals.sheet.addDueDay")}
+            </Button>
+          </View>
+        )}
+        {form.aim ? (
+          <View
+            testID="goal-reads"
+            accessible
+            accessibilityLiveRegion="polite"
+            className="rounded-xl bg-fill-1 px-3.5 py-2.5"
+          >
+            <Text size="subhead">
+              {t("company.goals.sheet.goodIs", { good: words.sentence(form.aim) })}
+            </Text>
+          </View>
+        ) : null}
       </View>
     </Sheet>
   );

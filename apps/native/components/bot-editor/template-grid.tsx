@@ -6,7 +6,7 @@ import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
 import { Pressable } from "@novogent/ui-native/components/pressable";
 import { LoadError } from "@novogent/ui-native/components/states";
 import { Text } from "@novogent/ui-native/components/text";
-import { Import, Link2, MessageCircle, Plus } from "lucide-react-native";
+import { Import, Link2, MessageCircle, MessagesSquare, Plus } from "lucide-react-native";
 import { View } from "react-native";
 
 import { BotFace } from "@/components/bot-face";
@@ -127,6 +127,14 @@ export function TemplateGrid({
           subtitle={t("botEditor.scratchHint")}
           opens
           onPress={onScratch}
+        />
+        <Row
+          testID="bring-over-entry"
+          leading={<Tile icon={MessagesSquare} />}
+          title={t("bringOver.entry")}
+          subtitle={t("bringOver.entryHint")}
+          opens
+          onPress={() => go("/bring-over")}
         />
         {owner ? (
           <>

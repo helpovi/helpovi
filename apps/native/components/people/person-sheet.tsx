@@ -21,6 +21,7 @@ import { View } from "react-native";
 
 import { PairCard } from "@/components/company/bot-access";
 import { MemberMark } from "@/components/company/organization";
+import { OpenBrowsersOf } from "@/components/computer/open-browser";
 import { Block } from "@/components/settings/server-parts";
 import { useShell } from "@/components/shell/shell-context";
 
@@ -132,27 +133,30 @@ function PersonBots({ person, members }: { person: CompanyPerson; members: reado
       ) : null}
       <Loaded query={access} failed={t("company.access.loadError")}>
         {(state) => (
-          <ListGroup title={t("company.access.bots")} footer={t("company.access.keepsApart")}>
-            {bots.length === 0 ? (
-              <Row title={t("company.access.noBots")} />
-            ) : (
-              bots.map((bot) => (
-                <PairCard
-                  key={bot.key}
-                  state={state}
-                  person={member}
-                  bot={bot}
-                  title={bot}
-                  mark={
-                    <MemberMark
-                      member={bot}
-                      bot={roster.rows.find(({ id }) => id === bot.ref)?.bot}
-                    />
-                  }
-                />
-              ))
-            )}
-          </ListGroup>
+          <>
+            <OpenBrowsersOf state={state} person={member} bots={bots} />
+            <ListGroup title={t("company.access.bots")} footer={t("company.access.keepsApart")}>
+              {bots.length === 0 ? (
+                <Row title={t("company.access.noBots")} />
+              ) : (
+                bots.map((bot) => (
+                  <PairCard
+                    key={bot.key}
+                    state={state}
+                    person={member}
+                    bot={bot}
+                    title={bot}
+                    mark={
+                      <MemberMark
+                        member={bot}
+                        bot={roster.rows.find(({ id }) => id === bot.ref)?.bot}
+                      />
+                    }
+                  />
+                ))
+              )}
+            </ListGroup>
+          </>
         )}
       </Loaded>
     </View>

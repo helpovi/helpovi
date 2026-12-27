@@ -19,6 +19,7 @@ import { Hourglass, TriangleAlert } from "lucide-react-native";
 import { View } from "react-native";
 
 import { useBotNames, useRulePlace, useTeamName } from "@/components/company/rule-change";
+import { TaughtNote } from "@/components/lessons/taught-note";
 import { useRosterWords } from "@/components/roster/words";
 import { go } from "@/lib/go";
 
@@ -54,7 +55,12 @@ export function RuleSheet({
           <RuleForm rule={null} rules={rules} bot={bot} onDone={done} />
         ) : (
           <Loaded query={whole} failed={t("rules.loadError")}>
-            {(data) => <RuleForm key={data.id} rule={data} rules={rules} onDone={done} />}
+            {(data) => (
+              <View className="gap-4.5">
+                <RuleForm key={data.id} rule={data} rules={rules} onDone={done} />
+                <TaughtNote of={{ rule: data.id }} />
+              </View>
+            )}
           </Loaded>
         )}
       </View>

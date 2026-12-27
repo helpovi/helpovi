@@ -1,17 +1,21 @@
 import type { Bot } from "@novogent/api/schemas/bots";
 import type { BlockedCard } from "@novogent/api/schemas/hub";
-import { goalTrend } from "@novogent/core";
+import { askStanding, countsUp, goalsOnTrack, goalTrend } from "@novogent/core";
 import {
   atWork,
   botsAtWork,
   goalShare,
   type HubTally,
+  newestNumber,
+  useAskCards,
   useGoalNumber,
   useGoalsState,
+  useGoalWords,
   useHappened,
   type useHubBoard,
   useHubTally,
   useHubWaiting,
+  usePutOffs,
   workingCards,
 } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
@@ -28,6 +32,7 @@ import { View } from "react-native";
 
 import { RequestCard } from "@/components/access/request-card";
 import { BotFace } from "@/components/bot-face";
+import { SettledWaits } from "@/components/for-you/kept-answers";
 import { useWaitingEntries, WaitingBotLink } from "@/components/roster/waiting";
 import { useRosterWords } from "@/components/roster/words";
 import { useShell } from "@/components/shell/shell-context";
@@ -35,6 +40,7 @@ import { go, type Path } from "@/lib/go";
 
 import { CardAnswer, useBlockedLine } from "./blocked-card";
 import { decisionPath, EscalationCard, RowChevron, useDecisionWords } from "./decisions";
+import { GoalStateMark } from "./goal-state";
 import { GoalNumbers } from "./goals";
 import { ReviewCard } from "./review-card";
 import { useBotNames } from "./rule-change";
@@ -66,14 +72,17 @@ function Section({
 }
 
 /**
- * Waiting for you: each pending escalation and held draft, each Bot asking in its chat, each card a
- * Bot blocked on a person and each person asking to message a Bot. Each is answered where it shows
- * and leaves the list once answered; nothing shows while nothing waits.
+ * Waiting for you: each pending escalation and held draft, each Bot asking in its chat or in a
+ * group, each card a Bot blocked on a person and each person asking to message a Bot. Each is
+ * answered where it shows or opens where it is answered, and leaves the list once answered; nothing
+ * shows while nothing waits.
  */
 export function HubWaiting({ board }: { board: HubBoard }) {
   const { t } = useTranslation();
-  const { roster, access } = useShell();
-  const asks = useWaitingEntries(roster.waiting);
+  const { roster, groups, access } = useShell();
+  const { split } = usePutOffs();
+  const asking = useAskCards({ roster, groups });
+  const asks = useWaitingEntries(split(asking, askStanding).here);
   const waiting = useHubWaiting({
     board,
     asks: asks.entries.length,
@@ -93,6 +102,7 @@ export function HubWaiting({ board }: { board: HubBoard }) {
           onRetry={() => void decisions.refetch()}
         />
       ) : null}
+      <SettledWaits />
       {boardUnread ? <Notice icon={Info}>{boardUnread}</Notice> : null}
       {requestsUnread ? <Notice icon={Info}>{requestsUnread}</Notice> : null}
       {busy && quiet ? (
@@ -123,7 +133,7 @@ export function HubWaiting({ board }: { board: HubBoard }) {
           {blocked.map((card) => (
             <BlockedCardItem key={card.id} card={card} bot={botOf(card.botId)} />
           ))}
-          {access.requests.map((request) => (
+          {waiting.requests.map((request) => (
             <RequestCard
               key={`${request.botId}:${request.platform}:${request.requestId}`}
               request={request}
@@ -288,14 +298,17 @@ function FirstGoal() {
 }
 
 /**
- * Goals on an iPad: how many rose since last week, then each goal's value against its target as a
- * bar, opening it on the Goals page; with no goal yet, the way to set the first.
+ * Goals on an iPad: how many are on track (or rose, while none has a state), then each goal's value
+ * against its target with its state, and a bar for one that counts up, opening it on the Goals
+ * page; with no goal yet, the way to set the first.
  */
 export function HubGoals() {
   const { t } = useTranslation();
   const number = useGoalNumber();
+  const words = useGoalWords();
   const goals = useGoalsState();
   const list = goals.data?.goals ?? [];
+  const judged = goalsOnTrack(list);
   const rising = list.filter((goal) => goalTrend(goal) === "up").length;
   return (
     <View testID="hub-going" className="grow rounded-3xl bg-elevated px-4.5 pt-4 pb-4 shadow-card">
@@ -307,7 +320,11 @@ export function HubGoals() {
         <Text size="title" className="flex-1">
           {t("company.goalsRow")}
         </Text>
-        {rising > 0 ? (
+        {judged ? (
+          <Text size="footnote" tone="ink-2" className="shrink">
+            {t("company.goalsRowOnTrack", { count: judged.judged, onTrack: judged.onTrack })}
+          </Text>
+        ) : rising > 0 ? (
           <View className="flex-row items-center gap-1">
             <Icon icon={ArrowUpRight} size={14} />
             <Text size="footnote" tone="ink-2">
@@ -332,8 +349,9 @@ export function HubGoals() {
         </View>
       ) : (
         list.map((goal) => {
-          const value = goal.thisWeek?.value ?? null;
-          const share = goalShare(goal);
+          const value = newestNumber(goal)?.value ?? null;
+          const bar = countsUp(goal);
+          const share = bar ? goalShare(goal) : null;
           const percent = Math.round((share ?? 0) * 100);
           return (
             <Pressable
@@ -348,11 +366,15 @@ export function HubGoals() {
                   {goal.title}
                 </Text>
                 <Text size="footnote" tone="ink-2" className="tabular-nums">
-                  {t("company.goalValue", {
-                    value: value === null ? t("company.goals.notRead") : number(value),
-                    target: number(goal.target),
-                    unit: goal.unit,
-                  })}
+                  {goal.kind === null
+                    ? t("company.goalValue", {
+                        value: value === null ? t("company.goals.notRead") : number(value),
+                        target: number(goal.target),
+                        unit: goal.unit,
+                      })
+                    : value === null
+                      ? t("company.goals.notRead")
+                      : words.value(goal, value)}
                 </Text>
                 {share === null ? null : (
                   <Text size="subhead" strong className="tabular-nums">
@@ -360,12 +382,22 @@ export function HubGoals() {
                   </Text>
                 )}
               </View>
-              <View className="h-1 overflow-hidden rounded-full bg-line">
-                <View
-                  className="h-full rounded-full bg-ink"
-                  style={{ width: `${Math.min(100, Math.max(0, percent))}%` }}
-                />
-              </View>
+              {goal.kind || goal.standing ? (
+                <View className="flex-row flex-wrap items-center gap-x-2">
+                  <Text size="footnote" tone="ink-2" className="shrink grow">
+                    {goal.kind ? words.good(goal) : null}
+                  </Text>
+                  {goal.standing ? <GoalStateMark standing={goal.standing} /> : null}
+                </View>
+              ) : null}
+              {bar ? (
+                <View className="h-1 overflow-hidden rounded-full bg-line">
+                  <View
+                    className="h-full rounded-full bg-ink"
+                    style={{ width: `${Math.min(100, Math.max(0, percent))}%` }}
+                  />
+                </View>
+              ) : null}
             </Pressable>
           );
         })

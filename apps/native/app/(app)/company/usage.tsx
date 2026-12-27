@@ -1,5 +1,11 @@
 import { USAGE_WINDOWS, type UsageHistory } from "@novogent/api/schemas/budget";
-import { type UsageRow, useUsage, useUsageDays, useUsageWords } from "@novogent/core/queries";
+import {
+  type UsageRow,
+  useUsage,
+  useUsageDays,
+  useUsageTotal,
+  useUsageWords,
+} from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { ListGroup, Row } from "@novogent/ui-native/components/list";
 import { Page } from "@novogent/ui-native/components/page";
@@ -11,12 +17,16 @@ import { View } from "react-native";
 
 import { SpendBars } from "@/components/company/budget";
 import { useBotNames } from "@/components/company/rule-change";
+import { UsageByWork } from "@/components/company/work-cost";
+import { WorkingWeeks } from "@/components/company/working-weeks";
+import { WorthALook } from "@/components/company/worth";
 import { PlanLimits } from "@/components/settings/plan-limits";
 import { back } from "@/lib/go";
 
 /**
  * The company's usage over the last 7, 30 or 90 days (the period is in the address): the total,
- * the cost per day, and the cost and tokens per model service, model and Bot.
+ * the cost per day, and the cost and tokens per kind of work, costliest piece of work, model
+ * service, model and Bot.
  */
 export default function UsageRoute() {
   const { t } = useTranslation();
@@ -29,8 +39,10 @@ export default function UsageRoute() {
       intro={t("company.usage.intro")}
       onBack={() => back("/company/budget")}
     >
+      <WorthALook />
       {/* What is left now, which the period below does not change. */}
       <PlanLimits />
+      <WorkingWeeks />
       <Segmented
         legend={t("company.usage.period")}
         value={String(days)}
@@ -60,6 +72,7 @@ export default function UsageRoute() {
 function Usage({ usage }: { usage: UsageHistory }) {
   const { t } = useTranslation();
   const words = useUsageWords(usage, useBotNames());
+  const total = useUsageTotal(usage);
   const { caption, days, top, label, ticks } = useUsageDays(usage);
   const rows = (list: readonly UsageRow[], id: string) =>
     list.map(({ key, title, subtitle, detail }) => (
@@ -85,7 +98,7 @@ function Usage({ usage }: { usage: UsageHistory }) {
             {t("company.usage.total")}
           </Text>
           <Text size="figure" className="font-heading tabular-nums">
-            {words.total.cost}
+            {total}
           </Text>
           <Text size="footnote" tone="ink-2" className="tabular-nums">
             {words.total.tokens}
@@ -107,6 +120,7 @@ function Usage({ usage }: { usage: UsageHistory }) {
       </View>
       {words.used ? (
         <>
+          <UsageByWork days={usage.days} />
           <ListGroup title={t("company.usage.byService")}>
             {rows(words.services, "usage-service")}
           </ListGroup>

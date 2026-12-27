@@ -2,6 +2,8 @@ import type { Bot } from "@novogent/api/schemas/bots";
 import {
   type ServerHome,
   useConfigIssues,
+  useProblemActions,
+  useProblemWords,
   useSecurityAudit,
   useServerHomeOf,
 } from "@novogent/core/queries";
@@ -17,8 +19,12 @@ import { useHomeChoice } from "@/components/roster/home-choice";
 import { useShell } from "@/components/shell/shell-context";
 import { go, type Path } from "@/lib/go";
 
+import { RepairProgress, useRepair } from "./hermes-offline";
 import { homeSearch } from "./model-home";
-import { Block, NoteRow, ToolText } from "./server-parts";
+import { Block, Folded, NoteRow, ToolText } from "./server-parts";
+
+/** A message from the phone names no computer: a Bot works only on the desktop app's. */
+const unmarked = async () => ({});
 
 /** The primary's repair and Novogent log still work when its Hermes cannot supply a roster. */
 export const useServerHome = (home: string): ServerHome =>
@@ -102,24 +108,97 @@ function ConfigIssues({ home, bots }: HealthProps) {
               </View>
             </NoteRow>
           )),
-          ...issues.map((issue, index) => (
-            <NoteRow
-              key={`${issue.botId}:${index}`}
-              tone={issue.severity === "error" ? "danger" : "warning"}
-              title={`${t(`settings.health.${issue.severity}`)} · ${nameOf(issue.botId)}`}
-            >
-              <Text size="footnote">{issue.message}</Text>
-              {issue.hint ? (
-                <Text size="footnote" tone="ink-2">
-                  {issue.hint}
-                </Text>
-              ) : null}
-            </NoteRow>
-          )),
+          <Problems key="problems" home={home} issues={issues} nameOf={nameOf} />,
         ]
       )}
     </ListGroup>
   );
+}
+
+/** Each settings problem in the reader's words with its one action: a certain repair, or the main Bot. */
+function Problems({
+  home,
+  issues,
+  nameOf,
+}: Pick<ReturnType<typeof useConfigIssues>, "issues" | "nameOf"> & { home: string }) {
+  const { t } = useTranslation();
+  const wordsOf = useProblemWords();
+  const repair = useRepair();
+  const { mainName, mainOut, fix, fixing, ask, asking } = useProblemActions({
+    home,
+    bots: useShell().roster.rows.map(({ bot }) => bot),
+    issues,
+    nameOf,
+    mark: unmarked,
+    open: ({ botId, topic }) => go(`/bots/${botId}?topic=${encodeURIComponent(topic)}`),
+  });
+  const busy = fixing !== null || asking !== null || repair.running;
+  // One repair of the server stands for every row that needs it; its steps show at the first.
+  const first = mainOut ? issues.find((issue) => !issue.fixable) : undefined;
+  return issues.map((issue, index) => {
+    const { what, repair: change } = wordsOf(issue);
+    const name = nameOf(issue.botId);
+    return (
+      <NoteRow
+        key={`${issue.botId}:${issue.id}:${index}`}
+        testID={`problem-${issue.kind}`}
+        tone={issue.severity === "error" ? "danger" : "warning"}
+        title={`${t(`settings.health.${issue.severity}`)} · ${name}`}
+      >
+        <Text size="footnote">{what}</Text>
+        {change ? (
+          <Text size="footnote" tone="ink-2">
+            {change}
+          </Text>
+        ) : null}
+        {!issue.fixable && mainOut ? (
+          <Text size="footnote" tone="ink-2">
+            {t("settings.problems.mainOut", { bot: mainName })}
+          </Text>
+        ) : null}
+        {issue === first ? <RepairProgress repair={repair} /> : null}
+        <View className="items-start py-1">
+          {issue.fixable ? (
+            <Button
+              testID="problem-fix"
+              size="sm"
+              accessibilityLabel={t("settings.problems.fixFor", { name })}
+              busy={fixing === issue}
+              disabled={busy}
+              onPress={() => fix(issue)}
+            >
+              {t("settings.problems.fix")}
+            </Button>
+          ) : mainOut ? (
+            <Button
+              testID="problem-repair"
+              size="sm"
+              busy={repair.running}
+              disabled={busy}
+              onPress={() => void repair.start()}
+            >
+              {t("settings.repair.start")}
+            </Button>
+          ) : (
+            <Button
+              testID="problem-ask"
+              size="sm"
+              accessibilityLabel={t("settings.problems.askFor", { name })}
+              busy={asking === issue}
+              disabled={busy}
+              onPress={() => ask(issue)}
+            >
+              {t("settings.problems.ask")}
+            </Button>
+          )}
+        </View>
+        <Folded
+          label={t("settings.problems.details")}
+          text={[issue.message, issue.hint].filter(Boolean).join("\n")}
+        />
+      </NoteRow>
+    );
+  });
 }
 
 function SecurityCheck({ home }: { home: string }) {

@@ -17,7 +17,7 @@ import { Pressable } from "@novogent/ui-native/components/pressable";
 import { Segmented } from "@novogent/ui-native/components/segmented";
 import { EmptyState, Loaded } from "@novogent/ui-native/components/states";
 import { Text } from "@novogent/ui-native/components/text";
-import { Brain, ChevronDown, ChevronUp, Link2 } from "lucide-react-native";
+import { Brain, ChevronDown, ChevronUp, Link2, MessagesSquare } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";
 
@@ -47,6 +47,16 @@ export default function MemoryScreen() {
   const { person } = useSession();
   return (
     <SettingsPage title={t("memory.setup.title")} intro={t("memory.setup.intro")}>
+      <ListGroup>
+        <Row
+          testID="bring-over"
+          leading={<Tile icon={MessagesSquare} />}
+          title={t("bringOver.entry")}
+          subtitle={t("bringOver.entryHint")}
+          opens
+          onPress={() => go("/bring-over")}
+        />
+      </ListGroup>
       <Loaded query={service} failed={t("memory.learned.loadFailed")}>
         {(data) =>
           data.on ? (

@@ -7,6 +7,7 @@ import {
   type PlanRoutine,
   planTeam,
   useGoalNumber,
+  useGoalWords,
   usePlanBrings,
   usePlanFigures,
   usePlanPart,
@@ -314,12 +315,15 @@ export function PlanParts({
 }) {
   const { t } = useTranslation();
   const number = useGoalNumber();
+  const words = useGoalWords();
   const split = useRoomy() && beside;
   const rules = usePlanRules(view, useMainName());
   const brings = usePlanBrings(view);
-  const goals = view.goals.map(({ title, target, unit }) => ({
+  const goals = view.goals.map(({ title, target, unit, kind }) => ({
     title,
-    line: t("plan.target", { value: number(target), unit }),
+    line: kind
+      ? words.good({ kind, target, unit, targetTo: null, dueDay: null })
+      : t("plan.target", { value: number(target), unit }),
   }));
   return (
     <View className={split ? "flex-row items-start gap-5" : "gap-5"}>

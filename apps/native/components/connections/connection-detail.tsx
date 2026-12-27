@@ -23,6 +23,7 @@ import { View } from "react-native";
 import { go } from "@/lib/go";
 
 import { ConnectionMark } from "./connection-mark";
+import { ConnectionPrices } from "./connection-prices";
 import { ConnectionTools } from "./connection-tools";
 import { useReturnOrigin, useSignInEnds, useSignInWindow } from "./sign-in-window";
 
@@ -212,7 +213,21 @@ function Manage({
   const { status, checking, check, said } = useConnectionCheck(botId, connection, signingIn);
 
   const tools = connection.enabled ? (
-    <ConnectionTools botId={botId} name={name} connection={connection.name} canChange={canChange} />
+    <>
+      <ConnectionTools
+        botId={botId}
+        name={name}
+        connection={connection.name}
+        canChange={canChange}
+      />
+      <ConnectionPrices
+        botId={botId}
+        name={name}
+        connection={connection.name}
+        canChange={canChange}
+        chatLimit={!connection.managed}
+      />
+    </>
   ) : null;
 
   if (connection.managed)

@@ -23,8 +23,29 @@ export function OpensDisc() {
   );
 }
 
-/** The spend against the budget: the figure, the lime meter with its warning tick and the shares. */
-function BudgetFigure({ data }: { data: ReturnType<typeof useCompanySummary> }) {
+/** A grey block where a figure shows once its query answers, or a dash when it could not be read. */
+function Pending({ className, failed }: { className: string; failed: boolean }) {
+  const { t } = useTranslation();
+  return failed ? (
+    <Text size="large" tone="ink-3" accessibilityLabel={t("company.summary.unread")}>
+      –
+    </Text>
+  ) : (
+    <View className={`rounded-md bg-fill-2 ${className}`} />
+  );
+}
+
+/**
+ * The spend against the budget: the figure, the lime meter with its warning tick and the shares.
+ * On an iPad's own card (`wide`) it says that everyone is told at the warning share.
+ */
+function BudgetFigure({
+  data,
+  wide = false,
+}: {
+  data: ReturnType<typeof useCompanySummary>;
+  wide?: boolean;
+}) {
   const { t } = useTranslation();
   const money = useMoney();
   const { standing, rule } = data;
@@ -36,7 +57,7 @@ function BudgetFigure({ data }: { data: ReturnType<typeof useCompanySummary> }) 
             {money(standing.spentCents)}
           </Text>
         ) : (
-          <View className="my-1.5 h-8 w-32 rounded-md bg-fill-2" />
+          <Pending className="my-1.5 h-8 w-32" failed={data.failed.budget} />
         )}
         {rule ? (
           <Text size="title" tone="ink-3" className="tabular-nums">
@@ -52,7 +73,9 @@ function BudgetFigure({ data }: { data: ReturnType<typeof useCompanySummary> }) 
               {t("company.summary.spent", { percent: Math.round(standing.share * 100) })}
             </Text>
             <Text size="footnote" tone="ink-2" className="tabular-nums">
-              {t("company.summary.warnsAt", { percent: rule.warnPercent })}
+              {wide
+                ? t("company.budget.warnAt", { percent: rule.warnPercent })
+                : t("company.summary.warnsAt", { percent: rule.warnPercent })}
             </Text>
           </View>
         </View>
@@ -70,24 +93,28 @@ function Figure({
   testID,
   to,
   value,
+  failed,
   children,
 }: {
   testID: string;
   to: Path;
   value: number | undefined;
+  failed: boolean;
   children: string;
 }) {
+  const { t } = useTranslation();
+  const said = value ?? (failed ? `${t("company.summary.unread")},` : "");
   return (
     <View className="min-w-32 flex-1">
       <Pressable
         testID={testID}
         accessibilityRole="link"
-        accessibilityLabel={value === undefined ? children : `${value} ${children}`}
+        accessibilityLabel={`${said} ${children}`.trim()}
         onPress={() => go(to)}
         className="min-h-16 flex-row items-center gap-2.5"
       >
         {value === undefined ? (
-          <View className="size-8 rounded-md bg-fill-2" />
+          <Pending className="size-8" failed={failed} />
         ) : (
           <Text size="large" className="tabular-nums">
             {value}
@@ -131,13 +158,28 @@ export function CompanySummary() {
       </Pressable>
       <View className="mt-3.5 h-px bg-line" />
       <View className="flex-row flex-wrap gap-x-4">
-        <Figure testID="company-summary-decisions" to="/company/decisions" value={waiting}>
+        <Figure
+          testID="company-summary-decisions"
+          to="/company/decisions"
+          value={waiting}
+          failed={data.failed.decisions}
+        >
           {t("company.summary.decisions", { count: waiting ?? 0 })}
         </Figure>
-        <Figure testID="company-summary-goals" to="/company/goals" value={count}>
-          {data.rising > 0
-            ? t("company.summary.goalsRising", { count: count ?? 0, rising: data.rising })
-            : t("company.summary.goals", { count: count ?? 0 })}
+        <Figure
+          testID="company-summary-goals"
+          to="/company/goals"
+          value={count}
+          failed={data.failed.goals}
+        >
+          {data.judged
+            ? t("company.summary.goalsOnTrack", {
+                count: count ?? 0,
+                onTrack: data.judged.onTrack,
+              })
+            : data.rising > 0
+              ? t("company.summary.goalsRising", { count: count ?? 0, rising: data.rising })
+              : t("company.summary.goals", { count: count ?? 0 })}
         </Figure>
       </View>
     </View>
@@ -170,7 +212,7 @@ export function SpendCard() {
         </Text>
         <OpensDisc />
       </View>
-      <BudgetFigure data={data} />
+      <BudgetFigure data={data} wide />
       {top ? (
         <View className="mt-3 gap-3">
           <View className="h-px bg-line" />

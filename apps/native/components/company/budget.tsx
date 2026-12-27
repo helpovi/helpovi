@@ -1,4 +1,3 @@
-import { MOST_GROWTH } from "@novogent/ui-native/large-text";
 import type { BudgetScope, BudgetState } from "@novogent/api/schemas/budget";
 import {
   AMOUNT_STEP_CENTS,
@@ -14,16 +13,19 @@ import {
   type SpendDay,
 } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
-import { Button, IconButton } from "@novogent/ui-native/components/button";
+import { Button } from "@novogent/ui-native/components/button";
+import { Segmented } from "@novogent/ui-native/components/segmented";
 import { Sheet } from "@novogent/ui-native/components/sheet";
 import { Notice } from "@novogent/ui-native/components/states";
 import { Text } from "@novogent/ui-native/components/text";
-import { Minus, Plus, TriangleAlert } from "lucide-react-native";
-import { type ComponentRef, type ReactNode, useRef, useState } from "react";
-import { I18nManager, TextInput, View } from "react-native";
+import { TriangleAlert } from "lucide-react-native";
+import { type ReactNode, useState } from "react";
+import { I18nManager, View } from "react-native";
 import Svg, { Circle, Line, Rect } from "react-native-svg";
 import { ScopedTheme, useCSSVariable } from "uniwind";
 
+import { Stepper } from "@/components/company/stepper";
+import { UseLimitEditor } from "@/components/company/work-limits";
 import { PlanLine } from "@/components/settings/plan-line";
 
 import { usePlanOf } from "./plan-use";
@@ -292,90 +294,6 @@ export interface BudgetSubject {
   mark?: ReactNode;
 }
 
-/** A number between a step down and a step up, with its sign where the language writes it. */
-function Stepper({
-  testID,
-  label,
-  value,
-  onChange,
-  sign,
-  error,
-  decimal = false,
-  less,
-  more,
-  focus = false,
-}: {
-  testID: string;
-  label: string;
-  value: string;
-  onChange: (text: string) => void;
-  sign: { sign: string; first: boolean };
-  error: string | null;
-  decimal?: boolean;
-  less: { label: string; disabled: boolean; onPress: () => void };
-  more: { label: string; disabled: boolean; onPress: () => void };
-  focus?: boolean;
-}) {
-  const [focused, setFocused] = useState(false);
-  const [opened] = useState(value);
-  const input = useRef<ComponentRef<typeof TextInput>>(null);
-  const selection = String(useCSSVariable("--color-focus-ring"));
-  const edge = error ? "border-danger" : focused ? "border-focus-ring" : "border-transparent";
-  return (
-    <View className="gap-1.5">
-      <Text size="footnote" tone="ink-2">
-        {label}
-      </Text>
-      <View className="flex-row items-center gap-2">
-        <IconButton icon={Minus} variant="soft" {...less} />
-        <View
-          className={`min-h-control-field flex-1 flex-row items-center gap-1 rounded-lg border-2 bg-fill-1 px-3 ${edge}`}
-        >
-          <Text size="headline" tone="ink-2" className="min-w-5">
-            {sign.first ? sign.sign : ""}
-          </Text>
-          <TextInput
-            ref={input}
-            maxFontSizeMultiplier={MOST_GROWTH}
-            testID={testID}
-            accessibilityLabel={label}
-            accessibilityHint={error ?? undefined}
-            value={value}
-            onChangeText={onChange}
-            autoFocus={focus}
-            keyboardType={decimal ? "decimal-pad" : "number-pad"}
-            autoComplete="off"
-            selectionColor={selection}
-            onFocus={() => {
-              setFocused(true);
-              // Typing replaces the number it opened with. `selectTextOnFocus` selects again after the
-              // first digit on Android, and the second digit then takes its place.
-              if (value !== "" && value === opened) input.current?.setSelection(0, value.length);
-            }}
-            onBlur={() => setFocused(false)}
-            className="flex-1 py-1 text-center font-heading text-headline text-ink"
-          />
-          <Text size="headline" tone="ink-2" className="min-w-5">
-            {sign.first ? "" : sign.sign}
-          </Text>
-        </View>
-        <IconButton icon={Plus} variant="soft" {...more} />
-      </View>
-      {error ? (
-        <Text
-          testID="problem"
-          size="footnote"
-          tone="danger"
-          accessibilityRole="alert"
-          accessibilityLiveRegion="polite"
-        >
-          {error}
-        </Text>
-      ) : null}
-    </View>
-  );
-}
-
 /**
  * Sets, changes or removes the company's budget, a Bot's or a team's: the monthly limit with a
  * step either way, the share at which everyone is told, and what the new limit means for this
@@ -405,6 +323,7 @@ export function BudgetEditor({
   const { scope, name } = subject;
   const form = useBudgetEditor({ state, scope, stays: variant === "panel", onDone });
   const { rule, spend } = form;
+  const [measure, setMeasure] = useState<"money" | "use">("money");
 
   const head = (
     <>
@@ -429,13 +348,13 @@ export function BudgetEditor({
           {form.spent}
         </Text>
       ) : null}
-      {form.stopped ? (
-        <Notice tone="warning" icon={TriangleAlert}>
-          {form.stopped}
-        </Notice>
-      ) : null}
     </>
   );
+  const stopped = form.stopped ? (
+    <Notice tone="warning" icon={TriangleAlert}>
+      {form.stopped}
+    </Notice>
+  ) : null;
   const preview = form.preview ? (
     <View className="gap-1.5">
       <BudgetMeter share={form.preview.share} warnPercent={form.preview.warnPercent} />
@@ -450,6 +369,7 @@ export function BudgetEditor({
     return (
       <View testID="budget-read" className="gap-4">
         {head}
+        {stopped}
         <View className="flex-row gap-3">
           <Figure
             label={t("company.budget.sheet.amount")}
@@ -470,9 +390,32 @@ export function BudgetEditor({
       </View>
     );
 
+  // One frame around both editors, so the choice between them keeps its place.
+  const choice = (
+    <Segmented<"money" | "use">
+      legend={t("company.budget.limits.measure")}
+      value={measure}
+      onChange={setMeasure}
+      options={(["money", "use"] as const).map((value) => ({
+        value,
+        label: t(`company.budget.limits.${value}`),
+      }))}
+    />
+  );
+  if (measure === "use")
+    return (
+      <View testID="budget-editor" className="gap-4">
+        {head}
+        {choice}
+        <UseLimitEditor state={state} scope={scope} onDone={onDone} />
+      </View>
+    );
+
   return (
     <View testID="budget-editor" className="gap-4">
       {head}
+      {choice}
+      {stopped}
       <Stepper
         testID="budget-limit"
         label={t("company.budget.sheet.amount")}
@@ -580,7 +523,7 @@ function ByModel({ spend }: { spend: BudgetState["bots"][number] }) {
       <Text size="footnote" tone="ink-3" accessibilityRole="header">
         {t("company.budget.sheet.byModel")}
       </Text>
-      {spend.byModel.length === 0 && spend.unpriced.length === 0 ? (
+      {spend.byModel.length === 0 && spend.unpriced.length === 0 && !spend.tools ? (
         <Text size="footnote" tone="ink-2">
           {t("company.budget.sheet.noSpend")}
         </Text>
@@ -595,6 +538,16 @@ function ByModel({ spend }: { spend: BudgetState["bots"][number] }) {
           </Text>
         </View>
       ))}
+      {spend.tools ? (
+        <View testID="tool-spend" accessible className="min-h-7 flex-row items-center gap-3">
+          <Text size="footnote" className="flex-1">
+            {t("company.usage.tools")}
+          </Text>
+          <Text size="footnote" tone="ink-2" className="tabular-nums">
+            {money(Math.round(spend.tools * 100))}
+          </Text>
+        </View>
+      ) : null}
       {spend.unpriced.map(({ model, service }) => {
         const plan = planOf(service);
         return (

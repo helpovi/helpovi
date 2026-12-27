@@ -11,7 +11,7 @@ import {
   connectionRowStatus,
   type DescribedConnection,
 } from "@novogent/core";
-import { isSigningIn } from "@novogent/core/queries";
+import { isSigningIn, useHostedApps } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Button } from "@novogent/ui-native/components/button";
 import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
@@ -24,8 +24,9 @@ import { useState } from "react";
 import { go } from "@/lib/go";
 
 import { ConnectionMark } from "./connection-mark";
+import { EverydayApps } from "./everyday-apps";
 
-/** The Connections page's list: the Bot's connections with their switches, then the catalog. */
+/** The Connections page's list: everyday apps, the Bot's connections with switches, the catalog. */
 export function ConnectionsList({
   botId,
   name,
@@ -52,8 +53,11 @@ export function ConnectionsList({
   const [query, setQuery] = useState("");
   const searching = query.trim() !== "";
   const arranged = arrangeConnections(canChange ? catalog : [], own, query, i18n.language);
+  const apps = useHostedApps(botId, query, canChange);
   const nothing =
     searching &&
+    !apps.loading &&
+    apps.apps.length === 0 &&
     arranged.connected.length + arranged.everyday.length + arranged.developer.length === 0;
   const open = (connection: string) =>
     go(`/bots/${botId}/connections?connection=${encodeURIComponent(connection)}`);
@@ -103,6 +107,8 @@ export function ConnectionsList({
           {t("connections.noMatch", { query: query.trim() })}
         </Text>
       ) : null}
+
+      <EverydayApps botId={botId} apps={apps} />
 
       {!searching || arranged.connected.length > 0 ? (
         <ListGroup

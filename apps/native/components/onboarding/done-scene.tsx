@@ -1,4 +1,5 @@
 import type { Bot } from "@novogent/api/schemas/bots";
+import { useHelpersNote } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { type BotFaceState, hueForBot } from "@novogent/tokens";
 import { Button } from "@novogent/ui-native/components/button";
@@ -7,6 +8,7 @@ import { useEffect, useState } from "react";
 import { View } from "react-native";
 
 import { BotFace } from "@/components/bot-face";
+import { HelpersSheet } from "@/components/model/helpers-model";
 
 import { Moment } from "./moment";
 import { Bloom, Scene, StepTitle } from "./step";
@@ -28,6 +30,8 @@ export function DoneScene({
   onStart: () => void;
 }) {
   const { t } = useTranslation();
+  const helpers = useHelpersNote(bot, !needsModel);
+  const [changing, setChanging] = useState(false);
   const [state, setState] = useState<BotFaceState>("done");
   useEffect(() => {
     const timer = setTimeout(() => setState("idle"), DONE_MS);
@@ -59,6 +63,17 @@ export function DoneScene({
           {t(needsModel ? "onboarding.done.needsModel" : "onboarding.done.body")}
         </Text>
       </Moment>
+      {helpers ? (
+        <View testID="helpers-automatic" className="mt-6 max-w-88 items-center gap-2">
+          <Text size="footnote" tone="ink-2" className="text-center">
+            {helpers}
+          </Text>
+          <Button testID="change-helpers" size="sm" onPress={() => setChanging(true)}>
+            {t("models.helpers.change")}
+          </Button>
+        </View>
+      ) : null}
+      <HelpersSheet open={changing} onOpenChange={setChanging} bot={bot} />
     </Scene>
   );
 }
