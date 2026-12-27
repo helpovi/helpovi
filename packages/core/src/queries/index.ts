@@ -127,6 +127,7 @@ export * from "./remote-access.ts";
 export * from "./repairs.ts";
 export * from "./repeats.ts";
 export * from "./send-trust.ts";
+export * from "./working-weeks.ts";
 export * from "./waits.ts";
 export * from "./following.ts";
 export * from "./work-limits.ts";

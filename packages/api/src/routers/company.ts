@@ -1,6 +1,6 @@
 import { noSuchBot, type Access } from "../access/access";
 import { askerOf, recordAuthority } from "../access/authority";
-import { seesDecision, viewerOf, worksWithBots } from "../access/filters";
+import { seesDecision, viewerOf, worksWith, worksWithBots } from "../access/filters";
 import { onOwnDevice, ownDevice } from "../access/own-device";
 import type { CompanySource } from "../company/installations";
 import { changeHermesSetting } from "./hermes-settings";
@@ -132,7 +132,9 @@ import {
 } from "../schemas/company";
 import { explainDraftInputSchema } from "../schemas/draft-basis";
 import { answerSendTrustSchema, sendTrustSchema } from "../schemas/send-trust";
+import { workingWeeksInputSchema, workingWeeksSchema } from "../schemas/working-weeks";
 import { leaveSendTrust, readSendTrust } from "../company/send-trust";
+import { workingWeeks } from "../company/working-weeks";
 import { standingSend } from "../company/standing-permissions";
 
 // The company layer's own records (ADR-024): the operating policy every Bot works under, and the
@@ -778,6 +780,17 @@ export const companyRouter = {
         .then((view) => withOwnChat(context, view))
         .catch((error: unknown) => refusal(error, errors)),
     ),
+
+  /** Week by week, how much a Bot asked and how its work held, or all Bots together. */
+  workingWeeks: superadminProcedure
+    .input(workingWeeksInputSchema)
+    .output(workingWeeksSchema)
+    .errors({ NOT_FOUND: {} })
+    .handler(({ context, input, errors }) => {
+      const botId = input.botId ?? null;
+      if (botId !== null && !worksWith(context.access, botId)) throw errors.NOT_FOUND();
+      return workingWeeks(context.db, botId);
+    }),
 
   /** What people did with held drafts, by Bot and way of sending, and the change that speaks for. */
   sendTrust: superadminProcedure

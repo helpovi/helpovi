@@ -47,6 +47,10 @@ const answerRecordSchema = z.object({
   said: z.string().nullable(),
   /** The command patterns an `always` approval added to the Bot's allowlist, as Hermes named them. */
   patterns: z.array(z.string()).nullable(),
+  /** For a question: whether the person took what the Bot recommended and nothing else. */
+  agreed: z.boolean().optional(),
+  /** When a question was asked that got its answer only after the Bot stopped waiting (ms). */
+  askedAt: z.number().optional(),
 });
 type AnswerRecord = z.infer<typeof answerRecordSchema>;
 
@@ -60,7 +64,20 @@ export class AnswerNotUndoable extends Error {
 const clip = (text: string | undefined) =>
   text ? (text.length > ASKED_MAX ? `${text.slice(0, ASKED_MAX - 1)}…` : text) : null;
 
-function recordOf(botId: string, topic: string | null, ask: Ask, answer: AskAnswer): AnswerRecord {
+/** Whether each part of a question was answered with the choice the Bot recommended for it. */
+const tookAdvice = (ask: Extract<Ask, { kind: "question" }>, answers: Record<string, string>) =>
+  ask.questions.every(
+    ({ id, choices, recommended }) =>
+      recommended !== undefined && answers[id]?.trim() === choices[recommended],
+  );
+
+function recordOf(
+  botId: string,
+  topic: string | null,
+  ask: Ask,
+  answer: AskAnswer,
+  askedAt?: number,
+): AnswerRecord {
   if (ask.kind === "approval") {
     const choice = answer.kind === "approval" ? answer.choice : "deny";
     return {
@@ -74,15 +91,17 @@ function recordOf(botId: string, topic: string | null, ask: Ask, answer: AskAnsw
     };
   }
   if (ask.kind === "question") {
-    const said = answer.kind === "question" ? Object.values(answer.answers).join(", ") : "";
+    const answers = answer.kind === "question" ? answer.answers : {};
     return {
       botId,
       topic,
       kind: "question",
       choice: null,
       asked: clip(ask.questions.map((question) => question.text).join(" ")),
-      said: clip(said),
+      said: clip(Object.values(answers).join(", ")),
       patterns: null,
+      agreed: tookAdvice(ask, answers),
+      ...(askedAt === undefined ? {} : { askedAt }),
     };
   }
   // The name of a stored key or the site of a login, never the value; a password has neither.
@@ -124,6 +143,7 @@ export async function recordAnswer(
     ask: Ask;
     answer: AskAnswer;
     approvalId?: string | null;
+    askedAt?: number;
   },
 ): Promise<{ id: string; forget: () => Promise<void> }> {
   const id = randomUUID();
@@ -136,7 +156,7 @@ export async function recordAnswer(
       input.ask.kind === "approval" && input.approvalId
         ? approvalSubject(input.botId, input.approvalId)
         : input.ask.id,
-    after: recordOf(input.botId, input.topic, input.ask, input.answer),
+    after: recordOf(input.botId, input.topic, input.ask, input.answer, input.askedAt),
   });
   return {
     id,

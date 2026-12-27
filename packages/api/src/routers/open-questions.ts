@@ -63,6 +63,7 @@ export const openQuestionsRouter = {
         topic,
         ask: { kind: "question", id, sessionId: topic ?? "", questions: row.questions },
         answer: { kind: "question", answers },
+        askedAt: row.askedAt.getTime(),
       });
       let answered = false;
       try {

@@ -17,6 +17,7 @@ import { MailRow } from "@/components/mail/mail-row";
 import { MeetingsRow } from "@/components/meetings/row";
 import { BotDetailsSection } from "@/components/bot-page/details";
 import { FirstTime } from "@/components/bot-page/first-time";
+import { WorkingWeeks } from "@/components/company/working-weeks";
 import { BotHero } from "@/components/bot-page/hero";
 import { InitiativeSection } from "@/components/bot-page/initiative";
 import { LookSection, SaveBar } from "@/components/bot-page/look-section";
@@ -168,6 +169,7 @@ function LoadedBotPage({
 
         <WeekCard botId={botId} name={bot.name} />
         <FirstTime botId={botId} />
+        <WorkingWeeks botId={botId} />
         <ListGroup>
           <FollowingRow botId={botId} name={bot.name} />
           <MailRow botId={botId} name={bot.name} />

@@ -7,6 +7,7 @@ import { auditEntry } from "@novogent/db/schema/company";
 import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
 import { HermesHub, type Ask, type AskAnswer, type SubmitOptions } from "@novogent/hermes";
 import { ORPCError } from "@orpc/server";
+import { eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { accessFor } from "../access/access";
@@ -216,6 +217,30 @@ test("in a shared topic only the turn's author answers its ask, and whoever left
   await testGrant(store.db, "u1", ada, "message");
   await assert.rejects(undoAnswer(source, deniz, kept.id, undefined, permit), AnswerNotUndoable);
   assert.equal(sent.length, 0);
+});
+
+test("an answer is a plain yes only when every part took the choice the Bot recommended", async (t) => {
+  const { ada } = await fakeHub(t);
+  const ask: Ask = {
+    ...question,
+    questions: [
+      { id: "a", text: "How many days?", choices: ["14", "30"], recommended: 0, multiple: false },
+    ],
+  };
+  const agreed = async (each: Ask, said: string) => {
+    const { id } = await recordAnswer(store.db, "u1", {
+      botId: ada,
+      topic: null,
+      ask: each,
+      answer: { kind: "question", answers: { a: said } },
+    });
+    const [row] = await store.db.select().from(auditEntry).where(eq(auditEntry.id, id));
+    return z.object({ agreed: z.boolean() }).parse(row?.after).agreed;
+  };
+  assert.equal(await agreed(ask, "14"), true);
+  assert.equal(await agreed(ask, "30"), false);
+  assert.equal(await agreed(ask, "14, but not on Friday"), false);
+  assert.equal(await agreed(question, "14"), false, "nothing was recommended");
 });
 
 test("a question's answer is listed and taken back by telling the Bot in the chat it was asked in", async (t) => {

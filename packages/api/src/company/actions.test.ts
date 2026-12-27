@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
+import { askedQuestion } from "@novogent/db/schema/questions";
 import { createTestDatabase, type TestDatabase } from "@novogent/db/testing";
 
 import { BOT_ACTION_DAYS } from "../schemas/actions";
@@ -155,6 +156,23 @@ test("a batch without the channel's token, or with a call the plugin cannot make
     (await listActions(store.db, { botId: boraId, limit: 10 }, anyone, noLook)).actions,
     [],
   );
+});
+
+test("a question put to a person is counted without its words, one nobody could read is not", async () => {
+  const now = Date.now();
+  const actions = [
+    action("clarify", now - 3),
+    { ...action("clarify", now - 2), unattended: true },
+    action("clarify", now - 1, "error"),
+    action("web_search", now),
+  ];
+  assert.equal((await send({ profile: "bora", args: { actions } })).status, 200);
+  const asked = await store.db.select().from(askedQuestion);
+  assert.deepEqual(
+    asked.map(({ botId, at }) => [botId, at.getTime()]),
+    [[boraId, now - 3]],
+  );
+  assert.ok(!JSON.stringify(asked).includes("summary"));
 });
 
 test("a conversation's summaries stay with whoever may open it; a routine's are the Bot's own work", async () => {

@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import type { Database } from "@novogent/db";
 import { botAction } from "@novogent/db/schema/actions";
+import { askedQuestion } from "@novogent/db/schema/questions";
 import { and, desc, eq, gte, inArray, isNotNull, lt, ne, or } from "drizzle-orm";
 import { z } from "zod";
 
@@ -15,6 +16,7 @@ import {
   type Obstacles,
 } from "../schemas/actions";
 import type { HistoryItem } from "../schemas/chat";
+import { QUESTION_DAYS } from "../schemas/working-weeks";
 import { repeatDesk } from "./repeats";
 import { chargeCalls } from "./tool-charges";
 
@@ -94,6 +96,9 @@ export type ActionArgs = z.infer<typeof actionArgs>;
 
 const keptSince = (now: number) => new Date(now - BOT_ACTION_DAYS * DAY_MS);
 
+/** Hermes's tool that puts a question to the person in the chat. */
+const ASK_TOOL = "clarify";
+
 const prunedAt = new WeakMap<Database, number>();
 
 /**
@@ -129,8 +134,21 @@ export async function recordActions(
       at: new Date(Math.min(action.at, now)),
     })),
   );
+  // Nobody reads a question in a turn no person is at, and Hermes answers it by itself there.
+  const asked = args.actions.filter(
+    ({ tool, outcome, unattended }) => tool === ASK_TOOL && outcome === "ok" && !unattended,
+  );
+  if (asked.length > 0)
+    await db
+      .insert(askedQuestion)
+      .values(
+        asked.map(({ at }) => ({ id: randomUUID(), botId, at: new Date(Math.min(at, now)) })),
+      );
   if (now - (prunedAt.get(db) ?? 0) < PRUNE_EVERY_MS) return;
   prunedAt.set(db, now);
+  await db
+    .delete(askedQuestion)
+    .where(lt(askedQuestion.at, new Date(now - QUESTION_DAYS * DAY_MS)));
   await db.delete(botAction).where(lt(botAction.at, keptSince(now)));
 }
 

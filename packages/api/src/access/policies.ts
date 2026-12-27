@@ -705,6 +705,7 @@ export const ACCESS_POLICIES: Policies<typeof appRouter> = {
     waiting: filtered(BY_BOT),
     decision: filtered(BY_BOT),
     answer: filtered(BY_BOT),
+    workingWeeks: owner,
     sendTrust: owner,
     answerSendTrust: owner,
     explainDraft: filtered(BY_BOT),

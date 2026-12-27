@@ -50,7 +50,7 @@ A Bot's reply can carry more than text:
 - **Working rules.** Write down once how you want work done, for everyone, for a team or for yourself, and every Bot it concerns follows it.
 - **One brand record.** Your Bot writes down your voice, words, colors, type and logo from your website and documents, and every Bot reads it before work for people outside.
 - **Apps of your own.** Ask a Bot for a customer list or an order tracker. It builds a web app that opens from the menu like Novogent's own pages. Point at the part that should change and say how.
-- **Reports, usage and memory.** Reports the Bots publish, spend by kind of work, service, model and Bot, what each Bot remembers, and company, team and group memory.
+- **Reports, usage and memory.** Reports the Bots publish, spend by kind of work, service, model and Bot, whether Bots ask less and finish more week by week, what each Bot remembers, and company, team and group memory.
 
 ## Tasks, routines and files
 

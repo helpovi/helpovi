@@ -27,6 +27,20 @@ export const botPage: Catalog["botPage"] = {
     unseen_one: "Geri gelen {{count}} iş daha var, ama onu açamazsın.",
     unseen_other: "Geri gelen {{count}} iş daha var, ama onları açamazsın.",
   },
+  weeks: {
+    title: "Haftadan haftaya",
+    titleAll: "Bütün Botlar, haftadan haftaya",
+    footer: "Vurgulu çubuk bu haftanın şimdiye kadarki kısmı.",
+    footerSince:
+      "{{day}} haftasından beri sayılıyor. Vurgulu çubuk bu haftanın şimdiye kadarki kısmı.",
+    last: "Geçen hafta {{count}}",
+    chart: "Haftalara göre, eskiden yeniye: {{counts}}",
+    questions: "Sorulan sorular",
+    agreed: "Bunlardan önerisine sadece evet denenler",
+    returned: "Geri gönderilen işler",
+    unconfirmed: "Yapıldı denip doğrulanmayanlar",
+    wentOn: "Yarıda kalıp Novogent’in sürdürdükleri",
+  },
   kinds: {
     web: "Web",
     browser: "Tarayıcı",

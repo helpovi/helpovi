@@ -11,6 +11,7 @@ import { Segmented } from "@novogent/ui/components/segmented";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { SpendBars } from "@/components/company/budget";
+import { WorkingWeeks } from "@/components/company/working-weeks";
 import { UsageByWork } from "@/components/company/work-cost";
 import { WorthALook } from "@/components/company/worth";
 import { Page } from "@/components/page";
@@ -49,6 +50,7 @@ function UsageScreen() {
       <WorthALook />
       {/* What is left now, which the period below does not change. */}
       <PlanLimits />
+      <WorkingWeeks />
       <Segmented<`${UsageWindow}`>
         legend={t("company.usage.period")}
         value={`${days}`}
