@@ -651,31 +651,36 @@ export class GoalDesk extends CompanyDesk {
     { id, state, note }: { id: string; state: GoalState | null; note: string },
     by: string | null,
   ): Promise<void> {
-    await this.db.transaction(
-      async (tx) => {
-        const [row] = await tx.select().from(goal).where(eq(goal.id, id)).limit(1);
-        if (!row || row.archivedAt) throw new GoalNotFound(id);
-        const hand = state && { state, note, by, at: this.now() };
-        await writeGoalIn(tx, actor, id, { ...goalValuesOf(row), hand }, { now: this.now() });
-      },
-      { behavior: "immediate" },
-    );
+    const hand = state && { state, note, by, at: this.now() };
+    await this.changeGoal(actor, id, () => ({ hand }));
     this.settled();
   }
 
   /** `by` sees to the goal themselves from now on, or with null the Bots look for its next step again. */
   async leaveGoal(actor: Actor, id: string, by: string | null): Promise<void> {
+    const left = by === null ? null : { by, at: this.now() };
+    await this.changeGoal(actor, id, (row) =>
+      by !== null && row.leftTo?.by === by ? null : { left },
+    );
+    this.changed();
+  }
+
+  /** Writes what `change` gives over the goal's stored values; null leaves the goal as it is. */
+  private async changeGoal(
+    actor: Actor,
+    id: string,
+    change: (row: GoalRow) => Partial<GoalValues> | null,
+  ): Promise<void> {
     await this.db.transaction(
       async (tx) => {
         const [row] = await tx.select().from(goal).where(eq(goal.id, id)).limit(1);
         if (!row || row.archivedAt) throw new GoalNotFound(id);
-        const left = by === null ? null : { by, at: this.now() };
-        if (by !== null && row.leftTo?.by === by) return;
-        await writeGoalIn(tx, actor, id, { ...goalValuesOf(row), left }, { now: this.now() });
+        const values = change(row);
+        if (!values) return;
+        await writeGoalIn(tx, actor, id, { ...goalValuesOf(row), ...values }, { now: this.now() });
       },
       { behavior: "immediate" },
     );
-    this.changed();
   }
 
   /**
