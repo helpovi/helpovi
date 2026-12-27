@@ -347,6 +347,16 @@ test("a comment reaches a Bot at work, and a changed task is the only one that g
   await page.goto(`/board/${id}`);
   await expect(standing(page)).toHaveAttribute("data-status", "running", { timeout: 90_000 });
 
+  // A person lets this one card use as much as it needs, and takes that back; a reload keeps it.
+  const ceiling = page.locator('#card-ceiling [role="switch"]');
+  await ceiling.click();
+  await expect(ceiling).toHaveAttribute("aria-checked", "true");
+  await expect(ceiling).not.toHaveAttribute("aria-busy", "true", { timeout: 30_000 });
+  await page.reload();
+  await expect(ceiling).toHaveAttribute("aria-checked", "true", { timeout: 60_000 });
+  await ceiling.click();
+  await expect(ceiling).toHaveAttribute("aria-checked", "false");
+
   await page.locator('textarea[name="comment"]').fill("Near the sea.");
   await page.locator('[data-action="send-comment"]').click();
   await expect(page.locator("#card-comments li [data-read]")).toHaveCount(1, { timeout: 45_000 });

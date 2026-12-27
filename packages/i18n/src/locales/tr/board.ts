@@ -65,6 +65,18 @@ export const board: Catalog["board"] = {
     hours_other: "{{count}} saattir sessiz",
     looking: "{{quiet}}, {{bot}} bakıyor",
   },
+  ceiling: {
+    label: "Gerektiği kadar kullansın",
+    hint: "Açık değilse, bu görevde diğerlerinden çok daha fazla kullanım yapan Bot bir kez durdurulur ve üstündeki Bot kaldığı yerden devam eder.",
+    lifted: "Bu görev gerektiği kadar kullanabilir",
+    back: "Kullanım sınırı bu görev için yeniden geçerli",
+    stopped:
+      "{{bot}} bir kez durduruldu. Bu görevde {{used}} token kullanmıştı, görevleri ise genelde {{usual}} tutuyor.",
+    stoppedEarly:
+      "{{bot}} bir kez durduruldu. Bu görevde {{used}} token kullanmıştı, bu bir görevin genelde tuttuğundan çok daha fazla.",
+    handedUp: "{{bot}} şimdiye kadar yapılanlarla devam ediyor.",
+    goesOn: "Şimdiye kadar yapılanlarla devam ediyor.",
+  },
   untouched: {
     line_one: "Buna bir haftadır kimse dokunmadı",
     line_other: "Buna {{count}} haftadır kimse dokunmadı",

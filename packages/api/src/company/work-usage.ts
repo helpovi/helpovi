@@ -39,7 +39,7 @@ const HOUR_MS = 60 * 60_000;
 const KEEP_HOURS_MS = 35 * DAY_MS;
 
 /** What a limit on use counts: text read again from the cache is left out. */
-const newTokens = (row: {
+export const newTokens = (row: {
   inputTokens: number;
   outputTokens: number;
   cacheWriteTokens: number | null;

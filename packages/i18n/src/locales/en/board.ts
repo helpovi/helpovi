@@ -64,6 +64,18 @@ export const board = {
     hours_other: "Quiet for {{count}} hours",
     looking: "{{quiet}}, {{bot}} is looking",
   },
+  ceiling: {
+    label: "Let it use as much as it needs",
+    hint: "Otherwise a Bot that uses far more on this task than on its others is stopped once, and the Bot above it goes on from there.",
+    lifted: "This task can use as much as it needs",
+    back: "The limit on use counts for this task again",
+    stopped:
+      "{{bot}} was stopped once. It had used {{used}} tokens on this task, and its tasks usually take {{usual}}.",
+    stoppedEarly:
+      "{{bot}} was stopped once. It had used {{used}} tokens on this task, far more than a task usually takes.",
+    handedUp: "{{bot}} goes on with what was done so far.",
+    goesOn: "It goes on with what was done so far.",
+  },
   untouched: {
     line_one: "Nobody has touched this for one week",
     line_other: "Nobody has touched this for {{count}} weeks",

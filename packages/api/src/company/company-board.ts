@@ -44,6 +44,7 @@ import {
   touchedAt,
 } from "./board";
 import type { BoardAction, BoardResult } from "./board-actions";
+import { ceilingOf } from "./card-ceiling";
 import { askedPulses, changesOf, changesView, pulseOf, quietOf } from "./card-runs";
 import {
   atWorkOn,
@@ -216,7 +217,11 @@ async function withUntouched(source: CompanySource, cards: BoardCard[], now: num
 export async function companyCard(source: CompanySource, id: string): Promise<CardView> {
   const row = await findRoute(source, id);
   const { card: read, handed, touched, began } = await viewAt(source, row);
-  const [changed, pulse] = await Promise.all([changesOf(source.db, id), pulseOf(source.db, id)]);
+  const [changed, pulse, ceiling] = await Promise.all([
+    changesOf(source.db, id),
+    pulseOf(source.db, id),
+    ceilingOf(source.db, id),
+  ]);
   const current = await withCheck(
     source.db,
     { ...read, id },
@@ -227,6 +232,7 @@ export async function companyCard(source: CompanySource, id: string): Promise<Ca
   const claims = current.status === "done" ? await cardClaims(source.db, id) : null;
   if (claims) current.claims = claims;
   if (changed.length > 0) current.changes = changesView(changed);
+  if (ceiling) current.ceiling = ceiling;
   const quiet = quietOf(current, pulse);
   if (quiet) current.quiet = quiet;
   // A number counts on this board only, and one written after the run was last heard is a later one.

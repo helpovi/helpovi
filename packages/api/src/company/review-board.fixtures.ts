@@ -130,6 +130,15 @@ export async function reviewBoard(t: TestContext) {
       card.comments.push({ id: card.comments.length + 1, ...said, created_at: tick() });
       return input.schema.parse({ ok: true });
     }
+    if (path.endsWith("/reclaim")) {
+      if (card.task.status !== "running" || unstoppable.has(id))
+        throw new HermesApiError("nothing to reclaim", 409);
+      const claimed = card.events.findLast(({ kind }) => kind === "claimed");
+      endRun(id, "reclaimed", null);
+      card.task.status = claimed?.payload?.source_status === "review" ? "review" : "ready";
+      event(id, "reclaimed");
+      return input.schema.parse({ ok: true });
+    }
     if (method === "PATCH") {
       const patch = patchSchema.parse(input.body);
       if (patch.assignee !== undefined) {

@@ -237,6 +237,27 @@ export const cardViewSchema = boardCardSchema.extend({
    * them: a script's or the browser's are not among them.
    */
   sends: z.number().int().nonnegative(),
+  /**
+   * The ceiling on what one attempt uses; absent while nobody lifted it and it stopped nothing.
+   * `stopped` is the attempt it ended, which it does once for a card at most.
+   */
+  ceiling: z
+    .object({
+      lifted: z.boolean(),
+      stopped: z
+        .object({
+          at: z.number(),
+          botId: botIdSchema,
+          /** The Bot above it that got the card; null when the same one started afresh. */
+          toBotId: botIdSchema.nullable(),
+          /** Tokens it had used, without text read again from the cache. */
+          used: z.number().int().nonnegative(),
+          /** What that Bot's finished cards usually took; null while there were too few to tell. */
+          usual: z.number().int().nonnegative().nullable(),
+        })
+        .nullable(),
+    })
+    .optional(),
   /** What its Bot reported when it finished. */
   result: z.string().nullable(),
   /** What a finished card's result says was done; absent when it claims nothing. */
@@ -344,6 +365,9 @@ export const commentCardInputSchema = z.object({
   id: cardIdSchema,
   text: z.string().trim().min(1).max(4000),
 });
+
+/** `lifted`: attempts at this card may use as much as they need. */
+export const liftCeilingInputSchema = z.object({ id: cardIdSchema, lifted: z.boolean() });
 
 export const editCardInputSchema = z
   .object({

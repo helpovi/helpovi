@@ -24,6 +24,7 @@ import {
   useAssignCard,
   useCard,
   useCardChoices,
+  useCeilingNote,
   useCardNote,
   useChangeTask,
   useCommentCard,
@@ -52,6 +53,7 @@ import {
   Archive,
   ChevronDown,
   Clock,
+  Gauge,
   Infinity as GoalIcon,
   Maximize2,
   PencilLine,
@@ -829,6 +831,10 @@ function CardBody({ card, bots, place }: { card: CardView; bots: Bot[]; place: P
   const { t } = useTranslation();
   const bot = bots.find((each) => each.id === cardTarget(card));
   const note = useCardNote();
+  const stopped = useCeilingNote()(
+    card,
+    (id) => bots.find((each) => each.id === id)?.name ?? t("board.unknownBot"),
+  );
   const plan = usePlanOfCard(card.id).data;
   const held = heldBy(card);
   const { verdicts, left, unchecked } = checkStory(card);
@@ -857,6 +863,11 @@ function CardBody({ card, bots, place }: { card: CardView; bots: Bot[]; place: P
       {card.quiet ? (
         <Notice id="card-quiet" role="status" className="mt-4" icon={<Clock strokeWidth={2} />}>
           {note(card, bots.find(({ id }) => id === card.quiet?.botId)?.name)}
+        </Notice>
+      ) : null}
+      {stopped ? (
+        <Notice id="card-stopped" role="status" className="mt-4" icon={<Gauge strokeWidth={2} />}>
+          {stopped}
         </Notice>
       ) : null}
       {held ? (

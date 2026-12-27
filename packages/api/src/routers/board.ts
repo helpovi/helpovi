@@ -4,6 +4,7 @@ import { z } from "zod";
 import { botsBehind, standingOf } from "../access/authority";
 import { boardFor } from "../access/filters";
 import { CardGone, CardRefused, CheckRefused, LinkRefused } from "../company/board";
+import { setLifted } from "../company/card-ceiling";
 import { LinesDiffer, reportCheck } from "../company/card-checks";
 import { restartsOf, sendBack, undoSendBack } from "../company/card-returns";
 import { firstTime } from "../company/first-time";
@@ -16,10 +17,12 @@ import {
   linkCard,
   companyBoard,
   cardFor,
+  companyCard,
   linksFor,
   readCardFile,
   removeFromCard,
   unlinkCard,
+  withCompanyCard,
 } from "../company/company-board";
 import { archivedCards } from "../company/finished-cards";
 import { changeCards, moveSeen, undoCards } from "../company/many-cards";
@@ -39,6 +42,7 @@ import {
   createCardInputSchema,
   editCardInputSchema,
   firstTimeSchema,
+  liftCeilingInputSchema,
   moveCardInputSchema,
   reportCheckInputSchema,
   restartsSchema,
@@ -278,6 +282,26 @@ export const boardRouter = {
         .then((card) => linksFor(context, card))
         .catch((error: unknown) => refusal(error, errors));
     }),
+
+  /**
+   * Lets attempts at one card use as much as they need, or has the ceiling count again, which
+   * undoes it. Only a person does: a Bot would lift the ceiling on its own work.
+   */
+  liftCeiling: signedInProcedure
+    .input(liftCeilingInputSchema)
+    .output(cardViewSchema)
+    .errors(cardErrors)
+    .handler(({ context, input: { id, lifted }, errors }) =>
+      cardFor(context, id)
+        .then(() =>
+          withCompanyCard(context, id, () =>
+            setLifted(context.db, id, lifted, context.session.user.id),
+          ),
+        )
+        .then(() => companyCard(context, id))
+        .then((card) => linksFor(context, card))
+        .catch((error: unknown) => refusal(error, errors)),
+    ),
 
   /**
    * Changes what a task asks for while a Bot works on it: the run ends, the card keeps both

@@ -87,6 +87,7 @@ import {
 } from "./decisions";
 import { actionArgs, recordActions } from "./actions";
 import { keepAnswerPatterns } from "./answers";
+import { ceilingNote } from "./card-ceiling";
 import { changeNote } from "./card-runs";
 import { noteSteps } from "./card-steps";
 import { cardDesk, raiseCardArgs } from "./cards";
@@ -764,6 +765,7 @@ async function runTool(
       return noted(
         line({ kind: "card", cardId: id, handling, checking }),
         changeNote(options.db, id),
+        ceilingNote(options.db, id, profile),
         checkNote(options, id),
         checking
           ? Promise.resolve("")

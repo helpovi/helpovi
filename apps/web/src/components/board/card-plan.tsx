@@ -5,6 +5,7 @@ import {
   instantOf,
   startable,
   tomorrowMorning,
+  useCardCeiling,
   useCardFiles,
   useCardHandling,
   useCardPriority,
@@ -15,6 +16,7 @@ import {
 } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Button, IconButton } from "@novogent/ui/components/button";
+import { Switch } from "@novogent/ui/components/switch";
 import { cn } from "@novogent/ui/lib/utils";
 import { Paperclip, X } from "lucide-react";
 import { useId, useRef, useState } from "react";
@@ -69,6 +71,7 @@ export function Plan({ card }: { card: CardView }) {
           </Button>
         </div>
       ) : null}
+      <Ceiling card={card} />
       {editing ? (
         <PutOffSheet
           until={card.until}
@@ -79,6 +82,34 @@ export function Plan({ card }: { card: CardView }) {
           }}
         />
       ) : null}
+    </div>
+  );
+}
+
+/** Lets this one task use as much as it needs; nothing once an attempt was stopped, which happens once. */
+function Ceiling({ card }: { card: CardView }) {
+  const { t } = useTranslation();
+  const hintId = useId();
+  const { lifted, open, busy, set } = useCardCeiling(card);
+  if (!open) return null;
+  return (
+    <div
+      id="card-ceiling"
+      className="flex min-h-11 items-center gap-3 rounded-xl bg-elevated px-3.5 py-2.5"
+    >
+      <div className="min-w-0 flex-1">
+        <p className="text-footnote compact:text-subhead">{t("board.ceiling.label")}</p>
+        <p id={hintId} className="mt-0.5 text-caption text-pretty text-ink-3 compact:text-footnote">
+          {t("board.ceiling.hint")}
+        </p>
+      </div>
+      <Switch
+        checked={lifted}
+        onCheckedChange={set}
+        label={t("board.ceiling.label")}
+        describedBy={hintId}
+        busy={busy}
+      />
     </div>
   );
 }

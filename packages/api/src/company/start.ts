@@ -12,6 +12,7 @@ import { accounts, audio, company, type HermesHub } from "@novogent/hermes";
 import type { ServerContext } from "../context";
 import { keepBotFolders } from "./bot-folders";
 import { budgetDesk, budgetHermes } from "./budget";
+import { followCeilings } from "./card-ceiling-looks";
 import { cardDesk } from "./cards";
 import { executePlugin, openToolChannel, type PluginServices, type ToolChannel } from "./channel";
 import { decisionDesk } from "./decisions";
@@ -181,6 +182,7 @@ export function startCompany(
       const waiting = repairDesk(options);
       const openBrowsers = openBrowserDesk(options);
       const lookAtData = followData(options, options.log);
+      const lookAtCeilings = followCeilings(options, options.log);
       const lookForOverdue = followOverdue(options, options.log);
       const lookForFinished = followFinished(options, options.log);
       const lookAtPlans = followPlans(options, options.log);
@@ -313,6 +315,10 @@ export function startCompany(
           // It asks each Bot's Hermes, which may be slow to answer, so nothing below waits for it.
           void openBrowsers.look().catch((error: unknown) => {
             options.log(`company: Bots' browsers were not looked at (${String(error)})`);
+          });
+          // Reading what sessions used may be slow, too.
+          void lookAtCeilings().catch((error: unknown) => {
+            options.log(`company: what running cards use was not looked at (${String(error)})`);
           });
           await waiting.look().catch((error: unknown) => {
             options.log(`company: what waits was not looked at (${String(error)})`);

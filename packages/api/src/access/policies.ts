@@ -782,6 +782,7 @@ export const ACCESS_POLICIES: Policies<typeof appRouter> = {
     assign: filtered(WORK),
     comment: filtered(WORK),
     edit: filtered(WORK),
+    liftCeiling: filtered(WORK),
     changeTask: filtered(WORK),
     reportCheck: filtered(WORK),
     firstTime: assign,

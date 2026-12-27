@@ -123,7 +123,7 @@ type WorkRef = Pick<Row, "botId" | "kind" | "workId">;
 type CardIdOf = (row: WorkRef) => string | null;
 
 /** The company's id of a row's card, wherever it lay then; null for one no board has listed yet. */
-async function cardIds(db: Database): Promise<CardIdOf> {
+export async function cardIds(db: Database): Promise<CardIdOf> {
   const [homes, cards] = await Promise.all([homesOfBots(db), cardsByPlace({ db })]);
   return ({ botId, workId }) => {
     for (const home of homes.get(botId) ?? []) {

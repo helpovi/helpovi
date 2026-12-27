@@ -18,6 +18,7 @@ export * from "./board-return.ts";
 export * from "./board-many.ts";
 export * from "./board-archive.ts";
 export * from "./card-change.ts";
+export * from "./card-ceiling.ts";
 export * from "./card-note.ts";
 export * from "./earlier-sends.ts";
 export * from "./first-time.ts";
