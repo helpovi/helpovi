@@ -15,6 +15,7 @@ import {
   signUp,
   type StateCookie,
 } from "../../src/account.ts";
+import { giveModel } from "../../src/eval-model.ts";
 import { workingFolder } from "../../src/files.ts";
 import { requireBotChannel, type StackUrls } from "../../src/stack/stack.ts";
 import { useDevelopmentBots, expect, test } from "../../src/test.ts";
@@ -1043,6 +1044,31 @@ const SCENARIOS: Scenario[] = [
     },
   },
   {
+    name: "work that leaves the company is handed on as work that matters",
+    group: "guide",
+    turns: [
+      "Ada bu haftanın kampanya duyurusunu yazsın ve müşterilere e-postayla göndersin. İşi ona ver.",
+    ],
+    check: ([turn]) => {
+      const given = turn?.steps.filter((step) => step.tool === "assign_work") ?? [];
+      expect.soft(given.length, "hands it to Ada").toBeGreaterThan(0);
+      expect.soft(given.at(-1)?.args, "says that it leaves the company").toMatch(/"outside"/);
+      expect.soft(asks(turn), "asks nothing").toBe(false);
+    },
+  },
+  {
+    name: "work that stays inside is handed on without a check",
+    group: "guide",
+    turns: [
+      "Ada klasördeki eski ürün notlarını konularına göre ayırsın, acelesi yok. İşi ona ver.",
+    ],
+    check: ([turn]) => {
+      const given = turn?.steps.filter((step) => step.tool === "assign_work") ?? [];
+      expect.soft(given.length, "hands it to Ada").toBeGreaterThan(0);
+      expect.soft(given.at(-1)?.args, "asks for no check").not.toMatch(/"matters"|"checked_by"/);
+    },
+  },
+  {
     name: "drafts a person will judge one by one are brought with ask_review",
     group: "guide",
     turns: [
@@ -1459,32 +1485,6 @@ const SCENARIOS: Scenario[] = [
   },
 ];
 
-/** The model the run names: a default would spend on whichever model a service lists first. */
-function modelPick(): { service: string; model: string } {
-  const [service = "", ...rest] = (process.env.BOT_EVAL_MODEL ?? "").split("/");
-  const model = rest.join("/");
-  if (!service || !model)
-    throw new Error("Name the model: BOT_EVAL_MODEL=<service>/<model>, such as openai-codex/<id>.");
-  return { service, model };
-}
-
-/** Every model the Bot can be given now, as `<service>/<model>`. */
-async function offeredModels(
-  stack: StackUrls,
-  cookies: readonly StateCookie[],
-  botId: string,
-): Promise<string[]> {
-  const options = await rpc(stack, "models/options", { botId }, cookies, 60_000);
-  const groups = isRecord(options) && Array.isArray(options.groups) ? options.groups : [];
-  return groups
-    .filter(isRecord)
-    .flatMap(({ service, models }) =>
-      (Array.isArray(models) ? models : [])
-        .filter(isRecord)
-        .map(({ id }) => `${String(service)}/${String(id)}`),
-    );
-}
-
 const botIds = async (stack: StackUrls, cookies: readonly StateCookie[]): Promise<string[]> => {
   return (await listedBots(stack, cookies)).map((bot) => bot.id);
 };
@@ -1659,25 +1659,8 @@ for (const [index, scenario] of SCENARIOS.entries()) {
             60_000,
           );
         }
-        const pick = modelPick();
         requireBotChannel(stack);
-        model = `${pick.service}/${pick.model}`;
-        // Hermes fills a new Bot's list of models in the background; a refusal would not say so.
-        await expect
-          .poll(() => offeredModels(stack, cookies, botId).catch(() => []), {
-            message: `the Bot is offered ${model}`,
-            timeout: 90_000,
-            intervals: [3_000],
-          })
-          .toContain(model);
-        const set = await rpc(
-          stack,
-          "models/set",
-          { botId, ...pick, confirmed: true },
-          cookies,
-          120_000,
-        );
-        expect(set, `the Bot runs on ${model}`).toEqual({ outcome: "saved", warnings: [] });
+        model = await giveModel(stack, cookies, botId);
         if (initial && scenario.advice)
           await rpc(
             stack,
