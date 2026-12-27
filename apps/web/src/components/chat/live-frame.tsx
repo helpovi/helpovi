@@ -32,6 +32,7 @@ export function LiveFramePage({
   onSend,
   drawn = null,
   mark = null,
+  actions,
 }: {
   /** What the page shows, named on the figure: a preview's file or a view's name. */
   marker: { "data-preview": string } | { "data-view": string };
@@ -48,6 +49,8 @@ export function LiveFramePage({
   drawn?: { botId: string; page: DrawnPage } | null;
   /** The page as a comment on a part of it names it; none for a page nobody points at. */
   mark?: MarkableFile | null;
+  /** More to do with the page, beside its caption. */
+  actions?: ReactNode;
 }) {
   const { t } = useTranslation();
   const box = useRef<HTMLElement>(null);
@@ -100,6 +103,7 @@ export function LiveFramePage({
       <figcaption className="flex items-center justify-between gap-2 text-caption text-ink-2">
         <span className="min-w-0 truncate">{caption}</span>
         <span className="flex-1" />
+        {actions}
         {marks ? <PointButton pointing={pointing} look="row" /> : null}
         <Button
           variant="quiet"

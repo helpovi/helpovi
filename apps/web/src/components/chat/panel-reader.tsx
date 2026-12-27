@@ -2,9 +2,11 @@ import {
   chatFileKey,
   chatPageReader,
   chatSlidesReader,
+  handedOverIn,
   markedFileKey,
   UPDATES_IN_PLACE,
   viewerOf,
+  type TimelineEntry,
 } from "@novogent/core";
 import { useFileEntry, useOpenVersion } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
@@ -17,6 +19,7 @@ import { useContext, useEffect, useMemo, useRef, useState, type ReactNode } from
 
 import { FileReader } from "@/components/files/file-view";
 import { SaveAs } from "@/components/files/save-as";
+import { ChangedLine } from "@/components/files/undo-change";
 import { readFile, useDownload } from "@/components/files/shared";
 import { VersionLine } from "@/components/files/version-line";
 import { FileContent, type FileSource } from "@/components/files/viewers";
@@ -100,6 +103,7 @@ export function PanelReader({
   botId,
   file,
   turns,
+  entries,
   backLabel,
   onBack,
 }: {
@@ -107,6 +111,8 @@ export function PanelReader({
   file: PanelFile;
   /** Grows when a turn ends, when the Bot may have changed the file. */
   turns: number;
+  /** The chat the file was opened from, whose newest reply about it may have changed it. */
+  entries: TimelineEntry[];
   backLabel: string;
   onBack: () => void;
 }) {
@@ -119,6 +125,7 @@ export function PanelReader({
   // A file its Bot worked on again has a newer address and stays the one that is open.
   const id = markedFileKey(file);
   useEffect(() => back.current?.focus(), [id]);
+  const handed = useMemo(() => handedOverIn(entries, file), [entries, file]);
   let full: ReactNode = null;
   if (file.kind === "folder")
     full = (
@@ -178,6 +185,7 @@ export function PanelReader({
         ) : null}
         {full}
       </div>
+      {handed ? <ChangedLine key={`changed:${id}`} {...handed} /> : null}
       {file.kind === "folder" ? (
         <FileReader key={file.path} path={file.path} turns={turns} />
       ) : (

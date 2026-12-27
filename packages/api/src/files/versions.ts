@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { posix } from "node:path";
 
 import { readReach } from "@novogent/auth/bot-reach";
 import { BOT_CHAT, holderOf, solePerson } from "@novogent/auth/conversations";
@@ -32,6 +33,7 @@ import { activeBinding, BindingError } from "../company/bindings";
 import { companyBot } from "../company/identity";
 import type { CompanySource } from "../company/installations";
 import type { HistoryItem } from "../schemas/chat";
+import type { PreviewRef } from "../schemas/file-ref";
 import {
   DEFAULT_VERSION_SPACE,
   VERSION_DAYS,
@@ -228,9 +230,23 @@ async function readAsHanded(
 }
 
 /**
- * Keeps a copy of each file the last day's replies in `items` handed over, where it differs from the
- * last copy. `items` still hold the files' own paths. Only a path's newest hand-over counts, because
- * the file holds that content alone.
+ * Reads where the page a `::preview` line names lies. The line holds it as the Bot wrote it, while a
+ * version is kept, and a reader's address checked, by the file's own path. Another computer names its
+ * files by ids of its own already.
+ */
+async function pageFinder(source: CompanySource, botId: string) {
+  if (await source.installations?.remoteBinding(botId))
+    return async ({ file, path }: PreviewRef) =>
+      /\.html?$/i.test(file) ? { path, size: 0 } : null;
+  const hub = await source.hermes(botId);
+  const bot = companyBot(hub, botId);
+  return ({ path }: PreviewRef) => deliverables.previewedPage(hub.install, bot, path);
+}
+
+/**
+ * Keeps a copy of each file the last day's replies in `items` handed over and each page they drew,
+ * where it differs from the last copy. `items` still hold the files' own paths. Only a path's newest
+ * hand-over counts, because the file holds that content alone.
  */
 export async function keepHandedOver(
   source: CompanySource,
@@ -243,11 +259,18 @@ export async function keepHandedOver(
     string,
     { name: string; kind: "image" | "file"; size: number; at: number; rowId: number | null }
   >();
+  let find: Awaited<ReturnType<typeof pageFinder>> | undefined;
   for (const item of items) {
     if (item.kind !== "message" || item.role !== "assistant" || item.at === null) continue;
     const at = Math.round(item.at * 1000);
     if (at < now - RECENT_MS) continue;
-    for (const { path, name, kind, size } of item.files ?? [])
+    const files = [...(item.files ?? [])];
+    for (const preview of item.previews ?? []) {
+      find ??= await pageFinder(source, place.botId);
+      const page = await find(preview);
+      if (page) files.push({ ...page, name: posix.basename(preview.file), kind: "file" });
+    }
+    for (const { path, name, kind, size } of files)
       if ((named.get(path)?.at ?? -1) < at)
         named.set(path, { name, kind, size, at, rowId: item.rowId });
   }
@@ -361,26 +384,49 @@ export async function heldVersions(
   );
 }
 
-/** The page of history with what is held of each file it hands over, before its paths are signed. */
+/**
+ * The page of history with what is held of each file it hands over and each page it draws, before
+ * its paths are signed. A page with versions goes by its own path from here on, so its address stays
+ * open after an earlier version went back in its place (`refs.ts`).
+ */
 export async function withVersions(
-  db: Database,
+  source: CompanySource,
   place: HandOverPlace,
   items: HistoryItem[],
 ): Promise<HistoryItem[]> {
-  if (!items.some((item) => item.kind === "message" && item.files?.length)) return items;
-  const held = await heldVersions(db, place);
+  const names = (item: HistoryItem) =>
+    item.kind === "message" && Boolean(item.files?.length || item.previews?.length);
+  if (!items.some(names)) return items;
+  const held = await heldVersions(source.db, place);
   if (held.size === 0) return items;
-  return items.map((item) =>
-    item.kind === "message" && item.files
-      ? {
-          ...item,
-          files: item.files.map((file) => {
-            const versions = held.get(file.path);
-            return versions ? { ...file, versions } : file;
-          }),
-        }
-      : item,
-  );
+  const drawn = new Map<string, { path: string; versions: HeldVersions }>();
+  const previews = items.flatMap((item) => (item.kind === "message" && item.previews) || []);
+  if (previews.length > 0) {
+    const find = await pageFinder(source, place.botId);
+    for (const preview of previews) {
+      if (drawn.has(preview.path)) continue;
+      const path = (await find(preview))?.path;
+      const versions = path === undefined ? undefined : held.get(path);
+      if (path !== undefined && versions) drawn.set(preview.path, { path, versions });
+    }
+  }
+  return items.map((item) => {
+    if (item.kind !== "message" || !names(item)) return item;
+    return {
+      ...item,
+      ...(item.files
+        ? {
+            files: item.files.map((file) => {
+              const versions = held.get(file.path);
+              return versions ? { ...file, versions } : file;
+            }),
+          }
+        : {}),
+      ...(item.previews
+        ? { previews: item.previews.map((each) => ({ ...each, ...drawn.get(each.path) })) }
+        : {}),
+    };
+  });
 }
 
 // ── One file ────────────────────────────────────────────────────────────────

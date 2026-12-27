@@ -454,6 +454,8 @@ export const files = {
     others: "Also handed over",
     othersNote: "Files with almost the same name that the Bot saved in another place.",
     use: "Use this version",
+    changed: "The Bot changed this file.",
+    undoNamed: "Undo what the Bot changed in {{name}}",
     used: "This version is in use again. The one before it stays in the list.",
     showInChat: "Show in chat",
     options: "More for this file",

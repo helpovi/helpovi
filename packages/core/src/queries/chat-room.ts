@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   mayChangeFiles,
   previewPaths,
+  previewVersions,
   replyCheckpoints,
   threadWithoutCallMarks,
   splitFailure,
@@ -187,10 +188,12 @@ export function useChatRoom({
       ]),
     [chat.items, chat.previews, runs.data, topic],
   );
+  const versions = useMemo(() => previewVersions(chat.items), [chat.items]);
   const previewChat = useMemo(
     () => ({
       botId,
       paths,
+      versions,
       botName: name,
       version: turnsDone,
       reports: true,
@@ -204,7 +207,7 @@ export function useChatRoom({
           })
           .then(() => undefined),
     }),
-    [client, botId, at, name, paths, turnsDone, chat.audience],
+    [client, botId, at, name, paths, versions, turnsDone, chat.audience],
   );
 
   const askFirst = useQuery({

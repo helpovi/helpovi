@@ -7,12 +7,14 @@ import {
 } from "@novogent/api/schemas/file-versions";
 import { useTranslation } from "@novogent/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { fileSize } from "../chat/attachments.ts";
 import { dateFormat, dayKey, daysApart } from "../index.ts";
 import { useApi } from "./api.ts";
+import { DRAWN_PAGES } from "./chat-parts.ts";
 import { errorCodeOf } from "./error-key.ts";
+import { FILE_LOOKS } from "./file-versions.ts";
 import { useFileTime } from "./files.ts";
 import { useAccessStatus } from "./settings.ts";
 
@@ -65,6 +67,73 @@ function useVersionTime(): (at: number) => string {
   }, [i18n.language, fileTime]);
 }
 
+/** Puts an earlier version of a file back in its place; the notice offers the way back. */
+function useGoBack(id: string, onDone?: () => void) {
+  const { t } = useTranslation();
+  const { client, orpc, tell } = useApi();
+  const queryClient = useQueryClient();
+  // Declared with its type, because the mutation names it while its own type is inferred.
+  function goTo(version: string): void {
+    use.mutate(version);
+  }
+  const use = useMutation({
+    mutationFn: (version: string) => client.fileVersions.use({ id, version }),
+    onSuccess: ({ before }) => {
+      onDone?.();
+      for (const queryKey of [
+        orpc.files.handedOver.key(),
+        orpc.fileVersions.read.key({ input: { id } }),
+        FILE_LOOKS,
+        DRAWN_PAGES,
+      ])
+        void queryClient.invalidateQueries({ queryKey });
+      tell({
+        text: t("files.versions.used"),
+        ...(before ? { action: { label: t("files.undo"), onPress: () => goTo(before) } } : {}),
+      });
+    },
+    onError: (error) => {
+      const code = errorCodeOf(error);
+      tell({
+        tone: "error",
+        text: t(code && isProblem(code) ? PROBLEMS[code] : "files.versions.problem.failed"),
+      });
+    },
+  });
+  return use;
+}
+
+/**
+ * The way back from what a Bot last changed in a file it handed over: puts the version before it in
+ * its place. Null when a person went back already, the version before was not kept, or the reply of
+ * `rowId` is not the one that changed it.
+ */
+export function useUndoChange(
+  held: HeldVersions | undefined,
+  rowId?: number | null,
+): { undo: () => void; undoing: boolean } | null {
+  const { orpc } = useApi();
+  const id = held?.id ?? "";
+  const { data, refetch } = useQuery({
+    ...orpc.fileVersions.read.queryOptions({ input: { id } }),
+    enabled: held !== undefined && held.count > 1,
+    staleTime: 0,
+    meta: { ownErrorState: true },
+  });
+  // The chat reads its history again after each reply, which may have handed the file over anew.
+  const seen = useRef(held);
+  useEffect(() => {
+    if (seen.current === held) return;
+    seen.current = held;
+    if (held && held.count > 1) void refetch({ cancelRefetch: false });
+  }, [held, refetch]);
+  const use = useGoBack(id);
+  const [newest, before] = data?.versions ?? [];
+  if (!data?.canUse || !newest || newest.back || !before?.kept) return null;
+  if (newest.rowId === null || (rowId !== undefined && rowId !== newest.rowId)) return null;
+  return { undo: () => use.mutate(before.id), undoing: use.isPending };
+}
+
 /** A version as the file's page lists it. */
 export interface VersionRow {
   version: FileVersionItem;
@@ -88,40 +157,13 @@ export function useHandedFile(id: string) {
     meta: { ownErrorState: true },
   });
   const [picked, setPicked] = useState<string | null>(null);
-  const refreshList = () =>
-    void queryClient.invalidateQueries({ queryKey: orpc.files.handedOver.key() });
-
-  // Declared with its type, because the mutation names it while its own type is inferred.
-  function goTo(version: string): void {
-    use.mutate(version);
-  }
-  const use = useMutation({
-    mutationFn: (version: string) => client.fileVersions.use({ id, version }),
-    onSuccess: ({ before }) => {
-      // The newest shows again: it now holds what was asked for.
-      setPicked(null);
-      refreshList();
-      void queryClient.invalidateQueries({
-        queryKey: orpc.fileVersions.read.key({ input: { id } }),
-      });
-      tell({
-        text: t("files.versions.used"),
-        ...(before ? { action: { label: t("files.undo"), onPress: () => goTo(before) } } : {}),
-      });
-    },
-    onError: (error) => {
-      const code = errorCodeOf(error);
-      tell({
-        tone: "error",
-        text: t(code && isProblem(code) ? PROBLEMS[code] : "files.versions.problem.failed"),
-      });
-    },
-  });
+  // The newest shows again after it: it then holds what was asked for.
+  const use = useGoBack(id, () => setPicked(null));
   const forget = useMutation({
     mutationFn: () => client.fileVersions.forget({ id }),
     onSuccess: () => {
       queryClient.removeQueries({ queryKey: handedVersionKey(id) });
-      refreshList();
+      void queryClient.invalidateQueries({ queryKey: orpc.files.handedOver.key() });
       tell({ text: t("files.versions.forgotten") });
     },
     onError: () => tell({ tone: "error", text: t("files.versions.forgetFailed") }),

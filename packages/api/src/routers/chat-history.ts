@@ -82,7 +82,7 @@ export const chatHistoryRouter = {
                   await markFailedSteps(
                     context.db,
                     botId,
-                    await withVersions(context.db, place, items),
+                    await withVersions(context, place, items),
                   ),
                 ),
               ),

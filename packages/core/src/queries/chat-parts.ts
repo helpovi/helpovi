@@ -1,4 +1,5 @@
 import { fileRefKey } from "@novogent/api/schemas/file-ref";
+import type { HeldVersions } from "@novogent/api/schemas/file-versions";
 import type { LookoutDepth } from "@novogent/api/schemas/lookout";
 import { failureFix, type TurnFailure } from "@novogent/api/schemas/turn-failure";
 import { viewDataProblem } from "@novogent/api/schemas/views";
@@ -96,6 +97,8 @@ export interface PreviewChat {
   onSend: FrameSend | null;
   /** Where the page a line names is read, by that name. */
   paths: ReadonlyMap<string, string>;
+  /** What is held of the pages drawn here, by the name in the line; absent outside a Bot's chat. */
+  versions?: ReadonlyMap<string, HeldVersions>;
   /** Whether the Bot hears of the faults of the pages it drew here. */
   reports: boolean;
   /** Grows when a turn ends, so a preview reads its file again after the Bot may have changed it. */
@@ -108,13 +111,16 @@ export const PreviewProvider = PreviewContext.Provider;
 /** The Bot's chat a reply sits in, or a routine's run read elsewhere; null in a report or a card. */
 export const usePreviewChat = () => useContext(PreviewContext);
 
+/** Every page a reply drew, in the query cache. */
+export const DRAWN_PAGES = ["chat-page"] as const;
+
 /** The page or file a reply's `::preview` line names, read again after each turn of the chat. */
 export function usePreviewPage(chat: PreviewChat, file: string) {
   const { client } = useApi();
   const path = chat.paths.get(file);
   const preview = useQuery({
     // The stored reply gives the same page a newer address, which must not draw it from scratch.
-    queryKey: ["chat-page", chat.botId, file, path === undefined ? null : fileRefKey(path)],
+    queryKey: [...DRAWN_PAGES, chat.botId, file, path === undefined ? null : fileRefKey(path)],
     queryFn: async ({ signal }) => {
       if (path === undefined) throw new Error("The reply names no such page.");
       return client.files.preview({ botId: chat.botId, path }, { signal });

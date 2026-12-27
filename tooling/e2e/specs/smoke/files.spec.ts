@@ -40,7 +40,8 @@ const fixtures = useDevelopmentBots();
 // by page and a CSV of 100,000 rows scrolls in a window; a person searches, makes a folder,
 // renames, moves, deletes and undoes; nothing outside the folder is reachable; a project kept in
 // git shows a file's history; a file a Bot handed over in its chat shows in the list of what Bots
-// handed over; a file handed over twice keeps both versions, and the first goes back into use;
+// handed over; a file handed over twice keeps both versions, the first goes back into use, and the
+// chat undoes the Bot's last change;
 // each Bot's own folder is a place, filtered by kind and date, shown as a grid and
 // previewed beside the list from 1280 px; comments on words and pages of files go to a Bot in one
 // message; a workbook, a Word document, a web page, a drawing and JSON open in their readers; and
@@ -507,6 +508,17 @@ test("a file handed over twice keeps both versions: the first goes back into use
   await expect(versions).toHaveCount(3, { timeout: 30_000 });
   await expect(words).toContainText("900");
   expect(readFileSync(path, "utf8")).toContain("900");
+
+  // Beside the file in the chat, one press takes back what the Bot changed last.
+  await handOver("# Offer\n\nTen chairs for 1500.\n", 4);
+  await page.goto(`/bots/${fixtures.bora}`);
+  const undo = page.locator('[data-action="undo-change"]');
+  await expect(undo).toHaveCount(1, { timeout: 60_000 });
+  await undo.click();
+  await expect(undo).toHaveCount(0, { timeout: 30_000 });
+  expect(readFileSync(path, "utf8")).toContain("900");
+  await page.goto(address);
+  await expect(versions).toHaveCount(5, { timeout: 60_000 });
 
   await page.locator('[data-action="file-options"]').click();
   await page.locator('[data-action="forget-versions"]').click();

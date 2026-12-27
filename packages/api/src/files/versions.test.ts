@@ -23,6 +23,7 @@ import {
   heldVersions,
   keepHandedOver,
   sweepVersions,
+  withVersions,
   workName,
   writeVersionSpace,
 } from "./versions";
@@ -195,6 +196,36 @@ test("a file keeps ten versions for 90 days, and the space lets the oldest go fi
     (await db.select().from(handedFile).where(eq(handedFile.botId, place.botId))).length,
     0,
   );
+});
+
+test("a page a reply draws keeps its versions like a file handed over, and a picture does not", async (t) => {
+  const { db, source, place, folder } = await workspace(t);
+  const draw = async (text: string, rowId: number, at: number) => {
+    for (const name of ["plan.html", "plan.png"]) {
+      await writeFile(join(folder, name), text);
+      await utimes(join(folder, name), at / 1000, at / 1000);
+    }
+    const said: HistoryItem = {
+      kind: "message",
+      id: `row-${rowId}`,
+      rowId,
+      role: "assistant",
+      at: at / 1000,
+      text: "Drawn",
+      previews: ["plan.html", "plan.png"].map((file) => ({ file, path: join(folder, file) })),
+    };
+    await keepHandedOver(source, place, [said]);
+    return said;
+  };
+  const start = Date.now() - 60_000;
+  await draw("<p>blue</p>", 1, start);
+  const [shown] = await withVersions(source, place, [await draw("<p>red</p>", 2, start + 20_000)]);
+  assert.ok(shown?.kind === "message");
+  const [page, picture] = shown.previews ?? [];
+  assert.equal(page?.versions?.count, 2);
+  assert.equal(picture?.versions, undefined);
+  const [file] = await db.select().from(handedFile);
+  assert.equal(page.path, file?.path, "the page goes by the path its versions are kept under");
 });
 
 test("a file too large to copy is listed without one, and one written since is not copied", async (t) => {

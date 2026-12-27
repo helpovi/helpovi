@@ -592,7 +592,9 @@ export const historyItemSchema = z.discriminatedUnion("kind", [
     /** Files a Bot's reply hands over, taken out of its `text`. */
     files: z.array(deliverableSchema).optional(),
     /** Where the files its `::preview` lines name are read, by the name in the line. */
-    previews: z.array(previewRefSchema).optional(),
+    previews: z
+      .array(previewRefSchema.extend({ versions: heldVersionsSchema.optional() }))
+      .optional(),
     reactions: z.array(z.object({ emoji: z.string(), author: z.string() })).optional(),
     /** The person who wrote a `user` message, from the label the Bot saw on it. */
     author: authorSchema.optional(),

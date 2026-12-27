@@ -10,6 +10,7 @@ import { Download, Play, X } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 
 import { FILE_ICONS } from "@/components/files/icons";
+import { UndoChange } from "@/components/files/undo-change";
 import { ListSkeleton } from "@/components/states";
 import { VoiceNote } from "@/components/voice/voice-note";
 
@@ -29,10 +30,13 @@ export function ReplyFiles({
   files,
   botId,
   botName,
+  rowId,
 }: {
   files: Deliverable[];
   botId: string;
   botName: string;
+  /** The reply that hands them over, which offers the way back from what it changed. */
+  rowId?: number | null;
 }) {
   const pictures = files.filter((file) => file.kind === "image");
   const recordings = files.filter(
@@ -56,7 +60,10 @@ export function ReplyFiles({
       {documents.map((file) => (
         <div key={file.path} className="flex flex-col items-start gap-1">
           <FileCard file={file} botId={botId} />
-          <VersionsLink file={file} />
+          <span className="flex flex-wrap items-center gap-1 empty:hidden">
+            <VersionsLink file={file} />
+            {rowId ? <UndoChange held={file.versions} rowId={rowId} name={file.name} /> : null}
+          </span>
         </div>
       ))}
     </div>

@@ -2,6 +2,8 @@ import { usePreviewChat, usePreviewPage, type PreviewChat } from "@novogent/core
 import { useTranslation } from "@novogent/i18n";
 import { useMemo } from "react";
 
+import { UndoChange } from "@/components/files/undo-change";
+
 import { LiveFramePage, LiveFramePlaceholder } from "./live-frame";
 import { ReplyFiles } from "./reply-files";
 
@@ -58,6 +60,7 @@ function PreviewCard({
       title={t("chat.preview.title", { name: preview.data.name })}
       caption={<span dir="ltr">{preview.data.name}</span>}
       start={height ?? START_HEIGHT}
+      actions={<UndoChange held={chat.versions?.get(file)} name={preview.data.name} />}
       onSend={chat.onSend}
       mark={mark}
       drawn={

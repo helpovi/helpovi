@@ -17,6 +17,9 @@ const LOOK_MS = 10_000;
 /** How long an open file says that it was just updated. */
 const UPDATED_MS = 8_000;
 
+/** Every look at an open file, in the query cache. */
+export const FILE_LOOKS = ["file-now"] as const;
+
 /** A file a person has open: one of the working folder, or one a chat named. */
 export type OpenFile =
   | { kind: "folder"; path: string }
@@ -30,7 +33,7 @@ export function useFileNow(file: OpenFile, turns = 0) {
   const { client } = useApi();
   const look = useQuery({
     queryKey: [
-      "file-now",
+      ...FILE_LOOKS,
       ...(file.kind === "folder" ? [file.path] : [file.botId, file.door, file.path]),
     ],
     queryFn: ({ signal }): Promise<FileNow> =>

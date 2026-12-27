@@ -117,7 +117,12 @@ export const TurnView = memo(function TurnView({
                   />
                 ) : null}
                 {group.files?.length ? (
-                  <ReplyFiles files={group.files} botId={ctx.botId} botName={ctx.botName} />
+                  <ReplyFiles
+                    files={group.files}
+                    botId={ctx.botId}
+                    botName={ctx.botName}
+                    rowId={group.rowId}
+                  />
                 ) : null}
               </div>
             );

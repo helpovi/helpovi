@@ -132,7 +132,12 @@ export class FileSeal {
           : {}),
         ...(item.previews
           ? {
-              previews: item.previews.flatMap((each) => this.previews([each], held(each.file, at))),
+              previews: item.previews.flatMap((each) =>
+                this.previews([each], held(each.file, at)).map((signed) => ({
+                  ...each,
+                  ...signed,
+                })),
+              ),
             }
           : {}),
       };

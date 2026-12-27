@@ -456,6 +456,8 @@ export const files = {
     others: "Bunlar da teslim edildi",
     othersNote: "Bot’un başka bir yere kaydettiği, adı neredeyse aynı olan dosyalar.",
     use: "Bu sürümü kullan",
+    changed: "Bot bu dosyayı değiştirdi.",
+    undoNamed: "Bot’un {{name}} dosyasında değiştirdiğini geri al",
     used: "Bu sürüm yeniden kullanımda. Önceki de listede duruyor.",
     showInChat: "Sohbette göster",
     options: "Bu dosya için diğer işlemler",

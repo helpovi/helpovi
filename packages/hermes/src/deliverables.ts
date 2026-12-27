@@ -221,6 +221,18 @@ export async function previewShows(
   return typeof (await previewFile(install, bot, path)) !== "string";
 }
 
+/** The page a `::preview` line draws, by its real path; null for any other file and for none. */
+export async function previewedPage(
+  install: HermesInstall,
+  bot: FileOwner,
+  path: string,
+): Promise<{ path: string; size: number } | null> {
+  const served = await previewFile(install, bot, path);
+  return typeof served !== "string" && PAGES.includes(extname(served.real).toLowerCase())
+    ? { path: served.real, size: served.size }
+    : null;
+}
+
 /** What a `::preview{file="…"}` line shows: a page to draw, or any other file to hand over. */
 export type Preview =
   | { kind: "page"; name: string; text: string }

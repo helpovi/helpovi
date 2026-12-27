@@ -506,6 +506,7 @@ function PanelTabs({
               botId={botId}
               file={file}
               turns={version}
+              entries={entries}
               backLabel={t("chat.panel.back", { tab: label[tab] })}
               onBack={reader.close}
             />
