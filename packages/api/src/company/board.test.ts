@@ -358,7 +358,7 @@ test("a goal hands work to the same Bot whose budget can park it", async (t) => 
     askedBy: null,
   });
   assert.equal(cards[0]?.assignee, "bora");
-  assert.deepEqual(await goals.cards(), [{ id: work.id, status: "ready" }]);
+  assert.deepEqual(await goals.cards(), [{ id: work.id, status: "ready", completedAt: null }]);
   assert.deepEqual(await budget.waitingCards(assignee), [work.id]);
   assert.deepEqual(await budget.waitingCards(botIdOf(hub, "ada")), []);
 });
