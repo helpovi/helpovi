@@ -23,9 +23,8 @@ export const serverSetting = sqliteTable("server_setting", {
 
 /**
  * The server's last sign of life, one row with the id `server`, kept only while an owner has the
- * alarm for a silent server on. `reached_at` is when the relay last took a note or answered with a
- * failure of its own, or when the server came back from being off; null while the relay holds no
- * note that could have gone out.
+ * alarm for a silent server on. `reached_at` is when the relay last took a note; null while it
+ * holds none that could have gone out.
  */
 export const serverBeat = sqliteTable("server_beat", {
   id: text("id").primaryKey(),

@@ -27,14 +27,12 @@ interface Kept {
 
 async function relay() {
   const kept = new Map<string, Kept>();
-  /** Status 0 gives no answer, as while the server has no network. */
   const state = { status: 204, health: { ok: true, alarm: 1 } as object, signers: new Set() };
   const server = createServer((request, response) => {
     const chunks: Buffer[] = [];
     request.on("data", (chunk: Buffer) => chunks.push(chunk));
     request.on("end", () => {
       if (request.url === "/health") return response.end(JSON.stringify(state.health));
-      if (state.status === 0) return request.socket.destroy();
       state.signers.add(readVapid(String(request.headers.authorization)).claims.aud);
       const address = request.url?.replace("/alarm/", "") ?? "";
       if (state.status === 204) {
@@ -209,39 +207,14 @@ test("back again, the owner reads from when to when the server was off, until th
   assert.equal(await alarm.outage(owner), null);
 });
 
-test("a network that comes up after the server is no second outage", async () => {
-  const s = await setup();
-  const owner = await s.person("owner", true);
-  await s.phone(owner);
-  const alarm = s.start();
-  await alarm.set(owner, true);
-  s.clock.now += 4 * 60 * MINUTE;
-  const back = s.clock.now;
-  s.service.state.status = 0;
-  await alarm.beat();
-  s.service.state.status = 204;
-  s.clock.now += MINUTE;
-  await alarm.beat();
-  const outage = await alarm.outage(owner);
-  assert.deepEqual([outage?.kind, outage?.to], ["off", back]);
-});
-
 test("a server that ran without reaching the service was cut off, not off", async () => {
   const s = await setup();
   const owner = await s.person("owner", true);
   await s.phone(owner);
   const alarm = s.start();
   await alarm.set(owner, true);
-  s.service.state.status = 503;
-  for (let beat = 0; beat < 5; beat += 1) {
-    s.clock.now += 5 * MINUTE;
-    await alarm.beat();
-  }
-  s.service.state.status = 204;
-  await alarm.beat();
-  assert.equal(await alarm.outage(owner), null, "the service's own failure cuts no server off");
   const reached = s.clock.now;
-  s.service.state.status = 0;
+  s.service.state.status = 503;
   for (let beat = 0; beat < 5; beat += 1) {
     s.clock.now += 5 * MINUTE;
     await alarm.beat();
