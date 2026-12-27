@@ -1,7 +1,7 @@
 import type { Bot } from "@novogent/api/schemas/bots";
 import { extensionOf, fileCategory } from "@novogent/api/schemas/file-kinds";
 import type { FolderEntry } from "@novogent/api/schemas/files";
-import { parentOf, viewerOf } from "@novogent/core";
+import { parentOf, unpacks, viewerOf } from "@novogent/core";
 import { type Editing, entryBots, useEntryWords } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { hueForBot } from "@novogent/tokens";
@@ -16,6 +16,7 @@ import {
   Ellipsis,
   Folder,
   FolderInput,
+  PackageOpen,
   PencilLine,
   Share,
   SquareArrowOutUpRight,
@@ -28,6 +29,7 @@ import { BotFace } from "@/components/bot-face";
 import { go } from "@/lib/go";
 import { useSession } from "@/lib/session";
 
+import { useFileArchives } from "./archives";
 import { FILE_ICONS } from "./icons";
 import { fileUrl, saveFolderFile, useDownload, useOpenElsewhere } from "./shared";
 
@@ -114,6 +116,7 @@ export function EntryMenu({
   const session = useSession();
   const download = useDownload();
   const elsewhere = useOpenElsewhere();
+  const archives = useFileArchives();
   const { picked } = handlers;
   const actions: MenuAction[] = [
     ...(picked && !picked.has(entry.path)
@@ -126,7 +129,13 @@ export function EntryMenu({
         ]
       : []),
     ...(entry.folder
-      ? []
+      ? [
+          {
+            label: t("phone.files.share"),
+            icon: Share,
+            onPress: () => archives.download.mutate([entry.path]),
+          },
+        ]
       : [
           {
             label: t("phone.files.share"),
@@ -140,6 +149,15 @@ export function EntryMenu({
               elsewhere.mutate({ name: entry.name, save: saveFolderFile(session, entry.path) }),
           },
         ]),
+    ...(unpacks(entry)
+      ? [
+          {
+            label: t("files.archive.unpack"),
+            icon: PackageOpen,
+            onPress: () => archives.unpack.mutate(entry.path),
+          },
+        ]
+      : []),
     {
       label: t("files.rename"),
       icon: PencilLine,

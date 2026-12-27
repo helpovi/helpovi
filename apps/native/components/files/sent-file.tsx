@@ -17,6 +17,7 @@ import { LightboxDownload } from "@/components/lightbox";
 import { givenFile } from "@/lib/temporary-files";
 
 import { FILE_CARD, FileCardContent } from "./file-card";
+import { useSentSlides } from "./sent-slides";
 import { type FileBytes, saveBlob } from "./shared";
 import { FileContent, type FileSource, useOnPhone } from "./viewers";
 
@@ -96,6 +97,7 @@ function SentDocument({ file }: { file: SentFile }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const save = useSave(file);
+  const slides = useSentSlides();
   const share = (
     <Button
       testID="share"
@@ -114,7 +116,13 @@ function SentDocument({ file }: { file: SentFile }) {
       </Pressable>
       <Sheet open={open} onClose={() => setOpen(false)} title={file.name} footer={share}>
         <View className="px-4 pb-2">
-          <FileContent source={{ ...sourceOf(file), elsewhere: null }} />
+          <FileContent
+            source={{
+              ...sourceOf(file),
+              slides: (signal) => slides(file.name, file.read, signal),
+              elsewhere: null,
+            }}
+          />
         </View>
       </Sheet>
     </>

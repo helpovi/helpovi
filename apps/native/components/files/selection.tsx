@@ -6,14 +6,15 @@ import { CheckCheck, FolderInput, Share, Trash2, X } from "lucide-react-native";
 import { ActivityIndicator, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useFileArchives } from "./archives";
 import { useDownload } from "./shared";
 
 /** The room the bar takes at the bottom of a page, which the page keeps free under its content. */
 export const SELECTION_ROOM = 120;
 
 /**
- * What can be done to the picked entries at once (move, share the files, delete with one undo), over
- * the foot of the page where a thumb reaches it.
+ * What can be done to the picked entries at once (move, share, several as one zip, delete with one
+ * undo), over the foot of the page where a thumb reaches it.
  */
 export function SelectionBar({
   entries,
@@ -33,8 +34,9 @@ export function SelectionBar({
 }) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const download = useDownload();
-  const files = picked.filter((entry) => !entry.folder).map((entry) => entry.path);
+  const file = useDownload();
+  const { download } = useFileArchives();
+  const single = picked.length === 1 && !picked[0]?.folder ? picked[0] : undefined;
   return (
     <View
       testID="selection-bar"
@@ -69,21 +71,21 @@ export function SelectionBar({
         <Button testID="move-picked" icon={FolderInput} onPress={onMove}>
           {t("files.move")}
         </Button>
-        {files.length ? (
-          download.isPending ? (
-            <View className="size-control-md items-center justify-center">
-              <ActivityIndicator accessibilityLabel={t("common.loading")} />
-            </View>
-          ) : (
-            <IconButton
-              testID="share-picked"
-              variant="filled"
-              icon={Share}
-              label={t("phone.files.share")}
-              onPress={() => download.mutate(...files)}
-            />
-          )
-        ) : null}
+        {file.isPending || download.isPending ? (
+          <View className="size-control-md items-center justify-center">
+            <ActivityIndicator accessibilityLabel={t("common.loading")} />
+          </View>
+        ) : (
+          <IconButton
+            testID="share-picked"
+            variant="filled"
+            icon={Share}
+            label={t("phone.files.share")}
+            onPress={() =>
+              single ? file.mutate(single.path) : download.mutate(picked.map(({ path }) => path))
+            }
+          />
+        )}
         <Button
           testID="delete-picked"
           variant="quietDanger"

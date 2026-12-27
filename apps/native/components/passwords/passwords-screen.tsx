@@ -16,6 +16,7 @@ import { back, go } from "@/lib/go";
 import { AddPasswordForm } from "./add-form";
 import { BotKeys } from "./keys";
 import { PasswordList } from "./password-list";
+import { BotSignIns } from "./sign-ins";
 import { PasswordSources } from "./sources";
 
 /** What a Bot signs in and pays with, the keys it holds, and with `add` the form of a new one. */
@@ -115,7 +116,12 @@ export function PasswordsScreen({ botId, add }: { botId: string; add: boolean })
         </Text>
       </View>
       {body()}
-      {add ? null : <BotKeys botId={botId} name={name} />}
+      {add ? null : (
+        <>
+          <BotSignIns botId={botId} name={name} />
+          <BotKeys botId={botId} name={name} />
+        </>
+      )}
     </BotSubpage>
   );
 }

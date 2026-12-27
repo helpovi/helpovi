@@ -1,13 +1,21 @@
 import type { Bot } from "@novogent/api/schemas/bots";
 import type { HandedOver as HandedFiles } from "@novogent/api/schemas/files";
 import { errorCode, fileSize } from "@novogent/core";
-import { useApi, useFileBots, useFileTime, useSayBot } from "@novogent/core/queries";
+import {
+  useApi,
+  useFileBots,
+  useFileTime,
+  useSayBot,
+  useVersionsLine,
+  useVersionSpace,
+} from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { ListGroup } from "@novogent/ui-native/components/list";
 import { Page } from "@novogent/ui-native/components/page";
+import { Select } from "@novogent/ui-native/components/select";
 import { EmptyState, ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
 import { Text } from "@novogent/ui-native/components/text";
-import { IconButton } from "@novogent/ui-native/components/button";
+import { Button, IconButton } from "@novogent/ui-native/components/button";
 import { useQuery } from "@tanstack/react-query";
 import { CircleAlert, Share } from "lucide-react-native";
 import { useState } from "react";
@@ -26,13 +34,18 @@ type HandedFile = HandedFiles["files"][number];
 
 /**
  * A file a Bot handed over in its chat: the file with the Bot's face at its corner, who sent it,
- * when and its size, and the share sheet. One kept in the working folder opens there.
+ * when and its size, how many versions Novogent kept of it, and the share sheet. One in the working
+ * folder opens there; any other opens on its versions.
  */
 export function HandedRow({ file, bot }: { file: HandedFile; bot: Bot | undefined }) {
   const { t, i18n } = useTranslation();
   const sayBot = useSayBot();
   const fileTime = useFileTime();
   const download = useChatFileDownload(file.botId);
+  const versions = useVersionsLine()(file.versions);
+  const openVersions = () => {
+    if (versions) go(`/files/handed/${encodeURIComponent(versions.id)}`);
+  };
   const { folderPath } = file;
   const meta = [
     t("files.handedOver.by", { bot: sayBot(bot?.name, file.botId) }),
@@ -48,9 +61,11 @@ export function HandedRow({ file, bot }: { file: HandedFile; bot: Bot | undefine
         testID={`handed-${file.name}`}
         accessibilityRole="button"
         accessibilityLabel={`${file.name}, ${meta}`}
-        onPress={() =>
-          folderPath ? go(`/files/view?path=${encodeURIComponent(folderPath)}`) : save()
-        }
+        onPress={() => {
+          if (folderPath) go(`/files/view?path=${encodeURIComponent(folderPath)}`);
+          else if (versions) openVersions();
+          else save();
+        }}
         className="min-h-16 flex-1 flex-row items-center gap-3 py-2 ps-3.5 active:bg-fill-2"
       >
         <FileTile name={file.name} folder={false} size="lg" bot={bot} />
@@ -63,6 +78,19 @@ export function HandedRow({ file, bot }: { file: HandedFile; bot: Bot | undefine
           </Text>
         </View>
       </Pressable>
+      {versions ? (
+        <Button
+          testID={`versions-${file.name}`}
+          size="sm"
+          accessibilityLabel={t("files.versions.named", {
+            name: file.name,
+            versions: versions.text,
+          })}
+          onPress={openVersions}
+        >
+          {versions.text}
+        </Button>
+      ) : null}
       <View className="size-control-md me-1.5 items-center justify-center">
         {download.isPending ? (
           <ActivityIndicator accessibilityLabel={t("common.loading")} />
@@ -75,6 +103,25 @@ export function HandedRow({ file, bot }: { file: HandedFile; bot: Bot | undefine
         )}
       </View>
     </View>
+  );
+}
+
+/** How much the versions of handed-over files may take on the server, for an owner. */
+function VersionSpace() {
+  const { t } = useTranslation();
+  const space = useVersionSpace();
+  if (!space) return null;
+  return (
+    <ListGroup footer={space.note}>
+      <Select
+        testID="version-space"
+        label={t("files.versions.space.title")}
+        value={space.value}
+        onChange={space.set}
+        disabled={space.busy}
+        options={space.options}
+      />
+    </ListGroup>
   );
 }
 
@@ -137,6 +184,7 @@ export function HandedOver({ section = false }: { section?: boolean }) {
               {more ? <MoreButton onPress={() => setAll(true)} /> : null}
             </>
           )}
+          <VersionSpace />
         </>
       )}
     </Frame>

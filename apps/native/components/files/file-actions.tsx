@@ -1,13 +1,14 @@
 import { filePageAddress, nameOf } from "@novogent/core";
 import { useTranslation } from "@novogent/i18n";
 import { Button } from "@novogent/ui-native/components/button";
-import { Check, Link2, Share, SquareArrowOutUpRight } from "lucide-react-native";
+import { Check, Link2, PackageOpen, Share, SquareArrowOutUpRight } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 
 import { useCopy } from "@/components/chat/use-copy";
 import { useSession } from "@/lib/session";
 
+import { useFileArchives } from "./archives";
 import { saveFolderFile, useDownload, useOpenElsewhere } from "./shared";
 
 /** A file as the folder listed it. */
@@ -30,6 +31,22 @@ export function DownloadButton({ path, primary }: { path: string; primary?: bool
       onPress={() => download.mutate(path)}
     >
       {t("phone.files.share")}
+    </Button>
+  );
+}
+
+/** Unpacks a zip into a folder beside it, for one that is open. */
+export function UnpackButton({ path }: { path: string }) {
+  const { t } = useTranslation();
+  const { unpack } = useFileArchives();
+  return (
+    <Button
+      testID="unpack"
+      icon={PackageOpen}
+      busy={unpack.isPending}
+      onPress={() => unpack.mutate(path)}
+    >
+      {t("files.archive.unpack")}
     </Button>
   );
 }

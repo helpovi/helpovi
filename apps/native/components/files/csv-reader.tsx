@@ -3,6 +3,8 @@ import { Text } from "@novogent/ui-native/components/text";
 import { useMemo } from "react";
 import { View } from "react-native";
 
+import type { FileMarks } from "@/components/marks/marking";
+
 import { TableGrid } from "./table-grid";
 
 const MARKS = [",", ";", "\t", "|"];
@@ -20,16 +22,19 @@ function markOf(text: string): string {
 
 /**
  * A table file's rows, without its empty lines. A quoted cell may hold the mark, a line break and a
- * doubled quote. The web's parser is a package this app does not carry.
+ * doubled quote. The web's parser is a package this app does not carry. Each row keeps its number in
+ * the file, which a comment names.
  */
-function rowsOf(text: string): string[][] {
+function rowsOf(text: string): { cells: string[]; row: number }[] {
   const mark = markOf(text);
-  const rows: string[][] = [];
+  const rows: { cells: string[]; row: number }[] = [];
+  let count = 0;
   let row: string[] = [];
   // Where the next cell starts, past the mark a file may open with to name its encoding.
   let at = text.startsWith("\uFEFF") ? 1 : 0;
   const end = () => {
-    if (row.length > 1 || row[0]) rows.push(row);
+    if (row.length > 1 || row[0]) rows.push({ cells: row, row: count });
+    count += 1;
     row = [];
   };
   while (at < text.length) {
@@ -67,12 +72,24 @@ function rowsOf(text: string): string[][] {
 }
 
 /** A table file (CSV or TSV) as rows that scroll in a window. */
-export function CsvReader({ text, name }: { text: string; name: string }) {
+export function CsvReader({
+  text,
+  name,
+  marks,
+}: {
+  text: string;
+  name: string;
+  marks: FileMarks | null;
+}) {
   const { t } = useTranslation();
-  const [head = [], ...body] = useMemo(() => rowsOf(text), [text]);
+  const { head, body, rows } = useMemo(() => {
+    const kept = rowsOf(text);
+    const [first = [], ...rest] = kept.map(({ cells }) => cells);
+    return { head: first, body: rest, rows: kept.map(({ row }) => row) };
+  }, [text]);
   return (
     <View className="gap-2">
-      <TableGrid head={head} body={body} label={name} />
+      <TableGrid head={head} body={body} rows={rows} label={name} marks={marks} />
       <Text size="footnote" tone="ink-3" className="px-1">
         {t("files.view.rows", { count: body.length })}
       </Text>

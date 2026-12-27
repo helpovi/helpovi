@@ -1,3 +1,4 @@
+import type { SlidesView } from "@novogent/api/schemas/documents";
 import type { PageFile } from "@novogent/api/schemas/files";
 import {
   codeLanguage,
@@ -5,12 +6,16 @@ import {
   type FileViewer,
   nameOf,
   prettyJson,
+  sameVersion,
   splitFrontMatter,
+  unpacks,
+  UPDATES_IN_PLACE,
   VIEW_LIMIT,
   viewerOf,
+  usePageOrCode,
 } from "@novogent/core";
+import { useOpenVersion, useBroken } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
 import { Segmented } from "@novogent/ui-native/components/segmented";
 import { EmptyState, ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
 import { Text } from "@novogent/ui-native/components/text";
@@ -18,23 +23,31 @@ import type { ReadFile } from "@novogent/ui-native/file-readers";
 import { FlashList } from "@shopify/flash-list";
 import { useQuery } from "@tanstack/react-query";
 import { Image } from "expo-image";
-import { Expand } from "lucide-react-native";
-import { type ReactNode, useCallback, useMemo, useState } from "react";
-import { Platform, Pressable, useWindowDimensions, View } from "react-native";
-import { WebView } from "react-native-webview";
+import { type ReactNode, useContext, useMemo, useState } from "react";
+import { Pressable, View } from "react-native";
 
 import { LiveFrame } from "@/components/chat/live-frame";
 import { CodeBlock, Markdown, MONO } from "@/components/chat/markdown";
 import { Lightbox } from "@/components/lightbox";
-import { openLink } from "@/lib/browser";
+import {
+  type FileMarks,
+  type MarkableFile,
+  MarkingContext,
+  useFileMarks,
+} from "@/components/marks/marking";
+import { usePictureMarks } from "@/components/marks/picture";
+import { PointBar, PointButton } from "@/components/marks/pointing";
+import { MarkedText, MarkedWhole } from "@/components/marks/words";
 import { useSession } from "@/lib/session";
 import { openedFile, removeTemporary, useOpenedRound } from "@/lib/temporary-files";
 
 import { CsvReader } from "./csv-reader";
-import { DownloadButton, type ListedFile, OpenButtons } from "./file-actions";
+import { DocumentView, FullScreen, useStage } from "./document-view";
+import { DownloadButton, type ListedFile, OpenButtons, UnpackButton } from "./file-actions";
 import { AudioReader, VideoReader } from "./players";
-import { ReaderFrame } from "./reader-frame";
 import { type FileBytes, fileUrl, type Save, saveBlob, saveFolderFile } from "./shared";
+import SlidesReader from "./slides-reader";
+import { VersionLine } from "./version-line";
 
 /**
  * Where a reader takes a file from: the working folder through the server's file route, or a door
@@ -45,16 +58,20 @@ export interface FileSource {
   /** Bytes, when known: a larger file than its viewer takes is not read. */
   size: number | null;
   /** Names the file's content in the query cache, read as text, bytes or a blob. */
-  key: (as: "text" | "bytes" | "blob" | "page") => readonly unknown[];
+  key: (as: "text" | "bytes" | "blob" | "page" | "slides") => readonly unknown[];
   read: (signal?: AbortSignal) => Promise<FileBytes>;
   /** Brings the file to the phone's storage without holding it in memory, where the server can. */
   save?: Save;
   /** A web page with its pictures put in and its styles compiled; null draws the page as written. */
   page: ((signal?: AbortSignal) => Promise<PageFile>) | null;
+  /** A file of slides as the server draws them; without it, slides open elsewhere only. */
+  slides?: (signal?: AbortSignal) => Promise<SlidesView>;
   /** The server's address a picture or a player loads itself; null brings the file first. */
   src: string | null;
   /** What it offers when it cannot show here: the share sheet, and other apps to open it in. */
   elsewhere: ReactNode;
+  /** The file as a comment on it names it; none for one a Bot could not find by that name. */
+  mark?: MarkableFile;
 }
 
 /** A working-folder file as a reader's source; `at` (its last change) reads it again once it changed. */
@@ -74,23 +91,43 @@ function useFolderSource(file: ListedFile): FileSource {
     },
     save: saveFolderFile(session, file.path),
     page: (signal) => session.client.files.page({ path: file.path }, { signal }),
+    slides: (signal) => session.client.files.slides({ path: file.path }, { signal }),
     src: `${fileUrl(session, file.path)}&v=${file.at ?? 0}`,
     elsewhere: (
       <>
         <DownloadButton path={file.path} primary />
+        {unpacks({ folder: false, name: nameOf(file.path) }) ? (
+          <UnpackButton path={file.path} />
+        ) : null}
         <OpenButtons file={file} />
       </>
     ),
+    mark: {
+      file: { kind: "folder", path: file.path },
+      name: nameOf(file.path),
+      at: file.at,
+      size: file.size,
+    },
   };
 }
 
 /** What a file offers when it cannot show here: share it, or open it in another app. */
-function ElsewhereNotice({ source, children }: { source: FileSource; children: string }) {
+function ElsewhereNotice({
+  source,
+  marks = null,
+  children,
+}: {
+  source: FileSource;
+  marks?: FileMarks | null;
+  children: string;
+}) {
   return (
-    <EmptyState
-      title={children}
-      action={<View className="flex-row flex-wrap justify-center gap-2">{source.elsewhere}</View>}
-    />
+    <MarkedWhole marks={marks}>
+      <EmptyState
+        title={children}
+        action={<View className="flex-row flex-wrap justify-center gap-2">{source.elsewhere}</View>}
+      />
+    </MarkedWhole>
   );
 }
 
@@ -133,52 +170,57 @@ export function useOnPhone(source: FileSource, enabled = true) {
   });
 }
 
-/** What a viewer shows in, at most three quarters of the screen, so the page scrolls beside it. */
-const useStage = () => useWindowDimensions().height * 0.7;
-
-function FullScreen({ onPress }: { onPress: () => void }) {
-  const { t } = useTranslation();
-  return (
-    <Button testID="full-screen" size="sm" icon={Expand} onPress={onPress}>
-      {t("common.fullScreen")}
-    </Button>
-  );
-}
-
 function ImageView({
   source,
   name,
+  marks,
   onError,
 }: {
   source: { uri: string; headers?: Record<string, string> };
   name: string;
+  marks: FileMarks | null;
   onError: () => void;
 }) {
   const { t } = useTranslation();
   const stage = useStage();
   const [full, setFull] = useState(false);
   const [ratio, setRatio] = useState(4 / 3);
+  const [room, setRoom] = useState(0);
+  // The box has the picture's own shape, so a comment's place is a part of the picture.
+  const width = Math.min(room, stage * ratio);
+  const { button, overlay } = usePictureMarks(marks, name);
   // What came through the session stays in memory; the picture library keeps no copy of it.
   const shared = { source, cachePolicy: "memory", contentFit: "contain" } as const;
   return (
     <>
-      <Pressable
-        testID="image"
-        accessibilityRole="imagebutton"
-        accessibilityLabel={name}
-        accessibilityHint={t("common.fullScreen")}
-        onPress={() => setFull(true)}
-        className="overflow-hidden rounded-xl bg-fill-1 p-2"
-      >
-        <Image
-          {...shared}
-          onLoad={({ source: { width, height } }) => {
-            if (width > 0 && height > 0) setRatio(width / height);
-          }}
-          onError={onError}
-          style={{ width: "100%", aspectRatio: ratio, maxHeight: stage }}
-        />
-      </Pressable>
+      {button ? <View className="items-end">{button}</View> : null}
+      <View className="rounded-xl bg-fill-1 p-2">
+        <View
+          onLayout={({ nativeEvent }) => setRoom(nativeEvent.layout.width)}
+          className="items-center"
+        >
+          <View style={{ width, height: width / ratio }}>
+            <Pressable
+              testID="image"
+              accessibilityRole="imagebutton"
+              accessibilityLabel={name}
+              accessibilityHint={t("common.fullScreen")}
+              onPress={() => setFull(true)}
+              className="flex-1"
+            >
+              <Image
+                {...shared}
+                onLoad={({ source: { width: wide, height } }) => {
+                  if (wide > 0 && height > 0) setRatio(wide / height);
+                }}
+                onError={onError}
+                style={{ flex: 1 }}
+              />
+            </Pressable>
+            {overlay}
+          </View>
+        </View>
+      </View>
       <Lightbox open={full} onClose={() => setFull(false)} title={name}>
         <Image
           {...shared}
@@ -196,7 +238,15 @@ function ImageView({
  * it names put in and its styles compiled, or its code. A page that cannot be read that way is
  * drawn as written.
  */
-function HtmlView({ source, text }: { source: FileSource; text: string }) {
+function HtmlView({
+  source,
+  text,
+  marks,
+}: {
+  source: FileSource;
+  text: string;
+  marks: FileMarks | null;
+}) {
   const { t } = useTranslation();
   const stage = useStage();
   const whole = useQuery({
@@ -211,7 +261,7 @@ function HtmlView({ source, text }: { source: FileSource; text: string }) {
   const drawn = page
     ? { page: page.text, css: page.css, title: source.name, surface: "page" as const }
     : null;
-  const [shown, setShown] = useState<"page" | "code">("page");
+  const { shown, setShown, pointing } = usePageOrCode(marks);
   const [full, setFull] = useState(false);
   return (
     <View className="gap-3">
@@ -227,19 +277,23 @@ function HtmlView({ source, text }: { source: FileSource; text: string }) {
         onChange={setShown}
       />
       {shown === "code" ? (
-        <CodeBlock lang="html" code={text} />
+        <MarkedText marks={marks} text={text}>
+          <CodeBlock lang="html" code={text} />
+        </MarkedText>
       ) : drawn ? (
-        <>
+        <MarkedWhole marks={marks}>
+          <PointBar pointing={pointing} marks={marks} />
           <View style={{ height: stage }} className="overflow-hidden rounded-xl border border-line">
-            <LiveFrame {...drawn} testID="html" style={{ flex: 1 }} />
+            <LiveFrame {...drawn} testID="html" pointing={pointing} style={{ flex: 1 }} />
           </View>
-          <View className="items-end">
+          <View className="flex-row flex-wrap items-center justify-end gap-2">
+            {marks ? <PointButton pointing={pointing} /> : null}
             <FullScreen onPress={() => setFull(true)} />
           </View>
           <Lightbox open={full} onClose={() => setFull(false)} title={source.name} zooms={false}>
             <LiveFrame {...drawn} style={{ flex: 1 }} />
           </Lightbox>
-        </>
+        </MarkedWhole>
       ) : (
         <ListSkeleton rows={6} />
       )}
@@ -321,100 +375,61 @@ function PlainText({ text }: { text: string }) {
   );
 }
 
-function TextReader({ source, viewer }: { source: FileSource; viewer: FileViewer }) {
+function TextReader({
+  source,
+  viewer,
+  marks,
+}: {
+  source: FileSource;
+  viewer: FileViewer;
+  marks: FileMarks | null;
+}) {
   const problem = useReadProblem();
   const text = useText(source);
   if (text.isPending) return <ListSkeleton rows={4} />;
   if (text.isError)
     return <LoadError message={problem(text.error)} onRetry={() => void text.refetch()} />;
-  if (viewer === "csv") return <CsvReader text={text.data} name={source.name} />;
-  if (viewer === "markdown") return <MarkdownFile text={text.data} />;
-  if (viewer === "html") return <HtmlView source={source} text={text.data} />;
-  if ((viewer === "json" || viewer === "code") && text.data.length <= LONG_TEXT)
-    return (
-      <CodeBlock
-        lang={codeLanguage(source.name)}
-        code={viewer === "json" ? prettyJson(text.data) : text.data}
-      />
-    );
-  return <PlainText text={viewer === "json" ? prettyJson(text.data) : text.data} />;
-}
-
-/**
- * A PDF, a workbook or a Word document as the iPhone's own reader draws it, from its copy on the
- * phone: no script runs in it, and a link in it opens as any link does.
- */
-function DocumentFrame({
-  uri,
-  name,
-  onBroken,
-}: {
-  uri: string;
-  name: string;
-  onBroken: () => void;
-}) {
-  const { workspace } = useSession();
+  if (viewer === "csv") return <CsvReader text={text.data} name={source.name} marks={marks} />;
+  if (viewer === "html") return <HtmlView source={source} text={text.data} marks={marks} />;
+  const drawn = viewer === "json" ? prettyJson(text.data) : text.data;
   return (
-    <WebView
-      testID="document"
-      accessibilityLabel={name}
-      source={{ uri }}
-      // The library opens an address outside this list on its own, so the next line decides alone.
-      originWhitelist={["*"]}
-      allowingReadAccessToURL={uri}
-      incognito
-      javaScriptEnabled={false}
-      domStorageEnabled={false}
-      sharedCookiesEnabled={false}
-      onShouldStartLoadWithRequest={({ url }) => {
-        if (url.split("#", 1)[0] === uri) return true;
-        if (/^(https?|mailto|tel):/i.test(url)) void openLink(url, workspace.origin);
-        return false;
-      }}
-      onError={onBroken}
-      style={{ flex: 1, backgroundColor: "transparent" }}
-    />
+    <MarkedText marks={marks} text={drawn} own={drawn === text.data}>
+      {viewer === "markdown" ? (
+        <MarkdownFile text={text.data} />
+      ) : (viewer === "json" || viewer === "code") && text.data.length <= LONG_TEXT ? (
+        <CodeBlock lang={codeLanguage(source.name)} code={drawn} />
+      ) : (
+        <PlainText text={drawn} />
+      )}
+    </MarkedText>
   );
 }
 
-/** A file read as bytes: by the iPhone itself, or by the web's readers where the system has none. */
+/** A PDF, a workbook or a Word document, from its copy on the phone. */
 function BytesReader({
   source,
   kind,
+  marks,
   onBroken,
 }: {
   source: FileSource;
   kind: ReadFile;
+  marks: FileMarks | null;
   onBroken: () => void;
 }) {
-  const stage = useStage();
   const problem = useReadProblem();
   const file = useOnPhone(source);
-  const [full, setFull] = useState(false);
   if (file.isPending) return <ListSkeleton rows={6} />;
-  if (file.isError) return <ElsewhereNotice source={source}>{problem(file.error)}</ElsewhereNotice>;
-  const shared = { uri: file.data, name: source.name, onBroken };
-  const frame =
-    Platform.OS === "ios" ? (
-      <DocumentFrame {...shared} />
-    ) : (
-      <ReaderFrame key={file.data} kind={kind} {...shared} />
+  if (file.isError)
+    return (
+      <ElsewhereNotice source={source} marks={marks}>
+        {problem(file.error)}
+      </ElsewhereNotice>
     );
   return (
-    <View className="gap-2">
-      <View
-        style={{ height: stage }}
-        className="overflow-hidden rounded-xl bg-elevated shadow-card"
-      >
-        {frame}
-      </View>
-      <View className="items-end">
-        <FullScreen onPress={() => setFull(true)} />
-      </View>
-      <Lightbox open={full} onClose={() => setFull(false)} title={source.name} zooms={false}>
-        {frame}
-      </Lightbox>
-    </View>
+    <MarkedWhole marks={marks}>
+      <DocumentView uri={file.data} kind={kind} name={source.name} onBroken={onBroken} />
+    </MarkedWhole>
   );
 }
 
@@ -425,10 +440,12 @@ function BytesReader({
 function MediaReader({
   source,
   viewer,
+  marks,
   onBroken,
 }: {
   source: FileSource;
   viewer: "image" | "svg" | "audio" | "video";
+  marks: FileMarks | null;
   onBroken: () => void;
 }) {
   const session = useSession();
@@ -437,7 +454,11 @@ function MediaReader({
   const file = useOnPhone(source, !streams);
   const { name } = source;
   if (!streams && file.isError)
-    return <ElsewhereNotice source={source}>{problem(file.error)}</ElsewhereNotice>;
+    return (
+      <ElsewhereNotice source={source} marks={marks}>
+        {problem(file.error)}
+      </ElsewhereNotice>
+    );
   const from =
     streams && source.src !== null
       ? { uri: source.src, headers: session.headers() }
@@ -445,31 +466,64 @@ function MediaReader({
         ? { uri: file.data }
         : null;
   if (!from) return <ListSkeleton rows={4} />;
-  if (viewer === "audio") return <AudioReader source={from} name={name} onBroken={onBroken} />;
-  if (viewer === "video") return <VideoReader source={from} name={name} onBroken={onBroken} />;
-  return <ImageView source={from} name={name} onError={onBroken} />;
+  const shared = { source: from, name, marks };
+  if (viewer === "audio") return <AudioReader {...shared} onBroken={onBroken} />;
+  if (viewer === "video") return <VideoReader {...shared} onBroken={onBroken} />;
+  return <ImageView {...shared} onError={onBroken} />;
 }
 
 /** A file shown by its kind, or the ways to open it elsewhere when it cannot be. */
 export function FileContent({ source }: { source: FileSource }) {
   const { t } = useTranslation();
-  const [broken, setBroken] = useState(false);
-  const onBroken = useCallback(() => setBroken(true), []);
+  // Another version may open where this one did not.
+  const [broken, onBroken] = useBroken(JSON.stringify(source.key("blob")));
   const viewer = viewerOf(source.name);
-  // The server draws slides; this app has no reader for them yet.
-  if (viewer === "other" || viewer === "slides")
-    return <ElsewhereNotice source={source}>{t("files.view.noPreview")}</ElsewhereNotice>;
-  if ((source.size ?? 0) > VIEW_LIMIT[viewer])
-    return <ElsewhereNotice source={source}>{t("files.view.tooLarge")}</ElsewhereNotice>;
-  if (broken) return <ElsewhereNotice source={source}>{t("files.view.loadError")}</ElsewhereNotice>;
+  const marks = useFileMarks(source.mark ?? null);
+  const elsewhere = (why: string) => (
+    <ElsewhereNotice source={source} marks={marks}>
+      {why}
+    </ElsewhereNotice>
+  );
+  if (viewer === "other" || (viewer === "slides" && !source.slides))
+    return elsewhere(t("files.view.noPreview"));
+  if ((source.size ?? 0) > VIEW_LIMIT[viewer]) return elsewhere(t("files.view.tooLarge"));
+  if (broken) return elsewhere(t("files.view.loadError"));
+  if (viewer === "slides")
+    return source.slides ? (
+      <SlidesReader source={source} read={source.slides} marks={marks} onBroken={onBroken} />
+    ) : null;
   if (viewer === "image" || viewer === "svg" || viewer === "audio" || viewer === "video")
-    return <MediaReader source={source} viewer={viewer} onBroken={onBroken} />;
+    return <MediaReader source={source} viewer={viewer} marks={marks} onBroken={onBroken} />;
   if (viewer === "pdf" || viewer === "xlsx" || viewer === "docx")
-    return <BytesReader source={source} kind={viewer} onBroken={onBroken} />;
-  return <TextReader source={source} viewer={viewer} />;
+    return <BytesReader source={source} kind={viewer} marks={marks} onBroken={onBroken} />;
+  return <TextReader source={source} viewer={viewer} marks={marks} />;
 }
 
-/** A working-folder file shown by its kind, or the ways to open it elsewhere when it cannot be. */
-export function Reader({ file }: { file: ListedFile }) {
-  return <FileContent source={useFolderSource(file)} />;
+/**
+ * A working-folder file shown by its kind, or the ways to open it elsewhere when it cannot be, with
+ * what became of it since it opened. `turns` grows when a Bot may have changed it.
+ */
+export function Reader({ file, turns }: { file: ListedFile; turns?: number }) {
+  const quotes = useContext(MarkingContext)?.quotes;
+  const marked = (quotes ?? []).flatMap(({ mark }) =>
+    mark?.file.kind === "folder" && mark.file.path === file.path && mark.version.at !== null
+      ? [mark.version]
+      : [],
+  );
+  const version = useOpenVersion({ kind: "folder", path: file.path }, file, {
+    inPlace: UPDATES_IN_PLACE.has(viewerOf(file.path)),
+    heldBy: (shown) => marked.some((each) => sameVersion(each, shown)),
+    ...(turns === undefined ? {} : { turns }),
+  });
+  const { at, size } = version.shown;
+  const source = useFolderSource({ path: file.path, at, size });
+  return (
+    <View className="gap-3">
+      <VersionLine
+        version={version}
+        older={marked.some((each) => !sameVersion(each, version.shown))}
+      />
+      <FileContent source={source} />
+    </View>
+  );
 }

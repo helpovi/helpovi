@@ -7,14 +7,17 @@ import {
   carrierPost,
   createAppHost,
   followAppRecords,
+  type Pointing,
   readCarrier,
+  usePointing,
+  useShownPart,
 } from "@novogent/core";
 import { useOpenedApp } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { LoadError } from "@novogent/ui-native/components/states";
 import { uuid } from "expo";
 import { File as StoredFile } from "expo-file-system";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { View } from "react-native";
 
 import {
@@ -24,6 +27,8 @@ import {
   useFrameTheme,
 } from "@/components/chat/live-frame";
 import { useShare } from "@/components/files/shared";
+import { CornerPins, useFileMarks } from "@/components/marks/marking";
+import { PointBar } from "@/components/marks/pointing";
 import { go, type Path, swap } from "@/lib/go";
 import { useSession } from "@/lib/session";
 import { removeTemporary } from "@/lib/temporary-files";
@@ -31,7 +36,7 @@ import { LocalFile, useUploadClient } from "@/lib/upload";
 
 import { CaptureSheet } from "./capture";
 import { carryFile, receiveFile } from "./carry";
-import { NewerVersion } from "./versions";
+import { ChangedVersion, NewerVersion } from "./versions";
 
 /** One opening of an app: the page that holds its frame, and what that page was made from. */
 interface Opening {
@@ -62,6 +67,8 @@ const needsPress = () =>
  * as the person looking at it. `earlier` draws a version before the newest, which only reads.
  * `onPage` keeps the app's moves between its pages where it is drawn; without it the address follows
  * them. `onLeave` takes the person to another page, for a frame that stands over the pages.
+ * `pointing` lets the person choose a part of the page for a comment, from the button the screen
+ * around it holds.
  */
 export function AppFrame({
   app,
@@ -69,12 +76,14 @@ export function AppFrame({
   earlier = null,
   onPage,
   onLeave = go,
+  pointing: given,
 }: {
   app: AppSummary;
   page: string;
   earlier?: string | null;
   onPage?: (page: string) => void;
   onLeave?: (path: Path) => void;
+  pointing?: Pointing;
 }) {
   const { t, i18n } = useTranslation();
   const locale = i18n.resolvedLanguage ?? i18n.language;
@@ -87,6 +96,23 @@ export function AppFrame({
     earlier,
     person.id,
   );
+  const own = usePointing();
+  const pointing = given ?? own;
+  const version = opened?.version ?? app.version;
+  const marks = useFileMarks(
+    useMemo(
+      () => ({
+        file: { kind: "app" as const, app: app.name, page, version },
+        name: app.title,
+        at: null,
+        size: null,
+      }),
+      [app.name, app.title, page, version],
+    ),
+  );
+  useShownPart(pointing, marks);
+  /** Ends what lets the person point into the page that is open. */
+  const unpoint = useRef<(() => void) | null>(null);
   const frame = useRef<IsolatedFrameHandle>(null);
   const host = useRef<ReturnType<typeof createAppHost> | null>(null);
   /** The files of uploads on their way, by the page's number for each. */
@@ -121,6 +147,8 @@ export function AppFrame({
 
   /** Ends what the last page began, before another starts and as the frame goes. */
   const end = useRef(() => {
+    unpoint.current?.();
+    unpoint.current = null;
     host.current?.close();
     host.current = null;
     sending.current.clear();
@@ -175,6 +203,7 @@ export function AppFrame({
       fonts: () => pageFontFaces(started.fonts),
       followRecords: (onChange) => followAppRecords(client, app.name, onChange),
       typed: (unsaved) => moves.current.typed(unsaved),
+      onPoint: pointing.hear,
       capture: async (kind) => {
         if (!(await pressed(t(`apps.capture.${kind}`)))) throw needsPress();
         return new Promise((resolve) => setTaking({ id: Date.now(), kind, done: resolve }));
@@ -189,6 +218,7 @@ export function AppFrame({
     host.current = made;
     made.setTheme(theme);
     made.receive({ type: "novogent:ready" });
+    unpoint.current = pointing.connect(made.point);
   };
 
   const onMessage = async (text: string) => {
@@ -221,6 +251,8 @@ export function AppFrame({
   return (
     <View testID={`app-frame-${app.name}`} className="min-h-0 flex-1 px-4">
       {newer ? <NewerVersion onOpen={openNewer} /> : null}
+      <ChangedVersion app={app} quiet={newer || earlier !== null} />
+      <PointBar pointing={pointing} marks={marks} />
       {isBroken ? (
         <View className="flex-1 justify-center">
           <LoadError
@@ -232,16 +264,19 @@ export function AppFrame({
           />
         </View>
       ) : drawn ? (
-        <View className="flex-1 overflow-hidden rounded-2xl">
-          <IsolatedFrame
-            key={drawn.key}
-            ref={frame}
-            html={drawn.html}
-            origin={drawn.origin}
-            title={app.title}
-            onMessage={(text) => void onMessage(text)}
-            onError={() => setOpening({ ...drawn, broken: true })}
-          />
+        <View className="flex-1">
+          <View className="flex-1 overflow-hidden rounded-2xl">
+            <IsolatedFrame
+              key={drawn.key}
+              ref={frame}
+              html={drawn.html}
+              origin={drawn.origin}
+              title={app.title}
+              onMessage={(text) => void onMessage(text)}
+              onError={() => setOpening({ ...drawn, broken: true })}
+            />
+          </View>
+          {marks ? <CornerPins marks={marks} list={marks.marks} /> : null}
         </View>
       ) : (
         <View

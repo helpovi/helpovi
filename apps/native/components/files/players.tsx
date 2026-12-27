@@ -7,6 +7,9 @@ import { Pause, Play } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 
+import type { FileMarks } from "@/components/marks/marking";
+import { TimeMarks } from "@/components/marks/time";
+
 /** How far one step of a screen reader moves a recording, in seconds. */
 const STEP = 10;
 
@@ -28,24 +31,29 @@ function useBroken(player: VideoPlayer, onBroken: () => void) {
 export function VideoReader({
   source,
   name,
+  marks = null,
   onBroken,
 }: {
   source: VideoSource;
   name: string;
+  marks?: FileMarks | null;
   onBroken: () => void;
 }) {
   const player = useVideoPlayer(source);
   useBroken(player, onBroken);
   return (
-    <View className="overflow-hidden rounded-xl bg-fill-1">
-      <VideoView
-        testID="video"
-        accessibilityLabel={name}
-        player={player}
-        nativeControls
-        contentFit="contain"
-        style={{ width: "100%", aspectRatio: 16 / 9 }}
-      />
+    <View>
+      <View className="overflow-hidden rounded-xl bg-fill-1">
+        <VideoView
+          testID="video"
+          accessibilityLabel={name}
+          player={player}
+          nativeControls
+          contentFit="contain"
+          style={{ width: "100%", aspectRatio: 16 / 9 }}
+        />
+      </View>
+      {marks ? <TimeMarks player={player} marks={marks} /> : null}
     </View>
   );
 }
@@ -54,10 +62,12 @@ export function VideoReader({
 export function AudioReader({
   source,
   name,
+  marks = null,
   onBroken,
 }: {
   source: VideoSource;
   name: string;
+  marks?: FileMarks | null;
   onBroken: () => void;
 }) {
   const { t } = useTranslation();
@@ -76,7 +86,7 @@ export function AudioReader({
     if (length > 0 && at >= length - 0.25) player.replay();
     player.play();
   };
-  return (
+  const bar = (
     <View testID="audio" className="flex-row items-center gap-3 rounded-xl bg-fill-1 p-3">
       <IconButton
         testID="audio-play"
@@ -114,6 +124,13 @@ export function AudioReader({
           </Text>
         </View>
       </View>
+    </View>
+  );
+  if (!marks) return bar;
+  return (
+    <View>
+      {bar}
+      <TimeMarks player={player} marks={marks} />
     </View>
   );
 }

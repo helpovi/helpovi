@@ -1,10 +1,11 @@
 import type { AppSummary } from "@novogent/api/schemas/apps";
-import { useAppVersions, useRestoreApp } from "@novogent/core/queries";
+import { useAppChange, useAppVersions, useRestoreApp } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Button, IconButton } from "@novogent/ui-native/components/button";
 import { Select } from "@novogent/ui-native/components/select";
 import { Notice } from "@novogent/ui-native/components/states";
-import { History } from "lucide-react-native";
+import { Text } from "@novogent/ui-native/components/text";
+import { History, X } from "lucide-react-native";
 import { View } from "react-native";
 
 import { useBotNames } from "@/components/company/rule-change";
@@ -61,6 +62,39 @@ export function NewerVersion({ onOpen }: { onOpen: () => void }) {
       >
         {t("apps.version.newer")}
       </Notice>
+    </View>
+  );
+}
+
+/** Over an app that was published anew while it was open: that it changed, and one press to undo it. */
+export function ChangedVersion({
+  app,
+  quiet,
+}: {
+  app: AppSummary;
+  /** Another line about versions stands here now. */
+  quiet: boolean;
+}) {
+  const { t } = useTranslation();
+  const change = useAppChange(app);
+  if (!change || quiet) return null;
+  return (
+    <View
+      testID="app-changed"
+      className="mb-3 flex-row flex-wrap items-center gap-x-2 rounded-xl bg-fill-1 py-1 ps-4 pe-1"
+    >
+      <Text
+        size="footnote"
+        tone="ink-2"
+        accessibilityLiveRegion="polite"
+        className="flex-1 basis-40 py-1.5"
+      >
+        {t("apps.version.changed", { app: app.title })}
+      </Text>
+      <Button testID="undo-version" size="sm" busy={change.undoing} onPress={change.undo}>
+        {t("apps.version.undo")}
+      </Button>
+      <IconButton icon={X} label={t("common.close")} onPress={change.close} />
     </View>
   );
 }

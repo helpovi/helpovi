@@ -7,10 +7,13 @@ import { View } from "react-native";
 import { ChoiceList } from "@/components/choice-list";
 import { OwnComputerNotice } from "@/components/company/work-place";
 
+import { OpenBrowserNotice } from "./open-browser";
+
 /**
  * Where the Bot runs its commands: this server, a container or a cloud sandbox Hermes offers, each
  * with whether it is ready or what it still needs. The owner moves the Bot to a ready place; the
- * other Bots keep theirs, and everyone else reads the choice.
+ * other Bots keep theirs, and everyone else reads the choice. An owner also reads there when the
+ * Bot's browser still reaches the server for people who are no owners.
  */
 export function CommandPlaces({ botId, name }: { botId: string; name: string }) {
   const { t } = useTranslation();
@@ -40,6 +43,7 @@ export function CommandPlaces({ botId, name }: { botId: string; name: string }) 
         }))}
         onChange={(place) => change.mutate({ botId, place })}
       />
+      <OpenBrowserNotice botId={botId} name={name} />
       <Text size="footnote" tone="ink-2" className="px-4">
         {ownerOnly ? t("computer.commands.ownerOnly") : t("computer.commands.footer")}
       </Text>

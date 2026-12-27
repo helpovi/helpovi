@@ -1,13 +1,15 @@
 import type { FolderEntry } from "@novogent/api/schemas/files";
-import { errorCode, fileSize, nameOf, parentOf, TEXT_EDITABLE, viewerOf } from "@novogent/core";
+import { fileSize, nameOf, parentOf, TEXT_EDITABLE, viewerOf } from "@novogent/core";
 import {
   EDIT_LIMIT,
+  type SavedText,
   useApi,
   useFileEntry,
   useFileTime,
   useFolderLabel,
   useEditing,
   useTextEdit,
+  useKeptEntry,
 } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Button, IconButton } from "@novogent/ui-native/components/button";
@@ -22,8 +24,14 @@ import { type ReactNode, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { back, backTo, type Path, swap } from "@/lib/go";
+import { useSession } from "@/lib/session";
+import { openedFile, removeTemporary } from "@/lib/temporary-files";
 
 import { FileActions } from "./file-actions";
+import { FileComments } from "./file-comments";
+import { SaveAs } from "./save-as";
+import { saveFolderFile } from "./shared";
+import { VersionNote } from "./version-line";
 import { Reader } from "./viewers";
 
 /**
@@ -36,11 +44,31 @@ function TextEditor({ path, onDone }: { path: string; onDone: () => void }) {
   const { file, text } = edit;
 
   if (file.isPending) return <ListSkeleton rows={4} />;
-  if (file.isError)
+  // Once it was read, what the person typed stays on the page through a look that failed.
+  if (file.isError && !file.data)
     return <LoadError message={t("files.view.loadError")} onRetry={() => void file.refetch()} />;
   if (!file.data.editable) return <EmptyState title={t("files.view.notEditable")} />;
   return (
     <View className="gap-3">
+      {edit.gone ? (
+        <VersionNote kind="gone">{t("files.fresh.gone")}</VersionNote>
+      ) : edit.newer && !edit.changed ? (
+        <VersionNote
+          kind="editing"
+          actions={
+            <>
+              <Button testID="show-newer" size="sm" onPress={edit.reload}>
+                {t("files.fresh.showNewer")}
+              </Button>
+              <Button testID="keep-mine" size="sm" variant="quiet" onPress={edit.keepMine}>
+                {t("files.fresh.keep")}
+              </Button>
+            </>
+          }
+        >
+          {t("files.fresh.editing")}
+        </VersionNote>
+      ) : null}
       <Field
         testID="editor"
         label={t("files.view.editorLabel", { name: nameOf(path) })}
@@ -114,7 +142,10 @@ function FileHistory({ path }: { path: string }) {
   );
 }
 
-/** The file's entry from its folder's listing, or the listing's loading, error and missing states. */
+/**
+ * The file's entry from its folder's listing, or the listing's loading, error and missing states. An
+ * entry that was here once stays when the file goes away, and its reader says so.
+ */
 function WithEntry({
   path,
   children,
@@ -123,8 +154,7 @@ function WithEntry({
   children: (entry: FolderEntry) => ReactNode;
 }) {
   const { t } = useTranslation();
-  const { listing, entry } = useFileEntry(path);
-  const code = listing.isError ? errorCode(listing.error) : null;
+  const { listing, entry, code } = useKeptEntry(path);
   if (listing.isPending) return <ListSkeleton rows={4} />;
   if (code === "FORBIDDEN")
     return (
@@ -133,7 +163,7 @@ function WithEntry({
         action={<Button onPress={() => backTo("/files")}>{t("files.title")}</Button>}
       />
     );
-  if (listing.isError && code !== "NOT_FOUND")
+  if (!entry && listing.isError && code !== "NOT_FOUND")
     return (
       <LoadError
         message={code === "SERVICE_UNAVAILABLE" ? t("files.noFolder") : t("files.view.loadError")}
@@ -151,8 +181,32 @@ function WithEntry({
 }
 
 /** A working-folder file's reader alone, for the sheet over a chat. */
-export function FileReader({ path }: { path: string }) {
-  return <WithEntry path={path}>{(entry) => <Reader key={path} file={entry} />}</WithEntry>;
+export function FileReader({ path, turns }: { path: string; turns?: number }) {
+  return (
+    <WithEntry path={path}>{(entry) => <Reader key={path} file={entry} turns={turns} />}</WithEntry>
+  );
+}
+
+/** A Markdown file as a text to save as Word or PDF, or null for any other file. */
+function useTextToSave({ name, path }: FolderEntry): SavedText | null {
+  const session = useSession();
+  if (viewerOf(name) !== "markdown") return null;
+  return {
+    name: name.replace(/\.[^.]+$/, ""),
+    path,
+    text: async () => {
+      const file = await openedFile(name, saveFolderFile(session, path));
+      try {
+        return await file.text();
+      } finally {
+        removeTemporary(file.uri);
+      }
+    },
+  };
+}
+
+function SaveEntryAs({ entry }: { entry: FolderEntry }) {
+  return <SaveAs source={useTextToSave(entry)} />;
 }
 
 const folderAddress = (folder: string): Path =>
@@ -235,8 +289,11 @@ export function FileView({ path }: { path: string }) {
               <TextEditor path={path} onDone={() => setEditing(false)} />
             ) : (
               <>
-                <Reader key={path} file={entry} />
+                <FileComments key={path} path={path}>
+                  <Reader file={entry} />
+                </FileComments>
                 <FileActions file={entry}>
+                  <SaveEntryAs entry={entry} />
                   {TEXT_EDITABLE.has(viewerOf(name)) && (entry.size ?? 0) <= EDIT_LIMIT ? (
                     <Button testID="edit" icon={PencilLine} onPress={() => setEditing(true)}>
                       {t("files.view.edit")}
