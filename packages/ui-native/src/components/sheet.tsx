@@ -1,6 +1,13 @@
 import { useTranslation } from "@novogent/i18n";
 import { X } from "lucide-react-native";
-import { type ReactNode, useEffect, useEffectEvent, useRef, useState } from "react";
+import {
+  type ComponentRef,
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from "react";
 import { Modal, Platform, Pressable, ScrollView, useWindowDimensions, View } from "react-native";
 import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardAvoidingView } from "react-native-keyboard-controller";
@@ -82,6 +89,10 @@ export function Sheet({
     wasShown.current = shown;
   }, [shown]);
 
+  // A sheet that turns to another page starts at the top of it.
+  const content = useRef<ComponentRef<typeof ScrollView>>(null);
+  useEffect(() => content.current?.scrollTo({ y: 0, animated: false }), [title]);
+
   const scrim = useAnimatedStyle(() => ({ opacity: 1 - away.value }));
   const sheet = useAnimatedStyle(() => ({
     opacity: still ? 1 - away.value : 1,
@@ -142,6 +153,7 @@ export function Sheet({
                 <View className="flex-1">{children}</View>
               ) : (
                 <ScrollView
+                  ref={content}
                   style={{ flexGrow: 0 }}
                   keyboardShouldPersistTaps="handled"
                   contentContainerStyle={{ paddingBottom: footer ? 12 : insets.bottom + 12 }}

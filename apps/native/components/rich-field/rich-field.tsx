@@ -1,5 +1,12 @@
 import { MOST_GROWTH } from "@novogent/ui-native/large-text";
-import { type ComponentRef, type Ref, useImperativeHandle, useRef } from "react";
+import {
+  type ComponentRef,
+  type Ref,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { Text, TextInput } from "react-native";
 import { useCSSVariable } from "uniwind";
 
@@ -70,6 +77,15 @@ export function RichField({
       if (at !== undefined) input.current?.setSelection(at, at);
     },
   }));
+  // React Native measures a text set from outside, a sent message's empty box included, by the one
+  // before it. A height that differs in name only has it measure again.
+  const typed = useRef(value);
+  const [turn, setTurn] = useState(0);
+  useLayoutEffect(() => {
+    if (value === typed.current) return;
+    typed.current = value;
+    setTurn((last) => 1 - last);
+  }, [value]);
   const marks = (tints?.(value) ?? []).toSorted((a, b) => a.start - b.start);
   const parts = marks.flatMap((mark, index) => {
     const from = index === 0 ? 0 : (marks[index - 1]?.end ?? 0);
@@ -89,7 +105,10 @@ export function RichField({
       placeholderTextColor={String(quiet)}
       selectionColor={String(selection)}
       multiline
-      onChangeText={(next) => onChange(next, caretAfter(value, next))}
+      onChangeText={(next) => {
+        typed.current = next;
+        onChange(next, caretAfter(value, next));
+      }}
       onSelectionChange={({ nativeEvent }) => onCaret?.(nativeEvent.selection.start)}
       onContentSizeChange={({ nativeEvent }) =>
         onTall?.(nativeEvent.contentSize.height > LINE * 1.5)
@@ -97,7 +116,7 @@ export function RichField({
       onFocus={onFocus}
       onBlur={onBlur}
       textAlignVertical="top"
-      style={{ maxHeight: LINE * MOST_LINES }}
+      style={{ minHeight: turn, maxHeight: LINE * MOST_LINES }}
       className="font-regular text-body text-ink"
     >
       {parts.map(({ key, text, marked }) => (
