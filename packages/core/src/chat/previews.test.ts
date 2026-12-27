@@ -14,6 +14,9 @@ const reply = (rowId: number, count: number): TimelineEntry => ({
   kind: "turn",
   id: `row-${rowId}`,
   live: false,
+  plan: null,
+  links: [],
+  status: null,
   startedAt: rowId,
   endedAt: rowId,
   groups: [
