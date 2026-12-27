@@ -52,7 +52,9 @@ export class OffAlarmError extends Error {
 /** What the relays said of the notes left for one owner's phones. */
 interface Answered {
   taken: boolean;
-  /** One gave no answer, so what it holds may still go out. */
+  /** One took a note or answered with a failure of its own: the server reaches the internet. */
+  reached: boolean;
+  /** One gave no answer or failed, so what it holds may still go out. */
   silent: boolean;
 }
 
@@ -202,12 +204,19 @@ export class OffAlarm {
     const lastAt = last?.at.getTime() ?? at;
     const wasOff = at - lastAt >= ALARM_AFTER_MS;
     if (wasOff) await this.record("off", lastAt, at);
-    await this.write(at, last?.reachedAt ?? null);
+    // Back from being off, a time cut off counts from here: the network often comes up later.
+    const reachedAt = last?.reachedAt && wasOff ? new Date(at) : (last?.reachedAt ?? null);
+    await this.write(at, reachedAt);
 
-    const { taken, silent, dropped } = await this.leave(owners, at, ALARM_AFTER_MS, signal);
-    if (taken) {
-      const reachedAt = last?.reachedAt?.getTime() ?? at;
-      if (!wasOff && at - reachedAt >= ALARM_AFTER_MS) await this.record("cut", reachedAt, at);
+    const { taken, reached, silent, dropped } = await this.leave(
+      owners,
+      at,
+      ALARM_AFTER_MS,
+      signal,
+    );
+    if (taken || (reached && reachedAt)) {
+      const since = reachedAt?.getTime() ?? at;
+      if (at - since >= ALARM_AFTER_MS) await this.record("cut", since, at);
       await this.write(at, new Date(at));
     } else if (!silent) await this.write(at, null);
     return !silent && dropped;
@@ -235,13 +244,18 @@ export class OffAlarm {
         const taken = statuses.includes(204);
         if (taken) this.armed.add(userId);
         else this.armed.delete(userId);
-        return { taken, silent: statuses.some((status) => status === 0 || status >= 500) };
+        return {
+          taken,
+          reached: taken || statuses.some((status) => status >= 500),
+          silent: statuses.some((status) => status === 0 || status >= 500),
+        };
       }),
     );
     for (const userId of this.armed) if (!owners.includes(userId)) this.armed.delete(userId);
     const others = [...this.left].filter((endpoint) => !wanted.has(endpoint));
     return {
       taken: answers.some((each) => each.taken),
+      reached: answers.some((each) => each.reached),
       silent: answers.some((each) => each.silent),
       dropped: await this.takeBack(others, signal),
     };
