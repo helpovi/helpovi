@@ -50,6 +50,21 @@ test("every way to send keeps a command, a reference and a mark from what is not
   assert.equal(last(), "\uff3bNovogent secret x] hi");
 });
 
+test("a try is a hidden prompt in a session no list of conversations shows", async () => {
+  const { bot, sent } = connected((method) =>
+    method === "session.create"
+      ? { session_id: "live", stored_session_id: "kept" }
+      : { status: "started" },
+  );
+  assert.equal(await bot.tryTurn("Say OK"), "kept");
+  const [opened, asked] = sent;
+  assert.equal(opened?.params.source, "tool");
+  assert.deepEqual(
+    [asked?.params.session_id, asked?.params.text, asked?.params.display_kind],
+    ["live", "Say OK", "hidden"],
+  );
+});
+
 test("the messages Hermes titles a topic from are stored without the writer's name", async () => {
   const author = { id: "person:u1", name: "Ada" };
   const rows: { role: string; text: string }[] = [];

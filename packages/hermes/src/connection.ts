@@ -471,6 +471,30 @@ export class BotConnection {
   }
 
   /**
+   * Sends one prompt of the server's own in a new session and answers with that session. Its
+   * source, `tool`, keeps it out of every list of conversations.
+   */
+  async tryTurn(text: string): Promise<string> {
+    const opened = await this.request(
+      "session.create",
+      {
+        source: "tool",
+        follow_profile_config: true,
+        ...(this.options.cwd ? { cwd: this.options.cwd } : {}),
+      },
+      sessionOpenSchema,
+    );
+    const hidden = { hidden: true };
+    await this.submit(
+      opened.session_id,
+      unsignedWords(text, true),
+      authoredSubmission(undefined),
+      hidden,
+    );
+    return opened.stored_session_id ?? opened.session_id;
+  }
+
+  /**
    * The topic a session belongs to, or null. A Hermes set to open a new session when it shortens a
    * long chat lists that one beside the topic it continues.
    */
