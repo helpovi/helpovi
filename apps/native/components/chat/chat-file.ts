@@ -1,3 +1,4 @@
+import { readFileRef } from "@novogent/api/schemas/file-ref";
 import { type ChatFileDoor, errorCode, openChatFile } from "@novogent/core";
 import { useApi } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
@@ -5,8 +6,29 @@ import { useMutation } from "@tanstack/react-query";
 import { shareAsync } from "expo-sharing";
 
 import { type FileBytes, saveBlob } from "@/components/files/shared";
+import type { MarkableFile } from "@/components/marks/marking";
 import { useSession } from "@/lib/session";
 import { givenFile } from "@/lib/temporary-files";
+
+/** A file a chat named as a comment on it names it: when it was handed over stands for its version. */
+export function chatMark({
+  door,
+  path,
+  name,
+  size,
+}: {
+  door: ChatFileDoor;
+  path: string;
+  name: string;
+  size: number | null;
+}): MarkableFile {
+  return {
+    file: { kind: "chat", door, path },
+    name,
+    at: readFileRef(path)?.at ?? null,
+    size,
+  };
+}
 
 /** Reads a file a chat named through the door it came by. */
 export function useReadChatFile() {

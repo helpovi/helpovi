@@ -1,9 +1,11 @@
 import { DRAFT_MAX_CHARS } from "@novogent/api/schemas/drafts";
-import { syncedDrafts } from "@novogent/core";
+import { NO_DRAFT, syncedDrafts } from "@novogent/core";
 import { useSyncedDraft } from "@novogent/core/queries";
+import { useCallback } from "react";
 import { AppState } from "react-native";
 
 import { type Session, useSession } from "./session";
+import type { LocalFile } from "./upload";
 
 function openDrafts({ client, storage }: Session) {
   const account: Parameters<typeof syncedDrafts>[1] = {
@@ -25,13 +27,41 @@ function openDrafts({ client, storage }: Session) {
 /** One keeper per sign-in, so a draft typed in one chat still saves after the person leaves it. */
 const kept = new WeakMap<Session["client"], ReturnType<typeof openDrafts>>();
 
-/** The unsent message of a chat, topic or group, kept on this phone and in the person's account. */
-export function useDraft(chat: string, brought?: string) {
-  const session = useSession();
+function draftsOf(session: Session) {
   let held = kept.get(session.client);
   if (!held) {
     held = openDrafts(session);
     kept.set(session.client, held);
   }
-  return useSyncedDraft(held.drafts, held.watch, chat, brought);
+  return held;
+}
+
+/** The unsent message of a chat, topic or group, kept on this phone and in the person's account. */
+export function useDraft(chat: string, brought?: string) {
+  const { drafts, watch } = draftsOf(useSession());
+  return useSyncedDraft(drafts, watch, chat, brought);
+}
+
+/** Files on their way to the chat that opens next, by that chat; they live only while the app is open. */
+const filesFor = new Map<string, LocalFile[]>();
+
+/** Moves what stands unsent in one chat to another, newly opened one, with the files of its box. */
+export function useMoveDraft(): (from: string, to: string, files: LocalFile[]) => void {
+  const session = useSession();
+  return useCallback(
+    (from, to, files) => {
+      const { drafts } = draftsOf(session);
+      drafts.write(to, drafts.read(from));
+      drafts.write(from, NO_DRAFT);
+      if (files.length > 0) filesFor.set(to, files);
+    },
+    [session],
+  );
+}
+
+/** The files that came along to `chat`, once. */
+export function movedFiles(chat: string): LocalFile[] {
+  const files = filesFor.get(chat) ?? [];
+  filesFor.delete(chat);
+  return files;
 }

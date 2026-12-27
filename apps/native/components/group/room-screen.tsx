@@ -1,34 +1,79 @@
-import { groupDraftKey, withoutMentions } from "@novogent/core";
-import { useRoom } from "@novogent/core/queries";
+import { readFileRef } from "@novogent/api/schemas/file-ref";
+import { groupView } from "@novogent/api/schemas/group-id";
+import {
+  type FileMark,
+  groupDraftKey,
+  type GroupUpload,
+  outgoingText,
+  roomReplies,
+  takeableInRoom,
+  toNames,
+  withoutMentions,
+} from "@novogent/core";
+import {
+  type MarksSending,
+  useMarkedSend,
+  ReplyNotesContext,
+  useApi,
+  useReplyNotes,
+  useRoom,
+} from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
-import { useCallback, useRef, useState } from "react";
+import { useRouter } from "expo-router";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { KeyboardAvoidingView, useKeyboardState } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { AskAwayLine } from "@/components/chat/ask-away";
+import { AskAwayLine } from "@/components/chat/above-box";
 import { AskCard } from "@/components/chat/ask-card";
+import { LaterStrip } from "@/components/chat/later-strip";
 import { LatestButton } from "@/components/chat/latest-button";
 import { ConnectionLine, ErrorNote } from "@/components/chat/notes";
+import type { PanelFile } from "@/components/chat/panel-file";
+import { PictureLightbox } from "@/components/chat/panel-reader";
 import { useQuotes } from "@/components/chat/quotes";
+import { useReaderMark } from "@/components/chat/speaker";
+import { TakingContext, useTaking } from "@/components/chat/taking";
+import { UploadApi } from "@/components/chat/upload-api";
 import { PausedNotice } from "@/components/company/pause";
+import { MarkingContext, SentMarkContext } from "@/components/marks/marking";
+import { useShowSentMark } from "@/components/marks/sent";
 import { useBotMachines } from "@/components/roster/machines";
 import { useShell } from "@/components/shell/shell-context";
 import { useOnline } from "@/lib/device";
 import { swap } from "@/lib/go";
-import { useUploadClient } from "@/lib/upload";
 import { useDraft } from "@/lib/use-draft";
 
 import { AudienceLine } from "./audience";
+import { NotesPage, type RoomView, RoomViews } from "./notes-page";
 import { RoomComposer, type RoomComposerHandle } from "./room-composer";
 import { RoomHeader } from "./room-header";
 import { RoomSheet } from "./room-sheet";
 import { RoomCantOpen, RoomEmpty, RoomGone, RoomSkeleton } from "./room-states";
 import { RoomThread, type RoomThreadHandle } from "./room-thread";
+import { TurnStrip } from "./turn-strip";
+
+interface RoomScreenProps {
+  groupId: string;
+  view: RoomView;
+  /** The message to open the group at. */
+  at?: string;
+}
 
 /** One group chat: its members' conversation, each member's work as it happens, and the composer. */
-export function RoomScreen({ groupId }: { groupId: string }) {
+export function RoomScreen(props: RoomScreenProps) {
+  return (
+    <UploadApi>
+      <Room {...props} />
+    </UploadApi>
+  );
+}
+
+function Room({ groupId, view: side, at }: RoomScreenProps) {
   const { t } = useTranslation();
+  const { tell } = useApi();
+  const router = useRouter();
   const { groups, wide } = useShell();
   const online = useOnline();
   const insets = useSafeAreaInsets();
@@ -40,16 +85,121 @@ export function RoomScreen({ groupId }: { groupId: string }) {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [atEnd, setAtEnd] = useState(true);
   const [askAway, setAskAway] = useState<string | null>(null);
+  const onSide = (next: RoomView) =>
+    router.setParams({ view: next === "notes" ? next : undefined, at: undefined });
   const onSent = useCallback(() => {
     setText("");
     setQuotes(() => []);
     thread.current?.toEnd();
   }, [setText, setQuotes]);
-  const uploads = useUploadClient();
-  const view = useRoom({ groupId, groups, machines, draft: { text, quotes }, onSent, uploads });
-  const { room, name, audience, members, labelled, entries, working, submit } = view;
+  const written = useRef(text);
+  useEffect(() => {
+    written.current = text;
+  }, [text]);
+  const onBack = useCallback(
+    (words: string, files: GroupUpload[]) => {
+      // Into the draft, which the group keeps when the person has left it, over what came since.
+      const since = written.current.trim();
+      setText(since ? `${words}\n\n${since}` : words);
+      setQuotes((held) => [...quotes, ...held]);
+      composer.current?.addFiles(files);
+    },
+    [quotes, setText, setQuotes],
+  );
+  const self = useReaderMark();
+  const view = useRoom({
+    groupId,
+    me: self.id,
+    groups,
+    machines,
+    draft: { text, quotes },
+    onSent,
+    onBack,
+  });
+  const { room, name, audience, members, labelled, entries, speakers, others, working, submit } =
+    view;
   const focus = useCallback(() => composer.current?.focus(), []);
-  const quoting = useQuotes({ quotes, onQuotes: setQuotes, focus, clean: withoutMentions });
+  // A group shows its Bots' pictures and has no panel for other files, so only pictures are marked.
+  const [picture, setPicture] = useState<PanelFile | null>(null);
+  const showMarked = useCallback(({ file, name: called, version }: FileMark) => {
+    if (file.kind === "chat")
+      setPicture({
+        kind: "chat",
+        door: file.door,
+        path: file.path,
+        name: called,
+        size: version.size,
+      });
+  }, []);
+  const readTakeable = useCallback(
+    () =>
+      takeableInRoom(entries, {
+        groupId,
+        reader: { id: self.id, name: self.name },
+        nameOf: (botId) =>
+          speakers.find(({ id }) => id === botId)?.name ?? t("groups.notes.someone"),
+      }),
+    [entries, groupId, self.id, self.name, speakers, t],
+  );
+  const { taking, bar: takeBar } = useTaking({
+    chat: groupView(groupId),
+    botId: null,
+    read: readTakeable,
+  });
+  const quoting = useQuotes({
+    quotes,
+    onQuotes: setQuotes,
+    focus,
+    clean: withoutMentions,
+    onFile: showMarked,
+  });
+  const turns = useMemo(
+    () => entries.flatMap((entry) => (entry.kind === "section" ? entry.turns : [])),
+    [entries],
+  );
+  const replies = useMemo(() => roomReplies(entries), [entries]);
+  const byReply = useReplyNotes({ groupId }, replies);
+  const replyNotes = useMemo(() => ({ byReply, again: null }), [byReply]);
+  const showSentMark = useShowSentMark(turns, quoting.showSent);
+  const sendMarked = useMarkedSend({
+    chat: groupId,
+    quotes,
+    send: (
+      words: string,
+      files: GroupUpload[],
+      sending: MarksSending,
+      _copied: boolean,
+      sendAt?: number,
+    ) => submit(words, files, sending, sendAt),
+  });
+  const laterWords = useMemo(
+    () => ({
+      shown: (words: string) => toNames(words, members, others),
+      sent: (words: string) => (words ? outgoingText(words, members, others) : ""),
+    }),
+    [members, others],
+  );
+  const [tellingId, setTellingId] = useState<string | null>(null);
+  const tellingNow = useRef(false);
+  // Once its turn is over the message goes to the group again; the draft stays.
+  const telling = view.turns.some((turn) => turn.botId === tellingId && turn.state === "working")
+    ? labelled.find((member) => member.id === tellingId)
+    : undefined;
+  const submitDraft = async (words: string, files: GroupUpload[], sendAt?: number) => {
+    if (!telling || sendAt !== undefined) return sendMarked.submit(words, files, sendAt);
+    if (files.length > 0) {
+      tell({ tone: "error", text: t("groups.turns.tellNoFiles") });
+      return false;
+    }
+    // The words stay in the box until the turn took them, so a second press must not say them twice.
+    if (tellingNow.current) return false;
+    tellingNow.current = true;
+    const went = await view.tellTurn(telling.id, words).finally(() => {
+      tellingNow.current = false;
+    });
+    if (went) setTellingId(null);
+    return went;
+  };
   const { retrySend, withdraw } = room;
   const onRetrySend = useCallback((id: string) => void retrySend(id), [retrySend]);
   const onTakeBack = useCallback(
@@ -86,7 +236,7 @@ export function RoomScreen({ groupId }: { groupId: string }) {
     </View>
   );
 
-  return (
+  const screen = (
     <View testID="group-room" className="flex-1 bg-bg">
       <RoomHeader
         name={name}
@@ -97,14 +247,33 @@ export function RoomScreen({ groupId }: { groupId: string }) {
         showBack={!wide}
         onOpenSheet={() => setSheetOpen(true)}
       />
+      <View className="w-full max-w-2xl self-center px-4 pb-1">
+        <RoomViews value={side} onChange={onSide} />
+      </View>
       <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
         <View className="flex-1">
-          {room.loaded && entries.length > 0 ? (
+          {side === "notes" ? (
+            <ScrollView
+              testID="group-notes-page"
+              keyboardShouldPersistTaps="handled"
+              keyboardDismissMode="interactive"
+              contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, 16) + 24 }}
+            >
+              <View className="w-full max-w-2xl self-center px-4 pt-4">
+                <NotesPage
+                  groupId={groupId}
+                  live={room.status?.settings.notes}
+                  speakers={speakers}
+                />
+              </View>
+            </ScrollView>
+          ) : room.loaded && entries.length > 0 ? (
             <RoomThread
               ref={thread}
               groupId={groupId}
-              entries={entries}
-              members={view.speakers}
+              rows={view.rows}
+              {...(at ? { pointed: at } : {})}
+              members={speakers}
               mentions={members}
               paused={view.paused}
               onContinue={view.onContinue}
@@ -134,8 +303,12 @@ export function RoomScreen({ groupId }: { groupId: string }) {
           )}
         </View>
         {quoting.surface}
+        {/* Kept while the notes are read: it holds the files picked for the message. */}
         <View
-          style={{ paddingBottom: typing ? 8 : Math.max(insets.bottom, 16) }}
+          style={{
+            paddingBottom: typing ? 8 : Math.max(insets.bottom, 16),
+            display: side === "notes" ? "none" : "flex",
+          }}
           className="w-full max-w-2xl gap-2 self-center px-4 pt-2"
         >
           {atEnd ? null : <LatestButton onClick={() => thread.current?.toEnd()} />}
@@ -143,22 +316,42 @@ export function RoomScreen({ groupId }: { groupId: string }) {
           {askAway !== null && entries.length > 0 && room.connected && online ? (
             <AskAwayLine
               name={view.approvals.find(({ ask }) => ask.id === askAway)?.botName ?? name}
-              onPress={() => thread.current?.showAsk()}
+              onShow={() => thread.current?.showAsk()}
             />
           ) : null}
           {audience && audience.people.length > 1 ? (
             <AudienceLine audience={audience} onOpen={() => setSheetOpen(true)} />
           ) : null}
+          {takeBar}
+          <TurnStrip
+            turns={view.turns}
+            members={labelled}
+            onHold={view.onHold}
+            onRelease={view.onRelease}
+            onTell={(botId) => {
+              setTellingId(botId);
+              requestAnimationFrame(focus);
+            }}
+          />
+          <LaterStrip
+            chat={`group/${groupId}`}
+            words={laterWords}
+            {...(audience ? { audience: audience.revision } : {})}
+          />
           <RoomComposer
             ref={composer}
             members={members}
+            people={others}
+            {...(view.onlyTold ? { onlyTold: view.onlyTold } : {})}
+            telling={telling ? { name: telling.name, onCancel: () => setTellingId(null) } : null}
             machines={machines}
             draft={text}
             onDraft={setText}
             quotes={quoting.strip}
             working={working}
             {...(view.sendTo ? { sendTo: view.sendTo } : {})}
-            onSubmit={submit}
+            preparing={sendMarked.preparing}
+            onSubmit={submitDraft}
             onStop={view.onStop}
           />
         </View>
@@ -171,6 +364,14 @@ export function RoomScreen({ groupId }: { groupId: string }) {
         members={labelled}
         audience={audience}
         settings={view.settings}
+        holds={view.holds}
+        onQuiet={(botId, quiet) =>
+          quiet ? view.onHold(botId, "quiet") : view.onRelease(botId, "quiet")
+        }
+        onNotes={() => {
+          setSheetOpen(false);
+          onSide("notes");
+        }}
         onRename={room.rename}
         onBots={room.setBots}
         onSetup={room.setup}
@@ -181,6 +382,22 @@ export function RoomScreen({ groupId }: { groupId: string }) {
           })
         }
       />
+      {picture ? (
+        <PictureLightbox
+          botId={readFileRef(picture.path)?.botId ?? ""}
+          file={picture}
+          onClose={() => setPicture(null)}
+        />
+      ) : null}
     </View>
+  );
+  return (
+    <MarkingContext.Provider value={quoting.marking}>
+      <SentMarkContext.Provider value={showSentMark}>
+        <ReplyNotesContext.Provider value={replyNotes}>
+          <TakingContext.Provider value={taking}>{screen}</TakingContext.Provider>
+        </ReplyNotesContext.Provider>
+      </SentMarkContext.Provider>
+    </MarkingContext.Provider>
   );
 }

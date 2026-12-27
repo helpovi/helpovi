@@ -16,10 +16,12 @@ import { Menu } from "@novogent/ui-native/components/select";
 import { Sheet } from "@novogent/ui-native/components/sheet";
 import { Text } from "@novogent/ui-native/components/text";
 import {
+  CheckCheck,
   Copy,
   Download,
   Ellipsis,
   Info,
+  ListChecks,
   type LucideIcon,
   Monitor,
   Pause,
@@ -34,13 +36,16 @@ import {
   Target,
   X,
 } from "lucide-react-native";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { View } from "react-native";
 
 import { BotFace, type BotFaceProps } from "@/components/bot-face";
+import { useBotRights } from "@/components/bot-page/rights";
 import { ComputerChip } from "@/components/computer/status-chip";
 import { go } from "@/lib/go";
 
+import { GoalTermList } from "./goal-terms";
+import { ReadRepliesSheet, useReadRepliesItems } from "./read-replies-item";
 import { ThinkingSub } from "./thinking-sub";
 import { TopBar } from "./top-bar";
 
@@ -79,6 +84,7 @@ export function ChatHeader({
   askFirst,
   thinking,
   onControl,
+  onGoalTerms,
   onAskFirst,
   onChangeModel,
   onFind,
@@ -106,6 +112,8 @@ export function ChatHeader({
   /** The open chat's thinking level, as the chat's info reports it. */
   thinking: Thinking | undefined;
   onControl: (target: ControlTarget, action: ControlAction) => Promise<void>;
+  /** Opens what ends the goal, to change it. */
+  onGoalTerms: () => void;
   onAskFirst: (on: boolean) => void;
   /** Absent for a person who does not manage the Bot. */
   onChangeModel?: (() => void) | undefined;
@@ -123,15 +131,23 @@ export function ChatHeader({
   const { t } = useTranslation();
   const openTopic = useTopic(botId, topic);
   const topicName = useTopicName();
-  const [open, setOpen] = useState<"menu" | "thinking" | null>(null);
+  const { may } = useBotRights(botId);
+  const [open, setOpen] = useState<"menu" | "thinking" | "replies" | null>(null);
   const close = () => setOpen(null);
+  const readReplies = useReadRepliesItems(botId, may("message"), () => setOpen("replies"));
   const title = openTopic ? topicName(openTopic) : name;
   const line = openTopic ? [name, status].filter(Boolean).join(" · ") : status;
   const chipsAndMenus = (
     <>
       <View className="w-full max-w-2xl flex-row flex-wrap gap-2 self-center px-4">
         <ComputerChip botId={botId} />
-        {goal ? <GoalChip goal={goal} onGoal={(action) => onControl("goal", action)} /> : null}
+        {goal ? (
+          <GoalChip
+            goal={goal}
+            onGoal={(action) => onControl("goal", action)}
+            onTerms={onGoalTerms}
+          />
+        ) : null}
         {loop ? <LoopChip loop={loop} onAction={(action) => onControl("loop", action)} /> : null}
       </View>
       <Menu
@@ -179,9 +195,11 @@ export function ChatHeader({
                   },
                 ]
               : []),
+          ...readReplies,
           { label: t("chat.menu.info"), icon: Info, onPress: onInfo },
         ]}
       />
+      <ReadRepliesSheet botId={botId} open={open === "replies"} onClose={close} />
       {onChangeModel ? (
         <ThinkingSub
           botId={botId}
@@ -242,7 +260,9 @@ function ControlChip({
   icon,
   label,
   lines,
+  more,
   actions,
+  terms,
   failed,
   onAction,
 }: {
@@ -251,7 +271,11 @@ function ControlChip({
   label: string;
   /** What the sheet says: the first line is its title. */
   lines: readonly (string | null)[];
+  /** Under the second line. */
+  more?: ReactNode;
   actions: readonly { action: ControlAction; icon: LucideIcon; label: string }[];
+  /** Opens a sheet of its own to change it, once this one has left. */
+  terms?: { label: string; onOpen: () => void };
   /** What a refused action says. */
   failed: string;
   onAction: (action: ControlAction) => Promise<void>;
@@ -259,6 +283,7 @@ function ControlChip({
   const { tell } = useApi();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const toTerms = useRef(false);
   const run = (action: ControlAction) => {
     setBusy(true);
     setOpen(false);
@@ -266,7 +291,7 @@ function ControlChip({
       .catch(() => tell({ tone: "error", text: failed }))
       .finally(() => setBusy(false));
   };
-  const [title, ...rest] = lines;
+  const [title, first, ...rest] = lines;
   return (
     <>
       <Pressable
@@ -285,9 +310,26 @@ function ControlChip({
       <Sheet
         open={open}
         onClose={() => setOpen(false)}
+        onGone={() => {
+          if (toTerms.current) terms?.onOpen();
+          toTerms.current = false;
+        }}
         title={title ?? label}
         footer={
           <View className="gap-2">
+            {terms ? (
+              <Button
+                testID={`${id}-terms-edit`}
+                size="lg"
+                icon={ListChecks}
+                onPress={() => {
+                  toTerms.current = true;
+                  setOpen(false);
+                }}
+              >
+                {terms.label}
+              </Button>
+            ) : null}
             {actions.map((each) => (
               <Button
                 key={each.action}
@@ -303,13 +345,11 @@ function ControlChip({
         }
       >
         <View className="gap-1.5 px-5 pb-2">
+          {first ? <Text>{first}</Text> : null}
+          {more}
           {rest.map((line, index) =>
             line ? (
-              <Text
-                key={index}
-                size={index === 0 ? "body" : "footnote"}
-                tone={index === 0 ? "ink" : "ink-2"}
-              >
+              <Text key={index} size="footnote" tone="ink-2">
                 {line}
               </Text>
             ) : null,
@@ -371,26 +411,38 @@ function LoopChip({
 function GoalChip({
   goal,
   onGoal,
+  onTerms,
 }: {
   goal: Goal;
   onGoal: (action: ControlAction) => Promise<void>;
+  onTerms: () => void;
 }) {
   const { t } = useTranslation();
   const paused = goal.status === "paused";
+  const done = goal.status === "done";
   return (
     <ControlChip
       id="goal"
-      icon={paused ? Pause : Target}
-      label={`${t(paused ? "chat.goal.paused" : "chat.goal.working")} ${goal.title}`}
+      icon={paused ? Pause : done ? CheckCheck : Target}
+      label={`${t(done ? "chat.goal.done" : paused ? "chat.goal.paused" : "chat.goal.working")} ${goal.title}`}
       lines={[
-        t("chat.goal.workingToward"),
+        t(done ? "chat.goal.done" : "chat.goal.workingToward"),
         goal.title,
+        goal.check
+          ? goal.check.met
+            ? goal.check.reason
+            : t("chat.goal.missing", { reason: goal.check.reason })
+          : null,
         t("chat.goal.turns", { used: goal.turnsUsed, max: goal.maxTurns }),
       ]}
+      more={<GoalTermList goal={goal} />}
+      terms={{ label: t("chat.goal.terms.edit"), onOpen: onTerms }}
       actions={[
-        paused
-          ? { action: "resume", icon: Play, label: t("chat.goal.keepGoing") }
-          : { action: "pause", icon: Pause, label: t("chat.goal.pause") },
+        ...(done
+          ? []
+          : paused
+            ? [{ action: "resume" as const, icon: Play, label: t("chat.goal.keepGoing") }]
+            : [{ action: "pause" as const, icon: Pause, label: t("chat.goal.pause") }]),
         { action: "clear", icon: X, label: t("chat.goal.clear") },
       ]}
       failed={t("chat.goal.failed")}

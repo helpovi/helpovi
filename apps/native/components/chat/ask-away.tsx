@@ -1,9 +1,4 @@
-import { useTranslation } from "@novogent/i18n";
-import { Icon } from "@novogent/ui-native/components/icon";
-import { Pressable } from "@novogent/ui-native/components/pressable";
-import { Text } from "@novogent/ui-native/components/text";
 import type { FlashListRef } from "@shopify/flash-list";
-import { Hand } from "lucide-react-native";
 import {
   createContext,
   type ReactNode,
@@ -22,7 +17,7 @@ const IN_VIEW = 56;
 /** How long a scroll goes on before the cards are measured again. */
 const LOOK_MS = 150;
 /** The room left over a card that is brought into view. */
-const ABOVE_CARD = 16;
+export const ABOVE_CARD = 16;
 
 type Place = (id: string, view: View | null) => void;
 
@@ -45,7 +40,8 @@ export function AskPlace({ id, children }: { id: string; children: ReactNode }) 
   );
 }
 
-const frameOf = (view: View) =>
+/** Where a view stands in the window. */
+export const frameOf = (view: Pick<View, "measureInWindow">) =>
   new Promise<{ top: number; height: number }>((resolve) => {
     view.measureInWindow((_x, top, _width, height) => resolve({ top, height }));
   });
@@ -128,25 +124,4 @@ export function useAskAway<T>({
     lookSoon();
   }, [away, leave, rowOf, list, box, lookSoon]);
   return useMemo(() => ({ place, show, lookSoon }), [place, show, lookSoon]);
-}
-
-/** Over the message box while an open ask is out of view: a press goes to its card. */
-export function AskAwayLine({ name, onPress }: { name: string; onPress: () => void }) {
-  const { t } = useTranslation();
-  return (
-    <Pressable
-      testID="ask-away"
-      onPress={onPress}
-      accessibilityLiveRegion="polite"
-      className="min-h-11 flex-row items-center gap-2.5 rounded-2xl bg-elevated px-3.5 py-2"
-    >
-      <Icon icon={Hand} size={18} />
-      <Text size="footnote" className="min-w-0 flex-1">
-        {t("chat.above.ask.line", { name })}
-      </Text>
-      <Text size="footnote" strong>
-        {t("chat.above.ask.show")}
-      </Text>
-    </Pressable>
-  );
 }

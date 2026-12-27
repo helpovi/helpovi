@@ -16,21 +16,25 @@ import { ExternalLink, Moon } from "lucide-react-native";
 import { memo, type ReactNode, useMemo, useState } from "react";
 import { Pressable as Held, View } from "react-native";
 
+import { ClaimsMark } from "@/components/claims-mark";
 import { ConnectCard } from "@/components/connections/connect-card";
 import { openLink } from "@/lib/browser";
 import { useSession } from "@/lib/session";
 
 import { AnsweredAsk, answeredHere, AskCard, AskReceipt } from "./ask-card";
+import { BackupLine } from "./backup-line";
 import { botBubble } from "./bubbles";
 import { ChangeCard } from "./change-card";
 import { EventLine } from "./event-line";
 import { Markdown } from "./markdown";
+import { MemoryLines } from "./memory-line";
 import { ReplyActions } from "./message";
 import { PlanCard } from "./plan-card";
 import { type Asking, type QuoteSource, SelectWords } from "./quotes";
 import { ReplyFiles } from "./reply-files";
 import { ChangeRestore } from "./restore";
 import { ReplyTo } from "./teammate";
+import { WithoutLines } from "./without-line";
 import { WorkLine } from "./work-line";
 
 type Turn = Extract<TimelineEntry, { kind: "turn" }>;
@@ -38,6 +42,8 @@ type Words = Extract<Turn["groups"][number], { kind: "text" }>;
 
 export interface TurnContext {
   botId: string;
+  /** The topic the turn is in, null in the Bot Chat; absent in a group. */
+  topic?: string | null;
   hue: number;
   botName: string;
   receipts: Record<string, Receipt>;
@@ -50,8 +56,16 @@ export interface TurnContext {
   onQuote?: (text: string, from?: QuoteSource) => void;
   /** Asks about words picked in a reply beside the running work. */
   asking?: Asking;
+  /** Opens Give a task with words picked in a reply; absent where the person gives none. */
+  onTask?: (text: string, rowId: number | null) => void;
+  /** Opens the Bot's model picker; absent where the reader may not change the model. */
+  onModel?: () => void;
   /** More actions under a finished reply (Read aloud), given the reply's id and words. */
   replyActions?: (reply: { id: string; text: string }) => ReactNode;
+  /** Has the Bot look whether what it said was done was; absent where the reader may not write. */
+  onCheck?: (words: string[]) => void;
+  /** The line over the message box says that the Bot's memory is silent. */
+  memorySaid?: boolean;
 }
 
 /** Whether a turn has ended with words, so its reply carries the row of actions under it. */
@@ -62,13 +76,19 @@ export const finishedReply = (turn: Turn): boolean =>
 function ReplyWords({ group, at, ctx }: { group: Words; at: number | null; ctx: TurnContext }) {
   const { t } = useTranslation();
   const [picking, setPicking] = useState(false);
+  // The sheet stays once it was opened, so closing it can finish.
+  const [picked, setPicked] = useState(false);
   const { onQuote } = ctx;
+  const pick = () => {
+    setPicked(true);
+    setPicking(true);
+  };
   return (
     <Held
       testID="reply"
       // The words, links and code inside stay the screen reader's own stops.
       accessible={false}
-      onLongPress={onQuote && !group.streaming ? () => setPicking(true) : undefined}
+      onLongPress={onQuote && !group.streaming ? pick : undefined}
       accessibilityActions={
         onQuote ? [{ name: "longpress", label: t("phone.chat.select") }] : undefined
       }
@@ -77,16 +97,22 @@ function ReplyWords({ group, at, ctx }: { group: Words; at: number | null; ctx: 
       {group.text ? <Markdown text={group.text} at={at} /> : null}
       {group.streaming ? <View className="mt-1.5 size-2 rounded-full bg-accent" /> : null}
       {group.files?.length ? (
-        <ReplyFiles files={group.files} botId={ctx.botId} botName={ctx.botName} />
+        <ReplyFiles
+          files={group.files}
+          botId={ctx.botId}
+          botName={ctx.botName}
+          rowId={group.rowId}
+        />
       ) : null}
-      {onQuote && picking ? (
+      {onQuote && picked ? (
         <SelectWords
           id={group.id}
           text={plainText(parseMarkdown(group.text))}
-          open
+          open={picking}
           onClose={() => setPicking(false)}
           onQuote={onQuote}
           {...(ctx.asking ? { asking: ctx.asking } : {})}
+          {...(ctx.onTask ? { onTask: (text: string) => ctx.onTask?.(text, group.rowId) } : {})}
         />
       ) : null}
     </Held>
@@ -114,6 +140,14 @@ export const TurnView = memo(function TurnView({
   return (
     <View testID="message-bot" accessibilityState={{ busy: turn.live }} className="gap-3">
       {turn.to ? <ReplyTo botId={turn.to} /> : null}
+      {turn.without ? (
+        <WithoutLines
+          parts={turn.without}
+          botId={ctx.botId}
+          botName={ctx.botName}
+          memorySaid={ctx.memorySaid === true}
+        />
+      ) : null}
       {turn.plan && turn.plan.length > 0 ? <PlanCard items={turn.plan} /> : null}
       {turn.groups.map((group) => {
         switch (group.kind) {
@@ -131,6 +165,12 @@ export const TurnView = memo(function TurnView({
             return <ReplyWords key={group.id} group={group} at={turn.endedAt} ctx={ctx} />;
           case "event":
             return <EventLine key={group.id} event={group} botId={ctx.botId} />;
+          case "repeat":
+            return (
+              <Text key={group.id} testID="repeat" size="footnote" tone="ink-2" className="px-1">
+                {t("chat.repeated", { name: ctx.botName, count: group.tries })}
+              </Text>
+            );
           case "connection":
             return (
               <ConnectCard
@@ -151,6 +191,7 @@ export const TurnView = memo(function TurnView({
                   botId={ctx.botId}
                   hue={ctx.hue}
                   botName={ctx.botName}
+                  topic={ctx.topic}
                   onRespond={(answer, given) => ctx.onRespond(group.id, answer, given)}
                   {...(ctx.onStopAsking ? { onStopAsking: ctx.onStopAsking } : {})}
                 />
@@ -211,6 +252,20 @@ export const TurnView = memo(function TurnView({
           ))}
         </View>
       ) : null}
+      {turn.backup && (turn.live ? !status : lastText) ? (
+        <BackupLine
+          backup={turn.backup}
+          live={turn.live}
+          botName={ctx.botName}
+          onModel={ctx.onModel}
+        />
+      ) : null}
+      {turn.live ? null : (
+        <>
+          <ClaimsMark claims={turn.claims} botName={ctx.botName} onCheck={ctx.onCheck} />
+          <MemoryLines replyId={turn.id} botName={ctx.botName} />
+        </>
+      )}
       {!turn.live && lastText?.kind === "text" ? (
         <ReplyActions
           text={replyText}

@@ -7,8 +7,18 @@ import { Icon } from "@novogent/ui-native/components/icon";
 import { Pressable } from "@novogent/ui-native/components/pressable";
 import { Sheet } from "@novogent/ui-native/components/sheet";
 import { Text } from "@novogent/ui-native/components/text";
-import { Activity, AlarmClock, Folder, Info, type LucideIcon, Pin } from "lucide-react-native";
-import { type ReactNode, useRef, useState } from "react";
+import { useFocusEffect } from "expo-router";
+import {
+  Activity,
+  AlarmClock,
+  Folder,
+  Info,
+  Link2,
+  type LucideIcon,
+  MessageSquareText,
+  Pin,
+} from "lucide-react-native";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -16,8 +26,10 @@ import { useBotRights } from "@/components/bot-page/rights";
 import { go, type Path } from "@/lib/go";
 
 import { AppReader } from "./app-reader";
+import { AskedList } from "./asked-list";
 import { BotFiles } from "./bot-files";
 import { ChatInfoList } from "./chat-info";
+import { FindsList, type ShowMessage } from "./finds-list";
 import type { PanelItem } from "./panel-file";
 import { NoteReader } from "./note-reader";
 import { PanelReader } from "./panel-reader";
@@ -29,7 +41,7 @@ import { RunReader } from "./run-reader";
 import { WorkPanel } from "./work-panel";
 
 /** The panel's tabs on a phone, whose topics have their own sheet in `ChatBar`. */
-const TABS = ["info", "work", "routines", "files", "pins"] as const;
+const TABS = ["info", "work", "routines", "files", "pins", "asked", "finds"] as const;
 
 const ICONS: Record<(typeof TABS)[number], LucideIcon> = {
   info: Info,
@@ -37,6 +49,8 @@ const ICONS: Record<(typeof TABS)[number], LucideIcon> = {
   routines: AlarmClock,
   files: Folder,
   pins: Pin,
+  asked: MessageSquareText,
+  finds: Link2,
 };
 
 interface PanelProps {
@@ -54,7 +68,10 @@ interface PanelProps {
   onNewTopic?: (() => void) | undefined;
   pins: ChatPin[];
   pinsFailed: boolean;
-  onShowPin: (rowId: number) => void;
+  /** Goes to a message of the chat: a pin's, or one a list of the panel names. */
+  onShow: ShowMessage;
+  /** Several people write in this chat. */
+  shared: boolean;
   onUnpin: (pin: ChatPin) => void;
   entries: TimelineEntry[];
   /** Reads every message before the loaded ones; null once the chat is read to its start. */
@@ -69,14 +86,15 @@ interface PanelProps {
   preview: PreviewChat;
   /** Grows when a turn ends. */
   version: number;
-  /** What opens over the panel: a picture in the lightbox. */
+  /** What opens over the panel: a picture in the lightbox, or the field of a comment. */
   over: ReactNode;
 }
 
 /**
  * What the web shows beside a chat, as a sheet: the chat's info, what the Bot works on, its routines
- * and their runs, the Bot's own files and the pinned messages, one at a time. A file a chat names or
- * a tab lists, or an app a reply links, opens over the tab and goes back to it.
+ * and their runs, the Bot's own files, the pinned messages, the person's own messages and the chat's
+ * files and links, one at a time. A file a chat names or a tab lists, or an app a reply links, opens
+ * over the tab and goes back to it.
  */
 export function ChatDrawer(props: PanelProps) {
   const { t } = useTranslation();
@@ -90,6 +108,12 @@ export function ChatDrawer(props: PanelProps) {
     next.current = then;
     onClose();
   };
+  // A row that opens a page of its own would leave the panel standing over that page.
+  const closing = useRef(onClose);
+  useEffect(() => {
+    closing.current = onClose;
+  });
+  useFocusEffect(useCallback(() => () => closing.current(), []));
   return (
     <Sheet
       open={tab !== null}
@@ -123,7 +147,8 @@ function PanelTabs({
   onNewTopic,
   pins,
   pinsFailed,
-  onShowPin,
+  onShow,
+  shared,
   onUnpin,
   entries,
   older,
@@ -152,37 +177,56 @@ function PanelTabs({
     onRun(null);
   };
   const toPage = (path: Path) => leave(() => go(path));
+  const toMessage: ShowMessage = (rowId, heading) => leave(() => onShow(rowId, heading));
   const reading = file !== null || run !== null;
+  const row = useRef<ScrollView>(null);
+  const places = useRef(new Map<PanelTab, number>());
+  // The open tab comes into view in a row too narrow for all, with the one before it.
+  useEffect(() => {
+    row.current?.scrollTo({ x: Math.max(0, (places.current.get(tab) ?? 0) - 72), animated: true });
+  }, [tab]);
   return (
     <View className="flex-1 gap-2">
-      <View accessibilityRole="tablist" className="flex-row justify-between gap-1 px-4">
+      <ScrollView
+        ref={row}
+        horizontal
+        accessibilityRole="tablist"
+        showsHorizontalScrollIndicator={false}
+        style={{ flexGrow: 0 }}
+        contentContainerStyle={{ flexGrow: 1, justifyContent: "space-between" }}
+        contentContainerClassName="gap-1 px-4"
+      >
         {shown.map((each) => {
           const open = tab === each;
           return (
-            <Pressable
+            <View
               key={each}
-              testID={`panel-${each}`}
-              accessibilityRole="tab"
-              accessibilityLabel={t(`chat.panel.${each}`)}
-              accessibilityState={{ selected: open }}
-              onPress={() => {
-                back();
-                onTab(each);
-              }}
-              className={`min-h-11 min-w-11 flex-row items-center justify-center gap-2 rounded-full ${
-                open ? "bg-fill-2 px-4" : ""
-              }`}
+              onLayout={({ nativeEvent }) => places.current.set(each, nativeEvent.layout.x)}
             >
-              <Icon icon={ICONS[each]} tone={open ? "ink" : "ink-2"} />
-              {open ? (
-                <Text size="footnote" strong numberOfLines={1} className="shrink">
-                  {t(`chat.panel.${each}`)}
-                </Text>
-              ) : null}
-            </Pressable>
+              <Pressable
+                testID={`panel-${each}`}
+                accessibilityRole="tab"
+                accessibilityLabel={t(`chat.panel.${each}`)}
+                accessibilityState={{ selected: open }}
+                onPress={() => {
+                  back();
+                  onTab(each);
+                }}
+                className={`min-h-11 min-w-11 flex-row items-center justify-center gap-2 rounded-full ${
+                  open ? "bg-fill-2 px-4" : ""
+                }`}
+              >
+                <Icon icon={ICONS[each]} tone={open ? "ink" : "ink-2"} />
+                {open ? (
+                  <Text size="footnote" strong numberOfLines={1}>
+                    {t(`chat.panel.${each}`)}
+                  </Text>
+                ) : null}
+              </Pressable>
+            </View>
           );
         })}
-      </View>
+      </ScrollView>
       {run ? (
         <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 12 }}>
           {"note" in run ? (
@@ -215,6 +259,8 @@ function PanelTabs({
         <PanelReader
           botId={botId}
           file={file}
+          turns={version}
+          entries={entries}
           backLabel={backLabel}
           onBack={back}
           onLeave={toPage}
@@ -253,8 +299,25 @@ function PanelTabs({
             name={name}
             pins={pins}
             failed={pinsFailed}
-            onShow={(rowId) => leave(() => onShowPin(rowId))}
+            onShow={toMessage}
             onUnpin={onUnpin}
+          />
+        ) : tab === "asked" ? (
+          <AskedList
+            botId={botId}
+            topic={topic}
+            shared={shared}
+            version={version}
+            onShow={toMessage}
+          />
+        ) : tab === "finds" ? (
+          <FindsList
+            botId={botId}
+            topic={topic}
+            name={name}
+            version={version}
+            onFile={onFile}
+            onShow={toMessage}
           />
         ) : (
           <WorkPanel

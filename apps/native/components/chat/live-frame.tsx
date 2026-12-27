@@ -5,6 +5,7 @@ import {
   deliverPrompt,
   frameAck,
   frameFonts,
+  framePoint,
   pageDocument,
   pageWidth,
   readFrameMessage,
@@ -12,6 +13,9 @@ import {
   type FrameSend,
   type FrameTheme,
   type PageFontFace,
+  type Pointing,
+  usePointing,
+  useShownPart,
 } from "@novogent/core";
 import { useApi } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
@@ -24,6 +28,7 @@ import {
   type ReactNode,
   type Ref,
   useCallback,
+  useEffect,
   useImperativeHandle,
   useMemo,
   useRef,
@@ -41,6 +46,8 @@ import { WebView } from "react-native-webview";
 import { useCSSVariable, useUniwind } from "uniwind";
 
 import { Lightbox } from "@/components/lightbox";
+import { CornerPins, type MarkableFile, useFileMarks } from "@/components/marks/marking";
+import { PointBar, PointButton } from "@/components/marks/pointing";
 import { openLink } from "@/lib/browser";
 import { useSession } from "@/lib/session";
 
@@ -309,6 +316,7 @@ export function LiveFrame({
   onSend = null,
   onHeight,
   onFindings,
+  pointing = null,
   offline = false,
   hidden,
   scrolls,
@@ -325,6 +333,8 @@ export function LiveFrame({
   onSend?: FrameSend | null;
   onHeight?: (height: number) => void;
   onFindings?: (findings: PageFindings) => void;
+  /** Lets the person point at a part of the page, where the host around the frame offers it. */
+  pointing?: Pointing | null;
   /** The page gets no network: it draws somebody's data and was not written by who reads it. */
   offline?: boolean;
   /** Drawn only to be measured: nothing sees or presses it. */
@@ -341,6 +351,22 @@ export function LiveFrame({
   const [token] = useState(randomToken);
   const lastSend = useRef(0);
   const checks = onFindings !== undefined;
+  const connect = pointing?.connect;
+  const loaded = useRef(false);
+  const unlink = useRef<(() => void) | null>(null);
+  /** Each document the frame loads is pointed at afresh. */
+  const link = useCallback(() => {
+    unlink.current?.();
+    unlink.current =
+      connect?.((command) => frame.current?.post(framePoint(token, command))) ?? null;
+  }, [connect, token]);
+  useEffect(() => {
+    if (loaded.current) link();
+    return () => {
+      unlink.current?.();
+      unlink.current = null;
+    };
+  }, [link]);
   const html = useMemo(
     () =>
       (offline ? OFFLINE : ONLINE) +
@@ -369,6 +395,8 @@ export function LiveFrame({
     if (!message || message.token !== token) return;
     switch (message.type) {
       case "novogent:ready":
+        loaded.current = true;
+        link();
         void pageFontFaces(pageFonts(page)).then((fonts) =>
           frame.current?.post(frameFonts(token, fonts)),
         );
@@ -378,6 +406,10 @@ export function LiveFrame({
         return;
       case "novogent:check":
         onFindings?.(message.findings);
+        return;
+      case "novogent:pointing":
+      case "novogent:pointed":
+        pointing?.hear(message);
         return;
       case "novogent:send":
         void deliver(message.id, message.prompt.trim());
@@ -416,6 +448,8 @@ export function LiveFramePage({
   start,
   onSend,
   drawn = null,
+  mark = null,
+  actions,
 }: {
   /** What the page shows: a preview's file or a view's name. */
   marker: { "data-preview": string } | { "data-view": string };
@@ -428,11 +462,18 @@ export function LiveFramePage({
   onSend: FrameSend | null;
   /** The Bot whose reply this is and the page it drew, so the Bot hears of the page's faults. */
   drawn?: { botId: string; page: DrawnPage } | null;
+  /** The page as a comment on a part of it names it; none for a page nobody points at. */
+  mark?: MarkableFile | null;
+  /** More to do with the page, beside its caption. */
+  actions?: ReactNode;
 }) {
   const { t } = useTranslation();
   const { client } = useApi();
   const [height, setHeight] = useState(start);
   const [full, setFull] = useState(false);
+  const pointing = usePointing();
+  const marks = useFileMarks(mark);
+  useShownPart(pointing, marks);
   // A view's page draws other people's replies, so what it reads there has no way out.
   const offline = "data-view" in marker;
   const shared = { page, css, title, data, onSend, offline, surface: "card" } as const;
@@ -448,19 +489,26 @@ export function LiveFramePage({
       style={{ width: width ?? MAX_WIDTH, maxWidth: "100%" }}
       className="gap-1"
     >
-      <View className="overflow-hidden rounded-3xl">
-        <LiveFrame
-          {...shared}
-          onHeight={(measured) => setHeight(Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, measured)))}
-          onFindings={drawn ? onFindings : undefined}
-          scrolls={height === MAX_HEIGHT}
-          style={{ height }}
-        />
+      <View>
+        <View className="overflow-hidden rounded-3xl">
+          <LiveFrame
+            {...shared}
+            onHeight={(measured) => setHeight(Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, measured)))}
+            onFindings={drawn ? onFindings : undefined}
+            pointing={marks ? pointing : null}
+            scrolls={height === MAX_HEIGHT}
+            style={{ height }}
+          />
+        </View>
+        {marks ? <CornerPins marks={marks} list={marks.marks} /> : null}
       </View>
-      <View className="flex-row items-center justify-between gap-2">
-        <Text size="caption" tone="ink-2" numberOfLines={1} className="flex-1">
+      <PointBar pointing={pointing} marks={marks} />
+      <View className="flex-row flex-wrap items-center justify-end gap-x-2">
+        <Text size="caption" tone="ink-2" numberOfLines={1} className="min-w-20 flex-1">
           {caption}
         </Text>
+        {actions}
+        {marks ? <PointButton pointing={pointing} look="row" /> : null}
         <Button
           testID="live-full"
           variant="quiet"

@@ -1,5 +1,6 @@
 import { RawText as Text } from "@novogent/ui-native/components/text";
-import { mentionRanges, type Mentionable, type RosterRow } from "@novogent/core";
+import type { NamedPerson } from "@novogent/api/schemas/groups";
+import { mentionRanges, type Mentionable, namedMarks, type RosterRow } from "@novogent/core";
 import { useTranslation } from "@novogent/i18n";
 import { hueForBot } from "@novogent/tokens";
 import { createContext, memo, type ReactNode, useContext } from "react";
@@ -21,6 +22,9 @@ const NONE: readonly MentionMember[] = [];
  */
 export const Mentions = createContext<readonly MentionMember[] | null>(null);
 
+/** The people the message below names, each by the word it names them with. */
+export const NamedPeople = createContext<readonly NamedPerson[]>([]);
+
 /** Words that are already a link name no Bot: one press cannot open two things. */
 export function WithoutMentions({ children }: { children: ReactNode }) {
   return <Mentions.Provider value={NONE}>{children}</Mentions.Provider>;
@@ -29,7 +33,7 @@ export function WithoutMentions({ children }: { children: ReactNode }) {
 type Rows = readonly RosterRow[];
 /** One list for every message on a screen, made once for each roster. */
 const lists = new WeakMap<Rows, readonly MentionMember[]>();
-function companyMentions(rows: Rows): readonly MentionMember[] {
+export function companyMentions(rows: Rows): readonly MentionMember[] {
   const known = lists.get(rows);
   if (known) return known;
   const made = rows.map(({ id, bot }): MentionMember => ({
@@ -42,16 +46,26 @@ function companyMentions(rows: Rows): readonly MentionMember[] {
   return made;
 }
 
-/** Words with each Bot they mention ("@Morgan") as its face and its name, opening its chat. */
+/**
+ * Words with each Bot they mention ("@Morgan") as its face and its name, opening its chat, and each
+ * person they name set off from the rest.
+ */
 export const MentionText = memo(function MentionText({ text }: { text: string }) {
-  if (!text.includes("@")) return text;
-  return <Named text={text} />;
+  const people = useContext(NamedPeople);
+  if (!text.includes("@") && people.length === 0) return text;
+  return <Named text={text} people={people} />;
 });
 
-function Named({ text }: { text: string }) {
+function Named({ text, people }: { text: string; people: readonly NamedPerson[] }) {
   const scoped = useContext(Mentions);
   const rows = useContext(ShellContext)?.roster.rows;
-  const ranges = mentionRanges(text, scoped ?? (rows ? companyMentions(rows) : NONE));
+  const bots = mentionRanges(text, scoped ?? (rows ? companyMentions(rows) : NONE), people);
+  const ranges = [
+    ...bots.map((bot) => ({ ...bot, person: false })),
+    ...namedMarks(text, people)
+      .filter(({ start, end }) => !bots.some((bot) => bot.start < end && start < bot.end))
+      .map(({ start, end }) => ({ start, end, member: undefined, person: true })),
+  ].sort((a, b) => a.start - b.start);
   if (ranges.length === 0) return text;
   const out: ReactNode[] = [];
   let at = 0;
@@ -61,7 +75,7 @@ function Named({ text }: { text: string }) {
       range.member ? (
         <BotMention key={range.start} member={range.member} />
       ) : (
-        <Text key={range.start} className="font-strong">
+        <Text key={range.start} className={range.person ? "font-strong underline" : "font-strong"}>
           {text.slice(range.start, range.end)}
         </Text>
       ),

@@ -6,9 +6,33 @@ import { Icon } from "@novogent/ui-native/components/icon";
 import { Pressable } from "@novogent/ui-native/components/pressable";
 import { Text } from "@novogent/ui-native/components/text";
 import { Square, Volume2 } from "lucide-react-native";
+import { useCallback } from "react";
 import { View } from "react-native";
 
 import { useVoicePlatform } from "@/lib/audio";
+
+/** Reads a text out loud in the Bot's voice, and says why when it cannot. */
+export function useReadText(botId: string, name: string) {
+  const { t } = useTranslation();
+  const { tell } = useApi();
+  const platform = useVoicePlatform();
+  return useCallback(
+    ({ id, text }: { id: string; text: string }) => {
+      const sentences = sentencesOf(text, t("voice.linkWord"));
+      if (sentences.length === 0) return;
+      readAloud(platform, botId, id, sentences, (problem) =>
+        tell({
+          tone: "error",
+          text:
+            problem === "notSetUp"
+              ? t("voice.problems.cantSpeak", { name })
+              : t("voice.problems.notSpoken"),
+        }),
+      );
+    },
+    [platform, botId, name, t, tell],
+  );
+}
 
 /**
  * Reads a finished reply or a report out loud in the Bot's voice, sentence by sentence; again stops
@@ -30,8 +54,7 @@ export function ReadAloudButton({
   look?: "icon" | "disc" | "pill" | "main";
 }) {
   const { t } = useTranslation();
-  const { tell } = useApi();
-  const platform = useVoicePlatform();
+  const read = useReadText(botId, name);
   const on = useIsReading(id);
   const words = on
     ? t("voice.stopReading")
@@ -41,20 +64,7 @@ export function ReadAloudButton({
         ? t("voice.readAloud")
         : t("voice.listenTo", { name });
   const icon = on ? Square : Volume2;
-  const press = () => {
-    if (on) return stopReading();
-    const sentences = sentencesOf(text, t("voice.linkWord"));
-    if (sentences.length === 0) return;
-    readAloud(platform, botId, id, sentences, (problem) =>
-      tell({
-        tone: "error",
-        text:
-          problem === "notSetUp"
-            ? t("voice.problems.cantSpeak", { name })
-            : t("voice.problems.notSpoken"),
-      }),
-    );
-  };
+  const press = () => (on ? stopReading() : read({ id, text }));
 
   if (look === "main")
     return (

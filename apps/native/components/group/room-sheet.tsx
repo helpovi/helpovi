@@ -3,23 +3,26 @@ import {
   GROUP_NAME_MAX,
   GROUP_PURPOSE_MAX,
   type GroupSettings,
+  type GroupStatus,
 } from "@novogent/api/schemas/groups";
 import type { Audience } from "@novogent/api/schemas/shared";
 import { type LabelledMember, useGroupSetup } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
-import { Button } from "@novogent/ui-native/components/button";
+import { Button, IconButton } from "@novogent/ui-native/components/button";
 import { Field } from "@novogent/ui-native/components/field";
-import { ListGroup, Row } from "@novogent/ui-native/components/list";
+import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
 import { Select } from "@novogent/ui-native/components/select";
 import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Trash2, Users } from "lucide-react-native";
+import { NotebookText, Pin, PinOff, Trash2, Users, Volume2, VolumeX } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";
 
 import { BotFace } from "@/components/bot-face";
 import { ChoiceList } from "@/components/choice-list";
+import { GroupCost } from "@/components/company/work-cost";
 import { LearnedFacts } from "@/components/memory/learned-facts";
 import { useMemoryService } from "@/components/memory/use-memory-service";
+import { useShell } from "@/components/shell/shell-context";
 import { go } from "@/lib/go";
 import { useSession } from "@/lib/session";
 
@@ -36,6 +39,12 @@ interface RoomProps {
   members: readonly LabelledMember[];
   audience: Audience | null;
   settings: GroupSettings | null;
+  /** The Bots a person holds back now. */
+  holds: NonNullable<GroupStatus["holds"]>;
+  /** Keeps a Bot from its turns until somebody names it, or lets it speak again. */
+  onQuiet: (botId: string, quiet: boolean) => void;
+  /** Opens the group's notes. */
+  onNotes: () => void;
   onRename: (name: string) => Promise<void>;
   onBots: (botIds: string[]) => Promise<void>;
   onSetup: (input: {
@@ -47,8 +56,9 @@ interface RoomProps {
 }
 
 /**
- * The group's own page over its conversation: its name, its Bots and their chats, the people who
- * read it, who answers, what it is for, what it learned, and its end.
+ * The group's own page over its conversation: its notes, its name, its Bots, their chats and whether
+ * they speak, the people who read it, who answers, what it is for, what it cost and learned, and its
+ * end.
  */
 export function RoomSheet({
   open,
@@ -70,6 +80,9 @@ function SheetBody({
   members,
   audience,
   settings,
+  holds,
+  onQuiet,
+  onNotes,
   onRename,
   onBots,
   onSetup,
@@ -77,6 +90,8 @@ function SheetBody({
   onClose,
 }: RoomProps & { onClose: () => void }) {
   const { t } = useTranslation();
+  const { layout } = useShell();
+  const pinned = layout.pinned.includes(groupId);
   const { person } = useSession();
   const setup = useGroupSetup({ name, members, settings, onRename, onSetup });
   const memory = useMemoryService();
@@ -89,6 +104,17 @@ function SheetBody({
       <View className="items-center pt-1">
         <FaceRow size={48} faces={members} />
       </View>
+
+      <ListGroup>
+        <Row
+          testID="group-notes"
+          leading={<Tile icon={NotebookText} />}
+          title={t("groups.view.notes")}
+          subtitle={t("groups.page.hint")}
+          opens
+          onPress={onNotes}
+        />
+      </ListGroup>
 
       <View className="gap-2">
         <Field
@@ -126,29 +152,59 @@ function SheetBody({
         <View className="items-start gap-3">
           <View className="self-stretch">
             <ListGroup title={t("groups.sheet.members")}>
-              {members.map((member) => (
-                <Row
-                  key={member.id}
-                  testID={`open-member-${member.id}`}
-                  leading={<BotFace botId={member.id} hue={member.hue} size={28} />}
-                  title={member.bot?.name ?? member.name}
-                  subtitle={
-                    [member.bot ? member.machine?.label : null, member.machine?.status]
-                      .filter(Boolean)
-                      .join(" · ") || undefined
-                  }
-                  opens
-                  onPress={() => {
-                    onClose();
-                    go(`/bots/${member.id}`);
-                  }}
-                />
-              ))}
+              {members.map((member) => {
+                const quiet = holds.find(
+                  (each) => each.botId === member.id && each.hold === "quiet",
+                );
+                return (
+                  <Row
+                    key={member.id}
+                    testID={`open-member-${member.id}`}
+                    leading={<BotFace botId={member.id} hue={member.hue} size={28} />}
+                    title={member.bot?.name ?? member.name}
+                    subtitle={
+                      [
+                        member.bot ? member.machine?.label : null,
+                        member.machine?.status,
+                        quiet ? t("groups.turns.quietBy", { who: quiet.by }) : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ") || undefined
+                    }
+                    opens
+                    beside={
+                      member.elsewhere ? undefined : (
+                        <IconButton
+                          testID={`quiet-toggle-${member.id}`}
+                          icon={quiet ? VolumeX : Volume2}
+                          label={t(quiet ? "groups.turns.speakAgain" : "groups.turns.quiet", {
+                            name: member.name,
+                          })}
+                          onPress={() => onQuiet(member.id, !quiet)}
+                        />
+                      )
+                    }
+                    onPress={() => {
+                      onClose();
+                      go(`/bots/${member.id}`);
+                    }}
+                  />
+                );
+              })}
             </ListGroup>
           </View>
-          <Button testID="group-change-bots" icon={Users} onPress={() => setChanging(true)}>
-            {t("groups.sheet.changeBots")}
-          </Button>
+          <View className="flex-row flex-wrap gap-2">
+            <Button testID="group-change-bots" icon={Users} onPress={() => setChanging(true)}>
+              {t("groups.sheet.changeBots")}
+            </Button>
+            <Button
+              testID="group-pin"
+              icon={pinned ? PinOff : Pin}
+              onPress={() => layout.setPinned(groupId, !pinned)}
+            >
+              {t(pinned ? "roster.menu.unpin" : "roster.menu.pin")}
+            </Button>
+          </View>
         </View>
       )}
 
@@ -211,6 +267,8 @@ function SheetBody({
           </Button>
         </View>
       </View>
+
+      <GroupCost id={groupId} name={name} />
 
       {memory.data?.on ? (
         <LearnedFacts

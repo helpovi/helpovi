@@ -1,6 +1,6 @@
 import type { Topic } from "@novogent/api/schemas/topics";
 import { topicsWaiting } from "@novogent/core";
-import { usePinOrder, useTopicFilter, useTopicName, useTopics } from "@novogent/core/queries";
+import { useApi, useTopicFilter, useTopicName, useTopics } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Button, IconButton } from "@novogent/ui-native/components/button";
 import { Icon } from "@novogent/ui-native/components/icon";
@@ -29,9 +29,8 @@ import { useShell } from "@/components/shell/shell-context";
 import { TopicFilter } from "./filter";
 import { TopicMenu } from "./topic-menu";
 import { TopicMark } from "./topic-row";
+import { UnreadMark, useMarkedUnread } from "./unread";
 import { useKeeps, useTopicActions } from "./use-topics";
-
-type Asked = { topic: Topic; part: "menu" | "delete" };
 
 /**
  * A chat's topics: the main chat with the Bot's face, then every topic with its last reply as stops
@@ -114,10 +113,11 @@ function Topics({
   const topics = useTopics(botId);
   const archived = useTopics(botId, { archived: true });
   const [showArchived, setShowArchived] = useState(false);
-  const [asked, setAsked] = useState<Asked | null>(null);
+  const [asked, setAsked] = useState<Topic | null>(null);
+  const { tell } = useApi();
   const keeps = useKeeps();
+  const unread = useMarkedUnread(botId);
   const name = useTopicName();
-  const { pins } = usePinOrder(botId);
   const actions = useTopicActions(botId);
   const row = roster.rows.find((each) => each.id === botId);
   const waits = topicsWaiting(roster.rows, botId);
@@ -160,11 +160,8 @@ function Topics({
             time={waits.has(topic.id) ? "waiting" : topic.running ? "running" : topic.at}
             current={topic.id === openId}
             onPress={() => onGo(topic.id)}
-            onMenu={
-              keeps(topic) || (topic.pinned && pins.length > 1)
-                ? () => setAsked({ topic, part: "menu" })
-                : undefined
-            }
+            unread={unread(topic)}
+            onMenu={() => setAsked(topic)}
           />
         ))}
       </View>
@@ -205,9 +202,14 @@ function Topics({
       ) : (
         put.map((topic) => (
           <View key={topic.id} className="min-h-12 flex-row items-center gap-1 ps-11">
-            <Text numberOfLines={1} className="flex-1">
-              {name(topic)}
-            </Text>
+            <View className="flex-1 py-1.5">
+              <Text numberOfLines={1}>{name(topic)}</Text>
+              {topic.quiet ? (
+                <Text size="footnote" tone="ink-2">
+                  {t("topics.quiet")}
+                </Text>
+              ) : null}
+            </View>
             <IconButton
               testID={`restore-${topic.id}`}
               icon={ArchiveRestore}
@@ -222,7 +224,12 @@ function Topics({
               <IconButton
                 icon={Trash2}
                 label={t("topics.delete.named", { name: name(topic) })}
-                onPress={() => setAsked({ topic, part: "delete" })}
+                onPress={() => {
+                  onClose();
+                  void actions.remove(topic).then((failed) => {
+                    if (failed) tell({ tone: "error", text: failed });
+                  });
+                }}
               />
             ) : null}
           </View>
@@ -230,10 +237,9 @@ function Topics({
       )}
       {asked ? (
         <TopicMenu
-          key={asked.topic.id}
+          key={asked.id}
           botId={botId}
-          topic={asked.topic}
-          start={asked.part}
+          topic={asked}
           onClose={() => setAsked(null)}
           onArchive={onClose}
         />
@@ -252,6 +258,7 @@ function Stop({
   line,
   time,
   current,
+  unread = false,
   onPress,
   onMenu,
   testID,
@@ -265,8 +272,10 @@ function Stop({
   line: string | null;
   time: number | "running" | "waiting" | null;
   current: boolean;
+  /** The person marked it as unread. */
+  unread?: boolean;
   onPress: () => void;
-  onMenu?: (() => void) | undefined;
+  onMenu?: () => void;
   testID: string;
 }) {
   const { t } = useTranslation();
@@ -293,7 +302,9 @@ function Stop({
       <Pressable
         testID={testID}
         accessibilityRole="button"
-        accessibilityLabel={[name, shared, line, when].filter(Boolean).join(", ")}
+        accessibilityLabel={[name, unread ? t("roster.markedUnread") : null, shared, line, when]
+          .filter(Boolean)
+          .join(", ")}
         accessibilityState={{ selected: current }}
         accessibilityActions={
           onMenu ? [{ name: "menu", label: t("topics.menuFor", { name }) }] : undefined
@@ -310,6 +321,7 @@ function Stop({
             <Text strong numberOfLines={1} className="shrink">
               {name}
             </Text>
+            {unread && topic ? <UnreadMark topic={topic} /> : null}
             {topic?.pinned && topic.icon ? <Icon icon={Pin} size={12} tone="ink-2" /> : null}
             {topic?.audience ? <Icon icon={Users} size={14} tone="ink-2" /> : null}
           </View>

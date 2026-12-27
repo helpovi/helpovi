@@ -1,16 +1,16 @@
-import { TOPIC_TITLE_MAX } from "@novogent/api/schemas/topic-id";
+import { TOPIC_TITLE_MAX, topicView } from "@novogent/api/schemas/topic-id";
 import type { Topic } from "@novogent/api/schemas/topics";
-import { usePinOrder, useTopicName } from "@novogent/core/queries";
+import { useApi, usePinOrder, useTopicName } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Button } from "@novogent/ui-native/components/button";
 import { Field } from "@novogent/ui-native/components/field";
 import { ListGroup, Row, Tile } from "@novogent/ui-native/components/list";
 import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Text } from "@novogent/ui-native/components/text";
 import {
   Archive,
   ArrowDown,
   ArrowUp,
+  MessageSquareDot,
   Pencil,
   Pin,
   PinOff,
@@ -20,15 +20,17 @@ import {
 import { useState } from "react";
 import { View } from "react-native";
 
+import { useMarkUnread } from "@/components/shell/use-mark-unread";
+
 import { TopicIcons } from "./icon-sheet";
 import { useKeeps, useTopicActions } from "./use-topics";
 
-type Part = "menu" | "name" | "icon" | "delete";
+type Part = "menu" | "name" | "icon";
 
 /**
- * What a topic's menu offers: a pinned one's place among the pinned, which is everyone's own, and
- * for whoever keeps the topic its name, icon, pin, archive with an undo, and delete after one
- * question, since nothing brings a deleted topic back.
+ * What a topic's menu offers: marking it as unread and a pinned one's place among the pinned, which
+ * are everyone's own, and for whoever keeps the topic its name, icon and pin, and archive and
+ * delete, each with an undo.
  */
 export function TopicMenu({
   botId,
@@ -42,10 +44,12 @@ export function TopicMenu({
   /** The part that opens first, for a control that names one thing alone. */
   start?: Part;
   onClose: () => void;
-  /** Called as the topic is archived, for a sheet that would cover the undo. */
+  /** Called as the topic is archived, deleted or left unread, for a sheet that covers what follows. */
   onArchive?: () => void;
 }) {
   const { t } = useTranslation();
+  const { tell } = useApi();
+  const markUnread = useMarkUnread();
   const name = useTopicName()(topic);
   const actions = useTopicActions(botId);
   const keeps = useKeeps()(topic);
@@ -73,6 +77,18 @@ export function TopicMenu({
     if (icon !== (topic.icon?.name ?? null)) void actions.setIcon(topic, icon);
   };
 
+  const unread = (
+    <Row
+      testID="mark-unread"
+      leading={<Tile icon={MessageSquareDot} />}
+      title={t("roster.markUnread")}
+      onPress={() => {
+        onClose();
+        onArchive?.();
+        markUnread(topicView(botId, topic.id));
+      }}
+    />
+  );
   const at = topic.pinned ? pins.indexOf(topic.id) : -1;
   const move = (to: string | undefined) => () => {
     if (to === undefined) return;
@@ -107,13 +123,7 @@ export function TopicMenu({
       onClose={() => {
         if (!busy) onClose();
       }}
-      title={
-        part === "delete"
-          ? t("topics.delete.title", { name })
-          : part === "icon"
-            ? t("topics.iconFor", { name })
-            : name
-      }
+      title={part === "icon" ? t("topics.iconFor", { name }) : name}
       fills={part === "icon"}
       action={
         part === "icon" && topic.icon ? (
@@ -127,21 +137,6 @@ export function TopicMenu({
           <Button variant="primary" size="lg" busy={busy} onPress={rename}>
             {t("sections.save")}
           </Button>
-        ) : part === "delete" ? (
-          <View className="gap-2">
-            <Button
-              testID="topic-delete-confirm"
-              variant="danger"
-              size="lg"
-              busy={busy}
-              onPress={() => void finish(actions.remove(topic))}
-            >
-              {t("topics.delete.confirm")}
-            </Button>
-            <Button size="lg" disabled={busy} onPress={onClose}>
-              {t("topics.delete.cancel")}
-            </Button>
-          </View>
         ) : undefined
       }
     >
@@ -161,19 +156,14 @@ export function TopicMenu({
               autoFocus
               returnKeyType="done"
             />
-          ) : part === "delete" ? (
-            <View className="gap-2 px-1">
-              <Text size="subhead" tone="ink-2">
-                {t(topic.audience ? "topics.delete.bodyShared" : "topics.delete.body")}
-              </Text>
-              {problem ? (
-                <Text size="footnote" tone="danger" accessibilityRole="alert">
-                  {problem}
-                </Text>
-              ) : null}
-            </View>
-          ) : keeps ? (
+          ) : !keeps ? (
             <ListGroup>
+              {unread}
+              {moves}
+            </ListGroup>
+          ) : (
+            <ListGroup>
+              {unread}
               <Row
                 testID="topic-rename"
                 leading={<Tile icon={Pencil} />}
@@ -211,15 +201,15 @@ export function TopicMenu({
                 leading={<Tile icon={Trash2} />}
                 title={t("topics.delete.action")}
                 danger
-                onPress={() => setPart("delete")}
+                onPress={() => {
+                  onClose();
+                  onArchive?.();
+                  void actions.remove(topic).then((failed) => {
+                    if (failed) tell({ tone: "error", text: failed });
+                  });
+                }}
               />
             </ListGroup>
-          ) : moves ? (
-            <ListGroup>{moves}</ListGroup>
-          ) : (
-            <Text size="subhead" tone="ink-2" className="px-1">
-              {t("topics.shared", { count: topic.audience?.people.length ?? 0 })}
-            </Text>
           )}
         </View>
       )}

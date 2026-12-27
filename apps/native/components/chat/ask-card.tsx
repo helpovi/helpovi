@@ -1,24 +1,32 @@
 import type { Ask, AskQuestion } from "@novogent/api/schemas/chat";
 import { writtenOut } from "@novogent/api/schemas/written-out";
 import {
+  answeredCard,
   approvalPreview,
   approvalReason,
   askNeed,
   foldedReason,
   PREVIEW_LINES,
   questionsReady,
+  readableAnswer,
   receiptUndo,
   toggleChoice,
   type Receipt,
+  withFiles,
 } from "@novogent/core";
 import {
   answeredHere,
   answeredQuestion,
   answeredWords,
+  type AnswerPlace,
   askHeading,
   askLabel,
+  askPlace,
   endedWords,
+  type FieldFiles,
   questionTitle,
+  useAnswerDraft,
+  useAnswerFiles,
   useAskAnswer,
   useTakeBack,
   valueAnswer,
@@ -26,6 +34,7 @@ import {
   waitsForManager,
   type RespondToAsk,
   type ValueAsk,
+  type Written,
 } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Button, IconButton } from "@novogent/ui-native/components/button";
@@ -52,8 +61,10 @@ import { AskDone, AskFrame, AskTag, Rise, useBotSection } from "@/components/for
 import { needKind } from "@/components/roster/row";
 import { useKeptState } from "@/lib/kept-state";
 
+import { AnswerWords } from "./answer-words";
 import { AskPlace } from "./ask-away";
 import { MONO } from "./markdown";
+import { UploadApi } from "./upload-api";
 
 export { answeredHere, askHeading, askLabel, useTakeBack };
 
@@ -80,6 +91,8 @@ export function AskCard({
   hue,
   botName,
   meta,
+  topic,
+  reopened,
   onRespond,
   onStopAsking,
 }: {
@@ -89,6 +102,10 @@ export function AskCard({
   botName: string;
   /** Where the Bot sits and when it asked; its roster section when not given. */
   meta?: string;
+  /** The topic it asks in, null in the Bot Chat; an answer begun there is kept on this device. */
+  topic?: string | null | undefined;
+  /** The Bot went on without the answer, which it still takes. */
+  reopened?: boolean;
   onRespond: RespondToAsk;
   /** Offered on an approval when this chat's ask-first state is known and can be switched. */
   onStopAsking?: () => void;
@@ -115,7 +132,13 @@ export function AskCard({
           kind={needKind(askNeed(ask))}
           text={askHeading(ask, botName, t)}
         >
-          <AskBody ask={ask} botName={botName} onRespond={onRespond} onStopAsking={onStopAsking} />
+          <AskBody
+            ask={ask}
+            botName={botName}
+            place={topic === undefined ? undefined : askPlace(ask, botId, topic, reopened)}
+            onRespond={onRespond}
+            onStopAsking={onStopAsking}
+          />
         </AskFrame>
       </AskPlace>
     </Rise>
@@ -130,11 +153,14 @@ export function AskCard({
 export function AskBody({
   ask,
   botName,
+  place,
   onRespond,
   onStopAsking,
 }: {
   ask: Ask;
   botName: string;
+  /** Where an answer begun here is kept until it is sent. */
+  place?: AnswerPlace | undefined;
   onRespond: RespondToAsk;
   onStopAsking?: () => void;
 }) {
@@ -150,7 +176,26 @@ export function AskBody({
       />
     );
   if (ask.kind === "question")
-    return <QuestionBody ask={ask} botName={botName} busy={busy} answer={answer} />;
+    return (
+      <QuestionsForm
+        key={ask.id}
+        questions={ask.questions}
+        botName={botName}
+        busy={busy}
+        place={place}
+        onSend={(values) =>
+          answer(
+            "send",
+            {
+              kind: "question",
+              answers: Object.fromEntries(ask.questions.map((q, i) => [q.id, values[i] ?? ""])),
+            },
+            { kind: "question", answers: values },
+          )
+        }
+        onSkip={() => answer("skip", { kind: "dismiss" }, { kind: "declined" })}
+      />
+    );
   return <ValueBody ask={ask} botName={botName} busy={busy} answer={answer} />;
 }
 
@@ -321,79 +366,121 @@ function ApprovalBody({
   );
 }
 
-/** What the person picked and wrote for each open question, by the ask's id. */
-const keptAnswers = new Map<string, Record<string, string>>();
-const keptOther = new Map<string, Record<string, boolean>>();
-
-function QuestionBody({
-  ask,
-  botName,
-  busy,
-  answer,
-}: {
-  ask: Extract<Ask, { kind: "question" }>;
+interface QuestionsFormProps {
+  questions: AskQuestion[];
   botName: string;
   busy: string | null;
-  answer: Answer;
-}) {
+  /** Where an answer begun here is kept until it is sent. */
+  place: AnswerPlace | undefined;
+  onSend: (values: string[]) => Promise<boolean>;
+  onSkip?: () => Promise<boolean>;
+}
+
+/**
+ * The questions of an ask or of a waiting card with their choices, each also answered in the
+ * person's own words and with files. What is begun stays until it was taken.
+ */
+export function QuestionsForm(props: QuestionsFormProps) {
+  return (
+    <UploadApi>
+      <Questions {...props} />
+    </UploadApi>
+  );
+}
+
+/** Whether every part of an answer is one of the question's choices. */
+const offers = (question: AskQuestion, value: string): boolean => {
+  const picked = question.multiple ? value.split(", ") : [value];
+  return picked.every((each) => question.choices.includes(each));
+};
+
+function Questions({ questions, botName, busy, place, onSend, onSkip }: QuestionsFormProps) {
   const { t } = useTranslation();
-  const [answers, setAnswers] = useKeptState(keptAnswers, ask.id, {});
-  const [other, setOther] = useKeptState(keptOther, ask.id, {});
-  const ready = questionsReady(ask.questions, answers);
-  const several = ask.questions.length > 1;
-  const send = (values: string[]) =>
-    void answer(
-      "send",
-      {
-        kind: "question",
-        answers: Object.fromEntries(ask.questions.map((q, i) => [q.id, values[i] ?? ""])),
-      },
-      { kind: "question", answers: values },
+  const valuesOf = ({ words, files }: Written) =>
+    Object.fromEntries(
+      questions.map(({ id }) => [
+        id,
+        withFiles(
+          (words[id] ?? "").trim(),
+          (files[id] ?? []).map(({ path }) => path),
+        ),
+      ]),
     );
+  const draft = useAnswerDraft(place, (written) => {
+    const values = valuesOf(written);
+    const said = questions.filter(({ id }) => values[id]);
+    return questions.length > 1 ? answeredCard(said, values) : (values[said[0]?.id ?? ""] ?? "");
+  });
+  const given = useAnswerFiles(draft.written, draft.change);
+  const answers = draft.written.words;
+  // A kept answer that is none of the choices was written in the person's own words.
+  const [other, setOther] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(
+      questions
+        .filter(
+          (each) =>
+            (answers[each.id] && !offers(each, answers[each.id] ?? "")) ||
+            draft.written.files[each.id]?.length,
+        )
+        .map(({ id }) => [id, true]),
+    ),
+  );
+  const setAnswer = (id: string, value: string) =>
+    draft.change((written) => ({ ...written, words: { ...written.words, [id]: value } }));
+  const ready = questionsReady(questions, valuesOf(draft.written)) && !given.uploading;
+  const several = questions.length > 1;
+  const send = (values: Record<string, string>) =>
+    void draft.send(() => onSend(questions.map(({ id }) => values[id] ?? "")));
   // A lone question with one answer to pick goes the moment a choice is pressed.
-  const lone = ask.questions.length === 1 ? ask.questions[0] : undefined;
+  const lone = questions.length === 1 ? questions[0] : undefined;
   const oneTap =
     lone !== undefined && !lone.multiple && lone.choices.length > 0 && !(other[lone.id] ?? false);
-  const skip = (
+  const skip = onSkip ? (
     <Button
       testID="ask-skip"
       variant={oneTap ? "quiet" : "secondary"}
       busy={busy === "skip"}
       disabled={busy !== null}
-      onPress={() => void answer("skip", { kind: "dismiss" }, { kind: "declined" })}
+      onPress={() => void draft.send(onSkip)}
     >
       {t("asks.question.skip")}
     </Button>
-  );
+  ) : null;
   return (
     <>
       <View className="gap-4">
-        {ask.questions.map((question, index) => (
+        {questions.map((question, index) => (
           <QuestionField
             key={question.id}
             question={question}
             botName={botName}
             label={
               several
-                ? `${t("asks.question.step", { current: index + 1, total: ask.questions.length })} · ${question.text}`
+                ? `${t("asks.question.step", { current: index + 1, total: questions.length })} · ${question.text}`
                 : null
             }
             value={answers[question.id] ?? ""}
             other={other[question.id] ?? question.choices.length === 0}
             disabled={busy !== null}
+            files={given.of(question.id)}
             onOther={(value) => {
               setOther((all) => ({ ...all, [question.id]: value }));
-              if (value) setAnswers((all) => ({ ...all, [question.id]: "" }));
+              // Files go with a person's own words, so a choice picked instead leaves them out.
+              if (value) setAnswer(question.id, "");
+              else {
+                const own = given.of(question.id);
+                for (const file of [...own.coming, ...own.given]) own.remove(file);
+              }
             }}
             onChange={(value) => {
-              setAnswers((all) => ({ ...all, [question.id]: value }));
-              if (oneTap) send([value]);
+              setAnswer(question.id, value);
+              if (oneTap) send({ [question.id]: value });
             }}
           />
         ))}
       </View>
       {oneTap ? (
-        <View className="mt-2 items-end">{skip}</View>
+        skip && <View className="mt-2 items-end">{skip}</View>
       ) : (
         <Buttons>
           {skip}
@@ -402,7 +489,7 @@ function QuestionBody({
             variant="primary"
             busy={busy === "send"}
             disabled={!ready || busy !== null}
-            onPress={() => send(ask.questions.map((q) => (answers[q.id] ?? "").trim()))}
+            onPress={() => send(valuesOf(draft.written))}
           >
             {t("asks.question.send")}
           </Button>
@@ -420,6 +507,7 @@ function QuestionField({
   other,
   disabled,
   answered = false,
+  files,
   onOther,
   onChange,
 }: {
@@ -431,6 +519,8 @@ function QuestionField({
   disabled: boolean;
   /** Shown on an answered card: the picked choice stays, and nothing more can be written. */
   answered?: boolean;
+  /** The files given with the person's own words; an answered card takes none. */
+  files?: FieldFiles;
   onOther: (value: boolean) => void;
   onChange: (value: string) => void;
 }) {
@@ -504,14 +594,14 @@ function QuestionField({
           )}
         </View>
       ) : null}
-      {other ? (
-        <Field
+      {other && files ? (
+        <AnswerWords
           testID="ask-answer"
           label={t("asks.question.typeAnswer")}
           value={value}
-          onChangeText={onChange}
-          multiline
-          maxLength={10_000}
+          files={files}
+          disabled={disabled}
+          onValue={onChange}
         />
       ) : null}
     </View>
@@ -669,7 +759,7 @@ export function AnsweredAsk({
   // The drawn question card stays open on its answer, with what followed and Undo under it.
   if (ask.kind === "question" && receipt.kind === "question") {
     const rows = answeredQuestion(ask, receipt);
-    const said = receipt.answers.filter(Boolean).join(" · ");
+    const said = receipt.answers.filter(Boolean).map(readableAnswer).join(" · ");
     return (
       <AskFrame
         question

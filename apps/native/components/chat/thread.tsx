@@ -13,7 +13,17 @@ import { Icon } from "@novogent/ui-native/components/icon";
 import { Pressable } from "@novogent/ui-native/components/pressable";
 import { Text } from "@novogent/ui-native/components/text";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
-import { AlarmClock, Brain, FoldVertical, SquareTerminal, Undo2, Users } from "lucide-react-native";
+import {
+  AlarmClock,
+  Brain,
+  FoldVertical,
+  Hourglass,
+  ListTree,
+  Play,
+  SquareTerminal,
+  Undo2,
+  Users,
+} from "lucide-react-native";
 import {
   type ReactElement,
   type ReactNode,
@@ -31,6 +41,8 @@ import { DecisionMadeLine } from "@/components/company/decisions";
 import { useShell } from "@/components/shell/shell-context";
 
 import { HelpersBack } from "./helpers";
+import { MailCameLine } from "./mail-came";
+import { SoughtHeading } from "./markdown";
 import { UserMessage } from "./message";
 import { FailedLine, StoppedLine } from "./notes";
 import { OfferAnswerLine } from "./offer-card";
@@ -41,9 +53,10 @@ import { ScanEndLine } from "./scan-card";
 import { SecretAnswerLine } from "./secret-card";
 import { BotSpeaker, usePeoplePictures, useReaderMark } from "./speaker";
 import { SpokenOnly } from "./spoken";
+import { TakeMark } from "./taking";
 import { BoardEvents, TeammateMessage } from "./teammate";
 import { finishedReply, type TurnContext, TurnView } from "./turn";
-import { AskPlaces, useAskAway } from "./ask-away";
+import { ABOVE_CARD, AskPlaces, frameOf, useAskAway } from "./ask-away";
 import { useFollowEnd } from "./use-follow-end";
 
 type User = Extract<TimelineEntry, { kind: "user" }>;
@@ -107,10 +120,23 @@ function liveRun(entries: TimelineEntry[], at: number): boolean {
   return false;
 }
 
-const WAKES = { helpers: Users, command: SquareTerminal, routine: AlarmClock } as const;
+const WAKES = {
+  helpers: Users,
+  command: SquareTerminal,
+  routine: AlarmClock,
+  wait: Hourglass,
+  plan: ListTree,
+  carry: Play,
+} as const;
 
 /** What woke the Bot between messages: its board, an answer it waited for, a helper, a command. */
-function WakeLine({ entry }: { entry: Extract<TimelineEntry, { kind: "wake" }> }) {
+function WakeLine({
+  entry,
+  ctx,
+}: {
+  entry: Extract<TimelineEntry, { kind: "wake" }>;
+  ctx: TurnContext;
+}) {
   const { t } = useTranslation();
   const by = entry.by?.name;
   switch (entry.origin) {
@@ -130,15 +156,29 @@ function WakeLine({ entry }: { entry: Extract<TimelineEntry, { kind: "wake" }> }
   if (entry.origin === "decision" && entry.decision)
     return <DecisionMadeLine decisionId={entry.decision} />;
   if (entry.origin === "helpers" && entry.helpers?.length)
-    return <HelpersBack helpers={entry.helpers} />;
+    return (
+      <HelpersBack
+        botId={ctx.botId}
+        topic={ctx.topic ?? null}
+        botName={ctx.botName}
+        helpers={entry.helpers}
+      />
+    );
+  if (entry.mail) return <MailCameLine mail={entry.mail} dimmed={false} />;
   const icon = entry.origin in WAKES ? WAKES[entry.origin as keyof typeof WAKES] : Undo2;
   return (
-    <View className="flex-row items-center justify-center gap-2">
+    <View testID={`wake-${entry.origin}`} className="flex-row items-center justify-center gap-2">
       <Icon icon={icon} size={14} tone="ink-2" />
       <Text size="footnote" tone="ink-2" numberOfLines={2} className="shrink">
         {entry.origin === "routine" && entry.routine
           ? t("chat.wake.routineNamed", { name: entry.routine })
-          : t(`chat.wake.${entry.origin}`)}
+          : entry.wait
+            ? t(`chat.waits.end.${entry.wait.outcome}`, { label: entry.wait.label })
+            : entry.plan
+              ? t("chat.wake.planNamed", { ...entry.plan })
+              : entry.carried === "announced"
+                ? t("chat.wake.announced")
+                : t(`chat.wake.${entry.origin}`)}
       </Text>
     </View>
   );
@@ -153,6 +193,10 @@ export interface ThreadHandle {
   reading: () => string | null;
   /** Brings the open ask that is out of view back. */
   showAsk: () => void;
+  /** Goes to one entry. */
+  show: (id: string) => void;
+  /** Whether an entry is higher than the screen, so its start may be out of view. */
+  isTall: (id: string) => boolean;
 }
 
 export interface ThreadProps {
@@ -180,6 +224,8 @@ export interface ThreadProps {
   hit: FindHit | null;
   /** A stored message to bring into view, until `onReached`. */
   target: number | null;
+  /** The heading of that message to bring it into view at. */
+  heading?: string | undefined;
   onReached: () => void;
   onAtEnd: (atEnd: boolean) => void;
   /** The ids of the open asks, and which of them is out of view. */
@@ -212,6 +258,7 @@ export function Thread({
   spoken,
   hit,
   target,
+  heading,
   onReached,
   onAtEnd,
   waiting,
@@ -229,6 +276,8 @@ export function Thread({
   const box = useRef<View>(null);
   const { atEnd, toEnd, stick, leave, scroll, frame } = useFollowEnd(list, box);
   const [marked, setMarked] = useState<string | null>(null);
+  const [part, setPart] = useState<string | null>(null);
+  const moving = useRef<Promise<void>>(Promise.resolve());
 
   // A review of a routine's result is drawn inside the result's card.
   const rows = useMemo(
@@ -274,6 +323,22 @@ export function Thread({
   );
   const latestReply = latest?.id;
 
+  useEffect(() => onAtEnd(atEnd), [atEnd, onAtEnd]);
+
+  const show = useCallback(
+    (id: string) => {
+      const at = rows.findIndex((entry) => entry.id === id);
+      // A review is read inside the result it reviews, the entry before it.
+      const holder = at === -1 ? entries[(places.get(id) ?? 0) - 1] : undefined;
+      const index = holder ? rows.indexOf(holder) : at;
+      if (index === -1) return;
+      leave();
+      moving.current = (async () => {
+        await list.current?.scrollToIndex({ index, animated: false, viewPosition: 0.3 });
+      })();
+    },
+    [rows, entries, places, leave],
+  );
   useImperativeHandle(
     ref,
     () => ({
@@ -285,22 +350,36 @@ export function Thread({
         if (!shown) return null;
         return rows[Math.round((shown.startIndex + shown.endIndex) / 2)]?.id ?? null;
       },
+      show,
+      isTall: (id) => {
+        const at = rows.findIndex((entry) => entry.id === id);
+        const row = at === -1 ? undefined : list.current?.getLayout(at);
+        const seen = list.current?.getWindowSize().height;
+        return row !== undefined && seen !== undefined && row.height > seen;
+      },
     }),
-    [toEnd, stick, showAsk, rows],
+    [toEnd, stick, showAsk, rows, show],
   );
-  useEffect(() => onAtEnd(atEnd), [atEnd, onAtEnd]);
-
-  const show = useCallback(
-    (id: string) => {
-      const at = rows.findIndex((entry) => entry.id === id);
-      // A review is read inside the result it reviews, the entry before it.
-      const holder = at === -1 ? entries[(places.get(id) ?? 0) - 1] : undefined;
-      const index = holder ? rows.indexOf(holder) : at;
-      if (index === -1) return;
-      leave();
-      void list.current?.scrollToIndex({ index, animated: false, viewPosition: 0.3 });
-    },
-    [rows, entries, places, leave],
+  /** Moves on to a heading of the message shown, once the list has reached that message. */
+  const toHeading = useCallback(async (view: Pick<View, "measureInWindow">) => {
+    await moving.current;
+    if (!box.current) return;
+    const [at, frame] = await Promise.all([frameOf(view), frameOf(box.current)]);
+    if (!list.current) return;
+    list.current.scrollToOffset({
+      offset: Math.max(
+        0,
+        list.current.getAbsoluteLastScrollOffset() + at.top - frame.top - ABOVE_CARD,
+      ),
+      animated: false,
+    });
+  }, []);
+  const sought = useMemo(
+    () =>
+      part === null
+        ? null
+        : { words: part, onView: (view: Pick<View, "measureInWindow">) => void toHeading(view) },
+    [part, toHeading],
   );
   // Moves only for a new match, not when a page or a reply arrives while it is shown.
   const shownHit = useRef<FindHit | null>(null);
@@ -318,10 +397,14 @@ export function Thread({
     onReached();
     show(drawn.id);
     setMarked(drawn.id);
-  }, [target, entries, rows, onReached, show]);
+    setPart(heading ?? null);
+  }, [target, heading, entries, rows, onReached, show]);
   useEffect(() => {
     if (marked === null) return;
-    const timer = setTimeout(() => setMarked(null), MARKED_MS);
+    const timer = setTimeout(() => {
+      setMarked(null);
+      setPart(null);
+    }, MARKED_MS);
     return () => clearTimeout(timer);
   }, [marked]);
 
@@ -381,7 +464,7 @@ export function Thread({
       case "teammate":
         return <TeammateMessage entry={entry} dimmed={false} />;
       case "wake":
-        return <WakeLine entry={entry} />;
+        return <WakeLine entry={entry} ctx={ctx} />;
       case "routine": {
         const next = entries[index + 1];
         const review = entry.reviewed && next?.kind === "turn" ? next : undefined;
@@ -432,7 +515,18 @@ export function Thread({
           testID="chat-thread"
           accessibilityLabel={t("chat.messages")}
           data={rows}
-          extraData={[entries, ctx, editableRow, editingAt, pictures, now, spoken, hit, marked]}
+          extraData={[
+            entries,
+            ctx,
+            editableRow,
+            editingAt,
+            pictures,
+            now,
+            spoken,
+            hit,
+            marked,
+            sought,
+          ]}
           keyExtractor={(entry) => entry.id}
           getItemType={(entry) => entry.kind}
           // A message keeps what was opened in it, so a row is never reused for another one.
@@ -453,7 +547,13 @@ export function Thread({
                   found ? "rounded-2xl bg-highlight/25" : ""
                 }`}
               >
-                {draw(item)}
+                <SoughtHeading.Provider value={marked === item.id ? sought : null}>
+                  {item.kind === "user" || item.kind === "turn" ? (
+                    <TakeMark id={item.id}>{draw(item)}</TakeMark>
+                  ) : (
+                    draw(item)
+                  )}
+                </SoughtHeading.Provider>
               </View>
             );
           }}

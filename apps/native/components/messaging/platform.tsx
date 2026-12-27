@@ -17,7 +17,7 @@ import { ListGroup, Row } from "@novogent/ui-native/components/list";
 import { Notice } from "@novogent/ui-native/components/states";
 import { Switch } from "@novogent/ui-native/components/switch";
 import { Text } from "@novogent/ui-native/components/text";
-import { ChevronDown, ChevronUp, ExternalLink, Info } from "lucide-react-native";
+import { ChevronDown, ChevronUp, ExternalLink, Info, TriangleAlert } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";
 
@@ -79,6 +79,16 @@ export function PlatformScreen({
       </View>
       {platform.shared ? (
         <Notice icon={Info}>{t("messaging.shared", { channel: platform.name })}</Notice>
+      ) : null}
+      {platform.dropsAllMail ? (
+        <Notice tone="warning" icon={TriangleAlert}>
+          {t("messaging.platform.dropsAllMail", {
+            name: bot.name,
+            setting:
+              platform.fields.find(({ key }) => key === "EMAIL_AUTHSERV_ID")?.label ??
+              "EMAIL_AUTHSERV_ID",
+          })}
+        </Notice>
       ) : null}
       {live ? <CheckChannel botId={bot.id} channel={platform.id} name={bot.name} /> : null}
       <PlatformRows botId={bot.id} platform={platform} canManage={canManage} />

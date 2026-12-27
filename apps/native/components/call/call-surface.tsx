@@ -4,6 +4,7 @@ import {
   type CallProblem,
   callStatusKey,
   isMicProblem,
+  jobName,
 } from "@novogent/core";
 import { useVoiceStatus } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
@@ -12,7 +13,15 @@ import { Icon, type IconTone } from "@novogent/ui-native/components/icon";
 import { Pressable } from "@novogent/ui-native/components/pressable";
 import { Text } from "@novogent/ui-native/components/text";
 import { SheetToast } from "@novogent/ui-native/components/toast";
-import { ChevronDown, Keyboard, type LucideIcon, Mic, MicOff, PhoneOff } from "lucide-react-native";
+import {
+  ChevronDown,
+  Keyboard,
+  type LucideIcon,
+  Mic,
+  MicOff,
+  PhoneOff,
+  Square,
+} from "lucide-react-native";
 import { type ReactNode, useEffect, useEffectEvent, useRef, useState } from "react";
 import { Linking, Modal, Platform, ScrollView, useWindowDimensions, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -177,7 +186,14 @@ export function CallSurface({
                 {t("call.openChat")}
               </Button>
             ) : null}
+            {state.asking ? (
+              <Button testID="call-here" onPress={call.here}>
+                {t("call.here")}
+              </Button>
+            ) : null}
           </ScrollView>
+
+          <Jobs call={call} />
 
           <View className="min-h-16 items-center justify-end gap-2 px-6 pt-2 pb-4">
             {state.you ? (
@@ -239,6 +255,48 @@ export function CallSurface({
         <SheetToast />
       </GestureHandlerRootView>
     </Modal>
+  );
+}
+
+/** The long requests the Bot works on beside the call, numbered as the person can name them. */
+function Jobs({ call: { jobs, stopJob } }: { call: BotCall }) {
+  const { t } = useTranslation();
+  const [stopping, setStopping] = useState<string | null>(null);
+  if (jobs.length === 0) return null;
+  return (
+    <View className="w-full max-w-lg self-center px-5">
+      <ScrollView
+        testID="call-jobs"
+        accessibilityLabel={t("call.jobs.title")}
+        style={{ maxHeight: 192, flexGrow: 0 }}
+        className="rounded-2xl bg-elevated shadow-card"
+        contentContainerClassName="py-1 ps-4 pe-1"
+      >
+        {jobs.map((job, index) => {
+          const name = jobName(job.goal);
+          return (
+            <View key={job.id} className="min-h-11 flex-row items-center gap-3">
+              <Text size="footnote" tone="ink-2" className="tabular-nums">
+                {String(index + 1)}
+              </Text>
+              <Text size="subhead" numberOfLines={1} className="min-w-0 flex-1">
+                {name}
+              </Text>
+              <IconButton
+                testID={`call-job-stop-${index + 1}`}
+                icon={Square}
+                label={t("call.jobs.stop", { name })}
+                disabled={stopping === job.id}
+                onPress={() => {
+                  setStopping(job.id);
+                  void stopJob(job.id).finally(() => setStopping(null));
+                }}
+              />
+            </View>
+          );
+        })}
+      </ScrollView>
+    </View>
   );
 }
 

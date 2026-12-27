@@ -1,10 +1,12 @@
 import type { ListedRun, Routine } from "@novogent/api/schemas/routines";
-import { readableLine, routineKey } from "@novogent/core";
+import { readableLine, routineKey, waitNeedsPerson } from "@novogent/core";
 import {
   runAt,
   useBotRoutines,
   useRecentRuns,
+  useRoutineWait,
   useRoutineWords,
+  useRunWords,
   waitingOn,
 } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
@@ -116,17 +118,23 @@ export function RoutinesPanel({
 function RoutineRow({ routine, onOpen }: { routine: Routine; onOpen: () => void }) {
   const { t } = useTranslation();
   const words = useRoutineWords();
-  const failing = routine.failing !== null && routine.status === "on";
+  const waits = useRoutineWait();
+  const failing =
+    routine.waits !== undefined
+      ? waitNeedsPerson(routine.waits)
+      : routine.failing !== null && routine.status === "on";
   const next = routine.status === "on" ? words.next(routine) : null;
   const state = routine.running
     ? t("routines.card.running")
-    : routine.status === "paused"
-      ? t("routines.card.paused")
-      : routine.status === "done"
-        ? t("routines.card.done")
-        : next
-          ? t("routines.card.next", { when: next })
-          : null;
+    : routine.waits
+      ? waits.line(routine.waits)
+      : routine.status === "paused"
+        ? t("routines.card.paused")
+        : routine.status === "done"
+          ? t("routines.card.done")
+          : next
+            ? t("routines.card.next", { when: next })
+            : null;
   return (
     <Row
       testID={`panel-routine-${routine.id}`}
@@ -152,18 +160,14 @@ function RunRow({ run, onOpen }: { run: ListedRun; onOpen: (run: PanelRun) => vo
   const at = runAt(run);
   const waiting = waitingOn(run);
   const needs = waiting > 0 ? t("chat.run.needsYou", { count: waiting }) : null;
-  const line =
-    run.outcome === "running"
-      ? t("routines.runs.running")
-      : run.outcome === "failed"
-        ? run.reason
-          ? t("chat.run.reason", { reason: run.reason })
-          : t("routines.runs.failedStatus")
-        : run.outcome === "quiet"
-          ? t("routines.runs.quietLine")
-          : run.output
-            ? readableLine(run.output)
-            : t("chat.run.noResult");
+  const says = useRunWords();
+  const line = [
+    run.outcome === "undelivered" || run.outcome === "cut" ? says.status(run) : null,
+    run.output ? readableLine(run.output) : (says.instead(run) ?? says.status(run)),
+    says.late(run),
+  ]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <Pressable
       testID={`panel-run-${run.id}`}

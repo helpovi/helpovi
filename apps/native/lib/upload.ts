@@ -283,7 +283,7 @@ interface Going {
 /**
  * The files of a message to a Bot, from picking to the staged file the message names. One that did
  * not arrive stays with `failed` set and goes again through `retry`, and `remove` ends one on its
- * way.
+ * way. The phone keeps each until its message goes, since one kept for later goes with the file itself.
  */
 export function useAttachments({ botId, topic = null }: { botId: string; topic?: string | null }) {
   const { t } = useTranslation();
@@ -305,21 +305,14 @@ export function useAttachments({ botId, topic = null }: { botId: string; topic?:
           file.onProgress = (sent) =>
             stands(file, { share: file.size ? sent / file.size : 1, failed: false });
           stands(file, { share: 0, failed: false });
-          client.bots.upload({ botId, topic, file }).then(
-            (upload) => {
-              // A picture's file is its preview, which stays with the sent message.
-              if (upload.kind !== "image") removeTemporary(file.uri);
-              resolve(upload);
-            },
-            () => {
-              if (stop.signal.aborted) return;
-              stands(file, { share: 0, failed: true });
-              tell({
-                tone: "error",
-                text: t("chat.composer.uploadFailed", { name: file.name }),
-              });
-            },
-          );
+          client.bots.upload({ botId, topic, file }).then(resolve, () => {
+            if (stop.signal.aborted) return;
+            stands(file, { share: 0, failed: true });
+            tell({
+              tone: "error",
+              text: t("chat.composer.uploadFailed", { name: file.name }),
+            });
+          });
         };
         start();
       }),

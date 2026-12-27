@@ -164,13 +164,13 @@ function Images({ group, botId, botName }: { group: WorkGroup; botId: string; bo
  * The steps of a run, under its thoughts. `compact` is the live line's list: no thoughts, and
  * without the step the line itself shows (`shown`).
  */
-function StepList({
+export function StepList({
   group,
   botName,
   compact = false,
   shown,
 }: {
-  group: WorkGroup;
+  group: Pick<WorkGroup, "steps" | "reasoning">;
   botName: string;
   compact?: boolean;
   shown?: string;
@@ -229,6 +229,11 @@ function StepList({
                   }`}
                 </Text>
               ))}
+              {step.looksAgain ? (
+                <Text testID="step-looks-again" size="footnote" tone="ink-2">
+                  {t("chat.work.looksAgain", { name: botName })}
+                </Text>
+              ) : null}
               {step.risky ? <RiskNote botName={botName} /> : null}
             </View>
           </View>

@@ -28,6 +28,7 @@ import { BranchAction } from "./branch";
 import { PersonBubble } from "./bubbles";
 import { useChatFileDownload } from "./chat-file";
 import { Markdown } from "./markdown";
+import { MessageMenu } from "./message-menu";
 import { type PanelFile, usePanelFile } from "./panel-file";
 import { type PinTarget, usePin } from "./pins";
 import { ReactionPicker } from "./reaction-picker";
@@ -296,6 +297,9 @@ export const UserMessage = memo(function UserMessage({
             label={t(copied ? "chat.actions.copied" : "chat.actions.copy")}
             onPress={() => void copy(entry.text)}
           />
+          {entry.text && entry.rowId !== null ? (
+            <MessageMenu message={{ rowId: entry.rowId, role: "user", text: entry.text }} />
+          ) : null}
         </View>
       ) : null}
       {entry.pending === "sending" ? (
@@ -439,6 +443,7 @@ export function ReplyActions({
         ) : null}
         {rowId !== null ? <ReactionPicker mine={mine} onPick={react} /> : null}
         {extra}
+        {text ? <MessageMenu message={{ rowId, role: "assistant", text }} /> : null}
         {at !== null ? (
           <Text size="caption" tone="ink-2" className="px-1 tabular-nums">
             {messageClock(at, i18n.language)}

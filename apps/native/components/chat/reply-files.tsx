@@ -1,8 +1,9 @@
 import type { Deliverable } from "@novogent/api/schemas/chat";
 import { extensionOf, fileCategory } from "@novogent/api/schemas/file-kinds";
 import { fileSize, viewerOf } from "@novogent/core";
+import { useVersionsLine } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
-import { IconButton } from "@novogent/ui-native/components/button";
+import { Button, IconButton } from "@novogent/ui-native/components/button";
 import { Icon } from "@novogent/ui-native/components/icon";
 import { Pressable } from "@novogent/ui-native/components/pressable";
 import { Text } from "@novogent/ui-native/components/text";
@@ -11,6 +12,7 @@ import { useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 
 import { FILE_ICONS } from "@/components/files/icons";
+import { UndoChange } from "@/components/files/undo-change";
 import { VoiceNote } from "@/components/voice/voice-note";
 import { go } from "@/lib/go";
 
@@ -27,10 +29,13 @@ export function ReplyFiles({
   files,
   botId,
   botName,
+  rowId,
 }: {
   files: Deliverable[];
   botId: string;
   botName: string;
+  /** The reply that hands them over, which offers the way back from what it changed. */
+  rowId?: number | null;
 }) {
   const isRecording = (file: Deliverable) => fileCategory(file.name) === "audio";
   const pictures = files.filter((file) => file.kind === "image");
@@ -50,9 +55,34 @@ export function ReplyFiles({
       {others
         .filter((file) => !isRecording(file))
         .map((file) => (
-          <FileCard key={file.path} file={file} botId={botId} />
+          <View key={file.path} className="gap-1">
+            <FileCard file={file} botId={botId} />
+            <View className="flex-row flex-wrap items-center gap-1">
+              <VersionsLink file={file} />
+              {rowId ? <UndoChange held={file.versions} rowId={rowId} name={file.name} /> : null}
+            </View>
+          </View>
         ))}
     </View>
+  );
+}
+
+/** The way to a file's earlier versions, once there is something to compare it with. */
+function VersionsLink({ file }: { file: Deliverable }) {
+  const { t } = useTranslation();
+  const versions = useVersionsLine()(file.versions);
+  if (!versions?.several) return null;
+  return (
+    <Button
+      testID="file-versions"
+      variant="quiet"
+      size="sm"
+      accessibilityRole="link"
+      accessibilityLabel={t("files.versions.named", { name: file.name, versions: versions.text })}
+      onPress={() => go(`/files/handed/${encodeURIComponent(versions.id)}`)}
+    >
+      {versions.text}
+    </Button>
   );
 }
 

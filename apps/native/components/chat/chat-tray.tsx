@@ -1,5 +1,5 @@
 import type { OrgMember } from "@novogent/api/schemas/organization";
-import { useBoardLive, useBotStanding } from "@novogent/core/queries";
+import { useBoardLive, useBotStanding, useGoalWords } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Icon } from "@novogent/ui-native/components/icon";
 import { Row } from "@novogent/ui-native/components/list";
@@ -39,6 +39,7 @@ export function ChatTray({
   const bot = roster.rows.find((row) => row.id === botId)?.bot;
   const { tasks, goals, team, unavailable } = useBotStanding(botId, bot);
   const language = i18n.resolvedLanguage ?? i18n.language;
+  const goalWords = useGoalWords();
   const number = useMemo(
     () => new Intl.NumberFormat(language, { maximumFractionDigits: 2 }),
     [language],
@@ -128,16 +129,23 @@ export function ChatTray({
             testID={`goal-${goal.id}`}
             title={goal.title}
             detail={
-              goal.thisWeek
-                ? t("chat.tray.goalValue", {
-                    value: number.format(goal.thisWeek.value),
-                    target: number.format(goal.target),
-                    unit: goal.unit,
-                  })
-                : t("chat.tray.goalTarget", {
-                    target: number.format(goal.target),
-                    unit: goal.unit,
-                  })
+              goal.kind
+                ? [
+                    goal.thisWeek ? goalWords.value(goal, goal.thisWeek.value) : null,
+                    goalWords.good(goal),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")
+                : goal.thisWeek
+                  ? t("chat.tray.goalValue", {
+                      value: number.format(goal.thisWeek.value),
+                      target: number.format(goal.target),
+                      unit: goal.unit,
+                    })
+                  : t("chat.tray.goalTarget", {
+                      target: number.format(goal.target),
+                      unit: goal.unit,
+                    })
             }
             onPress={() => go(`/company/goals?goal=${encodeURIComponent(goal.id)}`)}
           />

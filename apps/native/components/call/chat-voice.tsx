@@ -81,6 +81,8 @@ export function useChatVoice({
     ),
     readAloud,
     spoken,
+    /** The last call here ended because nobody spoke, which the chat says. */
+    forgotten: call.forgotten,
     surface: open ? (
       <CallSurface
         call={call}

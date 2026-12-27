@@ -4,10 +4,13 @@ import { useTranslation } from "@novogent/i18n";
 import { Button } from "@novogent/ui-native/components/button";
 import { Notice } from "@novogent/ui-native/components/states";
 import { CircleAlert } from "lucide-react-native";
+import { useState } from "react";
 import { View } from "react-native";
 
 import { useBotRights } from "@/components/bot-page/rights";
 import { go } from "@/lib/go";
+
+import { SignInHere } from "./sign-in-here";
 
 /**
  * A reply that failed: what happened in plain words, the action that fits the cause Hermes named,
@@ -35,24 +38,28 @@ export function FailureCard({
 }) {
   const { t } = useTranslation();
   const { may } = useBotRights(botId);
+  const [signing, setSigning] = useState<"closed" | "open" | "done">("closed");
   const { fix, why, detail, summarizing, summarized, summarizeFailed, summarize } = useReplyFailure(
     { botId, topic, error, failure },
   );
+  const signs = fix === "signIn" || fix === "changeKey";
   const lines = [
     t("chat.failed", { name }),
     why,
     detail,
+    signs && !may("owner") ? t(`chat.failure.owner.${fix}`) : null,
+    signing === "done" ? t("chat.failure.signedIn") : null,
     summarizeFailed
       ? t("chat.info.summarizeFailed")
       : summarized
         ? t("chat.failure.summarized")
         : null,
   ].filter((each) => each !== null);
-  const signsIn = (fix === "signIn" || fix === "changeKey") && may("owner");
+  const signsIn = signs && may("owner") && signing !== "done";
   const switches = fix !== null && fix !== "summarize" && may("manage");
   const shortens = fix === "summarize" && may("message") && !summarized;
   return (
-    <View testID={`failure-${fix ?? "unknown"}`}>
+    <View testID={`failure-${fix ?? "unknown"}`} className="gap-3">
       <Notice
         tone="danger"
         icon={CircleAlert}
@@ -63,7 +70,14 @@ export function FailureCard({
                 <Button
                   testID="failure-fix"
                   variant="primary"
-                  onPress={() => go("/settings/models")}
+                  onPress={() =>
+                    fix === "signIn"
+                      ? setSigning(signing === "open" ? "closed" : "open")
+                      : go("/settings/models")
+                  }
+                  {...(fix === "signIn"
+                    ? { accessibilityState: { expanded: signing === "open" } }
+                    : {})}
                 >
                   {t(`chat.failure.${fix}`)}
                 </Button>
@@ -89,6 +103,11 @@ export function FailureCard({
       >
         {lines.join("\n")}
       </Notice>
+      {signing === "open" ? (
+        <View testID="sign-in-here">
+          <SignInHere botId={botId} onDone={() => setSigning("done")} />
+        </View>
+      ) : null}
     </View>
   );
 }

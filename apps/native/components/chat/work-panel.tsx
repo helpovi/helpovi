@@ -11,15 +11,16 @@ import { View } from "react-native";
 
 import { ComputerPreview } from "@/components/computer/preview";
 import { PAGE_VIEWER } from "@/components/computer/screen-stream";
+import { FollowingBrief } from "@/components/following/following-brief";
 import { openLink } from "@/lib/browser";
 import { useSession } from "@/lib/session";
 
 import type { PanelFile } from "./panel-file";
 
 /**
- * What the Bot works on: its computer's screen while it is on, the last web page its browser opened
- * and the files it changed or handed over in this chat, newest first. A file opens in the panel's
- * reader.
+ * What the Bot works on: its computer's screen while it is on, the last web page its browser
+ * opened, what it follows between chats and the files it changed or handed over in this chat, newest
+ * first. A file opens in the panel's reader.
  */
 export function WorkPanel({
   botId,
@@ -88,6 +89,9 @@ export function WorkPanel({
           </Nothing>
         )}
       </Part>
+      <View className="px-4">
+        <FollowingBrief botId={botId} name={name} />
+      </View>
       <Part title={t("chat.workingOn.files")}>
         {working.files.length === 0 ? (
           <Nothing>

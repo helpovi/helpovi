@@ -29,7 +29,16 @@ import {
   SquareCheck,
   TriangleAlert,
 } from "lucide-react-native";
-import { createContext, memo, type ReactNode, useContext, useMemo, useState } from "react";
+import {
+  createContext,
+  memo,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { I18nManager, Platform, Pressable, View } from "react-native";
 
 import { Sideways } from "@/components/sideways";
@@ -95,15 +104,38 @@ function Paragraph({ children }: { children: ReactNode }) {
   return <Text className={`font-regular text-body ${ground.text}`}>{children}</Text>;
 }
 
-function Heading({ level, children }: { level: number; children: ReactNode }) {
+/** The heading of a message the reader is brought to, by its words, and where it tells its view. */
+export const SoughtHeading = createContext<{
+  words: string;
+  onView: (view: Pick<View, "measureInWindow">) => void;
+} | null>(null);
+
+const spaced = (text: string) => text.replace(/\s+/g, " ").trim();
+
+function Heading({
+  level,
+  words,
+  children,
+}: {
+  level: number;
+  words: string;
+  children: ReactNode;
+}) {
   const ground = useGround();
+  const sought = useContext(SoughtHeading);
+  const ref = useRef<View>(null);
+  useEffect(() => {
+    if (sought && ref.current && spaced(sought.words) === spaced(words)) sought.onView(ref.current);
+  }, [sought, words]);
   return (
-    <Text
-      accessibilityRole="header"
-      className={`${level <= 2 ? "font-heading text-title" : "font-strong text-body"} ${ground.text}`}
-    >
-      {children}
-    </Text>
+    <View ref={ref} collapsable={false}>
+      <Text
+        accessibilityRole="header"
+        className={`${level <= 2 ? "font-heading text-title" : "font-strong text-body"} ${ground.text}`}
+      >
+        {children}
+      </Text>
+    </View>
   );
 }
 
@@ -179,7 +211,7 @@ function renderBlock(block: Block, key: number): ReactNode {
       return <Paragraph key={key}>{block.c.map(renderInline)}</Paragraph>;
     case "h":
       return (
-        <Heading key={key} level={block.level}>
+        <Heading key={key} level={block.level} words={plainText([block])}>
           {block.c.map(renderInline)}
         </Heading>
       );

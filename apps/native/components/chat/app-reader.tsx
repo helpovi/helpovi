@@ -1,3 +1,4 @@
+import { usePointing } from "@novogent/core";
 import { useCompanyApps } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { IconButton } from "@novogent/ui-native/components/button";
@@ -9,6 +10,7 @@ import { View } from "react-native";
 import { AppFrame } from "@/components/apps/app-frame";
 import { AppPages } from "@/components/apps/app-pages";
 import { AppVersions, EarlierVersion, useShownVersion } from "@/components/apps/versions";
+import { PointButton } from "@/components/marks/pointing";
 
 import type { PanelApp } from "./panel-file";
 import { ReaderHead } from "./panel-reader";
@@ -34,11 +36,13 @@ export function AppReader({
   const list = useCompanyApps();
   const app = list.data?.find((each) => each.name === name && each.access.opens);
   const { earlier, show } = useShownVersion(app);
+  const pointing = usePointing();
   return (
     <View testID="panel-app" className="flex-1 gap-3">
       <ReaderHead title={app?.title ?? name} backLabel={backLabel} onBack={onBack}>
         {app ? (
           <>
+            <PointButton pointing={pointing} look="row" />
             <AppVersions app={app} earlier={earlier} onShow={show} />
             <IconButton
               testID="panel-full"
@@ -59,7 +63,14 @@ export function AppReader({
             <EarlierVersion app={app} version={earlier} onNewest={() => show(null)} />
           ) : null}
           <AppPages app={app} page={page} onPage={setPage} />
-          <AppFrame app={app} page={page} earlier={earlier} onPage={setPage} onLeave={onLeave} />
+          <AppFrame
+            app={app}
+            page={page}
+            earlier={earlier}
+            onPage={setPage}
+            pointing={pointing}
+            onLeave={onLeave}
+          />
         </>
       ) : (
         <EmptyState title={t("apps.missing.title")} body={t("apps.missing.body")} />

@@ -1,5 +1,10 @@
 import type { RosterRow } from "@novogent/core";
-import { useTopicName, useTopics } from "@novogent/core/queries";
+import {
+  type ShownStarter,
+  type StarterPicture,
+  useTopicName,
+  useTopics,
+} from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { hueForBot } from "@novogent/tokens";
 import { Button } from "@novogent/ui-native/components/button";
@@ -13,6 +18,7 @@ import {
   CalendarClock,
   CalendarDays,
   Lightbulb,
+  type LucideIcon,
   Mail,
   Newspaper,
   PenLine,
@@ -26,6 +32,50 @@ import { back, backTo, go } from "@/lib/go";
 const rise = (delay: number) =>
   FadeInDown.delay(delay).duration(240).reduceMotion(ReduceMotion.System);
 
+const PICTURES: Record<StarterPicture, LucideIcon> = {
+  own: PenLine,
+  plan: CalendarDays,
+  explain: Lightbulb,
+  write: PenLine,
+  news: Newspaper,
+  email: Mail,
+  week: CalendarClock,
+};
+
+/** The ways to start the chat: each button puts its message in the box, for the person to finish. */
+export function Starters({
+  starters,
+  onStarter,
+}: {
+  starters: readonly ShownStarter[];
+  onStarter: (message: string) => void;
+}) {
+  const { t } = useTranslation();
+  if (starters.length === 0) return null;
+  return (
+    <View
+      testID="starters"
+      accessibilityLabel={t("chat.starters.label")}
+      className="flex-row flex-wrap justify-center gap-2"
+    >
+      {starters.map(({ label, message, picture }, index) => (
+        <Animated.View key={index} entering={rise(120 + 50 * index)} className="max-w-full">
+          <Pressable
+            testID={`starter-${index}`}
+            onPress={() => onStarter(message)}
+            className="min-h-11 flex-row items-center gap-2 rounded-full bg-fill-1 px-4 py-2"
+          >
+            <Icon icon={PICTURES[picture]} size={16} />
+            <Text size="subhead" className="shrink">
+              {label}
+            </Text>
+          </Pressable>
+        </Animated.View>
+      ))}
+    </View>
+  );
+}
+
 /**
  * A chat with nothing in it yet: the Bot's face, hello, its role and a few ways to start. A Bot made
  * by chat asks what it should do instead, with a few jobs to start from.
@@ -36,6 +86,7 @@ export function EmptyChat({
   name,
   role,
   settingUp = false,
+  starters,
   onStarter,
 }: {
   botId: string;
@@ -43,20 +94,10 @@ export function EmptyChat({
   name: string;
   role?: string;
   settingUp?: boolean;
-  onStarter: (text: string) => void;
+  starters: readonly ShownStarter[];
+  onStarter: (message: string) => void;
 }) {
   const { t } = useTranslation();
-  const starters = settingUp
-    ? [
-        { icon: Newspaper, text: t("chat.setup.starters.news") },
-        { icon: Mail, text: t("chat.setup.starters.email") },
-        { icon: CalendarClock, text: t("chat.setup.starters.week") },
-      ]
-    : [
-        { icon: CalendarDays, text: t("chat.starters.plan") },
-        { icon: Lightbulb, text: t("chat.starters.explain") },
-        { icon: PenLine, text: t("chat.starters.write") },
-      ];
   const line = settingUp ? t("chat.setup.hint") : role;
   return (
     <View testID="chat-empty" className="items-center gap-3 pt-16">
@@ -69,24 +110,8 @@ export function EmptyChat({
           {line}
         </Text>
       ) : null}
-      <View
-        accessibilityLabel={t("chat.starters.label")}
-        className="mt-4 flex-row flex-wrap justify-center gap-2"
-      >
-        {starters.map(({ icon, text }, index) => (
-          <Animated.View key={text} entering={rise(120 + 50 * index)} className="max-w-full">
-            <Pressable
-              testID={`starter-${index}`}
-              onPress={() => onStarter(text)}
-              className="min-h-11 flex-row items-center gap-2 rounded-full bg-fill-1 px-4 py-2"
-            >
-              <Icon icon={icon} size={16} />
-              <Text size="subhead" className="shrink">
-                {text}
-              </Text>
-            </Pressable>
-          </Animated.View>
-        ))}
+      <View className="mt-4">
+        <Starters starters={starters} onStarter={onStarter} />
       </View>
     </View>
   );

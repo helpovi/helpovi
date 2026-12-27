@@ -10,6 +10,7 @@ import {
   useChatWords,
   usePanelRun,
   useRunAgain,
+  useRunWords,
   waitingOn,
 } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
@@ -19,6 +20,8 @@ import { MessageSquareQuote, Play } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { useCSSVariable } from "uniwind";
+
+import { ClaimsMark } from "@/components/claims-mark";
 
 import { ResultPeek } from "./result-peek";
 import { RunClock } from "./run-clock";
@@ -32,8 +35,8 @@ type Turn = Extract<TimelineEntry, { kind: "turn" }>;
  * routine's own colour, when it ran in words and on a small clock, the top of the result as the
  * Bot wrote it, and what it waits on the person for.
  * Pressed anywhere, it opens the whole run over the chat. For a routine the Bot reviews, the Bot's
- * review sits inside the card rather than as a message of its own; a failed run offers to run it
- * again, and a result the Bot never read can be quoted into the message being written, so the Bot
+ * review sits inside the card rather than as a message of its own; a failed or stopped run offers to
+ * run it again, and a result the Bot never read can be quoted into the message being written, so the Bot
  * gets it.
  */
 export function RoutineResult({
@@ -55,8 +58,13 @@ export function RoutineResult({
   const runs = useChatRuns();
   const openRun = usePanelRun();
   const again = useRunAgain();
+  const says = useRunWords();
   const run = runOfResult(entry, runs);
   const failed = run?.outcome === "failed";
+  // A stopped run has no result either, and offers the same way on.
+  const rerun = failed || run?.outcome === "stopped";
+  const status = run && run.outcome !== "unknown" ? says.status(run) : null;
+  const late = run ? says.late(run) : null;
   const color = String(
     useCSSVariable(failed ? "--color-danger" : `--color-data-${routineHue(entry.name)}`),
   );
@@ -71,13 +79,7 @@ export function RoutineResult({
     from !== null && at !== null
       ? `${clockRange(from, at, i18n.language)} · ${duration((at - from) / 1000)}`
       : time;
-  const line = failed
-    ? run.reason
-      ? t("chat.run.reason", { reason: run.reason })
-      : null
-    : run
-      ? t("chat.run.noResult")
-      : null;
+  const line = run ? says.instead(run) : null;
   const ask =
     !entry.reviewed && entry.text && ctx.onQuote
       ? () =>
@@ -117,13 +119,14 @@ export function RoutineResult({
             {entry.name}
           </Text>
           <Text size="footnote" tone="ink-2">
-            {failed ? (
-              <Text size="footnote" strong tone="danger">
-                {t("chat.run.failed")}
+            {status ? (
+              <Text size="footnote" strong tone={failed ? "danger" : "ink"}>
+                {status}
               </Text>
             ) : null}
-            {failed && ran ? " · " : null}
-            {ran ?? (failed ? null : t("chat.run.kind"))}
+            {status && ran ? " · " : null}
+            {ran ?? (status ? null : t("chat.run.kind"))}
+            {late ? ` · ${late}` : null}
           </Text>
         </View>
         {at !== null ? <RunClock from={from} to={at} color={color} /> : null}
@@ -140,6 +143,14 @@ export function RoutineResult({
       ) : line ? (
         <Text size="subhead" tone="ink-2">
           {line}
+        </Text>
+      ) : null}
+
+      <ClaimsMark claims={run?.claims} botName={ctx.botName} />
+
+      {run?.groupMiss ? (
+        <Text size="footnote" tone="ink-2">
+          {t(`routines.group.miss.${run.groupMiss}`, { bot: ctx.botName })}
         </Text>
       ) : null}
 
@@ -160,9 +171,9 @@ export function RoutineResult({
         </View>
       ) : null}
 
-      {(failed && run) || ask || open ? (
+      {(rerun && run) || ask || open ? (
         <View className="flex-row flex-wrap gap-2">
-          {failed && run ? (
+          {rerun && run ? (
             <Button
               testID="run-again"
               icon={Play}

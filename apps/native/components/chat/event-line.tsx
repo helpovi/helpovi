@@ -31,6 +31,8 @@ import { View } from "react-native";
 import { EscalationCard } from "@/components/company/decisions";
 import { ReviewCard } from "@/components/company/review-card";
 import { TakeoverCard } from "@/components/company/takeover-card";
+import { LessonCard } from "@/components/lessons/lesson-card";
+import { StepPlan } from "@/components/plans/plan-line";
 import { go } from "@/lib/go";
 
 import { OfferCard } from "./offer-card";
@@ -38,6 +40,7 @@ import { PageButton } from "./page-card";
 import { SnapshotsContext } from "./restore";
 import { ScanCard } from "./scan-card";
 import { SecretCard } from "./secret-card";
+import { ShareCard } from "./share-card";
 
 const ICONS: Record<StepEvent["event"], LucideIcon> = {
   routine: AlarmClock,
@@ -65,11 +68,11 @@ const ICONS: Record<StepEvent["event"], LucideIcon> = {
  * A routine the Bot set up, a task it opened, the Bot it became when made by chat, or what it
  * changed through a Novogent action (opening the page that shows it), as one quiet line in the
  * reply where it happened; a decision it brought to a person, options it asked them to review, its
- * request to have its computer taken over, its request for a secret or for a code to scan, or the
- * settings it offers, is a card to answer.
+ * request to have its computer taken over, its request for a secret or for a code to scan, the
+ * settings it offers, or its question whether others may know a sentence, is a card to answer, and
+ * what it learned is a card with an undo.
  */
 export function EventLine({ event, botId }: { event: StepEvent; botId: string }) {
-  const { t } = useTranslation();
   // The chat a request for a secret or a scan was made in names it to the server; a group has none.
   const chat = useContext(SnapshotsContext);
   if (event.call && chat) {
@@ -77,6 +80,7 @@ export function EventLine({ event, botId }: { event: StepEvent; botId: string })
     if (event.event === "secret") return <SecretCard {...request} />;
     if (event.event === "scan") return <ScanCard {...request} />;
     if (event.event === "settings") return <OfferCard {...request} />;
+    if (event.event === "share") return <ShareCard {...request} />;
   }
   if (event.decision) {
     const decision = { decisionId: event.decision, title: event.title };
@@ -85,6 +89,24 @@ export function EventLine({ event, botId }: { event: StepEvent; botId: string })
     if (event.event === "review") return <ReviewCard {...decision} />;
     if (event.event === "takeover") return <TakeoverCard {...decision} />;
   }
+  const line = <PlainLine event={event} botId={botId} />;
+  // A group has no chat of its own Bot, and its line names the work alone.
+  if (event.event === "plan" && chat)
+    return (
+      <StepPlan
+        botId={chat.botId}
+        title={event.title}
+        {...(event.at === undefined ? {} : { at: event.at })}
+        fallback={line}
+      />
+    );
+  if (event.event === "lesson" && event.lesson)
+    return <LessonCard id={event.lesson} botId={botId} fallback={line} />;
+  return line;
+}
+
+function PlainLine({ event, botId }: { event: StepEvent; botId: string }) {
+  const { t } = useTranslation();
   const said =
     event.event === "setup"
       ? event.title
