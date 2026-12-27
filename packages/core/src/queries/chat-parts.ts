@@ -125,6 +125,8 @@ export function usePreviewPage(chat: PreviewChat, file: string) {
       if (path === undefined) throw new Error("The reply names no such page.");
       return client.files.preview({ botId: chat.botId, path }, { signal });
     },
+    // A page with versions goes by its own path once stored; until that answers, the page stays.
+    placeholderData: (shown, query) => (query?.queryKey[2] === file ? shown : undefined),
     meta: { ownErrorState: true },
     retry: false,
   });
