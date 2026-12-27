@@ -1,0 +1,128 @@
+# More of a Bot's chat: a message kept to use again and put back in the box, one that waits for its
+# time and is taken back, and messages selected to go elsewhere from a reply's menu.
+appId: com.novogent.bot
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow: parts/pair.yaml
+- tapOn:
+    id: "bot-.*"
+    index: 0
+- extendedWaitUntil:
+    visible:
+      id: "composer"
+    timeout: 30000
+
+# Kept from the "+" menu, the words come back into an empty box and nothing is sent.
+- evalScript: ${output.words = "Weekly numbers " + Date.now()}
+- tapOn:
+    id: "composer"
+- inputText: ${output.words}
+- waitForAnimationToEnd
+- tapOn:
+    id: "composer-add"
+- tapOn:
+    text: "Save this|Bunu kaydet"
+- waitForAnimationToEnd
+- tapOn:
+    id: "composer"
+- eraseText: 40
+- tapOn:
+    id: "composer-add"
+- tapOn:
+    text: "Saved messages|Kayıtlı mesajlar"
+- extendedWaitUntil:
+    visible:
+      id: "saved-${output.words}"
+    timeout: 20000
+- takeScreenshot: chat-extras-saved
+- tapOn:
+    id: "saved-${output.words}"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "composer"
+    text: ".*${output.words}.*"
+
+# It waits over the box with its time, and taken back it is gone.
+- tapOn:
+    id: "send-ways"
+- tapOn:
+    text: "Send later: Tomorrow morning|Sonra gönder: Yarın sabah"
+- extendedWaitUntil:
+    visible:
+      id: "later-waiting"
+    timeout: 20000
+- takeScreenshot: chat-extras-later
+- tapOn:
+    id: "later-menu"
+    index: 0
+- waitForAnimationToEnd
+- tapOn:
+    text: "Take back|Geri al"
+- extendedWaitUntil:
+    notVisible:
+      id: "later-waiting"
+    timeout: 20000
+
+# A reply is selected from its menu, and the bar over the box offers where the messages can go.
+- tapOn:
+    id: "composer"
+- inputText: "Harbour hours"
+- waitForAnimationToEnd
+- tapOn:
+    id: "chat-send"
+- extendedWaitUntil:
+    visible:
+      id: "message-user"
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: "copy"
+    timeout: 60000
+- waitForAnimationToEnd
+- tapOn:
+    id: "message-menu"
+    index: 0
+- waitForAnimationToEnd
+- tapOn:
+    text: "Select|Seç"
+- extendedWaitUntil:
+    visible:
+      id: "take-bar"
+    timeout: 5000
+- tapOn:
+    id: "take-send"
+- extendedWaitUntil:
+    visible:
+      id: "take-submit"
+    timeout: 20000
+- takeScreenshot: chat-extras-take
+- tapOn:
+    id: "sheet-close"
+- waitForAnimationToEnd
+- tapOn:
+    id: "take-stop"
+- assertNotVisible:
+    id: "take-bar"
+
+# The kept message is deleted, so the next run finds the list as this one did.
+- tapOn:
+    id: "composer-add"
+- tapOn:
+    text: "Saved messages|Kayıtlı mesajlar"
+- extendedWaitUntil:
+    visible:
+      id: "saved-${output.words}"
+    timeout: 20000
+- tapOn:
+    id: "saved-menu"
+    rightOf:
+      id: "saved-${output.words}"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Delete|Sil"
+- extendedWaitUntil:
+    notVisible:
+      id: "saved-${output.words}"
+    timeout: 20000

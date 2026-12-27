@@ -1,0 +1,158 @@
+# More of what waits for the person: a decision taken off For you and brought back, what a Bot is
+# doing now and its chat set back to unread, and a search kept to the Bots' own messages.
+appId: com.novogent.bot
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow: parts/pair.yaml
+
+# Removed, the decision folds under the list with its way back, and it still waits for its answer.
+- evalScript: ${output.title = "Rent the hall " + Date.now() + "?"}
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: raise
+      BOT: ada
+      TEXT: ${output.title}
+- openLink: novogent://waiting
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "waits-decision"
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      text: "Rent the hall.*"
+    centerElement: true
+- tapOn:
+    text: "Rent the hall.*"
+- scrollUntilVisible:
+    element:
+      id: "remove-item"
+    centerElement: true
+- assertVisible:
+    id: "postpone"
+- takeScreenshot: for-you-extras-later
+- tapOn:
+    id: "remove-item"
+- extendedWaitUntil:
+    visible:
+      id: "bring-back"
+    timeout: 20000
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: waiting
+      TEXT: ${output.title}
+- assertTrue: ${output.waiting === 1}
+# A phone shows the decision over the list, an iPad beside it.
+- scrollUntilVisible:
+    element:
+      id: "back"
+    direction: UP
+    timeout: 5000
+    optional: true
+- tapOn:
+    id: "back"
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "put-off-toggle"
+    centerElement: true
+- tapOn:
+    id: "put-off-toggle"
+- waitForAnimationToEnd
+- takeScreenshot: for-you-extras-removed
+- tapOn:
+    id: "bring-back"
+    index: 0
+- extendedWaitUntil:
+    notVisible:
+      id: "put-off-toggle"
+    timeout: 20000
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: decide
+      TEXT: ${output.title}
+
+# A face opens what the Bot is doing now, with the way to its chat.
+- openLink: novogent://
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "face-.*"
+    timeout: 20000
+- tapOn:
+    id: "face-.*"
+    index: 0
+- extendedWaitUntil:
+    visible:
+      id: "bot-now"
+    timeout: 10000
+- takeScreenshot: for-you-extras-now
+- tapOn:
+    id: "now-(open-chat|chat)"
+    index: 0
+- extendedWaitUntil:
+    visible:
+      id: "composer"
+    timeout: 30000
+
+# Its chat goes back to unread from the row's menu.
+- openLink: novogent://
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "bot-.*"
+    timeout: 20000
+- longPressOn:
+    id: "bot-.*"
+    index: 0
+- tapOn:
+    text: "Mark as unread|Okunmadı olarak işaretle"
+- extendedWaitUntil:
+    visible:
+      text: ".*(new messages|yeni mesaj).*"
+    timeout: 20000
+
+# A search that found messages offers whose they are; the chosen writer comes off with a second press.
+- runFlow:
+    when:
+      visible:
+        id: "menu"
+    commands:
+      - tapOn:
+          id: "menu"
+- tapOn:
+    id: "menu-search"
+- extendedWaitUntil:
+    visible:
+      id: "search-field"
+    timeout: 5000
+- inputText: "Rent the hall"
+- extendedWaitUntil:
+    visible:
+      id: "filter-bots"
+    timeout: 20000
+- tapOn:
+    id: "filter-bots"
+- waitForAnimationToEnd
+- takeScreenshot: for-you-extras-search
+- assertVisible:
+    id: "filter-bots"
+    selected: true
+- tapOn:
+    id: "filter-bots"
+- extendedWaitUntil:
+    visible:
+      id: "filter-bots"
+      selected: false
+    timeout: 5000

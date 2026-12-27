@@ -1,0 +1,177 @@
+# More of the work on a phone: two tasks picked and put away at once and found in the archive, a goal
+# given a state by hand, and a routine tried before it is turned on.
+appId: com.novogent.bot
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow: parts/pair.yaml
+
+# Two tasks nobody has are picked and archived with one press; the archive finds the second again.
+- evalScript: ${output.first = "Caulk " + Date.now()}
+- evalScript: ${output.second = "Varnish " + Date.now()}
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: card
+      TEXT: ${output.first}
+- evalScript: ${output.firstCard = output.card}
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: card
+      TEXT: ${output.second}
+- openLink: novogent://board?column=ready
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "board-menu"
+    timeout: 20000
+- tapOn:
+    id: "board-menu"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Select tasks|Görev seç"
+- extendedWaitUntil:
+    visible:
+      id: "selection-bar"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: "card-${output.firstCard}"
+    centerElement: true
+- tapOn:
+    id: "card-${output.firstCard}"
+- scrollUntilVisible:
+    element:
+      id: "card-${output.card}"
+    direction: UP
+    centerElement: true
+- tapOn:
+    id: "card-${output.card}"
+- takeScreenshot: work-extras-picked
+- tapOn:
+    id: "archive-picked"
+- extendedWaitUntil:
+    notVisible:
+      id: "selection-bar"
+    timeout: 20000
+- assertNotVisible:
+    id: "card-${output.card}"
+- tapOn:
+    id: "board-menu"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Archive|Arşiv"
+- extendedWaitUntil:
+    visible:
+      id: "archive-search"
+    timeout: 10000
+- tapOn:
+    id: "archive-search"
+- inputText: ${output.second}
+- extendedWaitUntil:
+    visible:
+      id: "archived-${output.card}"
+    timeout: 20000
+- takeScreenshot: work-extras-archive
+
+# A state needs its reason, and the goal then shows both.
+- evalScript: ${output.goalName = "Harbours " + Date.now()}
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: goal
+      TEXT: ${output.goalName}
+- openLink: novogent://company/goals
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "goal-${output.goal}"
+    timeout: 20000
+- tapOn:
+    id: "goal-${output.goal}"
+- scrollUntilVisible:
+    element:
+      id: "mark-goal"
+    centerElement: true
+- tapOn:
+    id: "mark-goal"
+- extendedWaitUntil:
+    visible:
+      id: "goal-note"
+    timeout: 10000
+- assertVisible:
+    id: "save-goal-state"
+    enabled: false
+- tapOn:
+    text: "At risk|Riskte"
+- tapOn:
+    id: "goal-note"
+- inputText: "The ferry is late"
+- tapOn:
+    id: "save-goal-state"
+- extendedWaitUntil:
+    visible:
+      id: "goal-hand"
+    timeout: 20000
+- assertVisible:
+    id: "goal-state-atRisk"
+- takeScreenshot: work-extras-goal
+
+# The ready jobs stand above a routine in the person's own words, which is tried and then turned on.
+- openLink: novogent://routines?view=ready
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "ready-jobs"
+    timeout: 20000
+- takeScreenshot: work-extras-jobs
+- scrollUntilVisible:
+    element:
+      id: "routine-for-.*"
+    centerElement: true
+- tapOn:
+    id: "routine-for-.*"
+    index: 0
+- scrollUntilVisible:
+    element:
+      id: "preset-own"
+    timeout: 20000
+- tapOn:
+    id: "preset-own"
+- waitForAnimationToEnd
+- tapOn:
+    id: "routine-what"
+- inputText: "Say good evening"
+- tapOn:
+    id: "try-routine"
+- extendedWaitUntil:
+    visible:
+      id: "routine-state"
+    timeout: 60000
+- scrollUntilVisible:
+    element:
+      id: "trial-(running|done)"
+    timeout: 20000
+- extendedWaitUntil:
+    visible:
+      id: "trial-done"
+    timeout: 180000
+- scrollUntilVisible:
+    element:
+      id: "trial-turn-on"
+    centerElement: true
+- takeScreenshot: work-extras-trial
+- tapOn:
+    id: "trial-turn-on"
+- extendedWaitUntil:
+    notVisible:
+      id: "trial-done"
+    timeout: 60000

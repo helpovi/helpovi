@@ -1,0 +1,104 @@
+# A comment on a file that waits in the unsent message to a Bot, the file's newer version that waits for
+# the person because of it, and the Bot's notes of calls behind the row on its page.
+appId: com.novogent.bot
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow: parts/pair.yaml
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: place
+      PATH: phone-notes.txt
+      TEXT: "The ferry leaves at nine."
+
+- openLink: novogent://files/view?path=phone-notes.txt
+# iOS asks first, in the phone's language.
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      text: "(?s).*leaves at nine.*"
+    timeout: 20000
+
+# No words picked, so the comment is on the whole file.
+- tapOn:
+    id: "comment"
+- extendedWaitUntil:
+    visible:
+      id: "file-words"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: files-extras-words
+- tapOn:
+    id: "comment-selection"
+- extendedWaitUntil:
+    visible:
+      id: "quote-words"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn:
+    id: "quote-words"
+- inputText: "Make it ten"
+- tapOn:
+    id: "quote-done"
+- scrollUntilVisible:
+    element:
+      id: "to-message"
+    centerElement: true
+- takeScreenshot: files-extras-waiting
+
+# A version written meanwhile does not take the place of the one the comment is on.
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: place
+      PATH: phone-notes.txt
+      TEXT: "The ferry leaves at ten, from the north pier."
+- scrollUntilVisible:
+    element:
+      id: "show-newer"
+    direction: UP
+    timeout: 60000
+- assertVisible:
+    text: "(?s).*leaves at nine.*"
+- tapOn:
+    id: "show-newer"
+- extendedWaitUntil:
+    visible:
+      text: "(?s).*north pier.*"
+    timeout: 20000
+- takeScreenshot: files-extras-newer
+
+# The comment stands in the message to the Bot, with its words.
+- scrollUntilVisible:
+    element:
+      id: "to-message"
+    centerElement: true
+- tapOn:
+    id: "to-message"
+- extendedWaitUntil:
+    visible:
+      id: "composer"
+    timeout: 30000
+- assertVisible:
+    id: "quote-1"
+- takeScreenshot: files-extras-message
+
+# The Bot's page leads to its notes of calls: the setup, or the form that sends it to a call.
+- tapOn:
+    id: "chat-title"
+- scrollUntilVisible:
+    element:
+      id: "bot-meetings"
+    centerElement: true
+    timeout: 40000
+- tapOn:
+    id: "bot-meetings"
+- extendedWaitUntil:
+    visible:
+      id: "meetings-set-up|meeting-link"
+    timeout: 20000
+- takeScreenshot: files-extras-meetings

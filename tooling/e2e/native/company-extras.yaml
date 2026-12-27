@@ -1,0 +1,141 @@
+# Running the company on a phone: a rule on what Bots never do added, tried and taken away, a limit
+# on how much Bots start by themselves, and the person's own words on how they write.
+appId: com.novogent.bot
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow: parts/pair.yaml
+
+# The rule says itself in words before it is saved, and an example is refused by it.
+- openLink: novogent://company/policy
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "add-never"
+    centerElement: true
+    timeout: 40000
+- tapOn:
+    id: "add-never"
+- extendedWaitUntil:
+    visible:
+      id: "never-form"
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      id: "never-addresses"
+- tapOn:
+    id: "never-addresses"
+- inputText: "anna@buyer.example"
+- extendedWaitUntil:
+    visible:
+      id: "never-sentence"
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      id: "save-never"
+- takeScreenshot: company-extras-never-form
+- tapOn:
+    id: "save-never"
+- extendedWaitUntil:
+    notVisible:
+      id: "never-form"
+    timeout: 30000
+- scrollUntilVisible:
+    element:
+      id: "try-never"
+- tapOn:
+    id: "try-never"
+- extendedWaitUntil:
+    visible:
+      id: "never-example"
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      id: "never-example-to"
+- tapOn:
+    id: "never-example-to"
+- inputText: "anna@buyer.example"
+- scrollUntilVisible:
+    element:
+      id: "run-never-example"
+- tapOn:
+    id: "run-never-example"
+- extendedWaitUntil:
+    visible:
+      id: "never-refused"
+    timeout: 30000
+- takeScreenshot: company-extras-never-refused
+- tapOn:
+    id: "sheet-close"
+- scrollUntilVisible:
+    element:
+      id: "remove-never"
+    direction: UP
+- tapOn:
+    id: "remove-never"
+- extendedWaitUntil:
+    notVisible:
+      id: "remove-never"
+    timeout: 30000
+
+# How much Bots start by themselves gets a limit, and loses it with the same switch.
+- openLink: novogent://company/budget
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "starts-on"
+    centerElement: true
+    timeout: 40000
+- tapOn:
+    id: "starts-on"
+- scrollUntilVisible:
+    element:
+      id: "save-starts"
+    timeout: 20000
+- takeScreenshot: company-extras-starts
+- tapOn:
+    id: "starts-on"
+- extendedWaitUntil:
+    notVisible:
+      id: "save-starts"
+    timeout: 20000
+
+# The person's own words stay after the page is opened again.
+- openLink: novogent://settings/writing
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "writing-style"
+    timeout: 20000
+- tapOn:
+    id: "writing-style"
+- inputText: "Short sentences"
+- scrollUntilVisible:
+    element:
+      id: "writing-style-save"
+- tapOn:
+    id: "writing-style-save"
+- extendedWaitUntil:
+    visible:
+      id: "writing-style-save"
+      enabled: false
+    timeout: 20000
+- openLink: novogent://settings
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- openLink: novogent://settings/writing
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- extendedWaitUntil:
+    visible: "Short sentences"
+    timeout: 20000
+- takeScreenshot: company-extras-writing
