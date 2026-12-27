@@ -6,7 +6,9 @@ import {
   type Moment,
   startable,
   tomorrowMorning,
+  useCardCeiling,
   useCardFiles,
+  useCardHandling,
   useCardPriority,
   useMoveCard,
   useNewWait,
@@ -15,6 +17,7 @@ import {
 import { useTranslation } from "@novogent/i18n";
 import { Button, IconButton } from "@novogent/ui-native/components/button";
 import { Sheet } from "@novogent/ui-native/components/sheet";
+import { Switch } from "@novogent/ui-native/components/switch";
 import { Text } from "@novogent/ui-native/components/text";
 import { X } from "lucide-react-native";
 import { useState } from "react";
@@ -25,7 +28,7 @@ import { outgoingFile, removeTemporary } from "@/lib/temporary-files";
 import { LocalFile, useUploadClient } from "@/lib/upload";
 
 import { PickFiles } from "./pick-files";
-import { AddWait, MomentFields, PriorityChoice } from "./plan-fields";
+import { AddWait, HandlingChoice, MomentFields, PriorityChoice } from "./plan-fields";
 
 /** How soon a task is started and when, each changed in place. */
 export function Plan({ card }: { card: CardView }) {
@@ -71,6 +74,7 @@ export function Plan({ card }: { card: CardView }) {
           </Button>
         </View>
       ) : null}
+      <Ceiling card={card} />
       {editing ? (
         <PutOffSheet
           until={card.until}
@@ -85,7 +89,45 @@ export function Plan({ card }: { card: CardView }) {
   );
 }
 
-function PutOffSheet({
+/** Lets this one task use as much as it needs; nothing once an attempt was stopped, which happens once. */
+function Ceiling({ card }: { card: CardView }) {
+  const { t } = useTranslation();
+  const { lifted, open, busy, set } = useCardCeiling(card);
+  if (!open) return null;
+  return (
+    <View className="flex-row items-center gap-3 rounded-2xl bg-elevated px-4 py-3">
+      <View className="flex-1">
+        <Text size="subhead">{t("board.ceiling.label")}</Text>
+        <Text size="footnote" tone="ink-2">
+          {t("board.ceiling.hint")}
+        </Text>
+      </View>
+      <Switch
+        testID="card-ceiling"
+        checked={lifted}
+        onCheckedChange={set}
+        label={t("board.ceiling.label")}
+        busy={busy}
+      />
+    </View>
+  );
+}
+
+/** What its Bot was told to do before it asks, changed in place until a run has read it. */
+export function Handling({ card }: { card: CardView }) {
+  const { t } = useTranslation();
+  const { handling, set } = useCardHandling(card);
+  if (card.status === "running")
+    return (
+      <View testID={`handling-${card.handling}`} className="rounded-2xl bg-elevated px-4 py-3">
+        <Text size="subhead">{t(`board.handling.note.${card.handling}`)}</Text>
+      </View>
+    );
+  return <HandlingChoice surface="ground" value={handling} onChange={set} />;
+}
+
+/** Asks until when a task waits. */
+export function PutOffSheet({
   until,
   onClose,
   onPick,

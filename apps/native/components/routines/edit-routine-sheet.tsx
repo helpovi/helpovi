@@ -1,4 +1,5 @@
 import type { Routine } from "@novogent/api/schemas/routines";
+import { looksAtApp } from "@novogent/core";
 import { useEditRoutine } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Button } from "@novogent/ui-native/components/button";
@@ -68,12 +69,15 @@ export function EditRoutineSheet({
           routine={routine}
           kinds={form.kinds}
           keepText={form.keepText}
+          botId={routine.botId}
           botName={botName}
+          owner={form.owner}
           channels={form.channels}
+          groups={form.groups}
           review={form.review}
           past={problem === "past"}
         />
-        {form.owner ? (
+        {form.owner && !looksAtApp(draft) ? (
           <CheckField
             value={draft.check}
             onChange={(check) => setDraft({ ...draft, check })}

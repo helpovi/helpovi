@@ -2,6 +2,7 @@ import type { HookSigner, RoutineHook } from "@novogent/api/schemas/routines";
 import {
   HOOK_SIGNERS,
   privateAddress,
+  useCallWords,
   useHookForm,
   useHookTrial,
   useRoutineHook,
@@ -23,6 +24,8 @@ import { RestartMessaging } from "@/components/messaging/notices";
 import { useSession } from "@/lib/session";
 
 import { Choices, Field, FooterNote } from "./controls";
+import { HookRules } from "./hook-rules";
+import { RoutineCalls } from "./routine-calls";
 
 /**
  * Starting a routine from a webhook: an address another service calls, with the secret it signs
@@ -33,15 +36,19 @@ export function RoutineHookSection({
   botId,
   routineId,
   routineName,
+  listsCalls,
   onStarted,
 }: {
   botId: string;
   routineId: string;
   routineName: string;
+  /** Whether its calls are listed here; a routine that starts by itself lists all that came at once. */
+  listsCalls: boolean;
   /** A trial call started a run. */
   onStarted: () => void;
 }) {
   const { t, i18n } = useTranslation();
+  const words = useCallWords();
   const hook = useRoutineHook(botId, routineId);
   const { superadmin, secret } = hook;
   const [editing, setEditing] = useState(false);
@@ -95,8 +102,21 @@ export function RoutineHookSection({
               ...(current.events.length
                 ? [t("routines.hook.events", { events: joinList(current.events, i18n.language) })]
                 : []),
+              t("routines.hook.perHour", { count: current.perHour }),
             ].join(" ")}
           </Text>
+          {current.rules.length ? (
+            <View testID="hook-rules" className="gap-0.5">
+              <Text size="footnote" strong>
+                {t("routines.calls.onlyWhen")}
+              </Text>
+              {current.rules.map((rule, at) => (
+                <Text key={at} size="footnote" tone="ink-2">
+                  {words.rule(rule)}
+                </Text>
+              ))}
+            </View>
+          ) : null}
           {current.on ? (
             <ListenerNote state={listener} botId={botId} onRestarted={hook.reread} />
           ) : null}
@@ -123,6 +143,7 @@ export function RoutineHookSection({
               </Button>
             </View>
           ) : null}
+          {listsCalls ? <RoutineCalls botId={botId} routineId={routineId} /> : null}
         </Card>
       )}
       {superadmin ? (
@@ -388,7 +409,7 @@ function HookSheet({
             testID="hook-save"
             variant="primary"
             size="lg"
-            disabled={form.badSecret}
+            disabled={form.bad}
             busy={form.pending}
             onPress={form.submit}
           >
@@ -424,6 +445,7 @@ function HookSheet({
           maxLength={600}
           {...plain}
         />
+        <HookRules form={form} />
         <TextField
           testID="hook-secret-field"
           label={t("routines.hook.sheet.secret")}

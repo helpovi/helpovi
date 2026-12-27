@@ -1,5 +1,12 @@
 import type { Routine, RoutineChoices } from "@novogent/api/schemas/routines";
-import { dayKey, draftZone, type RoutineDraft, type WhenKind, withKind } from "@novogent/core";
+import {
+  dayKey,
+  draftZone,
+  looksAtApp,
+  type RoutineDraft,
+  type WhenKind,
+  withKind,
+} from "@novogent/core";
 import { useTranslation } from "@novogent/i18n";
 import { Row } from "@novogent/ui-native/components/list";
 import { ListGroup } from "@novogent/ui-native/components/list";
@@ -15,6 +22,9 @@ import { TimeField } from "@/components/time-field";
 import { ClockChoice } from "./clock-choice";
 import { DayPicker, Field } from "./controls";
 import { EveryField, HoursField, LineField, MonthDayField, YearDayField } from "./rhythm-fields";
+import { StartFields } from "./start-fields";
+
+const NO_GROUP = "none";
 
 /**
  * When a routine runs and how its results arrive, shared by the new-routine and edit sheets.
@@ -30,8 +40,11 @@ export function WhenFields({
   kinds,
   singleDay = false,
   keepText,
+  botId,
   botName,
+  owner,
   channels,
+  groups,
   review,
   past,
   notify = false,
@@ -42,13 +55,17 @@ export function WhenFields({
   kinds: readonly WhenKind[];
   singleDay?: boolean;
   keepText?: string;
+  botId: string;
   botName: string;
+  owner: boolean;
   channels: RoutineChoices["channels"];
+  groups: RoutineChoices["groups"];
   review: boolean;
   past: boolean;
   notify?: boolean;
 }) {
   const { t } = useTranslation();
+  const looks = looksAtApp(draft);
   const set = (change: Partial<RoutineDraft>) => onChange({ ...draft, ...change });
   const kindLabel: Record<WhenKind, string> = {
     time: t("routines.form.atTime"),
@@ -64,14 +81,33 @@ export function WhenFields({
 
   return (
     <>
+      {/* A ready-made routine is one kind of work at one kind of time. */}
       {kinds.length > 1 ? (
-        <Select
-          testID="when"
-          label={t("routines.form.when")}
-          value={draft.kind}
-          options={kinds.map((kind) => ({ value: kind, label: kindLabel[kind] }))}
-          onChange={(kind) => onChange(withKind(draft, kind))}
-        />
+        <>
+          <StartFields
+            botId={botId}
+            botName={botName}
+            draft={draft}
+            onChange={onChange}
+            owner={owner}
+          />
+          <View className="gap-1.5">
+            <Select
+              testID="when"
+              label={t(looks ? "routines.starts.looks" : "routines.form.when")}
+              value={draft.kind}
+              options={kinds
+                .filter((kind) => !looks || kind !== "once")
+                .map((kind) => ({ value: kind, label: kindLabel[kind] }))}
+              onChange={(kind) => onChange(withKind(draft, kind))}
+            />
+            {looks ? (
+              <Text size="footnote" tone="ink-2">
+                {t("routines.starts.looksNote", { name: botName })}
+              </Text>
+            ) : null}
+          </View>
+        </>
       ) : null}
 
       {draft.kind === "keep" && keepText ? (
@@ -174,6 +210,29 @@ export function WhenFields({
             );
           })}
         </ListGroup>
+      ) : null}
+
+      {groups.length > 0 || draft.groupId ? (
+        <View className="gap-1.5">
+          <Select
+            testID="routine-group"
+            label={t("routines.group.label")}
+            value={draft.groupId ?? NO_GROUP}
+            onChange={(id) => set({ groupId: id === NO_GROUP ? null : id })}
+            options={[
+              { value: NO_GROUP, label: t("routines.group.none") },
+              ...groups.map(({ id, name }) => ({ value: id, label: name })),
+              ...(draft.groupId && !groups.some(({ id }) => id === draft.groupId)
+                ? [{ value: draft.groupId, label: t("routines.group.notYours") }]
+                : []),
+            ]}
+          />
+          {draft.groupId ? (
+            <Text size="footnote" tone="ink-2">
+              {t("routines.group.note")}
+            </Text>
+          ) : null}
+        </View>
       ) : null}
 
       {notify ? (

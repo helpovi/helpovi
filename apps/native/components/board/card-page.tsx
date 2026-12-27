@@ -1,17 +1,39 @@
-import { type CardEvent, cardStatusSchema, type CardView } from "@novogent/api/schemas/board";
+import { cardStatusSchema, type CardView } from "@novogent/api/schemas/board";
 import type { Bot } from "@novogent/api/schemas/bots";
-import { cardMoves } from "@novogent/core";
+import { conversationPlace } from "@novogent/api/schemas/conversation";
 import {
+  cardMoves,
+  cardQuestions,
+  type CardSource,
+  checkDraft,
+  checkStory,
+  doneProblem,
+  joinSource,
+  splitSource,
+} from "@novogent/core";
+import {
+  cardAnswerKey,
+  cardStory,
+  cardTarget,
   errorCodeOf,
   heldBy,
   plannable,
-  useAnswerCard,
+  type TaskChange,
+  useAnswerDraft,
+  useAnswerFiles,
   useAssignCard,
   useCard,
+  useCardChoices,
+  useCardNote,
+  useCeilingNote,
+  useChangeTask,
   useCommentCard,
   useEditCard,
   useHistoryLine,
   useMoveCard,
+  usePlanOfCard,
+  useSentLine,
+  useSettledAnswers,
   useWaits,
   useWhen,
 } from "@novogent/core/queries";
@@ -30,7 +52,9 @@ import {
   Archive,
   ArrowRight,
   ChevronDown,
+  ChevronUp,
   Clock,
+  Gauge,
   Infinity as GoalIcon,
   Maximize2,
   PencilLine,
@@ -42,16 +66,36 @@ import { View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { CardTalks, useCardTalks } from "@/components/activity/between-bots";
 import { BotFace } from "@/components/bot-face";
 import { useBotOptions } from "@/components/bot-options";
+import { AnswerWords } from "@/components/chat/answer-words";
+import { UploadApi } from "@/components/chat/upload-api";
+import { ClaimsMark } from "@/components/claims-mark";
+import {
+  cardPlace,
+  CardQuestionsForm,
+  OWN_WORDS,
+  useAnswerCard,
+  wordsAnswer,
+} from "@/components/company/blocked-card";
+import { CardCost } from "@/components/company/work-cost";
+import { KeptAnswers } from "@/components/for-you/kept-answers";
+import { ShowInChat, usePlaceName } from "@/components/for-you/reminders";
 import { PersonMark } from "@/components/marks";
+import { PlanLine } from "@/components/plans/plan-line";
 import { Folded } from "@/components/settings/server-parts";
 import { back, backTo, go } from "@/lib/go";
 
-import { AddCardWait, CardFiles, Plan } from "./card-plan";
+import { Untouched } from "./archive";
+import { AddCardWait, CardFiles, Handling, Plan } from "./card-plan";
+import { CheckFields, CheckStory, DoneWhen } from "./check";
+import { CommentChoices } from "./comment-choices";
 import { useBoardBots } from "./live";
-import { BlockSheet, useMoveActions } from "./moves";
+import { BlockSheet, sendsBack, useMoveActions } from "./moves";
 import { CardFace, StatusChip, StatusMark } from "./parts";
+import { HandlingChoice } from "./plan-fields";
+import { SendBackSheet } from "./send-back";
 
 /** A small heading and its block, the card's one section style. */
 function Block({ title, id, children }: { title: string; id: string; children: ReactNode }) {
@@ -76,6 +120,21 @@ function Words({ children }: { children: string }) {
   );
 }
 
+/** The chat the card's words were taken from, with the way back to the message. */
+function Source({ source: { chat, rowId } }: { source: CardSource }) {
+  const { t } = useTranslation();
+  const name = usePlaceName(chat);
+  const group = conversationPlace(chat)?.kind === "group";
+  return (
+    <View testID="card-source" className="flex-row flex-wrap items-center gap-3 px-1">
+      <Text size="footnote" tone="ink-2" className="min-w-40 flex-1">
+        {t(group ? "board.card.sourceGroup" : "board.card.source", { name })}
+      </Text>
+      <ShowInChat chat={chat} rowId={rowId} />
+    </View>
+  );
+}
+
 /** Where the card stands and whether its Bot keeps going until done, as chips. */
 function Standing({ card }: { card: CardView }) {
   const { t } = useTranslation();
@@ -94,22 +153,85 @@ function Standing({ card }: { card: CardView }) {
   );
 }
 
+/** Who changed the task and when, and both versions of it once it is opened. */
+function Change({ change, at, bots }: { change: TaskChange; at: string; bots: Bot[] }) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const by = bots.find(({ id }) => id === change.botId)?.name ?? change.by;
+  const line = t("board.change.line", { name: by });
+  return (
+    <View className="gap-2">
+      <Pressable
+        testID="task-change"
+        accessibilityLabel={`${line}, ${at}`}
+        accessibilityState={{ expanded: open }}
+        onPress={() => setOpen((was) => !was)}
+        className="min-h-11 flex-row items-center gap-2"
+      >
+        <Text size="footnote" className="flex-1">
+          {line}
+        </Text>
+        <Icon icon={open ? ChevronUp : ChevronDown} size={14} tone="ink-3" />
+        <Text size="caption" tone="ink-3" className="tabular-nums">
+          {at}
+        </Text>
+      </Pressable>
+      {open
+        ? (["before", "after"] as const).map((version) => (
+            <View
+              key={version}
+              testID={`task-${version}`}
+              className="gap-0.5 rounded-xl bg-fill-1 px-3 py-2.5"
+            >
+              <Text size="caption" tone="ink-2">
+                {t(`board.change.${version}`)}
+              </Text>
+              <Text size="footnote" strong selectable>
+                {change[version].title}
+              </Text>
+              <Text size="footnote" selectable>
+                {[
+                  splitSource(change[version].body).body,
+                  ...change[version].doneWhen.map((point) => `- ${point}`),
+                  change[version].handling === "handle"
+                    ? ""
+                    : t(`board.handling.${change[version].handling}`),
+                ]
+                  .filter(Boolean)
+                  .join("\n")}
+              </Text>
+            </View>
+          ))
+        : null}
+    </View>
+  );
+}
+
 /** What happened to the card, newest first, in the board's words. */
-function History({ events, bots }: { events: CardEvent[]; bots: Bot[] }) {
+function History({ card, bots }: { card: CardView; bots: Bot[] }) {
   const when = useWhen();
   const line = useHistoryLine(bots);
   return (
     <View className="gap-2.5 rounded-2xl bg-elevated px-4 py-3">
-      {[...events].reverse().map((event) => (
-        <View key={event.id} accessible className="flex-row items-baseline gap-3">
-          <Text size="footnote" className="flex-1">
-            {line(event)}
-          </Text>
-          <Text size="caption" tone="ink-3" className="tabular-nums">
-            {when.stamp(event.at)}
-          </Text>
-        </View>
-      ))}
+      {cardStory(card).map((entry) =>
+        entry.kind === "event" ? (
+          <View key={entry.event.id} accessible className="flex-row items-baseline gap-3">
+            <Text size="footnote" className="flex-1">
+              {line(entry.event)}
+            </Text>
+            <Text size="caption" tone="ink-3" className="tabular-nums">
+              {when.stamp(entry.at)}
+            </Text>
+          </View>
+        ) : (
+          <Change
+            key={entry.change.id}
+            change={entry.change}
+            at={when.stamp(entry.at)}
+            bots={bots}
+          />
+        ),
+      )}
     </View>
   );
 }
@@ -120,6 +242,10 @@ function Comments({ card, bot, bots }: { card: CardView; bot: Bot | undefined; b
   const when = useWhen();
   const [text, setText] = useState("");
   const { pending, send } = useCommentCard(card.id, () => setText(""));
+  const choices = useCardChoices(
+    card.id,
+    !card.transferTo && card.comments.some(({ author }) => bots.some(({ id }) => id === author)),
+  );
   return (
     <View className="gap-2.5">
       {card.comments.length === 0 && !card.historyIncomplete ? (
@@ -142,12 +268,19 @@ function Comments({ card, bot, bots }: { card: CardView; bot: Bot | undefined; b
                   {by?.name ?? comment.author}
                 </Text>
                 <Text size="caption" tone="ink-3" className="tabular-nums">
-                  {when.stamp(comment.at)}
+                  {comment.read && comment.author !== bot?.id
+                    ? `${when.stamp(comment.at)} · ${t("board.card.commentRead")}`
+                    : when.stamp(comment.at)}
                 </Text>
               </View>
               <Text size="footnote" selectable>
                 {comment.text}
               </Text>
+              {choices
+                .filter((set) => set.commentAt === comment.at && set.botId === comment.author)
+                .map((set) => (
+                  <CommentChoices key={set.id} cardId={card.id} set={set} />
+                ))}
             </View>
           </View>
         );
@@ -159,7 +292,12 @@ function Comments({ card, bot, bots }: { card: CardView; bot: Bot | undefined; b
             label={t("board.card.commentLabel")}
             hint={
               bot
-                ? t("board.card.commentHint", { bot: bot.name })
+                ? t(
+                    card.status === "running"
+                      ? "board.card.commentHintNow"
+                      : "board.card.commentHint",
+                    { bot: bot.name },
+                  )
                 : t("board.card.commentHintNobody")
             }
             value={text}
@@ -184,31 +322,57 @@ function Comments({ card, bot, bots }: { card: CardView; bot: Bot | undefined; b
   );
 }
 
-/** Renames a card or changes what it asks for. */
-function EditSheet({ card, onClose }: { card: CardView; onClose: () => void }) {
+/**
+ * Changes a card's words, what done means and who checks it. While a Bot works on the card this
+ * changes the task under it: the run ends and starts again on the new version.
+ */
+function EditSheet({ card, bots, onClose }: { card: CardView; bots: Bot[]; onClose: () => void }) {
   const { t } = useTranslation();
   const [title, setTitle] = useState(card.title);
-  const [body, setBody] = useState(card.body);
-  const { pending, save } = useEditCard(card.id, onClose);
+  // Where the card was taken from is no part of the words a person edits, and stays.
+  const { body: kept, source } = splitSource(card.body);
+  const [body, setBody] = useState(kept);
+  const [check, setCheck] = useState(() => checkDraft(card));
+  const [checkChanged, setCheckChanged] = useState(false);
+  const [handling, setHandling] = useState(card.handling);
+  const running = card.status === "running";
+  const worker = bots.find((each) => each.id === card.botId);
+  const edit = useEditCard(card.id, onClose);
+  const task = useChangeTask(card.id, worker, onClose);
+  const save = () => {
+    const words = {
+      title: title.trim(),
+      body: joinSource(body.trim(), source),
+      ...(checkChanged ? { check } : {}),
+    };
+    if (running) task.save({ ...words, handling });
+    // The run may end while the sheet is open, and the choice made in it still counts.
+    else edit.save(handling === card.handling ? words : { ...words, handling });
+  };
   return (
     <Sheet
       open
       onClose={onClose}
-      title={t("board.card.editTitle")}
+      title={t(running ? "board.change.title" : "board.card.editTitle")}
       footer={
         <Button
           testID="save-card"
           variant="primary"
           size="lg"
-          disabled={!title.trim()}
-          busy={pending}
-          onPress={() => save({ title: title.trim(), body: body.trim() })}
+          disabled={!title.trim() || doneProblem(check.text) !== null}
+          busy={edit.pending || task.pending}
+          onPress={save}
         >
-          {t("board.card.save")}
+          {t(running ? "board.change.title" : "board.card.save")}
         </Button>
       }
     >
       <View className="gap-5 px-5">
+        {running ? (
+          <Text size="subhead" tone="ink-2">
+            {t("board.change.note", { bot: worker?.name ?? t("board.unknownBot") })}
+          </Text>
+        ) : null}
         <Field
           label={t("board.newCard.name")}
           value={title}
@@ -222,6 +386,16 @@ function EditSheet({ card, onClose }: { card: CardView; onClose: () => void }) {
           maxLength={10_000}
           multiline
         />
+        <CheckFields
+          value={check}
+          onChange={(next) => {
+            setCheck(next);
+            setCheckChanged(true);
+          }}
+          maker={card.maker ?? card.botId ?? ""}
+          bots={bots}
+        />
+        {running ? <HandlingChoice value={handling} onChange={setHandling} /> : null}
       </View>
     </Sheet>
   );
@@ -236,12 +410,15 @@ function Actions({ card, bots }: { card: CardView; bots: Bot[] }) {
   const [moving, setMoving] = useState(false);
   const [editing, setEditing] = useState(false);
   const [blocking, setBlocking] = useState(false);
+  const [returning, setReturning] = useState(false);
   const { move, pending } = useMoveCard();
   const assignment = useAssignCard(card, bots);
   const actions = useMoveActions();
   const busy = pending || assignment.pending;
-  const bot = bots.find((each) => each.id === card.botId);
-  const name = bot?.name ?? (card.botId ? t("board.unknownBot") : t("board.onNobody"));
+  // While another Bot checks it, the card still belongs to the one that did the work.
+  const holder = card.maker ?? card.botId;
+  const bot = bots.find((each) => each.id === holder);
+  const name = bot?.name ?? (holder ? t("board.unknownBot") : t("board.onNobody"));
   const botOptions = useBotOptions(bots);
 
   const destination = card.transferTo;
@@ -274,20 +451,20 @@ function Actions({ card, bots }: { card: CardView; bots: Bot[] }) {
     <View className="gap-2">
       <Select
         label={t("board.card.giveTo")}
-        value={card.botId ?? ""}
+        value={holder ?? ""}
         options={[
           ...botOptions,
-          ...(card.botId && !bot ? [{ value: card.botId, label: name }] : []),
+          ...(holder && !bot ? [{ value: holder, label: name }] : []),
           { value: "", label: t("board.newCard.nobody") },
         ]}
         onChange={(next) => {
-          if (next !== (card.botId ?? "")) assignment.assign(next || null);
+          if (next !== (holder ?? "")) assignment.assign(next || null);
         }}
         trigger={(open) => (
           <Pressable
             testID="assign-card"
             accessibilityLabel={t("board.card.giveToNamed", { bot: name })}
-            disabled={busy}
+            disabled={busy || !!card.maker}
             onPress={open}
             className="min-h-13 flex-row items-center gap-2.5 rounded-full bg-elevated py-2 ps-3 pe-4 shadow-card"
           >
@@ -324,7 +501,7 @@ function Actions({ card, bots }: { card: CardView; bots: Bot[] }) {
           icon={PencilLine}
           variant="raised"
           disabled={busy}
-          label={t("board.card.edit")}
+          label={t(card.status === "running" ? "board.change.title" : "board.card.edit")}
           onPress={() => setEditing(true)}
         />
         {card.status === "archived" ? null : (
@@ -344,11 +521,16 @@ function Actions({ card, bots }: { card: CardView; bots: Bot[] }) {
         title={t("board.card.moveTo")}
         actions={actions(
           card.status,
-          (to) => (to === "blocked" ? setBlocking(true) : move(card, to)),
+          (to) => {
+            if (sendsBack(card.status, to)) setReturning(true);
+            else if (to === "blocked") setBlocking(true);
+            else move(card, to);
+          },
           false,
         )}
       />
-      {editing ? <EditSheet card={card} onClose={() => setEditing(false)} /> : null}
+      {editing ? <EditSheet card={card} bots={bots} onClose={() => setEditing(false)} /> : null}
+      {returning ? <SendBackSheet card={card} onOpenChange={setReturning} /> : null}
       {blocking ? (
         <BlockSheet
           open
@@ -364,14 +546,24 @@ function Actions({ card, bots }: { card: CardView; bots: Bot[] }) {
   );
 }
 
+/** An answer begun to a question this card no longer asks. */
+function Settled({ card }: { card: CardView }) {
+  const open = card.waiting && cardAnswerKey(card.id, card.waiting.since);
+  const answers = useSettledAnswers(({ key }) =>
+    key.startsWith(cardAnswerKey(card.id, null)) ? key === open : null,
+  );
+  return answers.length > 0 ? <KeptAnswers answers={answers} /> : null;
+}
+
 /**
- * A card waiting on a person: what it waits for, and the answer that settles it. The answer goes on
- * the card as a comment in the person's name and the card goes back to work. A failed card shows
- * what it failed on and is tried again, with a note or without.
+ * A card waiting on a person: what it waits for, and the answer that settles it. Questions with
+ * choices show as the form a chat's question has. The answer goes on the card as a comment in the
+ * person's name and the card goes back to work. A failed card shows what it failed on and is tried
+ * again, with a note or without.
  */
 function Waiting({
   card,
-  waiting: { stuck, reason },
+  waiting: { stuck, reason, refused, since },
   bot,
 }: {
   card: CardView;
@@ -379,55 +571,80 @@ function Waiting({
   bot: Bot | undefined;
 }) {
   const { t } = useTranslation();
-  const [answering, setAnswering] = useState(false);
-  const [text, setText] = useState("");
   const failed = stuck === "failed";
-  const answer = useAnswerCard(card.id, bot);
-  const value = text.trim();
-  const words = t(failed ? "board.card.retry" : "board.card.reply");
+  const sent = useSentLine()(card.sends);
+  const asked = { id: card.id, title: card.title, botId: card.botId, since };
+  const asks = failed ? null : cardQuestions(reason);
+  const answer = useAnswerCard(card.id, bot, since);
+  const draft = useAnswerDraft(cardPlace(asked), wordsAnswer);
+  const given = useAnswerFiles(draft.written, draft.change);
+  const value = wordsAnswer(draft.written);
+  // An answer begun earlier opens where it was left.
+  const [answering, setAnswering] = useState(value !== "");
+  const send = () =>
+    void draft.send(() =>
+      answer.mutateAsync(value).then(
+        () => {
+          setAnswering(false);
+          return true;
+        },
+        () => false,
+      ),
+    );
+  if (asks)
+    return (
+      <View className="rounded-2xl bg-elevated px-4 py-3">
+        <Text size="subhead" strong accessibilityRole="header">
+          {t(`board.stuck.${stuck}`)}
+        </Text>
+        <CardQuestionsForm card={asked} asks={asks} bot={bot} />
+      </View>
+    );
   return (
     <View className="gap-3 rounded-2xl bg-warning-soft px-4 py-3">
       <View className="flex-row items-start gap-3">
         <Icon icon={TriangleAlert} tone="warning" />
         <View className="flex-1 gap-0.5">
           <Text size="subhead" strong>
-            {t(`board.stuck.${stuck}`)}
+            {t(`board.stuck.${refused ? "refused" : stuck}`)}
           </Text>
-          {reason && failed ? (
+          {reason && refused ? (
+            <Text size="subhead" selectable>
+              {t("chat.run.refusedReason", { reason })}
+            </Text>
+          ) : reason && failed ? (
             <Folded label={t("settings.hermesUpdate.hermesSays")} text={reason} />
           ) : reason ? (
             <Text size="subhead" selectable>
               {reason}
             </Text>
           ) : null}
+          {sent && failed ? (
+            <Text testID="maybe-sent" size="subhead">
+              {sent}
+            </Text>
+          ) : null}
         </View>
       </View>
       {answering ? (
         <>
-          <Field
+          <AnswerWords
             testID="card-answer"
             label={t("board.card.answerLabel")}
-            hint={t(failed ? "board.card.retryHint" : "board.card.answerHint")}
-            value={text}
-            onChangeText={setText}
-            maxLength={2000}
-            multiline
-            autoFocus
+            files={given.of(OWN_WORDS)}
+            value={draft.written.words[OWN_WORDS] ?? ""}
+            onValue={(text) => draft.change((was) => ({ ...was, words: { [OWN_WORDS]: text } }))}
           />
+          <Text size="footnote" tone="ink-2">
+            {t(failed ? "board.card.retryHint" : "board.card.answerHint")}
+          </Text>
           <View className="items-end">
             <Button
               testID="answer-card"
               variant="primary"
-              disabled={!value && !failed}
+              disabled={(!value && !failed) || given.uploading}
               busy={answer.isPending}
-              onPress={() =>
-                answer.mutate(value, {
-                  onSuccess: () => {
-                    setAnswering(false);
-                    setText("");
-                  },
-                })
-              }
+              onPress={send}
             >
               {t(failed ? "board.card.retry" : "board.card.send")}
             </Button>
@@ -436,7 +653,7 @@ function Waiting({
       ) : (
         <View className="ms-8 items-start">
           <Button testID="reply-card" variant="primary" onPress={() => setAnswering(true)}>
-            {words}
+            {t(failed ? "board.card.retry" : "board.card.reply")}
           </Button>
         </View>
       )}
@@ -458,7 +675,8 @@ function Links({ card, onOpen }: { card: CardView; onOpen: (id: string) => void 
   );
   return relations.map((relation) => {
     const links = card.links.filter((link) => link.relation === relation);
-    const done = links.filter((link) => link.status === "done").length;
+    // Finished work goes to the archive by itself and still counts.
+    const done = links.filter(({ status }) => status === "done" || status === "archived").length;
     const own = relation === "waitsOn";
     return (
       <Block
@@ -534,30 +752,94 @@ function CardBody({
   onOpen: (id: string) => void;
 }) {
   const { t } = useTranslation();
-  const bot = bots.find((each) => each.id === card.botId);
+  const bot = bots.find((each) => each.id === cardTarget(card));
+  const note = useCardNote();
+  const quiet = card.quiet && note(card, bots.find(({ id }) => id === card.quiet?.botId)?.name);
+  const stopped = useCeilingNote()(
+    card,
+    (id) => bots.find((each) => each.id === id)?.name ?? t("board.unknownBot"),
+  );
+  const plan = usePlanOfCard(card.id).data;
   const held = heldBy(card);
   const outcome = card.result ?? card.summary;
+  const { verdicts, left, unchecked } = checkStory(card);
+  const { body, source } = splitSource(card.body);
+  const accepted = card.status === "done" && !unchecked;
+  const talks = useCardTalks(card.id, card.status === "running");
   return (
     <View className="gap-5">
       <Actions card={card} bots={bots} />
+      <CardCost card={card} />
+      <Settled card={card} />
+      {plan ? <PlanLine plan={plan} cardId={card.id} /> : null}
       {!card.transferTo && card.waiting ? (
-        <Waiting card={card} waiting={card.waiting} bot={bot} />
+        <UploadApi>
+          <Waiting
+            key={cardAnswerKey(card.id, card.waiting.since)}
+            card={card}
+            waiting={card.waiting}
+            bot={bot}
+          />
+        </UploadApi>
+      ) : null}
+      {card.untouchedSince === undefined ? null : <Untouched card={card} />}
+      {quiet ? (
+        <View testID="card-quiet">
+          <Notice icon={Clock}>{quiet}</Notice>
+        </View>
+      ) : null}
+      {stopped ? (
+        <View testID="card-stopped">
+          <Notice icon={Gauge}>{stopped}</Notice>
+        </View>
       ) : null}
       {held ? <Notice icon={Clock}>{t(`board.events.held.${held}`)}</Notice> : null}
       <Block title={t("board.card.what")} id="card-what">
-        <Words>{card.body || t("board.card.noDetails")}</Words>
+        <Words>{body || t("board.card.noDetails")}</Words>
+        {source ? <Source source={source} /> : null}
       </Block>
+      {card.doneWhen.length > 0 ? (
+        <Block title={t("board.check.doneWhen")} id="card-done-when">
+          <DoneWhen card={card} bots={bots} />
+        </Block>
+      ) : null}
       {outcome ? (
         <Block
           title={card.result ? t("board.card.result") : t("board.card.summary")}
           id="card-result"
         >
           <Words>{outcome}</Words>
+          <ClaimsMark
+            claims={card.claims}
+            botName={
+              (bots.find((each) => each.id === card.maker) ?? bot)?.name ?? t("work.plan.someone")
+            }
+          />
+          {card.status === "done" && !card.check ? (
+            <Text testID="nobody-checked" size="footnote" tone="ink-2" className="px-1">
+              {t("claims.nobodyChecked")}
+            </Text>
+          ) : null}
+        </Block>
+      ) : null}
+      {card.check && (verdicts.length > 0 || unchecked) ? (
+        <Block title={t("board.check.how")} id="card-check">
+          <CheckStory card={card} bots={bots} />
+        </Block>
+      ) : null}
+      {card.check && (left || accepted) ? (
+        <Block title={t("board.check.left")} id="card-left">
+          <Words>{left ?? t("board.check.nothingLeft")}</Words>
         </Block>
       ) : null}
       <Block title={t("board.files.title")} id="card-files">
         <CardFiles card={card} bots={bots} />
       </Block>
+      {plannable(card) ? (
+        <Block title={t("board.handling.label")} id="card-handling">
+          <Handling card={card} />
+        </Block>
+      ) : null}
       {plannable(card) ? (
         <Block title={t("board.priority.label")} id="card-plan">
           <Plan card={card} />
@@ -569,12 +851,17 @@ function CardBody({
           {t("board.card.historyIncomplete")}
         </Notice>
       ) : null}
+      {talks ? (
+        <Block title={t("activity.between.title")} id="card-between">
+          <CardTalks talks={talks} />
+        </Block>
+      ) : null}
       <Block title={t("board.card.comments")} id="card-comments">
         <Comments card={card} bot={bot} bots={bots} />
       </Block>
       {card.history.length > 0 ? (
         <Block title={t("board.card.history")} id="card-history">
-          <History events={card.history} bots={bots} />
+          <History card={card} bots={bots} />
         </Block>
       ) : null}
     </View>

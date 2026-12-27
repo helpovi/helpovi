@@ -10,6 +10,47 @@ import { go, type Path } from "@/lib/go";
 
 import { RunDetail } from "./run-detail";
 
+/** One run read in full, with the pages and views its result shows. */
+export function RunFull({
+  run,
+  botName,
+  heading,
+  own,
+  onGo,
+}: {
+  run: ListedRun;
+  botName: string;
+  /** False where the routine's name already heads what holds it. */
+  heading: boolean;
+  own?: boolean;
+  /** Opens a page; a sheet that holds this closes first. */
+  onGo?: (path: Path) => void;
+}) {
+  return (
+    <PreviewProvider
+      value={{
+        botId: run.botId,
+        botName,
+        onSend: null,
+        paths: previewPaths([run.previews]),
+        reports: false,
+        version: 0,
+      }}
+    >
+      <RunDetail
+        name={run.routine}
+        at={runAt(run)}
+        text={run.output}
+        run={run}
+        botName={botName}
+        heading={heading}
+        own={own}
+        onGo={onGo}
+      />
+    </PreviewProvider>
+  );
+}
+
 /** A run opened over the list it is in; `onGone` comes once the sheet has left the screen. */
 export function RunSheet({
   run,
@@ -39,32 +80,18 @@ export function RunSheet({
       }}
       title={run.routine}
     >
-      <PreviewProvider
-        value={{
-          botId: run.botId,
-          botName,
-          onSend: null,
-          paths: previewPaths([run.previews]),
-          reports: false,
-          version: 0,
-        }}
-      >
-        <View className="px-5">
-          <RunDetail
-            name={run.routine}
-            at={runAt(run)}
-            text={run.output}
-            run={run}
-            botName={botName}
-            heading={false}
-            own={own}
-            onGo={(path) => {
-              leave.current = path;
-              setClosing(true);
-            }}
-          />
-        </View>
-      </PreviewProvider>
+      <View className="px-5">
+        <RunFull
+          run={run}
+          botName={botName}
+          heading={false}
+          own={own}
+          onGo={(path) => {
+            leave.current = path;
+            setClosing(true);
+          }}
+        />
+      </View>
     </Sheet>
   );
 }

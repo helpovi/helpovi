@@ -1,7 +1,15 @@
 import type { Routine, RoutineList } from "@novogent/api/schemas/routines";
-import type { GalleryKey } from "@novogent/core";
-import { useBotOf } from "@novogent/core/queries";
+import { type GalleryKey, waitNeedsPerson } from "@novogent/core";
+import {
+  failingLine,
+  useBotOf,
+  useRoutineGroup,
+  useRoutineToggle,
+  useRoutineWait,
+  useSkipWaiting,
+} from "@novogent/core/queries";
 import { joinList, useTranslation } from "@novogent/i18n";
+import { Button } from "@novogent/ui-native/components/button";
 import { Icon } from "@novogent/ui-native/components/icon";
 import { Select } from "@novogent/ui-native/components/select";
 import { Notice } from "@novogent/ui-native/components/states";
@@ -13,6 +21,7 @@ import {
   CalendarCheck,
   CalendarClock,
   CookingPot,
+  Hourglass,
   type LucideIcon,
   Newspaper,
   PenLine,
@@ -164,17 +173,101 @@ export function FailingNote({
       <Icon icon={TriangleAlert} tone="warning" />
       <View className="flex-1 gap-0.5">
         <Text size="footnote" strong>
-          {failing.kind === "delivery"
-            ? t("routines.failing.delivery")
-            : t("routines.failing.run", { count: failing.times })}
+          {failingLine(failing, t)}
         </Text>
         {failing.reason ? (
-          <Text size="footnote">{t("routines.failing.reason", { reason: failing.reason })}</Text>
+          <Text size="footnote">
+            {t(failing.refused ? "chat.run.refusedReason" : "routines.failing.reason", {
+              reason: failing.reason,
+            })}
+          </Text>
         ) : null}
         <Text size="footnote" tone="ink-2">
           {t("routines.failing.help", { name: botName })}
         </Text>
       </View>
+    </View>
+  );
+}
+
+/** Why a routine waits and what ends the wait; its run can be left out while it waits. */
+export function WaitNote({ routine }: { routine: Routine }) {
+  const { t } = useTranslation();
+  const says = useRoutineWait();
+  const skipping = useSkipWaiting();
+  const { pending, toggle } = useRoutineToggle();
+  const { waits } = routine;
+  if (!waits) return null;
+  const calm = !waitNeedsPerson(waits);
+  return (
+    <View
+      testID={`waits-${waits.cause}`}
+      className={`flex-row items-start gap-2.5 rounded-xl px-3.5 py-3 ${calm ? "bg-fill-1" : "bg-warning-soft"}`}
+    >
+      <Icon icon={Hourglass} tone={calm ? "ink-2" : "warning"} />
+      <View className="flex-1 gap-0.5">
+        <Text size="footnote" strong>
+          {says.line(waits)}
+        </Text>
+        {routine.startTrouble ? (
+          <Text size="footnote">{t(`routines.starts.trouble.${routine.startTrouble.cause}`)}</Text>
+        ) : waits.reason ? (
+          <Text size="footnote">{t("routines.failing.reason", { reason: waits.reason })}</Text>
+        ) : null}
+        <Text size="footnote" tone="ink-2">
+          {says.help(waits)}
+        </Text>
+        {says.skippable(waits) ? (
+          <View className="mt-2 items-start">
+            <Button
+              testID={waits.skip ? "keep-run" : "skip-run"}
+              busy={skipping.pending(routine)}
+              onPress={() => skipping.set(routine, !waits.skip)}
+            >
+              {t(waits.skip ? "routines.waits.keep" : "routines.waits.skip")}
+            </Button>
+          </View>
+        ) : null}
+        {waits.cause === "unread" ? (
+          <View className="mt-2 items-start">
+            <Button
+              testID="run-as-before"
+              busy={pending(routine)}
+              onPress={() => toggle(routine, true)}
+            >
+              {t("routines.waits.asBefore")}
+            </Button>
+          </View>
+        ) : null}
+      </View>
+    </View>
+  );
+}
+
+/** The group a routine's results also go to, or why the newest one stayed out of it. */
+export function GroupNote({
+  routine,
+  group,
+}: {
+  routine: Routine;
+  group: NonNullable<Routine["group"]>;
+}) {
+  const { t } = useTranslation();
+  const name = useRoutineGroup(routine);
+  const { name: bot } = useBotOf(routine.botId);
+  if (name === undefined && !group.miss) return null;
+  return (
+    <View
+      testID={`routine-group-${group.miss ?? "in"}`}
+      className="rounded-xl bg-fill-1 px-3.5 py-3"
+    >
+      <Text size="footnote">
+        {group.miss
+          ? t(`routines.group.miss.${group.miss}`, { bot })
+          : name
+            ? t("routines.group.to", { group: name })
+            : t("routines.group.toOther")}
+      </Text>
     </View>
   );
 }

@@ -1,5 +1,12 @@
 import type { ListedRun } from "@novogent/api/schemas/routines";
-import { useChatWords, useRoutineWords, useRunAgain, useStopRun } from "@novogent/core/queries";
+import {
+  useChatWords,
+  useOpenedResult,
+  useRoutineWords,
+  useRunAgain,
+  useRunWords,
+  useStopRun,
+} from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Button } from "@novogent/ui-native/components/button";
 import { ListGroup, Row } from "@novogent/ui-native/components/list";
@@ -9,6 +16,9 @@ import { Play, Square, TriangleAlert } from "lucide-react-native";
 import { View } from "react-native";
 
 import { Markdown } from "@/components/chat/markdown";
+import { ClaimsMark } from "@/components/claims-mark";
+import { RunCost } from "@/components/company/work-cost";
+import { SaveAs } from "@/components/files/save-as";
 import { go, type Path } from "@/lib/go";
 
 /**
@@ -40,7 +50,9 @@ export function RunDetail({
   onGo?: (path: Path) => void;
 }) {
   const { t } = useTranslation();
+  useOpenedResult(run);
   const words = useRoutineWords();
+  const says = useRunWords();
   const { duration } = useChatWords();
   const again = useRunAgain();
   const stopping = useStopRun();
@@ -64,18 +76,27 @@ export function RunDetail({
               ? t("chat.run.meta", { bot: botName, when: words.momentOfRun(run, when) })
               : botName,
             took,
+            run ? says.late(run) : null,
+            run ? says.wentOn(run) : null,
           ]
             .filter(Boolean)
             .join(" · ")}
+          {run ? <RunCost run={run} /> : null}
         </Text>
       </View>
 
       {run?.outcome === "failed" ? (
         <Notice tone="danger" icon={TriangleAlert}>
           {[
-            t("chat.run.failed"),
-            ...(run.reason ? [t("chat.run.reason", { reason: run.reason })] : []),
+            t(run.refused ? "chat.run.refused" : "chat.run.failed"),
+            ...(run.reason ? [says.instead(run)] : []),
           ].join("\n")}
+        </Notice>
+      ) : null}
+
+      {run?.outcome === "undelivered" || (run?.outcome === "cut" && output) ? (
+        <Notice tone="warning" icon={TriangleAlert}>
+          {t(`routines.runs.${run.outcome}`)}
         </Notice>
       ) : null}
 
@@ -99,17 +120,25 @@ export function RunDetail({
       ) : null}
 
       <View className="gap-2">
-        <Text size="footnote" tone="ink-2" strong accessibilityRole="header">
-          {t("chat.run.result")}
-        </Text>
+        <View className="flex-row items-center justify-between gap-3">
+          <Text size="footnote" tone="ink-2" strong accessibilityRole="header" className="shrink">
+            {t("chat.run.result")}
+          </Text>
+          {output ? <SaveAs look="icon" size="sm" source={{ name, text: output }} /> : null}
+        </View>
         {output ? (
-          <Markdown text={output} at={when} />
+          <>
+            <Markdown text={output} at={when} />
+            <ClaimsMark claims={run?.claims} botName={botName} />
+          </>
         ) : (
           <Text size="subhead" tone="ink-2">
             {run?.outcome === "quiet"
               ? t("routines.runs.quietLine")
               : run
-                ? t("chat.run.noResult")
+                ? run.outcome === "failed"
+                  ? t("chat.run.noResult")
+                  : says.instead(run)
                 : t("chat.run.gone")}
           </Text>
         )}
@@ -133,7 +162,7 @@ export function RunDetail({
               busy={again.pending(run)}
               onPress={() => again.start(run)}
             >
-              {t("chat.run.runAgain")}
+              {t(run.outcome === "missed" ? "routines.runs.runMissed" : "chat.run.runAgain")}
             </Button>
           )}
           {own ? null : (

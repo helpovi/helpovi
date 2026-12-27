@@ -8,6 +8,7 @@ import { ListGroup, Row } from "@novogent/ui-native/components/list";
 import { Segmented } from "@novogent/ui-native/components/segmented";
 import { Sheet } from "@novogent/ui-native/components/sheet";
 import { EmptyState, ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
+import { Text } from "@novogent/ui-native/components/text";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarDays, Plus } from "lucide-react-native";
 import { useRef, useState } from "react";
@@ -21,15 +22,18 @@ import { TabPage } from "@/components/shell/tab-page";
 import { useRoomy } from "@/lib/device";
 import { back, go } from "@/lib/go";
 
+import { ChatWaits } from "./chat-waits";
+import { JobSheet } from "./job-sheet";
 import { RoutinesHeld } from "./parts";
+import { type ChosenJob, ReadyJobs } from "./ready-jobs";
 import { RoutineCalendar } from "./routine-calendar";
 import { RoutineList } from "./routine-list";
 import { RoutinePane } from "./routine-pane";
 import { RunsList } from "./runs-list";
 
 export interface RoutinesSearch {
-  /** `calendar` shows the routines on a calendar, `runs` every routine's runs, instead of the list. */
-  view?: "calendar" | "runs";
+  /** Instead of the list: the calendar, every routine's runs, or the ready jobs to choose from. */
+  view?: "calendar" | "runs" | "ready";
   span?: CalendarSpan;
   /** The day the calendar is around, `YYYY-MM-DD`. */
   day?: string;
@@ -38,12 +42,16 @@ export interface RoutinesSearch {
   routine?: string;
 }
 
-type RoutinesView = "list" | "calendar" | "runs";
+type RoutinesView = "list" | "calendar" | "runs" | "ready";
+
+/** What a row of the sheet leads to: the ready jobs, or a routine of one Bot. */
+type Choice = { ready: true } | { botId: string };
 
 /**
  * Every Bot's routines on one page: grouped by when they next run, with the open one beside the
- * list where the screen has room; all of them on a calendar (`?view=calendar`); or every run they
- * made (`?view=runs`). On a phone the page is a section of Work, and the bar opens the calendar.
+ * list where the screen has room; all of them on a calendar (`?view=calendar`); every run they made
+ * (`?view=runs`); or the ready jobs to choose one from (`?view=ready`). On a phone the page is a
+ * section of Work, and the bar opens the calendar.
  */
 export function AllRoutines({
   search,
@@ -63,7 +71,12 @@ export function AllRoutines({
   const all = useEveryRoutine();
   const toggle = useRoutineToggle();
   const [choosing, setChoosing] = useState(false);
-  const chosen = useRef<string | null>(null);
+  const chosen = useRef<Choice | null>(null);
+  const choice = (made: Choice) => {
+    chosen.current = made;
+    setChoosing(false);
+  };
+  const [job, setJob] = useState<ChosenJob | null>(null);
 
   const machines = useBotMachines();
   const known = (bots.data ?? []).map((bot) => ({
@@ -88,17 +101,20 @@ export function AllRoutines({
       : routines.find((r) => r.id === search.routine && r.botId === search.bot);
   const add = t("routines.newRoutine");
   const choose = () => setChoosing(true);
-  const beside = split && view === "list";
+  const beside = split && (view === "list" || view === "runs");
 
   const views = (
     <Segmented
       look="view"
       legend={t("routines.calendar.views")}
       value={view}
-      options={(["list", "calendar", "runs"] as const).map((value) => ({
-        value,
-        label: t(`routines.calendar.${value}`),
-      }))}
+      options={[
+        ...(["list", "calendar", "runs"] as const).map((value) => ({
+          value,
+          label: t(`routines.calendar.${value}`),
+        })),
+        ...(available.length ? [{ value: "ready" as const, label: t("readyJobs.open") }] : []),
+      ]}
       onChange={(next) => onSearch({ view: next === "list" ? undefined : next })}
     />
   );
@@ -171,13 +187,32 @@ export function AllRoutines({
       ) : (
         <>
           <RoutinesHeld list={all.data} />
-          {!any && offline.size ? null : !any ? (
+          {view === "list" ? <ChatWaits /> : null}
+          {view === "ready" && available.length ? (
+            <>
+              {any ? <View className="max-w-lg">{views}</View> : null}
+              <Text size="subhead" tone="ink-2" className="px-1">
+                {t("readyJobs.intro")}
+              </Text>
+              <ReadyJobs onChoose={setJob} />
+              <OwnRoutine bots={available} />
+            </>
+          ) : !any && offline.size ? null : !any ? (
             <>
               <EmptyState
                 title={t("routines.allEmptyTitle")}
-                body={t(available.length ? "routines.allEmptyBody" : "routines.allEmptyNone")}
+                body={t(
+                  available.length || roster.canMake
+                    ? "routines.allEmptyBody"
+                    : "routines.allEmptyNone",
+                )}
               />
-              {available.length ? <BotChoices bots={available} onPick={addFor} /> : null}
+              {available.length ? (
+                <>
+                  <ReadyJobs onChoose={setJob} />
+                  <OwnRoutine bots={available} />
+                </>
+              ) : null}
             </>
           ) : (
             <>
@@ -219,28 +254,52 @@ export function AllRoutines({
         open={choosing}
         onClose={() => setChoosing(false)}
         onGone={() => {
-          const id = chosen.current;
+          const made = chosen.current;
           chosen.current = null;
-          if (id) addFor(id);
+          if (!made) return;
+          if ("ready" in made) onSearch({ view: "ready" });
+          else addFor(made.botId);
         }}
         title={t("routines.newFor")}
       >
-        <View className="px-4">
-          <BotChoices
-            bots={available}
-            onPick={(id) => {
-              chosen.current = id;
-              setChoosing(false);
-            }}
-          />
+        <View className="gap-4 px-4">
+          <ListGroup>
+            <Row
+              testID="ready-jobs"
+              title={t("readyJobs.title")}
+              subtitle={t("readyJobs.intro")}
+              opens
+              onPress={() => choice({ ready: true })}
+            />
+          </ListGroup>
+          <BotChoices bots={available} onPick={(botId) => choice({ botId })} />
         </View>
       </Sheet>
+      {job ? <JobSheet job={job.key} bots={job.bots} onClose={() => setJob(null)} /> : null}
     </TabPage>
   );
 }
 
 /** Opens a Bot's routines with the new-routine sheet up. */
 const addFor = (botId: string) => go(`/bots/${botId}/routines?new=true`);
+
+/** Below the ready jobs: the way to a routine in the person's own words. */
+function OwnRoutine({ bots }: { bots: Bot[] }) {
+  const { t } = useTranslation();
+  return (
+    <View className="gap-2">
+      <View className="px-1">
+        <Text size="title" accessibilityRole="header">
+          {t("readyJobs.own")}
+        </Text>
+        <Text size="footnote" tone="ink-2">
+          {t("readyJobs.ownIntro")}
+        </Text>
+      </View>
+      <BotChoices bots={bots} onPick={addFor} />
+    </View>
+  );
+}
 
 /** Each Bot as a row that starts a routine for it. */
 function BotChoices({ bots, onPick }: { bots: Bot[]; onPick: (id: string) => void }) {

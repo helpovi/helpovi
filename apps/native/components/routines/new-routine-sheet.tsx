@@ -1,5 +1,12 @@
-import type { Preset, Routine } from "@novogent/api/schemas/routines";
-import { FIELD_WORDS, type GalleryKey, IDEAS, type RoutineDraft, WHEN_KINDS } from "@novogent/core";
+import type { Preset, Routine, RoutineChoices } from "@novogent/api/schemas/routines";
+import {
+  FIELD_WORDS,
+  type GalleryKey,
+  IDEAS,
+  looksAtApp,
+  type RoutineDraft,
+  WHEN_KINDS,
+} from "@novogent/core";
 import { type NewRoutineView, useNewRoutine } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Button } from "@novogent/ui-native/components/button";
@@ -10,7 +17,10 @@ import { Sheet } from "@novogent/ui-native/components/sheet";
 import { ListSkeleton, Notice } from "@novogent/ui-native/components/states";
 import { Text } from "@novogent/ui-native/components/text";
 import { ChevronLeft, ChevronRight, TriangleAlert } from "lucide-react-native";
+import { useRef } from "react";
 import { I18nManager, View } from "react-native";
+
+import { go } from "@/lib/go";
 
 import { CheckField, Choices, Field, FooterNote } from "./controls";
 import { Glyph } from "./parts";
@@ -34,13 +44,17 @@ export function NewRoutineSheet({
   onCreated?: (routine: Routine) => void;
 }) {
   const { t } = useTranslation();
+  // Its page opens once the sheet has left; before that it would open behind it.
+  const tried = useRef<Routine | null>(null);
   const form = useNewRoutine({
     botId,
     botName,
     open,
-    onCreated: (routine) => {
+    onCreated: (routine, wasTried) => {
+      // What a trial found, and the switch that turns the routine on, are on its own page.
+      if (wasTried) tried.current = routine;
       onOpenChange(false);
-      onCreated?.(routine);
+      if (!wasTried) onCreated?.(routine);
     },
   });
   const { view, preset, loading, problem } = form;
@@ -49,6 +63,11 @@ export function NewRoutineSheet({
     <Sheet
       open={open}
       onClose={() => onOpenChange(false)}
+      onGone={() => {
+        const made = tried.current;
+        tried.current = null;
+        if (made) go(`/bots/${botId}/routines/${made.id}`);
+      }}
       title={form.title}
       footer={
         view.page === "pick" ? undefined : (
@@ -59,11 +78,22 @@ export function NewRoutineSheet({
               variant="primary"
               size="lg"
               onPress={form.submit}
-              disabled={Boolean(problem) || loading}
-              busy={form.pending}
+              disabled={Boolean(problem) || loading || form.trying}
+              busy={form.pending && !form.trying}
             >
-              {form.pending ? t("routines.form.adding") : t("routines.form.add")}
+              {form.pending && !form.trying ? t("routines.form.adding") : t("routines.form.add")}
             </Button>
+            <View className="mt-2">
+              <Button
+                testID="try-routine"
+                size="lg"
+                onPress={form.tryFirst}
+                disabled={Boolean(problem) || loading || (form.pending && !form.trying)}
+                busy={form.trying}
+              >
+                {t("routines.trial.first")}
+              </Button>
+            </View>
           </View>
         )
       }
@@ -84,8 +114,10 @@ export function NewRoutineSheet({
             loading={loading}
             draft={form.draft}
             onDraft={form.setDraft}
+            botId={botId}
             botName={botName}
             channels={form.channels}
+            groups={form.groups}
             review={form.review}
             checks={form.owner}
             past={problem === "past"}
@@ -179,8 +211,10 @@ function PageForm({
   loading,
   draft,
   onDraft,
+  botId,
   botName,
   channels,
+  groups,
   review,
   checks,
   past,
@@ -192,8 +226,10 @@ function PageForm({
   loading: boolean;
   draft: RoutineDraft;
   onDraft: (draft: RoutineDraft) => void;
+  botId: string;
   botName: string;
-  channels: { id: string; name: string }[];
+  channels: RoutineChoices["channels"];
+  groups: RoutineChoices["groups"];
   review: boolean;
   /** Only an owner sets a check, which runs on the server itself. */
   checks: boolean;
@@ -273,13 +309,16 @@ function PageForm({
             onChange={onDraft}
             kinds={view.page === "own" ? WHEN_KINDS : ["time"]}
             singleDay={preset?.days === "one"}
+            botId={botId}
             botName={botName}
+            owner={checks}
             channels={channels}
+            groups={groups}
             review={review}
             past={past}
             notify
           />
-          {checks ? (
+          {checks && !looksAtApp(draft) ? (
             <CheckField
               value={draft.check}
               onChange={(check) => onDraft({ ...draft, check })}

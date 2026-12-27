@@ -1,5 +1,6 @@
-import type { CardPriority } from "@novogent/api/schemas/board";
+import type { CardHandling, CardPriority } from "@novogent/api/schemas/board";
 import type { Bot } from "@novogent/api/schemas/bots";
+import { checkDraft, doneProblem } from "@novogent/core";
 import {
   instantOf,
   type Moment,
@@ -27,8 +28,9 @@ import { PickedFiles, usePickedFiles } from "@/components/files/picked-files";
 import { removeTemporary } from "@/lib/temporary-files";
 import { useUploadClient } from "@/lib/upload";
 
+import { CheckFields } from "./check";
 import { PickFiles } from "./pick-files";
-import { AddWait, MomentFields, PriorityChoice } from "./plan-fields";
+import { AddWait, HandlingChoice, MomentFields, PriorityChoice } from "./plan-fields";
 
 /**
  * A new task: what it is, what to do, its files, which Bot does it, how soon, after which tasks and
@@ -51,7 +53,9 @@ export function NewCardSheet({
   const [botId, setBotId] = useState<string>(bots[0]?.id ?? "");
   const botOptions = useBotOptions(bots);
   const [goalMode, setGoalMode] = useState(false);
+  const [check, setCheck] = useState(checkDraft);
   const [priority, setPriority] = useState<CardPriority>("normal");
+  const [handling, setHandling] = useState<CardHandling>("handle");
   const [moment, setMoment] = useState<Moment | null>(null);
   const [waits, setWaits] = useState<Waitable[]>([]);
   const [missing, setMissing] = useState(false);
@@ -70,13 +74,16 @@ export function NewCardSheet({
     const past = until !== undefined && !(until > Date.now());
     setMissing(!title.trim());
     setLate(past);
-    if (title.trim() && !past)
+    if (title.trim() && !past && !doneProblem(check.text))
       create({
         title,
         body,
         botId,
         goalMode,
+        // The Bot picked last may be the one that was to check it.
+        check: check.checker === botId ? { ...check, checker: "" } : check,
         priority,
+        handling,
         waits,
         files: picked.files.map(({ file }) => file),
         ...(until === undefined ? {} : { until }),
@@ -136,6 +143,13 @@ export function NewCardSheet({
           options={[...botOptions, { value: "", label: t("board.newCard.nobody") }]}
           onChange={setBotId}
         />
+        <View className="gap-1.5">
+          <Text size="subhead" strong>
+            {t("board.handling.label")}
+          </Text>
+          <HandlingChoice value={handling} onChange={setHandling} />
+        </View>
+        <CheckFields value={check} onChange={setCheck} maker={botId} bots={bots} />
         <View className="gap-1.5">
           <Text size="subhead" strong>
             {t("board.priority.label")}

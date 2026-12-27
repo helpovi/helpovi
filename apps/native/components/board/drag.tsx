@@ -54,22 +54,26 @@ function useDrag(): Dragging {
 }
 
 const HOLD_MS = 300;
+/** A held card let go within this many points of where it was held did not move. */
+const IN_PLACE = 10;
 /** The held card's width, and how far over the finger it floats so its title stays in sight. */
 const GHOST = { width: 260, lift: 72 };
 
 /**
  * Lets the board's cards be held and dragged onto its columns; `onMove` gets each drop Hermes may
  * take. With `tray` the columns a card can go to come up at the top of the screen while it is held,
- * for a board that shows one column at a time.
+ * for a board that shows one column at a time. `onHold` gets a card held and let go where it was.
  */
 export function BoardDrag({
   children,
   tray,
   onMove,
+  onHold,
 }: {
   children: ReactNode;
   tray: boolean;
   onMove: (id: string, to: BoardColumn) => void;
+  onHold: (id: string) => void;
 }) {
   const { t } = useTranslation();
   const root = useRef<View>(null);
@@ -137,14 +141,17 @@ export function BoardDrag({
             under.value = column;
             scheduleOnRN(hover, column);
           })
-          .onEnd((_event, done) => {
-            if (done && under.value) scheduleOnRN(onMove, card.id, under.value);
+          .onEnd((event, done) => {
+            if (!done) return;
+            if (under.value) scheduleOnRN(onMove, card.id, under.value);
+            else if (Math.hypot(event.translationX, event.translationY) < IN_PLACE)
+              scheduleOnRN(onHold, card.id);
           })
           .onFinalize(() => {
             scheduleOnRN(end);
           }),
     };
-  }, [held, over, put, onMove, places, under, x, y, origin]);
+  }, [held, over, put, onMove, onHold, places, under, x, y, origin]);
 
   const ghost = useAnimatedStyle(() => ({
     transform: [
@@ -225,11 +232,22 @@ function TrayColumn({ column }: { column: BoardColumn }) {
   );
 }
 
-/** A card's place in its list: held, it drags onto another column while its place stays faded. */
-export function CardItem({ card, children }: { card: BoardCard; children: ReactNode }) {
+/**
+ * A card's place in its list: held, it drags onto another column while its place stays faded.
+ * `still` keeps it where it is, while several cards are picked.
+ */
+export function CardItem({
+  card,
+  still = false,
+  children,
+}: {
+  card: BoardCard;
+  still?: boolean;
+  children: ReactNode;
+}) {
   const { held, gestureFor } = useDrag();
   return (
-    <GestureDetector gesture={gestureFor(card)}>
+    <GestureDetector gesture={still ? Gesture.Pan().enabled(false) : gestureFor(card)}>
       <View collapsable={false} className={held?.id === card.id ? "opacity-40" : ""}>
         {children}
       </View>

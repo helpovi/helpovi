@@ -1,6 +1,7 @@
+import { conversationPlace } from "@novogent/api/schemas/conversation";
 import { fileCategory } from "@novogent/api/schemas/file-kinds";
 import { dayKey, draftZone, fileSize } from "@novogent/core";
-import { type Given, useGiveTask } from "@novogent/core/queries";
+import { type Given, type GiveStart, useGiveTask } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { hueForBot } from "@novogent/tokens";
 import { Button, IconButton } from "@novogent/ui-native/components/button";
@@ -10,14 +11,16 @@ import { Pressable } from "@novogent/ui-native/components/pressable";
 import { Segmented } from "@novogent/ui-native/components/segmented";
 import { Sheet } from "@novogent/ui-native/components/sheet";
 import { Text } from "@novogent/ui-native/components/text";
-import { ArrowUpRight, X } from "lucide-react-native";
+import { ArrowUpRight, CornerUpLeft, X } from "lucide-react-native";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 
 import { PickFiles } from "@/components/board/pick-files";
+import { HandlingChoice } from "@/components/board/plan-fields";
 import { BotFace } from "@/components/bot-face";
 import { DateField } from "@/components/date-field";
 import { FILE_ICONS } from "@/components/files/icons";
+import { usePlaceName } from "@/components/for-you/reminders";
 import { useBotMachines } from "@/components/roster/machines";
 import { ClockChoice } from "@/components/routines/clock-choice";
 import { Choices } from "@/components/routines/controls";
@@ -43,18 +46,50 @@ export function GiveTaskSheet({
   open,
   onClose,
   botId,
+  start,
 }: {
   open: boolean;
   onClose: () => void;
   /** The Bot it opens for; the person may still pick another. */
   botId: string | null;
+  /** What was taken from a chat, filled in for the person to change. */
+  start?: GiveStart;
 }) {
   // The form lives from one opening until its sheet has left, so each starts empty and a send still
   // on its way is let go instead of answering the next opening.
   const [shown, setShown] = useState(open);
   if (open && !shown) setShown(true);
   if (!shown) return null;
-  return <GiveTask open={open} close={onClose} onGone={() => setShown(false)} botId={botId} />;
+  return (
+    <GiveTask
+      open={open}
+      close={onClose}
+      onGone={() => setShown(false)}
+      botId={botId}
+      start={start}
+    />
+  );
+}
+
+/** That the card will lead back to the chat its words were taken from, and the way to leave it out. */
+function SourceLine({ chat, onDrop }: { chat: string; onDrop: () => void }) {
+  const { t } = useTranslation();
+  const name = usePlaceName(chat);
+  const group = conversationPlace(chat)?.kind === "group";
+  return (
+    <View testID="give-source" className="min-h-11 flex-row items-center gap-2 ps-1">
+      <Icon icon={CornerUpLeft} size={16} tone="ink-2" />
+      <Text size="footnote" tone="ink-2" className="flex-1">
+        {t(group ? "shell.give.sourceGroup" : "shell.give.source", { name })}
+      </Text>
+      <IconButton
+        testID="give-drop-source"
+        icon={X}
+        label={t("shell.give.dropSource")}
+        onPress={onDrop}
+      />
+    </View>
+  );
 }
 
 function GiveTask({
@@ -62,11 +97,13 @@ function GiveTask({
   close,
   onGone,
   botId: asked,
+  start,
 }: {
   open: boolean;
   close: () => void;
   onGone: () => void;
   botId: string | null;
+  start?: GiveStart;
 }) {
   const { t, i18n } = useTranslation();
   const { roster } = useShell();
@@ -75,6 +112,7 @@ function GiveTask({
     roster,
     machines: useBotMachines(),
     sender: useUploadClient(),
+    start,
   });
   const { options, botId, whoNote, needsTarget, nameOf, attached } = give;
   const { when, draft, setDraftPart, scheduled, late, busy, failed, given } = give;
@@ -208,6 +246,28 @@ function GiveTask({
                 />
               </View>
             ))}
+            {give.bringing.map(({ key, name }) => (
+              <View
+                key={key}
+                testID={`give-bringing-${name}`}
+                className="min-h-11 flex-row items-center gap-2 rounded-full bg-fill-1 ps-3.5"
+              >
+                <Text
+                  size="footnote"
+                  tone="ink-2"
+                  numberOfLines={1}
+                  accessibilityLiveRegion="polite"
+                  className="flex-1"
+                >
+                  {t("shell.give.bringing", { name })}
+                </Text>
+                <IconButton
+                  icon={X}
+                  label={t("shell.give.detach", { name })}
+                  onPress={() => give.leaveOut(key)}
+                />
+              </View>
+            ))}
             <View className="items-start">
               <PickFiles
                 testID="give-attach"
@@ -216,6 +276,7 @@ function GiveTask({
                 onPick={give.attach}
               />
             </View>
+            {give.source ? <SourceLine chat={give.source.chat} onDrop={give.dropSource} /> : null}
           </View>
 
           {needsTarget ? (
@@ -339,6 +400,15 @@ function GiveTask({
               >
                 {give.whenNote}
               </Text>
+            </View>
+          ) : null}
+
+          {when === "now" ? (
+            <View className="gap-2 px-5">
+              <Text size="subhead" strong>
+                {t("board.handling.label")}
+              </Text>
+              <HandlingChoice value={give.handling} onChange={give.setHandling} />
             </View>
           ) : null}
         </View>

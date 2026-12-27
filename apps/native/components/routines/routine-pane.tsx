@@ -6,7 +6,9 @@ import {
   useResultWords,
   useReviewOffered,
   useRoutineActions,
+  useRoutineSentLine,
   useRoutineToggle,
+  useRoutineTrial,
   useRoutineWords,
   useStopRun,
 } from "@novogent/core/queries";
@@ -17,19 +19,37 @@ import { Card, ListGroup, Row } from "@novogent/ui-native/components/list";
 import { Sheet } from "@novogent/ui-native/components/sheet";
 import { Switch } from "@novogent/ui-native/components/switch";
 import { Text } from "@novogent/ui-native/components/text";
-import { ChevronDown, ChevronUp, Pencil, Play, Square, Trash2 } from "lucide-react-native";
+import {
+  ChevronDown,
+  ChevronUp,
+  FlaskConical,
+  Pencil,
+  Play,
+  Square,
+  Trash2,
+} from "lucide-react-native";
 import { type ReactNode, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { BotFace } from "@/components/bot-face";
 import { MONO } from "@/components/chat/markdown";
+import { RoutineCost } from "@/components/company/work-cost";
 import { ModelSheet } from "@/components/model/model-sheet";
 import { go } from "@/lib/go";
 
 import { EditRoutineSheet } from "./edit-routine-sheet";
-import { CheckerChoice, FailingNote, ReportNote } from "./parts";
+import { CheckerChoice, FailingNote, GroupNote, ReportNote, WaitNote } from "./parts";
+import {
+  AfterChangesChoice,
+  IfMissedChoice,
+  RemembersRow,
+  StartsFromChoice,
+} from "./routine-choices";
 import { RoutineHookSection } from "./routine-hook";
+import { RoutineStart } from "./routine-start";
+import { RoutineWorth } from "./routine-worth";
 import { RunHistory, RunStrip, Tile } from "./run-history";
+import { TrialCard } from "./trial-card";
 import { NotifyChoice, ResultChoice } from "./when-fields";
 
 function Heading({ children }: { children: string }) {
@@ -77,6 +97,8 @@ export function RoutinePane({
     },
   });
   const resultWords = useResultWords(botName);
+  const sent = useRoutineSentLine(routine);
+  const trying = useRoutineTrial(routine);
 
   const name = words.name(routine);
   const on = routine.status === "on";
@@ -134,9 +156,20 @@ export function RoutinePane({
             </Text>
           </Tile>
           <RunStrip routine={routine} botId={botId} fast={act.fast} />
+          <RoutineCost routine={routine} live={routine.running || act.fast} />
         </View>
-        {routine.failing && on ? <FailingNote failing={routine.failing} botName={botName} /> : null}
+        {routine.waits ? (
+          <WaitNote routine={routine} />
+        ) : routine.failing && on ? (
+          <FailingNote failing={routine.failing} botName={botName} />
+        ) : null}
         {routine.report ? <ReportNote report={routine.report} /> : null}
+        {routine.group ? <GroupNote routine={routine} group={routine.group} /> : null}
+        {sent ? (
+          <Text testID="maybe-sent" size="footnote" tone="ink-2">
+            {sent}
+          </Text>
+        ) : null}
         <View className="flex-row flex-wrap gap-2">
           {routine.running ? (
             <Button
@@ -160,6 +193,16 @@ export function RoutinePane({
               {act.starting ? t("routines.detail.starting") : t("routines.detail.runNow")}
             </Button>
           )}
+          {trying.trial || routine.status === "done" ? null : (
+            <Button
+              testID="routine-try"
+              icon={FlaskConical}
+              onPress={trying.start}
+              busy={trying.starting}
+            >
+              {t("routines.trial.try")}
+            </Button>
+          )}
           <Button testID="routine-edit" icon={Pencil} onPress={() => setEditing(true)}>
             {t("routines.detail.edit")}
           </Button>
@@ -168,6 +211,15 @@ export function RoutinePane({
           </Button>
         </View>
       </Card>
+
+      <TrialCard
+        routine={routine}
+        trying={trying}
+        onTurnOn={() => {
+          toggle.toggle(routine, true);
+          trying.end();
+        }}
+      />
 
       <View className="gap-1.5">
         <Heading>{t("routines.detail.does", { name: botName })}</Heading>
@@ -200,6 +252,13 @@ export function RoutinePane({
           onPress={() => setPicking(true)}
         />
       </ListGroup>
+      {routine.schedule.kind === "once" ? null : (
+        <RemembersRow
+          value={act.remembers}
+          busy={act.changing}
+          onChange={(remembers) => act.change({ remembers })}
+        />
+      )}
 
       <View className="gap-1.5">
         <View className="flex-row items-center justify-between gap-3">
@@ -216,14 +275,39 @@ export function RoutinePane({
         <RunHistory routine={routine} botId={botId} botName={botName} fast={act.fast} />
       </View>
 
+      {routine.startsWhen ? (
+        <RoutineStart routine={routine} startsWhen={routine.startsWhen} botName={botName} />
+      ) : null}
+
       <RoutineHookSection
         botId={botId}
         routineId={routine.id}
         routineName={name}
+        listsCalls={!routine.startsWhen}
         onStarted={act.started}
       />
 
-      <Details routine={routine} result={resultWords.name(routine.result)} />
+      <Details routine={routine} result={resultWords.name(routine.result)}>
+        {routine.schedule.kind === "once" ? null : (
+          <RoutineWorth botId={botId} routineId={routine.id} />
+        )}
+        {/* A check, a watched page or an app already decides whether the Bot is woken. */}
+        {routine.check ||
+        routine.watch ||
+        routine.startsWhen ||
+        routine.schedule.kind === "once" ? null : (
+          <AfterChangesChoice
+            value={act.onlyAfterChanges}
+            onChange={(onlyAfterChanges) => act.change({ onlyAfterChanges })}
+          />
+        )}
+        <StartsFromChoice
+          routine={routine}
+          value={act.startsFrom}
+          onChange={(startsFrom) => act.change({ startsFrom })}
+        />
+        <IfMissedChoice value={act.ifMissed} onChange={(ifMissed) => act.change({ ifMissed })} />
+      </Details>
 
       <Sheet open={choosing} onClose={() => setChoosing(false)} title={t("routines.detail.result")}>
         <View className="gap-5 px-5 pb-2">
@@ -285,8 +369,16 @@ export function RoutinePane({
   );
 }
 
-/** What Hermes keeps of the routine, folded until it is asked for. */
-function Details({ routine, result }: { routine: Routine; result: string }) {
+/** What Hermes keeps of the routine and its rarer choices, folded until they are asked for. */
+function Details({
+  routine,
+  result,
+  children,
+}: {
+  routine: Routine;
+  result: string;
+  children: ReactNode;
+}) {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
   return (
@@ -348,6 +440,7 @@ function Details({ routine, result }: { routine: Routine; result: string }) {
           <Detail term={t("routines.detail.routineId")}>
             <Code>{routine.id}</Code>
           </Detail>
+          <View className="gap-4 pt-2">{children}</View>
         </View>
       ) : null}
     </Card>

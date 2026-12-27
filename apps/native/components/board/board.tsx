@@ -4,11 +4,13 @@ import {
   type CardAround,
   cardTarget,
   cardWith,
+  type ManyCards,
   phoneColumns,
   type ShownColumn,
   useBoardColumns,
   useBoardLive,
   useCardFacts,
+  useManyCards,
   useMoveCard,
 } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
@@ -19,30 +21,35 @@ import { Pressable } from "@novogent/ui-native/components/pressable";
 import { Menu } from "@novogent/ui-native/components/select";
 import { EmptyState, ListSkeleton, LoadError, Notice } from "@novogent/ui-native/components/states";
 import { Text } from "@novogent/ui-native/components/text";
-import { Ellipsis, Plus, TriangleAlert } from "lucide-react-native";
-import { useCallback, useState } from "react";
+import { Clock, Ellipsis, Plus, TriangleAlert } from "lucide-react-native";
+import { useState } from "react";
 import { ScrollView, useWindowDimensions, View } from "react-native";
 
+import { KindsSheet } from "@/components/plans/kinds-sheet";
 import { useShell } from "@/components/shell/shell-context";
 import { TabPage } from "@/components/shell/tab-page";
 import { useRoomy } from "@/lib/device";
 import { go } from "@/lib/go";
 
+import { ArchiveSheet } from "./archive";
 import { CardPanel } from "./card-page";
 import { BoardDrag, CardItem, useColumnDrop } from "./drag";
 import { useBoardBots } from "./live";
-import { BlockSheet, useMoveActions } from "./moves";
+import { BoardMenu, MANY_ROOM, ManyBar, PickedMark } from "./many";
+import { BlockSheet, sendsBack, useMoveActions } from "./moves";
 import { NewCardSheet } from "./new-card";
 import {
   CardFace,
   CommentCount,
   GoalNote,
   PartsBar,
+  PlanMark,
   PriorityMark,
   StatusChip,
   StatusMark,
 } from "./parts";
 import { useCardSearch } from "./search";
+import { SendBackSheet } from "./send-back";
 import { useWorkTitle, WorkSwitch } from "./work-switch";
 
 /** What the board's address keeps, so Back and a shared link find the same view. */
@@ -55,25 +62,28 @@ export interface BoardSearch {
   column?: BoardColumn;
 }
 
-/** What a pick or a drop does: waiting on a person asks for the reason first. */
+/** What a pick or a drop does: waiting on a person and taking back finished work ask for words first. */
 type Pick = (card: BoardCard, to: CardMove) => void;
 
 /** What a card shows and does, the same in a phone's column and in a lane. */
 interface CardProps {
   around: CardAround;
   selected?: string | undefined;
+  many: ManyCards;
   onOpen: (id: string) => void;
   onPick: Pick;
 }
 
 /**
  * A card in its column: its Bot and team, its title and what to know at a glance, then where it
- * stands. A press opens it; held, it drags to another column; its "…" button moves it too.
+ * stands. A press opens it; held, it drags to another column; its "…" button moves it too. While
+ * several are picked, a press picks it or lets it go.
  */
 function BoardCardItem({
   card,
   around,
   selected,
+  many,
   onOpen,
   onPick,
   chip = false,
@@ -81,14 +91,17 @@ function BoardCardItem({
   const { t } = useTranslation();
   const [menu, setMenu] = useState(false);
   const actions = useMoveActions();
-  const { bot, name, reason, time } = useCardFacts(card, around);
-  const chosen = selected === card.id;
+  const { bot, name, reason, note, time } = useCardFacts(card, around);
+  const picked = many.has(card.id);
+  const chosen = many.picking ? picked : selected === card.id;
   const said = [
     card.title,
     name,
     t(`board.columns.${card.status}`),
     reason,
+    note,
     card.progress ? t("board.progress", card.progress) : null,
+    card.plan ? t("work.plan.onCard", card.plan) : null,
     card.priority === "high"
       ? t("board.priority.highOnCard")
       : card.priority === "low"
@@ -98,12 +111,13 @@ function BoardCardItem({
     time,
   ];
   return (
-    <CardItem card={card}>
+    <CardItem card={card} still={many.picking}>
       <Pressable
         testID={`card-${card.id}`}
+        accessibilityRole={many.picking ? "checkbox" : "button"}
         accessibilityLabel={said.filter(Boolean).join(", ")}
-        accessibilityState={{ selected: chosen }}
-        onPress={() => onOpen(card.id)}
+        accessibilityState={many.picking ? { checked: picked } : { selected: chosen }}
+        onPress={() => (many.picking ? many.toggle(card.id) : onOpen(card.id))}
         className={`rounded-3xl border-2 bg-elevated px-4 py-3.5 shadow-card ${
           chosen ? "border-ink" : "border-transparent"
         }`}
@@ -136,6 +150,14 @@ function BoardCardItem({
             {card.summary}
           </Text>
         ) : null}
+        {note ? (
+          <View testID="card-note" className="mt-2 flex-row items-start gap-1.5">
+            <Icon icon={Clock} size={16} tone="ink-2" />
+            <Text size="footnote" tone="ink-2" className="flex-1">
+              {note}
+            </Text>
+          </View>
+        ) : null}
         {card.progress ? (
           <View className="mt-3 flex-row items-center gap-2">
             <PartsBar done={card.progress.done} total={card.progress.total} />
@@ -147,6 +169,7 @@ function BoardCardItem({
         <View className="mt-3 flex-row flex-wrap items-center gap-x-2.5 gap-y-1.5">
           {chip ? <StatusChip status={card.status} /> : null}
           <PriorityMark card={card} />
+          {card.plan ? <PlanMark plan={card.plan} /> : null}
           {card.goalMode ? <GoalNote /> : null}
           {card.commentCount > 0 ? <CommentCount count={card.commentCount} /> : null}
           {time ? (
@@ -156,7 +179,11 @@ function BoardCardItem({
           ) : null}
         </View>
       </Pressable>
-      {card.transferTo ? null : (
+      {many.picking ? (
+        <View pointerEvents="none" className="absolute end-4 top-4">
+          <PickedMark on={picked} />
+        </View>
+      ) : card.transferTo ? null : (
         <View className="absolute end-2 top-2">
           <IconButton
             testID={`card-menu-${card.id}`}
@@ -230,6 +257,15 @@ function Lane({ column, width, ...props }: CardProps & { column: ShownColumn; wi
 const EMPTY_LANE = 132;
 const LANE_GAP = 12;
 
+/** The columns with only one Bot's cards, or all of them without a Bot. */
+const ofBot = (columns: ShownColumn[], bot: string | undefined, around: CardAround) =>
+  bot
+    ? columns.map((column) => ({
+        ...column,
+        cards: column.cards.filter((card) => cardWith(card, bot, around)),
+      }))
+    : columns;
+
 /**
  * The wide board: a pill for each Bot with cards, which narrows the columns to that Bot's, then the
  * columns side by side in Hermes's workflow order, sharing the width the empty ones leave.
@@ -275,10 +311,7 @@ function WideBoard({
         ]
       : []),
   ];
-  const shown = columns.map((column) => ({
-    ...column,
-    cards: chosen ? column.cards.filter((card) => cardWith(card, chosen, around)) : column.cards,
-  }));
+  const shown = ofBot(columns, chosen, around);
   const full = shown.filter((column) => column.cards.length > 0).length;
   const left = room - 32 - (shown.length - full) * EMPTY_LANE - (shown.length - 1) * LANE_GAP;
   const lane = Math.max(LANE, full > 0 ? left / full : LANE);
@@ -383,34 +416,48 @@ export function BoardScreen({
     team.bots,
   );
   const [adding, setAdding] = useState(false);
+  const [archive, setArchive] = useState(false);
+  const [kinds, setKinds] = useState(false);
   const [blockingId, setBlockingId] = useState<string | null>(null);
+  const [returning, setReturning] = useState<{ id: string; title: string } | null>(null);
   const { move } = useMoveCard();
+  const many = useManyCards(cards, team.bots);
   useBoardLive();
   const showActions = size > 0 || partial;
+  // An empty board can still have an archive.
+  const menu = (
+    <BoardMenu
+      onSelect={size > 0 ? () => many.start() : undefined}
+      onArchive={() => setArchive(true)}
+      onKinds={() => setKinds(true)}
+    />
+  );
   const cardSearch = useCardSearch(!wide && size > 0);
   const phone = phoneColumns(columns, cardSearch.searched, around, search.column);
 
   const blocking = cards.find((card) => card.id === blockingId && !card.transferTo);
   const pick: Pick = (card, to) => {
     if (card.transferTo) return;
-    if (to === "blocked") setBlockingId(card.id);
+    if (sendsBack(card.status, to)) setReturning({ id: card.id, title: card.title });
+    else if (to === "blocked") setBlockingId(card.id);
     else move(card, to);
   };
-  const dropped = useCallback(
-    (id: string, to: BoardColumn) => {
-      const card = cards.find((each) => each.id === id);
-      if (!card || card.transferTo || to === "running" || to === "review") return;
-      if (to === "blocked") setBlockingId(card.id);
-      else move(card, to);
-    },
-    [cards, move],
-  );
+  const dropped = (id: string, to: BoardColumn) => {
+    const card = cards.find((each) => each.id === id);
+    if (card && to !== "running" && to !== "review") pick(card, to);
+  };
+  const held = (id: string) => {
+    if (!wide) many.start(id);
+  };
   const open = (id: string) => {
     if (roomy) onSearch({ card: id === search.card ? undefined : id });
     else go(`/board/${id}`);
   };
   const add = () => setAdding(true);
-  const shared: CardProps = { around, onOpen: open, onPick: pick };
+  const shared: CardProps = { around, many, onOpen: open, onPick: pick };
+  const onScreen = wide
+    ? ofBot(columns, search.bot, around).flatMap((column) => column.cards)
+    : (phone.found.find((column) => column.status === phone.open)?.cards ?? []);
 
   const page = (
     <TabPage
@@ -420,16 +467,20 @@ export function BoardScreen({
       lead={wide ? undefined : <WorkSwitch />}
       field={cardSearch.field}
       search={cardSearch.search}
+      below={many.picking ? MANY_ROOM : 0}
       actions={
-        !wide && showActions ? (
-          <IconButton
-            testID="add-card"
-            icon={Plus}
-            variant="primary"
-            label={t("board.add")}
-            onPress={add}
-          />
-        ) : undefined
+        <>
+          {menu}
+          {!wide && showActions ? (
+            <IconButton
+              testID="add-card"
+              icon={Plus}
+              variant="primary"
+              label={t("board.add")}
+              onPress={add}
+            />
+          ) : null}
+        </>
       }
       action={
         wide && showActions ? (
@@ -504,9 +555,10 @@ export function BoardScreen({
   return (
     <View className="flex-1 flex-row bg-bg">
       <View className="flex-1">
-        <BoardDrag onMove={dropped} tray={!wide}>
+        <BoardDrag onMove={dropped} onHold={held} tray={!wide}>
           {page}
         </BoardDrag>
+        {many.picking ? <ManyBar many={many} shown={onScreen} bots={team.bots} /> : null}
       </View>
       {roomy && search.card ? (
         <CardPanel
@@ -515,6 +567,11 @@ export function BoardScreen({
           onOpen={(card) => onSearch({ card })}
           onClose={() => onSearch({ card: undefined })}
         />
+      ) : null}
+      {archive ? <ArchiveSheet onClose={() => setArchive(false)} /> : null}
+      {kinds ? <KindsSheet bots={team.bots} onClose={() => setKinds(false)} /> : null}
+      {returning ? (
+        <SendBackSheet card={returning} onOpenChange={(up) => !up && setReturning(null)} />
       ) : null}
       {adding ? (
         <NewCardSheet

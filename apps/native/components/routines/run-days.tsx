@@ -68,11 +68,14 @@ export const sameRun = (run: ListedRun) => `${routineKey(run.botId, run.routineI
 export function RunDays({
   runs,
   botOf,
+  current,
   onOpen,
 }: {
   runs: readonly ListedRun[];
   /** Whose runs they are; left out on a routine's own page. */
   botOf?: (id: string) => RunBot;
+  /** The run read beside the list. */
+  current?: ListedRun | null;
   onOpen: (run: ListedRun) => void;
 }) {
   const { t, i18n } = useTranslation();
@@ -95,6 +98,7 @@ export function RunDays({
             row={row}
             run={run}
             bot={botOf?.(run.botId)}
+            current={current != null && sameRun(current) === sameRun(run)}
             onOpen={() => onOpen(run)}
           />
         ) : null;
@@ -107,12 +111,14 @@ function RunRow({
   row,
   run,
   bot,
+  current,
   onOpen,
 }: {
   row: RunListRow;
   run: ListedRun;
   /** Whose run it is; left out on the routine's own page, where the outcome names the row. */
   bot?: RunBot;
+  current: boolean;
   onOpen: () => void;
 }) {
   const { t } = useTranslation();
@@ -128,7 +134,8 @@ function RunRow({
     : run.outcome === "running" || run.outcome === "unknown"
       ? null
       : says.instead(run, row.kind === "run" ? 1 : row.runs.length);
-  const line = [said, says.late(run)].filter(Boolean).join(" · ");
+  const line = [says.wentOn(run), said, says.late(run)].filter(Boolean).join(" · ");
+  const outcome = t(run.refused ? "routines.runs.refusedStatus" : look.label);
   const needs = waiting > 0 ? t("chat.run.needsYou", { count: waiting }) : null;
   return (
     <Pressable
@@ -136,15 +143,16 @@ function RunRow({
       accessibilityRole="button"
       accessibilityLabel={[
         t("routines.runs.open", { routine: run.routine, time }),
-        bot ? bot.name : t(look.label),
+        bot ? bot.name : outcome,
         status,
         line,
         needs,
       ]
         .filter(Boolean)
         .join(", ")}
+      accessibilityState={{ selected: current }}
       onPress={onOpen}
-      className="min-h-14 flex-row items-start gap-3 px-4 py-3 active:bg-fill-2"
+      className={`min-h-14 flex-row items-start gap-3 px-4 py-3 active:bg-fill-2 ${current ? "bg-fill-1" : ""}`}
     >
       {bot ? (
         <BotFace botId={bot.id} hue={hueForBot(bot)} size={28} />
@@ -154,7 +162,7 @@ function RunRow({
       <View className="flex-1 gap-0.5">
         <View className="flex-row items-baseline gap-2">
           <Text size="subhead" strong tone={quiet ? "ink-2" : "ink"} className="flex-1">
-            {bot ? run.routine : t(look.label)}
+            {bot ? run.routine : outcome}
           </Text>
           <Text size="footnote" tone="ink-2" className="tabular-nums">
             {time}

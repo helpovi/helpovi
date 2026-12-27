@@ -1,6 +1,12 @@
 import type { Routine } from "@novogent/api/schemas/routines";
-import { groupDays, groupRoutines, routineKey } from "@novogent/core";
-import { lastRunText, useRoutineToggle, useRoutineWords } from "@novogent/core/queries";
+import { groupDays, groupRoutines, routineKey, waitNeedsPerson } from "@novogent/core";
+import {
+  failingLine,
+  lastRunText,
+  useRoutineToggle,
+  useRoutineWait,
+  useRoutineWords,
+} from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Card } from "@novogent/ui-native/components/list";
 import { Switch } from "@novogent/ui-native/components/switch";
@@ -59,7 +65,9 @@ export function RoutineList({
             <Card>
               {group.routines.map((routine, index) => (
                 <View key={routineKey(routine.botId, routine.id)}>
-                  {index > 0 ? <View className="ms-18 me-4 h-px bg-line" /> : null}
+                  {index > 0 ? (
+                    <View className={`me-4 h-px bg-line ${showBot ? "ms-18" : "ms-4"}`} />
+                  ) : null}
                   <RoutineRow
                     routine={routine}
                     bot={botOf(routine.botId)}
@@ -105,24 +113,27 @@ function RoutineRow({
   const name = words.name(routine);
   const schedule = words.schedule(routine);
   const on = routine.status === "on";
-  const failing = on && !routine.running ? routine.failing : null;
+  const waits = routine.running ? undefined : routine.waits;
+  const says = useRoutineWait();
+  const failing = on && !routine.running && !waits ? routine.failing : null;
+  const attention = failing !== null || (waits !== undefined && waitNeedsPerson(waits));
 
   // What the row says under the name: running, paused, failing, or when it runs or how it went.
   const state = routine.running
     ? t("routines.card.running")
-    : routine.status === "paused"
-      ? t("routines.card.paused")
-      : routine.status === "done"
-        ? t("routines.card.done")
-        : failing
-          ? failing.kind === "delivery"
-            ? t("routines.failing.delivery")
-            : t("routines.failing.run", { count: failing.times })
-          : split
-            ? schedule
-            : routine.nextRunAt !== null
-              ? t("routines.card.next", { when: words.next(routine) })
-              : lastRunText(routine, t, words.moment);
+    : waits
+      ? says.line(waits)
+      : routine.status === "paused"
+        ? t("routines.card.paused")
+        : routine.status === "done"
+          ? t("routines.card.done")
+          : failing
+            ? failingLine(failing, t)
+            : split
+              ? schedule
+              : routine.nextRunAt !== null
+                ? t("routines.card.next", { when: words.next(routine) })
+                : lastRunText(routine, t, words.moment);
   const line = showBot ? `${bot.name} · ${state}` : state;
 
   return (
@@ -137,9 +148,12 @@ function RoutineRow({
         onPress={onOpen}
         className="min-h-16 flex-1 flex-row items-center gap-3 py-2.5 ps-4 active:bg-fill-2"
       >
-        <View className={on ? "" : "opacity-45"}>
-          <BotFace botId={routine.botId} hue={bot.hue} size={44} />
-        </View>
+        {/* On a list of one Bot's routines its face on every row says nothing. */}
+        {showBot ? (
+          <View className={on ? "" : "opacity-45"}>
+            <BotFace botId={routine.botId} hue={bot.hue} size={44} />
+          </View>
+        ) : null}
         <View className="flex-1">
           <Text size="subhead" strong numberOfLines={2}>
             {name}
@@ -150,10 +164,10 @@ function RoutineRow({
             </Text>
           )}
           <View className="flex-row items-center gap-1.5">
-            {failing ? <View className="size-1.75 rounded-full bg-warning" /> : null}
+            {attention ? <View className="size-1.75 rounded-full bg-warning" /> : null}
             <Text
               size="caption"
-              tone={failing ? "ink" : split ? "ink-2" : "ink-3"}
+              tone={attention ? "ink" : split ? "ink-2" : "ink-3"}
               numberOfLines={2}
               className="shrink tabular-nums"
             >

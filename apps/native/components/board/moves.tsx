@@ -5,14 +5,14 @@ import { Button } from "@novogent/ui-native/components/button";
 import { Field } from "@novogent/ui-native/components/field";
 import type { MenuAction } from "@novogent/ui-native/components/select";
 import { Sheet } from "@novogent/ui-native/components/sheet";
-import { Archive, ArrowRight } from "lucide-react-native";
+import { Archive, ArrowRight, RotateCcw } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";
 
 /**
  * The moves Hermes takes from where a card stands, as a menu's actions, then Archive unless the
- * caller has its own. Waiting on a person asks for the reason first, so the caller decides what a
- * pick does.
+ * caller has its own. A finished card is sent back instead of moved. Waiting on a person and
+ * sending back ask for the reason first, so the caller decides what a pick does.
  */
 export function useMoveActions(): (
   status: CardStatus,
@@ -21,16 +21,22 @@ export function useMoveActions(): (
 ) => MenuAction[] {
   const { t } = useTranslation();
   return (status, onPick, archive = true) => [
-    ...cardMoves(status).map((to) => ({
-      label: t(`board.columns.${to}`),
-      icon: ArrowRight,
-      onPress: () => onPick(to),
-    })),
+    ...(status === "done"
+      ? [{ label: t("board.sendBack.action"), icon: RotateCcw, onPress: () => onPick("ready") }]
+      : cardMoves(status).map((to) => ({
+          label: t(`board.columns.${to}`),
+          icon: ArrowRight,
+          onPress: () => onPick(to),
+        }))),
     ...(archive && status !== "archived"
       ? [{ label: t("board.card.archive"), icon: Archive, onPress: () => onPick("archived") }]
       : []),
   ];
 }
+
+/** Whether a move takes finished work back, which the sheet that sends it back does instead. */
+export const sendsBack = (status: CardStatus, to: CardMove): boolean =>
+  status === "done" && to !== "archived";
 
 /** Asks what a card waits for before it is marked as waiting on a person. */
 export function BlockSheet({

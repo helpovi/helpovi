@@ -4,6 +4,7 @@ import { useRecentRuns, waitingOn } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { hueForBot } from "@novogent/tokens";
 import { FilterPills } from "@novogent/ui-native/components/filter-pills";
+import { Card } from "@novogent/ui-native/components/list";
 import { Select } from "@novogent/ui-native/components/select";
 import { EmptyState, ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
 import { Text } from "@novogent/ui-native/components/text";
@@ -11,9 +12,10 @@ import { useState } from "react";
 import { View } from "react-native";
 
 import { BotFace } from "@/components/bot-face";
+import { useRoomy } from "@/lib/device";
 
 import { type RunBot, RunDays, sameRun } from "./run-days";
-import { RunSheet } from "./run-sheet";
+import { RunFull, RunSheet } from "./run-sheet";
 
 type Filter = "all" | "needs" | "failed";
 
@@ -21,10 +23,12 @@ const some = (count: number) => (count > 0 ? { count } : {});
 
 /**
  * Every routine's runs, newest first and by day: what each one found, which ones wait on the person
- * and which failed, filtered by those or by Bot. A run opens in full in a sheet.
+ * and which failed, filtered by those or by Bot. A run opens in full beside the list where the
+ * screen has room, else in a sheet.
  */
 export function RunsList({ bots }: { bots: Bot[] }) {
   const { t } = useTranslation();
+  const split = useRoomy();
   const [filter, setFilter] = useState<Filter>("all");
   const [bot, setBot] = useState("");
   const [run, setRun] = useState<ListedRun | null>(null);
@@ -42,8 +46,9 @@ export function RunsList({ bots }: { bots: Bot[] }) {
     (each) => !bot || each.botId === bot,
   );
   const withRuns = [...new Set(all.map((each) => each.botId))];
-  // The list reads itself again while the sheet is up; the open run is told as it stands now.
+  // The list reads itself again while a run is open; it is told as it stands now.
   const live = run && (all.find((each) => sameRun(each) === sameRun(run)) ?? run);
+  const beside = split ? ((live && shown.includes(live) ? live : shown[0]) ?? null) : null;
 
   return (
     <View className="gap-4">
@@ -94,14 +99,30 @@ export function RunsList({ bots }: { bots: Bot[] }) {
           title={all.length === 0 ? t("routines.runs.nothingYet") : t("routines.runs.nothingHere")}
         />
       ) : (
-        <RunDays runs={shown} botOf={botOf} onOpen={setRun} />
+        <View className={split ? "flex-row items-start gap-4" : "gap-4"}>
+          <View className={split ? "w-96 gap-4" : "gap-4"}>
+            <RunDays runs={shown} botOf={botOf} current={beside} onOpen={setRun} />
+          </View>
+          {beside ? (
+            <Card className="flex-1 px-5 py-5">
+              <RunFull
+                key={sameRun(beside)}
+                run={beside}
+                botName={botOf(beside.botId).name}
+                heading
+              />
+            </Card>
+          ) : null}
+        </View>
       )}
 
-      <RunSheet
-        run={live}
-        botName={live ? botOf(live.botId).name : ""}
-        onGone={() => setRun(null)}
-      />
+      {split ? null : (
+        <RunSheet
+          run={live}
+          botName={live ? botOf(live.botId).name : ""}
+          onGone={() => setRun(null)}
+        />
+      )}
     </View>
   );
 }

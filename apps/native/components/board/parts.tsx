@@ -9,6 +9,7 @@ import {
   ChevronsDown,
   ChevronsUp,
   Infinity as GoalIcon,
+  ListTree,
   MessageSquare,
 } from "lucide-react-native";
 import { View } from "react-native";
@@ -87,6 +88,24 @@ export function CardFace({
       size={size}
       state={status === "running" ? "working" : status === "blocked" ? "waiting" : "idle"}
     />
+  );
+}
+
+/** The work in parts a card is one of, as how many are done. */
+export function PlanMark({ plan }: { plan: NonNullable<BoardCard["plan"]> }) {
+  const { t } = useTranslation();
+  return (
+    <View
+      accessible
+      testID={`plan-${plan.id}`}
+      accessibilityLabel={t("work.plan.onCard", plan)}
+      className="flex-row items-center gap-1"
+    >
+      <Icon icon={ListTree} size={14} tone="ink-3" />
+      <Text size="caption" tone="ink-2" className="tabular-nums">
+        {`${plan.done}/${plan.total}`}
+      </Text>
+    </View>
   );
 }
 

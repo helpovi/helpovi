@@ -1,10 +1,16 @@
-import { CARD_PRIORITIES, type CardPriority } from "@novogent/api/schemas/board";
+import {
+  CARD_HANDLINGS,
+  CARD_PRIORITIES,
+  type CardHandling,
+  type CardPriority,
+} from "@novogent/api/schemas/board";
 import { dayKey } from "@novogent/core";
 import type { Moment, Waitable } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Button } from "@novogent/ui-native/components/button";
 import { Segmented } from "@novogent/ui-native/components/segmented";
 import { Select } from "@novogent/ui-native/components/select";
+import { Text } from "@novogent/ui-native/components/text";
 import { Plus } from "lucide-react-native";
 import { View } from "react-native";
 
@@ -35,6 +41,36 @@ export function PriorityChoice({
         label: t(`board.priority.${each}`),
       }))}
     />
+  );
+}
+
+/** What the Bot does before it asks, with what the picked way tells it in a line under it. */
+export function HandlingChoice({
+  value,
+  onChange,
+  surface,
+}: {
+  value: CardHandling;
+  onChange: (value: CardHandling) => void;
+  surface?: "card" | "ground";
+}) {
+  const { t } = useTranslation();
+  return (
+    <View testID={`handling-${value}`} className="gap-2">
+      <Segmented
+        legend={t("board.handling.label")}
+        value={value}
+        onChange={onChange}
+        surface={surface}
+        options={CARD_HANDLINGS.map((each) => ({
+          value: each,
+          label: t(`board.handling.short.${each}`),
+        }))}
+      />
+      <Text size="footnote" tone="ink-2" accessibilityLiveRegion="polite" className="px-1">
+        {t(`board.handling.note.${value}`)}
+      </Text>
+    </View>
   );
 }
 
