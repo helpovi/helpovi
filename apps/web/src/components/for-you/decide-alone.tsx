@@ -1,10 +1,11 @@
 import type { DecideAloneOffer } from "@novogent/api/schemas/decide-alone";
 import { useDecideAloneOffer } from "@novogent/core/queries";
-import { Button } from "@novogent/ui/components/button";
 import { Signpost } from "lucide-react";
 
 import { Notice } from "@/components/states";
 import { useBotNames } from "@/lib/use-bot-names";
+
+import { YesNo } from "./yes-no";
 
 /** The kinds of question a Bot may be left to decide, one card each with what speaks for it. */
 export function DecideAloneOffers({ offers }: { offers: readonly DecideAloneOffer[] }) {
@@ -38,20 +39,7 @@ function OfferCard({ offer }: { offer: DecideAloneOffer }) {
         ))}
       </ul>
       <p className="mt-2 text-pretty break-words text-ink-2">{reach}</p>
-      <div className="mt-2.5 flex flex-wrap gap-2">
-        <Button
-          size="sm"
-          variant="primary"
-          data-action="yes"
-          disabled={busy}
-          onClick={() => answer(true)}
-        >
-          {yes}
-        </Button>
-        <Button size="sm" data-action="no" disabled={busy} onClick={() => answer(false)}>
-          {no}
-        </Button>
-      </div>
+      <YesNo yes={yes} no={no} busy={busy} answer={answer} />
     </Notice>
   );
 }

@@ -1,10 +1,11 @@
 import type { SendSuggestion } from "@novogent/api/schemas/send-trust";
 import { useSendSuggestion } from "@novogent/core/queries";
-import { Button } from "@novogent/ui/components/button";
 import { Send } from "lucide-react";
 
 import { Notice } from "@/components/states";
 import { useBotNames } from "@/lib/use-bot-names";
+
+import { YesNo } from "./yes-no";
 
 /** The ways of sending the counts speak for letting go, or for holding again, one card each. */
 export function SendSuggestions({ suggestions }: { suggestions: readonly SendSuggestion[] }) {
@@ -35,20 +36,7 @@ function SuggestionCard({ suggestion }: { suggestion: SendSuggestion }) {
     >
       <h2 className="font-medium">{title}</h2>
       <p className="mt-0.5 text-pretty break-words text-ink-2">{line}</p>
-      <div className="mt-2.5 flex flex-wrap gap-2">
-        <Button
-          size="sm"
-          variant="primary"
-          data-action="yes"
-          disabled={busy}
-          onClick={() => answer(true)}
-        >
-          {yes}
-        </Button>
-        <Button size="sm" data-action="no" disabled={busy} onClick={() => answer(false)}>
-          {no}
-        </Button>
-      </div>
+      <YesNo yes={yes} no={no} busy={busy} answer={answer} />
     </Notice>
   );
 }
