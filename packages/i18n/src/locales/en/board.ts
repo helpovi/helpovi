@@ -68,7 +68,7 @@ export const board = {
     label: "Let it use as much as it needs",
     hint: "Otherwise a Bot that uses far more on this task than on its others is stopped once, and the Bot above it goes on from there.",
     lifted: "This task can use as much as it needs",
-    back: "The limit on use counts for this task again",
+    back: "If it uses far more than usual, this task can be stopped again",
     stopped:
       "{{bot}} was stopped once. It had used {{used}} tokens on this task, and its tasks usually take {{usual}}.",
     stoppedEarly:

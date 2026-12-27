@@ -69,7 +69,7 @@ export const board: Catalog["board"] = {
     label: "Gerektiği kadar kullansın",
     hint: "Açık değilse, bu görevde diğerlerinden çok daha fazla kullanım yapan Bot bir kez durdurulur ve üstündeki Bot kaldığı yerden devam eder.",
     lifted: "Bu görev gerektiği kadar kullanabilir",
-    back: "Kullanım sınırı bu görev için yeniden geçerli",
+    back: "Her zamankinden çok daha fazla kullanırsa bu görev yeniden durdurulabilir",
     stopped:
       "{{bot}} bir kez durduruldu. Bu görevde {{used}} token kullanmıştı, görevleri ise genelde {{usual}} tutuyor.",
     stoppedEarly:

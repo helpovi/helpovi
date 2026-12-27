@@ -29,7 +29,7 @@ export const botPage: Catalog["botPage"] = {
   },
   weeks: {
     title: "Haftadan haftaya",
-    titleAll: "Bütün Botlar, haftadan haftaya",
+    titleAll: "Bütün Bot’lar, haftadan haftaya",
     footer: "Vurgulu çubuk bu haftanın şimdiye kadarki kısmı.",
     footerSince:
       "{{day}} haftasından beri sayılıyor. Vurgulu çubuk bu haftanın şimdiye kadarki kısmı.",

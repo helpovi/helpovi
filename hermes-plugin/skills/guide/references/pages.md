@@ -8,7 +8,7 @@ Send the person to a page with a Markdown link to its path, such as [Model setti
 - `/waiting`: For you, everything that waits for this person.
 - `/bots`: every Bot. `/bots/new`: make one. `/bots/from-link`: make one from a template link.
 - `/bots/<id>`: a Bot's chat.
-- `/bots/<id>/about`: who it is, its instructions and how it answers.
+- `/bots/<id>/about`: who it is, its instructions and how it answers. An owner also sees week by week how often it asked and how much of its work came back.
 - `/bots/<id>/abilities`: its tools and know-how.
 - `/bots/<id>/actions`: what it did lately.
 - `/bots/<id>/connections`: its connections to services.
@@ -36,7 +36,7 @@ Send the person to a page with a Markdown link to its path, such as [Model setti
 - `/company/decisions`: decisions and requests. `/company/decisions/<id>`: one of them.
 - `/company/goals`: goals and projects.
 - `/company/organization`: who reports to whom and what each Bot keeps.
-- `/company/budget`: this month's spending and the limits. `/company/usage`: cost and tokens over the last weeks.
+- `/company/budget`: this month's spending and the limits. `/company/usage`: cost and tokens over the last weeks, and for an owner the same weekly counts for all Bots.
 - `/company/activity`: which Bot worked when, and what Bots asked each other.
 - `/company/reports`: the reports Bots published. `/company/reports/<id>`: one report. `/company/reports/scorecard/<week>`: a week's scorecard.
 - `/company/policy`: the operating policy.
