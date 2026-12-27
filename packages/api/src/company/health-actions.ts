@@ -12,6 +12,7 @@ import {
   signInEnds,
   templates,
   updateCheck,
+  vault,
   type HermesHub,
 } from "@novogent/hermes";
 import { z } from "zod";
@@ -246,6 +247,12 @@ const checkWords = (text: string) => {
   return diagnostic(text) === text ? line.slice(0, CHECK_REASON_MAX) : "";
 };
 
+/** Hermes's words when it refused a call, on its API or its gateway; an error of ours says nothing of it. */
+const refusalWords = (error: unknown): string => {
+  if (error instanceof HermesApiError) return error.reason;
+  return error instanceof Error && vault.gatewayErrorCode(error) !== null ? error.message : "";
+};
+
 async function startCheck(hub: HermesHub, profile: string, part: CheckPart) {
   if (await hermesStatus.gatewayIsOld(hub.install)) return { state: "outdated" as const };
   try {
@@ -253,8 +260,7 @@ async function startCheck(hub: HermesHub, profile: string, part: CheckPart) {
     return { state: "started" as const, id: await start(hub, profile) };
   } catch (error) {
     // A Hermes that takes no message or no routine is what the trial looks for.
-    const reason = error instanceof HermesApiError ? checkWords(error.reason) : "";
-    return { state: "failed" as const, reason };
+    return { state: "failed" as const, reason: checkWords(refusalWords(error)) };
   }
 }
 

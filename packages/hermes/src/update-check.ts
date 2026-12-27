@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import type { HermesHub } from "./hub";
-import { failureOf } from "./routine-trials";
+import { failureOf, heldCalls } from "./routine-trials";
 import {
   cronJobSchema,
   HermesRoutines,
@@ -9,6 +9,7 @@ import {
   RUN_MESSAGES,
   TRIAL_MARK,
   trialOf,
+  type CronRun,
   type RunFailure,
 } from "./routines";
 import { isFailureNotice } from "./turn-failure";
@@ -41,6 +42,8 @@ const messagesSchema = z.object({
     z.object({
       role: z.string(),
       content: z.unknown().optional(),
+      tool_call_id: text,
+      tool_calls: z.unknown().optional(),
       display_kind: text,
       display_metadata: z.record(z.string(), z.unknown()).nullish(),
     }),
@@ -118,6 +121,10 @@ export async function startRoutine(
   return job.id;
 }
 
+/** Why a time passed without a chat: Hermes refused the run before it began, or missed it. */
+const refusedFire = ({ summary, output }: CronRun): string =>
+  (output !== null && /^(?:FAILED|CANCELLED|MISSED) · ([\s\S]+)$/.exec(summary ?? "")?.[1]) || "";
+
 export async function readRoutine(
   hub: HermesHub,
   profile: string,
@@ -125,11 +132,11 @@ export async function readRoutine(
 ): Promise<CheckOutcome> {
   const [run] = await new HermesRoutines(hub.api).recentRuns({ id, profile }, 1);
   if (!run || run.running || run.endedAt === null) return running;
-  // Hermes keeps a time it missed as a row without a chat: nothing ran.
-  if (run.usedTools === null) return failed("");
-  const reason = failureOf(run, false);
+  if (run.usedTools === null) return failed(refusedFire(run));
+  const messages = await readMessages(hub, profile, run.id);
+  const reason = failureOf(run, heldCalls(messages).length > 0);
   if (reason !== null) return failed(reason || run.error || "", run.failure);
-  const outcome = outcomeOf(await readMessages(hub, profile, run.id));
+  const outcome = outcomeOf(messages);
   // A run that ended without a word did not do what it was asked.
   return outcome.state === "running" ? failed("") : outcome;
 }

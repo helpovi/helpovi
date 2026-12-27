@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { HermesHub } from "./hub";
+import { ANSWERS } from "./routine-trials";
 import { TRIAL_MARK } from "./routines";
 import { outcomeOf, readRoutine, startRoutine } from "./update-check";
 
@@ -43,6 +44,7 @@ test("the trial's routine sends nothing, replaces an earlier one and is read by 
   const calls: string[] = [];
   let body: Record<string, unknown> = {};
   let runs: object[] = [];
+  let messages: object[] = [user, { role: "assistant", content: "OK" }];
   const job = (id: string, name: string) => ({ id, name, profile: "ada" });
   Object.defineProperty(hub.api, "request", {
     value: async (
@@ -52,8 +54,7 @@ test("the trial's routine sends nothing, replaces an earlier one and is read by 
     ) => {
       calls.push(`${method} ${path}`);
       const answer = () => {
-        if (path.endsWith("/messages"))
-          return { messages: [user, { role: "assistant", content: "OK" }] };
+        if (path.endsWith("/messages")) return { messages };
         if (path.endsWith("/routines/due")) return { runs: [] };
         if (path.endsWith("/runs")) return { runs };
         if (path.endsWith("/cancel")) return {};
@@ -77,4 +78,22 @@ test("the trial's routine sends nothing, replaces an earlier one and is read by 
   assert.equal((await readRoutine(hub, "ada", "new")).state, "works");
   runs = [{ id: "r2", source: "other", title: "MISSED", started_at: 60, ended_at: 60 }];
   assert.equal((await readRoutine(hub, "ada", "new")).state, "failed");
+
+  const why = "[blocked_config] provider credential missing: No provider is set up";
+  const refused = { source: "cron_output", title: `FAILED · ${why}`, preview: why };
+  runs = [{ id: "r3", ...refused, started_at: 60, ended_at: 60 }];
+  const { state, reason } = await readRoutine(hub, "ada", "new");
+  assert.deepEqual([state, reason], ["failed", why], "a run refused before it began says why");
+
+  const call = { id: "c1", function: { name: "memory_save", arguments: "{}" } };
+  messages = [
+    user,
+    { role: "assistant", content: "", tool_calls: [call] },
+    { role: "tool", tool_call_id: "c1", content: JSON.stringify({ error: ANSWERS.change }) },
+    { role: "assistant", content: "OK" },
+  ];
+  const verdict = { cron_execution_id: "e4", execution_outcome: { status: "failed" } };
+  runs = [{ id: "r4", source: "cron", ...verdict, started_at: 60, ended_at: 70 }];
+  const held = await readRoutine(hub, "ada", "new");
+  assert.equal(held.state, "works", "Hermes calls a run failed whose only call the trial held");
 });
