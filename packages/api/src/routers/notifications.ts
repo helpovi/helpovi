@@ -3,9 +3,15 @@ import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 
 import { companyDirectory } from "../company/installations";
-import { personProcedure, protectedProcedure, signedInProcedure } from "../index";
+import {
+  personProcedure,
+  protectedProcedure,
+  signedInProcedure,
+  superadminProcedure,
+} from "../index";
 import { runningTopic } from "../live/running-topic";
 import { notifierFor, NotificationsError } from "../push/notifier";
+import { offAlarmFor, OffAlarmError } from "../push/off-alarm";
 import {
   callPersonInputSchema,
   callPersonResultSchema,
@@ -26,6 +32,12 @@ import {
   updateNotificationsInputSchema,
   type BotChoices,
 } from "../schemas/notifications";
+import {
+  closeOutageInputSchema,
+  serverAlarmSchema,
+  serverOutageSchema,
+  setServerAlarmInputSchema,
+} from "../schemas/server-alarm";
 
 const okSchema = z.object({ ok: z.boolean() });
 
@@ -270,4 +282,45 @@ export const notificationsRouter = {
     .handler(async ({ context, input }) => ({
       call: await notifierFor(context.db).calls.settle(context.session.user.id, input),
     })),
+
+  /** The owner's alarm for a server that is off: whether it is on, and what it still lacks. */
+  serverAlarm: superadminProcedure
+    .output(serverAlarmSchema)
+    .handler(({ context }) => offAlarmFor(context.db).status(context.person.id)),
+
+  /**
+   * Turns it on or off for the owner's own iPhones. On, the server leaves notes at an outside
+   * service from then on, so only the owner's own device turns it on.
+   */
+  setServerAlarm: superadminProcedure
+    .input(setServerAlarmInputSchema)
+    .output(serverAlarmSchema)
+    .errors({ NOT_READY: { status: 409 } })
+    .handler(async ({ context, input, errors }) => {
+      if (context.bot && input.on)
+        throw new ORPCError("FORBIDDEN", {
+          message:
+            "Only the owner turns this alarm on, in Settings, Notifications, on their own device.",
+        });
+      try {
+        return await offAlarmFor(context.db).set(context.person.id, input.on);
+      } catch (error) {
+        if (error instanceof OffAlarmError) throw errors.NOT_READY();
+        throw error;
+      }
+    }),
+
+  /** The latest time the server was off, or cut off, that the owner has not closed yet. */
+  outage: superadminProcedure
+    .output(serverOutageSchema.nullable())
+    .handler(({ context }) => offAlarmFor(context.db).outage(context.person.id)),
+
+  /** The owner has read that outage and every earlier one. */
+  closeOutage: superadminProcedure
+    .input(closeOutageInputSchema)
+    .output(okSchema)
+    .handler(async ({ context, input }) => {
+      await offAlarmFor(context.db).close(context.person.id, input.id);
+      return { ok: true };
+    }),
 };

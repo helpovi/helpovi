@@ -638,6 +638,10 @@ export const ACCESS_POLICIES: Policies<typeof appRouter> = {
     presence: account,
     callPerson: filtered("the person the turn, routine or card runs for"),
     settleCall: filtered("the person the call rings for"),
+    serverAlarm: owner,
+    setServerAlarm: owner,
+    outage: owner,
+    closeOutage: owner,
   },
   voice: {
     status: message,

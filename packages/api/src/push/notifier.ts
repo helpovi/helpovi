@@ -43,12 +43,15 @@ import { topicView } from "../schemas/topic-id";
 import { Calls, ownersOnly, type PersonSetting } from "./calls";
 import { PresenceBoard } from "./presence";
 import { Progress } from "./progress";
+import type { ReadyNote } from "./relay";
 import {
+  encryptPayload,
   generateVapidKeys,
   isPublicHost,
   isPushKey,
   isVapidPair,
   sendWebPush,
+  vapidHeader,
   type PushOptions,
   type PushResult,
   type VapidKeys,
@@ -156,6 +159,8 @@ interface Waiting {
   notice: Notice;
   userId: string;
   ask: boolean;
+  /** How long from now a push service sends it, for one that is only left there. */
+  delayMs?: number;
 }
 interface Parcel {
   device: typeof notificationDevice.$inferSelect;
@@ -259,6 +264,8 @@ const tagOf = (fact: NoteFact) => {
       return `novogent-card-quiet-${fact.cardId}`;
     case "call":
       return `novogent-call-${fact.botId}`;
+    case "serverOff":
+      return "novogent-server-off";
   }
 };
 
@@ -289,7 +296,7 @@ const shownIn = (fact: NoteFact) => {
 /**
  * What a note may tell without a Bot: a test, a budget, working rules, a person's own reminder,
  * their message that could not go, what colleagues ask of each other, a wish to end the workspace's
- * pause and a group that names them.
+ * pause, a group that names them and a server that fell silent.
  */
 const OF_NO_BOT: ReadonlySet<NoteFact["kind"]> = new Set([
   "test",
@@ -304,6 +311,7 @@ const OF_NO_BOT: ReadonlySet<NoteFact["kind"]> = new Set([
   "colleagues",
   "plea",
   "named",
+  "serverOff",
 ]);
 
 /** A Bot's chat or topic, at a stored message when one is named. */
@@ -369,6 +377,7 @@ const hrefOf = (fact: NoteFact) => {
     case "budget":
       return fact.limit ? "/waiting" : "/company/budget";
     case "card":
+    case "serverOff":
       return "/company";
     case "cardQuiet":
       return `/board/${encodeURIComponent(fact.cardId)}`;
@@ -875,6 +884,31 @@ export class Notifier {
     return { sent: !result.gone && result.status >= 200 && result.status < 300 };
   }
 
+  /**
+   * `fact` encrypted for each of the person's devices that hears it, for a push service that sends
+   * it by itself in `delayMs`. Nothing leaves the server here.
+   */
+  async readyNotes(fact: NoteFact, userId: string, delayMs: number): Promise<ReadyNote[]> {
+    const to = (await this.listenersOf(fact, userId)).get(userId) ?? [];
+    const notice: Notice = { fact, id: randomUUID() };
+    const parcels = await this.pack({ notice, userId, ask: false, delayMs }, to);
+    return parcels.flatMap(({ device: { endpoint, p256dh, auth }, payload }) =>
+      p256dh && auth
+        ? [
+            {
+              endpoint,
+              body: encryptPayload({ endpoint, keys: { p256dh, auth } }, Buffer.from(payload)),
+            },
+          ]
+        : [],
+    );
+  }
+
+  /** The installation's signature for one push service (RFC 8292). */
+  async signature(endpoint: string): Promise<string> {
+    return vapidHeader(endpoint, await this.vapid(), this.options.subject);
+  }
+
   // ── Where the person is ───────────────────────────────────────────────────
 
   presenceReport(userId: string, sessionId: string, input: PresenceInput): void {
@@ -1150,7 +1184,10 @@ export class Notifier {
   }
 
   /** A note as each of the devices gets it, for those that may still hear it. */
-  private async pack({ notice, userId, ask }: Waiting, to: string[]): Promise<Parcel[]> {
+  private async pack(
+    { notice, userId, ask, delayMs = 0 }: Waiting,
+    to: string[],
+  ): Promise<Parcel[]> {
     if (to.length === 0 || this.stopped) return [];
     const { fact } = notice;
     const { db } = this.options;
@@ -1179,7 +1216,7 @@ export class Notifier {
         ),
       );
     if (this.stopped) return [];
-    const silent = inQuietHours(setting.quietHours, at);
+    const silent = inQuietHours(setting.quietHours, at + delayMs);
     const { hideContent } = setting;
     const notes = await Promise.all(
       devices.map(async ({ device }) => ({

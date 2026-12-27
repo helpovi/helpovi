@@ -16,6 +16,7 @@ import { laterDesk } from "@novogent/api/later/send";
 import { mailDesk } from "@novogent/api/mail/start";
 import { keepAwakeDesk } from "@novogent/api/keep-awake";
 import { watchStream } from "@novogent/api/live/stream";
+import { startOffAlarm, type OffAlarm } from "@novogent/api/push/off-alarm";
 import { BOT_IMAGE_ROUTE, serveBotImage } from "@novogent/api/bot-image";
 import { FOLDER_ARCHIVE_ROUTE, serveFolderArchive } from "@novogent/api/files/archive";
 import { followHandedOver } from "@novogent/api/files/follow-versions";
@@ -331,6 +332,7 @@ export async function workspaceApplication(
     const later = laterDesk(serverContext, log);
     const mail = mailDesk(serverContext, log);
     let push: ReturnType<typeof startPush> | undefined;
+    let offAlarm: Promise<OffAlarm | undefined> | undefined;
     let keepingAwake: Promise<void> | undefined;
     let stopBackups: (() => void) | undefined;
     let stopLimiting: (() => void) | undefined;
@@ -353,6 +355,18 @@ export async function workspaceApplication(
         stopLimiting = limitEverySender({ db, installations, hermes }, log);
         stopVersions = followHandedOver(serverContext, log);
         push = startPush(services);
+        offAlarm = push
+          .then((notifier) => {
+            const sleeps = async () => {
+              const { applies, mode } = await awake.state();
+              return applies && mode !== "always";
+            };
+            return startOffAlarm({ db, notifier, sleeps, log });
+          })
+          .catch((error: unknown) => {
+            log(`server alarm: ${String(error)}`);
+            return undefined;
+          });
         carryOn.start().catch((error: unknown) => log(`carry on: ${String(error)}`));
         mail.start();
         // Messages held for a stopped Bot go once its stop ends, which this desk tells of.
@@ -382,6 +396,8 @@ export async function workspaceApplication(
         stopRenewing?.();
         stopLimiting?.();
         stopVersions?.();
+        // Before the notifier, which writes the note for a planned stop.
+        await (await offAlarm)?.park();
         const notifier = await push;
         notifier?.stop();
         await Promise.all([keepingAwake, notifier?.idle()]);

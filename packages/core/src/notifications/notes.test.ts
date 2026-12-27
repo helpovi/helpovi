@@ -125,6 +125,9 @@ const ENGLISH: Record<NoteKey, string> = {
   "notifications.note.plea.body": "{{who}} asks you to let it work again",
   "notifications.note.plea.everyBot": "{{who}} asks you to let the Bots work again",
   "notifications.note.plea.hidden": "Someone asks you to let work go on",
+  "notifications.note.serverOff.title": "{{name}} has not answered since {{time}}",
+  "notifications.note.serverOff.unnamed": "Your Novogent has not answered since {{time}}",
+  "notifications.note.serverOff.body": "Its server may be off or without internet.",
   "notifications.note.repair.waits": "Can’t run until then: {{names}}",
   "notifications.note.repair.waitsMore": "Can’t run until then: {{names}} and {{count}} more",
   "notifications.note.repair.covered": "A backup model does the work until then",
@@ -194,6 +197,25 @@ test("a colleague's request names who asks and for what, unless content is hidde
     noteText({ ...fact, event: "closed", people: 3, answered: 2 }, t, shown)?.body,
     "2 of 3 answered: Sales figures for November",
   );
+});
+
+test("a silent server's note says since when, on the clock of whoever reads it", () => {
+  const fact: NoteFact = {
+    kind: "serverOff",
+    botId: "",
+    botName: "",
+    forUser: "mert",
+    forOwner: true,
+    name: "Harbour Works",
+    since: Date.UTC(2026, 11, 1, 23, 10),
+    zone: "Europe/Istanbul",
+  };
+  assert.deepEqual(noteText(fact, t, { ...shown, language: "tr" }), {
+    title: "Harbour Works has not answered since 02:10",
+    body: "Its server may be off or without internet.",
+  });
+  const unnamed = noteText({ ...fact, name: null, zone: "UTC" }, t, { ...shown, language: "tr" });
+  assert.equal(unnamed?.title, "Your Novogent has not answered since 23:10");
 });
 
 test("a lost sign-in names what waits for it, and hidden content leaves the names out", () => {

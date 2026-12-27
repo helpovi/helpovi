@@ -64,6 +64,11 @@ export const notifications = {
       everyBot: "{{who}} asks you to let the Bots work again",
       hidden: "Someone asks you to let work go on",
     },
+    serverOff: {
+      title: "{{name}} has not answered since {{time}}",
+      unnamed: "Your Novogent has not answered since {{time}}",
+      body: "Its server may be off or without internet.",
+    },
     decisionTitle: "{{bot}} needs your decision",
     decision: "{{title}} · Recommends: {{option}}",
     decisionHidden: "Waiting for your answer",
@@ -248,6 +253,36 @@ export const notifications = {
       ownBotsNote: "They decide by themselves that it can’t wait.",
       ownBotToggle: "{{name}} may call about something important",
     },
+    serverOff: {
+      title: "When the server is off",
+      toggle: "Tell my iPhone when the server is off",
+      off: "Your iPhone or iPad says so once Novogent hasn’t answered for about 17 minutes.",
+      on: "On. Your iPhone or iPad says so after about 17 minutes without an answer.",
+      starting: "On. The notification service has not taken the first message yet.",
+      noPhone: "This needs the Novogent app on an iPhone or iPad, with notifications on there.",
+      missing: "The notification service for iPhones doesn’t offer this yet.",
+      unreachable: "The notification service for iPhones doesn’t answer right now.",
+      sleeps:
+        "The server’s computer may go to sleep, which looks the same as off. To use this, keep it awake always.",
+      keepAwake: "Keep the computer awake",
+      about:
+        "While this is on, your server leaves an encrypted message at the notification service every five minutes. The service can’t read it and sees only that your server is running.",
+      others:
+        "Android phones, browsers and the desktop app stay silent, because their notifications come from the server itself.",
+      loadError: "Whether this is on couldn’t be loaded.",
+    },
+  },
+  /** On the Hub, once the server is back. */
+  outage: {
+    off: "The server was off",
+    cut: "The server was cut off",
+    cutNote:
+      "It couldn’t reach the notification service, so your iPhone may have said that it was off.",
+    missed: "Didn’t run:",
+    late: "Ran late:",
+    none: "No routine was due in that time.",
+    close: "OK",
+    closeFailed: "That couldn’t be saved. Try again.",
   },
   bot: {
     title: "Notifications",

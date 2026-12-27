@@ -1012,6 +1012,12 @@ export const ACTION_LINES: {
       callPerson:
         "Call the person: ring their phone or computer inside the app to talk by voice, because they asked you to call or because something important cannot wait.",
       settleCall: "Answer or decline a call that rings.",
+      serverAlarm:
+        "Read whether the owner's iPhone is told when the Novogent server is off, and what that still lacks.",
+      setServerAlarm:
+        "Stop telling the owner's iPhone when the Novogent server is off; only the owner turns it on.",
+      outage: "Read from when to when the Novogent server was last off.",
+      closeOutage: "Mark the last time the server was off as read.",
     },
   },
   voice: {

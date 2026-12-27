@@ -522,7 +522,21 @@ export type NoteFact =
    * The person `who` asks the owners to let a stopped Bot work again; told for the first who asks.
    * `botId` and `botName` are empty while the whole workspace is paused.
    */
-  | { kind: "plea"; botId: string; botName: string; who: string; forOwner: true };
+  | { kind: "plea"; botId: string; botName: string; who: string; forOwner: true }
+  /**
+   * Nothing came from the server since `since`. Written while it still runs and left at the push
+   * service, so it carries the clock of the person who reads it (`zone`). `name` is the workspace's.
+   */
+  | {
+      kind: "serverOff";
+      botId: "";
+      botName: "";
+      forUser: string;
+      forOwner: true;
+      name: string | null;
+      since: number;
+      zone: string;
+    };
 
 /** What a person hears at the `needs` level: what only a person can give, and the risks. */
 const NEEDS: ReadonlySet<NoteFact["kind"]> = new Set([
@@ -541,6 +555,7 @@ const NEEDS: ReadonlySet<NoteFact["kind"]> = new Set([
   "repair",
   "plea",
   "call",
+  "serverOff",
 ]);
 
 /** Whether a Bot set to `level` tells the person a note of `kind`. */

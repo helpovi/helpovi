@@ -65,6 +65,11 @@ export const notifications: Catalog["notifications"] = {
       everyBot: "{{who}} Bot’ların yeniden çalışmasına izin vermeni istiyor",
       hidden: "Biri işlerin devam etmesine izin vermeni istiyor",
     },
+    serverOff: {
+      title: "{{name}} saat {{time}} itibarıyla yanıt vermiyor",
+      unnamed: "Novogent’in saat {{time}} itibarıyla yanıt vermiyor",
+      body: "Sunucusu kapanmış ya da internetsiz kalmış olabilir.",
+    },
     decisionTitle: "{{bot}} senin kararını bekliyor",
     decision: "{{title}} · Önerisi: {{option}}",
     decisionHidden: "Yanıtını bekliyor",
@@ -251,6 +256,36 @@ export const notifications: Catalog["notifications"] = {
       ownBotsNote: "Beklemeyecek bir iş olduğuna kendileri karar verir.",
       ownBotToggle: "{{name}} önemli bir şey için arayabilir",
     },
+    serverOff: {
+      title: "Sunucu kapalıyken",
+      toggle: "Sunucu kapanınca iPhone’uma haber ver",
+      off: "Novogent yaklaşık 17 dakika yanıt vermezse iPhone’un ya da iPad’in haber verir.",
+      on: "Açık. Yaklaşık 17 dakika yanıt gelmezse iPhone’un ya da iPad’in haber verir.",
+      starting: "Açık. Bildirim hizmeti ilk mesajı henüz almadı.",
+      noPhone:
+        "Bunun için bir iPhone ya da iPad’de Novogent uygulaması gerekir; orada bildirimler açık olmalı.",
+      missing: "iPhone bildirim hizmeti bunu henüz sunmuyor.",
+      unreachable: "iPhone bildirim hizmeti şu anda yanıt vermiyor.",
+      sleeps:
+        "Sunucunun bilgisayarı uykuya geçebilir ve bu, kapanmış gibi görünür. Bunu kullanmak için bilgisayarı her zaman uyanık tut.",
+      keepAwake: "Bilgisayarı uyanık tut",
+      about:
+        "Bu açıkken sunucun beş dakikada bir bildirim hizmetine şifreli bir mesaj bırakır. Hizmet mesajı okuyamaz, yalnız sunucunun çalıştığını görür.",
+      others:
+        "Android telefonlar, tarayıcılar ve masaüstü uygulaması haber vermez, çünkü onların bildirimleri sunucunun kendisinden gelir.",
+      loadError: "Bunun açık olup olmadığı yüklenemedi.",
+    },
+  },
+  outage: {
+    off: "Sunucu kapalıydı",
+    cut: "Sunucunun bağlantısı kesildi",
+    cutNote:
+      "Bildirim hizmetine ulaşamadı; bu yüzden iPhone’un sunucunun kapandığını söylemiş olabilir.",
+    missed: "Çalışmayan rutinler:",
+    late: "Geç çalışan rutinler:",
+    none: "O sırada çalışması gereken bir rutin yoktu.",
+    close: "Tamam",
+    closeFailed: "Kaydedilemedi. Tekrar dene.",
   },
   bot: {
     title: "Bildirimler",

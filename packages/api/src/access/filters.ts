@@ -327,6 +327,7 @@ export function hearsOf(
   if ("onCard" in fact && !access.may(fact.botId, "assign")) return false;
   switch (fact.kind) {
     case "botLeft":
+    case "serverOff":
       return access.owner;
     case "ruleSettled":
     case "unsent":

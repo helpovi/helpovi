@@ -7,11 +7,14 @@ import { joinList } from "@novogent/i18n/languages";
 import { readableText } from "../chat/markdown.ts";
 import { type RepairKey, repairTitle, repairWaits } from "../company/repair-words.ts";
 import { connectionName } from "../connections/catalog.ts";
+import { dateFormat } from "../reader-clock.ts";
 
 /** A lock screen shows about this much of a note's text whole. */
 export const NOTE_BODY_MAX = 140;
 /** A routine named only by its prompt would otherwise title a note with all of it. */
 export const NOTE_TITLE_MAX = 60;
+/** The workspace's name before the words that follow it, so the time stays on the line. */
+const SERVER_NAME_MAX = 24;
 
 /** The strings a note is written with, all in the `notifications.note` group. */
 export type NoteKey =
@@ -85,6 +88,9 @@ export type NoteKey =
   | "notifications.note.plea.body"
   | "notifications.note.plea.everyBot"
   | "notifications.note.plea.hidden"
+  | "notifications.note.serverOff.title"
+  | "notifications.note.serverOff.unnamed"
+  | "notifications.note.serverOff.body"
   | `chat.later.problem.${LaterProblem}`
   | "notifications.note.ruleTitle"
   | "notifications.note.ruleHidden"
@@ -476,6 +482,20 @@ export function noteText(
                 who,
               }),
             ),
+      };
+    }
+    case "serverOff": {
+      const time = dateFormat(language, {
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: fact.zone,
+      }).format(fact.since);
+      const name = clip(oneLine(fact.name ?? ""), SERVER_NAME_MAX);
+      return {
+        title: name
+          ? t("notifications.note.serverOff.title", { name, time })
+          : t("notifications.note.serverOff.unnamed", { time }),
+        body: t("notifications.note.serverOff.body"),
       };
     }
     case "takeover":
