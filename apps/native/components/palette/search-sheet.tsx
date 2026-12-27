@@ -1,7 +1,9 @@
 import {
   addPaletteRecent,
   markedPieces,
+  openPaletteFilter,
   PALETTE_RECENT_KEY,
+  paletteFiltered,
   type PaletteSection,
   type PaletteTarget,
   type Ranked,
@@ -16,6 +18,7 @@ import {
   usePaletteView,
 } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
+import { Button } from "@novogent/ui-native/components/button";
 import { Icon } from "@novogent/ui-native/components/icon";
 import { Pressable } from "@novogent/ui-native/components/pressable";
 import { SearchField } from "@novogent/ui-native/components/search-field";
@@ -30,18 +33,13 @@ import { useCSSVariable } from "uniwind";
 import { AppIcon } from "@/components/app-icon";
 import { BotFace } from "@/components/bot-face";
 import { MachineLabel, MachineStatus, useBotMachines } from "@/components/roster/machines";
-import { MenuEditor } from "@/components/shell/menu-editor";
 import { useShell } from "@/components/shell/shell-context";
+import { go, type Path } from "@/lib/go";
 import { useSession } from "@/lib/session";
+import { useDraft } from "@/lib/use-draft";
 
-import {
-  LACKS,
-  openPalettePage,
-  paletteAddress,
-  paletteIcon,
-  usePreferences,
-  useRunTarget,
-} from "./run";
+import { FilterBar } from "./filter-bar";
+import { openPalettePage, paletteAddress, paletteIcon, usePreferences, useRunTarget } from "./run";
 
 /**
  * Search over everything the open workspace holds: pages, Bots, topics, routines, messages and
@@ -49,8 +47,7 @@ import {
  */
 export function SearchSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useTranslation();
-  const [editing, setEditing] = useState(false);
-  const run = useRunTarget({ editMenu: () => setEditing(true) });
+  const run = useRunTarget();
   /** What was chosen that may open a sheet of its own, which waits until this one has left. */
   const chosen = useRef<PaletteTarget | null>(null);
   const choose = (target: PaletteTarget) => {
@@ -60,26 +57,37 @@ export function SearchSheet({ open, onClose }: { open: boolean; onClose: () => v
     onClose();
   };
   return (
-    <>
-      <Sheet
-        open={open}
-        onClose={onClose}
-        onGone={() => {
-          const target = chosen.current;
-          chosen.current = null;
-          if (target) run(target);
-        }}
-        title={t("common.search")}
-        fills
-      >
-        {open ? <SearchBody onChoose={choose} /> : null}
-      </Sheet>
-      {editing ? <MenuEditor onClose={() => setEditing(false)} /> : null}
-    </>
+    <Sheet
+      open={open}
+      onClose={onClose}
+      onGone={() => {
+        const target = chosen.current;
+        chosen.current = null;
+        if (target) run(target);
+      }}
+      title={t("common.search")}
+      fills
+    >
+      {open ? (
+        <SearchBody
+          onChoose={choose}
+          onAsk={(page) => {
+            go(page);
+            onClose();
+          }}
+        />
+      ) : null}
+    </Sheet>
   );
 }
 
-function SearchBody({ onChoose }: { onChoose: (target: PaletteTarget) => void }) {
+function SearchBody({
+  onChoose,
+  onAsk,
+}: {
+  onChoose: (target: PaletteTarget) => void;
+  onAsk: (page: Path) => void;
+}) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { storage } = useSession();
@@ -88,9 +96,12 @@ function SearchBody({ onChoose }: { onChoose: (target: PaletteTarget) => void })
   const [query, setQuery] = useState("");
   const [recents] = useState(() => readPaletteRecents(storage.getItem(PALETTE_RECENT_KEY)));
   const { theme, language } = usePreferences();
-  const { prepared, states, partial, retry } = usePaletteEntries({
+  const [unfiltered] = useState(() => openPaletteFilter(Date.now()));
+  const [filter, setFilter] = useState(unfiltered);
+  const { prepared, states, partial, retry, filterable, ask } = usePaletteEntries({
     open: true,
     query,
+    filter,
     roster,
     selectedId,
     machines,
@@ -98,8 +109,8 @@ function SearchBody({ onChoose }: { onChoose: (target: PaletteTarget) => void })
     language,
     // The help it offers is of the web's shortcuts, which the phone app does not have.
     keyboard: false,
-    lacks: LACKS,
   });
+  const filtered = filterable && paletteFiltered(filter);
   const { typed, loading, choosable, pending, missing, nothing, count } = usePaletteView({
     prepared,
     states,
@@ -141,6 +152,7 @@ function SearchBody({ onChoose }: { onChoose: (target: PaletteTarget) => void })
           autoFocus
         />
       </View>
+      {filterable ? <FilterBar filter={filter} bots={roster.rows} onChange={setFilter} /> : null}
       <ScrollView
         testID="search-results"
         accessibilityLabel={t("palette.results")}
@@ -169,15 +181,45 @@ function SearchBody({ onChoose }: { onChoose: (target: PaletteTarget) => void })
         {nothing ? (
           <View className="items-center gap-1 px-8 py-10">
             <Text strong className="text-center">
-              {t("palette.none", { query: query.trim() })}
+              {t(filtered ? "palette.noneFiltered" : "palette.none", { query: query.trim() })}
             </Text>
-            <Text size="subhead" tone="ink-2" className="text-center">
-              {t("palette.noneHint")}
-            </Text>
+            {filtered ? null : (
+              <Text size="subhead" tone="ink-2" className="text-center">
+                {t("palette.noneHint")}
+              </Text>
+            )}
+            <View className="flex-row flex-wrap justify-center gap-2 pt-3">
+              {filtered ? (
+                <Button onPress={() => setFilter(unfiltered)}>{t("palette.filter.clear")}</Button>
+              ) : null}
+              {ask ? <AskMain key={ask.botId} ask={ask} onAsk={onAsk} /> : null}
+            </View>
           </View>
         ) : null}
       </ScrollView>
     </>
+  );
+}
+
+/** Takes what was searched for to the main Bot's message box, after what stands there unsent. */
+function AskMain({
+  ask,
+  onAsk,
+}: {
+  ask: { botId: string; name: string; text: string };
+  onAsk: (page: Path) => void;
+}) {
+  const { t } = useTranslation();
+  const held = useDraft(ask.botId).text.trimEnd();
+  const text = held && held !== ask.text ? `${held}\n\n${ask.text}` : ask.text;
+  return (
+    <Button
+      testID="ask-main"
+      variant="primary"
+      onPress={() => onAsk(`/bots/${ask.botId}?text=${encodeURIComponent(text)}`)}
+    >
+      {t("palette.ask", { name: ask.name })}
+    </Button>
   );
 }
 

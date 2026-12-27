@@ -5,6 +5,7 @@ import { useTranslation } from "@novogent/i18n";
 import { LayoutGrid } from "lucide-react-native";
 import { useEffect, useRef, useState } from "react";
 
+import { dropSent } from "@/components/chat/box-files";
 import { Composer, type ComposerHandle, type SendWay } from "@/components/chat/composer";
 import { useConnectionsNote } from "@/components/chat/composer-tools";
 import { DictationButton } from "@/components/voice/dictation";
@@ -31,7 +32,10 @@ export function HomeComposer({ bot }: { bot: Pick<Bot, "id" | "name"> }) {
     setDraft("");
     const sent = how === "background" ? client.bots.background(message) : client.bots.send(message);
     sent.then(
-      () => go(`/bots/${bot.id}`),
+      () => {
+        dropSent(files);
+        go(`/bots/${bot.id}`);
+      },
       () => {
         setDraft(text);
         tell({ tone: "error", text: t("chat.sendFailed") });
@@ -42,6 +46,7 @@ export function HomeComposer({ bot }: { bot: Pick<Bot, "id" | "name"> }) {
   return (
     <Composer
       ref={composer}
+      botId={bot.id}
       botName={bot.name}
       placeholder={t("roster.pane.placeholder", { name: bot.name })}
       draft={draft}

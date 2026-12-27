@@ -48,6 +48,3 @@ export const PAGE_ICONS: Record<MenuPage, LucideIcon> = {
   usage: Gauge,
   activity: Activity,
 };
-
-/** Pages of the menu the phone app does not have yet. */
-export const MENU_LACKS: readonly MenuPage[] = ["activity"];

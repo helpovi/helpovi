@@ -1,4 +1,3 @@
-import { useWaiting } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Icon } from "@novogent/ui-native/components/icon";
 import { Pressable } from "@novogent/ui-native/components/pressable";
@@ -16,6 +15,7 @@ import { View } from "react-native";
 import { useKeyboardState } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useForYou } from "@/components/for-you/use-for-you";
 import { backTo, leaveFor, type Path } from "@/lib/go";
 
 import { CountPill } from "./count";
@@ -53,7 +53,7 @@ export function TabBar({
   const path = usePathname();
   const insets = useSafeAreaInsets();
   const typing = useKeyboardState((state) => state.isVisible);
-  const { count } = useWaiting(shell);
+  const { count } = useForYou();
   const unread = shell.roster.unreadCount + shell.groups.unread.size;
   if (shell.wide || typing) return null;
   return (

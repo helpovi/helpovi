@@ -22,6 +22,7 @@ import { go } from "@/lib/go";
 import { carrier } from "@/lib/push-carrier";
 
 import { CallChoicesList } from "./calls";
+import { ServerAlarmSetting } from "./server-alarm";
 import { useNotificationChoices } from "./use-choices";
 
 type ChoicesState = ReturnType<typeof useNotificationChoices>;
@@ -51,6 +52,7 @@ export function NotificationSettings() {
           {overview.data.devices.length > 0 || push.state === "on" || overview.data.calls.on ? (
             <Choices overview={overview.data} choices={choices} />
           ) : null}
+          <ServerAlarmSetting />
         </>
       )}
       <ChoicesFailed choices={choices} />

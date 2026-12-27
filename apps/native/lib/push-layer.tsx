@@ -1,6 +1,9 @@
 import {
+  askStanding,
   chatOnScreen,
   conversationOnScreen,
+  type GroupsState,
+  groupWaits,
   needNoticeKey,
   type RosterRow,
   type RosterState,
@@ -11,6 +14,7 @@ import {
   useNeedNotices,
   useNotificationOffer,
   usePresence,
+  usePutOffs,
 } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Button } from "@novogent/ui-native/components/button";
@@ -44,7 +48,13 @@ const nothing = () => undefined;
  * Bot starts needing the person, puts the count of what waits on the app's icon, and offers
  * notifications once, after the first reply lands.
  */
-export function NotificationsLayer({ roster }: { roster: RosterState }) {
+export function NotificationsLayer({
+  roster,
+  groups,
+}: {
+  roster: RosterState;
+  groups: GroupsState;
+}) {
   const { t } = useTranslation();
   const { tell } = useApi();
   const { client, workspace } = useSession();
@@ -71,7 +81,7 @@ export function NotificationsLayer({ roster }: { roster: RosterState }) {
   useEffect(() => {
     if (front && conversation !== null) void takeReadNotes(id, conversation).catch(nothing);
   }, [front, id, conversation]);
-  usePhoneNews(roster, push.state === "on");
+  usePhoneNews(roster, groups, push.state === "on");
   useNoteOpening(roster, touched);
 
   const ready = roster.status === "ready" && roster.connected;
@@ -92,7 +102,9 @@ export function NotificationsLayer({ roster }: { roster: RosterState }) {
         },
       }),
   });
-  useAppBadge(ready ? roster.unreadCount + roster.waiting.length : null);
+  const { split } = usePutOffs();
+  const waits = [...roster.waiting, ...groupWaits(groups.groups, roster.rows)];
+  useAppBadge(ready ? roster.unreadCount + split(waits, askStanding).here.length : null);
 
   const offer = useNotificationOffer(roster.rows, () => offersPush(id), inFront);
   // Beside the keyboard it would cover most of what is left, the field being written in too.

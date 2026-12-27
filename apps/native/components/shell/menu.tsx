@@ -7,8 +7,9 @@ import {
   type RailEntry,
   railLayout,
   railPageAt,
+  useLostConnection,
 } from "@novogent/core";
-import { useHeadcount, useRailMenu, useWaiting } from "@novogent/core/queries";
+import { useHeadcount, useRailMenu } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { Icon } from "@novogent/ui-native/components/icon";
 import { Pressable } from "@novogent/ui-native/components/pressable";
@@ -19,7 +20,10 @@ import {
   ChevronDown,
   ChevronsUpDown,
   ChevronUp,
+  CirclePause,
+  CloudOff,
   Ellipsis,
+  ListTree,
   type LucideIcon,
   MessagesSquare,
   PanelTop,
@@ -31,6 +35,7 @@ import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppIcon } from "@/components/app-icon";
+import { useForYou } from "@/components/for-you/use-for-you";
 import { WorkspaceMark } from "@/components/marks";
 import { SecurityUpdateRow } from "@/components/update/security";
 import { backTo, go, type Path } from "@/lib/go";
@@ -38,7 +43,7 @@ import { useSession } from "@/lib/session";
 
 import { AccountSheet } from "./account-sheet";
 import { CountPill } from "./count";
-import { MENU_LACKS, PAGE_ICONS } from "./page-icons";
+import { PAGE_ICONS } from "./page-icons";
 import { useShell } from "./shell-context";
 
 /** One row of the menu: its icon, its name while the menu is open, and what waits there. */
@@ -119,8 +124,8 @@ export function MenuList({ folded = false, onLeave }: { folded?: boolean; onLeav
   const path = usePathname();
   const { view } = useGlobalSearchParams<{ view?: string }>();
   const shell = useShell();
-  const menu = useRailMenu(MENU_LACKS);
-  const { count: waiting } = useWaiting(shell);
+  const menu = useRailMenu();
+  const { count: waiting } = useForYou();
   const [more, setMore] = useState(false);
   const [account, setAccount] = useState(false);
   const app = railAppAt(path);
@@ -223,16 +228,16 @@ export function MenuList({ folded = false, onLeave }: { folded?: boolean; onLeav
             {rows.map(({ entry }) => row(entry))}
           </View>
         ))}
-        {shown.more.length > 0 ? (
-          <Item
-            testID="menu-more"
-            icon={Ellipsis}
-            name={t("shell.rail.more")}
-            folded={folded}
-            end={<Icon icon={more ? ChevronUp : ChevronDown} size={16} tone="ink-3" />}
-            onPress={() => setMore((was) => !was)}
-          />
-        ) : null}
+        <Item
+          testID="menu-more"
+          icon={Ellipsis}
+          name={t("shell.rail.more")}
+          count={!more && shown.more.some((entry) => entry.id === "waiting") ? waiting : 0}
+          spoken={t("shell.badge.waiting", { count: waiting })}
+          folded={folded}
+          end={<Icon icon={more ? ChevronUp : ChevronDown} size={16} tone="ink-3" />}
+          onPress={() => setMore((was) => !was)}
+        />
         {more
           ? moreSections(shown.more).map((section) => (
               <View key={section.id}>
@@ -247,14 +252,28 @@ export function MenuList({ folded = false, onLeave }: { folded?: boolean; onLeav
               </View>
             ))
           : null}
+        {more ? (
+          <Item
+            testID="edit-menu"
+            icon={ListTree}
+            name={t("menuEditor.title")}
+            folded={folded}
+            onPress={() => {
+              onLeave?.();
+              shell.editMenu();
+            }}
+          />
+        ) : null}
       </ScrollView>
       <Line />
       <SecurityUpdateRow folded={folded} onOpen={() => open("/settings/server")} />
+      <PausedRow folded={folded} onOpen={() => open("/company/budget")} />
+      <ConnectionRow folded={folded} />
       <Item
         testID="menu-settings"
         icon={Settings}
         name={t("settings.title")}
-        current={path.startsWith("/settings")}
+        current={path.startsWith("/settings") || path === "/people"}
         folded={folded}
         onPress={() => open("/settings")}
       />
@@ -266,6 +285,68 @@ export function MenuList({ folded = false, onLeave }: { folded?: boolean; onLeav
           onLeave?.();
         }}
       />
+    </View>
+  );
+}
+
+/** A state of the workspace at the menu's foot, in the warning colour. */
+function StateRow({ icon, name, folded }: { icon: LucideIcon; name: string; folded: boolean }) {
+  return (
+    <>
+      <Icon icon={icon} size={19} tone="warning" />
+      {folded ? null : (
+        <Text size="subhead" className="flex-1">
+          {name}
+        </Text>
+      )}
+    </>
+  );
+}
+
+const stateRow = (folded: boolean) =>
+  `min-h-11 flex-row items-center gap-3 rounded-full ${folded ? "size-11 justify-center self-center" : "px-3"}`;
+
+/** While the company is paused, "Work paused", which opens the Budget page, whose notice resumes. */
+function PausedRow({ folded, onOpen }: { folded: boolean; onOpen: () => void }) {
+  const { t } = useTranslation();
+  const { orpc } = useSession();
+  const budget = useQuery({
+    ...orpc.budget.state.queryOptions(),
+    staleTime: 60_000,
+    meta: { ownErrorState: true },
+  });
+  if (!budget.data?.paused) return null;
+  return (
+    <Pressable
+      testID="menu-paused"
+      accessibilityLabel={t("company.pause.rail")}
+      onPress={onOpen}
+      className={stateRow(folded)}
+    >
+      <StateRow icon={CirclePause} name={t("company.pause.rail")} folded={folded} />
+    </Pressable>
+  );
+}
+
+/**
+ * While the server cannot be reached, whether the network or the server went: the page still shows
+ * what it last heard and connects again by itself.
+ */
+function ConnectionRow({ folded }: { folded: boolean }) {
+  const { t } = useTranslation();
+  const { roster } = useShell();
+  const lost = useLostConnection(roster);
+  if (!lost) return null;
+  return (
+    <View
+      testID="menu-connection"
+      accessible
+      accessibilityLiveRegion="polite"
+      accessibilityLabel={t(`shell.rail.${lost}`)}
+      accessibilityHint={t(`shell.rail.${lost}Hint`)}
+      className={stateRow(folded)}
+    >
+      <StateRow icon={CloudOff} name={t(`shell.rail.${lost}`)} folded={folded} />
     </View>
   );
 }

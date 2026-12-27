@@ -2,11 +2,21 @@ import {
   desktopCallNote,
   type DesktopNote,
   followLive,
+  type GroupsState,
   type NoteTranslate,
   RosterNews,
   type RosterState,
 } from "@novogent/core";
-import { useBudgetNews, useDecisionNews, useNoteRules, NAMELESS_BOT } from "@novogent/core/queries";
+import {
+  NAMELESS_BOT,
+  useBudgetNews,
+  useColleagueNews,
+  useDecisionNews,
+  useGroupNews,
+  useLaterNews,
+  useNoteRules,
+  useReminderNews,
+} from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { Platform } from "react-native";
@@ -24,7 +34,7 @@ import { useKeptPush } from "./push-store";
  * app's, until the phone is signed up for pushes, which then bring them. What came while the app was
  * away is on its screens and starts no notes on the return.
  */
-export function usePhoneNews(roster: RosterState, on: boolean): void {
+export function usePhoneNews(roster: RosterState, groups: GroupsState, on: boolean): void {
   const { client, workspace } = useSession();
   const { t } = useTranslation();
   const words = useRosterWords();
@@ -46,7 +56,11 @@ export function usePhoneNews(roster: RosterState, on: boolean): void {
   );
   const botName = useCallback((bot: string) => names.get(bot) ?? NAMELESS_BOT, [names]);
   useDecisionNews(choices, botName, notify);
+  useGroupNews(groups, choices, botName, notify);
   useBudgetNews(choices, botName, notify);
+  useReminderNews(choices, notify);
+  useLaterNews(choices, notify);
+  useColleagueNews(choices, notify);
 
   const news = useRef<RosterNews | null>(null);
   const settled = roster.status !== "loading";

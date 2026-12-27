@@ -2,11 +2,16 @@ import type { Bot } from "@novogent/api/schemas/bots";
 import { machineLabels, type MachineText } from "@novogent/core";
 import { useTranslation } from "@novogent/i18n";
 import { Text } from "@novogent/ui-native/components/text";
-import { useMemo } from "react";
+import { createContext, useContext, useMemo } from "react";
 
 import { useShell } from "@/components/shell/shell-context";
 
 export type { MachineText };
+
+/** The computers of the list's Bots, told once for all its rows. */
+export const RosterMachines = createContext<ReadonlyMap<string, MachineText>>(new Map());
+
+export const useRosterMachine = (botId: string) => useContext(RosterMachines).get(botId);
 
 /** The computer each Bot of the roster runs on, named where several could be meant. */
 export function useBotMachines(): ReadonlyMap<string, MachineText> {

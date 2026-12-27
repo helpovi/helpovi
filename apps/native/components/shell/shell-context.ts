@@ -7,7 +7,7 @@ import type {
   RosterLayout,
   RosterState,
 } from "@novogent/core";
-import type { Naming } from "@novogent/core/queries";
+import type { GiveStart, Naming } from "@novogent/core/queries";
 import { createContext, useContext } from "react";
 
 import type { SidePull } from "@/components/side-sheet";
@@ -39,8 +39,13 @@ export interface ShellState {
   closeMenu: () => void;
   /** How far a finger has pulled the menu out. */
   menuPull: SidePull;
-  /** Opens Give a task over whatever page is open, for a Bot when one is named. */
-  giveTask: (botId?: string) => void;
+  /**
+   * Opens Give a task over whatever page is open, for a Bot when one is named and filled in with
+   * what was taken from a chat.
+   */
+  giveTask: (botId?: string, start?: GiveStart) => void;
+  /** Opens the menu's editor, from the menu and from a search. */
+  editMenu: () => void;
   /** Opens the search over everything. */
   search: () => void;
 }

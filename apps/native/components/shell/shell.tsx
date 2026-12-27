@@ -1,12 +1,15 @@
 import {
+  conversationOnScreen,
   type RosterFilter,
   speechLanguageOf,
   useAppearance,
   useGroups,
+  useOpenedTopic,
   useRoster,
   useRosterLayout,
 } from "@novogent/core";
 import {
+  type GiveStart,
   type Naming,
   useCompanyLive,
   useCompanyZone,
@@ -34,6 +37,7 @@ import { useSession } from "@/lib/session";
 import { useWorkProgress } from "@/lib/work-progress";
 
 import { MenuList } from "./menu";
+import { MenuEditor } from "./menu-editor";
 import { ShellContext, type ShellState } from "./shell-context";
 
 /** The Bot or group whose pages are open, by the page's address. */
@@ -50,7 +54,7 @@ const placeOf = (path: string, kind: "bots" | "groups") => {
  */
 export function Shell({ children }: { children: ReactNode }) {
   const { t, i18n } = useTranslation();
-  const { client, storage } = useSession();
+  const { client, storage, person } = useSession();
   const path = usePathname();
   const { topic } = useGlobalSearchParams<{ topic?: string }>();
   const front = useInFront();
@@ -67,7 +71,11 @@ export function Shell({ children }: { children: ReactNode }) {
     online,
     keep: true,
   });
-  const groups = useGroups({ client, viewing: front ? selectedGroup : null });
+  const groups = useGroups({ client, viewing: front ? selectedGroup : null, me: person.id });
+  const topicOpen = topic
+    ? conversationOnScreen(path, new URLSearchParams({ topic }).toString())
+    : null;
+  useOpenedTopic(client, front && selectedId !== null ? topicOpen : null);
   const access = useWaitingRequests();
   const appearance = useAppearance({ client, storage, visible: front });
   useAccountAppearance(appearance);
@@ -82,12 +90,16 @@ export function Shell({ children }: { children: ReactNode }) {
   const [searching, setSearching] = useState(false);
   const [giving, setGiving] = useState(false);
   const [giveTo, setGiveTo] = useState<string | null>(null);
+  const [giveStart, setGiveStart] = useState<GiveStart>();
+  const [editing, setEditing] = useState(false);
+  const editMenu = useCallback(() => setEditing(true), []);
   const openMenu = useCallback(() => setMenu(true), []);
   const closeMenu = useCallback(() => setMenu(false), []);
   const menuPull = useSidePull();
   const search = useCallback(() => setSearching(true), []);
-  const giveTask = useCallback((botId?: string) => {
+  const giveTask = useCallback((botId?: string, start?: GiveStart) => {
     setGiveTo(botId ?? null);
+    setGiveStart(start);
     setGiving(true);
   }, []);
   const { speechLanguage } = appearance.appearance;
@@ -122,6 +134,7 @@ export function Shell({ children }: { children: ReactNode }) {
       closeMenu,
       menuPull,
       giveTask,
+      editMenu,
       search,
     }),
     [
@@ -140,6 +153,7 @@ export function Shell({ children }: { children: ReactNode }) {
       closeMenu,
       menuPull,
       giveTask,
+      editMenu,
       search,
     ],
   );
@@ -171,8 +185,14 @@ export function Shell({ children }: { children: ReactNode }) {
           </SideSheet>
         )}
         <SearchSheet open={searching} onClose={() => setSearching(false)} />
-        <GiveTaskSheet open={giving} onClose={() => setGiving(false)} botId={giveTo} />
-        <NotificationsLayer roster={roster} />
+        <GiveTaskSheet
+          open={giving}
+          onClose={() => setGiving(false)}
+          botId={giveTo}
+          {...(giveStart ? { start: giveStart } : {})}
+        />
+        {editing ? <MenuEditor onClose={() => setEditing(false)} /> : null}
+        <NotificationsLayer roster={roster} groups={groups} />
         <IncomingCallLayer />
         <PageProofsLayer />
       </BotLooks.Provider>

@@ -1,15 +1,17 @@
+import { groupView } from "@novogent/api/schemas/group-id";
 import { type GroupRosterRow, lastLine } from "@novogent/core";
 import { useTranslation } from "@novogent/i18n";
 import type { BotFaceState } from "@novogent/tokens";
 import { useToast } from "@novogent/ui-native/components/toast";
 import { Menu } from "@novogent/ui-native/components/select";
 import { useQueryClient } from "@tanstack/react-query";
-import { Pin, PinOff, Trash2 } from "lucide-react-native";
+import { MessageSquareDot, Pin, PinOff, Trash2 } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";
 
 import { BotFace } from "@/components/bot-face";
 import { useShell } from "@/components/shell/shell-context";
+import { useMarkUnread } from "@/components/shell/use-mark-unread";
 import { go } from "@/lib/go";
 import { useSession } from "@/lib/session";
 
@@ -73,6 +75,7 @@ export function GroupRow({
   const { person, client } = useSession();
   const queryClient = useQueryClient();
   const toast = useToast();
+  const markUnread = useMarkUnread();
   const [asking, setAsking] = useState(false);
   const { group } = row;
   const pinned = layout.pinned.includes(group.id);
@@ -128,7 +131,13 @@ export function GroupRow({
         unread={row.unread}
         selected={selected}
         last={last}
-        spoken={[group.name, line, time, row.unread ? t("groups.roster.unread") : null]
+        named={row.unread && row.named === true}
+        spoken={[
+          group.name,
+          line,
+          time,
+          row.unread ? t(row.named ? "groups.roster.named" : "groups.roster.unread") : null,
+        ]
           .filter(Boolean)
           .join(", ")}
         onLongPress={() => setAsking(true)}
@@ -154,7 +163,13 @@ export function GroupRow({
                   onPress: () => void remove(),
                 },
               ]
-            : []),
+            : [
+                {
+                  label: t("roster.markUnread"),
+                  icon: MessageSquareDot,
+                  onPress: () => markUnread(groupView(group.id)),
+                },
+              ]),
         ]}
       />
     </>

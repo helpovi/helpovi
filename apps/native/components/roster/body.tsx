@@ -1,3 +1,4 @@
+import { FirstBotAction } from "./first-bot";
 import {
   dateFormat,
   filterCounts,
@@ -16,7 +17,7 @@ import { Pressable } from "@novogent/ui-native/components/pressable";
 import { EmptyState, ListSkeleton, LoadError } from "@novogent/ui-native/components/states";
 import { Text } from "@novogent/ui-native/components/text";
 import { useQuery } from "@tanstack/react-query";
-import { CalendarCheck, Plus, X } from "lucide-react-native";
+import { CalendarCheck, X } from "lucide-react-native";
 import { useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
 
@@ -192,17 +193,7 @@ export function RosterBody() {
         art={<BotFace botId="novogent" size={96} />}
         title={t(roster.canMake ? "roster.state.emptyTitle" : "roster.state.noneTitle")}
         body={t(roster.canMake ? "roster.state.emptyText" : "roster.state.noneText")}
-        action={
-          roster.canMake ? (
-            <Button variant="primary" icon={Plus} onPress={() => go("/bots/new")}>
-              {t("bots.newBot")}
-            </Button>
-          ) : (
-            <Button onPress={() => go("/company/organization")}>
-              {t("roster.state.noneAction")}
-            </Button>
-          )
-        }
+        action={<FirstBotAction />}
       />
     );
   }

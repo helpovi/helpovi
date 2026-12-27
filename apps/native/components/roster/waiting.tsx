@@ -17,11 +17,15 @@ import { BotFace } from "@/components/bot-face";
 import { AnsweredAsk, AskCard } from "@/components/chat/ask-card";
 import { useAsker } from "@/components/for-you/ask-card";
 import { useShell } from "@/components/shell/shell-context";
-import { go } from "@/lib/go";
+import { go, type Path } from "@/lib/go";
 
 import { NeedTag, useRosterWords } from "./row";
 
 export { useWaitingEntries };
+
+/** The chat a card opens: the topic a question stayed open in, else the Bot Chat. */
+const chatOf = ({ bot, kept }: WaitingCard): Path =>
+  `/bots/${bot.id}${kept?.topic ? `?topic=${encodeURIComponent(kept.topic)}` : ""}`;
 
 /**
  * One Bot that waits on the person in its chat. Roomy (For you, the Hub), it is the chat's own ask
@@ -45,7 +49,7 @@ export function WaitingBotLink({
     <Pressable
       testID={`waiting-${card.bot.id}`}
       accessibilityLabel={`${card.bot.name}, ${need}`}
-      onPress={() => go(`/bots/${card.bot.id}`)}
+      onPress={() => go(chatOf(card))}
       className="min-h-12 flex-row items-center gap-2.5 rounded-2xl bg-elevated p-2.5 shadow-card"
     >
       <BotFace botId={card.bot.id} hue={hueForBot(card.bot)} size={28} state="waiting" />
@@ -73,6 +77,8 @@ function WaitingAsk({ entry, onAnswered }: { entry: WaitingEntry; onAnswered?: O
       hue={asker.hue}
       botName={card.bot.name}
       meta={asker.meta}
+      topic={card.kept?.topic ?? null}
+      reopened={card.kept !== undefined}
       onRespond={respond}
     />
   );
@@ -84,10 +90,14 @@ function WaitingAsk({ entry, onAnswered }: { entry: WaitingEntry; onAnswered?: O
  */
 export function useWaitingAsk(entry: WaitingEntry, onAnswered?: OnAskAnswered) {
   const { card, done } = entry;
+  const { group, kept } = card;
+  const { t } = useTranslation();
   const { roster } = useShell();
   // The Bot last changed in the roster when it asked.
   const askedAt = roster.rows.find((row) => row.id === card.bot.id)?.at ?? null;
-  const asker = useAsker(card.bot.id, askedAt);
+  const bot = useAsker(card.bot.id, kept?.at ?? group?.at ?? askedAt);
+  const first = kept ? t("asks.question.stillOpen") : group?.name;
+  const asker = first ? { ...bot, meta: [first, bot.meta].filter(Boolean).join(" · ") } : bot;
   const respond = useRespond(card, onAnswered);
   const answered = done ? (
     <AnsweredAsk
@@ -105,18 +115,21 @@ export function useWaitingAsk(entry: WaitingEntry, onAnswered?: OnAskAnswered) {
 
 /**
  * One Bot that waits on the person as a tile of an iPad's home: its face, its name and the lime tag
- * of what it waits for, two lines of the request, and Reply; it opens the chat.
+ * of what it waits for, two lines of the request, and Reply; it opens the chat, or the group it
+ * asks in, which it then names.
  */
 export function WaitingTile({ card }: { card: WaitingCard }) {
   const { t } = useTranslation();
   const words = useRosterWords();
-  const need = words.need(card.need);
+  const { group } = card;
+  const need = group ? `${group.name} · ${words.need(card.need)}` : words.need(card.need);
+  const action = t(group ? "roster.now.openGroup" : "roster.pane.reply");
   return (
     <Pressable
       fill
       testID={`waiting-tile-${card.bot.id}`}
-      accessibilityLabel={`${card.bot.name}, ${need}, ${t("roster.pane.reply")}`}
-      onPress={() => go(`/bots/${card.bot.id}`)}
+      accessibilityLabel={`${card.bot.name}, ${need}, ${action}`}
+      onPress={() => go(group ? `/groups/${group.id}` : chatOf(card))}
       className="gap-2.5 rounded-2xl bg-elevated p-3.5"
     >
       <View className="flex-row items-center gap-2">
@@ -130,8 +143,8 @@ export function WaitingTile({ card }: { card: WaitingCard }) {
         {need}
       </Text>
       <View className="flex-row items-center gap-1">
-        <Text size="footnote" tone="ink-2">
-          {t("roster.pane.reply")}
+        <Text size="footnote" tone="ink-2" className="shrink">
+          {action}
         </Text>
         <Icon icon={I18nManager.isRTL ? ArrowLeft : ArrowRight} size={14} tone="ink-2" />
       </View>

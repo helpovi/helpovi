@@ -6,6 +6,7 @@ import { useCompanyName } from "@/components/company/appearance";
 import { CompanyAreaTiles, CompanyPages } from "@/components/company/areas";
 import { HubCards } from "@/components/company/cards";
 import { HubAside, HubGoals, HubGoing, HubNow, HubWaiting } from "@/components/company/hub";
+import { HubOutage } from "@/components/company/outage";
 import { CompanySummary, SpendCard } from "@/components/company/summary";
 import { useShell } from "@/components/shell/shell-context";
 import { TabPage } from "@/components/shell/tab-page";
@@ -15,6 +16,7 @@ import { TabPage } from "@/components/shell/tab-page";
  * then the cards Bots raised, what waits for the person (answered in place), what the Bots do now
  * and how the goals are going. On an iPad, whose menu holds what waits: the month's spend and the
  * goals beside where the Bots stand and what happened lately, then the cards and every page as a tile.
+ * Both start with the last time the server was off, until the owner closes it.
  */
 export default function CompanyRoute() {
   const { t } = useTranslation();
@@ -25,6 +27,7 @@ export default function CompanyRoute() {
   if (wide)
     return (
       <TabPage title={t("company.title")} intro={intro} full>
+        <HubOutage />
         <View className="flex-row flex-wrap gap-3.5">
           <View className="min-w-80 flex-1 gap-3.5">
             <SpendCard />
@@ -41,6 +44,7 @@ export default function CompanyRoute() {
 
   return (
     <TabPage title={t("company.title")} intro={intro}>
+      <HubOutage />
       <CompanySummary />
       <CompanyPages />
       <HubCards hideWhenQuiet />

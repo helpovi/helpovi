@@ -26,6 +26,7 @@ import {
   FolderOutput,
   FolderPlus,
   House,
+  MessageSquareDot,
   Pencil,
   PencilLine,
   Pin,
@@ -38,10 +39,12 @@ import { Pressable, View } from "react-native";
 
 import { BotFace } from "@/components/bot-face";
 import { useShell } from "@/components/shell/shell-context";
+import { useMarkUnread } from "@/components/shell/use-mark-unread";
 import { useStartTopic } from "@/components/topics/use-topics";
 import { go } from "@/lib/go";
 
 import { GroupRow } from "./group-row";
+import { RosterMachines, useBotMachines, useRosterMachine } from "./machines";
 import { BotRow } from "./row";
 import { RowTopics } from "./row-topics";
 
@@ -62,7 +65,7 @@ export function RosterList() {
     () => ({
       rows: roster.rows,
       groups: [...groups.groups, ...groups.closed].map((group) =>
-        groupRosterRow(group, groups.unread.has(group.id)),
+        groupRosterRow(group, groups.unread.has(group.id), groups.named.has(group.id)),
       ),
       sections: layout.sections,
       looseAt: layout.looseAt,
@@ -71,8 +74,18 @@ export function RosterList() {
       selectedId,
       selectedGroup,
     }),
-    [roster.rows, groups.groups, groups.closed, groups.unread, layout, selectedId, selectedGroup],
+    [
+      roster.rows,
+      groups.groups,
+      groups.closed,
+      groups.unread,
+      groups.named,
+      layout,
+      selectedId,
+      selectedGroup,
+    ],
   );
+  const machines = useBotMachines();
   const blocks = useMemo(() => rosterBlocks(input), [input]);
   const kept = useMemo(
     () => (listFilter === "all" ? null : filteredLines(input, listFilter)),
@@ -85,7 +98,7 @@ export function RosterList() {
       </Text>
     );
   return (
-    <>
+    <RosterMachines.Provider value={machines}>
       <Card className="px-1">
         {kept
           ? kept.map((line, at) => (
@@ -107,7 +120,7 @@ export function RosterList() {
             ))}
       </Card>
       <NameSheet />
-    </>
+    </RosterMachines.Provider>
   );
 }
 
@@ -141,7 +154,9 @@ function BotLine({ row, last }: { row: RosterRow; last: boolean }) {
   const { roster, wide, selectedId } = useShell();
   const [menu, setMenu] = useState(false);
   const here = wide && row.id === selectedId;
-  const topics = useRowTopicList(row, { seen: true, opens: here });
+  const all = useRowTopicList(row, { seen: true, opens: here });
+  // The topics of a Bot whose computer does not answer open nothing.
+  const topics = useRosterMachine(row.id)?.status ? { ...all, list: [], open: false } : all;
   return (
     <View className={topics.open ? "rounded-2xl bg-fill-1" : ""}>
       <BotRow
@@ -172,6 +187,7 @@ function BotMenu({ row, open, onClose }: { row: RosterRow; open: boolean; onClos
   const { t } = useTranslation();
   const { roster, layout } = useShell();
   const sections = useSectionActions();
+  const markUnread = useMarkUnread();
   const start = useStartTopic(row.id);
   const toast = useToast();
   const [moving, setMoving] = useState(false);
@@ -195,6 +211,11 @@ function BotMenu({ row, open, onClose }: { row: RosterRow; open: boolean; onClos
     label: t(pinned ? "roster.menu.unpin" : "roster.menu.pin"),
     icon: pinned ? PinOff : Pin,
     onPress: () => layout.setPinned(row.id, !pinned),
+  });
+  actions.push({
+    label: t("roster.markUnread"),
+    icon: MessageSquareDot,
+    onPress: () => markUnread(row.id),
   });
   if (row.can.manage) actions.push({ label: t("roster.menu.edit"), icon: Pencil, onPress: about });
   if (roster.canSort)

@@ -1,13 +1,25 @@
 import type { DecisionView } from "@novogent/api/schemas/company";
 import type { BlockedCard } from "@novogent/api/schemas/hub";
-import type { ShownRequest } from "@novogent/core";
+import {
+  type Away,
+  limitStanding,
+  openBrowserStanding,
+  pleaStanding,
+  repairStanding,
+  type ShownRequest,
+  stalledGoalStanding,
+  type Standing,
+} from "@novogent/core";
 import {
   type Answered,
   answeredKey,
   ASK_KINDS,
   type AskKind,
+  askPlace,
+  blockedKind,
   DECISION,
   type OnAskAnswered as OnAnswered,
+  standingOf,
   useAnsweredToday,
   useAnsweredWords,
   useBudgetWarning,
@@ -28,13 +40,15 @@ import { EmptyState, ListSkeleton, LoadError, Notice } from "@novogent/ui-native
 import { Text } from "@novogent/ui-native/components/text";
 import { useFocusEffect } from "expo-router";
 import { CircleAlert, Info, KanbanSquare } from "lucide-react-native";
-import { useCallback, useEffect, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { BackHandler, View } from "react-native";
 
 import { RequestCard, RequestFace, useRequestAnswer } from "@/components/access/request-card";
 import { BotFace } from "@/components/bot-face";
 import { AskBody, askHeading, askLabel, Buttons, useTakeBack } from "@/components/chat/ask-card";
-import { CardAnswer } from "@/components/company/blocked-card";
+import { AskLink } from "@/components/colleagues/ask-link";
+import { AskedOfMe } from "@/components/colleagues/asked-of-me";
+import { CardAnswer, LaterWork } from "@/components/company/blocked-card";
 import { useMoney } from "@/components/company/budget";
 import {
   DecisionDetail,
@@ -60,7 +74,22 @@ import { SecurityUpdateNotice } from "@/components/update/security";
 import { go } from "@/lib/go";
 import { useSession } from "@/lib/session";
 
+import { DecideAloneOffers } from "./decide-alone";
+import { SettledWaits } from "./kept-answers";
+import { MailNotices } from "./mail-notices";
+import { OpenBrowsers, OpenBrowserTitle } from "./open-browsers";
+import { BringBack, ItemLater, PutOffList } from "./put-off";
+import { LimitTitle, ReachedLimits } from "./reached-limits";
+import { DueReminders, RemindersAhead } from "./reminders";
+import { Repairs, RepairTitle } from "./repairs";
+import { Repeats } from "./repeats";
+import { RoutineOffers } from "./routine-offers";
+import { SendSuggestions } from "./send-trust";
+import { SharedLessons } from "./shared-lessons";
+import { StalledGoals, StalledGoalTitle } from "./stalled-goals";
+import { UnsentMessages } from "./unsent-messages";
 import { useWaitItems } from "./use-for-you";
+import { MissedWork, PleaTitle, WorkPleas } from "./work-pleas";
 
 type Filter = "all" | AskKind;
 
@@ -76,14 +105,28 @@ type Open = (key: string | undefined) => void;
  * question, permission); on a phone each item opens over the list with Back to it.
  * `open` names the open item: `decision:<id>`, `ask:<bot>:<ask>`, `card:<id>` or
  * `request:<bot>:<platform>:<id>`; `onOpen` puts another in the address.
- * A warning follows while the company's spending nears its budget; when nothing waits the Bots
- * look back happy.
+ * What an owner has to put right before work goes on stands over the list, then what colleagues ask
+ * of the person, the messages they asked to be reminded of, those that could not go at their time
+ * and mail in their name that started nothing; reminders still to come fold under it.
+ * Later puts an open item off for this person alone and Remove takes it off their list; both fold
+ * under the list. What Novogent proposes and nobody waits on stands under it, after what people let
+ * their colleagues know.
+ * A warning follows while the company's spending nears its budget; when nothing waits, neither in
+ * the list nor over or under it, the Bots look back happy.
  */
 export function ForYouScreen({ open, onOpen }: { open?: string; onOpen: Open }) {
   const { t } = useTranslation();
   const { person } = useSession();
   const { wide } = useShell();
-  const { decisions, loading, boardUnread, count, asks, items } = useWaitItems();
+  const waiting = useWaitItems();
+  const { decisions, loading, boardUnread, count, asks, items, later, removed } = waiting;
+  const { unread, reading, reread, reminders } = waiting;
+  // Cards come from a dozen reads. They show together the first time, so that none pushes away what
+  // the person is about to press; once shown, the list stays through every later read.
+  const [settled, setSettled] = useState(false);
+  if (!settled && !reading && (!loading || items.length > 0)) setSettled(true);
+  // What could not be read may wait too, so the page does not say that nothing does.
+  const stands = waiting.stands || unread;
   const [filter, setFilter] = useState<Filter>("all");
 
   // An ask answered here stays in the list as answered, so today's answers leave it out.
@@ -100,6 +143,7 @@ export function ForYouScreen({ open, onOpen }: { open?: string; onOpen: Open }) 
   const named: Opened | undefined = !open
     ? undefined
     : (items.find((each) => each.key === open) ??
+      later.find(({ item }) => item.key === open)?.item ??
       (open.startsWith(DECISION)
         ? {
             type: "decision",
@@ -117,25 +161,45 @@ export function ForYouScreen({ open, onOpen }: { open?: string; onOpen: Open }) 
     if (firstKey) onOpen(firstKey);
   }, [firstKey, onOpen]);
 
+  const target = named ?? first;
+  const until = later.find(({ item }) => item.key === target?.key)?.until ?? null;
+
   if (!wide && named)
     return (
       <PhoneOpened
         key={named.key}
         item={named}
+        until={until}
         onAnswered={asks.answered}
         onClose={() => onOpen(undefined)}
       />
     );
 
-  const target = named ?? first;
-  const nothing = items.length === 0 && answered.length === 0;
+  if (!settled)
+    return (
+      <TabPage title={t("shell.forYou.title")} full={wide}>
+        <SecurityUpdateNotice />
+        <ListSkeleton rows={3} />
+      </TabPage>
+    );
+
+  // One the person put off still opens beside the list when nothing else is there.
+  const nothing = items.length === 0 && answered.length === 0 && until === null;
   const lists = (
     <Lists
       items={listed}
       answered={answered}
+      stands={stands}
       current={wide ? target?.key : undefined}
       onOpen={onOpen}
     />
+  );
+  const under = (
+    <>
+      <PutOffItems later={later} removed={removed} onOpen={onOpen} />
+      <RemindersAhead reminders={reminders.ahead} />
+      <BudgetWarning />
+    </>
   );
   return (
     <TabPage
@@ -165,29 +229,50 @@ export function ForYouScreen({ open, onOpen }: { open?: string; onOpen: Open }) 
       }
     >
       <SecurityUpdateNotice />
-      {decisions.isError ? (
+      <SettledWaits />
+      <Repairs repairs={waiting.repairs} />
+      <WorkPleas pleas={waiting.pleas} />
+      <ReachedLimits limits={waiting.limits} />
+      <OpenBrowsers browsers={waiting.browsers} />
+      <StalledGoals goals={waiting.goals} />
+      <MissedWork missed={waiting.missed} />
+      <Repeats repeats={waiting.repeats} />
+      <AskedOfMe requests={waiting.asked} />
+      <DueReminders reminders={reminders.due} />
+      <UnsentMessages messages={waiting.unsent} />
+      <MailNotices notices={waiting.mail} />
+      {decisions.isError || unread ? (
         <LoadError
           message={t("company.hub.waitingError")}
-          onRetry={() => void decisions.refetch()}
+          onRetry={() => {
+            if (decisions.isError) void decisions.refetch();
+            if (unread) reread();
+          }}
         />
       ) : null}
       {boardUnread ? <Notice icon={Info}>{t("company.hub.boardUnread")}</Notice> : null}
       {loading && items.length === 0 ? (
         <ListSkeleton rows={3} />
       ) : nothing ? (
-        decisions.isError || boardUnread ? null : (
+        decisions.isError || boardUnread || stands ? null : (
           <NothingWaits />
         )
       ) : wide ? (
         <View className="flex-row items-start gap-4">
           <View className="flex-2 gap-3">
             {lists}
-            <BudgetWarning />
+            {under}
           </View>
           <View className="flex-3">
             {target ? (
-              <OpenItem key={target.key} item={target} titled onAnswered={asks.answered} />
-            ) : (
+              <OpenItem
+                key={target.key}
+                item={target}
+                until={until}
+                titled
+                onAnswered={asks.answered}
+              />
+            ) : stands ? null : (
               <NothingWaits />
             )}
           </View>
@@ -195,8 +280,64 @@ export function ForYouScreen({ open, onOpen }: { open?: string; onOpen: Open }) 
       ) : (
         lists
       )}
-      {nothing || !wide ? <BudgetWarning /> : null}
+      {nothing || !wide ? under : null}
+      <SharedLessons waiting={waiting.shares.waiting} fresh={waiting.shares.fresh} />
+      <SendSuggestions suggestions={waiting.suggestions} />
+      <DecideAloneOffers offers={waiting.alone} />
+      <RoutineOffers offers={waiting.offers} />
+      <AskLink />
     </TabPage>
+  );
+}
+
+/**
+ * What the person put off, each opening as it does in the list, and what they removed of the cards
+ * over the list.
+ */
+function PutOffItems({
+  later,
+  removed,
+  onOpen,
+}: {
+  later: Away<Waits>[];
+  removed: ReturnType<typeof useWaitItems>["removed"];
+  onOpen: Open;
+}) {
+  const words = useWaitWords(useDecisionWords(), useMessagingWords().person);
+  const card = (standing: Standing, until: number, title: ReactNode, onPress?: () => void) => ({
+    key: standing.key,
+    until,
+    item: { standing, title, onPress },
+  });
+  return (
+    <PutOffList
+      items={[
+        ...later.map(({ item, until }) =>
+          card(standingOf(item), until, words(item).title, () => onOpen(item.key)),
+        ),
+        ...removed.repairs.map(({ item, until }) =>
+          card(repairStanding(item), until, <RepairTitle repair={item} />),
+        ),
+        ...removed.pleas.map(({ item, until }) =>
+          card(pleaStanding(item), until, <PleaTitle plea={item} />),
+        ),
+        ...removed.limits.map(({ item, until }) =>
+          card(limitStanding(item), until, <LimitTitle limit={item} />),
+        ),
+        ...removed.browsers.map(({ item, until }) =>
+          card(openBrowserStanding(item), until, <OpenBrowserTitle open={item} />),
+        ),
+        ...removed.goals.map(({ item, until }) =>
+          card(stalledGoalStanding(item), until, <StalledGoalTitle goal={item} />),
+        ),
+      ]}
+    >
+      {({ title, standing, onPress }) => ({
+        title,
+        onPress,
+        back: <BringBack standing={standing} />,
+      })}
+    </PutOffList>
   );
 }
 
@@ -207,19 +348,25 @@ export function ForYouScreen({ open, onOpen }: { open?: string; onOpen: Open }) 
 function Lists({
   items,
   answered,
+  stands,
   current,
   onOpen,
 }: {
   items: Waits[];
   answered: Answered[];
+  /** Whether cards outside the list wait, so an empty list does not say that nothing does. */
+  stands: boolean;
   current: string | undefined;
   onOpen: Open;
 }) {
   const { t } = useTranslation();
+  if (items.length + answered.length === 0 && stands) return null;
   return (
     <View className="gap-4.5">
       {items.length === 0 ? (
-        <NothingWaits />
+        stands ? null : (
+          <NothingWaits />
+        )
       ) : (
         <ListGroup
           title={t("shell.forYou.waiting")}
@@ -366,10 +513,29 @@ function WaitFace({ item }: { item: Waits }) {
 
 /**
  * The open item: a decision as the Decisions page draws it, a Bot's ask, a blocked card or a
- * person's request under the ink plate with its answers. `titled` leaves the title to the page on
- * a phone.
+ * person's request under the ink plate with its answers, then Remove and Later, or when it is back
+ * (`until`). `titled` leaves the title to the page on a phone.
  */
 function OpenItem({
+  item,
+  until,
+  titled,
+  onAnswered,
+}: {
+  item: Opened;
+  until: number | null;
+  titled: boolean;
+  onAnswered: OnAnswered;
+}) {
+  return (
+    <View className="gap-3">
+      <ItemDetail item={item} titled={titled} onAnswered={onAnswered} />
+      {"open" in item ? <ItemLater item={item} until={until} /> : null}
+    </View>
+  );
+}
+
+function ItemDetail({
   item,
   titled,
   onAnswered,
@@ -408,10 +574,7 @@ function OpenCard({ card, titled }: { card: BlockedCard; titled: boolean }) {
           )
         }
         by={known?.name ?? t("company.hub.card.nobody")}
-        meta={[
-          t(`company.hub.card.kind.${card.kind}`),
-          card.since === null ? null : time(card.since, Date.now()),
-        ]
+        meta={[blockedKind(card, t), card.since === null ? null : time(card.since, Date.now())]
           .filter(Boolean)
           .join(" · ")}
         pill={t("botState.waiting")}
@@ -422,6 +585,7 @@ function OpenCard({ card, titled }: { card: BlockedCard; titled: boolean }) {
       </DetailPlate>
       <View className="gap-2 px-3">
         <CardAnswer card={card} bot={known} />
+        <LaterWork card={card} />
         <Button
           testID="open-card"
           variant="quiet"
@@ -478,11 +642,18 @@ function OpenAsk({
         pill={t("botState.waiting")}
         waiting
         chat={card.bot.id}
+        topic={card.kept?.topic ?? null}
+        {...(card.group ? { group: card.group.id } : {})}
       >
         {titled ? <PlateTitle>{askHeading(card.ask, card.bot.name, t)}</PlateTitle> : null}
       </DetailPlate>
       <View className="px-3">
-        <AskBody ask={card.ask} botName={card.bot.name} onRespond={respond} />
+        <AskBody
+          ask={card.ask}
+          botName={card.bot.name}
+          place={askPlace(card.ask, card.bot.id, card.kept?.topic ?? null, card.kept !== undefined)}
+          onRespond={respond}
+        />
       </View>
     </DetailCard>
   );
@@ -535,10 +706,12 @@ function OpenRequest({ request, titled }: { request: ShownRequest; titled: boole
 /** The open item over the phone's list, its title on the page and Back to the list. */
 function PhoneOpened({
   item,
+  until,
   onAnswered,
   onClose,
 }: {
   item: Opened;
+  until: number | null;
   onAnswered: OnAnswered;
   onClose: () => void;
 }) {
@@ -553,28 +726,22 @@ function PhoneOpened({
     }, [onClose]),
   );
   if (item.type === "decision")
-    return (
-      <PhoneDecision
-        id={"id" in item ? item.id : item.view.id}
-        view={item.view}
-        onClose={onClose}
-      />
-    );
-  return <PhoneWait item={item} onAnswered={onAnswered} onClose={onClose} />;
+    return <PhoneDecision item={item} until={until} onClose={onClose} />;
+  return <PhoneWait item={item} until={until} onAnswered={onAnswered} onClose={onClose} />;
 }
 
 function PhoneDecision({
-  id,
-  view,
+  item,
+  until,
   onClose,
 }: {
-  id: string;
-  view: DecisionView | undefined;
+  item: Extract<Opened, { type: "decision" }>;
+  until: number | null;
   onClose: () => void;
 }) {
   const { t } = useTranslation();
   const words = useDecisionWords();
-  const decision = useDecision(id, view);
+  const decision = useDecision("id" in item ? item.id : item.view.id, item.view);
   return (
     <Page
       title={decision.data ? words.title(decision.data) : t("company.decisions.detailTitle")}
@@ -584,16 +751,19 @@ function PhoneDecision({
       <DecisionLoaded decision={decision}>
         {(loaded) => <DecisionDetail view={loaded} titled={false} />}
       </DecisionLoaded>
+      {"open" in item ? <ItemLater item={item} until={until} /> : null}
     </Page>
   );
 }
 
 function PhoneWait({
   item,
+  until,
   onAnswered,
   onClose,
 }: {
   item: Extract<Waits, { type: "ask" | "card" | "request" }>;
+  until: number | null;
   onAnswered: OnAnswered;
   onClose: () => void;
 }) {
@@ -611,7 +781,7 @@ function PhoneWait({
           });
   return (
     <Page title={title} onBack={onClose} below={TAB_ROOM}>
-      <OpenItem item={item} titled={false} onAnswered={onAnswered} />
+      <OpenItem item={item} until={until} titled={false} onAnswered={onAnswered} />
     </Page>
   );
 }

@@ -1,20 +1,18 @@
-import { type AskNeed, keptBy, type RosterFace, type RosterRow, rosterWords } from "@novogent/core";
+import { type AskNeed, keptBy, type RosterFace, type RosterRow } from "@novogent/core";
 import { useTranslation } from "@novogent/i18n";
 import { Icon } from "@novogent/ui-native/components/icon";
 import { Text } from "@novogent/ui-native/components/text";
-import { ChevronDown, ChevronUp } from "lucide-react-native";
-import { type ReactNode, useMemo } from "react";
+import { AtSign, ChevronDown, ChevronUp } from "lucide-react-native";
+import type { ReactNode } from "react";
 import { Pressable, View } from "react-native";
 
-import { BotFace } from "@/components/bot-face";
 import { go } from "@/lib/go";
 
-/** The roster's words in the person's language: times, live lines and what a Bot needs. */
-export function useRosterWords() {
-  const { t, i18n } = useTranslation();
-  const language = i18n.language;
-  return useMemo(() => rosterWords((key, values) => t(key, values ?? {}), language), [t, language]);
-}
+import { FacePeek } from "./face-peek";
+import { MachineLabel, useRosterMachine } from "./machines";
+import { useRosterWords } from "./words";
+
+export { useRosterWords };
 
 const TAG: Record<AskNeed["kind"], "approval" | "question" | "permission"> = {
   approval: "approval",
@@ -91,7 +89,9 @@ function ChipFace({ topics, className }: { topics: RowTopicsChip; className: str
  */
 export function RowFrame({
   art,
+  face,
   name,
+  label,
   time,
   line,
   lead,
@@ -100,6 +100,7 @@ export function RowFrame({
   muted = false,
   loud = false,
   unread,
+  named = false,
   selected,
   spoken,
   onPress,
@@ -108,8 +109,12 @@ export function RowFrame({
   testID,
   topicsID,
 }: {
-  art: ReactNode;
+  art?: ReactNode;
+  /** A face that is a button of its own: it lies over the row, whose own words would swallow it. */
+  face?: ReactNode;
   name: string;
+  /** Beside the name, such as the computer the Bot runs on. */
+  label?: ReactNode;
   time?: string;
   line: string;
   /** Before the second line, such as what the Bot waits for. */
@@ -121,6 +126,8 @@ export function RowFrame({
   muted?: boolean;
   loud?: boolean;
   unread: boolean;
+  /** Somebody named the person in what is unread. */
+  named?: boolean;
   selected: boolean;
   /** The whole row in words. */
   spoken: string;
@@ -153,7 +160,7 @@ export function RowFrame({
         onLongPress={onLongPress}
         className={`min-h-16 flex-row items-center gap-3 rounded-2xl px-3 active:bg-fill-2 ${selected ? "bg-fill-1" : ""}`}
       >
-        {art}
+        {face ? <View className="size-11" /> : art}
         <View
           className={`flex-1 justify-center gap-0.75 self-stretch border-b py-2 ${last ? "border-transparent" : "border-line"}`}
         >
@@ -165,6 +172,7 @@ export function RowFrame({
             >
               {name}
             </Text>
+            {label ? <View className="max-w-2/5 shrink">{label}</View> : null}
             {time ? (
               <Text size="caption" tone="ink-3" className="tabular-nums">
                 {time}
@@ -181,11 +189,17 @@ export function RowFrame({
             >
               {line}
             </Text>
+            {named ? <Icon icon={AtSign} size={16} /> : null}
             {unread ? <View className="size-2.5 rounded-full bg-accent" /> : null}
             {topics ? <ChipFace topics={topics} className="-my-0.75 opacity-0" /> : null}
           </View>
         </View>
       </Pressable>
+      {face ? (
+        <View pointerEvents="box-none" className="absolute inset-y-0 start-3 justify-center">
+          {face}
+        </View>
+      ) : null}
       {topics ? (
         <Pressable
           testID={topicsID}
@@ -209,7 +223,10 @@ export function RowFrame({
   );
 }
 
-/** One Bot on the roster; its press opens the chat and holding it opens its menu. */
+/**
+ * One Bot on the roster: its press opens the chat, holding it opens its menu, and its face opens
+ * what it is doing now.
+ */
 export function BotRow({
   row,
   now,
@@ -229,19 +246,20 @@ export function BotRow({
   const { t } = useTranslation();
   const words = useRosterWords();
   const need = row.subtitle.kind === "ask" ? row.subtitle.need : null;
-  const line = need ? (need.detail ?? words.need(need)) : words.subtitle(row.subtitle);
+  const machine = useRosterMachine(row.id);
+  const line = need
+    ? (need.detail ?? words.need(need))
+    : machine?.status && row.subtitle.kind === "unreachable"
+      ? machine.status
+      : words.subtitle(row.subtitle);
   const time = row.at !== null && row.face !== "offline" ? words.time(row.at, now) : "";
   const live = row.subtitle.kind === "activity" || row.subtitle.kind === "elsewhere";
   return (
     <RowFrame
       testID={`bot-${row.id}`}
-      art={
-        <View>
-          <BotFace botId={row.id} size={44} state={row.face} />
-          <PresenceDot face={row.face} />
-        </View>
-      }
+      face={<FacePeek row={row} size={44} badge={<PresenceDot face={row.face} />} />}
       name={row.bot.name}
+      label={machine ? <MachineLabel machine={machine} /> : null}
       time={time}
       line={line}
       lead={need ? <NeedTag need={need} /> : null}
@@ -253,7 +271,7 @@ export function BotRow({
       unread={row.unread}
       selected={selected}
       spoken={[
-        row.bot.name,
+        machine?.botName ?? row.bot.name,
         need ? t(`roster.tag.${needKind(need)}`) : null,
         line,
         time,

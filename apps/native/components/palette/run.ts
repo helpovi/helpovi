@@ -14,8 +14,11 @@ import { languages, useTranslation } from "@novogent/i18n";
 import {
   AlarmClock,
   AlarmClockPlus,
+  ArrowLeftRight,
   BookMarked,
   Eye,
+  FileCheck,
+  HandHelping,
   HardDrive,
   History,
   House,
@@ -29,13 +32,17 @@ import {
   Mail,
   MessagesSquare,
   Moon,
+  NotebookPen,
   Plus,
+  ScrollText,
   Server,
   Settings,
+  SlidersHorizontal,
   Smartphone,
   Sparkles,
   Square,
   Sun,
+  Trash2,
   UserRound,
   UserRoundPlus,
   Users,
@@ -49,29 +56,30 @@ import { backTo, go, type Path } from "@/lib/go";
 import { speak } from "@/lib/preferences";
 import { useSession } from "@/lib/session";
 
-/** Pages and screens of a Bot the phone app does not have yet. */
-export const LACKS: readonly (PalettePage | BotScreen)[] = [
-  "section.deleted",
-  "bringOver",
-  "menu.activity",
-  "colleagues",
-  "writing",
-  "mailAddresses",
-  "following",
-  "mail",
-  "meetings",
-  "conversations",
-];
+type OtherPage = Exclude<PalettePage, `${"menu" | "section"}.${string}`>;
+
+const OTHER_ICONS: Record<OtherPage, LucideIcon> = {
+  home: House,
+  settings: Settings,
+  people: Users,
+  handedOver: FileCheck,
+  bringOver: MessagesSquare,
+  colleagues: HandHelping,
+  transfer: ArrowLeftRight,
+  writing: NotebookPen,
+  mailAddresses: Mail,
+  localModels: HardDrive,
+  logs: ScrollText,
+  changes: History,
+};
 
 const PAGE_ICONS = new Map<string, LucideIcon>([
   ...RAIL_PAGES.map(({ id }) => [`menu.${id}`, MENU_ICONS[id]] as const),
   ["section.models", Sparkles],
   ["section.server", Server],
+  ["section.deleted", Trash2],
   ["section.about", Info],
-  ["home", House],
-  ["people", Users],
-  ["localModels", HardDrive],
-  ["changes", History],
+  ...Object.entries(OTHER_ICONS),
 ]);
 
 const SCREENS: Record<BotScreen, { to: string; icon: LucideIcon }> = {
@@ -96,7 +104,7 @@ export function paletteIcon(target: PaletteTarget): LucideIcon {
     case "page":
       return PAGE_ICONS.get(target.page) ?? Settings;
     case "setting":
-      return Settings;
+      return SlidersHorizontal;
     case "botScreen":
       return SCREENS[target.screen].icon;
     case "theme":
@@ -154,8 +162,8 @@ export function usePreferences(): { theme: Theme; language: string } {
 }
 
 /** Does what a row without a page says. */
-export function useRunTarget({ editMenu }: { editMenu: () => void }) {
-  const { roster, giveTask } = useShell();
+export function useRunTarget() {
+  const { roster, giveTask, editMenu } = useShell();
   const { signOut } = useSession();
   const stop = useStopBot(roster.rows);
   return (target: PaletteTarget): void => {
