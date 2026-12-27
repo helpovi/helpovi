@@ -897,6 +897,7 @@ export const ACCESS_POLICIES: Policies<typeof appRouter> = {
     hermesReach: owner,
     repairHermes: owner,
     hermesUpdate: owner,
+    hermesCheck: owner,
     updateHermes: owner,
     stopWorkForHermesUpdate: owner,
     cancelHermesUpdate: owner,

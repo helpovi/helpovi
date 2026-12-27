@@ -9,11 +9,14 @@ import {
 import { activeBinding, BindingError } from "../company/bindings";
 import { budgetDesk, budgetHermes, cardHeld } from "../company/budget";
 import { directoryParts, type CompanySource } from "../company/installations";
+import { mainBot } from "../company/leads";
 import { workLimitDesk } from "../company/work-limits";
+import { hermesUpdating } from "../hermes-update";
 import { notifierFor } from "../push/notifier";
 import { listRoutines, toRun } from "../routers/routines";
 import type { HostedApps } from "../schemas/hosted-apps";
 import { RepairDesk, RoutineGone } from "./desk";
+import { HermesTrialDesk } from "./hermes-trial";
 
 const desks = new WeakMap<Database, RepairDesk>();
 
@@ -72,6 +75,7 @@ export function repairDesk(context: CompanySource): RepairDesk {
       if (reply.op !== "health") throw new BindingError("mismatch");
       return reply.health === "ok" ? "works" : "refused";
     },
+    tryHermes: (installationId) => hermesTrialDesk(source).again(installationId),
     async appAccounts(botId) {
       return (await runHostedAppAction(source, botId, { op: "accounts" })).accounts;
     },
@@ -112,6 +116,53 @@ export function repairDesk(context: CompanySource): RepairDesk {
   // What waits is held and released at once, not with the next look.
   limits.whenMoved(() => void desk.hurry().catch(() => undefined));
   desks.set(db, desk);
+  return desk;
+}
+
+const trials = new WeakMap<Database, HermesTrialDesk>();
+
+/** The company's one desk for the trial of a Hermes whose version changed. */
+export function hermesTrialDesk(context: CompanySource): HermesTrialDesk {
+  const known = trials.get(context.db);
+  if (known) return known;
+  const { db, hermes, installations } = context;
+  const source: CompanySource = { db, hermes, installations };
+  const limits = workLimitDesk(source);
+  const desk = new HermesTrialDesk({
+    db,
+    mainBot: () => mainBot(db),
+    installation: async (botId) => (await activeBinding(db, botId)).installationId,
+    updating: hermesUpdating,
+    async version(botId) {
+      const reply = await runHealthAction(source, botId, { op: "version" });
+      if (reply.op !== "version") throw new BindingError("mismatch");
+      return reply.value;
+    },
+    async start(botId, part) {
+      const reply = await runHealthAction(source, botId, { op: "startCheck", part });
+      if (reply.op !== "startCheck") throw new BindingError("mismatch");
+      return reply.value;
+    },
+    async read(botId, part, id) {
+      const reply = await runHealthAction(source, botId, { op: "readCheck", part, id });
+      if (reply.op !== "readCheck") throw new BindingError("mismatch");
+      return reply.value;
+    },
+    end: async (botId) => void (await runHealthAction(source, botId, { op: "endCheck" })),
+    mayStart: async (botId) =>
+      (await budgetDesk(source).canStart(botId)) && !(await limits.waiting()).bots.has(botId),
+    accountOut: (botId) => repairDesk(source).botAccountOut(botId),
+    admit: async (botId, trial) =>
+      (await limits.admit(botId, { turn: `trial:${trial}`, kind: "trial", workId: trial })) ===
+      null,
+    accountRefused: (botId, failure, cause) =>
+      repairDesk(source).accountRefused(botId, failure, cause),
+    failed: (found) => repairDesk(source).hermesFailed(found),
+    works: (installationId) => repairDesk(source).hermesWorks(installationId),
+    // @allow-console
+    log: (line) => console.error(line),
+  });
+  trials.set(db, desk);
   return desk;
 }
 

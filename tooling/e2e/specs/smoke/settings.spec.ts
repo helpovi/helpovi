@@ -34,6 +34,7 @@ const SERVICE = /\/rpc\/accounts\/service$/;
 const SET_PLAN_OVERAGE = /\/rpc\/accounts\/setPlanOverage/;
 const LOCAL = /\/rpc\/localModels\/overview/;
 const UPDATE = /\/rpc\/settings\/hermesUpdate/;
+const HERMES_CHECK = /\/rpc\/settings\/hermesCheck/;
 const UPDATE_RUN = /\/rpc\/settings\/updateHermes/;
 const STOP_WORK = /\/rpc\/settings\/stopWorkForHermesUpdate/;
 const CANCEL_UPDATE = /\/rpc\/settings\/cancelHermesUpdate/;
@@ -1226,6 +1227,39 @@ test("a Hermes this Novogent was not tested with is no ordinary update, and one 
     json: { start: true, untested: true },
   });
   await capture("server-hermes-untested", open);
+});
+
+test("after an update of Hermes the owner reads that a message and a routine work, or what does not and why", async ({
+  page,
+  capture,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  // The stack's Hermes never changes its version, so what a trial found is answered here.
+  const reason = "The tool set research is not installed";
+  let routine: { works: boolean; reason: string | null } = { works: true, reason: null };
+  const open = async (each: Page) => {
+    await fixedUpdate(each);
+    await each.route(HERMES_CHECK, (route) =>
+      answer(route, {
+        state: "done",
+        version: "1.0.6",
+        at: Date.now(),
+        chat: { works: true, reason: null },
+        routine,
+      }),
+    );
+    await each.goto("/settings/server");
+    await expect(each.locator("[data-hermes-check]")).toBeVisible({ timeout: 60_000 });
+  };
+  await open(page);
+  const check = page.locator("li", { has: page.locator("[data-hermes-check]") });
+  await expect(check.locator('[data-hermes-check="works"]')).toBeVisible();
+  await expect(check).toContainText("1.0.6");
+  routine = { works: false, reason };
+  await page.reload();
+  await expect(check.locator('[data-hermes-check="routines"]')).toBeVisible({ timeout: 60_000 });
+  await expect(check).toContainText(reason);
+  await capture("server-hermes-check-failed", open);
 });
 
 test("the company's colour fills its tile on the rail for everyone, from a swatch or typed as hex or rgb, and only the owner picks it", async ({

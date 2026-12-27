@@ -1,4 +1,5 @@
 import type { AppRouterClient } from "@novogent/api/routers/index";
+import type { HermesCheck } from "@novogent/api/schemas/hermes-check";
 import type {
   HermesRepairEvent,
   HermesUpdateEvent,
@@ -10,6 +11,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useApi } from "./api.ts";
+import { useRoutineWords } from "./routines.ts";
 import { useAccessStatus } from "./settings.ts";
 
 // The server's connection to its Hermes: whether it answers, its repair and Hermes's own update.
@@ -265,6 +267,46 @@ function useHermesUpdate() {
   );
 
   return { progress, ending, follow, choose, running: progress !== null };
+}
+
+/**
+ * What the server found when it tried a message and a routine after Hermes changed its version, in
+ * words; null while no version changed. `stands` is the state or what does not work.
+ */
+export function useHermesCheck() {
+  const { t } = useTranslation();
+  const { orpc } = useApi();
+  const { moment } = useRoutineWords();
+  const { data } = useQuery({
+    ...orpc.settings.hermesCheck.queryOptions(),
+    retry: false,
+    ...quietly,
+  });
+  if (!data) return null;
+  const { state, version, at, chat, routine } = data;
+  const stands = state === "done" ? checkVerdict(data) : state;
+  if (!stands) return null;
+  const done = state === "done";
+  return {
+    stands,
+    title: t(`settings.hermesCheck.${stands}`),
+    lines: [
+      done
+        ? t("settings.hermesCheck.checked", { version, when: moment(at) })
+        : t("settings.hermesCheck.version", { version }),
+      chat?.reason ? t("settings.hermesCheck.messageSaid", { reason: chat.reason }) : "",
+      routine?.reason ? t("settings.hermesCheck.routineSaid", { reason: routine.reason }) : "",
+      done && stands !== "works" ? t("settings.hermesCheck.next") : "",
+      t("settings.hermesCheck.cost"),
+    ].filter(Boolean),
+  };
+}
+
+/** What does not work; null when something other than Hermes ended the trial before it could tell. */
+function checkVerdict({ chat, routine }: Pick<HermesCheck, "chat" | "routine">) {
+  if (!chat || !routine) return null;
+  if (chat.works) return routine.works ? "works" : "routines";
+  return routine.works ? "chats" : "chatsAndRoutines";
 }
 
 /** Whether a newer Hermes exists, and its update from here for the company's owner. */

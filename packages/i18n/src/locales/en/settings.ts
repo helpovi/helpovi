@@ -869,6 +869,21 @@ export const settings = {
         "This server has not seen a fresh update notice for a long time. Settings, Server shows why.",
     },
   },
+  /** What the server found when it tried an updated Hermes. */
+  hermesCheck: {
+    works: "Checked: a message and a routine work",
+    chats: "Checked: a routine works, a message doesn’t",
+    routines: "Checked: a message works, a routine doesn’t",
+    chatsAndRoutines: "Checked: a message and a routine don’t work",
+    waiting: "A message and a routine will be tried soon",
+    running: "Trying a message and a routine…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, checked {{when}}",
+    messageSaid: "What Hermes said about the message: {{reason}}",
+    routineSaid: "What Hermes said about the routine: {{reason}}",
+    next: "The work this stops waits. In For you you can check again.",
+    cost: "After each update of Hermes your main Bot gets one short message and runs one routine that sends nothing. Each costs one small turn.",
+  },
   hermesUpdate: {
     start: "Update",
     startUntested: "Update anyway",

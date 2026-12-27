@@ -20,6 +20,10 @@ test("a repair names its connection as a person does, and the first routines tha
   assert.equal(repairWaits(["a", "b", "c", "d", "e"], say, join), "waitsMore a, b, c|2");
 });
 
+test("an updated Hermes that does not work is named by what does not", () => {
+  assert.equal(repairTitle({ kind: "hermes", cause: "routines", name: "" }, say), "routines ");
+});
+
 test("a repair nothing waits for says nothing of routines", () => {
   assert.equal(repairWaits([], say, join), "");
 });

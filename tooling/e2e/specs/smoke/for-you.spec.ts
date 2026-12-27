@@ -195,6 +195,14 @@ test("a refused key and a lost sign-in are one card each, and what failed is off
                   endsAt: at + 3 * 86_400_000,
                   routines: [],
                 }),
+                repair({
+                  id: "hermes:smoke",
+                  kind: "hermes",
+                  cause: "routines",
+                  name: "",
+                  service: null,
+                  reason: "The tool set research is not installed",
+                }),
               ],
         }),
       }),
@@ -225,6 +233,10 @@ test("a refused key and a lost sign-in are one card each, and what failed is off
     "/settings/models?service=nous",
   );
   await expect(ending.locator('[data-action="check-again"]')).toHaveCount(0);
+  const updated = page.locator('[data-repair="routines"]');
+  await expect(updated).toContainText("The tool set research is not installed");
+  await expect(updated.locator('[data-action="fix"]')).toHaveAttribute("href", "/settings/server");
+  await expect(updated.locator('[data-action="check-again"]')).toBeEnabled();
   await expect(page.locator("#for-you-empty")).toHaveCount(0);
   await capture("for-you-repairs", open);
 

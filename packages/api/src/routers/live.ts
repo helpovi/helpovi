@@ -37,7 +37,7 @@ import { companyRoster } from "../live/company-roster";
 import { streamFrom } from "../live/stream";
 import { watchMenu } from "../menu";
 import { notifierFor } from "../push/notifier";
-import { repairDesk } from "../waiting/start";
+import { hermesTrialDesk, repairDesk } from "../waiting/start";
 import { liveEventSchema, type LiveEvent } from "../schemas/live";
 import { companyRequests } from "./messaging";
 
@@ -81,6 +81,7 @@ function followCompany(context: Context, emit: Emit): () => void {
     followShares(db, () => emit({ type: "company", topic: "shares" })),
     repeatDesk(db).subscribe(() => emit({ type: "company", topic: "repeats" })),
     repairDesk(context).subscribe(() => emit({ type: "company", topic: "repairs" })),
+    hermesTrialDesk(context).subscribe(() => emit({ type: "company", topic: "repairs" })),
     openBrowserDesk(context).subscribe(() => emit({ type: "company", topic: "repairs" })),
     followAccess(db, () => emit({ type: "company", topic: "access" })),
   ];

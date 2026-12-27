@@ -116,6 +116,10 @@ const ENGLISH: Record<NoteKey, string> = {
   "notifications.note.repair.down": "{{name}} hasn’t answered for a day",
   "notifications.note.repair.ending": "The sign-in to {{name}} ends soon",
   "notifications.note.repair.endingBody": "Sign in again so that the Bots can go on",
+  "notifications.note.repair.chats": "Messages don’t work since the update of Hermes",
+  "notifications.note.repair.routines": "Routines don’t run since the update of Hermes",
+  "notifications.note.repair.chatsAndRoutines":
+    "Messages and routines don’t work since the update of Hermes",
   "notifications.note.plea.title": "{{name}} is stopped",
   "notifications.note.plea.everyBotTitle": "All work is paused",
   "notifications.note.plea.body": "{{who}} asks you to let it work again",

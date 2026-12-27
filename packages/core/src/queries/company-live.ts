@@ -93,6 +93,7 @@ export function useCompanyLive(): void {
   useAppTicks({ client, onChange: apps });
   const repairs = useCallback(() => {
     void queryClient.invalidateQueries({ queryKey: orpc.repairs.key() });
+    void queryClient.invalidateQueries({ queryKey: orpc.settings.hermesCheck.key() });
     void queryClient.invalidateQueries({ queryKey: orpc.routines.key() });
     void queryClient.invalidateQueries({ queryKey: orpc.connections.overview.key() });
   }, [orpc, queryClient]);

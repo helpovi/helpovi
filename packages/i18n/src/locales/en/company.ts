@@ -902,7 +902,7 @@ export const company = {
     work: {
       byKind: "By kind of work",
       byKindFooter:
-        "Other is what no chat, routine, task or group can be named for, such as memory and apps.",
+        "Other is what no chat, routine, task or group can be named for, such as memory, apps and the check after an update of Hermes, which costs one short message and one short routine run.",
       kinds: {
         chats: "Chats",
         routines: "Routines",
@@ -913,6 +913,8 @@ export const company = {
       top: "What cost the most",
       loadError: "Can’t load what the work cost.",
       private: "A private conversation",
+      hermesCheck: "The check after an update of Hermes",
+      causeHermesCheck: "the check after an update of Hermes",
       unnamed: {
         chat: "Your chat",
         topic: "A topic without a name",

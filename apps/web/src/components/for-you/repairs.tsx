@@ -120,6 +120,12 @@ function RepairCard({ repair }: { repair: Repair }) {
 function FixLink({ repair: { kind, cause, botId, name, service, app } }: { repair: Repair }) {
   const { t } = useTranslation();
   const look = buttonVariants({ size: "sm", variant: "primary" });
+  if (cause === "chats" || cause === "routines" || cause === "chatsAndRoutines")
+    return (
+      <Link to="/settings/server" data-action="fix" className={look}>
+        {t("shell.forYou.repair.fix.hermes")}
+      </Link>
+    );
   const label = t(`shell.forYou.repair.fix.${cause}`);
   if (kind !== "account")
     return (

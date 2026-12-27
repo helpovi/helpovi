@@ -11,6 +11,9 @@ export type RepairKey =
   | "notifications.note.repair.none"
   | "notifications.note.repair.down"
   | "notifications.note.repair.ending"
+  | "notifications.note.repair.chats"
+  | "notifications.note.repair.routines"
+  | "notifications.note.repair.chatsAndRoutines"
   | "notifications.note.repair.waits"
   | "notifications.note.repair.waitsMore";
 

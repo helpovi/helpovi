@@ -485,6 +485,8 @@ export const ACTION_LINES: {
       repairHermes: "Repair the server's connection to Hermes.",
       hermesUpdate:
         "Read whether a newer Hermes version exists, whether this Novogent was tested with it and whether an update runs.",
+      hermesCheck:
+        "Read whether a message and a routine worked when they were tried after the last update of Hermes.",
       updateHermes: "Update Hermes to its newest version.",
       stopWorkForHermesUpdate: "Stop the Bots' work so a waiting Hermes update goes ahead.",
       cancelHermesUpdate: "Cancel a Hermes update that waits.",

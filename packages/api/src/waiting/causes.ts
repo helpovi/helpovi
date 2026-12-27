@@ -7,7 +7,10 @@ import type { routines as hermesRoutines } from "@novogent/hermes";
 import type { BotAccount } from "../company/health-actions";
 import { failureFix, type FailureFix } from "../schemas/turn-failure";
 
-export type AccountCause = Exclude<(typeof REPAIR_CAUSES)[number], "down" | "ending">;
+export type AccountCause = Exclude<
+  (typeof REPAIR_CAUSES)[number],
+  "down" | "ending" | "chats" | "routines" | "chatsAndRoutines"
+>;
 type Failure = hermesRoutines.CronRun["failure"];
 
 const ACCOUNT_CAUSE: Partial<Record<FailureFix, AccountCause>> = {

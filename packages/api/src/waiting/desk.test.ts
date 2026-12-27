@@ -133,6 +133,7 @@ async function setup(t: TestContext) {
       return [{ name: "gmail", state: world.connection }];
     },
     tryConnection: async () => "unknown",
+    tryHermes: async () => true,
     async appAccounts() {
       world.appsAsked += 1;
       if (!world.appsAnswer) throw new Error("out of reach");
@@ -295,6 +296,40 @@ test("a card without credit is one repair, waits for it and goes back once the a
   w.world.failedCards = [{ card: "t_1", at: w.now() - MINUTE, failure, reason: "again" }];
   await w.later(MINUTE);
   assert.deepEqual(await w.desk.list("owner"), []);
+});
+
+test("an updated Hermes that refuses routines holds them alone, until a trial finds them running", async (t) => {
+  const w = await setup(t);
+  w.add("brief", "Morning brief");
+  w.world.cards = ["t_1"];
+  const found = { installationId: "home", botId: BOT, version: "2.0" };
+  await w.desk.hermesFailed({ ...found, failed: { routine: "no such toolset" } });
+  assert.ok(w.told[0]?.kind === "repair" && w.told[0].cause === "routines");
+  const [open] = await w.desk.list("owner");
+  assert.deepEqual([open?.reason, open?.cards], ["no such toolset", 0], "a task still runs");
+  assert.deepEqual(w.switched, ["brief off"]);
+  assert.equal((await routineWaits(w.db)).get(`${BOT}\nbrief`)?.cause, "hermes");
+  assert.equal(await w.desk.checkAgain(open?.id ?? ""), "started");
+  assert.deepEqual(w.switched, ["brief off"], "a check that only began releases nothing");
+
+  await w.desk.hermesWorks("home");
+  assert.equal(w.switched.at(-1), "brief on");
+  assert.deepEqual(await w.desk.list("owner"), []);
+});
+
+test("an updated Hermes that refuses messages alone holds no unattended work", async (t) => {
+  const w = await setup(t);
+  w.add("brief", "Morning brief");
+  w.world.cards = ["t_1"];
+  await w.desk.hermesFailed({
+    installationId: "home",
+    botId: BOT,
+    version: "2.0",
+    failed: { chat: "" },
+  });
+  const [open] = await w.desk.list("owner");
+  assert.deepEqual([open?.cause, open?.reason, open?.cards], ["chats", null, 0]);
+  assert.deepEqual(w.switched, []);
 });
 
 test("a card that failed on a backup waits for the Bot's own account while that is out too", async (t) => {

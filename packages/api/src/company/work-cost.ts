@@ -23,6 +23,7 @@ import {
   type WorkLine,
   type WorkUsage,
 } from "../schemas/work-cost";
+import { trialWork } from "../waiting/hermes-trial";
 import { runRoutineAction } from "./ability-dispatch";
 import { activeBinding } from "./bindings";
 import { CardGone } from "./board";
@@ -53,6 +54,8 @@ const DAY_MS = 86_400_000;
 const TOP = 10;
 /** A day's peak has a cause when one piece of work made at least this much of it. */
 const CAUSE_SHARE = 1 / 3;
+/** The key under which every trial of an updated Hermes is one piece of work. */
+const HERMES_CHECK = "hermes check";
 /** SQLite takes a limited number of values in one statement. */
 const IDS_AT_ONCE = 400;
 
@@ -288,7 +291,11 @@ export async function usageByWork(
 
   const lines = new Map<WorkGroup, WorkLine>(WORK_GROUPS.map((kind) => [kind, empty()]));
   const lineOf = (kind: WorkGroup) => lines.get(kind) ?? empty();
-  for (const row of rows) addRow(lineOf(GROUP_OF[row.kind]), row);
+  // No person's work, so it stands with the rest and is named in the list below.
+  const { sessions, jobs } = await trialWork(db);
+  const tries = ({ kind, root, workId }: Row) =>
+    kind === "routine" ? jobs.has(workId) : kind === "other" && sessions.has(root);
+  for (const row of rows) addRow(lineOf(tries(row) ? "other" : GROUP_OF[row.kind]), row);
 
   const rest = lineOf("other");
   const unnamed = (line: Omit<WorkLine, "included" | "unpriced">, named: WorkLine) => {
@@ -317,8 +324,8 @@ export async function usageByWork(
 
   const cardId = await cardIds(db);
   const works = grouped(
-    rows.filter((row) => row.kind !== "other"),
-    (row) => keyOf(row, cardId),
+    rows.filter((row) => row.kind !== "other" || tries(row)),
+    (row) => (tries(row) ? HERMES_CHECK : keyOf(row, cardId)),
   );
   const top = [...works.entries()]
     .map(([key, parts]) => ({ key, line: sumOf(parts) }))
@@ -341,10 +348,12 @@ export async function usageByWork(
     const parts = works.get(key);
     if (!parts) throw new Error("A piece of work without its rows");
     const [{ kind }] = parts;
+    const check = key === HERMES_CHECK;
     const held =
       named.get(key) ??
-      names.of(parts[0]).then((name) => ({
+      (check ? Promise.resolve(closed("gone")) : names.of(parts[0])).then((name) => ({
         ...name,
+        ...(check ? { hermesCheck: true } : {}),
         kind: kind === "other" ? ("topic" as const) : kind,
         botIds: [...grouped(parts, (row) => row.botId)]
           .map(([botId, of]) => ({ botId, line: sumOf(of) }))

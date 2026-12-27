@@ -71,7 +71,9 @@ export function useWaitingRepair(
     orpc.repairs.checkAgain.mutationOptions({
       onSuccess: ({ state }) =>
         tell({
-          tone: state === "works" ? "success" : "error",
+          ...(state === "started"
+            ? {}
+            : { tone: state === "works" ? ("success" as const) : ("error" as const) }),
           text: t(`shell.forYou.repair.check.${state}`),
         }),
       onError: () => tell({ tone: "error", text: t("shell.forYou.repair.check.unknown") }),
@@ -95,6 +97,7 @@ export function useWaitingRepair(
   const lines = repair.fixed
     ? [t("shell.forYou.repair.failedOver")]
     : [
+        repair.reason ? t("shell.forYou.repair.hermesSays", { reason: repair.reason }) : "",
         repair.endsAt
           ? t("shell.forYou.repair.endsOn", {
               date: dateFormat(i18n.language, {
@@ -111,12 +114,13 @@ export function useWaitingRepair(
         ),
         cards > 0 ? t("shell.forYou.repair.cards", { count: cards }) : "",
         repair.covered ? t("shell.forYou.repair.covered") : "",
+        repair.kind === "hermes" ? t("shell.forYou.repair.hermesNext") : "",
       ].filter(Boolean);
   return {
     title: repair.fixed
       ? name
         ? t("shell.forYou.repair.works", { name: repairName(repair) })
-        : t("shell.forYou.repair.worksAccount")
+        : t(`shell.forYou.repair.${repair.kind === "hermes" ? "worksHermes" : "worksAccount"}`)
       : repairTitle(repair, say),
     lines,
     asked:
@@ -224,6 +228,8 @@ export function useRoutineWait() {
           : t("routines.waits.noAccount");
       case "connection":
         return t("routines.waits.connection", { name: connectionName(wait.name) });
+      case "hermes":
+        return t("routines.waits.hermes");
       case "limit": {
         const when = until(wait);
         return when ? t("routines.waits.limit", { when }) : t("routines.waits.limitSoon");

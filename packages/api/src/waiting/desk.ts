@@ -47,6 +47,7 @@ import {
   WEB,
   type AccountCause,
 } from "./causes";
+import type { HermesFailure } from "./hermes-trial";
 import { holdAt, type HoldRow, type RepairRow } from "./holds";
 import {
   AWAY_MS,
@@ -65,8 +66,9 @@ import {
 // Work that cannot succeed waits instead of failing again and again (ADR-004: each wait has a record
 // and one press ends it). An AI account, a connection or an everyday app that is out is one repair,
 // told once; the routines and cards that need it are switched off and parked, and released when it
-// works again. A routine that keeps failing for one cause is paused, and one whose results nobody
-// reads leaves times out until somebody does. What cannot be read never holds anything.
+// works again. A Hermes whose trial after an update failed is a repair as well. A routine that keeps
+// failing for one cause is paused, and one whose results nobody reads leaves times out until
+// somebody does. What cannot be read never holds anything.
 
 const MINUTE_MS = 60_000;
 const DAY_MS = 24 * 60 * MINUTE_MS;
@@ -98,6 +100,7 @@ const OFFER_MS = DAY_MS;
 
 const PARKED = "Waiting for its Bot's AI account, which a person has to put right.";
 const PARKED_LIMIT = "Waiting for room under the owners' limit on work without a person.";
+const PARKED_HERMES = "Waiting until work runs again after an update.";
 
 /** The Bots whose unattended work waits for the owners' limit, each with when it may go on. */
 export interface Allowance {
@@ -141,6 +144,8 @@ export interface WaitingSources {
     botId: string,
   ): Promise<{ name: string; state: "ok" | "signIn" | "down" | "off" | "unknown" }[]>;
   tryConnection(botId: string, name: string): Promise<RepairCheck>;
+  /** Books another trial of this Hermes; false when the main Bot does not run on it any more. */
+  tryHermes(installationId: string): Promise<boolean>;
   /** The accounts of the Bot's home at the apps' service, one request there; null without apps. */
   appAccounts(botId: string): Promise<AccountStand[] | null>;
   appSignIn(botId: string, signIn: AppSignIn): Promise<HostedSignIn>;
@@ -166,10 +171,16 @@ export interface WaitingSources {
 /** An account that is out now; one whose sign-in only ends soon holds nothing. */
 const accountOut = ({ kind, cause }: RepairRow) => kind === "account" && cause !== "ending";
 
+/** Whether what the trial of an updated Hermes found keeps this kind of work from running. */
+const hermesStops = (row: RepairRow, kind: HoldRow["kind"]) =>
+  row.kind === "hermes" &&
+  (row.cause === "chatsAndRoutines" || (kind === "routine" && row.cause === "routines"));
+
 type FailedAccount = { service: string; name: string; model: string | null };
 
 const routineKey = (botId: string, id: string) => `${botId}\n${id}`;
 const connectionRepair = (botId: string, name: string) => `connection:${botId}:${name}`;
+const hermesRepair = (installationId: string) => `hermes:${installationId}`;
 const appRepair = (installationId: string, app: string) => `app:${installationId}:${app}`;
 
 /** Whether the routine runs more often than once an hour. */
@@ -331,8 +342,8 @@ export class RepairDesk extends CompanyDesk {
         error instanceof BindingError && (error.reason === "unknown" || error.reason === "removed"),
     );
     if (!gone) return;
-    if (kind === "app") {
-      // The other Bots of the home share the account.
+    if (kind === "app" || kind === "hermes") {
+      // The other Bots of the home share the account, or the Hermes.
       const other = (await this.homes()).get(installationId)?.[0];
       if (!other) return this.close(id, true);
       await this.db.update(repair).set({ botId: other }).where(eq(repair.id, id));
@@ -444,6 +455,7 @@ export class RepairDesk extends CompanyDesk {
         endsAt: row.endsAt?.getTime() ?? null,
         botId: row.botId,
         name: row.name,
+        reason: row.reason,
         service: row.kind === "account" ? row.subject : null,
         app:
           row.kind === "app"
@@ -488,6 +500,8 @@ export class RepairDesk extends CompanyDesk {
   }
 
   private async tryOne(row: RepairRow): Promise<RepairCheck> {
+    if (row.kind === "hermes")
+      return (await this.sources.tryHermes(row.installationId)) ? "started" : "unknown";
     if (row.kind === "connection") return this.sources.tryConnection(row.botId, row.subject);
     if (row.kind === "app") {
       const accounts = await this.askApps(row.installationId);
@@ -541,6 +555,70 @@ export class RepairDesk extends CompanyDesk {
       .returning({ closedAt: repair.closedAt });
     if (gone.length > 0) this.changed();
     return gone.length > 0;
+  }
+
+  // ── An updated Hermes ─────────────────────────────────────────────────────
+
+  /** The trial of an updated Hermes failed: the owners are told, and the work it stops waits. */
+  hermesFailed({ installationId, botId, version, failed }: HermesFailure): Promise<void> {
+    return this.exclusive(async () => {
+      const id = hermesRepair(installationId);
+      const at = eq(repair.id, id);
+      const [known] = await this.db.select().from(repair).where(at);
+      const cause =
+        failed.routine === undefined
+          ? "chats"
+          : failed.chat === undefined
+            ? "routines"
+            : "chatsAndRoutines";
+      await this.openRepair({
+        id,
+        kind: "hermes",
+        cause,
+        installationId,
+        botId,
+        subject: version,
+        name: "",
+      });
+      // Another version is new trouble, so it is told even soon after the last one.
+      const told = known?.subject === version ? {} : { asked: 0, askedAt: null };
+      const reason = failed.routine || failed.chat || null;
+      await this.db
+        .update(repair)
+        .set({ botId, subject: version, reason, ...told })
+        .where(at);
+      this.changed();
+      await this.pass();
+    });
+  }
+
+  /** The trial went well: what waited for it goes on. */
+  hermesWorks(installationId: string): Promise<void> {
+    return this.exclusive(async () => {
+      const id = hermesRepair(installationId);
+      if (!(await this.open()).some((row) => row.id === id)) return;
+      await this.close(id);
+      await this.pass();
+    });
+  }
+
+  /** Whether the AI account that the Bot's own turns run on is out, with no backup. */
+  async botAccountOut(botId: string): Promise<boolean> {
+    return (await this.outFor(botId, null)) !== null;
+  }
+
+  /** The Bot's AI account refused a turn. False when it cannot be told which account that was. */
+  accountRefused(
+    botId: string,
+    failure: CronRun["failure"],
+    cause: AccountCause,
+  ): Promise<boolean> {
+    return this.exclusive(async () => {
+      const found = await this.failedAccount(botId, failure, cause);
+      if (!found) return false;
+      await this.openAccount(botId, found.account, found.cause);
+      return true;
+    });
   }
 
   // ── Connections ───────────────────────────────────────────────────────────
@@ -1517,6 +1595,9 @@ export class RepairDesk extends CompanyDesk {
       ]),
     );
     const appsOut = await this.appsOut();
+    const stoppedBy = (kind: HoldRow["kind"], installationId: string) =>
+      open.find((row) => row.installationId === installationId && hermesStops(row, kind))?.id;
+    const stopsAny = open.some((row) => row.kind === "hermes");
     const signIns = new Set(
       open
         .filter((row) => row.cause === "signIn" && (row.kind !== "app" || appsOut.has(row.id)))
@@ -1530,6 +1611,8 @@ export class RepairDesk extends CompanyDesk {
       if (lost) return this.hold(routine, { cause: "connection", repairId: lost });
       const out = await this.outFor(botId, model);
       if (out) return this.hold(routine, { cause: "account", repairId: out });
+      const stopped = stopsAny && stoppedBy("routine", await this.sources.installation(botId));
+      if (stopped) return this.hold(routine, { cause: "hermes", repairId: stopped });
       const room = allowance.bots.get(botId);
       if (room !== undefined) {
         // Hermes counts a refused run as done, so that one is what waits.
@@ -1549,14 +1632,17 @@ export class RepairDesk extends CompanyDesk {
         return this.hold(routine, { cause: "limit", until });
     });
     const accounts = open.filter((row) => row.kind === "account" && !row.covered);
-    if (accounts.length === 0 && allowance.bots.size === 0) return;
+    if (accounts.length === 0 && allowance.bots.size === 0 && !stopsAny) return;
     await this.each(await this.sources.bots(), async (botId) => {
       const repairId = accounts.length > 0 ? await this.outFor(botId, null) : null;
+      const stopped = stopsAny && stoppedBy("card", await this.sources.installation(botId));
       const room = allowance.bots.get(botId);
-      if (!repairId && room === undefined) return;
-      const why = repairId
-        ? { cause: "account" as const, repairId }
-        : { cause: "allowance" as const, until: room };
+      if (!repairId && !stopped && room === undefined) return;
+      const [why, words] = repairId
+        ? [{ cause: "account" as const, repairId }, PARKED]
+        : stopped
+          ? [{ cause: "hermes" as const, repairId: stopped }, PARKED_HERMES]
+          : [{ cause: "allowance" as const, until: room }, PARKED_LIMIT];
       for (const card of await this.sources.waitingCards(botId)) {
         const place = { botId, kind: "card" as const, workId: card };
         const [held] = await this.db
@@ -1566,9 +1652,7 @@ export class RepairDesk extends CompanyDesk {
           .returning();
         // Somebody started this card all the same.
         if (!held) continue;
-        const parked = await this.sources
-          .park(botId, card, repairId ? PARKED : PARKED_LIMIT)
-          .catch(() => false);
+        const parked = await this.sources.park(botId, card, words).catch(() => false);
         if (parked) this.changed();
         else await this.db.delete(workHold).where(holdAt(place));
       }
@@ -1785,8 +1869,15 @@ export class RepairDesk extends CompanyDesk {
     if (catchUp) await this.sources.runNow(botId, id);
   }
 
-  /** The Bot, or the routine's own model, no longer works on the account that is out. */
+  /**
+   * The Bot, or the routine's own model, no longer works on the account that is out, or a new trial
+   * of Hermes found this kind of work running.
+   */
   private async movedAway(hold: HoldRow, routine: Routine | undefined): Promise<boolean> {
+    if (hold.cause === "hermes")
+      return !(await this.open()).some(
+        (row) => row.id === hold.repairId && hermesStops(row, hold.kind),
+      );
     if (hold.cause !== "account") return false;
     const pinned = hold.kind === "routine" ? (routine?.model ?? null) : null;
     if (!pinned && (await this.accountOf(hold.botId)) === null) return false;

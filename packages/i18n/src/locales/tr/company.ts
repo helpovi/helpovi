@@ -905,7 +905,7 @@ export const company: Catalog["company"] = {
     work: {
       byKind: "İşin türüne göre",
       byKindFooter:
-        "Diğer, hiçbir sohbetin, rutinin, görevin ya da grubun adıyla anılamayan kullanımdır; bellek ve uygulamalar gibi.",
+        "Diğer, hiçbir sohbetin, rutinin, görevin ya da grubun adıyla anılamayan kullanımdır; bellek, uygulamalar ve Hermes güncellemesinden sonraki deneme gibi. Bu deneme kısa bir mesaj ve kısa bir rutin çalışması kadar tutar.",
       kinds: {
         chats: "Sohbetler",
         routines: "Rutinler",
@@ -916,6 +916,8 @@ export const company: Catalog["company"] = {
       top: "En çok tutanlar",
       loadError: "İşlerin maliyeti yüklenemiyor.",
       private: "Özel bir sohbet",
+      hermesCheck: "Hermes güncellemesinden sonraki deneme",
+      causeHermesCheck: "Hermes güncellemesinden sonraki deneme",
       unnamed: {
         chat: "Senin sohbetin",
         topic: "Adsız bir konu",

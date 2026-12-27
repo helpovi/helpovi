@@ -8,8 +8,10 @@ import {
   hermesHealth,
   hermesStatus,
   memoryModel,
+  routines,
   signInEnds,
   templates,
+  updateCheck,
   type HermesHub,
 } from "@novogent/hermes";
 import { z } from "zod";
@@ -38,6 +40,18 @@ const botAccountSchema = z.strictObject({
 });
 export type BotAccount = z.infer<typeof botAccountSchema>;
 
+/** The two parts of the trial after an update of Hermes. */
+const checkPart = z.enum(["chat", "routine"]);
+export type CheckPart = z.infer<typeof checkPart>;
+const CHECK_REASON_MAX = 300;
+const checkReason = z.string().max(CHECK_REASON_MAX);
+const checkOutcomeSchema = z.strictObject({
+  state: z.enum(["running", "works", "failed"]),
+  reason: checkReason,
+  failure: routines.runFailureSchema.nullable(),
+});
+export type CheckOutcome = z.infer<typeof checkOutcomeSchema>;
+
 /** The binding supplies the profile. A companion never reads the company server's service log. */
 export const healthAction = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("resources") }),
@@ -51,6 +65,10 @@ export const healthAction = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("account") }),
   z.strictObject({ op: z.literal("signInEnds"), services: z.array(accountPart).max(100) }),
   z.strictObject({ op: z.literal("tryAccount"), service: accountPart, model: accountPart }),
+  z.strictObject({ op: z.literal("version") }),
+  z.strictObject({ op: z.literal("startCheck"), part: checkPart }),
+  z.strictObject({ op: z.literal("readCheck"), part: checkPart, id: accountPart }),
+  z.strictObject({ op: z.literal("endCheck") }),
 ]);
 export type HealthAction = z.infer<typeof healthAction>;
 
@@ -100,6 +118,22 @@ export const healthResult = z.discriminatedUnion("op", [
     op: z.literal("tryAccount"),
     value: z.enum(["works", "busy", "refused", "unknown"]),
   }),
+  z.strictObject({
+    op: z.literal("version"),
+    /** `running`: the gateway, on which every turn and routine runs. */
+    value: z.strictObject({ version: z.string(), running: z.boolean() }),
+  }),
+  z.strictObject({
+    op: z.literal("startCheck"),
+    /** `outdated`: the gateway still runs the code of before the update. */
+    value: z.discriminatedUnion("state", [
+      z.strictObject({ state: z.literal("started"), id: z.string() }),
+      z.strictObject({ state: z.literal("outdated") }),
+      z.strictObject({ state: z.literal("failed"), reason: checkReason }),
+    ]),
+  }),
+  z.strictObject({ op: z.literal("readCheck"), value: checkOutcomeSchema }),
+  z.strictObject({ op: z.literal("endCheck"), value: z.literal(true) }),
 ]);
 export type HealthResult = z.infer<typeof healthResult>;
 
@@ -203,6 +237,27 @@ async function tryAccount(hub: HermesHub, service: string, model: string) {
   }
 }
 
+/** The first line of a reason without the name of Python's exception; the whole of it may be a log. */
+const checkWords = (text: string) => {
+  const [line = ""] = text
+    .replace(/^\w*(?:Error|Exception):\s*/, "")
+    .trim()
+    .split("\n");
+  return diagnostic(text) === text ? line.slice(0, CHECK_REASON_MAX) : "";
+};
+
+async function startCheck(hub: HermesHub, profile: string, part: CheckPart) {
+  if (await hermesStatus.gatewayIsOld(hub.install)) return { state: "outdated" as const };
+  try {
+    const start = part === "chat" ? updateCheck.startChat : updateCheck.startRoutine;
+    return { state: "started" as const, id: await start(hub, profile) };
+  } catch (error) {
+    // A Hermes that takes no message or no routine is what the trial looks for.
+    const reason = error instanceof HermesApiError ? checkWords(error.reason) : "";
+    return { state: "failed" as const, reason };
+  }
+}
+
 async function applyHealth(
   hub: HermesHub,
   profile: string,
@@ -260,6 +315,20 @@ async function applyHealth(
       return { op, value: await signInEnds.readSignInEnds(hub, action.services) };
     case "tryAccount":
       return { op, value: await tryAccount(hub, action.service, action.model) };
+    case "version": {
+      const { version, gateway_running: running } = await hermesStatus.readStatus(hub);
+      return { op, value: { version: diagnostic(version), running } };
+    }
+    case "startCheck":
+      return { op, value: await startCheck(hub, profile, action.part) };
+    case "readCheck": {
+      const read = action.part === "chat" ? updateCheck.readChat : updateCheck.readRoutine;
+      const found = await read(hub, profile, action.id);
+      return { op, value: { ...found, reason: checkWords(found.reason) } };
+    }
+    case "endCheck":
+      await updateCheck.endRoutine(hub, profile);
+      return { op, value: true };
   }
 }
 

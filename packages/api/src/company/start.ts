@@ -40,7 +40,7 @@ import type { TurnMoment } from "./turn";
 import { keepWorkPlace, publishWorkPlace } from "./work-place";
 import { followMemoryNames } from "../memory/names";
 import { followMeetings } from "./meetings";
-import { repairDesk } from "../waiting/start";
+import { hermesTrialDesk, repairDesk } from "../waiting/start";
 
 /** Hold callbacks until this connection has acknowledged the current policy and budget. */
 export async function startCompanion(services: PluginServices, id: string, home: RemoteHome) {
@@ -112,6 +112,7 @@ export interface CompanyLayer {
  * the look at every routine's newest run, which gives what went wrong to the Bot that answers for it;
  * the look at the data the company relies on, whose keeper gets what is out of date or new, and at
  * goals and cards that went quiet, and at Bots in a container whose browser runs code on the server;
+ * the trial of a message and a routine once Hermes changed its version;
  * the card desk, which shows postponed cards again when their time comes; the reminder desk, which
  * tells each person of the messages they asked to be reminded of; the colleague desk, which reminds
  * whoever still owes a colleague an answer and tells the author when all are in; the wait desk, which goes on with
@@ -182,6 +183,7 @@ export function startCompany(
       const postToGroups = followGroupPosts(options, options.log);
       const waiting = repairDesk(options);
       const openBrowsers = openBrowserDesk(options);
+      const hermesTrial = hermesTrialDesk(options);
       const lookAtData = followData(options, options.log);
       const lookAtCeilings = followCeilings(options, options.log);
       const lookAtHelpers = followHelpers(options);
@@ -317,6 +319,10 @@ export function startCompany(
           // It asks each Bot's Hermes, which may be slow to answer, so nothing below waits for it.
           void openBrowsers.look().catch((error: unknown) => {
             options.log(`company: Bots' browsers were not looked at (${String(error)})`);
+          });
+          // Starting a try waits for Hermes, which may be slow, too.
+          void hermesTrial.look().catch((error: unknown) => {
+            options.log(`company: the trial of an updated Hermes did not go on (${String(error)})`);
           });
           void lookAtHelpers().catch((error: unknown) => {
             options.log(`company: the helpers' models were not looked at (${String(error)})`);

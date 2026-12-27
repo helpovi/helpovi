@@ -61,6 +61,9 @@ export const routines: Catalog["routines"] = {
     accountHelp: "Hesabı bir sahip düzeltmeli. Sonra bekleyen çalışma bir kez yapılır.",
     connection: "{{name}} için yeniden giriş bekliyor",
     connectionHelp: "Bir sahip yeniden giriş yapmalı. Sonra bekleyen çalışma bir kez yapılır.",
+    hermes: "Hermes güncellemesinden sonra rutinler yeniden çalışana kadar bekliyor",
+    hermesHelp:
+      "Bir sahip bunu Sende sayfasından yeniden deneyebilir. Sonra bekleyen çalışma bir kez yapılır.",
     limit: "Kullanım sınırı doldu. Çalışacağı zaman: {{when}}",
     limitSoon: "Kullanım sınırı doldu. Birazdan çalışır",
     limitHelp: "Bekleyen çalışma, sınır yenilenince bir kez yapılır.",

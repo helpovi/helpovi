@@ -39,6 +39,8 @@ export const costlyWorkSchema = workLineSchema.extend({
   review: z.enum(["weekly_review", "nightly_review", "morning_brief"]).nullable(),
   /** `open`: the caller may open it; `private`: it is not theirs to read; `gone`: nothing opens it. */
   state: z.enum(["open", "private", "gone"]),
+  /** The message and the routine the server tried after an update of Hermes, which nothing opens. */
+  hermesCheck: z.boolean().optional(),
 });
 export type CostlyWork = z.infer<typeof costlyWorkSchema>;
 

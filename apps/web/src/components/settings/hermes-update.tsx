@@ -4,6 +4,7 @@ import {
   type HermesEnding,
   type HermesProgress,
   useAheadWords,
+  useHermesCheck,
   useHermesEndingWords,
   useHermesProgressWords,
   useHermesUpdatePanel,
@@ -125,6 +126,21 @@ function AheadOfTested({
   );
 }
 
+/** Whether a message and a routine work since Hermes changed its version, and what finding out costs. */
+function CheckAfterUpdate() {
+  const check = useHermesCheck();
+  if (!check) return null;
+  return (
+    <NoteRow title={<span data-hermes-check={check.stands}>{check.title}</span>}>
+      {check.lines.map((line) => (
+        <p key={line} className="break-words not-first:mt-1">
+          {line}
+        </p>
+      ))}
+    </NoteRow>
+  );
+}
+
 /**
  * Settings, Server: whether a newer Hermes exists and, for the company's owner, its update from
  * here, which waits for the Bots' work or stops it on request, then restarts Novogent on it. A
@@ -169,6 +185,7 @@ export function HermesUpdatePanel() {
       {found?.untested && found.current ? (
         <AheadOfTested version={found.current} found={found.untested} />
       ) : null}
+      <CheckAfterUpdate />
       {found?.risk?.length ? (
         <li className="px-4 py-3 not-first:separator-t">
           <MaintenanceWarning risk={found.risk} />

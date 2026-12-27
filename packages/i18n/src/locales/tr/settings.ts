@@ -870,6 +870,21 @@ export const settings: Catalog["settings"] = {
         "Bu sunucu uzun süredir yeni bir güncelleme bildirimi görmedi. Nedeni Ayarlar, Sunucu sayfasında yazıyor.",
     },
   },
+  /** What the server found when it tried an updated Hermes. */
+  hermesCheck: {
+    works: "Denendi: mesaj ve rutin çalışıyor",
+    chats: "Denendi: rutin çalışıyor, mesaj çalışmıyor",
+    routines: "Denendi: mesaj çalışıyor, rutin çalışmıyor",
+    chatsAndRoutines: "Denendi: mesaj ve rutin çalışmıyor",
+    waiting: "Bir mesaj ve bir rutin yakında denenecek",
+    running: "Bir mesaj ve bir rutin deneniyor…",
+    version: "Hermes {{version}}",
+    checked: "Hermes {{version}}, deneme zamanı: {{when}}",
+    messageSaid: "Hermes’in mesaj için söylediği: {{reason}}",
+    routineSaid: "Hermes’in rutin için söylediği: {{reason}}",
+    next: "Bunun durdurduğu işler bekliyor. Sende sayfasından yeniden deneyebilirsin.",
+    cost: "Her Hermes güncellemesinden sonra ana Bot’una kısa bir mesaj gider ve hiçbir yere bir şey göndermeyen bir rutin çalışır. Her biri küçük bir yanıt kadar tutar.",
+  },
   hermesUpdate: {
     start: "Güncelle",
     startUntested: "Yine de güncelle",

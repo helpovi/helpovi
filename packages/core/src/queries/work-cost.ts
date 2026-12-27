@@ -69,7 +69,10 @@ export function useCostWords() {
     line.cost === 0 && costSomething(line) ? `${cost(line)} · ${tokens(line)}` : cost(line);
   const nameOf = (work: Pick<CostlyWork, "name" | "review">) =>
     work.review ? t(`company.reports.kind.${work.review}`) : work.name;
-  const title = (work: Pick<CostlyWork, "kind" | "name" | "review" | "state">): string => {
+  const title = (
+    work: Pick<CostlyWork, "kind" | "name" | "review" | "state" | "hermesCheck">,
+  ): string => {
+    if (work.hermesCheck) return t("company.usage.work.hermesCheck");
     const talk = work.kind === "chat" || work.kind === "topic" || work.kind === "group";
     if (work.state === "private" && talk) return t("company.usage.work.private");
     if (work.state === "gone") return t(`company.usage.work.gone.${work.kind}`);
@@ -77,6 +80,8 @@ export function useCostWords() {
   };
   /** The work inside a sentence about a day's cost. */
   const cause = (work: CostlyWork, botName: NameOfBot): string => {
+    if (work.hermesCheck)
+      return t("company.usage.work.mainly", { work: t("company.usage.work.causeHermesCheck") });
     const bot = botName(work.botIds[0] ?? null);
     const name = work.state === "open" ? nameOf(work) : null;
     if (name && work.kind !== "chat")

@@ -57,6 +57,7 @@ import {
   serverLogSchema,
 } from "../schemas/health";
 import { machineAction, machineSchema, pairingGrant, pairingRequest } from "../schemas/enrollment";
+import { hermesCheckSchema } from "../schemas/hermes-check";
 import { pictureSchema } from "../schemas/picture";
 import {
   aboutSchema,
@@ -70,6 +71,7 @@ import {
   type WhatsNew,
 } from "../schemas/settings";
 import { NOVOGENT_VERSION } from "../version";
+import { hermesTrialDesk } from "../waiting/start";
 
 async function whatsNew(db: Database, userId: string): Promise<WhatsNew> {
   const [row] = await db
@@ -158,6 +160,14 @@ export const settingsRouter = {
   hermesUpdate: superadminProcedure
     .output(hermesUpdateSchema)
     .handler(({ context }) => maintenanceInfo(context, updateInfo(context))),
+
+  /**
+   * What the server found when it tried a message and a routine after Hermes changed its version;
+   * null while no version changed.
+   */
+  hermesCheck: superadminProcedure
+    .output(hermesCheckSchema.nullable())
+    .handler(({ context }) => hermesTrialDesk(context).state()),
 
   /**
    * Hermes's own update, step by step, ending with Novogent restarted on the new Hermes. With

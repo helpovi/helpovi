@@ -59,6 +59,8 @@ export const routines = {
     accountHelp: "An owner has to put the account right. The run that was due then happens once.",
     connection: "Waits for a new sign-in to {{name}}",
     connectionHelp: "An owner has to sign in again. The run that was due then happens once.",
+    hermes: "Waits until routines run again after the update of Hermes",
+    hermesHelp: "An owner can check again in For you. The run that was due then happens once.",
     limit: "The limit is reached. It runs {{when}}",
     limitSoon: "The limit is reached. It runs in a moment",
     limitHelp: "The run that was due happens once when the limit ends.",

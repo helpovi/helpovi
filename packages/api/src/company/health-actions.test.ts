@@ -90,6 +90,31 @@ test("health requests cannot select a different profile or read the company serv
   assert.equal(calls, 0);
 });
 
+test("the trial after an update says in one line why a message failed, and never a credential", async (t) => {
+  const { second } = await enrollmentFixture(t);
+  let error = "RuntimeError: No such toolset\nsecond line";
+  second.api.request = async (_method, _path, { schema }) =>
+    schema.parse({
+      messages: [
+        { role: "user", content: "Reply" },
+        {
+          role: "assistant",
+          content: "",
+          display_kind: "failed_turn",
+          display_metadata: { error },
+        },
+      ],
+    });
+  const reason = async () => {
+    const read = await executeHealth(second, "default", { op: "readCheck", part: "chat", id: "s" });
+    assert.ok(read.op === "readCheck" && read.value.state === "failed");
+    return read.value.reason;
+  };
+  assert.equal(await reason(), "No such toolset");
+  error = "OPENAI_API_KEY=placeholder was refused";
+  assert.equal(await reason(), "");
+});
+
 test("the host removes credentials from diagnostics before returning any result", async (t) => {
   const { second } = await enrollmentFixture(t);
   const started = "=== security-audit started 2026-12-17 11:44:55 ===";

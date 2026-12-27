@@ -3,6 +3,7 @@ import { test, type TestContext } from "node:test";
 
 import type { Database } from "@novogent/db";
 import { boardRoute, workLink } from "@novogent/db/schema/goals";
+import { hermesTrial } from "@novogent/db/schema/hermes-trials";
 import { botBinding, hermesInstallation } from "@novogent/db/schema/installations";
 import { workHour } from "@novogent/db/schema/limits";
 import { workUsage as record } from "@novogent/db/schema/work-usage";
@@ -296,6 +297,34 @@ test("for the only person here a messaging chat is private, and a deleted topic 
     usage.top.map(({ state: open }) => open),
     ["private", "gone"],
   );
+});
+
+test("the message and the routine tried after an update of Hermes are one named piece of work", async (t) => {
+  const { db, state, source, ada } = await fixture(t);
+  await db.insert(hermesTrial).values({
+    id: "trial",
+    installationId: "home",
+    version: "2.0",
+    state: "done",
+    botId: ada,
+    session: "try",
+    jobId: "job",
+  });
+  state.sessions = [
+    session("try", 0.2, { source: "tool" }),
+    session("run", 0.3, { source: "cron", routine: "job" }),
+    session("elsewhere", 4, { source: "tool" }),
+  ];
+  await refreshWorkUsage(source);
+  const usage = await usageByWork(
+    { ...source, access: testAccess([ada]) },
+    history(ada, line(4.5, 3)),
+  );
+  assert.deepEqual(
+    usage.top.map(({ cost, hermesCheck, state: open }) => ({ cost, hermesCheck, open })),
+    [{ cost: 0.5, hermesCheck: true, open: "gone" }],
+  );
+  assert.equal(usage.byKind.find(({ kind }) => kind === "routines")?.cost, 0);
 });
 
 test("the kinds add up to Hermes's total, and another person's chat has a sum without a name", async (t) => {
