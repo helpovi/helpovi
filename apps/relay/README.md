@@ -15,7 +15,7 @@ When the relay is away, only the last row stops. The publisher runs one relay fo
 
 ## Run it
 
-`pnpm --filter relay build` writes `dist/index.mjs`, one file that Node runs. It needs a public https address in front of it, keeps no data and reads its settings from the environment:
+`pnpm --filter relay build` writes `dist/index.mjs`, one file that Node runs. It needs a public https address in front of it, writes nothing to disk and reads its settings from the environment:
 
 | Variable                      | Meaning                                                                                                 |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------- |
@@ -25,7 +25,18 @@ When the relay is away, only the last row stops. The publisher runs one relay fo
 | `APNS_TOPIC`                  | The app's bundle id. Default `com.novogent.bot`.                                                        |
 | `HOST`, `PORT`                | Where it listens. Default `127.0.0.1` and `5760`.                                                       |
 
-`GET /health` answers `{"ok":true}`. Apple offers a key's file for download once, so keep a backup. A new key ends every address the relay gave out, and each phone signs up again when its app opens.
+`GET /health` answers `{"ok":true,"alarm":1}`. Without `alarm` the relay does not reach its own public address yet, or is an older one that takes no notes for silent servers. Apple offers a key's file for download once, so keep a backup. A new key ends every address the relay gave out, and each phone signs up again when its app opens.
+
+## Notes for a server that falls silent
+
+A server that is off cannot send a note, so a server whose owner asked for it leaves one here beforehand and renews it every five minutes ([off-alarm.ts](../../packages/api/src/push/off-alarm.ts)). The relay sends the last one once when no new one came in time, and forgets it.
+
+- `PUT /alarm/<address>` leaves an encrypted note of at most 2048 bytes in place of the phone's earlier one. The header `alarm-after` says in seconds, from 600 to 86400, how long the silence may last. `204` means kept, and `503` means that the relay is full or does not reach itself.
+- `DELETE /alarm/<address>` takes the note back.
+
+Both are signed as a push is, and `<address>` is the last part of the phone's push address. The relay keeps at most 20,000 of these notes, in memory alone. After a restart it has none until each server leaves its next one, so a server that dies within those minutes is not reported.
+
+Once a minute the relay asks its own `/health` at `RELAY_ORIGIN`. While that fails it sends no such note, because the silence is then its own. Once it is reached again, every server first gets 15 minutes. The relay's machine must therefore be able to open its own public address.
 
 ## Name it in the app
 

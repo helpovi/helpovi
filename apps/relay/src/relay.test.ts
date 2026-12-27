@@ -7,21 +7,30 @@ import { test } from "node:test";
 import { encryptPayload, generateVapidKeys, vapidHeader } from "@novogent/api/push/web-push";
 
 import { Addresses } from "./address.ts";
+import { Alarms } from "./alarms.ts";
 import { Apple, type AppleAnswer, type AppleNote } from "./apple.ts";
 import { createRelay } from "./relay.ts";
 
 const ORIGIN = "https://push.example.com";
 const TOKEN = "ab".repeat(32);
 
+const MINUTE = 60_000;
+
 function setUp(answer: AppleAnswer = { status: 200 }) {
   const sent: AppleNote[] = [];
+  const clock = { now: Date.now(), reached: true };
+  const now = () => clock.now;
+  const send = async (note: AppleNote) => {
+    sent.push(note);
+    return answer;
+  };
+  const alarms = new Alarms({ send, now, reachable: async () => clock.reached });
   const app = createRelay({
     origin: ORIGIN,
     addresses: new Addresses("a secret"),
-    send: async (note) => {
-      sent.push(note);
-      return answer;
-    },
+    alarms,
+    send,
+    now,
   });
   const keys = generateVapidKeys();
   const subscribe = async () => {
@@ -42,8 +51,28 @@ function setUp(answer: AppleAnswer = { status: 200 }) {
       },
       body: new Uint8Array(body),
     });
-  return { app, sent, subscribe, push };
+  const alarm = (method: "PUT" | "DELETE", endpoint: string, body = "x", signer = keys) =>
+    app.request(new URL(endpoint).pathname.replace("/push/", "/alarm/"), {
+      method,
+      headers: {
+        authorization: vapidHeader(endpoint, signer, "https://company.example.com", clock.now),
+        "content-encoding": "aes128gcm",
+        "alarm-after": String(17 * 60),
+      },
+      ...(method === "PUT" ? { body } : {}),
+    });
+  /** Lets minutes pass, with the relay's look at each of them. */
+  const pass = async (minutes: number) => {
+    for (let minute = 0; minute < minutes; minute += 1) {
+      clock.now += MINUTE;
+      await alarms.ring();
+    }
+  };
+  return { app, sent, subscribe, push, alarm, alarms, clock, pass };
 }
+
+const noteOf = (sent: AppleNote | undefined) =>
+  Buffer.from((JSON.parse(sent?.payload ?? "{}") as { note: string }).note, "base64").toString();
 
 test("a note goes to Apple as the server encrypted it, with a general text around it", async () => {
   const { sent, subscribe, push } = setUp();
@@ -100,6 +129,64 @@ test("a note that Apple could not carry is refused here", async () => {
     "the longest note a server sends",
   );
   assert.ok(Buffer.byteLength(sent[0]?.payload ?? "") <= 4096);
+});
+
+test("a note left for silence goes out once, and not while the server renews it", async () => {
+  const { app, sent, subscribe, alarm, alarms, pass } = setUp();
+  const endpoint = await subscribe();
+  assert.deepEqual(await (await app.request("/health")).json(), { ok: true });
+  assert.equal((await alarm("PUT", endpoint)).status, 503, "not before the relay reached itself");
+  await alarms.ring();
+  assert.deepEqual(await (await app.request("/health")).json(), { ok: true, alarm: 1 });
+  for (const text of ["first", "second", "third"]) {
+    assert.equal((await alarm("PUT", endpoint, text)).status, 204);
+    await pass(10);
+  }
+  assert.equal(sent.length, 0);
+  await pass(10);
+  assert.equal(sent.length, 1, "one note for one silence");
+  assert.equal(noteOf(sent[0]), "third");
+  assert.equal(sent[0]?.phone.token, TOKEN);
+});
+
+test("a note is left and taken back by its own server alone", async () => {
+  const { sent, subscribe, alarm, alarms, pass } = setUp();
+  await alarms.ring();
+  const endpoint = await subscribe();
+  assert.equal((await alarm("PUT", endpoint, "x", generateVapidKeys())).status, 403);
+  assert.equal((await alarm("PUT", `${ORIGIN}/push/${"A".repeat(80)}`)).status, 410);
+  assert.equal((await alarm("PUT", endpoint)).status, 204);
+  assert.equal((await alarm("DELETE", endpoint, "", generateVapidKeys())).status, 403);
+  assert.equal((await alarm("DELETE", endpoint)).status, 204);
+  await pass(30);
+  assert.equal(sent.length, 0);
+});
+
+test("while the relay itself is cut off it calls no server silent", async () => {
+  const { sent, subscribe, alarm, alarms, clock, pass } = setUp();
+  await alarms.ring();
+  const endpoint = await subscribe();
+  await alarm("PUT", endpoint);
+  clock.reached = false;
+  await pass(40);
+  clock.reached = true;
+  await pass(10);
+  assert.equal(sent.length, 0, "every server gets time to renew its note");
+  await pass(10);
+  assert.equal(sent.length, 1);
+});
+
+test("a note Apple does not take is tried again, and one for a dead phone is not", async () => {
+  const busy = setUp({ status: 503, reason: "ServiceUnavailable" });
+  await busy.alarms.ring();
+  await busy.alarm("PUT", await busy.subscribe());
+  await busy.pass(20);
+  assert.equal(busy.sent.length, 4);
+  const dead = setUp({ status: 410, reason: "Unregistered" });
+  await dead.alarms.ring();
+  await dead.alarm("PUT", await dead.subscribe());
+  await dead.pass(20);
+  assert.equal(dead.sent.length, 1);
 });
 
 test("a note after a quiet time goes out though the network dropped the connection", async () => {

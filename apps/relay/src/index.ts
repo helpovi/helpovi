@@ -4,7 +4,8 @@ import { serve } from "@hono/node-server";
 import { z } from "zod";
 
 import { Addresses } from "./address.ts";
-import { Apple } from "./apple.ts";
+import { Alarms, RING_EVERY_MS } from "./alarms.ts";
+import { Apple, type AppleNote } from "./apple.ts";
 import { createRelay } from "./relay.ts";
 
 const env = z
@@ -28,19 +29,37 @@ const apple = new Apple({
   teamId: env.APNS_TEAM_ID,
   topic: env.APNS_TOPIC,
 });
+const send = (note: AppleNote) => apple.send(note);
+const log = (line: string) => console.error(line);
+const alarms = new Alarms({
+  send,
+  log,
+  reachable: async () => {
+    const answer = await fetch(`${env.RELAY_ORIGIN}/health`, {
+      redirect: "error",
+      signal: AbortSignal.timeout(10_000),
+    });
+    await answer.body?.cancel();
+    return answer.ok;
+  },
+});
 const app = createRelay({
   origin: env.RELAY_ORIGIN,
   // Addresses are sealed with a key derived from Apple's, so there is one secret to keep.
   addresses: new Addresses(key),
-  send: (note) => apple.send(note),
-  log: (line) => console.error(line),
+  alarms,
+  send,
+  log,
 });
 
-const server = serve({ fetch: app.fetch, port: env.PORT, hostname: env.HOST }, ({ port }) =>
-  console.log(`The relay is listening on ${env.HOST}:${port}`),
-);
+const server = serve({ fetch: app.fetch, port: env.PORT, hostname: env.HOST }, ({ port }) => {
+  console.log(`The relay is listening on ${env.HOST}:${port}`);
+  void alarms.ring();
+});
+const ringing = setInterval(() => void alarms.ring(), RING_EVERY_MS);
 for (const signal of ["SIGINT", "SIGTERM"] as const)
   process.once(signal, () => {
+    clearInterval(ringing);
     apple.close();
     server.close(() => process.exit(0));
   });
