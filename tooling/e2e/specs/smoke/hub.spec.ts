@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 
-import type { Page } from "@playwright/test";
+import type { Page, Route } from "@playwright/test";
 
 import { createBot, rpc, type StateCookie } from "../../src/account.ts";
 import { unreached } from "../../src/capture.ts";
@@ -186,6 +186,58 @@ test("a company without goals is led from the Hub to its first goal", async ({
   await expect(page.locator("dialog[open]")).toBeFocused({ timeout: 30_000 });
   await expect(page.locator('dialog[open] input[name="title"]')).toBeVisible();
   await expect(page, "the sheet clears the link's request").not.toHaveURL(/add=/);
+});
+
+test("back after it was off, the server says on the Hub from when to when, and which routines that touched", async ({
+  page,
+  capture,
+}) => {
+  // The run's server is never off for long enough, so what it would answer is stood in.
+  const to = Date.now() - 60 * 60_000;
+  const from = to - 3 * 60 * 60_000;
+  let closed = false;
+  const answer = (route: Route, json: unknown) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ json }),
+    });
+  const run = {
+    id: "missed-1",
+    startedAt: null,
+    endedAt: null,
+    outcome: "missed",
+    dueAt: from + 60_000,
+    times: 1,
+    output: null,
+    botId: testBotId,
+    routineId: "morning-post",
+    routine: "Morning post",
+  };
+  const open = async (each: Page) => {
+    await each.route(/\/rpc\/notifications\/outage/, (route) =>
+      answer(route, closed ? null : { id: "outage-1", kind: "off", from, to }),
+    );
+    await each.route(/\/rpc\/routines\/recentRuns/, (route) => answer(route, [run]));
+    await openHub(each);
+  };
+  const notice = (each: Page) => each.locator('#hub-outage[data-kind="off"]');
+
+  await open(page);
+  await expect(
+    notice(page).locator('[data-routines="missed"] a[href$="/routines/morning-post"]'),
+  ).toBeVisible({ timeout: 60_000 });
+  await capture("hub-outage", async (each) => {
+    await open(each);
+    await expect(notice(each).locator('[data-routines="missed"]')).toBeVisible({ timeout: 60_000 });
+  });
+
+  await page.route(/\/rpc\/notifications\/closeOutage/, async (route) => {
+    closed = true;
+    await answer(route, { ok: true });
+  });
+  await notice(page).locator('[data-action="close-outage"]').click();
+  await expect(notice(page)).toHaveCount(0, { timeout: 30_000 });
 });
 
 test("what waits is answered in place in a phone's Hub, and a card a Bot blocked on For you; a Bot's answered question closes with Undo", async ({

@@ -6,6 +6,7 @@ import { useCompanyName } from "@/components/company/appearance";
 import { CompanyAreaTiles, CompanyPages } from "@/components/company/areas";
 import { HubCards } from "@/components/company/cards";
 import { HubAside, HubGoals, HubGoing, HubNow, HubWaiting } from "@/components/company/hub";
+import { HubOutage } from "@/components/company/outage";
 import { CompanySummary, SpendCard } from "@/components/company/summary";
 import { Page } from "@/components/page";
 import { useWide } from "@/components/shell/browser";
@@ -19,7 +20,8 @@ export const Route = createFileRoute("/_auth/company/")({
  * screen with where it stands, then the cards Bots raised, what waits for the person (answered in
  * place), what the Bots do now and how the goals are going. In the wide frame, where the rail's For
  * you holds what waits: the month's spend and the goals beside where the Bots stand and what
- * happened lately, then the cards Bots raised and every company screen as a tile.
+ * happened lately, then the cards Bots raised and every company screen as a tile. Both start with
+ * the last time the server was off, until the owner closes it.
  */
 function CompanyScreen() {
   const { t } = useTranslation();
@@ -30,6 +32,7 @@ function CompanyScreen() {
   if (wide)
     return (
       <Page title={t("company.title")} intro={intro} width="wide" together>
+        <HubOutage />
         <div className="flex flex-wrap items-stretch gap-3.5">
           <div className="flex min-w-0 flex-[999_1_35rem] flex-col gap-3.5">
             <SpendCard />
@@ -46,6 +49,7 @@ function CompanyScreen() {
 
   return (
     <Page title={t("company.title")} intro={intro} together>
+      <HubOutage />
       <CompanySummary />
       <CompanyPages />
       <HubCards hideWhenQuiet />

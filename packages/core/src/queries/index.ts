@@ -161,6 +161,7 @@ export * from "./section-actions.ts";
 export * from "./security.ts";
 export * from "./two-factor.ts";
 export * from "./server.ts";
+export * from "./server-alarm.ts";
 export * from "./server-hermes.ts";
 export * from "./server-machines.ts";
 export * from "./server-memory.ts";

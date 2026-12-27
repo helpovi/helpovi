@@ -278,9 +278,9 @@ export const notifications = {
     cut: "The server was cut off",
     cutNote:
       "It couldn’t reach the notification service, so your iPhone may have said that it was off.",
-    missed: "Didn’t run:",
+    missed: "Missed a run:",
     late: "Ran late:",
-    none: "No routine was due in that time.",
+    none: "No routine was missed or ran more than 15 minutes late.",
     close: "OK",
     closeFailed: "That couldn’t be saved. Try again.",
   },

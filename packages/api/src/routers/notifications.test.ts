@@ -79,6 +79,13 @@ test("every notifications procedure refuses a caller without a session", async (
     ),
     unauthorized,
   );
+  await assert.rejects(call(notifications.serverAlarm, undefined, { context }), unauthorized);
+  await assert.rejects(call(notifications.setServerAlarm, { on: true }, { context }), unauthorized);
+  await assert.rejects(call(notifications.outage, undefined, { context }), unauthorized);
+  await assert.rejects(
+    call(notifications.closeOutage, { id: "outage-1" }, { context }),
+    unauthorized,
+  );
 });
 
 test("a browser's notifications end with its sign-in: closing that device forgets it, and no other", async () => {

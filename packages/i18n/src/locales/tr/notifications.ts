@@ -281,9 +281,9 @@ export const notifications: Catalog["notifications"] = {
     cut: "Sunucunun bağlantısı kesildi",
     cutNote:
       "Bildirim hizmetine ulaşamadı; bu yüzden iPhone’un sunucunun kapandığını söylemiş olabilir.",
-    missed: "Çalışmayan rutinler:",
+    missed: "Bir çalışması atlanan rutinler:",
     late: "Geç çalışan rutinler:",
-    none: "O sırada çalışması gereken bir rutin yoktu.",
+    none: "Hiçbir rutin atlanmadı ya da 15 dakikadan fazla gecikmedi.",
     close: "Tamam",
     closeFailed: "Kaydedilemedi. Tekrar dene.",
   },

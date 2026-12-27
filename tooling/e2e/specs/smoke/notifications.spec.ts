@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 
-import type { Page } from "@playwright/test";
+import type { Page, Route } from "@playwright/test";
 
 import { rpc } from "../../src/account.ts";
 import { unreached } from "../../src/capture.ts";
@@ -449,6 +449,44 @@ test("Settings says why a browser cannot get notifications, and what to do", asy
     "insecure",
   );
   await insecure.close();
+});
+
+test("an owner's iPhone is told of a server that is off once its service offers it, and Settings says what is missing", async ({
+  page,
+  capture,
+}) => {
+  // No iPhone and no notification service take part in a run, so the server's answers are stood in.
+  const alarm = { on: false, phones: 1, service: "missing", sleeps: false, armed: false };
+  const answered = (route: Route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ json: alarm }),
+    });
+  const toggle = (each: Page) => each.locator('#server-alarm [role="switch"]');
+  const state = (each: Page) => each.locator("#server-alarm-state");
+  const open = async (each: Page) => {
+    await each.route(/\/rpc\/notifications\/serverAlarm/, answered);
+    await openSettings(each);
+    await expect(state(each)).toHaveAttribute("data-state", /\w/, { timeout: 30_000 });
+  };
+
+  await open(page);
+  await expect(state(page)).toHaveAttribute("data-state", "missing");
+  await expect(toggle(page)).toBeDisabled();
+
+  alarm.service = "ready";
+  await page.route(/\/rpc\/notifications\/setServerAlarm/, async (route) => {
+    alarm.on = true;
+    alarm.armed = true;
+    await answered(route);
+  });
+  await page.reload();
+  await expect(state(page)).toHaveAttribute("data-state", "off", { timeout: 30_000 });
+  await toggle(page).click();
+  await expect(state(page)).toHaveAttribute("data-state", "on");
+  await expect(toggle(page)).toHaveAttribute("aria-checked", "true");
+  await capture("settings-server-alarm", open);
 });
 
 test("turning on fails visibly when the push service refuses or the server is out of reach", async ({

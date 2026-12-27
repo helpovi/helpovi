@@ -23,6 +23,7 @@ import {
   turnOn,
   type DeviceState,
 } from "./device";
+import { ServerAlarmSetting } from "./server-alarm";
 import { useNotificationChoices } from "./use-choices";
 
 /**
@@ -30,7 +31,8 @@ import { useNotificationChoices } from "./use-choices";
  * call, and, once the person has a device, runs the desktop app (whose own notes follow them) or
  * lets Bots call (which quiet hours hold back), the choices that hold
  * on all of them: hidden text and quiet hours here, which Bots notify on their own page, and the
- * devices, each opening its page to turn it off or give it its own Bot choices.
+ * devices, each opening its page to turn it off or give it its own Bot choices. An owner also
+ * chooses whether their iPhone says that the server is off.
  */
 export function NotificationSettings() {
   const { t } = useTranslation();
@@ -56,6 +58,7 @@ export function NotificationSettings() {
           {overview.data.devices.length > 0 || support === "desktop" || overview.data.calls.on ? (
             <Choices overview={overview.data} choices={choices} />
           ) : null}
+          <ServerAlarmSetting />
         </>
       )}
       {choices.failed ? (
