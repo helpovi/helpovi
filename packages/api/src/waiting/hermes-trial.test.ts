@@ -98,6 +98,18 @@ test("a part that fails is tried once more alone before owners hear of it, and o
   assert.equal(w.good(), 1);
 });
 
+test("a limit whose named end has passed puts the trial off for minutes, not to the next look", async (t) => {
+  const w = setup(t);
+  await w.minutes(1);
+  w.world.version = "2.0";
+  const failure = { layer: "provider", code: "rate_limit", resetsAt: Date.UTC(2026, 0, 5, 8) };
+  w.world.answers.chat = { state: "failed", reason: "Too many requests", failure };
+  await w.minutes(12);
+  const chats = w.started.filter((part) => part === "chat").length;
+  assert.ok(chats >= 2 && chats <= 3, `${chats} messages in twelve minutes`);
+  assert.deepEqual(w.found, []);
+});
+
 test("a pause puts the trial off and is no failure of Hermes", async (t) => {
   const w = setup(t);
   await w.minutes(1);

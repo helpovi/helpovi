@@ -236,8 +236,9 @@ export class HermesTrialDesk extends CompanyDesk {
     if (!(await this.sources.mayStart(botId))) return new Date(this.now());
     const cause = accountCause(outcome.failure, outcome.reason);
     const inAnHour = this.now() + HOUR_MS;
+    // An end that has passed already would start a turn with every look.
     if (cause === "limit")
-      return new Date(Math.max(this.now(), outcome.failure?.resetsAt ?? inAnHour));
+      return new Date(Math.max(this.now() + AGAIN_MS, outcome.failure?.resetsAt ?? inAnHour));
     const known = cause && (await this.sources.accountRefused(botId, outcome.failure, cause));
     return known ? new Date(inAnHour) : null;
   }
