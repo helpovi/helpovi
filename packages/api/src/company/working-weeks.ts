@@ -8,7 +8,7 @@ import { and, eq, gte, inArray, isNotNull, isNull, min, sql } from "drizzle-orm"
 
 import { weekFrom, weekStart } from "../schemas/time-zone";
 import { WORKING_WEEKS, type WorkingWeek } from "../schemas/working-weeks";
-import { ANSWER_SUBJECT } from "./answers";
+import { ANSWER_SUBJECT } from "./answer-subject";
 import { companyZone } from "./clock";
 import { plainYes } from "./plain-yes";
 import { gaveStanding } from "./standing-permissions";

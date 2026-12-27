@@ -13,6 +13,7 @@ import { approvalChoiceSchema, type AnswerView } from "../schemas/chat";
 import { personId } from "../schemas/person";
 import { waitDesk } from "../waits/start";
 import { acceptsAnswer } from "./answer-actions";
+import { ANSWER_SUBJECT } from "./answer-subject";
 import { BindingError } from "./bindings";
 import { runChat, runChatAt } from "./chat-dispatch";
 import { answerMark } from "./decision-mark";
@@ -21,12 +22,6 @@ import { readSharedOne } from "@novogent/auth/shared-conversations";
 import type { CompanySource } from "./installations";
 import { locateProfile } from "./profile-dispatch";
 import { plainName, quoted } from "./turn";
-
-/**
- * A person's answer to a Bot's ask is kept in the audit table under its own subject, apart from
- * the change log's: who answered what, so For you lists today's answers and one can be taken back.
- */
-export const ANSWER_SUBJECT = "answer";
 
 /** How long after an `always` answer Hermes's report of the patterns it kept is matched to it. */
 const PATTERNS_WINDOW_MS = 2 * 60_000;
