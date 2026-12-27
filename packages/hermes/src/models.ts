@@ -4,6 +4,7 @@ import { CONNECTED_ONLY, limitSchema, serviceName, signInExpired } from "./accou
 import type { HermesApi } from "./api";
 import type { HermesHub } from "./hub";
 import { assignModel, type ModelWarning } from "./model-warnings";
+import { PLUGIN } from "./plugin-links";
 import { assertProfileName } from "./profile-name";
 import { readProfileRow, type ProfileRow } from "./profiles";
 
@@ -86,6 +87,9 @@ const EMBEDS = /(?:^|[-_/])embed(?:ding)?s?(?:$|[-_:.])/i;
 /** Hermes's mixture-of-agents row combines other models; it is not a model to pick. */
 const MIXTURE = "moa";
 
+/** As many models as the plugin takes in one question; the Bot's own is asked for first. */
+const FIGURES_MAX = 2000;
+
 /**
  * The models a Bot can use now: services the company connected, with at least one model. The Bot's
  * own service stays when its sign-in expired, with the model the Bot is on as its only one, so the
@@ -127,6 +131,41 @@ export async function setBotModel(
 ): Promise<ModelWarning[]> {
   assertProfileName(profile);
   return assignModel(hub, profile, { scope: "main", ...pick }, confirmed);
+}
+
+const figuresSchema = z.object({
+  models: z.array(
+    z.object({
+      id: z.string(),
+      /** US dollars per million tokens. */
+      input: z.number().nonnegative(),
+      output: z.number().nonnegative(),
+      tools: z.boolean(),
+      reasoning: z.boolean(),
+      /** How many tokens it reads at once; 0 when unknown. */
+      context: z.number().int().nonnegative(),
+      /** The day it came out, as YYYY-MM-DD. */
+      released: z.iso.date().nullable().catch(null),
+    }),
+  ),
+});
+export type ModelFigures = z.infer<typeof figuresSchema>["models"][number];
+
+/**
+ * What Hermes's own model catalog says of these models of a service, without the ones it does not
+ * know or that are on their way out. `model.options` prices the models of a few services only, and
+ * none of a plan's, so Novogent's plugin reads the catalog.
+ */
+export async function modelFigures(
+  hub: Pick<HermesHub, "api">,
+  provider: string,
+  models: readonly string[],
+): Promise<ModelFigures[]> {
+  const known = await hub.api.request("POST", `/api/plugins/${PLUGIN}/helpers/models`, {
+    body: { provider, models: models.slice(0, FIGURES_MAX) },
+    schema: figuresSchema,
+  });
+  return known.models;
 }
 
 const helpersSchema = z.object({

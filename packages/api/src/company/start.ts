@@ -4,6 +4,7 @@ import { activeBinding, BindingError } from "./bindings";
 import type { RemoteHome } from "./remote";
 import { followNewBots } from "./bots";
 import { followDepartures } from "./departures";
+import { followHelpers } from "./helpers-setup";
 import { discoverBots, directoryOf } from "./identity";
 
 import type { Database } from "@novogent/db";
@@ -183,6 +184,7 @@ export function startCompany(
       const openBrowsers = openBrowserDesk(options);
       const lookAtData = followData(options, options.log);
       const lookAtCeilings = followCeilings(options, options.log);
+      const lookAtHelpers = followHelpers(options);
       const lookForOverdue = followOverdue(options, options.log);
       const lookForFinished = followFinished(options, options.log);
       const lookAtPlans = followPlans(options, options.log);
@@ -315,6 +317,9 @@ export function startCompany(
           // It asks each Bot's Hermes, which may be slow to answer, so nothing below waits for it.
           void openBrowsers.look().catch((error: unknown) => {
             options.log(`company: Bots' browsers were not looked at (${String(error)})`);
+          });
+          void lookAtHelpers().catch((error: unknown) => {
+            options.log(`company: the helpers' models were not looked at (${String(error)})`);
           });
           // Reading what sessions used may be slow, too.
           void lookAtCeilings().catch((error: unknown) => {

@@ -2,6 +2,7 @@ import { onOwnDevice } from "../access/own-device";
 import { protectedProcedure, superadminProcedure } from "../index";
 import { accountActions } from "../company/account-actions";
 import type { CompanySource } from "../company/installations";
+import { helpersDesk } from "../company/helpers-setup";
 import { runModelCommand } from "../company/model-dispatch";
 import { teamModels } from "../company/team-models";
 import { repairDesk } from "../waiting/start";
@@ -10,6 +11,14 @@ import { repairDesk } from "../waiting/start";
 function accountRepaired(context: CompanySource): void {
   void repairDesk(context)
     .accountsChanged()
+    .catch(() => undefined);
+}
+
+/** The services or the workspace's model changed, which the helpers' model set at setup follows. */
+function helpersFollow(context: CompanySource, { home }: { home: string }): void {
+  if (home !== "primary") return;
+  void helpersDesk(context)
+    .settle()
     .catch(() => undefined);
 }
 
@@ -42,7 +51,11 @@ export const accountsRouter = {
     .handler(async ({ context, input, signal, errors }) => {
       const change = () =>
         runModelCommand(context, accountActions.setDefault, input, signal, errors);
-      return input.home === "primary" ? teamModels(context).changeWorkspace(change) : change();
+      const set = await (input.home === "primary"
+        ? teamModels(context).changeWorkspace(change)
+        : change());
+      helpersFollow(context, input);
+      return set;
     }),
 
   /** The Bots whose own model is billed per call: who stops once only plans may be used. */
@@ -99,6 +112,7 @@ export const accountsRouter = {
     .handler(async ({ context, input, signal, errors }) => {
       const added = await runModelCommand(context, accountActions.addKey, input, signal, errors);
       accountRepaired(context);
+      helpersFollow(context, input);
       return added;
     }),
 
@@ -108,7 +122,15 @@ export const accountsRouter = {
     .output(accountActions.removeCredential.output)
     .errors({ CREDENTIAL_UNKNOWN: { status: 404 } })
     .handler(async ({ context, input, signal, errors }) => {
-      return runModelCommand(context, accountActions.removeCredential, input, signal, errors);
+      const removed = await runModelCommand(
+        context,
+        accountActions.removeCredential,
+        input,
+        signal,
+        errors,
+      );
+      helpersFollow(context, input);
+      return removed;
     }),
 
   /** How a service's keys and accounts take turns, for every Bot. */
@@ -139,7 +161,9 @@ export const accountsRouter = {
     .output(accountActions.disconnect.output)
     .errors({ SERVICE_UNKNOWN: { status: 404 } })
     .handler(async ({ context, input, signal, errors }) => {
-      return runModelCommand(context, accountActions.disconnect, input, signal, errors);
+      const gone = await runModelCommand(context, accountActions.disconnect, input, signal, errors);
+      helpersFollow(context, input);
+      return gone;
     }),
 
   /** Starts a sign-in: the code to type on the provider's page and where that page is. */
@@ -160,7 +184,10 @@ export const accountsRouter = {
     .output(accountActions.signInPoll.output)
     .handler(async ({ context, input, signal }) => {
       const poll = await runModelCommand(context, accountActions.signInPoll, input, signal);
-      if (poll.state === "approved") accountRepaired(context);
+      if (poll.state === "approved") {
+        accountRepaired(context);
+        helpersFollow(context, input);
+      }
       return poll;
     }),
 

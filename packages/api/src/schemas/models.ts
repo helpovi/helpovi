@@ -90,9 +90,11 @@ export const helpersCarryOnSchema = z.object({
 });
 
 /** `budgeted`: a budget covers the Bot, without which the switch cannot be turned on. */
-export const helpersSettingsSchema = helpersModelSchema
-  .extend(helpersCarryOnSchema.shape)
-  .extend({ budgeted: z.boolean() });
+export const helpersSettingsSchema = helpersModelSchema.extend(helpersCarryOnSchema.shape).extend({
+  budgeted: z.boolean(),
+  /** `pick` was set at setup because it costs less; absent once somebody chose. */
+  automatic: z.literal(true).optional(),
+});
 
 /** Why Hermes asks first: the price, training on what the model is sent, or its own English words. */
 export const modelWarningSchema = z.discriminatedUnion("kind", [

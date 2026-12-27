@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { pickOnHome as picker } from "../company/bot-model";
 import { hasBudget } from "../company/budget";
+import { helpersDesk } from "../company/helpers-setup";
 import { organizationDesk } from "../company/organization";
 import { MainFollowsNothing, ModelForNobody, teamModels } from "../company/team-models";
 import { protectedProcedure, superadminProcedure } from "../index";
@@ -131,7 +132,9 @@ export const modelsRouter = {
         hasBudget(context.db, input.botId),
       ]);
       if (result.op !== "helpers") throw new ORPCError("CONFLICT");
-      return { pick: result.pick, carryOn: result.carryOn, budgeted };
+      const { pick, carryOn } = result;
+      const automatic = await helpersDesk(context).automatic(input.botId, pick);
+      return { pick, carryOn, budgeted, ...(automatic ? { automatic } : {}) };
     }),
 
   /**
@@ -152,11 +155,13 @@ export const modelsRouter = {
   setHelpers: superadminProcedure
     .input(setHelpersInputSchema)
     .output(helpersModelSchema)
-    .handler(async ({ context, input: { botId, pick }, signal }) => {
-      const result = await picker(context, botId, { op: "setHelpers", pick }, signal);
-      if (result.op !== "setHelpers") throw new ORPCError("CONFLICT");
-      return { pick: result.pick };
-    }),
+    .handler(({ context, input: { botId, pick }, signal }) =>
+      helpersDesk(context).choose(botId, async () => {
+        const result = await picker(context, botId, { op: "setHelpers", pick }, signal);
+        if (result.op !== "setHelpers") throw new ORPCError("CONFLICT");
+        return { pick: result.pick };
+      }),
+    ),
 
   /** Pins a model to the top of every model list of this installation, or takes it off. */
   pin: protectedProcedure

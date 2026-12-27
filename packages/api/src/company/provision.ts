@@ -26,6 +26,7 @@ import { BindingError, type BoundProfile } from "./bindings";
 import { joinCompany } from "./bots";
 import { callerPlaceAway, containedPlace, placeAway } from "./command-place";
 import { discoverBots, installationOf } from "./identity";
+import { helpersDesk } from "./helpers-setup";
 import { selectedHome, type CompanySource } from "./installations";
 import { beginProfile, type editDraft } from "./profile-actions";
 import { locateProfile, profileChanged, runProfile, showProfile } from "./profile-dispatch";
@@ -314,6 +315,11 @@ async function create(
   if (creation.mode === "duplicate" || creation.mode === "import")
     void limitSendersOf(source, id).catch(() => undefined);
   if (target.kind === "local") void rosterWatch(target.hub).created(id);
+  // A copy and a file bring the settings of the Bot they were made from.
+  if (target.kind === "local" && (creation.mode === "editor" || chat))
+    void helpersDesk(source)
+      .made(id)
+      .catch(() => undefined);
   profileChanged(source);
   return { bot: await showProfile(source, final.bot), look };
 }

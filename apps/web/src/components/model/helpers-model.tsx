@@ -4,6 +4,7 @@ import {
   useHelpersCarryOn,
   useHelpersChoice,
   useHelpersModel,
+  useHelpersNote,
   usePickerOptions,
 } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
@@ -23,8 +24,9 @@ interface HelpersBot {
 export function HelpersRow({ bot, onOpen }: { bot: HelpersBot; onOpen: () => void }) {
   const { t } = useTranslation();
   const { data } = useHelpersModel(bot.id);
+  const note = useHelpersNote(bot);
   return (
-    <ListGroup>
+    <ListGroup footer={note ?? undefined}>
       <ButtonRow
         id="helpers-model"
         onClick={onOpen}

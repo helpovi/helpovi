@@ -224,12 +224,22 @@ export function useModelChoice(
 }
 
 /** The model the helpers of a Bot work with; a null `pick` is the Bot's own. */
-export function useHelpersModel(botId: string) {
+export function useHelpersModel(botId: string, enabled = true) {
   const { orpc } = useApi();
   return useQuery({
     ...orpc.models.helpers.queryOptions({ input: { botId } }),
+    enabled,
     meta: { ownErrorState: true },
   });
+}
+
+/** That a Bot's helpers got a cheaper model at setup, in words; null once somebody chose one. */
+export function useHelpersNote(bot: { id: string; name: string }, enabled = true): string | null {
+  const { t } = useTranslation();
+  const { data } = useHelpersModel(bot.id, enabled);
+  return data?.automatic && data.pick
+    ? t("models.helpers.automatic", { name: bot.name, model: prettyModel(data.pick.model) })
+    : null;
 }
 
 /** Saves the model of a Bot's helpers; `onDone` runs once it is saved or was already chosen. */
@@ -242,7 +252,7 @@ export function useHelpersChoice(botId: string, current: ModelPick | null, onDon
       onSuccess: ({ pick }) => {
         queryClient.setQueryData(
           orpc.models.helpers.queryKey({ input: { botId } }),
-          (held) => held && { ...held, pick },
+          (held) => held && { ...held, pick, automatic: undefined },
         );
         tell({
           text: pick
@@ -257,7 +267,9 @@ export function useHelpersChoice(botId: string, current: ModelPick | null, onDon
   const pending = save.isPending ? save.variables.pick : undefined;
   return {
     choose: (pick: ModelPick | null) => {
-      if (pick ? samePick(current, pick) : current === null) onDone();
+      const held = queryClient.getQueryData(orpc.models.helpers.queryKey({ input: { botId } }));
+      // Picking the model that was set by itself makes it the person's own choice.
+      if (!held?.automatic && (pick ? samePick(current, pick) : current === null)) onDone();
       else save.mutate({ botId, pick });
     },
     /** The choice being saved, as a model list marks it. */

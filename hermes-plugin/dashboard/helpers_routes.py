@@ -117,6 +117,38 @@ def _cancel(asked: Waiting) -> bool:
     return bool(_in_profile(asked.profile, lambda: auto_resume._write(dismiss)))
 
 
+class Priced(BaseModel):
+    provider: str = Field(min_length=1, max_length=200)
+    models: list[str] = Field(max_length=2000)
+
+
+def _figures(asked: Priced) -> list[dict]:
+    from agent.models_dev import get_model_info
+
+    found = []
+    for model in asked.models:
+        # Hermes keeps the catalog on disk, so the network is asked at most once here.
+        info = get_model_info(asked.provider, model, allow_network=True)
+        if info is None or info.status or not info.has_cost_data():
+            continue
+        found.append({
+            "id": model,
+            "input": info.cost_input,
+            "output": info.cost_output,
+            "tools": info.tool_call,
+            "reasoning": info.reasoning,
+            "context": info.context_window or 0,
+            "released": info.release_date or None,
+        })
+    return found
+
+
+@router.post("/helpers/models")
+async def models(asked: Priced) -> dict:
+    """What Hermes's model catalog says of a service's models, for the choice of the helpers' model."""
+    return {"models": await asyncio.to_thread(_figures, asked)}
+
+
 @router.post("/helpers/waiting")
 async def waiting(chat: Chat) -> dict:
     return {"helpers": await asyncio.to_thread(_waiting, chat)}

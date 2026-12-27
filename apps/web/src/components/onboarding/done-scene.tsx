@@ -1,14 +1,19 @@
 import type { Bot } from "@novogent/api/schemas/bots";
+import { useHelpersNote } from "@novogent/core/queries";
 import { useTranslation } from "@novogent/i18n";
 import { hueForBot, type BotFaceState } from "@novogent/tokens";
 import { Button } from "@novogent/ui/components/button";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { BotFace } from "@/components/bot-face";
 import { PairPhoneSection } from "@/components/security/pair-phone";
 import { useDevices } from "@/components/security/queries";
 
 import { Bloom } from "./step";
+
+const HelpersSheet = lazy(() =>
+  import("@/components/model/helpers-model").then((module) => ({ default: module.HelpersSheet })),
+);
 
 /** How long the new face looks delighted before it rests. */
 const DONE_MS = 1600;
@@ -31,6 +36,8 @@ export function DoneScene({
   const { t } = useTranslation();
   const hue = hueForBot(bot);
   const devices = useDevices();
+  const helpers = useHelpersNote(bot, !needsModel);
+  const [changing, setChanging] = useState(false);
   const [state, setState] = useState<BotFaceState>("done");
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -64,6 +71,24 @@ export function DoneScene({
         >
           {t(needsModel ? "onboarding.done.needsModel" : "onboarding.done.body")}
         </p>
+        {helpers ? (
+          <p id="helpers-automatic" className="mt-6 max-w-88 text-footnote text-pretty text-ink-2">
+            {helpers}{" "}
+            <Button
+              variant="accent"
+              size="sm"
+              data-action="change-helpers"
+              onClick={() => setChanging(true)}
+            >
+              {t("models.helpers.change")}
+            </Button>
+          </p>
+        ) : null}
+        {changing ? (
+          <Suspense fallback={null}>
+            <HelpersSheet open onOpenChange={setChanging} bot={bot} />
+          </Suspense>
+        ) : null}
       </div>
       <div className="ng-onboarding-rise mx-auto w-full max-w-120 pt-8 md:pt-10" style={delay(480)}>
         <Button variant="primary" size="lg" name="start-chat" onClick={onStart}>

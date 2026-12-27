@@ -25,6 +25,7 @@ const ADD_KEY = /\/rpc\/accounts\/addKey/;
 const UPDATE = /\/rpc\/botAdmin\/update/;
 const BEGIN = /\/rpc\/setup\/begin/;
 const START = /\/rpc\/setup\/startOnboarding/;
+const HELPERS = /\/rpc\/models\/helpers(?:\?|$)/;
 const MEMORY_KEY = "novogent:welcome";
 const SLOW = { timeout: 60_000 };
 /** The most Bot faces the arrival shows (`ARRIVAL_FACES` in packages/core); more become a +N. */
@@ -324,6 +325,13 @@ test.describe("a new installation", () => {
     });
 
     await test.step("skipping the choice opens an empty chat even with a model", async () => {
+      // The model stand-in has no price, so the server gives the helpers nothing by itself here.
+      await page.route(HELPERS, (route) =>
+        patched(route, (json) => {
+          json.pick = { service: "maker", model: "middle-1" };
+          json.automatic = true;
+        }),
+      );
       const { saves, begun } = await openPurpose(page);
       await capture("purpose", async (each) => {
         await openPurpose(each);
@@ -335,6 +343,11 @@ test.describe("a new installation", () => {
       expect((await started).postDataJSON(), "the Bot still leads the setup").toEqual({
         json: { purpose: null },
       });
+      await page.locator('#helpers-automatic [data-action="change-helpers"]').click();
+      await expect(page.getByRole("dialog"), "the helpers' model can be changed").toBeVisible(SLOW);
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog")).toBeHidden();
+      await page.unroute(HELPERS);
       await startChat(page).click();
       await expect(page).toHaveURL(new RegExp(`/bots/${fixtures.main}$`), SLOW);
       expect(begun).toEqual([]);

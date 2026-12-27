@@ -84,6 +84,30 @@ class HelpersRoutesTest(unittest.TestCase):
         self.assertEqual(post("/helpers/cancel", session="chat-1", helper="sa-0-aa"), {"cancelled": True})
         self.assertEqual(post("/helpers/waiting", session="chat-1"), {"helpers": []})
 
+    def test_the_catalog_prices_the_models_it_knows_and_leaves_out_the_rest(self):
+        from agent import models_dev
+
+        def entry(**over):
+            return {
+                "reasoning": True, "tool_call": True, "release_date": "2026-06-01",
+                "limit": {"context": 200000}, "cost": {"input": 3, "output": 15}, **over,
+            }
+
+        catalog = {"anthropic": {"models": {
+            "middle": entry(), "old": entry(status="deprecated"), "unpriced": entry(cost={}),
+        }}}
+        with mock.patch.object(models_dev, "fetch_models_dev", return_value=catalog):
+            answer = self.client.post(
+                "/helpers/models",
+                json={"provider": "anthropic", "models": ["middle", "old", "unpriced", "unknown"]},
+            )
+        self.assertEqual(answer.json(), {"models": [{
+            "id": "middle", "input": 3.0, "output": 15.0, "tools": True, "reasoning": True,
+            "context": 200000, "released": "2026-06-01",
+        }]})
+        refused = self.client.post("/helpers/models", json={"provider": "", "models": []})
+        self.assertEqual(refused.status_code, 422)
+
 
 if __name__ == "__main__":
     unittest.main()

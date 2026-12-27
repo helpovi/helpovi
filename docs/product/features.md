@@ -62,7 +62,7 @@ A Bot's reply can carry more than text:
 
 ## Give Bots their tools
 
-- **Models.** Connect a service by sign-in, key or a model server on your network, set the default and backup models for each Bot, or run models on this computer. A reply a backup model wrote says so and why.
+- **Models.** Connect a service by sign-in, key or a model server on your network, set the default and backup models for each Bot, or run models on this computer. Helpers start on a cheaper model of the same service, which you can change. A reply a backup model wrote says so and why.
 - **Abilities and connections.** Turn know-how, plugins and tools on for each Bot, and let it sign in to the services it works in. Whoever manages a Bot can connect their own mailbox to it, after reading who else can use it there.
 - **Teach a Bot something.** Hand it a manual, a page, a text, a screen recording or the work you just did together. It shows what it learned beside the sentence it came from, with an undo, and proposes rules you tick.
 - **Passwords.** The logins, cards, addresses and keys a Bot needs, kept in a vault on the server, and the websites its browser is signed in to, with a way to sign it out.
