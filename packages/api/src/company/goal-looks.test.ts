@@ -71,6 +71,7 @@ test("a goal behind its target gets a look after a day, and its handed-over work
   assert.deepEqual([first?.botId, more.length], [s.bora, 0]);
   const body = s.detail(first?.cardId ?? "").task.body ?? "";
   assert.match(body, /is behind, and no work for it is open[\s\S]*40 "orders"[\s\S]*goals\.wait/);
+  assert.doesNotMatch(body, /those cards/);
 
   const { id } = await createCompanyCard(
     s.source,
