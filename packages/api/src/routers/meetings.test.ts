@@ -21,7 +21,10 @@ import { appRouter } from "./index";
 const LINK = "https://meet.google.com/abc-defg-hij";
 const DAY_MS = 86_400_000;
 
-/** A company whose Bot can take notes; its `hermes` command keeps what a call was started with. */
+/**
+ * A company whose Bot can take notes; its `hermes` command keeps what a call was started with. A test
+ * that starts one waits for `wished`, or the command still writes while the folder is removed.
+ */
 async function company(t: TestContext) {
   const folder = await mkdtemp(join(tmpdir(), "novogent-meetings-"));
   const bin = join(folder, "hermes");
@@ -171,7 +174,7 @@ test("a call ends in notes, words for thirty days and cards the person chose", a
 });
 
 test("a call is its person's alone, and no Bot starts one", async (t) => {
-  const { ada, as, bot, deniz, mert, asked } = await company(t);
+  const { ada, as, bot, deniz, mert, asked, wished } = await company(t);
   const { meetings } = appRouter;
   const wish = { botId: ada, link: LINK, language: "en" as const };
   await assert.rejects(call(meetings.start, wish, bot));
@@ -181,6 +184,7 @@ test("a call is its person's alone, and no Bot starts one", async (t) => {
   );
   const { id } = await call(meetings.start, wish, as(deniz));
   assert.ok(id);
+  await wished();
   await assert.rejects(call(meetings.get, { id }, as(mert)), { code: "NOT_FOUND" });
   await assert.rejects(call(meetings.leave, { id }, as(mert)), { code: "NOT_FOUND" });
   assert.deepEqual((await call(meetings.page, { botId: ada }, as(mert))).meetings, []);
@@ -193,7 +197,7 @@ test("a call is its person's alone, and no Bot starts one", async (t) => {
 });
 
 test("a Bot that is deleted leaves its call, and its person keeps the words", async (t) => {
-  const { db, ada, as, asked, deniz } = await company(t);
+  const { db, ada, as, asked, deniz, wished } = await company(t);
   const { meetings } = appRouter;
   const { id } = await call(
     meetings.start,
@@ -201,6 +205,7 @@ test("a Bot that is deleted leaves its call, and its person keeps the words", as
     as(deniz),
   );
   assert.ok(id);
+  await wished();
   await endCallOf(as(deniz).context, ada);
   assert.equal(asked.includes("leave"), true);
   assert.equal((await call(meetings.get, { id }, as(deniz))).state, "ended");
