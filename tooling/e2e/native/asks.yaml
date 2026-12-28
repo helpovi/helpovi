@@ -314,6 +314,12 @@ appId: com.helpovi.bot
       platform: Android
     commands:
       - hideKeyboard
+# The keys an iPhone took away for the typing come back over the button; nothing else tells of it.
+- extendedWaitUntil:
+    visible:
+      id: "no-such-thing"
+    timeout: 2000
+    optional: true
 - scrollUntilVisible:
     element:
       id: "save-budget"

@@ -1,0 +1,98 @@
+# What a Bot waits for in a chat: a chip over the message box opens the list, where a wait gets
+# another time and ends, and a moment to come back is brought forward to now.
+appId: com.helpovi.bot
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow: parts/pair.yaml
+- evalScript: ${output.label = "Price list " + Date.now()}
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: card
+      TEXT: ${output.label}
+- tapOn:
+    id: "bot-.*"
+    index: 0
+- extendedWaitUntil:
+    visible:
+      id: "composer"
+    timeout: 30000
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: waits
+      BOT: default
+      TEXT: ${output.label}
+      BACK: "no"
+- extendedWaitUntil:
+    visible:
+      id: "tray-waits"
+    timeout: 90000
+- tapOn:
+    id: "tray-waits"
+- extendedWaitUntil:
+    visible:
+      text: "(?s).*${output.label}.*"
+    timeout: 20000
+- assertVisible:
+    id: "change-wait"
+- takeScreenshot: waits-list
+- tapOn:
+    id: "change-wait"
+- extendedWaitUntil:
+    visible:
+      id: "save-later"
+    timeout: 20000
+- waitForAnimationToEnd
+- takeScreenshot: waits-time
+- tapOn:
+    id: "save-later"
+- extendedWaitUntil:
+    notVisible:
+      id: "save-later"
+    timeout: 20000
+- waitForAnimationToEnd
+- takeScreenshot: waits-moved
+- tapOn:
+    id: "cancel-wait"
+- extendedWaitUntil:
+    notVisible:
+      id: "tray-waits"
+    timeout: 20000
+
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: waits
+      BOT: default
+      TEXT: ${output.label}
+      BACK: "yes"
+- extendedWaitUntil:
+    visible:
+      id: "tray-waits"
+    timeout: 90000
+# The list may still stand open from the first wait.
+- runFlow:
+    when:
+      notVisible:
+        id: "bring-back"
+    commands:
+      - tapOn:
+          id: "tray-waits"
+- tapOn:
+    id: "bring-back"
+- extendedWaitUntil:
+    notVisible:
+      id: "tray-waits"
+    timeout: 120000
+- extendedWaitUntil:
+    visible:
+      text: "(?s).*(Came back as planned|Söylediği zamanda döndü).*"
+    timeout: 60000
+- takeScreenshot: waits-back
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: settled
