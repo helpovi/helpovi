@@ -801,6 +801,10 @@ test("messages Hermes ran as one turn read as one message of their author, witho
     timestamp: 1,
     display_metadata: { submission_id: "person:u1/abc" },
   });
+  for (const between of ["\n", "\n\n[Additional user correction]\n"]) {
+    const steered = toHistoryItem(row(`[Ayşe Demir] Ship it${between}[Ayşe Demir] and tag it`), 0);
+    assert.match(steered?.kind === "message" ? steered.text : "", /^Ship it\n+and tag it$/);
+  }
   const joined = toHistoryItem(row("[Ayşe Demir] Ship it\n\n[Ayşe Demir] and tag it"), 0);
   assert.ok(joined?.kind === "message");
   assert.equal(joined.text, "Ship it\n\nand tag it");

@@ -1,5 +1,5 @@
 /** What Hermes puts between corrections it takes into a turn at once (`_redirect_text`). */
-const NEXT_CORRECTION = "\n\n[Additional user correction]\n";
+export const NEXT_CORRECTION = "\n\n[Additional user correction]\n";
 /** Words that join between two steps wait in one buffer, one below the other (`_set_steer_parts`). */
 const NEXT_STEER = "\n";
 /** The marker Hermes stores such words in (`format_steer_marker`), found by its fixed beginning. */

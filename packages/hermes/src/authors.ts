@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 
+import { NEXT_CORRECTION } from "./corrections";
 import { personWords } from "./words";
 
 /** A person who writes in a chat: `person:<user id>` and their name. */
@@ -88,10 +89,11 @@ export function personParts(text: string): string {
 
 /**
  * A joined message read after its first label: the labels the same author's later parts open with
- * are dropped, so `a\n\n[Name] b` reads `a\n\nb`.
+ * are dropped, so `a\n\n[Name] b` reads `a\n\nb`. Hermes puts words that joined a turn at a tool one
+ * line below the other, and a heading of its own between two redirects.
  */
 export function withoutRepeatedLabels(text: string, name: string): string {
-  return text.split(`\n\n[${name}] `).join("\n\n");
+  return text.replaceAll(NEXT_CORRECTION, "\n\n").split(`\n[${name}] `).join("\n");
 }
 
 /**

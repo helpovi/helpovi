@@ -122,7 +122,7 @@ export interface LiveTurn {
   by?: Author;
   parts: TurnPart[];
   /** People's messages that joined it while it was written, each before the part it came ahead of. */
-  joined?: { id: string; text: string; part: number }[];
+  joined?: { id: string; text: string; part: number; goesOn?: true }[];
   steps: Record<string, Step>;
   plan: { items: PlanItem[]; revision: number } | null;
   /** A transient state such as "summarizing earlier messages". */
@@ -425,14 +425,46 @@ const PENDING_MATCH_MS = 10 * 60_000;
 /** A closed question counts as missed when it closes this close to its deadline. */
 const EXPIRY_SLACK_MS = 3_000;
 
-/** Notes where in the running reply a message joined it, once. */
-function joinTurn(turn: LiveTurn | null, { id, text }: { id: string; text: string }) {
+/** The parts without the empty text that marks a paragraph as ended. */
+const withoutBreak = (parts: TurnPart[]): TurnPart[] => {
+  const last = parts.at(-1);
+  return last?.kind === "text" && !last.text ? parts.slice(0, -1) : parts;
+};
+
+/**
+ * Notes where in the running reply a message joined it, once. What the Bot was writing goes on above
+ * a steered message, which it reads at its next step; a redirect ends it there.
+ */
+function joinTurn(
+  turn: LiveTurn | null,
+  { id, text }: { id: string; text: string },
+  mode: "redirected" | "steered",
+) {
   if (!turn || turn.joined?.some((each) => each.id === id)) return turn;
-  return { ...turn, joined: [...(turn.joined ?? []), { id, text, part: turn.parts.length }] };
+  const parts = withoutBreak(turn.parts);
+  const goesOn = mode === "steered" && parts === turn.parts;
+  const place = { id, text, part: parts.length, ...(goesOn ? { goesOn } : {}) };
+  return { ...turn, parts, joined: [...(turn.joined ?? []), place] };
 }
 
-export const sameWords = (a: string, b: string) =>
+const sameWords = (a: string, b: string) =>
   a.replace(/\s+/g, " ").trim() === b.replace(/\s+/g, " ").trim();
+
+const lines = (text: string) =>
+  text
+    .split("\n")
+    .map((line) => line.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+
+/**
+ * Whether a stored message holds `text`: as all of it, or as whole lines of it, because Hermes stores
+ * messages it took together as one, each below the other.
+ */
+export function storesMessage(stored: string, text: string): boolean {
+  const said = lines(text);
+  if (said.length === 0) return lines(stored).length === 0;
+  return `\n${lines(stored).join("\n")}\n`.includes(`\n${said.join("\n")}\n`);
+}
 
 /** Drops pending messages the stored history now holds. */
 function settlePending(pending: PendingMessage[], items: HistoryItem[]): PendingMessage[] {
@@ -448,7 +480,7 @@ function settlePending(pending: PendingMessage[], items: HistoryItem[]): Pending
       message.state === "queued" ||
       !stored.some(
         (item) =>
-          (sameWords(item.text, message.text) || (!message.text && !item.text)) &&
+          storesMessage(item.text, message.text) &&
           (item.at === null || item.at * 1000 >= message.at - PENDING_MATCH_MS),
       ),
   );
@@ -705,15 +737,12 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
           if (message.state !== "sending") return message;
           return { ...message, state: "sent" as const };
         });
-      const joins =
-        action.mode === "redirected" || action.mode === "steered"
-          ? pending.find((message) => message.id === action.id)
-          : undefined;
-      if (action.mode !== "instead")
-        return withState(
-          { ...state, pending, turn: joins ? joinTurn(state.turn, joins) : state.turn },
-          state.state,
-        );
+      const joined = pending.find((message) => message.id === action.id);
+      const turn =
+        joined && (action.mode === "redirected" || action.mode === "steered")
+          ? joinTurn(state.turn, joined, action.mode)
+          : state.turn;
+      if (action.mode !== "instead") return withState({ ...state, pending, turn }, state.state);
       return withState(
         {
           ...state,
@@ -938,8 +967,10 @@ function applyEvent(state: ChatState, event: ChatEvent, at: number): Omit<ChatSt
       const kind: "text" | "reasoning" = event.type;
       const next = moving(turn);
       const last = next.parts.at(-1);
+      const joined = next.joined?.at(-1);
+      const cut = joined?.part === next.parts.length && !joined.goesOn;
       const parts: TurnPart[] =
-        last && last.kind === kind
+        last && last.kind === kind && !cut
           ? [...next.parts.slice(0, -1), { kind, text: last.text + event.text }]
           : [...next.parts, { kind, text: event.text }];
       return onTurn({ ...next, parts });
@@ -957,10 +988,7 @@ function applyEvent(state: ChatState, event: ChatEvent, at: number): Omit<ChatSt
       return onTurn({
         ...next,
         steps: { ...next.steps, [event.id]: step },
-        parts: [
-          ...next.parts.filter((p) => p.kind !== "text" || p.text),
-          { kind: "step", id: event.id },
-        ],
+        parts: [...withoutBreak(next.parts), { kind: "step", id: event.id }],
       });
     }
     case "step.progress": {
@@ -1301,13 +1329,13 @@ function applyEvent(state: ChatState, event: ChatEvent, at: number): Omit<ChatSt
       // The sending app already shows its own message, and a reconnect replays what it showed. It
       // takes the server's time, which a turn starts by: this device's clock may run ahead of it.
       const id = `said-${event.id}`;
-      const joins = event.mode === "redirected" || event.mode === "steered";
       const known = state.pending.find(
         (message) => message.id === event.clientId || message.id === id,
       );
-      const turn = joins
-        ? joinTurn(state.turn, { id: known?.id ?? id, text: event.text })
-        : state.turn;
+      const turn =
+        event.mode === "redirected" || event.mode === "steered"
+          ? joinTurn(state.turn, { id: known?.id ?? id, text: event.text }, event.mode)
+          : state.turn;
       if (known)
         return {
           ...state,

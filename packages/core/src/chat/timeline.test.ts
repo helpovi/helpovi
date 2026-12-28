@@ -923,6 +923,67 @@ test("a message that joins the reply being written stands where it joined, on ev
   assert.deepEqual(shape(run(false, [user("7", 3, "Also the lamps")])), [1, "Also the lamps", 1]);
 });
 
+test("messages that joined a reply together leave the end of the chat once the history holds them", () => {
+  const event = (each: ChatEvent, at: number): ChatAction => ({ type: "event", event: each, at });
+  const said = (id: string, text: string, at: number) =>
+    event(
+      { type: "said", id, clientId: id, text, author: { name: "Deniz" }, at, mode: "steered" },
+      at,
+    );
+  const live = [
+    event({ type: "turn.start", at: 1_000 }, 1_000),
+    event({ type: "step.start", id: "s1", tool: "read_file", at: 2_000 }, 2_000),
+    { type: "sent", id: "c1", text: "Also the lamps", at: 3_000 } as const,
+    said("c1", "Also the lamps", 3_000),
+    { type: "sent", id: "c2", text: "And the chairs", at: 3_500 } as const,
+    said("c2", "And the chairs", 3_500),
+    event({ type: "text", text: "Both are on it." }, 4_000),
+    event(
+      { type: "turn.end", status: "complete", text: "Both are on it.", assistantRowId: 9 },
+      5_000,
+    ),
+  ].reduce(chatReducer, initialChatState);
+  const words = (state: ChatState) =>
+    timeline(state).flatMap((entry) => (entry.kind === "user" ? [entry.text] : [entry.kind]));
+  assert.deepEqual(words(live), ["time", "turn", "Also the lamps", "And the chairs", "turn"]);
+  const stored = chatReducer(live, {
+    type: "history",
+    items: [
+      user("7", 1, "How is it going?"),
+      user("8", 3, "Also the lamps\nAnd the chairs"),
+      reply("9", 4),
+    ],
+    cursor: null,
+  });
+  assert.equal(stored.pending.length, 0);
+  assert.equal(timeline(stored).at(-1)?.kind, "turn");
+});
+
+test("what a Bot writes after a redirect or an ended paragraph stands under the message", () => {
+  const run = (mode: "redirected" | "steered", ended: boolean) =>
+    (
+      [
+        { type: "turn.start", at: 1_000 },
+        { type: "text", text: "Before." },
+        ...(ended ? [{ type: "text.break" } as const] : []),
+        { type: "said", id: "a", text: "Wait", author: { name: "Deniz" }, at: 2_000, mode },
+        { type: "text", text: "After." },
+      ] satisfies ChatEvent[]
+    )
+      .map((event): ChatAction => ({ type: "event", event, at: 2_000 }))
+      .reduce(chatReducer, initialChatState);
+  const words = (state: ChatState) =>
+    timeline(state).flatMap((entry): string[] => {
+      if (entry.kind === "user") return [entry.text];
+      if (entry.kind !== "turn") return [];
+      return entry.groups.flatMap((group) => (group.kind === "text" ? [group.text] : []));
+    });
+  assert.deepEqual(words(run("redirected", false)), ["Before.", "Wait", "After."]);
+  assert.deepEqual(words(run("steered", true)), ["Before.", "Wait", "After."]);
+  // The sentence it was writing is finished first: it has not read the message yet.
+  assert.deepEqual(words(run("steered", false)), ["Before.After.", "Wait"]);
+});
+
 const ROCKET = String.fromCodePoint(0x1f680);
 const HEART = String.fromCodePoint(0x2764, 0xfe0f);
 const reacted = (

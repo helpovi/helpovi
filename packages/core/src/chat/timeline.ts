@@ -25,7 +25,7 @@ import type { WaitEnd } from "@helpovi/api/schemas/wait-end";
 import type { TurnFailure } from "@helpovi/api/schemas/turn-failure";
 
 import {
-  sameWords,
+  storesMessage,
   TURN_START_SLACK_MS,
   type ChatState,
   type Helper,
@@ -893,7 +893,7 @@ export function timeline(
       (entry) =>
         entry.kind === "user" &&
         (entry.at ?? 0) >= turn.startedAt - TURN_START_SLACK_MS &&
-        sameWords(entry.text, text),
+        storesMessage(entry.text, text),
     );
     return at === -1 ? null : entries.splice(at, 1)[0];
   };
