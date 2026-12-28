@@ -45,14 +45,19 @@ export function SelectionBar({
       style={{ bottom: insets.bottom + 12 }}
       className="absolute inset-x-4 max-w-xl gap-1 self-center rounded-3xl bg-elevated py-2 ps-2 pe-2 shadow-float"
     >
-      <View className="flex-row items-center">
+      <View className="flex-row flex-wrap items-center">
         <IconButton
           testID="pick-none"
           icon={X}
           label={t("files.select.clear")}
           onPress={() => onPick([])}
         />
-        <Text size="subhead" strong accessibilityLiveRegion="polite" className="flex-1 px-1">
+        <Text
+          size="subhead"
+          strong
+          accessibilityLiveRegion="polite"
+          className="min-w-32 flex-1 px-1"
+        >
           {t("files.select.count", { count: picked.length })}
         </Text>
         {picked.length < entries.length ? (

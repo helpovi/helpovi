@@ -96,8 +96,8 @@ export function HomePane() {
         ) : null}
         {main && waiting.length > 0 ? (
           <View className="w-full gap-2.5">
-            <View className="flex-row items-center justify-between gap-3 px-1">
-              <Text size="title" accessibilityRole="header" className="flex-1">
+            <View className="flex-row flex-wrap items-center justify-between gap-3 px-1">
+              <Text size="title" accessibilityRole="header" className="min-w-32 flex-1">
                 {t("roster.pane.waiting")}
               </Text>
               <Button size="sm" onPress={() => backTo("/waiting")}>

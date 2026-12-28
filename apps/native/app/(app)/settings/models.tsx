@@ -270,8 +270,8 @@ function DefaultModelCard({
   return (
     <ScopedTheme theme="dark">
       <View className="gap-1 rounded-3xl bg-plate px-5 py-4">
-        <View className="flex-row items-center gap-3">
-          <Text size="footnote" tone="ink-2" accessibilityRole="header" className="flex-1">
+        <View className="flex-row flex-wrap items-center gap-3">
+          <Text size="footnote" tone="ink-2" accessibilityRole="header" className="min-w-32 flex-1">
             {t("accounts.defaultTitle")}
           </Text>
           {overview.canChange ? (

@@ -377,7 +377,7 @@ function BudgetRow({
       {mark}
       <View className="flex-1 gap-1.5">
         <View className="flex-row flex-wrap items-baseline gap-x-2">
-          <Text size="title" className="shrink grow">
+          <Text size="title" className="min-w-3/5 shrink grow">
             {name}
           </Text>
           <Text size="footnote" tone="ink-3" className="tabular-nums">

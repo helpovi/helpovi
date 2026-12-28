@@ -362,7 +362,7 @@ export function HubGoals() {
               className="min-h-11 justify-center gap-1.5 py-1"
             >
               <View className="flex-row flex-wrap items-baseline gap-x-2">
-                <Text size="subhead" className="shrink grow">
+                <Text size="subhead" className="min-w-3/5 shrink grow">
                   {goal.title}
                 </Text>
                 <Text size="footnote" tone="ink-2" className="tabular-nums">
@@ -384,7 +384,7 @@ export function HubGoals() {
               </View>
               {goal.kind || goal.standing ? (
                 <View className="flex-row flex-wrap items-center gap-x-2">
-                  <Text size="footnote" tone="ink-2" className="shrink grow">
+                  <Text size="footnote" tone="ink-2" className="min-w-3/5 shrink grow">
                     {goal.kind ? words.good(goal) : null}
                   </Text>
                   {goal.standing ? <GoalStateMark standing={goal.standing} /> : null}

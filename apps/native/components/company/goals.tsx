@@ -378,7 +378,7 @@ function Figures({
       {named ? (
         <View className="gap-1">
           <View className="flex-row flex-wrap items-center gap-3">
-            <Text size="headline" accessibilityRole="header" className="flex-1">
+            <Text size="headline" accessibilityRole="header" className="min-w-32 flex-1">
               {goal.title}
             </Text>
             <Owners ids={goalOwners(goal)} bots={bots} />

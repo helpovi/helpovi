@@ -130,7 +130,7 @@ export function RowText({
   return (
     <View className="flex-1 gap-0.5">
       <View className="flex-row flex-wrap items-baseline gap-x-2">
-        <Text strong numberOfLines={2} className="shrink grow">
+        <Text strong numberOfLines={2} className="min-w-3/5 shrink grow">
           {title}
         </Text>
         {amount ? <Text strong>{amount}</Text> : null}
@@ -606,7 +606,7 @@ export function AnswerPill({
       } ${disabled ? "opacity-50" : ""}`}
     >
       <View className="flex-1 flex-row flex-wrap items-baseline gap-x-2.5">
-        <Text strong tone={main ? "accent-ink" : "ink"} className="shrink grow">
+        <Text strong tone={main ? "accent-ink" : "ink"} className="min-w-3/5 shrink grow">
           {children}
         </Text>
         {note ? (
@@ -1083,7 +1083,7 @@ export function EscalationCard({
         </View>
         <View className="flex-1">
           <View className="flex-row flex-wrap items-baseline gap-x-2">
-            <Text size="subhead" strong className="shrink grow">
+            <Text size="subhead" strong className="min-w-3/5 shrink grow">
               {heading}
             </Text>
             {sum ? (

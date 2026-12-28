@@ -55,7 +55,7 @@ export function PinsList({
               {pin.text}
             </Text>
             <View className="flex-row flex-wrap items-center gap-1">
-              <Text size="caption" tone="ink-2" className="flex-1">
+              <Text size="caption" tone="ink-2" className="min-w-32 flex-1">
                 {pin.pinnedBy
                   ? t("chat.pins.pinnedBy", { person: pin.pinnedBy, date })
                   : t("chat.pins.pinnedOn", { date })}

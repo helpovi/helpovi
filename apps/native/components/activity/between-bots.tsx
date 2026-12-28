@@ -47,7 +47,7 @@ function Talk({
         <StillFace botId={talk.botId} size={32} />
         <View className="flex-1 gap-0.5">
           <View className="flex-row flex-wrap items-baseline gap-x-3">
-            <Text size="subhead" strong className="shrink grow">
+            <Text size="subhead" strong className="min-w-3/5 shrink grow">
               {words.title}
             </Text>
             <Text size="caption" tone="ink-3" className="tabular-nums">

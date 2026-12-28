@@ -77,10 +77,10 @@ export function ConnectCard({ botId, name, hue, operation: frame }: ConnectCardP
         {operation.suggested.map((connection) => (
           <View
             key={connection}
-            className="min-h-13 flex-row items-center gap-3 rounded-lg bg-fill-1 px-3 py-2"
+            className="min-h-13 flex-row flex-wrap items-center gap-3 rounded-lg bg-fill-1 px-3 py-2"
           >
             <ConnectionMark name={connection} />
-            <Text strong className="flex-1">
+            <Text strong className="min-w-32 flex-1">
               {connection}
             </Text>
             <Button size="sm" onPress={() => openConnection(botId, connection)}>

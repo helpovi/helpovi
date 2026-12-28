@@ -447,8 +447,8 @@ function ChangeRow({ change }: { change: MemoryChange }) {
   const [busy, setBusy] = useState(false);
   const title = t(`memory.learned.history.${what}`, { who });
   return (
-    <View className="flex-row items-start gap-3 px-4 py-1.5">
-      <View className="flex-1 gap-0.5">
+    <View className="flex-row flex-wrap items-start gap-3 px-4 py-1.5">
+      <View className="min-w-32 flex-1 gap-0.5">
         <Text size="subhead">{title}</Text>
         <Text
           size="footnote"

@@ -194,8 +194,8 @@ function FileDifference({
   const counts = { added: file.added, removed: file.removed };
   return (
     <View className="overflow-hidden rounded-xl border border-line-strong">
-      <View className="flex-row items-center gap-2 bg-fill-1 py-1.5 ps-3 pe-1.5">
-        <View className="flex-1">
+      <View className="flex-row flex-wrap items-center gap-2 bg-fill-1 py-1.5 ps-3 pe-1.5">
+        <View className="min-w-32 flex-1">
           <Text size="subhead" numberOfLines={2}>
             {name}
           </Text>

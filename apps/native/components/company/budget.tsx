@@ -460,10 +460,10 @@ export function BudgetEditor({
         <View
           testID="budget-saved"
           accessibilityLiveRegion="polite"
-          className="min-h-12 flex-row items-center gap-2.5 rounded-3xl bg-fill-1 py-1.5 ps-3.5 pe-2"
+          className="min-h-12 flex-row flex-wrap items-center gap-2.5 rounded-3xl bg-fill-1 py-1.5 ps-3.5 pe-2"
         >
           <View className="size-2 rounded-full bg-success" />
-          <Text size="footnote" className="flex-1">
+          <Text size="footnote" className="min-w-32 flex-1">
             {form.saved}
           </Text>
           <Button size="sm" busy={form.undoing} onPress={form.undo}>

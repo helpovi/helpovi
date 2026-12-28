@@ -199,8 +199,13 @@ function RestoreForm({
           <Aside key={place}>{t(`settings.backups.restore.sheet.unread.${place}`)}</Aside>
         ))}
         {form.uploading ? (
-          <View className="flex-row items-center gap-3">
-            <Text size="footnote" tone="ink-2" accessibilityLiveRegion="polite" className="flex-1">
+          <View className="flex-row flex-wrap items-center gap-3">
+            <Text
+              size="footnote"
+              tone="ink-2"
+              accessibilityLiveRegion="polite"
+              className="min-w-32 flex-1"
+            >
               {form.uploading}
             </Text>
             <Button size="sm" onPress={form.cancelUpload}>

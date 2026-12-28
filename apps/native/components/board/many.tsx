@@ -104,7 +104,7 @@ export function ManyBar({
       style={{ bottom: insets.bottom + (wide ? 12 : TAB_ROOM) }}
       className="absolute inset-x-4 max-w-xl gap-1 self-center rounded-3xl bg-elevated p-2 shadow-float"
     >
-      <View className="flex-row items-center">
+      <View className="flex-row flex-wrap items-center">
         <IconButton
           testID="clear-picked"
           icon={X}
@@ -115,7 +115,7 @@ export function ManyBar({
           size="subhead"
           strong
           accessibilityLiveRegion="polite"
-          className="flex-1 px-1 tabular-nums"
+          className="min-w-32 flex-1 px-1 tabular-nums"
         >
           {t("board.many.count", { count: many.picked.length })}
         </Text>
