@@ -10,6 +10,7 @@ import { Text } from "@helpovi/ui-native/components/text";
 import { PenLine, Plus } from "lucide-react-native";
 import { useState } from "react";
 
+import { GapList } from "@/components/lessons/gap-list";
 import { failureOf, LoadProblem } from "@/components/memory/load-state";
 import { go } from "@/lib/go";
 
@@ -71,24 +72,23 @@ export function SkillList({ botId, name }: { botId: string; name: string }) {
         </>
       )}
 
+      {skills.isError ? null : <SkillChanges botId={botId} name={name} />}
+      <GapList botId={botId} name={name} />
       {skills.isError ? null : (
-        <>
-          <SkillChanges botId={botId} name={name} />
-          <ListGroup>
-            <Row
-              testID="skill-write"
-              leading={<Tile icon={PenLine} />}
-              title={t("abilities.form.new")}
-              onPress={() => setWriting(true)}
-            />
-            <Row
-              testID="skill-hub"
-              leading={<Tile icon={Plus} />}
-              title={t("abilities.hub.open")}
-              onPress={() => setHubOpen(true)}
-            />
-          </ListGroup>
-        </>
+        <ListGroup>
+          <Row
+            testID="skill-write"
+            leading={<Tile icon={PenLine} />}
+            title={t("abilities.form.new")}
+            onPress={() => setWriting(true)}
+          />
+          <Row
+            testID="skill-hub"
+            leading={<Tile icon={Plus} />}
+            title={t("abilities.hub.open")}
+            onPress={() => setHubOpen(true)}
+          />
+        </ListGroup>
       )}
       <SkillFormSheet
         botId={botId}
