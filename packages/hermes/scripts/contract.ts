@@ -52,6 +52,7 @@ import {
   kanban,
   keys,
   mailSenders,
+  labelled,
   learning,
   helpoviPlugin,
   NoSuchBot,
@@ -73,6 +74,7 @@ import {
   type TranscriptRow,
 } from "../src/index";
 import { reloadPlugins } from "../src/control";
+import { correctionAuthor } from "../src/corrections";
 import { HERMES_TESTED_INSTALL, HERMES_TESTED_VERSION } from "../src/install";
 import { developmentHome, requireContractModel } from "@helpovi/scripts/src/dev-hermes.mjs";
 import { computerProblems } from "./computers";
@@ -372,6 +374,28 @@ const redirected = ends.find((end) => end.admissionId === second.admissionId);
 if (redirected?.text !== "Fake reply: contract redirect to")
   fail(`the redirected turn did not answer the correction: ${redirected?.text.slice(0, 80) ?? ""}`);
 console.log(`redirect: ${second.admissionId ?? "-"} answered "${redirected?.text ?? ""}"`);
+
+// While a tool runs the words join after it, in a row of Hermes's own that names nobody: who wrote it
+// is read from the words alone (`correctionAuthor`), or their turn would lose its rights.
+const ada = { id: "person:contract", name: "Contract" };
+const toolsBefore = events.length;
+const third = await bot.send('[[scenario: call terminal|{"command":"sleep 4"}]]', { author: ada });
+await waitFor("the tool to run", () =>
+  events.slice(toolsBefore).some((event) => event.type === "tool.start"),
+);
+const joined = ["contract joins one", "contract joins two"];
+for (const words of joined)
+  if ((await bot.redirect(words, null, ada)) !== "taken") fail("a turn at a tool refused words");
+await waitFor("the turn with a tool to end", () =>
+  ends.some((end) => end.admissionId === third.admissionId),
+);
+const joinedRow = (await bot.history({ limit: 10 })).rows.findLast(
+  (row) => row.role === "user" && row.text?.includes(joined[0] ?? ""),
+);
+const saidIntoTurn = joined.map((words) => ({ author: ada.id, text: labelled(ada, words) }));
+if (correctionAuthor(joinedRow?.text ?? "", saidIntoTurn) !== ada.id)
+  fail(`words that joined at a tool are not their writer's: ${JSON.stringify(joinedRow)}`);
+console.log("joined at a tool: two messages in one row, read as their writer's");
 
 // What a message sent during a reply does is the profile's `display.busy_input_mode`.
 const busy = await profiles.readBusyInput(hub, profile);
