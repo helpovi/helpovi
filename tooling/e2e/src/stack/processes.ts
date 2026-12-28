@@ -1,4 +1,5 @@
 import { type ChildProcess, spawn } from "node:child_process";
+import { randomInt } from "node:crypto";
 import { closeSync, createWriteStream, mkdirSync, openSync } from "node:fs";
 import { createServer } from "node:net";
 import { resolve } from "node:path";
@@ -81,20 +82,25 @@ function signalGroup(pid: number, signal: NodeJS.Signals): void {
   }
 }
 
-/** A TCP port free on every local interface at the time of the call. */
-export function freePort(): Promise<number> {
-  return new Promise((resolvePort, reject) => {
+/** Whether nothing listens on the port at the address. */
+const free = (port: number, host: string): Promise<boolean> =>
+  new Promise((answer) => {
     const server = createServer();
-    server.once("error", reject);
-    server.listen(0, () => {
-      const address = server.address();
-      server.close(() =>
-        typeof address === "object" && address
-          ? resolvePort(address.port)
-          : reject(new Error("no port assigned")),
-      );
-    });
+    server.once("error", () => answer(false));
+    server.listen(port, host, () => server.close(() => answer(true)));
   });
+
+/**
+ * A TCP port free on every local interface at the time of the call. It lies below those the system
+ * hands out itself: another program could get one of those between this call and the use of the port,
+ * and answer on 127.0.0.1 in place of the server started on it.
+ */
+export async function freePort(): Promise<number> {
+  for (let tries = 0; tries < 50; tries += 1) {
+    const port = randomInt(20_000, 32_000);
+    if ((await free(port, "127.0.0.1")) && (await free(port, "::"))) return port;
+  }
+  throw new Error("no free port between 20000 and 32000");
 }
 
 /**
