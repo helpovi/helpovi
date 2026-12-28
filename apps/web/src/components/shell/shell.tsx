@@ -35,6 +35,7 @@ import {
 } from "react";
 
 import {
+  useBotLeads,
   useCompanyLive,
   useCompanyZone,
   useWaitingRequests,
@@ -121,7 +122,7 @@ export function Shell({ children }: { children: ReactNode }) {
   useAccountAppearance(appearance);
   useReaderZone(appearance, visible);
   useCompanyZone();
-  const layout = useRosterLayout(roster, appearance);
+  const layout = useRosterLayout(roster, appearance, useBotLeads());
   const {
     listFolded: folded,
     listWidth,
@@ -588,6 +589,7 @@ function useBotKeys(roster: RosterState, layout: RosterLayout, selectedId: strin
           looseAt: layout.looseAt,
           folded: layout.folded,
           pinned: layout.pinned,
+          leads: layout.leads,
           selectedId,
         }),
       ),

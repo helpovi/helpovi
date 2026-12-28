@@ -25,7 +25,16 @@ const FOOT = "min-h-11 flex-row items-center rounded-lg px-3 active:bg-fill-2";
  * the open one and the one active last, more on request, a step at a time under a field that finds
  * the others, and a new one at the end.
  */
-export function RowTopics({ row, topics }: { row: RosterRow; topics: Topic[] }) {
+export function RowTopics({
+  row,
+  topics,
+  runsOn = false,
+}: {
+  row: RosterRow;
+  topics: Topic[];
+  /** The rail goes on to the Bot's team below the last stop. */
+  runsOn?: boolean | undefined;
+}) {
   const { t } = useTranslation();
   const open = useOpenTopic();
   const start = useStartTopic(row.id);
@@ -44,6 +53,7 @@ export function RowTopics({ row, topics }: { row: RosterRow; topics: Topic[] }) 
   const foot = hidden > 0 || (more && topics.length > SHOWN);
   return (
     <View className="pb-1">
+      {runsOn ? <View className="absolute start-8.25 bottom-0 h-1 w-0.5 bg-line-strong" /> : null}
       {more && filter.offered ? (
         <View className="py-1 ps-14 pe-1">
           <View className="absolute inset-y-0 start-8.25 w-0.5 bg-line-strong" />
@@ -55,7 +65,7 @@ export function RowTopics({ row, topics }: { row: RosterRow; topics: Topic[] }) 
       ))}
       {talks || foot ? (
         <View className="min-h-11.5 flex-row items-center justify-between ps-14 pe-1">
-          <RailStop kind={talks ? "new" : "plain"} end />
+          <RailStop kind={talks ? "new" : "plain"} end={!runsOn} />
           {talks ? (
             <Pressable
               testID={`new-topic-${row.id}`}

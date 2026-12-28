@@ -2,17 +2,25 @@ import { PINS_MAX } from "@helpovi/api/schemas/appearance";
 import type { Section } from "@helpovi/api/schemas/roster";
 import { useCallback, useMemo } from "react";
 
-import { LOOSE_PLACE, movePlace, orderSections, PINNED_PLACE } from "../roster.ts";
+import { LOOSE_PLACE, movePlace, orderSections, PINNED_PLACE, teamFold } from "../roster.ts";
 import type { AppearanceState } from "../settings/index.ts";
 import type { RosterState } from "./use-roster.ts";
 
-/** The person's order and folds of the roster's sections, kept in their appearance. */
-export interface RosterLayout {
+/** Who leads whom among the Bots, as the organization chart says. */
+export interface BotLeads {
+  /** The Bot each Bot reports to, by id; a Bot that reports to a person or to nobody is absent. */
+  leads: ReadonlyMap<string, string>;
+  /** The chart was read, or could not be. */
+  leadsKnown: boolean;
+}
+
+/** The person's order and folds of the roster's sections, and the teams drawn in them. */
+export interface RosterLayout extends BotLeads {
   /** The sections in the person's order. */
   sections: Section[];
   /** How many of them come before the Bots on no section. */
   looseAt: number;
-  /** Folded sections, `LOOSE_PLACE` for the Bots on no section and `PINNED_PLACE` for the pinned. */
+  /** Folded sections, `LOOSE_PLACE`, `PINNED_PLACE`, and `teamFold` of its lead for a team. */
   folded: ReadonlySet<string>;
   setFolded: (id: string, folded: boolean) => void;
   /** Moves a section, or `LOOSE_PLACE`, to place `to` of the whole order. */
@@ -24,7 +32,11 @@ export interface RosterLayout {
 }
 
 /** The person's order and folds of the roster's sections, kept in their appearance. */
-export function useRosterLayout(roster: RosterState, appearance: AppearanceState): RosterLayout {
+export function useRosterLayout(
+  roster: RosterState,
+  appearance: AppearanceState,
+  { leads, leadsKnown }: BotLeads,
+): RosterLayout {
   const { sectionOrder, foldedSections, pinnedChats } = appearance.appearance;
   const { update } = appearance;
   const ordered = useMemo(
@@ -34,16 +46,17 @@ export function useRosterLayout(roster: RosterState, appearance: AppearanceState
   const folded = useMemo(() => new Set(foldedSections), [foldedSections]);
   const setFolded = useCallback(
     (id: string, fold: boolean) => {
-      // Folds of deleted sections go with the next change.
+      // Folds of deleted sections and Bots go with the next change.
       const known = new Set([
         PINNED_PLACE,
         LOOSE_PLACE,
         ...roster.sections.map((section) => section.id),
+        ...roster.rows.map((row) => teamFold(row.id)),
       ]);
       const rest = foldedSections.filter((each) => each !== id && known.has(each));
       update({ foldedSections: fold ? [...rest, id] : rest });
     },
-    [foldedSections, roster.sections, update],
+    [foldedSections, roster.sections, roster.rows, update],
   );
   const move = useCallback(
     (id: string, to: number) => update({ sectionOrder: movePlace(ordered, id, to) }),
@@ -66,7 +79,9 @@ export function useRosterLayout(roster: RosterState, appearance: AppearanceState
       move,
       pinned: pinnedChats,
       setPinned,
+      leads,
+      leadsKnown,
     }),
-    [ordered, folded, setFolded, move, pinnedChats, setPinned],
+    [ordered, folded, setFolded, move, pinnedChats, setPinned, leads, leadsKnown],
   );
 }

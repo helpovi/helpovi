@@ -18,10 +18,13 @@ import { RosterEmpty, RosterProblem, RosterSkeleton } from "./states";
  */
 const GROUPS_WAIT_MS = 1000;
 
-/** True while the Bots' rows are ready but held for the groups, up to `GROUPS_WAIT_MS`. */
-function useHeldForGroups(rowsReady: boolean, groupsKnown: boolean): boolean {
+/**
+ * True while the Bots' rows are ready but held for the groups and for who leads whom, which would
+ * both move the rows, up to `GROUPS_WAIT_MS`.
+ */
+function useHeldRows(rowsReady: boolean, placesKnown: boolean): boolean {
   const [gaveUp, setGaveUp] = useState(false);
-  const held = rowsReady && !groupsKnown && !gaveUp;
+  const held = rowsReady && !placesKnown && !gaveUp;
   useEffect(() => {
     if (!held) return;
     const timer = setTimeout(() => setGaveUp(true), GROUPS_WAIT_MS);
@@ -36,13 +39,13 @@ function useHeldForGroups(rowsReady: boolean, groupsKnown: boolean): boolean {
  */
 export function RosterBody({ density, faces = false }: { density: Density; faces?: boolean }) {
   const { t } = useTranslation();
-  const { roster, groups } = useShell();
+  const { roster, groups, layout } = useShell();
   const machines = useBotMachines();
   const problem =
     roster.status === "offline" || roster.status === "unreachable" ? roster.status : null;
-  const held = useHeldForGroups(
+  const held = useHeldRows(
     roster.status !== "loading" && roster.rows.length > 0,
-    groups.status !== "loading",
+    groups.status !== "loading" && layout.leadsKnown,
   );
 
   // Folded to faces, the list has no room for bones or notices; opening it shows them.

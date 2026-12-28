@@ -23,6 +23,7 @@ export const roster: Catalog["roster"] = {
   unreadFailed: "Okunmadı olarak işaretlenemedi. Tekrar dene.",
   markedUnread: "okunmadı olarak işaretli",
   more: "{{name}} için seçenekler",
+  teamLead: "Ekip lideri: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Düşünüyor…",

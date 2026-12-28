@@ -246,6 +246,71 @@ test("the phone home lists the Bots, the main Bot first and then the newest conv
   await expect(page).toHaveURL(new RegExp(`/bots/${fixtures.ada}$`));
 });
 
+test("a team stands under its lead two levels deep, folds for the person, and keeps to a narrow list", async ({
+  page,
+  owner,
+  stack,
+}, info) => {
+  const { cookies } = await owner.session();
+  const chart = (await rpc(stack, "organization/chart", undefined, cookies)) as {
+    members: { key: string; reportsTo: string | null }[];
+  };
+  const before = [fixtures.ada, fixtures.bora].map((bot) => ({
+    key: `bot:${bot}`,
+    reportsTo: chart.members.find((each) => each.key === `bot:${bot}`)?.reportsTo ?? null,
+  }));
+  const reports = (bot: string, lead: string) =>
+    rpc(stack, "organization/set", { key: `bot:${bot}`, reportsTo: `bot:${lead}` }, cookies);
+  const team = (lead: string) =>
+    page.locator(`[data-roster-team="${lead}"]`).filter({ visible: true });
+  const faceStart = async (bot: string) => (await facePeek(page, bot).boundingBox())?.x ?? 0;
+  await reports(fixtures.bora, fixtures.main);
+  await reports(fixtures.ada, fixtures.bora);
+  try {
+    for (const size of [PHONE, { width: 1280, height: 800 }]) {
+      await page.setViewportSize(size);
+      await openHome(page);
+      await expect(team(fixtures.main)).toHaveAttribute("aria-expanded", "true");
+      const starts = [
+        await faceStart(fixtures.main),
+        await faceStart(fixtures.bora),
+        await faceStart(fixtures.ada),
+      ];
+      expect(starts).toEqual([...starts].sort((a, b) => a - b));
+      expect(new Set(starts).size, "each level stands further in").toBe(3);
+      for (const colorScheme of ["light", "dark"] as const) {
+        await page.emulateMedia({ colorScheme });
+        const found = await scanAccessibility(page);
+        expect(found, describeViolations(found)).toEqual([]);
+        await page.screenshot({ path: info.outputPath(`team-${size.width}-${colorScheme}.png`) });
+      }
+
+      await team(fixtures.main).press("Enter");
+      await expect(team(fixtures.main)).toHaveAttribute("aria-expanded", "false");
+      await expect(botLink(page, fixtures.bora)).toHaveCount(0);
+      await expect(botLink(page, fixtures.ada)).toHaveCount(0);
+      await page.screenshot({ path: info.outputPath(`team-${size.width}-folded.png`) });
+      await team(fixtures.main).press("Enter");
+      await expect(botLink(page, fixtures.ada)).toBeVisible();
+    }
+
+    // At its narrowest the list still has room for the name of a Bot two levels down.
+    await rpc(stack, "settings/setAppearance", { listWidth: 240 }, cookies);
+    await openHome(page);
+    const name = botLink(page, fixtures.ada).getByText("ada", { exact: true });
+    expect(await name.evaluate((each) => each.scrollWidth <= each.clientWidth)).toBe(true);
+    await page.screenshot({ path: info.outputPath("team-narrow.png") });
+
+    // A change of the chart reaches the open list by itself.
+    await reports(fixtures.ada, fixtures.main);
+    await expect(team(fixtures.bora)).toHaveCount(0);
+    await page.screenshot({ path: info.outputPath("team-siblings.png") });
+  } finally {
+    await rpc(stack, "settings/setAppearance", { listWidth: null }, cookies);
+    for (const line of before) await rpc(stack, "organization/set", line, cookies);
+  }
+});
+
 test("the home shows bones while the roster is on its way", async ({ capture }) => {
   await capture("home-loading", async (page) => {
     // The live stream is held unanswered, as on a slow connection.

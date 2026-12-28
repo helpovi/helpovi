@@ -1,4 +1,10 @@
-import { type AskNeed, keptBy, type RosterFace, type RosterRow } from "@helpovi/core";
+import {
+  type AskNeed,
+  keptBy,
+  type RosterFace,
+  type RosterNest,
+  type RosterRow,
+} from "@helpovi/core";
 import { useTranslation } from "@helpovi/i18n";
 import { Icon } from "@helpovi/ui-native/components/icon";
 import { Text } from "@helpovi/ui-native/components/text";
@@ -10,6 +16,7 @@ import { go } from "@/lib/go";
 
 import { FacePeek } from "./face-peek";
 import { MachineLabel, useRosterMachine } from "./machines";
+import { NestElbow, rowPlace } from "./nest";
 import { useRosterWords } from "./words";
 
 export { useRosterWords };
@@ -96,6 +103,7 @@ export function RowFrame({
   line,
   lead,
   topics = null,
+  nest,
   last = false,
   muted = false,
   loud = false,
@@ -121,6 +129,8 @@ export function RowFrame({
   lead?: ReactNode;
   /** The button at the end of the second line, for a Bot with topics. */
   topics?: RowTopicsChip | null;
+  /** Its place in a team drawn here, which sets how far in its art stands. */
+  nest?: RosterNest | undefined;
   /** The last row of its group: no hairline under it. */
   last?: boolean;
   muted?: boolean;
@@ -139,12 +149,18 @@ export function RowFrame({
   topicsID?: string;
 }) {
   const { t } = useTranslation();
+  const place = rowPlace(nest?.level);
+  const nested = (nest?.level ?? 0) > 0;
   return (
     <View>
-      {topics?.open ? (
-        // The rail of the topics below starts under the face.
-        <View className="absolute start-8.25 top-1/2 bottom-0 mt-6.25 w-0.5 bg-line-strong" />
+      {topics?.open || nest?.heads ? (
+        // The rail of the topics or the team below starts under the face.
+        <View
+          className="absolute top-1/2 bottom-0 w-0.5 bg-line-strong"
+          style={{ start: place.rail - 1, marginTop: place.face / 2 + 3 }}
+        />
       ) : null}
+      {nest && nested ? <NestElbow nest={nest} /> : null}
       <Pressable
         testID={testID}
         accessibilityRole="button"
@@ -159,8 +175,9 @@ export function RowFrame({
         onPress={onPress}
         onLongPress={onLongPress}
         className={`min-h-16 flex-row items-center gap-3 rounded-2xl px-3 active:bg-fill-2 ${selected ? "bg-fill-1" : ""}`}
+        style={nested ? { paddingStart: place.inset, gap: 10 } : undefined}
       >
-        {face ? <View className="size-11" /> : art}
+        {face ? <View style={{ width: place.face, height: place.face }} /> : art}
         <View
           className={`flex-1 justify-center gap-0.75 self-stretch border-b py-2 ${last ? "border-transparent" : "border-line"}`}
         >
@@ -196,7 +213,11 @@ export function RowFrame({
         </View>
       </Pressable>
       {face ? (
-        <View pointerEvents="box-none" className="absolute inset-y-0 start-3 justify-center">
+        <View
+          pointerEvents="box-none"
+          className="absolute inset-y-0 justify-center"
+          style={{ start: place.inset }}
+        >
           {face}
         </View>
       ) : null}
@@ -229,6 +250,7 @@ export function RowFrame({
  */
 export function BotRow({
   row,
+  nest,
   now,
   selected,
   topics,
@@ -236,6 +258,8 @@ export function BotRow({
   onMenu,
 }: {
   row: RosterRow;
+  /** Its place in a team drawn here. */
+  nest?: RosterNest | undefined;
   now: number;
   selected: boolean;
   /** Null while the Bot has no topics. */
@@ -257,7 +281,14 @@ export function BotRow({
   return (
     <RowFrame
       testID={`bot-${row.id}`}
-      face={<FacePeek row={row} size={44} badge={<PresenceDot face={row.face} />} />}
+      nest={nest}
+      face={
+        <FacePeek
+          row={row}
+          size={rowPlace(nest?.level).face}
+          badge={<PresenceDot face={row.face} />}
+        />
+      }
       name={row.bot.name}
       label={machine ? <MachineLabel machine={machine} /> : null}
       time={time}
@@ -276,6 +307,7 @@ export function BotRow({
         line,
         time,
         row.unread ? t("roster.unread") : null,
+        nest?.lead ? t("roster.teamLead", { name: nest.lead }) : null,
       ]
         .filter(Boolean)
         .join(", ")}

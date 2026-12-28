@@ -154,7 +154,7 @@ export function TodayWork() {
   );
 }
 
-/** How long the rows wait for the first list of groups, which would push them down later. */
+/** How long the rows wait for the first list of groups and for who leads whom, which move them. */
 const GROUPS_WAIT_MS = 1000;
 
 /**
@@ -163,7 +163,7 @@ const GROUPS_WAIT_MS = 1000;
  */
 export function RosterBody() {
   const { t } = useTranslation();
-  const { roster, groups } = useShell();
+  const { roster, groups, layout } = useShell();
   const [waited, setWaited] = useState(false);
   useEffect(() => {
     const timer = setTimeout(() => setWaited(true), GROUPS_WAIT_MS);
@@ -173,7 +173,7 @@ export function RosterBody() {
     roster.status === "offline" || roster.status === "unreachable" ? roster.status : null;
   if (
     roster.status === "loading" ||
-    (roster.rows.length > 0 && groups.status === "loading" && !waited)
+    (roster.rows.length > 0 && (groups.status === "loading" || !layout.leadsKnown) && !waited)
   )
     return <ListSkeleton rows={4} />;
   if (roster.rows.length === 0) {

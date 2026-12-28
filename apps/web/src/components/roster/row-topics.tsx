@@ -46,11 +46,14 @@ export function RowTopics({
   botId,
   botName,
   topics,
+  runsOn = false,
 }: {
   id: string;
   botId: string;
   botName: string;
   topics: Topic[];
+  /** The rail goes on to the Bot's team below the last stop. */
+  runsOn?: boolean | undefined;
 }) {
   const { t } = useTranslation();
   const open = useOpenTopic();
@@ -115,7 +118,7 @@ export function RowTopics({
         ))}
       </TopicDrag>
       <li className={talks || hidden > 0 || more ? ROW : "hidden"}>
-        <RailStop kind={talks ? "new" : "plain"} end />
+        <RailStop kind={talks ? "new" : "plain"} end={!runsOn} />
         <span className={cn(PILL, "flex justify-between")}>
           {talks ? (
             <button

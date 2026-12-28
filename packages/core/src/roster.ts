@@ -8,7 +8,7 @@ import type {
   RosterWork,
   Section,
 } from "@helpovi/api/schemas/roster";
-import { LOOSE_PLACE, PINNED_PLACE } from "@helpovi/api/schemas/section-id";
+import { LOOSE_PLACE, PINNED_PLACE, teamFold } from "@helpovi/api/schemas/section-id";
 import type { Group } from "@helpovi/api/schemas/groups";
 import { MARKED_UNREAD, type SeenMarks } from "@helpovi/api/schemas/seen";
 
@@ -309,13 +309,59 @@ export function groupRosterRow(group: Group, unread: boolean, named = false): Gr
   };
 }
 
-/** One line inside a roster block: a Bot, a group chat, or the hint inside an empty section. */
+/** How many levels of a team the roster draws under its lead; Bots further down join the last. */
+const NEST_LEVELS = 2;
+
+/** Where a line stands in a team of the organization chart. */
+export interface RosterNest {
+  /** How many leads it is drawn under: 0 for a team's first lead, at most `NEST_LEVELS`. */
+  level: number;
+  /** For each level above it, outermost first, whether that lead's rail runs on below this line. */
+  rails: boolean[];
+  /** The name of the Bot it reports to; null for a first lead. */
+  lead: string | null;
+  /** Its own team follows, so a rail starts at its face. */
+  heads: boolean;
+}
+
+/**
+ * One line inside a roster block: a Bot, a group chat, the line that folds the team of the Bot
+ * `row`, or the hint inside an empty section. `nest` is absent for a Bot in no team shown here.
+ */
 export type RosterLine =
-  | { kind: "row"; row: RosterRow; sectionId: string | null }
+  | { kind: "row"; row: RosterRow; sectionId: string | null; nest?: RosterNest }
   | { kind: "group"; row: GroupRosterRow }
+  | {
+      kind: "team";
+      row: RosterRow;
+      /** Every Bot under the lead here, at any depth. */
+      members: RosterRow[];
+      folded: boolean;
+      unread: number;
+      nest: RosterNest;
+    }
   | { kind: "empty"; sectionId: string };
 
-export { LOOSE_PLACE, PINNED_PLACE } from "@helpovi/api/schemas/section-id";
+export { LOOSE_PLACE, PINNED_PLACE, teamFold } from "@helpovi/api/schemas/section-id";
+
+/** The space before a row's face, from a lead's rail to the face beside it, and after a face. */
+const NEST_SPACE = { edge: 12, elbow: 8, words: 12, nestedWords: 10 } as const;
+
+/**
+ * Where a row at `level` draws its face, in px from the row's start: the face's side and its
+ * start, the rail under its centre, and where its words begin. `art` has the side for each level.
+ */
+export function nestPlace(
+  art: readonly [number, number, number],
+  level: number,
+): { face: number; inset: number; rail: number; words: number } {
+  const at = Math.min(level, NEST_LEVELS);
+  let inset: number = NEST_SPACE.edge;
+  for (const above of art.slice(0, at)) inset += above / 2 + NEST_SPACE.elbow;
+  const face = art[at] ?? art[0];
+  const gap = at > 0 ? NEST_SPACE.nestedWords : NEST_SPACE.words;
+  return { face, inset, rail: inset + face / 2, words: inset + face + gap };
+}
 
 /**
  * A block of the roster: the pinned chats, a section, or the Bots on no section with the group
@@ -345,8 +391,13 @@ export interface RosterBlocksInput {
   sections: Section[];
   /** How many sections come before the Bots on no section. */
   looseAt: number;
-  /** Folded sections, `LOOSE_PLACE` for the Bots on no section and `PINNED_PLACE` for the pinned. */
+  /**
+   * Folded sections, `LOOSE_PLACE` for the Bots on no section, `PINNED_PLACE` for the pinned and
+   * `teamFold` of its lead for a team.
+   */
   folded: ReadonlySet<string>;
+  /** The Bot each Bot reports to, by id; without it no team is drawn. */
+  leads?: ReadonlyMap<string, string>;
   /** The Bots and groups the person pinned, in their order; an id no longer here is skipped. */
   pinned?: readonly string[];
   /** The open Bot and group: a folded block still shows them, so the person never loses their place. */
@@ -358,7 +409,9 @@ export interface RosterBlocksInput {
  * The roster in blocks, in the person's order. The Bots on no section take the group chats among
  * them, newest activity first: each group goes above the first such Bot whose chat moved before
  * it. With nothing in it, that block is left out but keeps its place in the order. A pinned chat
- * shows in the first block alone, not in its section too.
+ * shows in the first block alone, not in its section too. A Bot stands under its lead when both are
+ * in one block, except among the pinned chats, whose order is the person's own; a team takes the
+ * place of its newest activity.
  */
 export function rosterBlocks(all: RosterBlocksInput): RosterBlock[] {
   const top = pinnedBlock(all);
@@ -378,9 +431,11 @@ export function rosterBlocks(all: RosterBlocksInput): RosterBlock[] {
   const blocks: RosterBlock[] = input.sections.map((section, index) => {
     const members = input.rows.filter((row) => placeOf(row) === section.id);
     const folded = input.folded.has(section.id);
-    const lines: RosterLine[] = members
-      .filter((row) => !folded || row.id === input.selectedId)
-      .map((row) => ({ kind: "row", row, sectionId: section.id }));
+    const lines: RosterLine[] = folded
+      ? members
+          .filter((row) => row.id === input.selectedId)
+          .map((row) => ({ kind: "row", row, sectionId: section.id }))
+      : teamTrees(members, input.leads).flatMap((tree) => treeLines(tree, section.id, input));
     // A section whose Bots are all pinned is not an empty one.
     const empty = !all.rows.some((row) => placeOf(row) === section.id);
     if (empty && !folded) lines.push({ kind: "empty", sectionId: section.id });
@@ -401,12 +456,13 @@ export function rosterBlocks(all: RosterBlocksInput): RosterBlock[] {
   if (members.length === 0 && input.groups.length === 0) return blocks;
   const header = looseAt > 0 || top !== null;
   const folded = header && input.folded.has(LOOSE_PLACE);
-  const lines = looseLines(members, input.groups).filter(
-    (line) =>
-      !folded ||
-      (line.kind === "row" && line.row.id === input.selectedId) ||
-      (line.kind === "group" && line.row.id === input.selectedGroup),
-  );
+  const lines = folded
+    ? looseLines(members, { ...input, leads: undefined }).filter(
+        (line) =>
+          (line.kind === "row" && line.row.id === input.selectedId) ||
+          (line.kind === "group" && line.row.id === input.selectedGroup),
+      )
+    : looseLines(members, input);
   blocks.splice(looseAt + (top ? 1 : 0), 0, {
     id: LOOSE_PLACE,
     section: null,
@@ -449,17 +505,113 @@ function pinnedBlock(input: RosterBlocksInput): RosterBlock | null {
   };
 }
 
-function looseLines(rows: RosterRow[], groups: GroupRosterRow[]): RosterLine[] {
-  const queue = [...groups].sort((a, b) => b.at - a.at);
+/** A Bot with the Bots that report to it in the same block. */
+interface TeamTree {
+  row: RosterRow;
+  lead: string | null;
+  reports: TeamTree[];
+  /** The first place anyone in it has among the rows, which is the team's own place. */
+  place: number;
+  /** When anyone in it last moved (ms). */
+  at: number;
+}
+
+function teamTrees(rows: RosterRow[], leads: ReadonlyMap<string, string> = new Map()): TeamTree[] {
+  const trees = new Map<string, TeamTree>(
+    rows.map((row, place) => [row.id, { row, lead: null, reports: [], place, at: row.at ?? 0 }]),
+  );
+  // The server refuses a loop; were one stored, its Bots would hang from no first lead and vanish.
+  const loops = (id: string) => {
+    const met = new Set<string>();
+    for (let above = leads.get(id); above && !met.has(above); above = leads.get(above)) {
+      if (above === id) return true;
+      met.add(above);
+    }
+    return false;
+  };
+  const tops: TeamTree[] = [];
+  for (const tree of trees.values()) {
+    const lead = trees.get(leads.get(tree.row.id) ?? "");
+    if (lead && !loops(tree.row.id)) {
+      tree.lead = lead.row.bot.name;
+      lead.reports.push(tree);
+    } else tops.push(tree);
+  }
+  const settle = (level: TeamTree[]): TeamTree[] => {
+    for (const tree of level) {
+      settle(tree.reports);
+      tree.place = Math.min(tree.place, ...tree.reports.map((each) => each.place));
+      tree.at = Math.max(tree.at, ...tree.reports.map((each) => each.at));
+    }
+    return level.sort((a, b) => a.place - b.place);
+  };
+  return settle(tops);
+}
+
+const under = (tree: TeamTree): TeamTree[] =>
+  tree.reports.flatMap((each) => [each, ...under(each)]);
+
+/** A Bot and its team, top to bottom; a folded team keeps only the open Bot under its line. */
+function treeLines(
+  top: TeamTree,
+  sectionId: string | null,
+  { folded, selectedId }: Pick<RosterBlocksInput, "folded" | "selectedId">,
+): RosterLine[] {
+  if (top.reports.length === 0) return [{ kind: "row", row: top.row, sectionId }];
+  const lines: Extract<RosterLine, { nest?: RosterNest }>[] = [];
+  const nests: RosterNest[] = [];
+  const nest = (level: number, lead: string | null, heads: boolean): RosterNest => {
+    const made: RosterNest = { level, rails: [], lead, heads };
+    nests.push(made);
+    return made;
+  };
+  const add = (tree: TeamTree, level: number, heads: boolean) =>
+    lines.push({ kind: "row", row: tree.row, sectionId, nest: nest(level, tree.lead, heads) });
+  const walk = (tree: TeamTree, level: number) => {
+    const heads = tree.reports.length > 0 && level < NEST_LEVELS;
+    add(tree, level, heads);
+    if (!heads) {
+      for (const each of tree.reports) walk(each, level);
+      return;
+    }
+    const team = under(tree);
+    const shut = folded.has(teamFold(tree.row.id));
+    lines.push({
+      kind: "team",
+      row: tree.row,
+      members: team.map((each) => each.row),
+      folded: shut,
+      unread: team.filter((each) => each.row.unread).length,
+      nest: nest(level + 1, tree.row.bot.name, false),
+    });
+    if (!shut) for (const each of tree.reports) walk(each, level + 1);
+    else for (const each of team) if (each.row.id === selectedId) add(each, level + 1, false);
+  };
+  walk(top, 0);
+  // A lead's rail runs on while another line of its own team comes before the team ends.
+  nests.forEach((each, at) => {
+    each.rails = Array.from({ length: each.level }, (_, rail) => {
+      const next = nests.slice(at + 1).find((later) => later.level <= rail + 1);
+      return next?.level === rail + 1;
+    });
+  });
+  return lines;
+}
+
+function looseLines(
+  rows: RosterRow[],
+  input: Pick<RosterBlocksInput, "groups" | "leads" | "folded" | "selectedId">,
+): RosterLine[] {
+  const queue = [...input.groups].sort((a, b) => b.at - a.at);
   let next = 0;
   const out: RosterLine[] = [];
-  for (const row of rows) {
+  for (const tree of teamTrees(rows, input.leads)) {
     for (; next < queue.length; next += 1) {
       const group = queue[next];
-      if (!group || group.at <= (row.at ?? 0)) break;
+      if (!group || group.at <= tree.at) break;
       out.push({ kind: "group", row: group });
     }
-    out.push({ kind: "row", row, sectionId: null });
+    out.push(...treeLines(tree, null, input));
   }
   for (const group of queue.slice(next)) out.push({ kind: "group", row: group });
   return out;
@@ -541,11 +693,11 @@ export function filterCounts(
 }
 
 /**
- * The Bots and group chats a filter keeps, in the roster's order and flat: sections and their folds
- * step aside, so a folded section hides nothing the filter keeps.
+ * The Bots and group chats a filter keeps, in the roster's order and flat: sections, teams and their
+ * folds step aside, so a folded section hides nothing the filter keeps.
  */
 export function filteredLines(input: RosterBlocksInput, filter: RosterFilter): RosterLine[] {
-  return rosterBlocks({ ...input, folded: new Set() })
+  return rosterBlocks({ ...input, folded: new Set(), leads: undefined })
     .flatMap((block) => block.lines)
     .filter((line) => line.kind !== "empty" && keptBy(filter, line.row.face));
 }

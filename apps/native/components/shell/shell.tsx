@@ -11,6 +11,7 @@ import {
 import {
   type GiveStart,
   type Naming,
+  useBotLeads,
   useCompanyLive,
   useCompanyZone,
   useWaitingRequests,
@@ -83,7 +84,7 @@ export function Shell({ children }: { children: ReactNode }) {
   useCompanyZone();
   useCompanyLive();
   useWorkProgress();
-  const layout = useRosterLayout(roster, appearance);
+  const layout = useRosterLayout(roster, appearance, useBotLeads());
   const [naming, setNaming] = useState<Naming | null>(null);
   const [listFilter, setListFilter] = useState<RosterFilter>("all");
   const [menu, setMenu] = useState(false);

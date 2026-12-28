@@ -73,7 +73,7 @@ export const appearanceSchema = z.object({
    * section missing here follows the others in the order it was made.
    */
   sectionOrder: z.array(placeIdSchema).max(500),
-  /** The sections, `LOOSE_PLACE` and `PINNED_PLACE`, the person folded. */
+  /** The sections, `LOOSE_PLACE`, `PINNED_PLACE` and the teams (`teamFold`) the person folded. */
   foldedSections: z.array(foldIdSchema).max(500),
   /** The ids of the Bots and group chats pinned over the list, in the order they were pinned. */
   pinnedChats: z.array(z.string().min(1).max(200)).max(PINS_MAX),

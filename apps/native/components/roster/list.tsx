@@ -5,6 +5,7 @@ import {
   rosterBlocks,
   type RosterBlock,
   type RosterLine,
+  type RosterNest,
   type RosterRow,
 } from "@helpovi/core";
 import { useRowTopicList, useSectionChanges } from "@helpovi/core/queries";
@@ -45,6 +46,7 @@ import { go } from "@/lib/go";
 
 import { GroupRow } from "./group-row";
 import { RosterMachines, useBotMachines, useRosterMachine } from "./machines";
+import { NestRails, rowPlace, TeamLine } from "./nest";
 import { BotRow } from "./row";
 import { RowTopics } from "./row-topics";
 
@@ -71,6 +73,7 @@ export function RosterList() {
       looseAt: layout.looseAt,
       folded: layout.folded,
       pinned: layout.pinned,
+      leads: layout.leads,
       selectedId,
       selectedGroup,
     }),
@@ -133,7 +136,8 @@ const isRow = (line: RosterLine | undefined) => line?.kind === "row" || line?.ki
 function Line({ line, last }: { line: RosterLine; last: boolean }) {
   const { t } = useTranslation();
   const { roster, selectedGroup } = useShell();
-  if (line.kind === "row") return <BotLine row={line.row} last={last} />;
+  if (line.kind === "row") return <BotLine row={line.row} nest={line.nest} last={last} />;
+  if (line.kind === "team") return <TeamLine line={line} />;
   if (line.kind === "group")
     return (
       <GroupRow
@@ -150,7 +154,16 @@ function Line({ line, last }: { line: RosterLine; last: boolean }) {
   );
 }
 
-function BotLine({ row, last }: { row: RosterRow; last: boolean }) {
+function BotLine({
+  row,
+  nest,
+  last,
+}: {
+  row: RosterRow;
+  /** Its place in a team drawn here. */
+  nest: RosterNest | undefined;
+  last: boolean;
+}) {
   const { roster, wide, selectedId } = useShell();
   const [menu, setMenu] = useState(false);
   const here = wide && row.id === selectedId;
@@ -159,8 +172,10 @@ function BotLine({ row, last }: { row: RosterRow; last: boolean }) {
   const topics = useRosterMachine(row.id)?.status ? { ...all, list: [], open: false } : all;
   return (
     <View className={topics.open ? "rounded-2xl bg-fill-1" : ""}>
+      {nest ? <NestRails nest={nest} /> : null}
       <BotRow
         row={row}
+        nest={nest}
         now={roster.now}
         selected={here}
         last={last || topics.open}
@@ -176,7 +191,12 @@ function BotLine({ row, last }: { row: RosterRow; last: boolean }) {
             : null
         }
       />
-      {topics.open ? <RowTopics row={row} topics={topics.list} /> : null}
+      {topics.open ? (
+        // The topics' own rail stands under a first lead's face; a nested Bot's moves with its face.
+        <View style={{ marginStart: rowPlace(nest?.level).rail - rowPlace().rail }}>
+          <RowTopics row={row} topics={topics.list} runsOn={nest?.heads} />
+        </View>
+      ) : null}
       <BotMenu row={row} open={menu} onClose={() => setMenu(false)} />
     </View>
   );

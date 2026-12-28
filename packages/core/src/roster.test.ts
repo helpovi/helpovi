@@ -26,6 +26,7 @@ import {
   runningReview,
   subtitleOf,
   suggestionFor,
+  teamFold,
   waitingCards,
   welcomeBots,
   type RestedAt,
@@ -409,6 +410,82 @@ test("pinned chats come first in the order they were pinned, and only there", ()
   // Folded, the block keeps the chat on screen; pins of nobody here leave no block.
   assert.deepEqual(seen(blocks(["cem", "bora"], [PINNED_PLACE]))[0], [PINNED_PLACE, ["bora"]]);
   assert.equal(seen(blocks(["gone"]))[0]?.[0], LOOSE_PLACE);
+});
+
+test("a team stands under its lead two levels deep, in its newest activity's place, with rails to its last Bot", () => {
+  const ordered = rows([
+    bot("solo", { last: { text: "s", at: 8 * MIN } }),
+    bot("lead", { last: { text: "l", at: MIN } }),
+    bot("ada", { last: { text: "a", at: 2 * MIN } }),
+    bot("bora", { last: { text: "b", at: 3 * MIN } }),
+    bot("cem", { last: { text: "c", at: 9 * MIN } }),
+    bot("away", { last: { text: "w", at: 4 * MIN }, sectionId: "s1" }),
+  ]).rows;
+  const input = {
+    rows: ordered,
+    groups: [],
+    sections: [{ id: "s1", name: "Clients" }],
+    looseAt: 0,
+    folded: new Set<string>(),
+    selectedId: "cem",
+    leads: new Map([
+      ["ada", "lead"],
+      ["bora", "ada"],
+      ["cem", "bora"],
+      ["away", "lead"],
+    ]),
+  };
+  const seen = (folded: string[] = [], leads = input.leads) =>
+    rosterBlocks({ ...input, folded: new Set(folded), leads }).map((block) =>
+      block.lines.map((line) =>
+        line.kind === "row" || line.kind === "team"
+          ? [
+              line.kind === "team" ? `${line.row.id}+${line.members.length}` : line.row.id,
+              line.nest?.level ?? 0,
+              (line.nest?.rails ?? []).map(Number).join(""),
+            ]
+          : [line.kind],
+      ),
+    );
+  assert.deepEqual(seen(), [
+    [
+      ["lead", 0, ""],
+      ["lead+3", 1, "1"],
+      ["ada", 1, "0"],
+      ["ada+2", 2, "01"],
+      ["bora", 2, "01"],
+      // The third level joins the second; its lead is still named to a screen reader.
+      ["cem", 2, "00"],
+      ["solo", 0, ""],
+    ],
+    // Its lead is in another block, so the person's own section wins.
+    [["away", 0, ""]],
+  ]);
+  assert.deepEqual(
+    seen([teamFold("lead")])[0],
+    [
+      ["lead", 0, ""],
+      ["lead+3", 1, "1"],
+      ["cem", 1, "0"],
+      ["solo", 0, ""],
+    ],
+    "a folded team keeps the open Bot",
+  );
+  const loop = new Map([
+    ["lead", "ada"],
+    ["ada", "lead"],
+  ]);
+  assert.equal(seen([], loop)[0]?.length, 5, "a stored loop hides nobody");
+  assert.deepEqual(
+    filteredLines(
+      { ...input, rows: ordered.map((row) => ({ ...row, face: "waiting" })) },
+      "waiting",
+    )
+      .map((line) => ("nest" in line ? "nested" : line.kind))
+      .filter((kind) => kind !== "row"),
+    [],
+    "a filter lists its Bots flat",
+  );
 });
 
 test("a person's order puts sections and the Bots on no section where they moved them", () => {

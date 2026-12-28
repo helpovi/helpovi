@@ -61,6 +61,7 @@ export * from "./client.ts";
 export * from "./clock.ts";
 export * from "./company.ts";
 export * from "./company-hub.ts";
+export * from "./bot-leads.ts";
 export * from "./company-live.ts";
 export * from "./company-rules.ts";
 export * from "./computer.ts";

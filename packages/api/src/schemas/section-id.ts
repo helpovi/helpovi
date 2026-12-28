@@ -15,5 +15,9 @@ export const LOOSE_PLACE = ":loose";
 export const PINNED_PLACE = ":pinned";
 /** A place in a person's order of the roster: a section, or the Bots on no section. */
 export const placeIdSchema = z.union([sectionIdSchema, z.literal(LOOSE_PLACE)]);
-/** What a person folds: a place of the order, or the pinned chats over them. */
-export const foldIdSchema = z.union([placeIdSchema, z.literal(PINNED_PLACE)]);
+const TEAM_FOLD = ":team:";
+/** The fold of the team a Bot leads, by the lead's id. */
+export const teamFold = (botId: string): string => `${TEAM_FOLD}${botId}`;
+const teamFoldSchema = z.string().max(200).startsWith(TEAM_FOLD);
+/** What a person folds: a place of the order, the pinned chats over them, or a Bot's team. */
+export const foldIdSchema = z.union([placeIdSchema, z.literal(PINNED_PLACE), teamFoldSchema]);

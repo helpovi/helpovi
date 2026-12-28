@@ -6,6 +6,7 @@ import {
   type RosterBlock,
   type RosterFilter,
   type RosterLine,
+  type RosterNest,
   type RosterRow,
 } from "@helpovi/core";
 import { useTranslation } from "@helpovi/i18n";
@@ -32,7 +33,8 @@ import { useOpenTopic } from "@/components/topics/use-topics";
 import { RosterDrag, useBlockSort, useBotDrag } from "./drag";
 import { GroupRowView } from "./group-row";
 import { RosterMachines } from "./machines";
-import { ROW_ART, RosterRowView, UnreadMark, type Density } from "./row";
+import { NestRails, RAIL, rowPlace, TeamLine } from "./nest";
+import { RosterRowView, UnreadMark, type Density } from "./row";
 import { RowTopics } from "./row-topics";
 import { EmptySection, SectionHead, SectionNameField } from "./section";
 import { useRowTopics } from "./use-row-topics";
@@ -56,6 +58,7 @@ export function RosterList({ density, faces = false }: { density: Density; faces
       looseAt: layout.looseAt,
       folded: layout.folded,
       pinned: layout.pinned,
+      leads: layout.leads,
       selectedId,
       selectedGroup,
     }),
@@ -185,7 +188,7 @@ function Block({
   );
 }
 
-/** Bot and group rows, and the hint inside an empty section. */
+/** Bot and group rows, the line under a Bot that folds its team, and the hint inside an empty section. */
 function Lines({
   lines,
   sectionId,
@@ -208,12 +211,15 @@ function Lines({
         <BotLine
           key={line.row.id}
           row={line.row}
+          nest={line.nest}
           sectionId={sectionId}
           density={density}
           last={last}
           movable={movable}
         />
       );
+    if (line.kind === "team")
+      return <TeamLine key={`team:${line.row.id}`} line={line} density={density} />;
     if (line.kind === "group")
       return (
         <li key={`group:${line.row.id}`}>
@@ -236,12 +242,15 @@ function Lines({
 
 function BotLine({
   row,
+  nest,
   sectionId,
   density,
   last,
   movable,
 }: {
   row: RosterRow;
+  /** Its place in a team drawn here. */
+  nest: RosterNest | undefined;
   sectionId: string | null;
   density: Density;
   last: boolean;
@@ -254,6 +263,7 @@ function BotLine({
   const openTopic = useOpenTopic();
   const here = density === "compact" && row.id === selectedId;
   const topics = useRowTopics(row, here);
+  const place = rowPlace(density, nest?.level);
   const listsOpenTopic = topics.open && topics.list.some((topic) => topic.id === openTopic);
   return (
     <li
@@ -263,19 +273,23 @@ function BotLine({
       // The rail runs down from the face's centre, and the topics start where the Bot's words do.
       style={
         {
-          "--rail": `calc(0.75rem + ${ROW_ART[density] / 2}px)`,
-          "--words": `calc(1.5rem + ${ROW_ART[density]}px)`,
+          "--inset": `${place.inset}px`,
+          "--rail": `${place.rail}px`,
+          "--words": `${place.words}px`,
         } as CSSProperties
       }
       className={cn(
+        "relative",
         // The open chat's Bot has its ground from the list's gliding highlight.
         topics.open && !here && "rounded-2xl bg-fill-1",
         drag.isDragging && "rounded-2xl bg-elevated shadow-float",
       )}
     >
+      {nest ? <NestRails nest={nest} density={density} /> : null}
       <RosterRowView
         ref={topics.ref}
         row={row}
+        nest={nest}
         density={density}
         selected={here && !listsOpenTopic}
         last={last || topics.open}
@@ -293,7 +307,22 @@ function BotLine({
         }
       />
       {topics.open ? (
-        <RowTopics id={listId} botId={row.id} botName={row.bot.name} topics={topics.list} />
+        <>
+          <RowTopics
+            id={listId}
+            botId={row.id}
+            botName={row.bot.name}
+            topics={topics.list}
+            runsOn={nest?.heads}
+          />
+          {nest?.heads ? (
+            <span
+              aria-hidden
+              className={cn(RAIL, "bottom-0 h-1")}
+              style={{ insetInlineStart: place.rail - 1 }}
+            />
+          ) : null}
+        </>
       ) : null}
     </li>
   );
@@ -343,7 +372,8 @@ function FacesList({
               <BotFace
                 botId={item.row.id}
                 hue={hueForBot(item.row.bot)}
-                size={40}
+                // A team's Bots stand smaller under their lead, as in the open list.
+                size={rowPlace("compact", item.nest?.level).face}
                 state={item.row.face}
               />
               {item.row.unread ? <UnreadMark className="end-0.5 bottom-0.5 ring-bg" /> : null}

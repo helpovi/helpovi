@@ -21,6 +21,7 @@ export const roster = {
   unreadFailed: "Couldn’t mark it as unread. Try again.",
   markedUnread: "marked as unread",
   more: "More for {{name}}",
+  teamLead: "Team lead: {{name}}",
   detail: "{{need}} · {{detail}}",
   line: {
     thinking: "Thinking…",

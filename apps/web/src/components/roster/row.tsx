@@ -1,4 +1,10 @@
-import { keptBy, type AskNeed, type RosterFace, type RosterRow } from "@helpovi/core";
+import {
+  keptBy,
+  type AskNeed,
+  type RosterFace,
+  type RosterNest,
+  type RosterRow,
+} from "@helpovi/core";
 import { joinList, useTranslation } from "@helpovi/i18n";
 import { cn } from "@helpovi/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
@@ -7,6 +13,7 @@ import { useState, type Ref } from "react";
 
 import { FacePeek } from "./face-peek";
 import { MachineLabel, MachineStatus, useRosterMachine } from "./machines";
+import { NestElbow, rowPlace } from "./nest";
 import { RowMenu } from "./row-menu";
 import { useLongPress } from "./use-long-press";
 import { useRosterWords } from "./words";
@@ -88,10 +95,12 @@ export interface RowTopicsChip {
  * was last said, with a dot at the end while something is unread. Roomy rows are the phone's,
  * compact rows the sidebar's. The row opens the chat; the face, a button laid over the link, says
  * what the Bot is doing now, and a chip at the end of line 2 opens its topics under it.
- * The list draws the open chat's ground, one for its row and its topics (list.tsx).
+ * The list draws the open chat's ground, one for its row and its topics (list.tsx). A Bot under its
+ * lead has a smaller face on the lead's rail, and in a narrow list its time gives way to its name.
  */
 export function RosterRowView({
   row,
+  nest,
   density,
   selected = false,
   last = false,
@@ -100,6 +109,8 @@ export function RosterRowView({
   ref,
 }: {
   row: RosterRow;
+  /** Its place in a team drawn here. */
+  nest?: RosterNest | undefined;
   density: Density;
   /** The chat on screen is this Bot's main one. */
   selected?: boolean;
@@ -116,7 +127,9 @@ export function RosterRowView({
   const [menu, setMenu] = useState(false);
   const press = useLongPress(() => setMenu(true));
   const roomy = density === "roomy";
-  const faceSize = ROW_ART[density];
+  const place = rowPlace(density, nest?.level);
+  const faceSize = place.face;
+  const nested = (nest?.level ?? 0) > 0;
   const time = row.at !== null && row.face !== "offline" ? words.time(row.at, now) : "";
   const live = row.subtitle.kind === "activity" || row.subtitle.kind === "elsewhere";
   const need = row.subtitle.kind === "ask" ? row.subtitle.need : null;
@@ -134,7 +147,7 @@ export function RosterRowView({
         setMenu(true);
       }}
     >
-      {topics?.open ? (
+      {topics?.open || nest?.heads ? (
         <span
           aria-hidden
           className="absolute start-(--rail) bottom-0 w-0.5 -translate-x-1/2 rtl:translate-x-1/2 bg-line-strong"
@@ -152,11 +165,14 @@ export function RosterRowView({
         className={cn(
           "relative flex w-full items-center text-start transition-colors duration-150 select-none [-webkit-touch-callout:none]",
           ROW_LINK[density],
+          nested && "@container gap-2.5",
+          nested && !roomy && "py-1.5",
           roomy && machine?.status && "py-2",
           roomy ? "group-hover/row:bg-fill-1 active:bg-fill-2" : "active:bg-fill-2",
           !roomy && !selected && "group-hover/row:bg-fill-1/50",
           menu && "bg-fill-2",
         )}
+        style={{ paddingInlineStart: place.inset }}
       >
         {/* The face's place; the face itself is the button after the link. */}
         <span
@@ -188,6 +204,7 @@ export function RosterRowView({
                 className={cn(
                   ROW_TIME[density],
                   (selected || topics?.open) && "text-ink-2",
+                  nested && "@max-[11rem]:hidden",
                   yields,
                 )}
               >
@@ -218,11 +235,15 @@ export function RosterRowView({
           {unavailable ? null : <MachineStatus machine={machine} />}
         </span>
         {row.unread ? <span className="sr-only">{t("roster.unread")}</span> : null}
+        {nest?.lead ? (
+          <span className="sr-only">{t("roster.teamLead", { name: nest.lead })}</span>
+        ) : null}
       </Link>
+      {nest && nested ? <NestElbow nest={nest} density={density} /> : null}
       <FacePeek
         row={row}
         size={faceSize}
-        className="absolute top-1/2 start-3 -translate-y-1/2"
+        className="absolute top-1/2 start-(--inset) -translate-y-1/2"
         badge={<PresenceDot face={row.face} density={density} />}
       />
       {topics ? (
