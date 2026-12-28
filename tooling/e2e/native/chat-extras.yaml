@@ -81,12 +81,16 @@ appId: com.helpovi.bot
       id: "copy"
     timeout: 60000
 - waitForAnimationToEnd
-- tapOn:
-    id: "message-menu"
-    index: 0
-- waitForAnimationToEnd
-- tapOn:
-    text: "Select|Seç"
+# The actions under a reply move while the last of them arrives.
+- retry:
+    maxRetries: 2
+    commands:
+      - tapOn:
+          id: "message-menu"
+          index: 0
+      - waitForAnimationToEnd
+      - tapOn:
+          text: "Select|Seç"
 - extendedWaitUntil:
     visible:
       id: "take-bar"

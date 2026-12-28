@@ -81,7 +81,7 @@ appId: com.helpovi.bot
       id: "remove-never"
     timeout: 30000
 
-# How much Bots start by themselves gets a limit, and loses it with the same switch.
+# How much Bots start by themselves has a limit; the same switch takes it away and gives it back.
 - openLink: helpovi://company/budget
 - tapOn:
     text: "Open|Aç"
@@ -93,17 +93,17 @@ appId: com.helpovi.bot
     timeout: 40000
 - tapOn:
     id: "starts-on"
-- scrollUntilVisible:
-    element:
-      id: "save-starts"
-    timeout: 20000
-- takeScreenshot: company-extras-starts
-- tapOn:
-    id: "starts-on"
 - extendedWaitUntil:
     notVisible:
       id: "save-starts"
     timeout: 20000
+- tapOn:
+    id: "starts-on"
+- extendedWaitUntil:
+    visible:
+      id: "save-starts"
+    timeout: 20000
+- takeScreenshot: company-extras-starts
 
 # The person's own words stay after the page is opened again.
 - openLink: helpovi://settings/writing

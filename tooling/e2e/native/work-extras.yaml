@@ -60,6 +60,12 @@ appId: com.helpovi.bot
     timeout: 20000
 - assertNotVisible:
     id: "card-${output.card}"
+- scrollUntilVisible:
+    element:
+      id: "board-menu"
+    direction: UP
+    speed: 80
+    timeout: 60000
 - tapOn:
     id: "board-menu"
 - waitForAnimationToEnd

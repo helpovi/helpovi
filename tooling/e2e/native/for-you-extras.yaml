@@ -33,7 +33,10 @@ appId: com.helpovi.bot
     element:
       id: "remove-item"
     centerElement: true
+# Its answer is due within the day, so it can be removed and not put off.
 - assertVisible:
+    text: "(This can’t wait for later|Bu ertelenemez).*"
+- assertNotVisible:
     id: "postpone"
 - takeScreenshot: for-you-extras-later
 - tapOn:
