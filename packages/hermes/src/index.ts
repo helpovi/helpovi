@@ -20,6 +20,7 @@ export { HermesApi, HermesApiError, type HermesApiOptions, type HermesApiRequest
 export {
   askFromPrompt,
   askFromRequest,
+  passedWhenOff,
   type ApprovalChoice,
   type Ask,
   type AskAnswer,

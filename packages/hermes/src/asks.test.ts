@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { askFromPrompt, askFromRequest } from "./asks";
+import { askFromPrompt, askFromRequest, passedWhenOff } from "./asks";
 import { normalizeEvent } from "./events";
 import type { RawServerRequest } from "./gateway-module";
 
@@ -75,6 +75,21 @@ test("a routine Hermes asks about is one, whichever way it comes, and shows no l
     "schedule",
     undefined,
   ]);
+});
+
+test("only Hermes's own gate names a step it lets through while approvals are off", () => {
+  for (const command of [
+    "<run_helpovi_action> (plugin approval rule)",
+    "<write to /home/a/.ssh/config>",
+    "computer_use: click",
+  ])
+    assert.equal(passedWhenOff({ command }), true, command);
+  for (const command of [
+    "rm -rf build",
+    "Fill payment card 'Visa' on https://shop.test",
+    "echo; <x> (plugin approval rule)",
+  ])
+    assert.equal(passedWhenOff({ target: "command", command }), false, command);
 });
 
 test("a kind of approval Helpovi does not know still reaches the person", () => {

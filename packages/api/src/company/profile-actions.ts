@@ -141,6 +141,7 @@ export const profileAction = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("instructions"), wanted: toldSchema.strict() }),
   z.strictObject({ op: z.literal("tools") }),
   z.strictObject({ op: z.literal("memory"), on: z.boolean() }),
+  z.strictObject({ op: z.literal("approvalMode"), mode: approvalModeSchema }),
   z.strictObject({
     op: z.literal("join"),
     reviewer: profileNameSchema.nullable(),
@@ -167,6 +168,7 @@ export const profileResult = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("instructions"), change: changeSchema }),
   z.strictObject({ op: z.literal("tools"), on: z.boolean() }),
   z.strictObject({ op: z.literal("memory") }),
+  z.strictObject({ op: z.literal("approvalMode") }),
   z.strictObject({ op: z.literal("join"), on: z.boolean() }),
   z.strictObject({ op: z.literal("look"), look: botLookSchema }),
   ...bareSteps,
@@ -391,6 +393,9 @@ export async function atProfile(
       return { op, on: await helpoviPlugin.isEnabled(hub, profile) };
     case "memory":
       await helpoviPlugin.setMemoryProvider(hub, profile, action.on);
+      return { op };
+    case "approvalMode":
+      await company.setApprovalMode(hub.api, profile, action.mode);
       return { op };
     case "join": {
       const original = action.duplicateOf;

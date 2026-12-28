@@ -136,6 +136,23 @@ function approvalChoices(
 // Hermes asks for a desktop action through its command gate, naming it "computer_use: <action>".
 const SCREEN_ACTION = /^computer_use:\s*/;
 
+/** What Hermes names its gate's own steps, which are no shell line: a plugin's rule and a file kept safe. */
+const GATE_STEP = /^<[^<>\n]+> \(plugin approval rule\)$|^<write to [^\n]+>$/;
+
+/**
+ * Whether Hermes itself lets this step through while approvals are off. A shell line is not told
+ * apart from a connector's question or a saved card, which Hermes asks for in every mode.
+ */
+export const passedWhenOff = ({
+  target,
+  command,
+}: {
+  target?: string;
+  command?: string | undefined;
+}): boolean =>
+  target === "screen" ||
+  (command !== undefined && (GATE_STEP.test(command) || SCREEN_ACTION.test(command)));
+
 /** What an approval is about, with its command or the action on the Bot's computer Hermes's line names. */
 function approvalAsk(
   kind: ApprovalKind | null | undefined,

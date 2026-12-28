@@ -2,6 +2,7 @@ import { acknowledged, publishCompany } from "./delivery";
 import { unavailable } from "./callbacks";
 import { activeBinding, BindingError } from "./bindings";
 import type { RemoteHome } from "./remote";
+import { followApprovalMode } from "./approval-mode";
 import { followNewBots } from "./bots";
 import { followDepartures } from "./departures";
 import { followHelpers } from "./helpers-setup";
@@ -176,6 +177,7 @@ export function startCompany(
     try {
       const hub = await options.hermes();
       const newBots = followNewBots(options, hub, { log: options.log });
+      const applyApprovalMode = followApprovalMode(options.db, hub, { log: options.log });
       const lookForDepartures = followDepartures(options, options.log);
       const lookAtTrash = followTrash(options, options.log);
       const lookAtTopics = followQuietTopics(options, options.log);
@@ -270,13 +272,8 @@ export function startCompany(
         });
         // A Bot that had the plugin before the server saw it was never given the policy's approval
         // mode, and Hermes's own refuses every command and script of a routine that needs a yes.
-        await company.setEveryApprovalMode(hub, policy.approvalMode).then(
-          (unreached) => {
-            if (unreached.length > 0) {
-              options.log(`company: the approval mode did not reach ${unreached.join(", ")}`);
-            }
-          },
-          (error: unknown) => options.log(`company: the approval mode (${String(error)})`),
+        await applyApprovalMode().catch((error: unknown) =>
+          options.log(`company: the approval mode (${String(error)})`),
         );
         await keepBotFolders(options, hub, members).catch((error: unknown) => {
           options.log(`company: routines may name Bots' earlier folders (${String(error)})`);
@@ -308,6 +305,9 @@ export function startCompany(
           if (await keepWorkPlace(options.db, hub))
             options.log("company: Hermes had lost the rule on where Bots work, and has it again");
           await newBots.look();
+          void applyApprovalMode().catch((error: unknown) => {
+            options.log(`company: the approval mode (${String(error)})`);
+          });
           await lookForDepartures();
           await lookAtTrash().catch((error: unknown) => {
             options.log(`company: what was deleted was not looked at (${String(error)})`);

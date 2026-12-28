@@ -1,6 +1,8 @@
 import type { CompanySource } from "../company/installations";
-import type { ChatEvent } from "../schemas/chat";
-import { groupAsk, type Group, type GroupsEvent } from "../schemas/groups";
+import { passedWhenOff } from "@helpovi/hermes";
+
+import type { Ask, ChatEvent } from "../schemas/chat";
+import { groupAsk, type Group, type GroupApproval, type GroupsEvent } from "../schemas/groups";
 import type { NoteFact } from "../schemas/notifications";
 import type { RosterLive, RosterWork, SharedRoster } from "../schemas/roster";
 import type { Routine, RoutineList, RoutineRun } from "../schemas/routines";
@@ -73,6 +75,9 @@ export interface WatchSources {
    * null while that cannot be said yet.
    */
   explained(routine: Routine): Promise<boolean | null>;
+  /** Lets an approval through that the policy asks nobody for; false when it waits for a person. */
+  settle(botId: string, ask: Ask): Promise<boolean>;
+  settleInGroup(groupId: string, approval: GroupApproval): Promise<boolean>;
   /** What a turn there answered, by its stored row; null for a person, the board or anything else. */
   turnSource(
     botId: string,
@@ -125,8 +130,8 @@ interface RoutineMemory {
  * finishing or failing a reply in a person's main chat or a topic, a Bot starting to wait on them
  * and their answer, a Bot's reply in a group, a routine whose results stay on the server finding
  * something, and a routine starting to fail. It follows the roster's live view, the groups list and
- * each of those chats' live view, the ones the screens show, and never answers or changes anything
- * in Hermes.
+ * each of those chats' live view, the ones the screens show. It answers nothing for a person except
+ * an approval the operating policy asks nobody for.
  *
  * A topic is followed only while the roster lists it at work: Hermes already runs its session then,
  * so no topic holds one open for the watcher.
@@ -382,15 +387,25 @@ export class BotWatch {
         void this.reply(botId, bot, chat, event, row === undefined ? key : undefined);
         return;
       }
-      case "ask.open":
-        if (chat.asks.has(event.ask.id)) return;
-        chat.asks.add(event.ask.id);
-        this.tell({
-          kind: "ask",
-          key: askKey(botId, event.ask.id),
-          fact: { kind: "ask", botId, botName: bot.name, ...inChat(chat), ask: event.ask },
+      case "ask.open": {
+        const { ask } = event;
+        if (chat.asks.has(ask.id)) return;
+        chat.asks.add(ask.id);
+        const tell = () =>
+          this.tell({
+            kind: "ask",
+            key: askKey(botId, ask.id),
+            fact: { kind: "ask", botId, botName: bot.name, ...inChat(chat), ask },
+          });
+        if (ask.kind !== "approval") return tell();
+        const settled = this.sources.settle(botId, ask).catch(() => false);
+        // A person hears of it only once it is known that nothing answers it for them.
+        if (!passedWhenOff(ask)) return tell();
+        void settled.then((done) => {
+          if (!done && chat.asks.has(ask.id)) tell();
         });
         return;
+      }
       case "ask.close":
         if (!chat.asks.delete(event.id)) return;
         this.tell({ kind: "answered", key: askKey(botId, event.id) });
@@ -521,11 +536,22 @@ export class BotWatch {
         if (this.groupAsks.has(key)) continue;
         this.groupAsks.add(key);
         const about = this.inGroup(group, approval.botId);
-        this.tell({
-          kind: "ask",
-          key,
-          fact: { kind: "groupAsk", ...about, ask: groupAsk(approval) },
-        });
+        const tell = () =>
+          this.tell({
+            kind: "ask",
+            key,
+            fact: { kind: "groupAsk", ...about, ask: groupAsk(approval) },
+          });
+        if (!passedWhenOff(approval)) {
+          tell();
+          continue;
+        }
+        void this.sources
+          .settleInGroup(group.id, approval)
+          .catch(() => false)
+          .then((done) => {
+            if (!done && this.groupAsks.has(key)) tell();
+          });
       }
     for (const key of this.groupAsks) {
       if (open.has(key)) continue;

@@ -18,6 +18,7 @@ import {
   readSharedOne,
 } from "@helpovi/auth/shared-conversations";
 import { requireApart } from "../company/apart";
+import { answerGroupApproval } from "../company/approval-mode";
 import { addLine, markTold, untold } from "../company/group-lines";
 import { peopleNamed, tellNamed } from "../company/group-named";
 import { budgetDesk, PAUSED_ERROR } from "../company/budget";
@@ -413,26 +414,8 @@ export const groupsRouter = {
     .handler(async ({ context, input }) => {
       const hub = await context.hermes();
       const state = await activeRoom(context, hub, input.groupId);
-      const action = state.driver_status?.pending_actions?.find(
-        (each) => each.kind === "approval" && each.request_id === input.approvalId,
-      );
-      if (
-        !action?.member_id ||
-        !state.room.members.some((member) => member.member_id === action.member_id) ||
-        !action.task_id ||
-        action.execution_generation == null ||
-        !action.request_id
-      )
+      if (!(await answerGroupApproval(hub, state, input.approvalId, input.choice)))
         throw new ORPCError("CONFLICT", { message: "Nothing waits for that answer any more." });
-      const { member_id, task_id, execution_generation, request_id } = action;
-      await inRoom(() =>
-        groups.approveTask(
-          hub,
-          input.groupId,
-          { member_id, task_id, execution_generation, request_id },
-          input.choice,
-        ),
-      );
       void groupLive(hub, input.groupId, context).refresh();
       void groupsWatch(hub, context.db).refresh();
       return { ok: true };

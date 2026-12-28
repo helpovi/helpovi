@@ -3,6 +3,7 @@ import { readSharedOne } from "@helpovi/auth/shared-conversations";
 
 import { claimsDesk } from "../claims/desk";
 import { runRoutineAction } from "../company/ability-dispatch";
+import { settleByPolicy, settleGroupByPolicy } from "../company/approval-mode";
 import { runChat } from "../company/chat-dispatch";
 import { followLearned, keepLearned } from "../company/learned";
 import type { CompanySource } from "../company/installations";
@@ -91,6 +92,8 @@ export function companyWatch(source: CompanySource): WatchSources {
         release();
       }
     },
+    settle: (botId, ask) => settleByPolicy(source, botId, ask),
+    settleInGroup: (groupId, approval) => settleGroupByPolicy(source, groupId, approval),
     routines: (signal) => listRoutines(source, undefined, signal),
     async latestRun(botId, routineId, signal) {
       const reply = await runRoutineAction(

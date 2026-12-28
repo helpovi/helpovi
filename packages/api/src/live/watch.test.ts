@@ -158,8 +158,11 @@ function setup(initial: { snapshot?: Record<string, ChatEvent[]> } = {}) {
         groupsListener = null;
       };
     },
+    settle: async () => settles,
+    settleInGroup: async () => settles,
     isTopic: async (botId, session) => topics.has(`${botId}/${session}`),
   };
+  let settles = false;
   const replies: ReplyMoment[] = [];
   const watch = new BotWatch(
     sources,
@@ -175,11 +178,19 @@ function setup(initial: { snapshot?: Record<string, ChatEvent[]> } = {}) {
     liveListeners,
     topics,
     repaired,
+    settling(on: boolean) {
+      settles = on;
+    },
     roster(bots: Member[]) {
       rosterListener?.(rosterOf(bots));
     },
     /** One group of Ada and Bora with what it said last and the steps of Ada that wait there. */
-    groups(recent: GroupItem[], asks: string[] = [], status: "ready" | "unreachable" = "ready") {
+    groups(
+      recent: GroupItem[],
+      asks: string[] = [],
+      status: "ready" | "unreachable" = "ready",
+      command = "ls",
+    ) {
       const seat = (id: string, name: string) => ({ botId: id, handle: id, name });
       const group = {
         id: "g-1",
@@ -190,7 +201,7 @@ function setup(initial: { snapshot?: Record<string, ChatEvent[]> } = {}) {
         seq: recent.at(-1)?.seq ?? 0,
         working: false,
         waiting: asks.length > 0,
-        approvals: asks.map((id) => ({ id, botId: "ada", command: "ls" })),
+        approvals: asks.map((id) => ({ id, botId: "ada", command })),
         recent,
       };
       groupsListener?.({ status, groups: [group] });
@@ -468,6 +479,23 @@ test("a step that waits in a group is told once, also one that waited at the sta
     room: { id: "g-1", botIds: ["ada", "bora"], createdAt: 1 },
     ask: { ...approval, id: "a1" },
   });
+  w.watch.stop();
+});
+
+test("a step the policy asks nobody for is told only when nothing answered it", async () => {
+  const w = setup();
+  const step = "<run_helpovi_action> (plugin approval rule)";
+  w.settling(true);
+  w.groups([], ["a1"], "ready", step);
+  await new Promise(setImmediate);
+  assert.equal(w.told.length, 0);
+  w.settling(false);
+  w.groups([], ["a2"], "ready", step);
+  await new Promise(setImmediate);
+  assert.deepEqual(
+    w.told.flatMap((moment) => (moment.kind === "ask" ? moment.key : [])),
+    ["g-1\na2"],
+  );
   w.watch.stop();
 });
 
