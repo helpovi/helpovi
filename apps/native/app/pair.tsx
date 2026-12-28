@@ -3,10 +3,11 @@ import { hostOf } from "@helpovi/core/server-address";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui-native/components/button";
 import { Text } from "@helpovi/ui-native/components/text";
-import { router, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 
 import { StartPage } from "@/components/start-page";
+import { leaveFor } from "@/lib/go";
 import { findServer } from "@/lib/server";
 import { type PairingProblem, pair } from "@/lib/sign-in";
 
@@ -22,7 +23,8 @@ export default function Pair() {
   return pairing ? <Ask key={pairing.code} pairing={pairing} /> : <Invalid />;
 }
 
-const home = () => router.replace("/");
+/** The app stands below this page once a link opened it; a second one would live on beside it. */
+const home = () => leaveFor("/");
 
 function Invalid() {
   const { t } = useTranslation();

@@ -1,8 +1,9 @@
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui-native/components/button";
 import { Text } from "@helpovi/ui-native/components/text";
-import { router } from "expo-router";
 import { View } from "react-native";
+
+import { leaveFor } from "@/lib/go";
 
 export default function NotFound() {
   const { t } = useTranslation();
@@ -11,7 +12,7 @@ export default function NotFound() {
       <Text size="large" accessibilityRole="header" className="text-center">
         {t("phone.notFound.title")}
       </Text>
-      <Button onPress={() => router.replace("/")}>{t("phone.notFound.home")}</Button>
+      <Button onPress={() => leaveFor("/")}>{t("phone.notFound.home")}</Button>
     </View>
   );
 }

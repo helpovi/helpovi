@@ -11,10 +11,12 @@ import { Menu, Select } from "@helpovi/ui-native/components/select";
 import { EmptyState, ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
 import { Switch } from "@helpovi/ui-native/components/switch";
 import { useToast } from "@helpovi/ui-native/components/toast";
-import { Redirect, router } from "expo-router";
+import { Redirect } from "expo-router";
 import { Ellipsis, Info, Plus, RefreshCw, Server, Trash2 } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";
+
+import { leaveFor } from "@/lib/go";
 
 const BOT = "ada";
 
@@ -36,7 +38,7 @@ function Gallery() {
     <Page
       title={t("desktop.setup.title")}
       intro={t("desktop.setup.intro")}
-      onBack={() => router.replace("/")}
+      onBack={() => leaveFor("/")}
       actions={
         <IconButton
           testID="more"
