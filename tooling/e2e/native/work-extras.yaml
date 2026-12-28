@@ -141,6 +141,7 @@ appId: com.helpovi.bot
     element:
       id: "routine-for-.*"
     centerElement: true
+    timeout: 60000
 - tapOn:
     id: "routine-for-.*"
     index: 0
