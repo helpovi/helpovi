@@ -51,6 +51,20 @@ How people reach Helpovi, chosen at install or later with `helpovi connect`:
 
 Other commands include `helpovi status` (and the owner link until the first account exists), `start`, `stop`, `restart`, `logs [-f]`, `update`, `repair` (finds and links Hermes again), `rollback`, `backup`, `restore <file>`, `doctor` (checks and changes nothing), `uninstall [--purge]`. `--home <folder>` runs a second installation beside the first.
 
+### Move from Novogent 0.1.0
+
+Helpovi was called Novogent up to 0.1.0. An installation of that version does not update by itself: move it once, on the computer it runs on (macOS or Linux), then install Helpovi over it.
+
+1. Update Novogent to 0.1.0 and quit its desktop app.
+2. Copy `deploy/move-from-novogent.mjs` to that computer and see what it would do: `~/.novogent/bin/node move-from-novogent.mjs --check`.
+3. Move: `~/.novogent/bin/node move-from-novogent.mjs`. It stops Novogent, renames `~/.novogent` to `~/.helpovi` and `~/Novogent` to `~/Helpovi`, and gives the records inside the new names.
+4. Install Helpovi with its desktop app (**Install Helpovi on this computer**) or `helpovi onboard --yes`. It finds the moved folder and keeps the Bots, chats, routines, accounts, web address and settings.
+5. Install the Helpovi phone app and sign in, then remove the Novogent apps.
+
+Until Helpovi is installed, `--undo` puts everything back and starts Novogent again: `~/.helpovi/bin/node move-from-novogent.mjs --undo`. Once it is installed, run `helpovi uninstall` first, and what was written since the move is lost. A backup made by Novogent can be restored only by Novogent. The copies the move keeps lie in `~/.helpovi/before-move`; they hold the same keys as the installation, so delete the folder once Helpovi works.
+
+The script refuses an installation whose memory runs in Docker (Honcho), one with a companion Hermes, a container and Windows, and changes nothing there.
+
 ### Security updates
 
 The server looks for a new release every six hours and trusts it only by its signature. An installation that runs as a service installs a security update by itself: an hour after it is first seen, once no Bot is working, and after three days at the latest. An urgent one goes sooner. The owners read about it from the main Bot, and in **Settings > Server** they can put it off or turn automatic installation off. A container and a checkout are never updated this way: the owner sees a notice with what to do.

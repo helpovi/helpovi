@@ -17,6 +17,7 @@ One Helpovi server can run several workspaces on the same computer ([ADR-005](00
 - The schema is TypeScript in `packages/db/src/schema/`; relations are declared with Drizzle's relations API; migrations are generated into `packages/db/src/migrations/` by drizzle-kit.
 - better-auth stores its tables in the same database through its Drizzle adapter, and its schema file is generated, never edited.
 - Data that Hermes owns is not stored here.
+- An installation made as Novogent 0.1.0 moves to Helpovi's folders and names once, with [move-from-novogent.mjs](../../../../deploy/move-from-novogent.mjs), run by hand while the server is stopped. It renames the folder in place, because a Bot binding names its folder's inode and birth time, keeps a copy of every file and database it changes, and takes the whole move back with `--undo`. No other code knows the earlier name.
 - The server owns the live database. While the server is stopped, the installer may open the original read-only and transfer a verified single-home installation into a fresh database built from the committed migrations. Keep the original with its version. Refuse uncertain ownership and prevent a code-only rollback across this boundary. The phone keeps only its chat list and session key ([ADR-019](019-phone-keeps-only-the-chat-list.md)).
 
 ## Alternatives and consequences
