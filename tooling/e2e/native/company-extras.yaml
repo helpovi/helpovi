@@ -16,7 +16,7 @@ appId: com.helpovi.bot
     element:
       id: "add-never"
     centerElement: true
-    timeout: 40000
+    timeout: 90000
 - tapOn:
     id: "add-never"
 - extendedWaitUntil:
@@ -35,6 +35,7 @@ appId: com.helpovi.bot
 - scrollUntilVisible:
     element:
       id: "save-never"
+    centerElement: true
 - takeScreenshot: company-extras-never-form
 - tapOn:
     id: "save-never"

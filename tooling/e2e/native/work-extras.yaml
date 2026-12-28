@@ -134,7 +134,7 @@ appId: com.helpovi.bot
     optional: true
 - extendedWaitUntil:
     visible:
-      id: "ready-jobs"
+      text: "Choose what you want done.*|Ne yapılmasını istediğini seç.*"
     timeout: 20000
 - takeScreenshot: work-extras-jobs
 - scrollUntilVisible:

@@ -38,9 +38,8 @@ appId: com.helpovi.bot
     visible:
       id: "quote-words"
     timeout: 10000
+# The field takes the words at once; the sheet still moves up with the keyboard, away from a press.
 - waitForAnimationToEnd
-- tapOn:
-    id: "quote-words"
 - inputText: "Make it ten"
 - tapOn:
     id: "quote-done"

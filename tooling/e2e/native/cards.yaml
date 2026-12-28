@@ -43,6 +43,7 @@ appId: com.helpovi.bot
       id: "ask-choice-1"
     direction: UP
     visibilityPercentage: 100
+    centerElement: true
 - tapOn:
     id: "ask-choice-1"
 - extendedWaitUntil:

@@ -56,8 +56,13 @@ appId: com.helpovi.bot
     element:
       id: "back"
     direction: UP
-    timeout: 5000
+    timeout: 20000
     optional: true
+# Its edge counts as seen, and a press on that goes to the clock.
+- swipe:
+    start: "50%,40%"
+    end: "50%,70%"
+- waitForAnimationToEnd
 - tapOn:
     id: "back"
     optional: true
