@@ -1,5 +1,13 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -110,3 +118,47 @@ test("a malformed answer changes nothing", async () => {
     rmSync(home, { recursive: true, force: true });
   }
 });
+
+test(
+  "an address keeps the tunnel it has, and a new address gets one of its own name",
+  { skip: process.platform === "win32" },
+  async (t) => {
+    const { home, layout } = installation();
+    const before = { HOME: process.env.HOME, PATH: process.env.PATH };
+    t.after(() => {
+      Object.assign(process.env, before);
+      rmSync(home, { recursive: true, force: true });
+    });
+    const asked = join(home, "asked");
+    mkdirSync(join(home, ".cloudflared"));
+    writeFileSync(join(home, ".cloudflared", "cert.pem"), "");
+    writeFileSync(
+      join(home, "cloudflared"),
+      `#!/bin/sh
+echo "$*" >> ${asked}
+case "$*" in
+  *" list "*) echo '[{"id": "t1", "name": "earlier-name"}]' ;;
+  *" token "*) while [ "$1" != "--cred-file" ]; do shift; done; echo '{}' > "$2" ;;
+  *" create "*) echo '{"id": "t2", "name": "helpovi-b-example-test"}' ;;
+esac
+`,
+    );
+    chmodSync(join(home, "cloudflared"), 0o755);
+    Object.assign(process.env, { HOME: home, PATH: `${home}:${before.PATH}` });
+    const state = readState(layout);
+    assert.ok(state);
+    const url = "https://a.example.test";
+    writeState(layout, {
+      ...state,
+      access: { kind: "cloudflare", url, tunnelId: "t1", tunnelName: "earlier-name" },
+    });
+
+    await changeAccess(home, { kind: "cloudflare", hostname: "a.example.test" }, quiet);
+    assert.doesNotMatch(readFileSync(asked, "utf8"), / create /);
+    const kept = readState(layout)?.access;
+    assert.equal(kept?.kind === "cloudflare" && kept.tunnelName, "earlier-name");
+
+    await changeAccess(home, { kind: "cloudflare", hostname: "b.example.test" }, quiet);
+    assert.match(readFileSync(asked, "utf8"), / create .* helpovi-b-example-test/);
+  },
+);

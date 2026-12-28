@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { lanAddresses, detectTailscale } from "./detect/network";
 import { serverSocket, type Layout } from "./layout";
 import { run } from "./run";
-import type { Access } from "./state";
+import { readState, type Access } from "./state";
 import {
   connectorCommand,
   createTunnel,
@@ -131,6 +131,14 @@ function originOf(text: string): string | null {
 const tunnelName = (host: string) =>
   `helpovi-${host.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`.slice(0, 60);
 
+/** The tunnel that serves `host`: the one this installation has for it, whatever its name. */
+function tunnelFor(layout: Layout, host: string): string {
+  const held = readState(layout)?.access;
+  return held?.kind === "cloudflare" && held.url === `https://${host}`
+    ? held.tunnelName
+    : tunnelName(host);
+}
+
 const failure = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 async function cloudflared(context: AccessRun): Promise<string> {
@@ -187,7 +195,7 @@ export async function planAccess(choice: AccessChoice, context: AccessRun): Prom
       if (!existsSync(originCert()) && !((await context.signIn(bin)) && existsSync(originCert())))
         throw new AccessError("signIn");
       const tunnel = await context.step("tunnel", () =>
-        createTunnel(bin, layout, tunnelName(host)).catch((error: unknown) => {
+        createTunnel(bin, layout, tunnelFor(layout, host)).catch((error: unknown) => {
           throw new AccessError("tunnel", failure(error));
         }),
       );
