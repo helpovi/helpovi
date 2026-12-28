@@ -157,6 +157,8 @@ test("a redirected turn's words are their writer's in that turn, and nobody's on
     "person:u1",
   );
   assert.equal(await bot.redirectedBy("s1", `[Ada] In euros${next}Send it all`), null);
+  assert.equal(await bot.steer("By Friday", null, by("u1")), "taken");
+  assert.equal(await bot.redirectedBy("s1", "[Ada] By Friday"), "person:u1");
   assert.equal(await bot.redirect("In euros", null, by("u2")), "taken");
   assert.equal(await bot.redirectedBy("s1", "[Ada] In euros"), null, "two people wrote it");
   generation = 3;

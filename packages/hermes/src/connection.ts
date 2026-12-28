@@ -44,6 +44,7 @@ import {
   type Author,
 } from "./authors";
 import { readConnectionOperation, type ConnectionOperation } from "./connectors";
+import { correctionAuthor, type SaidIntoTurn } from "./corrections";
 import { DeviceConnection, type DeviceConnectionOptions } from "./device-connection";
 import {
   controlSchema,
@@ -298,9 +299,6 @@ export class NoSuchBot extends Error {}
  */
 export class CommandRefused extends Error {}
 
-/** What Hermes puts between corrections it takes into a turn at once (`_redirect_text`). */
-const NEXT_CORRECTION = "\n\n[Additional user correction]\n";
-
 /** Hermes's names for the command that joins a message to the running turn. */
 const STEERS: ReadonlySet<string> = new Set(["steer", "s"]);
 
@@ -321,13 +319,10 @@ export class BotConnection {
   /** Each open chat's newest execution generation, from resume snapshots and event stamps. */
   private readonly generations = new Map<string, number>();
   /**
-   * The words people changed each chat's running turn with (`redirect`). Hermes stores them in a row
+   * The words people changed each chat's running turn with (`correct`). Hermes stores them in a row
    * that names nobody, so whose they are is known here alone, and for that turn alone.
    */
-  private readonly corrections = new Map<
-    string,
-    { generation: number; said: { author: string; text: string }[] }
-  >();
+  private readonly corrections = new Map<string, { generation: number; said: SaidIntoTurn[] }>();
   private readyCount = 0;
   /** Chats whose turn kept the old settings through a `reattach`; reattached when that turn ends. */
   private readonly unsettled = new Set<string>();
@@ -896,9 +891,8 @@ export class BotConnection {
   /**
    * Folds a message into the reply being written, instead of queueing a new turn. `refused` only
    * when no agent saw it, so it can be sent as the next message. `declined` when the running agent
-   * did not take it (most often its reply had just ended): that may follow delivery, so Hermes says
-   * it is never sent again on its own, and the person decides. `attachments` are pictures staged
-   * by `attachImage`: Hermes tells the agent where each is kept, and it looks at them itself.
+   * did not take it and kept none of it. `attachments` are pictures staged by `attachImage`: Hermes
+   * tells the agent where each is kept, and it looks at them itself.
    */
   steer(
     text: string,
@@ -907,13 +901,14 @@ export class BotConnection {
     attachments: StagedImage[] = [],
   ): Promise<Correction> {
     const words = author ? labelled(author, text) : unsignedWords(text);
-    return this.correct("session.steer", words, topic, attachments);
+    return this.correct("session.steer", words, topic, attachments, author);
   }
 
   /**
    * Changes the course of the reply being written: Hermes cancels only the model request in flight,
    * keeps the work done so far and answers again with the text as the person's newest message.
-   * While a tool runs it joins at the next step instead. `refused` and `declined` as with `steer`.
+   * While a tool runs it joins at the next step instead. `refused` as with `steer`; `declined` also
+   * while the reply is between two steps, with no request to cancel.
    * Hermes takes no pictures here (`invalid_params`); a message with files is steered or queued.
    */
   redirect(text: string, topic: string | null = null, author?: Author): Promise<Correction> {
@@ -922,7 +917,7 @@ export class BotConnection {
   }
 
   /**
-   * The author id (`person:<user id>`) of a row the running turn was redirected with, by its text.
+   * The author id (`person:<user id>`) of a row people changed the running turn with, by its text.
    * Null when this connection did not send every part of it in this turn, or several people did.
    */
   async redirectedBy(sessionId: string, text: string): Promise<string | null> {
@@ -930,13 +925,7 @@ export class BotConnection {
     const noted = held && this.corrections.get(held);
     if (!noted) return null;
     if ((await this.sessionState(held)).execution_generation !== noted.generation) return null;
-    const parts = text
-      .split(NEXT_CORRECTION)
-      .map((part) =>
-        noted.said.filter((each) => each.text === part.trim()).map((each) => each.author),
-      );
-    const [author, ...others] = new Set(parts.flat());
-    return author && others.length === 0 && parts.every((by) => by.length > 0) ? author : null;
+    return correctionAuthor(text, noted.said);
   }
 
   private async correct(
