@@ -20,6 +20,8 @@ PAGE = 500
 PAGES_MAX = 20
 # Enough of a message to hold the name label it was stored with.
 START_CHARS = 240
+# What an excerpt of our own shows on each side of the word it was found by.
+AROUND_CHARS = 60
 
 
 class Search(BaseModel):
@@ -40,6 +42,20 @@ def _text(content) -> str:
         return ""
     parts = (part.get("text") for part in content if isinstance(part, dict))
     return "\n".join(part for part in parts if isinstance(part, str))
+
+
+def _said(snippet: str, text: str) -> str | None:
+    """The excerpt when it is the message's own words. Hermes also searches the tools a reply called,
+    whose record is no text to show: such a hit gets an excerpt of the message, or none."""
+    if snippet.replace(">>>", "").replace("<<<", "").strip(".").strip() in text:
+        return snippet
+    for word in re.findall(r">>>(.+?)<<<", snippet, re.S):
+        match = re.search(re.escape(word), text, re.I)
+        if match:
+            start, end = max(0, match.start() - AROUND_CHARS), match.end() + AROUND_CHARS
+            before, after = text[start : match.start()], text[match.end() : end]
+            return f"{'...' if start else ''}{before}>>>{match[0]}<<<{after}{'...' if end < len(text) else ''}"
+    return None
 
 
 def _submissions(metadata) -> list[str]:
@@ -104,6 +120,9 @@ def _passages(asked: Search) -> list[dict]:
                     continue
                 seen.add(same)
                 text = _text(row.content)
+                snippet = _said(hit.snippet, text)
+                if snippet is None:
+                    continue
                 sent = _submissions(row.display_metadata) if hit.role == "user" else []
                 label = re.match(r"(?:\[User message\]\n)?\[([^\[\]|\r\n]{1,200})\]", text)
                 named = tuple(sorted({each.split("/", 1)[0] for each in sent if "/" in each}))
@@ -116,7 +135,7 @@ def _passages(asked: Search) -> list[dict]:
                     "title": record.title,
                     "source": record.source,
                     "role": hit.role,
-                    "snippet": hit.snippet,
+                    "snippet": snippet,
                     "at": hit.timestamp,
                     "start": text[:START_CHARS] if hit.role == "user" else "",
                     "submissions": sent[:50],

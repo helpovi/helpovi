@@ -25,7 +25,7 @@ class SearchRoutesTest(unittest.TestCase):
         self.client = TestClient(app)
 
     def write(self, session: str, *messages, source: str = "tui"):
-        """`messages` as (when, role, text, submission or None)."""
+        """`messages` as (when, role, text, submission or None, and the tools a reply called)."""
         from persistence.conversation.messages import NewMessage
         from persistence.conversation.sessions import NewSession
         from persistence_assembly import open_persistence, profile_scope
@@ -33,10 +33,17 @@ class SearchRoutesTest(unittest.TestCase):
         store = open_persistence(profile_scope(home=self.home))
         try:
             store.sessions.create(NewSession(session_id=session, source=source, model="big"))
-            for at, role, text, submission in messages:
+            for at, role, text, submission, *tools in messages:
                 metadata = {"submission_id": submission} if submission else None
                 store.messages.append(
-                    session, NewMessage(role=role, content=text, timestamp=float(at), display_metadata=metadata)
+                    session,
+                    NewMessage(
+                        role=role,
+                        content=text,
+                        timestamp=float(at),
+                        display_metadata=metadata,
+                        tool_calls=tools[0] if tools else None,
+                    ),
                 )
         finally:
             store.close()
@@ -66,6 +73,17 @@ class SearchRoutesTest(unittest.TestCase):
         busy = [(at, "assistant", f"zebra number {at}", None) for at in range(20, 30)]
         self.write("chat1", (10, "user", "[Ada] one zebra", "person:u1/a"), *busy)
         self.assertEqual([each["at"] for each in self.ask()], [29, 28, 27, 10])
+
+    def test_the_tools_a_reply_called_are_not_its_words(self):
+        call = [{"id": "call_1", "type": "function", "function": {"name": "look", "arguments": '{"of": "zebra"}'}}]
+        self.write(
+            "chat1",
+            (10, "assistant", "I look it up.", None, call),
+            (20, "assistant", "One zebra came by.", None, call),
+        )
+        found = self.ask()
+        self.assertEqual([each["at"] for each in found], [20])
+        self.assertEqual(found[0]["snippet"], "One >>>zebra<<< came by.")
 
     def test_days_bound_the_message_and_not_the_chat_and_other_chats_stay_out(self):
         self.write("chat1", *((at, "user", f"[Ada] zebra {at}", None) for at in (10, 20, 30)))
