@@ -20,6 +20,53 @@ export interface Release {
  */
 export const RELEASES: readonly Release[] = [
   {
+    version: "0.1.1",
+    notes: [
+      {
+        id: "new-name",
+        title: "settings.whatsNew.notes.newName.title",
+        body: "settings.whatsNew.notes.newName.body",
+        page: null,
+      },
+      {
+        id: "next-step",
+        title: "settings.whatsNew.notes.nextStep.title",
+        body: "settings.whatsNew.notes.nextStep.body",
+        page: "/company/goals",
+      },
+      {
+        id: "second-look",
+        title: "settings.whatsNew.notes.secondLook.title",
+        body: "settings.whatsNew.notes.secondLook.body",
+        page: null,
+      },
+      {
+        id: "left-to-bot",
+        title: "settings.whatsNew.notes.leftToBot.title",
+        body: "settings.whatsNew.notes.leftToBot.body",
+        page: null,
+      },
+      {
+        id: "undo-in-chat",
+        title: "settings.whatsNew.notes.undoInChat.title",
+        body: "settings.whatsNew.notes.undoInChat.body",
+        page: null,
+      },
+      {
+        id: "asks-less",
+        title: "settings.whatsNew.notes.asksLess.title",
+        body: "settings.whatsNew.notes.asksLess.body",
+        page: "/company/usage",
+      },
+      {
+        id: "phone-catches-up",
+        title: "settings.whatsNew.notes.phoneCatchesUp.title",
+        body: "settings.whatsNew.notes.phoneCatchesUp.body",
+        page: null,
+      },
+    ],
+  },
+  {
     version: "0.1.0",
     notes: [
       {

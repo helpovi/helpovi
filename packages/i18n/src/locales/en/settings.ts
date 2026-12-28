@@ -954,6 +954,34 @@ export const settings = {
     done: "Got it",
     open: "Open",
     notes: {
+      newName: {
+        title: "Novogent is now Helpovi",
+        body: "Only the name changed. Your Bots, chats, files and settings are the same. On a phone, install the Helpovi app and sign in again.",
+      },
+      nextStep: {
+        title: "A goal that falls behind gets its next step",
+        body: "The Bot that answers for the goal looks for work that moves it, or asks you. You can take a goal over at any time.",
+      },
+      secondLook: {
+        title: "Work that matters gets a second look",
+        body: "Another Bot checks figures people act on and mail that leaves the company before the task is done. You can take the check off a task.",
+      },
+      leftToBot: {
+        title: "Stop answering the same question",
+        body: "After five plain yeses to one kind of question, For you offers to leave it to the Bot for 90 days.",
+      },
+      undoInChat: {
+        title: "Undo a file change in the chat",
+        body: "Undo is now beside the reply that changed a file or a page.",
+      },
+      asksLess: {
+        title: "See whether Bots ask you less",
+        body: "Week by week, see how many questions a Bot asked and how much of its work was sent back.",
+      },
+      phoneCatchesUp: {
+        title: "The phone app does more",
+        body: "Plan cards, start routines by events, manage people, mail and memory, and comment on files from your phone.",
+      },
       quietTopics: {
         title: "Quiet topics put themselves away",
         body: "A topic nobody has written in for 30 days moves to the archive. Pinned topics and those with open work stay. Write in an archived one and it is back.",

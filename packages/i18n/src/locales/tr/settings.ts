@@ -958,6 +958,34 @@ export const settings: Catalog["settings"] = {
     done: "Tamam",
     open: "Aç",
     notes: {
+      newName: {
+        title: "Novogent’in yeni adı Helpovi",
+        body: "Yalnızca adı değişti. Botların, sohbetlerin, dosyaların ve ayarların aynı. Telefonda Helpovi uygulamasını kurup yeniden giriş yap.",
+      },
+      nextStep: {
+        title: "Geride kalan hedefin sıradaki adımı bulunuyor",
+        body: "Hedeften sorumlu Bot, hedefi ilerletecek işi arar ya da sana sorar. İstediğin zaman hedefi kendin üstlenebilirsin.",
+      },
+      secondLook: {
+        title: "Önemli işlere ikinci bir göz bakıyor",
+        body: "İnsanların karar verirken kullandığı rakamları ve şirketten çıkan e-postaları, görev bitmeden başka bir Bot kontrol eder. Kontrolü görevden kaldırabilirsin.",
+      },
+      leftToBot: {
+        title: "Aynı soruyu tekrar tekrar cevaplama",
+        body: "Aynı tür soruya beş kez doğrudan evet dersen, Senin için sayfası onu 90 günlüğüne Bot’a bırakmayı önerir.",
+      },
+      undoInChat: {
+        title: "Dosya değişikliğini sohbette geri al",
+        body: "Geri al düğmesi artık dosyayı ya da sayfayı değiştiren cevabın yanında.",
+      },
+      asksLess: {
+        title: "Botlar sana daha az mı soruyor, gör",
+        body: "Bir Bot’un kaç soru sorduğunu ve işinin ne kadarının geri gönderildiğini hafta hafta izle.",
+      },
+      phoneCatchesUp: {
+        title: "Telefon uygulaması daha çok iş yapıyor",
+        body: "Telefonundan kart planla, rutinleri olaylarla başlat, kişileri, e-postayı ve belleği yönet, dosyalara yorum yaz.",
+      },
       quietTopics: {
         title: "Sessiz konular kendiliğinden arşivleniyor",
         body: "30 gündür yazılmayan konu arşive taşınır. Sabitlediğin ve içinde açık iş olan konular kalır. Arşivdeki bir konuya yazarsan geri gelir.",
