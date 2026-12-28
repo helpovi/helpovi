@@ -12,6 +12,7 @@ appId: com.helpovi.bot
       BOT: ada
       TEXT: "Show the month [[scenario: widgets]]"
 - tapOn:
+    id: "bot-.*"
     text: "ada.*"
 - extendedWaitUntil:
     visible:

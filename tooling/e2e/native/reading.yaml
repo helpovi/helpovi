@@ -12,6 +12,7 @@ appId: com.helpovi.bot
       BOT: ada
       TEXT: "First [[scenario: long]]"
 - tapOn:
+    id: "bot-.*"
     text: "ada.*"
 - extendedWaitUntil:
     visible:

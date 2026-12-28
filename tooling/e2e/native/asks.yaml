@@ -39,12 +39,14 @@ appId: com.helpovi.bot
     env:
       DO: approvals
       TEXT: manual
-- tapOn:
-    id: "composer"
-- inputText: "Clean up the old build [[scenario: approval]] Part 1 of the old build can go once nobody needs it. Part 2 of the old build can go once nobody needs it. Part 3 of the old build can go once nobody needs it. Part 4 of the old build can go once nobody needs it. Part 5 of the old build can go once nobody needs it. Part 6 of the old build can go once nobody needs it. Part 7 of the old build can go once nobody needs it. Part 8 of the old build can go once nobody needs it. Part 9 of the old build can go once nobody needs it. Part 10 of the old build can go once nobody needs it. Part 11 of the old build can go once nobody needs it. Part 12 of the old build can go once nobody needs it. Part 13 of the old build can go once nobody needs it. Part 14 of the old build can go once nobody needs it. Part 15 of the old build can go once nobody needs it. Part 16 of the old build can go once nobody needs it. Part 17 of the old build can go once nobody needs it. Part 18 of the old build can go once nobody needs it. Part 19 of the old build can go once nobody needs it. Part 20 of the old build can go once nobody needs it. Part 21 of the old build can go once nobody needs it. Part 22 of the old build can go once nobody needs it. Part 23 of the old build can go once nobody needs it. Part 24 of the old build can go once nobody needs it. Part 25 of the old build can go once nobody needs it. Part 26 of the old build can go once nobody needs it. Part 27 of the old build can go once nobody needs it. Part 28 of the old build can go once nobody needs it. Part 29 of the old build can go once nobody needs it. Part 30 of the old build can go once nobody needs it."
-- runFlow: parts/keys.yaml
-- tapOn:
-    id: "chat-send"
+# Its message is as long as the screen, which Android would type for minutes, so the person sends it
+# from another device.
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: say
+      BOT: default
+      TEXT: "Clean up the old build [[scenario: approval]] Part 1 of the old build can go once nobody needs it. Part 2 of the old build can go once nobody needs it. Part 3 of the old build can go once nobody needs it. Part 4 of the old build can go once nobody needs it. Part 5 of the old build can go once nobody needs it. Part 6 of the old build can go once nobody needs it. Part 7 of the old build can go once nobody needs it. Part 8 of the old build can go once nobody needs it. Part 9 of the old build can go once nobody needs it. Part 10 of the old build can go once nobody needs it. Part 11 of the old build can go once nobody needs it. Part 12 of the old build can go once nobody needs it. Part 13 of the old build can go once nobody needs it. Part 14 of the old build can go once nobody needs it. Part 15 of the old build can go once nobody needs it. Part 16 of the old build can go once nobody needs it. Part 17 of the old build can go once nobody needs it. Part 18 of the old build can go once nobody needs it. Part 19 of the old build can go once nobody needs it. Part 20 of the old build can go once nobody needs it. Part 21 of the old build can go once nobody needs it. Part 22 of the old build can go once nobody needs it. Part 23 of the old build can go once nobody needs it. Part 24 of the old build can go once nobody needs it. Part 25 of the old build can go once nobody needs it. Part 26 of the old build can go once nobody needs it. Part 27 of the old build can go once nobody needs it. Part 28 of the old build can go once nobody needs it. Part 29 of the old build can go once nobody needs it. Part 30 of the old build can go once nobody needs it."
 - extendedWaitUntil:
     visible:
       id: "ask-once"
@@ -82,13 +84,6 @@ appId: com.helpovi.bot
       DO: approvals
       TEXT: ${output.approvals}
 
-# Only on Android: with no keyboard on an iPhone, `hideKeyboard` presses the middle of the screen,
-# which here is a choice of the open question.
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - hideKeyboard
 - tapOn:
     id: "push-later"
     optional: true
@@ -220,14 +215,16 @@ appId: com.helpovi.bot
     when:
       platform: Android
     commands:
-      - scrollUntilVisible:
-          element:
-            id: "secret-0"
-          direction: UP
-          centerElement: true
+      - swipe:
+          start: "50%,40%"
+          end: "50%,55%"
+          duration: 800
 - waitForAnimationToEnd
 - tapOn:
     id: "secret-0"
+- assertVisible:
+    id: "secret-0"
+    focused: true
 - inputText: "phone-value-7319"
 - takeScreenshot: asks-secret
 - runFlow:
@@ -348,6 +345,7 @@ appId: com.helpovi.bot
     timeout: 30000
 - waitForAnimationToEnd
 - longPressOn:
+    id: "bot-.*"
     text: "bora.*"
 - tapOn:
     text: "Pin|Sabitle"
@@ -357,6 +355,7 @@ appId: com.helpovi.bot
     timeout: 10000
 - takeScreenshot: asks-pinned
 - longPressOn:
+    id: "bot-.*"
     text: "bora.*"
 - tapOn:
     text: "Unpin|Sabitlemeyi kaldır"

@@ -29,10 +29,9 @@ appId: com.helpovi.bot
 - tapOn:
     id: "never-addresses"
 - inputText: "anna@buyer.example"
-- extendedWaitUntil:
-    visible:
+- scrollUntilVisible:
+    element:
       id: "never-sentence"
-    timeout: 20000
 - scrollUntilVisible:
     element:
       id: "save-never"
@@ -58,6 +57,12 @@ appId: com.helpovi.bot
 - tapOn:
     id: "never-example-to"
 - inputText: "anna@buyer.example"
+# An Android phone shows only the edge of the button over its keyboard.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
 - scrollUntilVisible:
     element:
       id: "run-never-example"
