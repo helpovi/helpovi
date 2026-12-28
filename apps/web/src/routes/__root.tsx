@@ -7,6 +7,7 @@ import { QueryErrors } from "@/components/query-errors";
 import { PullToRefresh } from "@/components/shell/pull-to-refresh";
 import { TitleStrip } from "@/components/shell/title-bar";
 import { ThemeProvider } from "@/components/theme-provider";
+import { Tooltips } from "@/components/tooltips";
 import { UiWordsProvider } from "@/components/ui-words";
 import { useDesktopLook } from "@/lib/desktop";
 import type { orpc } from "@/utils/orpc";
@@ -62,6 +63,7 @@ function RootComponent() {
           {/* On a phone a toast stands over the message field and the tab bar, never on them. */}
           <Toaster mobileOffset={{ bottom: "calc(env(safe-area-inset-bottom) + 8rem)" }} />
           <QueryErrors />
+          <Tooltips />
         </UiWordsProvider>
       </ThemeProvider>
     </>

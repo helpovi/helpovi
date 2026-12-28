@@ -1,8 +1,11 @@
 import { cn } from "@helpovi/ui/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
-import type { ComponentProps, ReactNode } from "react";
+import { type ComponentProps, type ReactNode, useState } from "react";
 
 import { Spinner } from "./spinner";
+
+/** An unavailable control fades; a busy one stays at full strength, since its words say what runs. */
+const FADED = "not-aria-busy:disabled:opacity-50 aria-disabled:opacity-50";
 
 /**
  * Every button's look, for a `<button>` (`Button`) and for a link or a menu trigger that has to look
@@ -14,22 +17,26 @@ import { Spinner } from "./spinner";
  */
 export const buttonVariants = cva(
   // Raised under the focus, so a neighbour closer than the ring does not cover it.
-  "pressable focus-visible:z-1 inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:shrink-0",
+  "pressable focus-visible:z-1 inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap select-none disabled:pointer-events-none aria-disabled:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        /** The one main action: the ink, solid. */
-        primary: "bg-accent text-accent-ink shadow-field hover:bg-accent-hover",
-        /** Every other labelled action: a faint grey fill with no edge, a step darker under the pointer. */
-        secondary: "bg-fill-1 text-ink hover:bg-fill-2 data-popup-open:bg-fill-2",
+        /**
+         * The one main action: the ink, solid. Unavailable, it is a quiet grey rather than faded ink.
+         * Only its press is animated, so it has full contrast on the first frame it can be pressed.
+         */
+        primary:
+          "bg-accent text-accent-ink shadow-field [transition-property:transform]! hover:bg-accent-hover not-aria-busy:disabled:bg-fill-2 not-aria-busy:disabled:text-ink-2 not-aria-busy:disabled:shadow-none aria-disabled:bg-fill-2 aria-disabled:text-ink-2 aria-disabled:shadow-none",
+        /** Every other labelled action: a grey fill with no edge, a step darker under the pointer. */
+        secondary: `bg-fill-2 text-ink hover:bg-fill-3 data-popup-open:bg-fill-3 ${FADED}`,
         /** A text action beside a main one (Not now, Skip). */
-        quiet: "text-ink-2 hover:bg-fill-2 hover:text-ink data-popup-open:bg-fill-2",
+        quiet: `text-ink-2 hover:bg-fill-2 hover:text-ink data-popup-open:bg-fill-2 ${FADED}`,
         /** A text action in the accent, as in a bar (Edit, Done). */
-        accent: "text-accent hover:bg-accent-soft data-popup-open:bg-accent-soft",
+        accent: `text-accent hover:bg-accent-soft data-popup-open:bg-accent-soft ${FADED}`,
         /** The press that destroys, as a confirmation's own button: solid, so it reads 4.5:1. */
-        danger: "bg-danger text-danger-ink hover:bg-danger/88",
+        danger: `bg-danger text-danger-ink hover:bg-danger/88 ${FADED}`,
         /** A press toward a destructive end that a confirmation or an undo follows (Remove, Revoke). */
-        quietDanger: "text-danger hover:bg-danger-soft data-popup-open:bg-danger-soft",
+        quietDanger: `text-danger hover:bg-danger-soft data-popup-open:bg-danger-soft ${FADED}`,
       },
       size: {
         sm: "relative h-control-sm px-3 text-footnote before:absolute before:-inset-y-2 before:inset-x-0 [&_svg]:size-4",
@@ -45,8 +52,9 @@ export const buttonVariants = cva(
 export type ButtonVariants = VariantProps<typeof buttonVariants>;
 
 /**
- * A button with words. `busy` keeps it pressed-looking and unpressable while its action runs, with
- * a spinner in place of its icon; `type` defaults to `button`, so a form submits only on purpose.
+ * A button with words. `busy` keeps it unpressable while its action runs. A spinner takes the place
+ * of its icon, or lies over its words, so its width stays; a button whose words change to say what
+ * runs shows them beside the spinner. `type` defaults to `button`, so a form submits only on purpose.
  */
 export function Button({
   variant,
@@ -64,6 +72,9 @@ export function Button({
     /** An icon before the words; the spinner takes its place while `busy`. */
     icon?: ReactNode;
   }) {
+  const [idleWords, setIdleWords] = useState(children);
+  if (!busy && typeof children === "string" && children !== idleWords) setIdleWords(children);
+  const covers = busy && !icon && typeof children === "string" && children === idleWords;
   return (
     <button
       type={type}
@@ -72,8 +83,17 @@ export function Button({
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
     >
-      {busy ? <Spinner /> : icon}
-      {children}
+      {covers ? (
+        <span className="relative inline-flex items-center justify-center">
+          <span className="opacity-0">{children}</span>
+          <Spinner className="absolute" />
+        </span>
+      ) : (
+        <>
+          {busy ? <Spinner /> : icon}
+          {children}
+        </>
+      )}
     </button>
   );
 }

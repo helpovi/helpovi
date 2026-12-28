@@ -20,10 +20,13 @@ export function Pressable({
   className,
   disabled,
   fill = false,
+  fades = true,
   ...props
 }: Omit<PressableProps, "children" | "style"> & {
   children: ReactNode;
   className?: string;
+  /** Off for a surface that shows in another way that it takes no press. */
+  fades?: boolean;
   /** Takes the height its place has, as a card does beside a taller one. */
   fill?: boolean;
 }) {
@@ -33,7 +36,7 @@ export function Pressable({
   const still = useReducedMotion();
   const pressed = useSharedValue(0);
   const style = useAnimatedStyle(() => ({
-    opacity: disabled ? 0.5 : still ? 1 - pressed.value * 0.3 : 1,
+    opacity: disabled && fades ? 0.5 : still ? 1 - pressed.value * 0.3 : 1,
     transform: [{ scale: still ? 1 : 1 - pressed.value * 0.03 }],
   }));
   return (

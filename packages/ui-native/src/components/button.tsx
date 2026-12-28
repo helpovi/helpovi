@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react-native";
+import { useState } from "react";
 import { ActivityIndicator, type PressableProps, View } from "react-native";
 import { useCSSVariable } from "uniwind";
 
@@ -27,9 +28,13 @@ const SIZE = {
   lg: { box: "min-h-control-lg px-5 py-2.5", text: "body", slop: 0 },
 } as const;
 
+/** An unavailable main action: a quiet grey rather than faded ink. */
+const UNAVAILABLE = { box: "bg-fill-2", tone: "ink-2" } as const;
+
 /**
- * A button with words, a pill as tall as its words need. `busy` puts a spinner in place of the icon
- * and takes no press; `lg` is as wide as its column. `sm` reaches 44 px with an invisible margin.
+ * A button with words, a pill as tall as its words need. `busy` takes no press and puts a spinner in
+ * place of the icon, or over the words, so the width stays; a button whose words change to say what
+ * runs shows them beside it. `lg` is as wide as its column. `sm` reaches 44 px with an invisible margin.
  */
 export function Button({
   children,
@@ -47,27 +52,42 @@ export function Button({
   busy?: boolean;
   disabled?: boolean;
 }) {
-  const { box, tone } = VARIANT[variant];
+  const [idleWords, setIdleWords] = useState(children);
+  if (!busy && children !== idleWords) setIdleWords(children);
+  const covers = busy && !icon && children === idleWords;
+  const greys = variant === "primary" && disabled && !busy;
+  const { box, tone } = greys ? UNAVAILABLE : VARIANT[variant];
   const { box: room, text, slop } = SIZE[size];
-  const spinner = useCSSVariable(`--color-${tone}`);
+  const spinner = String(useCSSVariable(`--color-${tone}`));
   return (
     <Pressable
       hitSlop={slop}
       disabled={disabled || busy}
+      fades={!busy && !greys}
       // Android says the state alone for a busy button that has no name of its own.
       accessibilityLabel={children}
       accessibilityState={{ busy, disabled: disabled || busy }}
       className={`flex-row items-center justify-center gap-2 rounded-full ${box} ${room}`}
       {...props}
     >
-      {busy ? (
-        <ActivityIndicator size="small" color={String(spinner)} />
+      {busy && !covers ? (
+        <ActivityIndicator size="small" color={spinner} />
       ) : icon ? (
         <Icon icon={icon} size={size === "lg" ? 18 : 16} tone={tone} />
       ) : null}
-      <Text size={text} tone={tone} strong className="shrink text-center">
+      <Text
+        size={text}
+        tone={tone}
+        strong
+        className={`shrink text-center ${covers ? "opacity-0" : ""}`}
+      >
         {children}
       </Text>
+      {covers ? (
+        <View className="absolute inset-0 items-center justify-center">
+          <ActivityIndicator size="small" color={spinner} />
+        </View>
+      ) : null}
     </Pressable>
   );
 }
