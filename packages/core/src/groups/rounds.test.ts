@@ -4,7 +4,7 @@ import { test } from "node:test";
 import type { GroupItem } from "@helpovi/api/schemas/groups";
 
 import { initialRoomState, roomTimeline } from "./room.ts";
-import { betweenBots, roomRows } from "./rounds.ts";
+import { betweenBots, firstNewRow, roomRows } from "./rounds.ts";
 
 const members = [
   { id: "ada", name: "Ada", handle: "ada" },
@@ -78,6 +78,19 @@ test("a reply to a person, a question to nobody and a file stay open", () => {
   assert.equal(is("@bora booked it.\nIs Friday fine?"), false);
   assert.equal(is("The hall is booked."), false);
   assert.equal(is("@bora here it is\nMEDIA:/files/plan.pdf"), false);
+});
+
+test("the first new row is a reply of its own, or the fold that holds it, and never the reader's", () => {
+  const at = (items: GroupItem[], since: number, me = "u1") =>
+    firstNewRow(rows(items), items, since, me);
+  const open = [said(1, "d1"), reply(2, "ada", "Friday."), reply(3, "ada", "Or Monday.")];
+  const [, section] = rows(open).filter((row) => row.kind !== "time");
+  assert.equal(section?.kind, "section");
+  assert.equal(at(open, 2), section?.kind === "section" ? section.turns[1]?.id : undefined);
+  assert.equal(at([...open, said(4, "d2")], 3), null);
+  assert.equal(at([...open, said(4, "d2")], 3, "u2"), "d2");
+  const ended = [...exchange, note(6, "ended")];
+  assert.equal(at(ended, 2), rows(ended).find((row) => row.kind === "fold")?.id);
 });
 
 test("one line names the Bots that only read, and never one that failed or spoke", () => {

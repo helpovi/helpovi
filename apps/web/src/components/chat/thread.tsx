@@ -19,6 +19,7 @@ import { DecisionMadeLine } from "@/components/company/decisions";
 import { HelpersBack } from "./helpers";
 import { MailCameLine } from "./mail-came";
 import { UserMessage } from "./message";
+import { withNewLine } from "./new-line";
 import { FailedLine, StoppedLine } from "./notes";
 import { type PanelNote, usePanelRun } from "./panel-run";
 import { RestoreLine } from "./restore";
@@ -113,6 +114,8 @@ export interface ThreadProps {
   onQueued: (pendingId: string, change: "edit" | "now") => void;
   /** Entries before this index are not drawn (a long chat draws a window near its end). */
   from: number;
+  /** The entry that came first since the reader last had the chat open; null for none. */
+  firstNew: string | null;
   /** More is above: entries outside the window, or older pages. */
   hasEarlier: boolean;
   loadingEarlier: boolean;
@@ -137,6 +140,7 @@ export const Thread = memo(function Thread({
   onTakeBack,
   onQueued,
   from,
+  firstNew,
   hasEarlier,
   loadingEarlier,
   onEarlier,
@@ -162,7 +166,7 @@ export const Thread = memo(function Thread({
           {loadingEarlier ? t("chat.loadingEarlier") : t("chat.earlier")}
         </Button>
       ) : null}
-      {entries.slice(from).map((entry, offset) => {
+      {withNewLine(entries.slice(from), firstNew, (entry, offset) => {
         const index = from + offset;
         const dimmed = editingAt !== -1 && index > editingAt;
         const before = index > from ? entries[index - 1] : undefined;

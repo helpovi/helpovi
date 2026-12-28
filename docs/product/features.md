@@ -13,6 +13,7 @@ What Helpovi does today, area by area. The [feature status](feature-status.md) s
 - **Take messages elsewhere.** Make a reply, a passage or several messages a task that links back to the chat, or send a copy to another Bot with a note.
 - **Voice.** Voice notes, replies read aloud and calls.
 - **Bots that call you.** When you turn it on, a Bot can ring you in the open web or desktop app because you asked it to or because something is important. You choose which Bots may call and for which reasons.
+- **See what is new.** When you come back to a Bot's chat or a group, a line on the web and the desktop marks the first message you have not read.
 - **Chats side by side.** Keep several chats open next to each other in one window.
 - **New Bots in a sentence.** Tell Helpovi what the Bot should do and it sets itself up, or start from scratch, a template or a file. Share a Bot as a link.
 - **Search and run** (Cmd/Ctrl+K) finds Bots, every page, single settings, commands, routines and messages. A setting opens on its own row, and messages can be narrowed to your own, a Bot's or a period.

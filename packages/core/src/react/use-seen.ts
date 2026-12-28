@@ -30,16 +30,27 @@ export function useSeenWhileOpen(
   at: number | null | undefined,
 ): void {
   const last = useRef<{ chat: string; at: number } | null>(null);
+  // How far it was read is known only once the marks are here.
+  const known = useSyncExternalStore(store.subscribe, store.known, store.known);
   useEffect(() => {
-    if (chat === null) {
+    const open = last.current;
+    if (open && open.chat !== chat) {
+      store.leave(open.chat);
       last.current = null;
-      return;
     }
-    if (at === null || at === undefined) return;
-    if (last.current?.chat === chat && last.current.at >= at) return;
+    if (!known || chat === null || at === null || at === undefined) return;
+    if (last.current && last.current.at >= at) return;
+    if (last.current) store.read(chat, at);
+    else store.open(chat, at);
     last.current = { chat, at };
-    store.read(chat, at);
-  }, [store, chat, at]);
+  }, [store, chat, at, known]);
+}
+
+/** How far the conversation on screen was read when it opened; null when nothing in it was new. */
+export function useNewSince(client: AppRouterClient, chat: string | null): number | null {
+  const store = storeOf(client);
+  const read = () => (chat === null ? null : store.newSince(chat));
+  return useSyncExternalStore(store.subscribe, read, read);
 }
 
 /**

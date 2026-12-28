@@ -3,11 +3,13 @@ import { groupView } from "@helpovi/api/schemas/group-id";
 import { GROUP_MAX_FILES } from "@helpovi/api/schemas/group-limits";
 import {
   checkGroupFiles,
+  firstNewRow,
   groupDraftKey,
   outgoingText,
   roomReplies,
   takeableInRoom,
   toNames,
+  useNewSince,
   withoutMentions,
   type FileMark,
   type GroupUpload,
@@ -45,6 +47,7 @@ import { RosterMachines, useBotMachines } from "@/components/roster/machines";
 import { useOnline, useWide } from "@/components/shell/browser";
 import { useShell } from "@/components/shell/shell-context";
 import { useDraft } from "@/lib/use-draft";
+import { client } from "@/utils/orpc";
 
 import { AudienceLine } from "./audience";
 import { RoomComposer, type RoomComposerHandle } from "./room-composer";
@@ -128,6 +131,12 @@ export function RoomScreen({
     onBack,
   });
   const { room, name, audience, members, labelled, entries, working, submit, onStop } = view;
+  const { rows } = view;
+  const since = useNewSince(client, groupView(groupId));
+  const firstNew = useMemo(
+    () => (since === null ? null : firstNewRow(rows, room.items, since, self.id)),
+    [rows, room.items, since, self.id],
+  );
   const focusComposer = useCallback(() => composer.current?.focus(), []);
   // A group shows its Bots' pictures and has no panel for other files, so only pictures are marked.
   const [picture, setPicture] = useState<PanelFile | null>(null);
@@ -358,6 +367,7 @@ export function RoomScreen({
               <RoomThread
                 groupId={groupId}
                 rows={view.rows}
+                firstNew={firstNew}
                 {...(at ? { pointed: at } : {})}
                 members={view.speakers}
                 mentions={members}

@@ -116,6 +116,7 @@ export const chat = {
   loadingEarlier: "Loading earlier messages",
   latest: "Latest",
   today: "Today",
+  newMessages: "New",
   yesterday: "Yesterday",
   you: "You",
   sending: "Sending…",

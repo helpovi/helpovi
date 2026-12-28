@@ -1133,6 +1133,29 @@ export function bySomeoneElse(author: Author | undefined, reader: Reader | null)
   return author.id !== undefined ? author.id !== reader.id : author.name !== reader.name;
 }
 
+/**
+ * The first entry after `since` (ms) that the reader did not write; null when there is none, or when
+ * nothing older is loaded, so the first new one may lie further up.
+ */
+export function firstNewEntry(
+  entries: readonly TimelineEntry[],
+  since: number,
+  reader: Reader | null,
+): string | null {
+  const after = (entry: TimelineEntry) => {
+    const end = entry.kind === "time" ? null : entryEnd(entry);
+    // The marks are whole milliseconds, a stored message's time is not.
+    return end === null ? null : Math.floor(end) > since;
+  };
+  if (!entries.some((entry) => after(entry) === false)) return null;
+  const at = entries.findIndex(
+    (entry) => after(entry) && (entry.kind !== "user" || bySomeoneElse(entry.author, reader)),
+  );
+  // A reply that reviews a routine's result is drawn inside the result.
+  const before = entries[at - 1];
+  return (before?.kind === "routine" && before.reviewed ? before : entries[at])?.id ?? null;
+}
+
 export function lastUserRow(entries: TimelineEntry[]): number | null {
   for (let i = entries.length - 1; i >= 0; i--) {
     const entry = entries[i];

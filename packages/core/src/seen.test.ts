@@ -80,6 +80,24 @@ test("what was read while the server was away reaches it once it is back", async
   assert.deepEqual(written, [{ marks: [{ chat: "ada", at: 9 }] }]);
 });
 
+test("a chat keeps how far it was read while it is open, and one with nothing new keeps nothing", async (t) => {
+  const { client } = server({ ada: 5, bora: 7 });
+  const store = new SeenStore(client);
+  t.after(store.subscribe(() => undefined));
+  await tick();
+  store.open("ada", 9);
+  store.read("ada", 12);
+  assert.deepEqual([store.newSince("ada"), store.current()?.ada], [5, 12]);
+  store.leave("ada");
+  store.open("ada", 12);
+  store.open("bora", 7);
+  store.open("cem", 3);
+  assert.deepEqual(
+    ["ada", "bora", "cem"].map((chat) => store.newSince(chat)),
+    [null, null, null],
+  );
+});
+
 test("this device's marks only move the server's forward, except one set by hand", () => {
   const own = new Map([
     ["ada", 3],

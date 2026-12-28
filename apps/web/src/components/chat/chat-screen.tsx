@@ -3,6 +3,7 @@ import type { ChatPin } from "@helpovi/api/schemas/pins";
 import {
   bySomeoneElse,
   entryOfRow,
+  firstNewEntry,
   questionBefore,
   withQuotes,
   findIn,
@@ -19,6 +20,7 @@ import {
   viewerOf,
   tellsStop,
   takeable,
+  useNewSince,
   withStarter,
   type DraftQuote,
   type FileMark,
@@ -88,7 +90,7 @@ import {
 import { authClient } from "@/lib/auth-client";
 import { useSentFrom } from "@/lib/sent-from";
 import { moveDraft, movedFiles, useDraft } from "@/lib/use-draft";
-import { orpc } from "@/utils/orpc";
+import { client, orpc } from "@/utils/orpc";
 
 import "./chat.css";
 import { AboveBox, AskAwayLine, useCostLine, useMemoryBoxLine } from "./above-box";
@@ -314,6 +316,11 @@ export function ChatScreen({
   // The thread draws from deferred copies, in slices between other work: a long chat opening, or a
   // change every turn reads, never holds the page still while it redraws.
   const drawn = useDeferredValue(entries);
+  const since = useNewSince(client, topic ? null : botId);
+  const firstNew = useMemo(
+    () => (since === null ? null : firstNewEntry(drawn, since, reader)),
+    [drawn, since, reader],
+  );
 
   // A file its Bot worked on again opens by the newest address the conversation gives it.
   const reading = useMemo(() => {
@@ -926,6 +933,7 @@ export function ChatScreen({
                         onTakeBack={compose.takeBack}
                         onQueued={compose.changeQueued}
                         from={from}
+                        firstNew={firstNew}
                         hasEarlier={from > 0 || chat.cursor !== null}
                         loadingEarlier={chat.loadingOlder}
                         onEarlier={onEarlier}

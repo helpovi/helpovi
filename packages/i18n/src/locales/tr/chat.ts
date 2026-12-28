@@ -116,6 +116,7 @@ export const chat: Catalog["chat"] = {
   loadingEarlier: "Eski mesajlar yükleniyor",
   latest: "En yeni",
   today: "Bugün",
+  newMessages: "Yeni",
   yesterday: "Dün",
   you: "Sen",
   sending: "Gönderiliyor…",

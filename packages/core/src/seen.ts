@@ -27,6 +27,8 @@ export class SeenStore {
   private readonly own = new Map<string, number>();
   /** Those of them the server did not take, and whether the conversation was only met. */
   private readonly unsent = new Map<string, boolean>();
+  /** For a conversation on screen with something new in it: how far it was read when it opened. */
+  private readonly since = new Map<string, number>();
   private readonly listeners = new Set<() => void>();
   private release: (() => void) | null = null;
   private writes: Promise<void> = Promise.resolve();
@@ -54,10 +56,32 @@ export class SeenStore {
       this.server = this.marks = null;
       this.own.clear();
       this.unsent.clear();
+      this.since.clear();
     };
   };
 
   readonly current = (): SeenMarks | null => this.marks;
+
+  /** Whether the server said how far each conversation was read. */
+  readonly known = (): boolean => this.marks !== null;
+
+  /** How far the conversation on screen was read when it opened; null when nothing in it was new. */
+  newSince(chat: string): number | null {
+    return this.since.get(chat) ?? null;
+  }
+
+  /** The conversation opens as it stands at `at`. One marked as unread by hand has lost its place. */
+  open(chat: string, at: number): void {
+    const seen = this.marks?.[chat];
+    if (seen !== undefined && seen !== MARKED_UNREAD && seen < at) this.since.set(chat, seen);
+    else this.since.delete(chat);
+    this.read(chat, at);
+  }
+
+  /** The conversation is no longer on screen. */
+  leave(chat: string): void {
+    this.since.delete(chat);
+  }
 
   /** The person looked at the conversation as it stood at `at`. */
   read(chat: string, at: number): void {

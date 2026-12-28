@@ -5,7 +5,14 @@ import type { ChatEvent, HistoryItem } from "@helpovi/api/schemas/chat";
 import type { ListedRun } from "@helpovi/api/schemas/routines";
 
 import { chatReducer, initialChatState, type ChatAction, type ChatState } from "../chat.ts";
-import { entryOfRow, lastUserRow, splitFailure, tellsStop, timeline } from "./timeline.ts";
+import {
+  entryOfRow,
+  firstNewEntry,
+  lastUserRow,
+  splitFailure,
+  tellsStop,
+  timeline,
+} from "./timeline.ts";
 
 const HOUR = 3600;
 const user = (id: string, at: number, text = "hi"): HistoryItem => ({
@@ -38,6 +45,17 @@ const step = (
 });
 const withItems = (items: HistoryItem[]): ChatState =>
   chatReducer(initialChatState, { type: "history", items, cursor: null });
+
+test("the first new entry is one the reader did not write, below something already read", () => {
+  const me = { id: "u1", name: "Deniz" };
+  const entries = timeline(
+    withItems([user("1", 1000), reply("2", 1001.4), user("3", 1002), reply("4", 1003)]),
+  );
+  const last = entries.at(-1)?.id;
+  assert.equal(firstNewEntry(entries, 1_001_400, me), last);
+  assert.equal(firstNewEntry(entries, 1_003_000, me), null);
+  assert.equal(firstNewEntry(entries, 1, me), null, "the first new one may lie further up");
+});
 
 test("a reply's steps and paragraphs form one turn, with work lines between paragraphs", () => {
   const entries = timeline(

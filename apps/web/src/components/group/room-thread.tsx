@@ -11,6 +11,7 @@ import { memo, useMemo, type ReactNode } from "react";
 import { Markdown } from "@/components/chat/markdown";
 import { Mentions, NamedPeople } from "@/components/chat/mention";
 import { MessageMenu, MessagePlaceContext } from "@/components/chat/message-menu";
+import { withNewLine } from "@/components/chat/new-line";
 import { ErrorNote, QuietNote } from "@/components/chat/notes";
 import { PersonBubble } from "@/components/chat/bubbles";
 import {
@@ -40,11 +41,14 @@ const SpeakerSection = memo(function SpeakerSection({
   section,
   member,
   latestReply,
+  firstNew,
   onQuote,
 }: {
   section: Section;
   member: MemberView | undefined;
   latestReply: string | undefined;
+  /** The first reply that is new to the reader, when it is one of these. */
+  firstNew: string | null;
   onQuote: (text: string) => void;
 }) {
   const { t } = useTranslation();
@@ -71,7 +75,7 @@ const SpeakerSection = memo(function SpeakerSection({
         live={section.live}
         at={section.turns[0]?.startedAt ?? null}
       />
-      {section.turns.map((turn) => (
+      {withNewLine(section.turns, firstNew, (turn) => (
         <TakeMark key={turn.id} id={turn.id}>
           <TurnView turn={turn} ctx={ctx} latest={turn.id === latestReply} />
         </TakeMark>
@@ -188,6 +192,7 @@ function RoomTime({ at, now, language }: { at: number; now: number; language: st
 export const RoomThread = memo(function RoomThread({
   groupId,
   rows,
+  firstNew,
   members,
   mentions,
   paused,
@@ -205,6 +210,8 @@ export const RoomThread = memo(function RoomThread({
   pointed?: string;
   groupId: string;
   rows: readonly RoomRow[];
+  /** The row or reply that came first since the reader last had the group open; null for none. */
+  firstNew: string | null;
   /** Everyone who speaks in it, Bots no longer in the group included. */
   members: readonly MemberView[];
   mentions: readonly MemberView[];
@@ -346,6 +353,7 @@ export const RoomThread = memo(function RoomThread({
             section={entry}
             member={members.find((member) => member.id === entry.botId)}
             latestReply={latestReply}
+            firstNew={entry.turns.some(({ id }) => id === firstNew) ? firstNew : null}
             onQuote={onQuote}
           />
         );
@@ -381,7 +389,7 @@ export const RoomThread = memo(function RoomThread({
               </Button>
             </div>
           ) : null}
-          {rows.map((row, index) => draw(row, rows[index - 1]))}
+          {withNewLine(rows, firstNew, (row, index) => draw(row, rows[index - 1]))}
         </div>
       </Mentions.Provider>
     </MessagePlaceContext.Provider>

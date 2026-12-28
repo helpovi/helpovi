@@ -114,6 +114,36 @@ const spokenId = (turn: Section["turns"][number]) =>
   turn.groups.findLast((group) => group.kind === "text")?.id;
 
 /**
+ * The row, or the reply in a speaker's section, the first message after `since` is drawn in; null
+ * when the reader wrote all of them or read none of what is loaded.
+ */
+export function firstNewRow(
+  rows: readonly RoomRow[],
+  items: readonly GroupItem[],
+  since: number,
+  me: string | null,
+): string | null {
+  if (!items.some(({ seq }) => seq <= since)) return null;
+  const fresh = new Set(
+    items.flatMap((item) => {
+      const own =
+        item.kind === "said" &&
+        item.from.kind === "person" &&
+        (item.from.id === null || item.from.id === me);
+      return item.seq > since && item.kind !== "note" && !own ? [item.id] : [];
+    }),
+  );
+  const freshTurn = (row: RoomRow) =>
+    row.kind === "section" ? row.turns.find((turn) => fresh.has(spokenId(turn) ?? "")) : undefined;
+  for (const row of rows) {
+    if (row.kind === "fold" ? row.entries.some(freshTurn) : fresh.has(row.id)) return row.id;
+    const turn = freshTurn(row);
+    if (turn) return turn.id;
+  }
+  return null;
+}
+
+/**
  * The conversation with each ended round put together: two or more replies in a row in which Bots
  * spoke only to each other are one row, and one line names the Bots that read the round and had
  * nothing to add. `people` are the names of those who read the group.
