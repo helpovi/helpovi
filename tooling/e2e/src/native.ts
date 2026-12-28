@@ -151,7 +151,11 @@ async function emulator(): Promise<Device> {
       { detached: true, stdio: "ignore" },
     ).unref();
   const phone = (...args: string[]) => run(adb, ["-s", id, ...args], { maxBuffer: LOG_BYTES });
-  const relays: Awaited<ReturnType<typeof relayTo>>[] = [];
+  const relays: (Awaited<ReturnType<typeof relayTo>> & { to: string })[] = [];
+  // The phone forgets its ways to this Mac whenever its connection drops, as it does once after a start.
+  const lead = async () => {
+    for (const { to, port: here } of relays) await phone("reverse", `tcp:${to}`, `tcp:${here}`);
+  };
   const device: Device = {
     name: "Pixel 9, Android 16",
     system: "android",
@@ -162,9 +166,8 @@ async function emulator(): Promise<Device> {
       await phone("logcat", "-c");
     },
     async reach(to) {
-      const relay = await relayTo(Number(to));
-      relays.push(relay);
-      await phone("reverse", `tcp:${to}`, `tcp:${relay.port}`);
+      relays.push({ ...(await relayTo(Number(to))), to });
+      await lead();
     },
     log: async () => (await phone("logcat", "-d")).stdout,
     person: {
@@ -178,6 +181,7 @@ async function emulator(): Promise<Device> {
       },
       async join() {
         for (const relay of relays) relay.join();
+        await lead();
         await phone("shell", "cmd", "connectivity", "airplane-mode", "disable");
       },
     },
