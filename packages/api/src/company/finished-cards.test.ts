@@ -8,7 +8,9 @@ import { archivedCards, CARDS_ARCHIVED, followFinished, undoArchived } from "./f
 import { reviewBoard } from "./review-board.fixtures";
 
 const DAY = 24 * 60 * 60;
-const ago = (days: number) => Math.floor(Date.now() / 1000) - days * DAY;
+// Read once, so a time a test wrote equals the one it expects after the second has turned.
+const NOW = Math.floor(Date.now() / 1000);
+const ago = (days: number) => NOW - days * DAY;
 const person = { kind: "person" as const, id: "mert" };
 
 async function boardOf(t: TestContext, titles: readonly string[]) {
