@@ -144,8 +144,6 @@ export const chat: Translated = {
     "Non inviato. {{name}} si trova su un altro computer, e in questo spazio di lavoro i Bot lavorano solo sul proprio.",
   notKeptApart:
     "Non inviato. Il computer di {{name}} non ha confermato le impostazioni che proteggono le tue chat. Riprova tra un minuto.",
-  notTaken:
-    "{{name}} ha finito la risposta prima che arrivasse il tuo messaggio, che quindi non è stato inviato.",
   budgetStopped: "{{name}} ha raggiunto il budget di questo mese, quindi ora non lavora.",
   budgetStoppedCompany:
     "Lo spazio di lavoro ha raggiunto il budget di questo mese, quindi {{name}} ora non lavora.",

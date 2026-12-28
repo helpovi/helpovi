@@ -140,7 +140,6 @@ export const chat: Translated = {
     "Chưa gửi. {{name}} ở trên một máy tính khác, còn Bot trong không gian làm việc này chỉ làm việc trên máy tính của mình.",
   notKeptApart:
     "Chưa gửi được. Máy tính chạy {{name}} chưa xác nhận các cài đặt bảo vệ đoạn chat của bạn. Hãy thử lại sau một phút.",
-  notTaken: "{{name}} đã trả lời xong trước khi nhận được tin nhắn này nên tin nhắn chưa được gửi.",
   budgetStopped: "{{name}} đã chạm ngân sách tháng này nên hiện không làm việc.",
   budgetStoppedCompany:
     "Không gian làm việc đã chạm ngân sách tháng này nên {{name}} hiện không làm việc.",

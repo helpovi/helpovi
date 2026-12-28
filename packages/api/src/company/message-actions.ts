@@ -106,8 +106,11 @@ function forgetWaiting(admission: string): void {
 type Receipt = { hash: string; result: Promise<MessageResult> };
 const submissions = new WeakMap<HermesHub, Map<string, Receipt>>();
 
-/** A prompt can steer or cancel queued work before Hermes admits it. Keep the outcome
- * of the entire command, including an uncertain failure, across socket replacement. */
+/**
+ * A prompt can steer or cancel queued work before Hermes admits it, so the outcome of the entire
+ * command is kept across socket replacement. A failure is not: a person who sends the message again
+ * sends it under the same id, and Hermes itself admits a submission once.
+ */
 export async function executeMessage(
   hub: HermesHub,
   profile: string,
@@ -130,7 +133,12 @@ export async function executeMessage(
     return existing.result;
   }
   const result = performMessage(hub, profile, input, operation, computer);
-  receipts.set(key, { hash, result });
+  const receipt = { hash, result };
+  receipts.set(key, receipt);
+  const kept = receipts;
+  result.catch(() => {
+    if (kept.get(key) === receipt) kept.delete(key);
+  });
   if (receipts.size > 4096) {
     const oldest = receipts.keys().next();
     if (!oldest.done) receipts.delete(oldest.value);
@@ -309,18 +317,15 @@ async function deliver(
     // Files join the running work only folded in (Hermes's redirect takes words alone).
     const withFiles = Boolean(input.images?.length || files.length);
     if (how === "queue" || (how === "redirect" && withFiles)) return delivered(await send(true));
-    // A correction refused outright reached no agent (the turn was ending): it goes as a message.
-    const taken = await (how === "redirect"
-      ? bot.redirect(text, topic, author)
-      : bot.steer(text, topic, author, input.images ?? []));
-    if (taken === "taken") return shown(how === "redirect" ? "redirected" : "steered");
-    // The reply had just ended and went on without it. Hermes may have seen it, so only the person
-    // sends it again.
-    if (taken === "declined")
-      throw new ORPCError("NOT_TAKEN", {
-        status: 409,
-        message: "The reply ended before the message reached it. It was not sent.",
-      });
+    let taken = how === "redirect" ? await bot.redirect(text, topic, author) : "declined";
+    if (taken === "taken") return shown("redirected");
+    // Between two steps there is no model request to redirect, and Hermes keeps none of the words:
+    // the reply reads them at its next step.
+    if (taken === "declined") taken = await bot.steer(text, topic, author, input.images ?? []);
+    if (taken === "taken") return shown("steered");
+    // The reply takes no words, and goes on: they are its next turn.
+    if (taken === "declined") return delivered(await send(true));
+    // No agent saw them, because the turn was ending: they go as a message.
   }
   return delivered(await send(false));
 }

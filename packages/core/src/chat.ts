@@ -337,18 +337,16 @@ export type ChatAction =
    * chat, and the new words show as message `id` on its way.
    */
   | { type: "rewound"; rowId: number; id: string; text: string; at: number }
-  /** A send failed; `notTaken` when the reply declined it, `text` when it went with new words. */
+  /** A send failed. */
   | {
       type: "sendFailed";
       id: string;
       stoppedBy?: SendStop;
-      notTaken?: true;
       notKeptApart?: true;
       /** The Bot is on another computer while the workspace keeps Bots on their own. */
       otherComputer?: true;
       /** Other people read the conversation now than when it was written. */
       audienceChanged?: true;
-      text?: string;
     }
   /** The person takes a failed or queued message back (to edit it, or to drop it). */
   | { type: "withdraw"; id: string }
@@ -640,13 +638,6 @@ export const onOtherComputer = (error: unknown): boolean =>
   "code" in error &&
   error.code === "OWN_COMPUTER_ONLY";
 
-/**
- * The server's `NOT_TAKEN`: the running reply declined a message meant to change or join it (it
- * had just ended), so it went nowhere. Hermes may have seen it, so only the person sends it again.
- */
-export const notTakenSend = (error: unknown): boolean =>
-  typeof error === "object" && error !== null && "code" in error && error.code === "NOT_TAKEN";
-
 export function chatReducer(state: ChatState, action: ChatAction): ChatState {
   switch (action.type) {
     case "history": {
@@ -737,26 +728,23 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
       return withState(
         {
           ...state,
-          error: action.notTaken
-            ? "not_taken"
-            : action.notKeptApart
-              ? "not_kept_apart"
-              : action.otherComputer
-                ? "other_computer"
-                : action.audienceChanged
-                  ? "audience_changed"
-                  : action.stoppedBy === "paused"
-                    ? "paused"
-                    : action.stoppedBy
-                      ? `budget_${action.stoppedBy}`
-                      : "send_failed",
+          error: action.notKeptApart
+            ? "not_kept_apart"
+            : action.otherComputer
+              ? "other_computer"
+              : action.audienceChanged
+                ? "audience_changed"
+                : action.stoppedBy === "paused"
+                  ? "paused"
+                  : action.stoppedBy
+                    ? `budget_${action.stoppedBy}`
+                    : "send_failed",
           pending: state.pending.map((message): PendingMessage => {
             if (message.id !== action.id) return message;
             // A queued message whose change failed after it left the queue is in it no more.
             const { takingBack: _was, queueId: _old, ...rest } = message;
             return {
               ...rest,
-              ...(action.text === undefined ? {} : { text: action.text }),
               state: "failed",
             };
           }),

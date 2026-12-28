@@ -136,7 +136,6 @@ export const chat: Translated = {
     "보내지 않았어요. {{name}} 봇은 다른 컴퓨터에 있고, 이 워크스페이스의 봇은 자기 컴퓨터에서만 일해요.",
   notKeptApart:
     "보내지 못했어요. {{name}} 봇이 실행되는 컴퓨터에서 채팅 보호 설정을 확인하지 못했어요. 1분 후에 다시 시도해 주세요.",
-  notTaken: "메시지가 도착하기 전에 {{name}} 봇이 답장을 끝내서 보내지 못했어요.",
   budgetStopped: "{{name}} 봇이 이번 달 예산 한도에 도달해 지금은 일하지 않아요.",
   budgetStoppedCompany:
     "워크스페이스가 이번 달 예산 한도에 도달해 {{name}} 봇이 지금은 일하지 않아요.",

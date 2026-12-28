@@ -148,8 +148,6 @@ export const chat: Translated = {
     "Nicht gesendet. {{name}} ist auf einem anderen Computer, und in diesem Workspace arbeiten Bots nur auf ihrem eigenen.",
   notKeptApart:
     "Nicht gesendet. Der Computer, auf dem {{name}} läuft, hat die Einstellungen zum Schutz deiner Chats nicht bestätigt. Versuch es in einer Minute noch einmal.",
-  notTaken:
-    "{{name}} war mit der Antwort schon fertig, bevor deine Nachricht ankam. Sie wurde deshalb nicht gesendet.",
   budgetStopped:
     "{{name}} hat das Budget für diesen Monat erreicht und arbeitet deshalb gerade nicht.",
   budgetStoppedCompany:

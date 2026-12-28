@@ -143,7 +143,6 @@ export const chat: Translated = {
     "Kò lọ. {{name}} wà lórí kọ̀ǹpútà mìíràn. Ní ibi iṣẹ́ yìí, orí kọ̀ǹpútà tiwọn nìkan ni Bot ti ń ṣiṣẹ́.",
   notKeptApart:
     "Kò lọ. Kọ̀ǹpútà tí {{name}} wà lórí rẹ̀ kò fìdí ààtò tó ń dáàbò bo ìtàkùrọ̀sọ rẹ múlẹ̀. Tún gbìyànjú ní ìṣẹ́jú kan sí i.",
-  notTaken: "{{name}} ti parí èsì yẹn kí àtẹ̀jíṣẹ́ rẹ tó dé, nítorí náà kò lọ.",
   budgetStopped: "{{name}} ti ná ìṣúná oṣù yìí tán, nítorí náà kò ṣiṣẹ́ báyìí.",
   budgetStoppedCompany: "Ibi iṣẹ́ yìí ti ná ìṣúná oṣù yìí tán, nítorí náà {{name}} kò ṣiṣẹ́ báyìí.",
   budgetStoppedTeam: "Ikọ̀ {{name}} ti ná ìṣúná oṣù yìí tán, nítorí náà kò ṣiṣẹ́ báyìí.",

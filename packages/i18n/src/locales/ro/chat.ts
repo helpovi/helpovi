@@ -141,8 +141,6 @@ export const chat: Translated = {
     "Nu s-a trimis. {{name}} este pe alt computer, iar în acest spațiu de lucru Boții lucrează doar pe computerul lor.",
   notKeptApart:
     "Mesajul nu s-a trimis. Computerul pe care rulează {{name}} nu a confirmat setările care îți protejează conversațiile. Încearcă din nou peste un minut.",
-  notTaken:
-    "{{name}} a terminat răspunsul înainte să ajungă mesajul tău, așa că acesta nu s-a trimis.",
   budgetStopped: "{{name}} și-a atins bugetul pe luna aceasta, așa că momentan nu lucrează.",
   budgetStoppedCompany:
     "Spațiul de lucru și-a atins bugetul pe luna aceasta, așa că {{name}} nu lucrează momentan.",

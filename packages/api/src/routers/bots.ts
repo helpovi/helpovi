@@ -429,8 +429,8 @@ export const botsRouter = {
    * question, the message takes the question's place: the question is withdrawn, the reply stopped,
    * and the message sent as the next turn (`instead`). Otherwise it starts the next turn. `images`
    * and `files` are what `bots.upload` answered in this chat; a file goes into the text as the
-   * reference Hermes reads. `NOT_TAKEN` when the reply ended just before a message meant to change or join it: it was not
-   * sent, and the person sends it again. `from` names the desktop app it was sent from; one that
+   * reference Hermes reads. A message the reply cannot take where it stands joins at its next step
+   * or waits as the next turn. `from` names the desktop app it was sent from; one that
    * nothing proves is left out, and the message goes as from a browser.
    */
   send: signedInProcedure
@@ -655,8 +655,7 @@ export const botsRouter = {
   /**
    * Sends the person's own message waiting in the queue into the running reply now, as a message
    * the Bot reads at its next step. When no reply takes it any more, it goes as the next message.
-   * `taken` is false when it already began its own turn. `NOT_TAKEN` as with `send`: it has left the
-   * queue and was not sent.
+   * `taken` is false when it already began its own turn.
    */
   sendQueuedNow: signedInProcedure
     .input(queuedInput)

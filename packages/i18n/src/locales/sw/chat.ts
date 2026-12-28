@@ -144,7 +144,6 @@ export const chat: Translated = {
     "Haukutumwa. {{name}} yuko kwenye kompyuta nyingine, na kila Bot wa eneo hili la kazi hufanya kazi kwenye kompyuta yake tu.",
   notKeptApart:
     "Haukutumwa. Kompyuta anayotumia {{name}} haikuthibitisha mipangilio inayolinda magumzo yako. Jaribu tena baada ya dakika moja.",
-  notTaken: "{{name}} alimaliza jibu hilo kabla ujumbe wako haujamfikia, kwa hiyo haukutumwa.",
   budgetStopped: "{{name}} amefikia bajeti yake ya mwezi huu, kwa hiyo hafanyi kazi sasa.",
   budgetStoppedCompany:
     "Eneo la kazi limefikia bajeti yake ya mwezi huu, kwa hiyo {{name}} hafanyi kazi sasa.",

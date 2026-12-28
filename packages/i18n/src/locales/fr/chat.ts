@@ -148,7 +148,6 @@ export const chat: Translated = {
     "Message non envoyé. {{name}} est sur un autre ordinateur, et les Bots de cet espace de travail ne travaillent que sur le leur.",
   notKeptApart:
     "Message non envoyé. L’ordinateur sur lequel fonctionne {{name}} n’a pas confirmé les paramètres qui protègent vos discussions. Réessayez dans une minute.",
-  notTaken: "Message non envoyé : {{name}} avait déjà terminé cette réponse.",
   budgetStopped: "{{name}} a atteint son budget du mois et ne travaille pas pour le moment.",
   budgetStoppedCompany:
     "L’espace de travail a atteint son budget du mois : {{name}} ne travaille pas pour le moment.",

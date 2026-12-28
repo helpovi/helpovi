@@ -142,8 +142,6 @@ export const chat: Translated = {
     "Nuk u dërgua. {{name}} ndodhet në një kompjuter tjetër dhe në këtë hapësirë pune Botët punojnë vetëm në kompjuterin e vet.",
   notKeptApart:
     "Nuk u dërgua. Kompjuteri ku punon {{name}} nuk i konfirmoi cilësimet që mbrojnë bisedat e tua. Provo përsëri pas një minute.",
-  notTaken:
-    "{{name}} e mbaroi përgjigjen para se t’i arrinte mesazhi yt, prandaj mesazhi nuk u dërgua.",
   budgetStopped: "{{name}} e ka mbaruar buxhetin e këtij muaji, prandaj nuk punon tani.",
   budgetStoppedCompany:
     "Hapësira e punës e ka mbaruar buxhetin e këtij muaji, prandaj {{name}} nuk punon tani.",

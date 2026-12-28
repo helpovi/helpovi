@@ -144,8 +144,6 @@ export const chat: Translated = {
     "Niet verstuurd. {{name}} zit op een andere computer, en in deze werkruimte werken Bots alleen op hun eigen computer.",
   notKeptApart:
     "Niet verstuurd. De computer waarop {{name}} draait, heeft de instellingen die je chats beschermen niet bevestigd. Probeer het over een minuut opnieuw.",
-  notTaken:
-    "Je bericht is niet verstuurd: {{name}} was al klaar met dat antwoord toen het aankwam.",
   budgetStopped: "{{name}} heeft het budget voor deze maand bereikt en werkt dus nu niet.",
   budgetStoppedCompany:
     "De werkruimte heeft het budget voor deze maand bereikt, dus {{name}} werkt nu niet.",

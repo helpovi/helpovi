@@ -177,8 +177,6 @@ export function useSendProblem(
   switch (error) {
     case "send_failed":
       return { text: t("chat.sendFailed") };
-    case "not_taken":
-      return { text: t("chat.notTaken", { name }) };
     case "audience_changed":
       return { text: t("groups.people.changed") };
     case "not_kept_apart":

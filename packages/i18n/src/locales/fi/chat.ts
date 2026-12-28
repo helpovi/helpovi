@@ -143,8 +143,6 @@ export const chat: Translated = {
     "Ei lähetetty. {{name}} on toisella tietokoneella, ja tässä työtilassa Botit työskentelevät vain omalla tietokoneellaan.",
   notKeptApart:
     "Ei lähetetty. Tietokone, jolla {{name}} toimii, ei vahvistanut keskustelujasi suojaavia asetuksia. Yritä uudelleen hetken päästä.",
-  notTaken:
-    "{{name}} sai vastauksen valmiiksi ennen kuin viestisi ehti perille, joten sitä ei lähetetty.",
   budgetStopped: "{{name}} on käyttänyt tämän kuun budjettinsa, joten se ei nyt työskentele.",
   budgetStoppedCompany:
     "Työtilan tämän kuun budjetti on käytetty, joten {{name}} ei nyt työskentele.",

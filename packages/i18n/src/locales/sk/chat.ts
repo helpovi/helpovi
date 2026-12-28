@@ -143,8 +143,6 @@ export const chat: Translated = {
     "Neodoslané. {{name}} je na inom počítači a v tomto pracovnom priestore pracujú Boty iba na vlastnom.",
   notKeptApart:
     "Neodoslané. Počítač, na ktorom beží {{name}}, nepotvrdil nastavenia, ktoré chránia vaše čety. Skúste to znova o minútu.",
-  notTaken:
-    "Bot {{name}} dokončil odpoveď skôr, než k nemu vaša správa dorazila, preto sa neodoslala.",
   budgetStopped: "Bot {{name}} vyčerpal rozpočet na tento mesiac, preto teraz nepracuje.",
   budgetStoppedCompany:
     "Pracovný priestor vyčerpal rozpočet na tento mesiac, preto Bot {{name}} teraz nepracuje.",

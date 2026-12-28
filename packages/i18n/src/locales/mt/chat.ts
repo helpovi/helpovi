@@ -143,8 +143,6 @@ export const chat: Translated = {
     "Ma ntbagħatx. Il-Bot {{name}} qiegħed fuq kompjuter ieħor, u f’dan l-ispazju tax-xogħol il-Bots jaħdmu biss fuq il-kompjuter tagħhom.",
   notKeptApart:
     "Ma ntbagħatx. Il-kompjuter li jaħdem fuqu l-Bot {{name}} ma kkonfermax is-settings li jipproteġu ċ-chats tiegħek. Erġa’ pprova wara minuta.",
-  notTaken:
-    "Ir-risposta ta’ {{name}} spiċċat qabel ma wasal il-messaġġ tiegħek, għalhekk ma ntbagħatx.",
   budgetStopped:
     "Il-Bot {{name}} laħaq il-baġit ta’ dan ix-xahar, għalhekk bħalissa mhux qed jaħdem.",
   budgetStoppedCompany:

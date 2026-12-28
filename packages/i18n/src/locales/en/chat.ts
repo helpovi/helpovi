@@ -138,7 +138,6 @@ export const chat = {
     "Not sent. {{name}} is on another computer, and Bots in this workspace work only on their own.",
   notKeptApart:
     "Not sent. The computer {{name}} runs on didn’t confirm the settings that protect your chats. Try again in a minute.",
-  notTaken: "{{name}} finished that reply before your message reached it, so it wasn’t sent.",
   budgetStopped: "{{name}} reached its budget for this month, so it isn’t working now.",
   budgetStoppedCompany:
     "The workspace reached its budget for this month, so {{name}} isn’t working now.",

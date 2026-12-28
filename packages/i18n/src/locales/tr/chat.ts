@@ -138,7 +138,6 @@ export const chat: Catalog["chat"] = {
     "Gönderilmedi. {{name}} başka bir bilgisayarda; bu çalışma alanında Bot’lar yalnızca kendi bilgisayarında çalışır.",
   notKeptApart:
     "Gönderilmedi. {{name}} Bot’unun çalıştığı bilgisayar, sohbetlerini koruyan ayarları doğrulamadı. Bir dakika sonra yeniden dene.",
-  notTaken: "{{name}} mesajın ulaşmadan o cevabı bitirdi, bu yüzden mesajın gönderilmedi.",
   budgetStopped: "{{name}} bu ayki bütçesine ulaştı, bu yüzden şu an çalışmıyor.",
   budgetStoppedCompany:
     "Çalışma alanı bu ayki bütçesine ulaştı, bu yüzden {{name}} şu an çalışmıyor.",

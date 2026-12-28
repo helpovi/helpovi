@@ -452,33 +452,6 @@ test("a message the server does not accept shows that it was not sent", async ({
   });
 });
 
-test("a message the reply finished before it reached shows that it was not sent", async ({
-  capture,
-}) => {
-  await capture("chat-not-taken", async (page) => {
-    await openChat(page);
-    // Hermes declines a redirect whose reply ended as it arrived; the server answers NOT_TAKEN.
-    await page.route(/\/rpc\/bots\/send/, (route) =>
-      route.fulfill({
-        status: 409,
-        contentType: "application/json",
-        body: JSON.stringify({
-          json: { defined: false, code: "NOT_TAKEN", status: 409, message: "NOT_TAKEN" },
-        }),
-      }),
-    );
-    const message = smokeMessage();
-    await composer(page).fill(message);
-    await composer(page).press("Enter");
-    // Only this note names the Bot; a send that failed on the way does not.
-    await expect(page.getByRole("log").getByRole("alert")).toContainText("ada");
-    await expect(
-      page.getByRole("log").getByText(message, { exact: true }),
-      "the unsent message stays, so it can be sent again",
-    ).toHaveCount(1);
-  });
-});
-
 test("a Bot that does not exist shows that it is gone and links back", async ({
   page,
   capture,

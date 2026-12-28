@@ -133,20 +133,6 @@ test("a failed send stays visible as failed", () => {
   assert.equal(s.state, "idle");
 });
 
-test("a queued message the reply declined as it ended shows as not sent, with its new words and out of the queue", () => {
-  const s = run([
-    { type: "sent", id: "m1", text: "first", at: 1 },
-    { type: "accepted", id: "m1", mode: "queued", queueId: "a1" },
-    { type: "takingBack", id: "m1", how: "again" },
-    { type: "sendFailed", id: "m1", notTaken: true, text: "first, now" },
-  ]);
-  assert.equal(s.error, "not_taken");
-  assert.deepEqual(
-    s.pending.map((m) => [m.text, m.state, m.queueId, m.takingBack]),
-    [["first, now", "failed", undefined, undefined]],
-  );
-});
-
 test("a message sent again with new words drops it and what followed, shows the new words at once and keeps them through the server's echo", () => {
   const reply: HistoryItem = {
     kind: "message",

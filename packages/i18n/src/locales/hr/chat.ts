@@ -142,8 +142,6 @@ export const chat: Translated = {
     "Poruka nije poslana. {{name}} je na drugom računalu, a u ovom radnom prostoru Botovi rade samo na svom.",
   notKeptApart:
     "Poruka nije poslana. Računalo na kojem {{name}} radi nije potvrdilo postavke koje štite vaše razgovore. Pokušajte ponovno za minutu.",
-  notTaken:
-    "Bot {{name}} dovršio je odgovor prije nego što mu je vaša poruka stigla pa nije poslana.",
   budgetStopped: "Proračun Bota {{name}} za ovaj mjesec je dosegnut, pa trenutačno ne radi.",
   budgetStoppedCompany:
     "Proračun radnog prostora za ovaj mjesec je dosegnut. {{name}} zato trenutačno ne radi.",

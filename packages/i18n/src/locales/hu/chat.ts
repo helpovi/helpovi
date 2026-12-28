@@ -147,7 +147,6 @@ export const chat: Translated = {
     "Nem ment el. {{name}} egy másik számítógépen van, és ezen a munkaterületen a Botok csak a saját számítógépükön dolgoznak.",
   notKeptApart:
     "Az üzenet nem ment el. {{name}} számítógépe nem igazolta vissza a csevegéseidet védő beállításokat. Próbáld újra egy perc múlva.",
-  notTaken: "{{name}} befejezte a választ, mielőtt az üzeneted odaért volna, ezért az nem ment el.",
   budgetStopped: "{{name}} elérte az e havi költségkeretét, ezért most nem dolgozik.",
   budgetStoppedCompany:
     "A munkaterület elérte az e havi költségkeretét, ezért {{name}} most nem dolgozik.",

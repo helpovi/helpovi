@@ -141,7 +141,6 @@ export const chat: Translated = {
     "Sõnum jäi saatmata. {{name}} on teises arvutis, aga selles tööruumis töötavad Botid ainult oma arvutis.",
   notKeptApart:
     "Sõnum jäi saatmata. Arvuti, kus {{name}} töötab, ei kinnitanud seadeid, mis sinu vestlusi kaitsevad. Proovi minuti pärast uuesti.",
-  notTaken: "{{name}} lõpetas vastuse enne, kui sinu sõnum kohale jõudis, seega jäi see saatmata.",
   budgetStopped: "Boti {{name}} selle kuu eelarve on täis, seega ta praegu ei tööta.",
   budgetStoppedCompany: "Tööruumi kuulimiit on täis, seega {{name}} praegu ei tööta.",
   budgetStoppedTeam: "{{name}} praegu ei tööta: tema tiimi selle kuu eelarve on täis.",

@@ -146,7 +146,6 @@ export const chat: Translated = {
     "Bai tafi ba. {{name}} na kan wata kwamfuta, kuma a wannan wurin aiki kowane Bot na aiki ne a kwamfutarsa kaɗai.",
   notKeptApart:
     "Bai tafi ba. Kwamfutar da {{name}} ke aiki a kanta ba ta tabbatar da saitunan da ke kare hirarrakinku ba. Ku sake gwadawa nan da minti ɗaya.",
-  notTaken: "An gama waccan amsar kafin saƙonku ya isa ga {{name}}, don haka bai tafi ba.",
   budgetStopped:
     "Kasafin kuɗin {{name}} na wannan watan ya ƙare, don haka Bot ɗin ba ya aiki yanzu.",
   budgetStoppedCompany:

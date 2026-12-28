@@ -132,7 +132,6 @@ export const chat: Translated = {
   sendFailed: "消息发送失败，请检查网络后重新发送。",
   otherComputer: "消息没有发送。{{name}} 在另一台电脑上，而这个工作区的 Bot 只在自己的电脑上工作。",
   notKeptApart: "消息未发送。{{name}} 所在的电脑没有确认保护聊天内容的设置，请一分钟后重试。",
-  notTaken: "消息送达前，{{name}} 已经回复完毕，所以没有发送。",
   budgetStopped: "{{name}} 本月预算已达上限，所以暂时没有工作。",
   budgetStoppedCompany: "工作区本月预算已达上限，所以 {{name}} 暂时没有工作。",
   budgetStoppedTeam: "{{name}} 所在团队本月预算已达上限，所以它暂时没有工作。",

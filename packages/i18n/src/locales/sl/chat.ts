@@ -142,8 +142,6 @@ export const chat: Translated = {
     "Ni poslano. {{name}} je na drugem računalniku, Boti v tem delovnem prostoru pa delajo samo na svojem.",
   notKeptApart:
     "Ni poslano. Računalnik, na katerem deluje {{name}}, ni potrdil nastavitev, ki varujejo vaše klepete. Poskusite znova čez minuto.",
-  notTaken:
-    "Bot {{name}} je odgovor končal, še preden je prejel vaše sporočilo, zato to ni bilo poslano.",
   budgetStopped: "Bot {{name}} je dosegel svoj proračun za ta mesec, zato zdaj ne dela.",
   budgetStoppedCompany:
     "Delovni prostor je dosegel svoj proračun za ta mesec, zato Bot {{name}} zdaj ne dela.",

@@ -143,7 +143,6 @@ export const chat: Translated = {
     "Neišsiųsta. {{name}} yra kitame kompiuteryje, o šios darbo erdvės Botai dirba tik savo kompiuteryje.",
   notKeptApart:
     "Neišsiųsta. Kompiuteris, kuriame veikia {{name}}, nepatvirtino nustatymų, saugančių jūsų pokalbius. Bandykite dar kartą po minutės.",
-  notTaken: "{{name}} baigė atsakymą anksčiau, nei gavo jūsų žinutę, todėl ji neišsiųsta.",
   budgetStopped: "{{name}} pasiekė šio mėnesio biudžetą, todėl dabar nedirba.",
   budgetStoppedCompany: "Darbo erdvė pasiekė šio mėnesio biudžetą, todėl {{name}} dabar nedirba.",
   budgetStoppedTeam:

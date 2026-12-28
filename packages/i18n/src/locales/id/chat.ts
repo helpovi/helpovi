@@ -148,8 +148,6 @@ export const chat: Translated = {
     "Tidak terkirim. {{name}} ada di komputer lain, sedangkan Bot di ruang kerja ini hanya bekerja di komputernya sendiri.",
   notKeptApart:
     "Tidak terkirim. Komputer tempat {{name}} berjalan belum mengonfirmasi pengaturan yang melindungi chat Anda. Tunggu sebentar, lalu coba lagi.",
-  notTaken:
-    "{{name}} sudah menyelesaikan balasan itu sebelum pesan Anda sampai, jadi pesannya tidak dikirim.",
   budgetStopped: "{{name}} sudah mencapai batas anggaran bulan ini, jadi sekarang tidak bekerja.",
   budgetStoppedCompany:
     "Ruang kerja sudah mencapai batas anggaran bulan ini, jadi {{name}} sekarang tidak bekerja.",

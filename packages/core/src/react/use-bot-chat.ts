@@ -23,7 +23,6 @@ import {
   audienceChanged,
   notKeptApart,
   onOtherComputer,
-  notTakenSend,
   rowReactions,
   type ChatAction,
   type ChatState,
@@ -348,7 +347,7 @@ export function useBotChat({
         dispatch({
           type: "sendFailed",
           id,
-          ...(stoppedBy ? { stoppedBy } : notTakenSend(error) ? { notTaken: true as const } : {}),
+          ...(stoppedBy ? { stoppedBy } : {}),
           ...(notKeptApart(error) ? { notKeptApart: true as const } : {}),
           ...(onOtherComputer(error) ? { otherComputer: true as const } : {}),
           ...(audienceChanged(error) ? { audienceChanged: true as const } : {}),
@@ -439,17 +438,10 @@ export function useBotChat({
       // It leaves the queue before the answer says where its changed copy went, so it stays till then.
       dispatch({ type: "takingBack", id: pendingId, how: "again" });
       const result = await change(message.queueId).catch((error: unknown) => {
-        if (!notTakenSend(error)) {
-          if (audienceChanged(error)) onAudienceRef.current?.();
-          dispatch({ type: "takingBack", id: pendingId, how: null });
-          throw error;
-        }
-        // It left the queue, and the reply declined it: it waits to be sent again.
-        const words = text(message);
-        dispatch({ type: "sendFailed", id: pendingId, notTaken: true, text: words });
-        return null;
+        if (audienceChanged(error)) onAudienceRef.current?.();
+        dispatch({ type: "takingBack", id: pendingId, how: null });
+        throw error;
       });
-      if (!result) return true;
       if (!result.taken || !result.sent) {
         dispatch({ type: "takingBack", id: pendingId, how: null });
         return false;

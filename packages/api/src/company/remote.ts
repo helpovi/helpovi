@@ -250,7 +250,6 @@ export class RemoteHome {
           error.code === "PRECONDITION_FAILED" ||
           error.code === "BAD_REQUEST" ||
           error.code === "NOT_FOUND" ||
-          error.code === "NOT_TAKEN" ||
           error.code === "BAD_GATEWAY" ||
           (command.kind === "ability" &&
             [
@@ -266,9 +265,7 @@ export class RemoteHome {
           error.code,
           error.code === "SKILL_REFUSED"
             ? { status: 422 }
-            : error.code === "NOT_TAKEN" ||
-                error.code.startsWith("SKILL_") ||
-                error.code === "NOT_UNDOABLE"
+            : error.code.startsWith("SKILL_") || error.code === "NOT_UNDOABLE"
               ? { status: 409 }
               : {},
         );

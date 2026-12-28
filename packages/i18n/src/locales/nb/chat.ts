@@ -142,7 +142,6 @@ export const chat: Translated = {
     "Ikke sendt. {{name}} er på en annen datamaskin, og i dette arbeidsområdet jobber Botene bare på sin egen.",
   notKeptApart:
     "Ikke sendt. Datamaskinen {{name}} kjører på, bekreftet ikke innstillingene som beskytter chattene dine. Prøv igjen om et minutt.",
-  notTaken: "{{name}} ble ferdig med svaret før meldingen din kom frem, så den ble ikke sendt.",
   budgetStopped: "{{name}} har nådd månedsbudsjettet sitt, så Boten jobber ikke nå.",
   budgetStoppedCompany: "Arbeidsområdet har nådd månedsbudsjettet, så {{name}} jobber ikke nå.",
   budgetStoppedTeam: "Teamet til {{name}} har nådd månedsbudsjettet, så {{name}} jobber ikke nå.",

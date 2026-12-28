@@ -141,8 +141,6 @@ export const chat: Translated = {
     "Nie wysłano. {{name}} działa na innym komputerze, a w tym obszarze roboczym Boty pracują tylko na swoim.",
   notKeptApart:
     "Nie wysłano. Komputer, na którym działa {{name}}, nie potwierdził ustawień chroniących twoje czaty. Spróbuj ponownie za minutę.",
-  notTaken:
-    "Bot {{name}} skończył odpowiadać, zanim dotarła do niego twoja wiadomość, więc jej nie wysłano.",
   budgetStopped: "{{name}} ma wykorzystany budżet na ten miesiąc, więc teraz nie pracuje.",
   budgetStoppedCompany:
     "Obszar roboczy ma wykorzystany budżet na ten miesiąc, więc {{name}} teraz nie pracuje.",

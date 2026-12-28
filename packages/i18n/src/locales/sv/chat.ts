@@ -144,7 +144,6 @@ export const chat: Translated = {
     "Inte skickat. {{name}} finns på en annan dator, och i den här arbetsytan jobbar Botar bara på sin egen dator.",
   notKeptApart:
     "Inte skickat. Datorn där {{name}} körs bekräftade inte inställningarna som skyddar dina chattar. Försök igen om en minut.",
-  notTaken: "{{name}} hann bli klar med svaret innan meddelandet kom fram, så det skickades inte.",
   budgetStopped: "Gränsen för {{name}} är nådd för den här månaden, så {{name}} jobbar inte nu.",
   budgetStoppedCompany:
     "Arbetsytans budget för den här månaden är nådd, så {{name}} jobbar inte nu.",

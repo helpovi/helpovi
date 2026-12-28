@@ -142,7 +142,6 @@ export const chat: Translated = {
     "Ziņa nav nosūtīta. {{name}} ir citā datorā, un šajā darbvietā Boti strādā tikai savā datorā.",
   notKeptApart:
     "Ziņa nav nosūtīta. Dators, kurā darbojas Bots {{name}}, neapstiprināja iestatījumus, kas aizsargā jūsu čatus. Pēc minūtes mēģiniet vēlreiz.",
-  notTaken: "{{name}} pabeidza atbildi, pirms saņēma jūsu ziņu, tāpēc tā nav nosūtīta.",
   budgetStopped: "{{name}} sasniedza šī mēneša budžetu, tāpēc pašlaik nestrādā.",
   budgetStoppedCompany: "Darbvieta sasniedza šī mēneša budžetu, tāpēc {{name}} pašlaik nestrādā.",
   budgetStoppedTeam:

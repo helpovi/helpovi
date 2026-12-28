@@ -145,8 +145,6 @@ export const chat: Translated = {
     "Mensagem não enviada. {{name}} está noutro computador e, neste espaço de trabalho, os Bots só trabalham no seu próprio computador.",
   notKeptApart:
     "Mensagem não enviada. O computador onde {{name}} trabalha não confirmou as definições que protegem as tuas conversas. Tenta novamente daqui a um minuto.",
-  notTaken:
-    "{{name}} terminou essa resposta antes de receber a tua mensagem, que por isso não foi enviada.",
   budgetStopped: "{{name}} atingiu o orçamento deste mês, por isso não está a trabalhar agora.",
   budgetStoppedCompany:
     "O espaço de trabalho atingiu o orçamento deste mês, por isso {{name}} não está a trabalhar agora.",

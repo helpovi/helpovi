@@ -68,6 +68,22 @@ test("a person edits their own message, never one that another person's words fo
   assert.deepEqual(did, ["send"]);
 });
 
+test("a message that failed goes when the person sends it again, and one that went goes once", async (t) => {
+  const { hub, did } = chat(t, []);
+  const bot = hub.bot("ada");
+  const { send } = bot;
+  Object.assign(bot, { send: async () => Promise.reject(new Error("Hermes is away.")) });
+  const operation = randomUUID();
+  const input = { topic: "t1", author: deniz, text: "Hello", clientId: "m1" };
+  const again = () =>
+    executeMessage(hub, "ada", { op: "send", input, body: input.text }, operation);
+  await assert.rejects(again(), /away/);
+  Object.assign(bot, { send });
+  assert.deepEqual(await again(), { op: "send", sent: { mode: "sent" } });
+  await again();
+  assert.deepEqual(did, ["send"]);
+});
+
 test("a lost conversation of one's own stops whole; a shared one only for its own turn", async (t) => {
   const withdraw = (hub: HermesHub, own: boolean) =>
     executeMessage(

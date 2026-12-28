@@ -132,7 +132,12 @@ test("a chat exports in the asked format with secrets hidden as asked, and a ref
  * `prompt.cancel`, `prompt.submit`, `session.steer` and `prompt.background` answer at 1.0.5.
  */
 async function busyBot(
-  options: { started?: string[]; running?: string; redirected?: "refused" | "declined" } = {},
+  options: {
+    started?: string[];
+    running?: string;
+    redirected?: "refused" | "declined";
+    steered?: "declined";
+  } = {},
 ) {
   const hermes: { event?: (event: BotEvent) => void } = {};
   const did: string[] = [];
@@ -157,7 +162,7 @@ async function busyBot(
     runningAdmission: async () => options.running ?? null,
     steer: async (text: string, _topic: unknown, _author: unknown, images: unknown[] = []) => {
       did.push(`steer ${text}${images.length ? ` (${images.length} picture)` : ""}`);
-      return "taken" as const;
+      return options.steered ?? ("taken" as const);
     },
     redirect: async (text: string) => {
       did.push(`redirect ${text}`);
@@ -329,7 +334,7 @@ test("the name of whoever takes a lookout note to the Bot names no file in the b
   assert.ok(!did[0]?.includes("@file:"));
 });
 
-test("a change of course no agent saw goes as a message; one the reply declined as it ended is not sent and says so", async () => {
+test("a change of course no agent saw goes as a message; one between two steps joins at the next, else waits as the next turn", async () => {
   const session = await owner();
   const asOwner = (hub: HermesHub) => ({ context: busyContext(session, hub) });
   const unseen = await busyBot({ redirected: "refused" });
@@ -342,15 +347,18 @@ test("a change of course no agent saw goes as a message; one the reply declined 
   assert.equal(unseen.did[1]?.endsWith("change course"), true);
 
   const declined = await busyBot({ redirected: "declined" });
-  await assert.rejects(
+  const change = (bot: typeof declined) =>
     call(
       appRouter.bots.send,
-      { botId: declined.botId, text: "change course", how: "redirect" },
-      asOwner(declined.hub),
-    ),
-    refused("NOT_TAKEN"),
-  );
-  assert.equal(declined.did.length, 1, "Hermes may have seen it, so it is never sent again");
+      { botId: bot.botId, text: "change course", how: "redirect" },
+      asOwner(bot.hub),
+    );
+  assert.deepEqual(await change(declined), { mode: "steered" });
+  assert.deepEqual(declined.did, ["redirect change course", "steer change course"]);
+
+  const closed = await busyBot({ redirected: "declined", steered: "declined" });
+  assert.deepEqual(await change(closed), { mode: "queued", id: "a9" });
+  assert.equal(closed.did.at(-1), "send change course (queued)");
 });
 
 test("a spoken turn while a reply runs stops that reply by its admission and runs next, never shown as waiting", async () => {

@@ -148,7 +148,6 @@ export const chat: Translated = {
     "Ekki sent. {{name}} er á annarri tölvu og Bottar á þessu vinnusvæði vinna aðeins á sinni eigin.",
   notKeptApart:
     "Fór ekki. Tölvan sem {{name}} keyrir á staðfesti ekki stillingarnar sem vernda samtölin þín. Reyndu aftur eftir mínútu.",
-  notTaken: "{{name}} lauk svarinu áður en skilaboðin bárust og þess vegna fóru þau ekki.",
   budgetStopped: "{{name}} hefur náð fjárheimild mánaðarins og vinnur því ekki núna.",
   budgetStoppedCompany:
     "Vinnusvæðið hefur náð fjárheimild mánaðarins, svo {{name}} vinnur ekki núna.",

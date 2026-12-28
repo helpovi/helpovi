@@ -151,8 +151,6 @@ export const chat: Translated = {
     "Níor seoladh an teachtaireacht. Tá {{name}} ar ríomhaire eile, agus ní oibríonn Botanna sa spás oibre seo ach ar a ríomhaire féin.",
   notKeptApart:
     "Níor seoladh í. Níor dheimhnigh an ríomhaire a bhfuil {{name}} ag rith air na socruithe a chosnaíonn do chuid comhráite. Bain triail eile as i gceann nóiméid.",
-  notTaken:
-    "Chríochnaigh {{name}} an freagra sin sular tháinig do theachtaireacht, mar sin níor seoladh í.",
   budgetStopped: "Tá buiséad na míosa seo caite ag {{name}}, mar sin níl sé ag obair faoi láthair.",
   budgetStoppedCompany:
     "Tá buiséad na míosa seo caite ag an spás oibre, mar sin níl {{name}} ag obair faoi láthair.",
