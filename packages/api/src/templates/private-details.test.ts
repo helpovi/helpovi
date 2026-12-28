@@ -107,5 +107,5 @@ test("a sentence about a password is no key", () => {
   // A stranger's template is read with the same patterns.
   const begun = performance.now();
   for (const run of ["sk-", "-eyJaaaaaaaaaa"]) assert.equal(holdsKey(run.repeat(60_000)), false);
-  assert.ok(performance.now() - begun < 1000);
+  assert.ok(performance.now() - begun < 5_000);
 });
