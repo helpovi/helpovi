@@ -18,6 +18,7 @@
 // `found` says where the working folder has files named TEXT; `person` reads the owner's own settings
 // and `look` changes those that LOOK names; `level` sets which notes of BOT they hear to LEVEL;
 // `waits` has BOT wait in its chat for the done task TEXT, and with BACK=yes come back in a day;
+// `missed` has BOT note that it did not know the subject TEXT;
 // `dataset` puts data named TEXT, which BOT keeps, on the list of what the workspace relies on.
 const call = (path, input) => {
   const answer = http.post(`${PEOPLE}/rpc/${path}`, { body: JSON.stringify({ input }) });
@@ -122,6 +123,11 @@ const acts = {
         : { condition: on, label: TEXT, next: "Write the offer" };
     const action = JSON.stringify({ action: "waits.set", input });
     say(`Tell me when [[scenario: call run_helpovi_action|${action}]]`);
+  },
+  missed() {
+    const input = { subject: TEXT, question: "How long is it?" };
+    const action = JSON.stringify({ action: "lessons.missed", input });
+    say(`What about it? [[scenario: call run_helpovi_action|${action}]]`);
   },
   raise() {
     say(`Ask me first [[scenario: escalate ${TEXT}|60]]`);

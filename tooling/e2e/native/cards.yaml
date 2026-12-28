@@ -26,6 +26,11 @@ appId: com.helpovi.bot
       id: "ask-question"
     timeout: 60000
 - takeScreenshot: cards-question
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
 # The keyboard leaves room for the end of a long card only. The swipe starts in the chat: the middle
 # of the screen may be the message box.
 - repeat:
@@ -62,6 +67,11 @@ appId: com.helpovi.bot
     visible:
       text: ".*Recorded as a decision.*"
     timeout: 60000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
 # The card stands over the reply, out of view on a short screen.
 - scrollUntilVisible:
     element:

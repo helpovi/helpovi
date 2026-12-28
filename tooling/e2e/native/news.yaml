@@ -1,0 +1,133 @@
+# What a person finds on coming back to a chat: one line over the first message that came since, and
+# none the next time. And what the Bot did not know, listed on its page to be taught from there.
+appId: com.helpovi.bot
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow: parts/pair.yaml
+- evalScript: ${output.first = "First " + Date.now()}
+- evalScript: ${output.second = "Second " + Date.now()}
+# A long number would read as a card's, which the server keeps out of the list.
+- evalScript: ${output.subject = "Return period " + (Date.now() % 10000)}
+- extendedWaitUntil:
+    visible:
+      id: "bot-.*"
+      text: "bora.*"
+    timeout: 30000
+- waitForAnimationToEnd
+- tapOn:
+    id: "bot-.*"
+    text: "bora.*"
+- extendedWaitUntil:
+    visible:
+      id: "composer"
+    timeout: 30000
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: say
+      BOT: bora
+      TEXT: ${output.first}
+- extendedWaitUntil:
+    visible:
+      text: "(?s).*Fake reply: ${output.first}.*"
+    timeout: 60000
+# The reply counts as read once it has ended and the list knows of it.
+- extendedWaitUntil:
+    notVisible:
+      id: "chat-stop"
+    timeout: 30000
+- extendedWaitUntil:
+    visible:
+      id: "no-such-thing"
+    timeout: 3000
+    optional: true
+- assertNotVisible:
+    id: "new-line"
+- tapOn:
+    id: "back"
+- extendedWaitUntil:
+    visible:
+      id: "roster"
+    timeout: 20000
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: say
+      BOT: bora
+      TEXT: ${output.second}
+- extendedWaitUntil:
+    visible:
+      text: "(?s).*Fake reply: ${output.second}.*"
+    timeout: 60000
+- tapOn:
+    id: "bot-.*"
+    text: "bora.*"
+- extendedWaitUntil:
+    visible:
+      id: "new-line"
+    timeout: 30000
+- waitForAnimationToEnd
+- takeScreenshot: news-line
+- tapOn:
+    id: "back"
+- extendedWaitUntil:
+    visible:
+      id: "roster"
+    timeout: 20000
+- tapOn:
+    id: "bot-.*"
+    text: "bora.*"
+- extendedWaitUntil:
+    visible:
+      text: "(?s).*Fake reply: ${output.second}.*"
+    timeout: 30000
+- assertNotVisible:
+    id: "new-line"
+
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: missed
+      BOT: bora
+      TEXT: ${output.subject}
+- extendedWaitUntil:
+    visible:
+      text: "(?s).*The tool says.*gap-.*"
+    timeout: 60000
+- tapOn:
+    id: "chat-title"
+- extendedWaitUntil:
+    visible:
+      id: "tile-abilities"
+    timeout: 20000
+- tapOn:
+    id: "tile-abilities"
+- scrollUntilVisible:
+    element:
+      id: "gap-${output.subject}"
+    centerElement: true
+    timeout: 60000
+- takeScreenshot: news-gap
+- tapOn:
+    id: "teach-gap"
+- scrollUntilVisible:
+    element:
+      id: "lesson-note"
+      text: "${output.subject}: How long is it\\?"
+    timeout: 20000
+- takeScreenshot: news-teach
+- tapOn:
+    text: "Close|Kapat"
+- extendedWaitUntil:
+    notVisible:
+      id: "teach-form"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn:
+    id: "drop-gap"
+- extendedWaitUntil:
+    notVisible:
+      id: "gap-${output.subject}"
+    timeout: 20000
